@@ -1,19 +1,7 @@
 {
  "note": "group-2 interiors: sourced by brand group (Cadillac, Volkswagen, Haval, Changan, Kia, Geely, Land Rover, BAIC, Chevrolet, Porsche, Skoda, Zeekr, Citroen, GAC, Peugeot, Toyota, Bentley, Deepal). One photo may serve several catalogue rows of the same generation; shares_cabin_with records which. Sources are Wikimedia Commons plus, where marked evidence=official-importer, the Egyptian importer gallery; every photo was inspected by eye.",
- "count": 49,
+ "count": 48,
  "entries": [
-  {
-   "model": "baic-beijing-bj60-2022-2027",
-   "file": "assets/img/interiors/baic-beijing-bj60-2022-2027.jpg",
-   "title": "Beijing BJ60 interior view.jpg",
-   "artist": "Sophiasmith52982",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Beijing_BJ60_interior_view.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Beijing_BJ60_interior_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": []
-  },
   {
    "model": "baic-bj30-2024",
    "file": "assets/img/interiors/baic-bj30-2024.jpg",
