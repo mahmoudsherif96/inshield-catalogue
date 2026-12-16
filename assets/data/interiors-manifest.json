@@ -1,6 +1,6 @@
 {
  "note": "source of every interior photo; licensed = usable with attribution, unclear = licence not established, recorded for the owner to decide",
- "count": 88,
+ "count": 94,
  "entries": [
   {
    "model": "aito-m9-2024",
@@ -336,6 +336,28 @@
    "years_hit": []
   },
   {
+   "model": "chery-arrizo-5-2023-2027",
+   "file": "assets/img/interiors/chery-arrizo-5-2023-2027.jpg",
+   "title": "Arrizo 5 interior (Chery Egypt model page)",
+   "artist": "Chery Egypt / GB Auto",
+   "license": "",
+   "license_class": "unclear",
+   "source_page": "https://www.chery-eg.com/en/car/arrizo-5",
+   "evidence": "page title \"Arrizo 5 | Chery Egypt | GB Auto\"; current model page for the row's generation",
+   "years_hit": []
+  },
+  {
+   "model": "chery-arrizo-6-gt-2023-2027",
+   "file": "assets/img/interiors/chery-arrizo-6-gt-2023-2027.jpg",
+   "title": "Arrizo 6 GT interior (Chery Egypt model page)",
+   "artist": "Chery Egypt / GB Auto",
+   "license": "",
+   "license_class": "unclear",
+   "source_page": "https://www.chery-eg.com/en/car/arrizo-6-gt",
+   "evidence": "page title \"Arrizo 6 GT | Chery Egypt | GB Auto\"; current model page for the row's generation",
+   "years_hit": []
+  },
+  {
    "model": "chery-arrizo-8-2022-2027",
    "file": "assets/img/interiors/chery-arrizo-8-2022-2027.jpg",
    "title": "2025 Chery Arrizo 8 Ultra Black FWD interior.jpg",
@@ -347,6 +369,39 @@
    "years_hit": [
     2025
    ]
+  },
+  {
+   "model": "chery-tiggo-4-pro-2022-2027",
+   "file": "assets/img/interiors/chery-tiggo-4-pro-2022-2027.jpg",
+   "title": "Tiggo 4 Pro interior (Chery Egypt model page)",
+   "artist": "Chery Egypt / GB Auto",
+   "license": "",
+   "license_class": "unclear",
+   "source_page": "https://www.chery-eg.com/en/car/tiggo-4-pro",
+   "evidence": "page title \"Tiggo 4 Pro | Chery Egypt | GB Auto\"; current model page for the row's generation",
+   "years_hit": []
+  },
+  {
+   "model": "chery-tiggo-7-pro-2022-2026",
+   "file": "assets/img/interiors/chery-tiggo-7-pro-2022-2026.jpg",
+   "title": "Tiggo 7 Pro interior (Chery Egypt model page)",
+   "artist": "Chery Egypt / GB Auto",
+   "license": "",
+   "license_class": "unclear",
+   "source_page": "https://www.chery-eg.com/en/car/tiggo-7-pro",
+   "evidence": "page title \"Tiggo 7 Pro | Chery Egypt | GB Auto\"; current model page for the row's generation",
+   "years_hit": []
+  },
+  {
+   "model": "chery-tiggo-7-pro-max-2024-2027",
+   "file": "assets/img/interiors/chery-tiggo-7-pro-max-2024-2027.jpg",
+   "title": "Tiggo 7 Pro Max interior (Chery Egypt model page)",
+   "artist": "Chery Egypt / GB Auto",
+   "license": "",
+   "license_class": "unclear",
+   "source_page": "https://www.chery-eg.com/en/car/tiggo-7-pro-max",
+   "evidence": "page title \"Tiggo 7 Pro Max | Chery Egypt | GB Auto\"; current model page for the row's generation",
+   "years_hit": []
   },
   {
    "model": "chery-tiggo-8-2024-2027",
@@ -373,6 +428,17 @@
    "years_hit": [
     2022
    ]
+  },
+  {
+   "model": "chery-tiggo-8-pro-max-2025-2027",
+   "file": "assets/img/interiors/chery-tiggo-8-pro-max-2025-2027.jpg",
+   "title": "Tiggo 8 Pro Max interior (Chery Egypt model page)",
+   "artist": "Chery Egypt / GB Auto",
+   "license": "",
+   "license_class": "unclear",
+   "source_page": "https://www.chery-eg.com/en/car/tiggo-8-pro-max",
+   "evidence": "page title \"Tiggo 8 Pro Max | Chery Egypt | GB Auto\"; current model page for the row's generation",
+   "years_hit": []
   },
   {
    "model": "chery-tiggo-9-2024-2027",
@@ -1076,6 +1142,7 @@
  ],
  "summary": {
   "licensed": 49,
-  "unknown-provenance": 39
+  "unknown-provenance": 39,
+  "unclear": 6
  }
 }
