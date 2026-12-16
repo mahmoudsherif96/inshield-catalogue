@@ -3120,8 +3120,33 @@
       });
     }
 
+    /* عدّاد كل سنة بيتحسب من اللي فلترته دلوقتي (الماركة والبحث)، مش من
+       الكتالوج كله: الرقم اللي على الشريحة لازم يطابق اللي هتلاقيه لما تدوسها. */
+    function paintYearCounts() {
+      var box = document.getElementById('mYears');
+      if (!box || CATALOGUE_STALE) return;
+      var q = norm(state.q);
+      var base = modelsFlat.filter(function (r) {
+        if (state.brand && r.b.id !== state.brand) return false;
+        if (!q) return true;
+        var hay = norm([r.b.name, r.b.ar, r.m.name, r.m.kw || ''].join(' '));
+        return textHit(hay, q);
+      });
+      [].forEach.call(box.querySelectorAll('.chip[data-year]'), function (c) {
+        var y = c.getAttribute('data-year');
+        if (!y) return;
+        var n = base.filter(function (r) { return coversYear(r.m, Number(y)); }).length;
+        var sp = c.querySelector('.chip-n');
+        if (n) {
+          if (!sp) { sp = document.createElement('span'); sp.className = 'chip-n'; c.appendChild(sp); }
+          sp.textContent = n;
+        } else if (sp) { sp.parentNode.removeChild(sp); }
+      });
+    }
+
     function paint() {
       syncEscape();
+      paintYearCounts();
       var q = norm(state.q);
       var base = modelsFlat.filter(function (r) {
         if (state.brand && r.b.id !== state.brand) return false;
