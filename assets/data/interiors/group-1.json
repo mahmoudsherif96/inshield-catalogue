@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 149,
+ "count": 155,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -1222,6 +1222,72 @@
   {
    "model": "mg-mulan-2023",
    "file": "assets/img/interiors/mg-mulan-2023.jpg"
+  },
+  {
+   "model": "audi-s6-e-tron-2025-2027",
+   "file": "assets/img/interiors/audi-s6-e-tron-2025-2027.jpg",
+   "title": "Audi S6 Avant e-tron - Cockpit",
+   "artist": "Audi AG (audi.com photo database)",
+   "license": "Audi press photo (editorial use)",
+   "license_class": "press",
+   "source_page": "https://www.audi.com/en/images/detail/audi-s6-avant-e-tron-125683",
+   "evidence": "audi.com official photo database, alt text names the model and \"Cockpit\"",
+   "years_hit": []
+  },
+  {
+   "model": "audi-sq6-e-tron-2025-2027",
+   "file": "assets/img/interiors/audi-sq6-e-tron-2025-2027.jpg",
+   "title": "Audi SQ6 e-tron - Cockpit",
+   "artist": "Audi AG (audi.com photo database)",
+   "license": "Audi press photo (editorial use)",
+   "license_class": "press",
+   "source_page": "https://www.audi.com/en/images/detail/audi-sq6-e-tron-123492",
+   "evidence": "audi.com official photo database, alt text names the model and \"Cockpit\"",
+   "years_hit": []
+  },
+  {
+   "model": "audi-sq8-e-tron-2023-2024",
+   "file": "assets/img/interiors/audi-sq8-e-tron-2023-2024.jpg",
+   "title": "Audi SQ8 Sportback e-tron (until 2025) - Cockpit",
+   "artist": "Audi AG (audi.com photo database)",
+   "license": "Audi press photo (editorial use)",
+   "license_class": "press",
+   "source_page": "https://www.audi.com/en/images/detail/audi-sq8-sportback-e-tron-until-2025-113321",
+   "evidence": "audi.com official photo database, alt text names the model and \"Cockpit\"",
+   "years_hit": []
+  },
+  {
+   "model": "audi-a8-2019-2027",
+   "file": "assets/img/interiors/audi-a8-2019-2027.jpg",
+   "title": "Audi A8 - Cockpit",
+   "artist": "Audi AG (audi.com photo database)",
+   "license": "Audi press photo (editorial use)",
+   "license_class": "press",
+   "source_page": "https://www.audi.com/en/images/detail/audi-a8-107932",
+   "evidence": "audi.com official photo database, alt text names the model and \"Cockpit\"",
+   "years_hit": []
+  },
+  {
+   "model": "audi-e5-2026-2027",
+   "file": "assets/img/interiors/audi-e5-2026-2027.jpg",
+   "title": "AUDI E5 Sportback - Interior photo, cockpit",
+   "artist": "Audi AG (audi.com photo database)",
+   "license": "Audi press photo (editorial use)",
+   "license_class": "press",
+   "source_page": "https://www.audi.com/en/images/detail/audi-e5-sportback-127610",
+   "evidence": "audi.com official photo database, alt text names the model and \"Cockpit\"",
+   "years_hit": []
+  },
+  {
+   "model": "audi-s6-2025",
+   "file": "assets/img/interiors/audi-s6-2025.jpg",
+   "title": "Audi S6 Sedan TDI (until 2025) - Cockpit",
+   "artist": "Audi AG (audi.com photo database)",
+   "license": "Audi press photo (editorial use)",
+   "license_class": "press",
+   "source_page": "https://www.audi.com/en/images/detail/audi-s6-sedan-tdi-until-2025-75924",
+   "evidence": "audi.com official photo database, alt text names the model and \"Cockpit\"",
+   "years_hit": []
   }
  ]
 }
