@@ -4302,14 +4302,8 @@ body.has-pagebg { background: transparent; }
 .page-bg::after {
   content: "";
   position: absolute;
-  inset-inline: 0;
-  top: 0;
-  height: 430px;
-  background: linear-gradient(to bottom,
-    rgba(250, 250, 248, .99) 0%,
-    rgba(250, 250, 248, .975) 55%,
-    rgba(250, 250, 248, .60) 82%,
-    rgba(250, 250, 248, 0) 100%);
+  inset: 0;
+  background: rgba(250, 250, 248, .90);
   pointer-events: none;
 }
 .page-head { background: none; margin-top: 0; padding: 0 0 6px; margin-bottom: 10px; }
