@@ -502,3 +502,11 @@ Some rows cannot be filled from the brand's own product page or from articles th
 - GAC Empow: the 2025 R-Style cabin photo in autohome's launch article is a real photograph, but the manufacturer has laid marketing graphics over it (pink border, music note on the console). The job there is the same official set without the overlay, not a different car.
 
 Implication: for newer Chinese EVs the product-page route is exhausted by default. Go to autoshow and press-event photography, or to an outlet that shoots the car itself, and judge the glass band for crowds.
+
+## Badge test: when a wrong badge fails and when it passes
+
+A wrong-brand badge fails when the car is not that brand. A home-market badge on the same car passes, and gets a note rather than a gap.
+
+- Fails, so the row is a gap: mg-f7-2023 and mg-r7-2022 (Rising), mg-d7-2023 and mg-er6-2021 (Roewe), mg-yunhai-2024 (Baojun). A customer ordering for an MG would have been shown a different manufacturer's car.
+- Passes, kept with a note: geely-ex2-2024-2027, whose card shows a GEOME letterform on the wheel boss. Geely sells the car as the EX2 here and Geome is the badge it wears in the market it was photographed in, so the frame is the right car with its own factory badge. The row is wired, not a gap.
+- The same test decides renders: if you cannot tell a configurator render from a photograph, it does not go on the page. That is what caught the Zeekr and the Arcfox above.
