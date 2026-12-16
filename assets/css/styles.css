@@ -1401,7 +1401,11 @@ body.sheet-open { overflow: hidden; }
   overflow: hidden;
   border-radius: 0;
 }
-.mc-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mc-photo img { width: 100%; height: 100%; object-fit: cover; display: block; position: relative; z-index: 1; }
+/* الصورة لسه جاية: الإطار بيفضل فاتح بلمعة خفيفة بدل ما يبان مربع أسود */
+.mc-photo::before { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, #eef3f0 30%, #f8fbf9 50%, #eef3f0 70%); background-size: 200% 100%; animation: mcsheen 1.4s linear infinite; }
+@keyframes mcsheen { 0% { background-position: 0 0; } 100% { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .mc-photo::before { animation: none; } }
 .mc-ph {
   position: absolute;
   inset: 0;

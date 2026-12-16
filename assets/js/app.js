@@ -2696,8 +2696,21 @@
     return '';
   }
 
+  /* كارت الشبكة بياخد نسخة ٤٠٠ بكسل (webp) بدل صورة الكابينة الكبيرة:
+     نفس الصورة بنفس النسبة، بس ٣٠-٦٠ كيلو بدل ٢٠٠. صفحة الكيت بتفضل
+     على الملف الكبير لأنها بتتعرض بحجم أكبر. */
+  function cardPhoto(src) {
+    if (!src) return '';
+    var m = /^assets\/img\/interiors\/([^\/]+)\.(?:jpe?g|png|webp)$/i.exec(src);
+    if (!m) return src;
+    return 'assets/img/interiors/s/' + m[1] + '.webp';
+  }
+  var CARD_SEQ = 0;
+
   function modelTile(r, label, noBrand) {
     var src = modelPhoto(r.m);
+    var cardSrc = cardPhoto(src);
+    var eager = (CARD_SEQ++ < 4);
     var lab = label === undefined ? (windowLabel(r.m) || yearsLabel(r.m)) : label;
     var st = tileState(r.m);
     /* صف المتجر: الكارت حروف، وفوقه الصفحة المركّبة لو اللجنة ودّعتها.
@@ -2719,8 +2732,8 @@
     /* صفحة الماركة: الرسم هو اللي بيملا الكارت. لغاية ما يوصل رسم الموديل،
        الكارت بيقول حالته بدل ما يعرض رسم عام مش بتاعه. */
     var own = hasOwnDrawing(r.m);
-    var art = src
-      ? '<img loading="lazy" decoding="async" src="' + esc(src) + '" alt="' + esc(r.b.ar + ' ' + r.m.name) + '">' +
+    var art = cardSrc
+      ? '<img ' + (eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"') + ' decoding="async" src="' + esc(cardSrc) + '" alt="' + esc(r.b.ar + ' ' + r.m.name) + '">' +
         (own ? '<span class="mc-draw" aria-hidden="true">' + kitTileArt(r.m) + '</span>' : '') +
         '<span class="ph-mark" aria-hidden="true"><img src="' + MARK_SRC + '" alt=""></span>'
       : (noBrand || !own ? '' : kitTileArt(r.m));
