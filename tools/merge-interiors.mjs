@@ -82,7 +82,7 @@ for (const brand of cat.brands || []) {
   for (const model of brand.models || []) {
     if (model.interior && !fs.existsSync(path.join(ROOT, model.interior))) {
       cleared.push(`${model.id} (${model.interior})`);
-      delete model.interior;
+      model.interior = null;
       totalChanged++;
     }
   }

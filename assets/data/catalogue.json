@@ -8539,7 +8539,8 @@
        "ar": "عجلة القيادة",
        "canonical": "Steering Wheel Trim"
       }
-     ]
+     ],
+     "interior": null
     },
     {
      "id": "chery-omoda-s5-gt-2023",
@@ -8665,7 +8666,8 @@
        "ar": "الأبواب",
        "canonical": "Door Trim"
       }
-     ]
+     ],
+     "interior": null
     },
     {
      "id": "chery-tiggo-8l-2024",
@@ -16608,7 +16610,8 @@
        "ar": "الأبواب",
        "canonical": "Door Trim"
       }
-     ]
+     ],
+     "interior": null
     },
     {
      "id": "mg-yep-plus-2024",
@@ -16868,7 +16871,8 @@
        "ar": "الأبواب",
        "canonical": "Door Trim"
       }
-     ]
+     ],
+     "interior": null
     },
     {
      "id": "mg-whales-2022",
@@ -16982,7 +16986,8 @@
        "ar": "الأبواب",
        "canonical": "Door Trim"
       }
-     ]
+     ],
+     "interior": null
     },
     {
      "id": "mg-rx5-max-2022",
@@ -17582,7 +17587,8 @@
        "ar": "الأبواب",
        "canonical": "Door Trim"
       }
-     ]
+     ],
+     "interior": null
     },
     {
      "id": "mg-er6-2021",
@@ -17708,7 +17714,8 @@
        "ar": "الأبواب",
        "canonical": "Door Trim"
       }
-     ]
+     ],
+     "interior": null
     },
     {
      "id": "mg-d7-2023",
@@ -29944,7 +29951,8 @@
        "ar": "الأبواب",
        "canonical": "Door Trim"
       }
-     ]
+     ],
+     "interior": null
     },
     {
      "id": "baic-bj30-2024-2027",
@@ -33798,7 +33806,8 @@
        "ar": "الأبواب",
        "canonical": "Door Trim"
       }
-     ]
+     ],
+     "interior": null
     },
     {
      "id": "zeekr-007-2024",
@@ -34507,7 +34516,8 @@
        "ar": "الاضاءة",
        "canonical": "LED Trim"
       }
-     ]
+     ],
+     "interior": null
     }
    ]
   },
@@ -35336,7 +35346,8 @@
        "ar": "الأبواب",
        "canonical": "Door Trim"
       }
-     ]
+     ],
+     "interior": null
     },
     {
      "id": "gac-gs4-max-2024-2027",
@@ -39971,7 +39982,8 @@
        ],
        "piecesFrom": "drawing.legends.json"
       }
-     ]
+     ],
+     "interior": null
     },
     {
      "id": "lynk-co-07-2024",
@@ -43452,7 +43464,8 @@
        ],
        "piecesFrom": "lane-acura-to-bestune.legends.json"
       }
-     ]
+     ],
+     "interior": null
     },
     {
      "id": "arcfox-alfa-s5-2024-2027",
@@ -45164,7 +45177,8 @@
        "ar": "المكيف الخلفي",
        "canonical": "Rear AC"
       }
-     ]
+     ],
+     "interior": null
     },
     {
      "id": "im-ls7-2023-2027",
@@ -45922,7 +45936,8 @@
        "ar": "الأبواب",
        "canonical": "Door Trim"
       }
-     ]
+     ],
+     "interior": null
     },
     {
      "id": "soueast-s06-2024-2027",
@@ -47199,7 +47214,8 @@
        "ar": "الأبواب",
        "canonical": "Door Trim"
       }
-     ]
+     ],
+     "interior": null
     },
     {
      "id": "jac-s8-2026-2027",
@@ -47301,7 +47317,8 @@
        "ar": "الأبواب",
        "canonical": "Door Trim"
       }
-     ]
+     ],
+     "interior": null
     },
     {
      "id": "jac-j7-2020-2025",
@@ -47422,7 +47439,8 @@
        ],
        "piecesFrom": "lane-acura-to-bestune.legends.json"
       }
-     ]
+     ],
+     "interior": null
     }
    ]
   },
@@ -49909,7 +49927,8 @@
        ],
        "piecesFrom": "drawing.legends.json"
       }
-     ]
+     ],
+     "interior": null
     }
    ]
   },
@@ -51450,7 +51469,8 @@
        "en": "Display Screen",
        "ar": "الشاشة الرئيسية"
       }
-     ]
+     ],
+     "interior": null
     },
     {
      "id": "jaecoo-j8-2025-2027",
@@ -51542,7 +51562,8 @@
        "ar": "الأبواب",
        "canonical": "Door Trim"
       }
-     ]
+     ],
+     "interior": null
     },
     {
      "id": "jaecoo-j7-2026-2027",
@@ -52045,7 +52066,8 @@
        ],
        "piecesFrom": "lane-acura-to-bestune.legends.json"
       }
-     ]
+     ],
+     "interior": null
     },
     {
      "id": "kaiyi-x3-pro-2023-2027",
@@ -52108,7 +52130,8 @@
        ],
        "piecesFrom": "lane-acura-to-bestune.legends.json"
       }
-     ]
+     ],
+     "interior": null
     },
     {
      "id": "kaiyi-x3-2022",
@@ -52172,7 +52195,8 @@
        ],
        "piecesFrom": "lane-acura-to-bestune.legends.json"
       }
-     ]
+     ],
+     "interior": null
     }
    ]
   },
