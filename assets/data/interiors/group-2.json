@@ -1,6 +1,6 @@
 {
  "note": "group-2 interiors: sourced by brand group (Cadillac, Volkswagen, Haval, Changan, Kia, Geely, Land Rover, BAIC, Chevrolet, Porsche, Skoda, Zeekr, Citroen, GAC, Peugeot, Toyota, Bentley, Deepal). One photo may serve several catalogue rows of the same generation; shares_cabin_with records which. Sources are Wikimedia Commons plus, where marked evidence=official-importer, the Egyptian importer gallery; every photo was inspected by eye.",
- "count": 57,
+ "count": 60,
  "entries": [
   {
    "model": "baic-bj30-2024",
@@ -720,6 +720,45 @@
    "evidence": "commons-search",
    "years_hit": [],
    "note": "First-generation T-Roc cabin"
+  },
+  {
+   "model": "kia-stinger-gt-interior-protection-kit-2018-2020",
+   "file": "assets/img/interiors/kia-stinger-gt-interior-protection-kit-2018-2020.jpg",
+   "title": "Kia Stinger interior.jpg",
+   "artist": "MichalPL",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Kia_Stinger_interior.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kia%20Stinger%20interior.jpg",
+   "evidence": "commons-search",
+   "years_hit": [],
+   "note": "Kia Stinger cabin, unchanged across 2018-2023"
+  },
+  {
+   "model": "kia-stinger-gt-interior-protection-kit-2021-2023",
+   "file": "assets/img/interiors/kia-stinger-gt-interior-protection-kit-2021-2023.jpg",
+   "title": "Kia Stinger interior.jpg",
+   "artist": "MichalPL",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Kia_Stinger_interior.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kia%20Stinger%20interior.jpg",
+   "evidence": "commons-search",
+   "years_hit": [],
+   "note": "Same Stinger cabin as the 2018-2020 row"
+  },
+  {
+   "model": "kia-carnival-2022-2024",
+   "file": "assets/img/interiors/kia-carnival-2022-2024.jpg",
+   "title": "Kia Carnival Prestige KA4 PE Taupe (19).jpg",
+   "artist": "Damian B Oh",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Kia_Carnival_Prestige_KA4_PE_Taupe_(19).jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kia%20Carnival%20Prestige%20KA4%20PE%20Taupe%20(19).jpg",
+   "evidence": "commons-search",
+   "years_hit": [],
+   "note": "Kia Carnival KA4 cabin, second-row view"
   }
  ]
 }

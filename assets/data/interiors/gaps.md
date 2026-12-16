@@ -1,7 +1,7 @@
 # Interior photo gaps
 
-Repo catalogue.json as committed has 94 of 637 models wired; after tools/merge-interiors.mjs at deploy it is 322 of 637, which is what the site serves.
-Gaps after the merge: 315. Mine (lane2-interiors): 141. byd-chery-mg lane: 83. Unassigned: 195.
+Repo catalogue.json as committed has 94 of 637 models wired; after tools/merge-interiors.mjs at deploy it is 326 of 637, which is what the site serves.
+Gaps after the merge: 311. Mine (lane2-interiors): 138. byd-chery-mg lane: 83. Unassigned: 195.
 
 ## Gaps per brand
 
@@ -15,7 +15,7 @@ Gaps after the merge: 315. Mine (lane2-interiors): 141. byd-chery-mg lane: 83. U
 | Volkswagen | lane2-interiors | 12 | 22 |
 | Haval | lane2-interiors | 13 | 18 |
 | Geely | lane2-interiors | 8 | 12 |
-| Kia | lane2-interiors | 9 | 14 |
+| Kia | lane2-interiors | 6 | 14 |
 | BAIC | lane2-interiors | 9 | 11 |
 | Porsche | lane2-interiors | 9 | 12 |
 | Land Rover | lane2-interiors | 8 | 11 |
@@ -251,14 +251,11 @@ Gaps after the merge: 315. Mine (lane2-interiors): 141. byd-chery-mg lane: 83. U
 | Haval | lane2-interiors | haval-menglong-2023 | Menglong | 2023-2023 |
 | Haval | lane2-interiors | haval-v7-2026-2027 | V7 | 2026-2027 |
 | Haval | lane2-interiors | haval-xiolmax-interior-protection-kit-2023 | XioLMax | 2023-2023 |
-| Kia | lane2-interiors | kia-carnival-2022-2024 | Carnival | 2022-2024 |
 | Kia | lane2-interiors | kia-ceed-2019-2021 | Ceed | 2019-2021 |
 | Kia | lane2-interiors | kia-ceed-2022-2025 | Ceed | 2022-2025 |
 | Kia | lane2-interiors | kia-seltos-2024-2026 | Seltos | 2024-2026 |
 | Kia | lane2-interiors | kia-sorento-prime-2018-2021 | Sorento Prime | 2018-2021 |
 | Kia | lane2-interiors | kia-sportage-2026-2027 | Sportage | 2026-2027 |
-| Kia | lane2-interiors | kia-stinger-gt-interior-protection-kit-2018-2020 | Stinger GT | 2018-2020 |
-| Kia | lane2-interiors | kia-stinger-gt-interior-protection-kit-2021-2023 | Stinger GT | 2021-2023 |
 | Kia | lane2-interiors | kia-xceed-2021-2025 | Xceed | 2021-2025 |
 | Land Rover | lane2-interiors | land-rover-range-rover-defender-2020-2024 | Range Rover Defender | 2020-2024 |
 | Land Rover | lane2-interiors | land-rover-range-rover-discovery-2019-2023-sport-2019-2023 | Range Rover Discovery 2019-2023 Sport | 2019-2023 |
