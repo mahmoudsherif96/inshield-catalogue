@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 67,
+ "count": 63,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -35,19 +35,6 @@
    "evidence": "title-year",
    "years_hit": [
     2019
-   ]
-  },
-  {
-   "model": "audi-a5-2025-2027",
-   "file": "assets/img/interiors/audi-a5-2025-2027.jpg",
-   "title": "Interior of Audi A5 Avant at Japan Mobility Show Kansai 2025.jpg",
-   "artist": "Aos.1905",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File%3AInterior_of_Audi_A5_Avant_at_Japan_Mobility_Show_Kansai_2025.jpg",
-   "evidence": "title-year",
-   "years_hit": [
-    2025
    ]
   },
   {
@@ -134,19 +121,6 @@
    "source_page": "https://commons.wikimedia.org/wiki/File%3ABMW_G70%27s_front_Interior.jpg",
    "evidence": "Commons file names the generation code (G70)",
    "years_hit": []
-  },
-  {
-   "model": "bmw-i5-2024-2027",
-   "file": "assets/img/interiors/bmw-i5-2024-2027.jpg",
-   "title": "PIMS 2024 - BMW i5 M60 Touring interior.jpg",
-   "artist": "Ethan Llamas",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File%3APIMS_2024_-_BMW_i5_M60_Touring_interior.jpg",
-   "evidence": "title-year",
-   "years_hit": [
-    2024
-   ]
   },
   {
    "model": "bmw-ix-2022-2025",
@@ -267,19 +241,6 @@
    "source_page": "https://commons.wikimedia.org/wiki/File%3A2025_BYD_Sealion_06_EV_interior.png",
    "evidence": "Commons file names the model/generation (Sealion 06 EV)",
    "years_hit": []
-  },
-  {
-   "model": "byd-shark-2025",
-   "file": "assets/img/interiors/byd-shark-2025.jpg",
-   "title": "2025 BYD Shark 6 interior.png",
-   "artist": "iMoD Official",
-   "license": "CC BY 3.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File%3A2025_BYD_Shark_6_interior.png",
-   "evidence": "title-year",
-   "years_hit": [
-    2025
-   ]
   },
   {
    "model": "byd-tang-ev-interior-protection-kit-2022-2025",
@@ -409,17 +370,6 @@
    "years_hit": [
     2024
    ]
-  },
-  {
-   "model": "mercedes-benz-a-class-2019-2022",
-   "file": "assets/img/interiors/mercedes-benz-a-class-2019-2022.jpg",
-   "title": "Mercedes-AMG A35 4MATIC Edition 1 (W177) interior.jpg",
-   "artist": "Tokumeigakarinoaoshima",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File%3AMercedes-AMG_A35_4MATIC_Edition_1_%28W177%29_interior.jpg",
-   "evidence": "Commons file names generation W177 and the model",
-   "years_hit": []
   },
   {
    "model": "mercedes-benz-a-class-2024-2027",
