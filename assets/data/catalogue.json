@@ -676,11 +676,25 @@
        "yt": 2025,
        "draw": [],
        "conf": [],
-       "handle": "bmw-m8-202-2025-interior-protection-kit"
+       "handle": "bmw-m8-202-2025-interior-protection-kit",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        }
+       ]
       }
      ],
      "interior": "",
-     "ownPageOnly": true
+     "ownPageOnly": true,
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      }
+     ]
     },
     {
      "id": "bmw-m5-2025",
@@ -874,11 +888,25 @@
        "yt": 2024,
        "draw": [],
        "conf": [],
-       "handle": "bmw-ix2-2024-interior-protection-kit"
+       "handle": "bmw-ix2-2024-interior-protection-kit",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        }
+       ]
       }
      ],
      "interior": "assets/img/interiors/bmw-ix2-2024.jpg",
-     "ownPageOnly": true
+     "ownPageOnly": true,
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      }
+     ]
     },
     {
      "id": "bmw-i3-2023-2025",
@@ -1697,6 +1725,18 @@
        ],
        "piecesFrom": "legends-index.json"
       }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      }
      ]
     },
     {
@@ -1891,7 +1931,71 @@
        "yt": 2025,
        "draw": [],
        "conf": [],
-       "handle": "sealion-05-ev-2025-interior-protection-kit-pre-cut-film"
+       "handle": "sealion-05-ev-2025-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "3-4",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "5",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "6",
+         "en": "Rear AC Control",
+         "ar": "كنترول التكييف الخلفي"
+        },
+        {
+         "n": "7-14",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "3-4",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "5",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "6",
+       "en": "Rear AC Control",
+       "ar": "كنترول التكييف الخلفي"
+      },
+      {
+       "n": "7-14",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -1917,7 +2021,71 @@
        "yt": 2025,
        "draw": [],
        "conf": [],
-       "handle": "seal-ev-2025-interior-protection-kit-pre-cut-film"
+       "handle": "seal-ev-2025-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "3-4",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "5",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "6",
+         "en": "Rear Console",
+         "ar": "الكونسول الخلفي"
+        },
+        {
+         "n": "7-16",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "3-4",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "5",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "6",
+       "en": "Rear Console",
+       "ar": "الكونسول الخلفي"
+      },
+      {
+       "n": "7-16",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -1943,7 +2111,61 @@
        "yt": 2024,
        "draw": [],
        "conf": [],
-       "handle": "seal-06-gt-ev-2024-interior-protection-kit-pre-cut-film"
+       "handle": "seal-06-gt-ev-2024-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3-4",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "5",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "6-11",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3-4",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "5",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "6-11",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -2201,6 +2423,13 @@
        ],
        "piecesFrom": "legends-index.json"
       }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      }
      ]
     },
     {
@@ -2450,7 +2679,91 @@
        "yt": 2025,
        "draw": [],
        "conf": [],
-       "handle": "byd-atto-8-2025-interior-protection-kit-pre-cut-film"
+       "handle": "byd-atto-8-2025-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "4-5",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "6",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "7",
+         "en": "Rear Console",
+         "ar": "الكونسول الخلفي"
+        },
+        {
+         "n": "8",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون"
+        },
+        {
+         "n": "9-15",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "4-5",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "6",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "7",
+       "en": "Rear Console",
+       "ar": "الكونسول الخلفي"
+      },
+      {
+       "n": "8",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون"
+      },
+      {
+       "n": "9-15",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -2549,7 +2862,14 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/interiors/byd-seal-u-dm-i-2024-2025.jpg"
+     "interior": "assets/img/interiors/byd-seal-u-dm-i-2024-2025.jpg",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      }
+     ]
     },
     {
      "id": "byd-seal-2024-2025",
@@ -2924,7 +3244,21 @@
        "yt": 2027,
        "draw": [],
        "conf": [],
-       "handle": "chery-tiggo-7-2024-2027-interior-protection-kit"
+       "handle": "chery-tiggo-7-2024-2027-interior-protection-kit",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
       }
      ]
     },
@@ -3658,7 +3992,51 @@
        "yt": 2024,
        "draw": [],
        "conf": [],
-       "handle": "chery-tiggo-8-pro-max-interior-protection-kit-2022-2024"
+       "handle": "chery-tiggo-8-pro-max-interior-protection-kit-2022-2024",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "AC Control",
+         "ar": "كنترول المكيف"
+        },
+        {
+         "n": "3-4",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "5",
+         "en": "Rear AC",
+         "ar": "التكييف الخلفي"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "AC Control",
+       "ar": "كنترول المكيف"
+      },
+      {
+       "n": "3-4",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "5",
+       "en": "Rear AC",
+       "ar": "التكييف الخلفي"
       }
      ]
     },
@@ -4346,10 +4724,17 @@
         {
          "n": "1",
          "en": "Display Screen",
-         "ar": ""
+         "ar": "الشاشة الرئيسية"
         }
        ],
        "piecesFrom": "legends-index.json"
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
       }
      ]
     },
@@ -4499,6 +4884,13 @@
         }
        ],
        "piecesFrom": "legends-index.json"
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
       }
      ]
     },
@@ -8689,7 +9081,21 @@
        "yt": 2027,
        "draw": [],
        "conf": [],
-       "handle": "mg-3-2026-2027-interior-protection-kit-pre-cut-film"
+       "handle": "mg-3-2026-2027-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
       }
      ]
     },
@@ -9084,7 +9490,21 @@
        "yt": 2024,
        "draw": [],
        "conf": [],
-       "handle": "cadillac-lyriq-interior-protection-kit-2023-2024"
+       "handle": "cadillac-lyriq-interior-protection-kit-2023-2024",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
       }
      ]
     },
@@ -9163,7 +9583,21 @@
        "yt": 2027,
        "draw": [],
        "conf": [],
-       "handle": "cadillac-lyriq-v-2026-2027-interior-protection-kit-pre-cut-film"
+       "handle": "cadillac-lyriq-v-2026-2027-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
       }
      ]
     },
@@ -9191,7 +9625,21 @@
        "yt": 2027,
        "draw": [],
        "conf": [],
-       "handle": "cadillac-lyriq-2023-2027-interior-protection-kit-pre-cut-film"
+       "handle": "cadillac-lyriq-2023-2027-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
       }
      ]
     },
@@ -9328,7 +9776,21 @@
        "yt": 2027,
        "draw": [],
        "conf": [],
-       "handle": "cadillac-optiq-2025-2027-interior-protection-kit-pre-cut-film"
+       "handle": "cadillac-optiq-2025-2027-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
       }
      ]
     },
@@ -10326,6 +10788,13 @@
         }
        ],
        "piecesFrom": "drawing.legends.json"
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
       }
      ]
     },
@@ -12494,10 +12963,24 @@
        "yt": 2022,
        "draw": [],
        "conf": [],
-       "handle": "kia-soul-interior-protection-kit-2020-2022"
+       "handle": "kia-soul-interior-protection-kit-2020-2022",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        }
+       ]
       }
      ],
-     "interior": "assets/img/interiors/kia-soul-2020-2022.jpg"
+     "interior": "assets/img/interiors/kia-soul-2020-2022.jpg",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      }
+     ]
     },
     {
      "id": "kia-sorento-prime-2018-2021",
@@ -14036,10 +14519,34 @@
        "yt": 2025,
        "draw": [],
        "conf": [],
-       "handle": "chevrolet-equinox-ev-interior-protection-kit-2024"
+       "handle": "chevrolet-equinox-ev-interior-protection-kit-2024",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        }
+       ]
       }
      ],
-     "interior": "assets/img/interiors/chevrolet-equinox-ev-interior-protection-kit-2024-2025.jpg"
+     "interior": "assets/img/interiors/chevrolet-equinox-ev-interior-protection-kit-2024-2025.jpg",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      }
+     ]
     },
     {
      "id": "chevrolet-corvette-interior-protection-kit-2026",
@@ -14196,10 +14703,24 @@
        "yt": 2024,
        "draw": [],
        "conf": [],
-       "handle": "chevrolet-blazer-interior-protection-kit-2023-2024"
+       "handle": "chevrolet-blazer-interior-protection-kit-2023-2024",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        }
+       ]
       }
      ],
-     "interior": "assets/img/interiors/chevrolet-blazer-interior-protection-kit-2023-2024.jpg"
+     "interior": "assets/img/interiors/chevrolet-blazer-interior-protection-kit-2023-2024.jpg",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      }
+     ]
     },
     {
      "id": "chevrolet-blazer-ev-2024",
@@ -15521,6 +16042,13 @@
        ],
        "piecesFrom": "legends-index.json"
       }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      }
      ]
     },
     {
@@ -15609,6 +16137,13 @@
        ],
        "piecesFrom": "legends-index.json"
       }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      }
      ]
     },
     {
@@ -15668,6 +16203,13 @@
         }
        ],
        "piecesFrom": "legends-index.json"
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
       }
      ]
     },
@@ -18205,10 +18747,34 @@
        "yt": 2025,
        "draw": [],
        "conf": [],
-       "handle": "aston-martin-db12-interior-protection-kit-2024"
+       "handle": "aston-martin-db12-interior-protection-kit-2024",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        }
+       ]
       }
      ],
-     "ownPageOnly": true
+     "ownPageOnly": true,
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      }
+     ]
     },
     {
      "id": "aston-martin-vantage-2019-2023",
@@ -19145,6 +19711,13 @@
         }
        ],
        "piecesFrom": "lane-acura-to-bestune.legends.json"
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
       }
      ]
     },
@@ -20751,7 +21324,21 @@
        "yt": 2025,
        "draw": [],
        "conf": [],
-       "handle": "xpeng-g6-2025-interior-protection-kit"
+       "handle": "xpeng-g6-2025-interior-protection-kit",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
       }
      ]
     },
@@ -23663,6 +24250,18 @@
        ],
        "piecesFrom": "drawing.legends.json"
       }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      }
      ]
     },
     {
@@ -24652,6 +25251,13 @@
         }
        ],
        "piecesFrom": "lane-acura-to-bestune.legends.json"
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
       }
      ]
     },
@@ -25930,6 +26536,18 @@
        ],
        "piecesFrom": "lane-acura-to-bestune.legends.json"
       }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      }
      ]
     }
    ]
@@ -25971,6 +26589,13 @@
         }
        ],
        "piecesFrom": "lane-f.legends.json"
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
       }
      ]
     }
@@ -26018,6 +26643,18 @@
         }
        ],
        "piecesFrom": "lane-acura-to-bestune.legends.json"
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
       }
      ]
     },
