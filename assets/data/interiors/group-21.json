@@ -1,6 +1,6 @@
 {
  "note": "Nine accepted cabins placed after main inspected each at full size against the glass bar: three from cabin lane A (re-sent as 1200x800 house cards after the plain-photo hold), three from cabin lane B, the BJ30 pair (the second row replaces a CG render), and the Cadillac CT5 replacement whose bytes change without changing the row's path, so its ledger entry carries serve_as with a cache-busting query. Ledger titles and notes are main's -final wording.",
- "count": 13,
+ "count": 15,
  "entries": [
   {
    "model": "porsche-cayenne-2019-2023",
@@ -244,6 +244,42 @@
    "note": "LEFT-HAND DRIVE. CHERY wordmark on the wheel confirms the car from the frame itself. Factory UI on both screens, which passes. Through the windscreen a plain corrugated metal wall with nothing legible; behind the quarter glass at the top right a dark out-of-focus mass that cannot be identified as a vehicle or equipment at this size. No people, no printed material.",
    "md5": "fba9ab5d3a5197a52672c5b4c8756a71",
    "bytes": 139513,
+   "date": "2026-12-16"
+  },
+  {
+   "model": "hyundai-tucson-2020-2024",
+   "file": "assets/img/interiors/hyundai-tucson-2020-2024.jpg",
+   "title": "Hyundai Tucson (NX4 pre-facelift) cabin: hooded cluster, portrait centre screen with its own button row, shift buttons on the console bridge",
+   "artist": "Hyundai Motor Company",
+   "license": "© Hyundai Motor Company, used with attribution, not licensed for redistribution",
+   "license_class": "official-press",
+   "source_page": "Hyundai press kit (URL not supplied by the sourcing lane; to be filled)",
+   "evidence": "manufacturer-model-page",
+   "years_hit": [
+    2021,
+    2024
+   ],
+   "note": "LEFT-HAND DRIVE. Pre-facelift NX4 cabin: hooded instrument cluster, portrait centre screen with its own button row beneath it, and shift buttons on the console bridge. The frame is cropped above the windscreen so no glass is in it at all, which is deliberate: the original carried a green emissions sticker and a QR code on the glass. Years: the row opens at 2020, but the 2020 model year of that row is the previous-generation TL, so this frame covers 2021-2024. Hyundai German press kit for the 2021 Tucson.",
+   "md5": "058744e1450d36268d7a458a195a09f4",
+   "bytes": 181022,
+   "date": "2026-12-16"
+  },
+  {
+   "model": "hyundai-tucson-2025-2027",
+   "file": "assets/img/interiors/hyundai-tucson-2025-2027.jpg",
+   "title": "Hyundai Tucson (NX4 facelift) cabin: one continuous curved panel carrying cluster and centre screen, physical climate knobs",
+   "artist": "Hyundai Motor Company",
+   "license": "© Hyundai Motor Company, used with attribution, not licensed for redistribution",
+   "license_class": "official-press",
+   "source_page": "Hyundai press kit (URL not supplied by the sourcing lane; to be filled)",
+   "evidence": "manufacturer-model-page",
+   "years_hit": [
+    2025,
+    2027
+   ],
+   "note": "LEFT-HAND DRIVE. Facelift cabin: one continuous curved panel carries the instrument cluster and the centre screen, physical climate knobs below it, and no gear selector in the console. Through the windscreen: a dark glass-walled lobby with rope stanchions and a parasol beyond it, written as it is rather than as a plain background; no people, no other cars, no legible signage. Hyundai EU press kit for the facelift.",
+   "md5": "411cbe55f2deecf8628d3027b2f26c81",
+   "bytes": 147382,
    "date": "2026-12-16"
   }
  ],
