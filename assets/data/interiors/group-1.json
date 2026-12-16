@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 161,
+ "count": 164,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -1312,6 +1312,39 @@
   {
    "model": "chery-fulwin-a8-2024",
    "file": "assets/img/interiors/chery-fulwin-a8-2024.jpg"
+  },
+  {
+   "model": "bmw-m2-2023-2025",
+   "file": "assets/img/interiors/bmw-m2-2023-2025.jpg",
+   "title": "The all-new BMW M2 Brooklyn Grey - On Location, Interior",
+   "artist": "BMW Group PressClub",
+   "license": "BMW Group press photo (editorial use)",
+   "license_class": "press",
+   "source_page": "https://www.press.bmwgroup.com/global/photo/compilation/T0411180EN",
+   "evidence": "BMW Group PressClub M2 (G87) pack, caption names the model and Interior; BMW roundel on the wheel",
+   "years_hit": []
+  },
+  {
+   "model": "bmw-x5-2024-2025",
+   "file": "assets/img/interiors/bmw-x5-2024-2025.jpg",
+   "title": "Der neue BMW X5 M Competition - Interior (02/2023)",
+   "artist": "BMW Group PressClub",
+   "license": "BMW Group press photo (editorial use)",
+   "license_class": "press",
+   "source_page": "https://www.press.bmwgroup.com/global/photo/compilation/T0409039EN",
+   "evidence": "BMW Group PressClub X5 M Competition pack (02/2023, the X5 G05 LCI reveal), caption names the model and Interior; BMW roundel on the wheel",
+   "years_hit": []
+  },
+  {
+   "model": "bmw-x6-2024-2027",
+   "file": "assets/img/interiors/bmw-x6-2024-2027.jpg",
+   "title": "Der neue BMW X6 M Competition - Interior (02/2023)",
+   "artist": "BMW Group PressClub",
+   "license": "BMW Group press photo (editorial use)",
+   "license_class": "press",
+   "source_page": "https://www.press.bmwgroup.com/global/photo/compilation/T0409039EN",
+   "evidence": "BMW Group PressClub X6 M Competition pack (02/2023, the X6 G06 LCI reveal), caption names the model and Interior; BMW roundel on the wheel",
+   "years_hit": []
   }
  ]
 }
