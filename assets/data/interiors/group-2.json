@@ -1,6 +1,6 @@
 {
  "note": "group-2 interiors: sourced by brand group (Cadillac, Volkswagen, Haval, Changan, Kia, Geely, Land Rover, BAIC, Chevrolet, Porsche, Skoda, Zeekr, Citroen, GAC, Peugeot, Toyota, Bentley, Deepal). One photo may serve several catalogue rows of the same generation; shares_cabin_with records which. Sources are Wikimedia Commons plus, where marked evidence=official-importer, the Egyptian importer gallery; every photo was inspected by eye.",
- "count": 108,
+ "count": 110,
  "entries": [
   {
    "model": "baic-bj30-2024-2027",
@@ -574,14 +574,15 @@
   {
    "model": "volkswagen-passat-interior-protection-kit-2025-2027",
    "file": "assets/img/interiors/volkswagen-passat-interior-protection-kit-2025-2027.jpg",
-   "title": "Volkswagen PASSAT eHybrid R-Line (3LA-CJ15V) interior.jpg",
-   "artist": "Tokumeigakarinoaoshima",
-   "license": "CC0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Volkswagen_PASSAT_eHybrid_R-Line_%283LA-CJ15V%29_interior.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Volkswagen_PASSAT_eHybrid_R-Line_%283LA-CJ15V%29_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": []
+   "title": "2024 Volkswagen Passat (B9) interior",
+   "artist": "Carwow",
+   "license": "editorial gallery photo",
+   "license_class": "editorial",
+   "source_page": "https://www.carwow.co.uk/volkswagen/passat",
+   "source_url": "https://images.prismic.io/carwow/Zs4FCkaF0TcGJb6y_2024VWPassatcabin.jpg",
+   "evidence": "editorial-gallery",
+   "years_hit": [],
+   "note": "B9 Passat cabin with the 15-inch centre screen; replaces the frame with the crowd and two other cars through the windscreen; windscreen shows a hedge, no people, plates or lettering."
   },
   {
    "model": "volkswagen-polo-type2-2020",
@@ -1341,6 +1342,32 @@
    "evidence": "editorial-gallery",
    "years_hit": [],
    "note": "new-generation 5008 cabin, 21-inch panoramic curved display, i-Toggles strip, compact wheel with the new shield badge; replaces the previous-generation cabin this row was serving; third-row and seven-seat boot frames from the same shoot confirm the 5008 rather than the 3008"
+  },
+  {
+   "model": "audi-a5-2025-2027",
+   "file": "assets/img/interiors/audi-a5-2025-2027.jpg",
+   "title": "2024 Audi A5 Saloon interior - B10 generation cabin",
+   "artist": "Carwow",
+   "license": "editorial gallery photo",
+   "license_class": "editorial",
+   "source_page": "https://www.carwow.co.uk/audi/a5",
+   "source_url": "https://images.prismic.io/carwow/Z1CM95bqstJ98CZR_2024AudiA5Salooninterior.jpg",
+   "evidence": "editorial-gallery",
+   "years_hit": [],
+   "note": "B10 A5 cabin with the curved dual-screen dash and flat-bottom wheel; replaces the frame with the showroom crowd and a red car behind the glass; windscreen shows open moorland, no people, plates or lettering."
+  },
+  {
+   "model": "volvo-ex30-2025-2027",
+   "file": "assets/img/interiors/volvo-ex30-2025-2027.jpg",
+   "title": "2025 Volvo EX30 interior",
+   "artist": "Carwow",
+   "license": "editorial gallery photo",
+   "license_class": "editorial",
+   "source_page": "https://www.carwow.co.uk/volvo/ex30",
+   "source_url": "https://images.prismic.io/carwow/aTxAeXNYClf9oHuT_2025VolvoEX30interior.jpg",
+   "evidence": "editorial-gallery",
+   "years_hit": [],
+   "note": "EX30 cabin with the single centre screen and no driver display; replaces the frame with the showroom crowd behind the glass; windscreen shows a hedge, no people, plates or lettering."
   }
  ]
 }
