@@ -4116,3 +4116,74 @@ h1, h2, h3, h4 { font-weight: 600; }
 .sel-list li { padding: 9px 10px; border-radius: 8px; cursor: pointer; font-size: 14px; }
 .sel-list li.is-on, .sel-list li:hover { background: rgba(149, 203, 115, .18); }
 .sel-list .sel-none { color: var(--muted); cursor: default; }
+
+/* ============================================================
+   الأقسام والقطع: الرسم بقى على لوحة زي لوحات الكيت اللي اتوافق عليها
+   (بلاطة غامقة #2c3036 + خطوط خضرا #95cb73 + علامة إن شيلد)، مش أسود
+   على كارت أبيض. نفس الرسم، اللوحة بس هي اللي اتغيّرت.
+   ============================================================ */
+.cat-art, .kp-piece-art {
+  position: relative;
+  background: #2c3036;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07);
+  overflow: hidden;
+}
+.cat-art::after, .kp-piece-art::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 8px;
+  bottom: 6px;
+  width: 20px;
+  height: 20px;
+  background: url(../img/mark-192.png) no-repeat center / contain;
+  opacity: .12;
+  pointer-events: none;
+}
+.cat-art svg, .kp-piece-art svg { background: transparent; }
+.cat-art .dg-piece, .kp-piece-art .dg-piece {
+  fill: rgba(149, 203, 115, .10);
+  stroke: #95cb73;
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  filter: url(#dgGlow);
+}
+.cat-art .dg-detail, .kp-piece-art .dg-detail { fill: none; stroke: rgba(149, 203, 115, .55); stroke-width: 3; }
+.cat-art .dg-hole, .kp-piece-art .dg-hole { fill: #2c3036; }
+@media (min-width: 760px) {
+  .cat-art { border-radius: 14px; }
+  .cat-art::after { width: 24px; height: 24px; inset-inline-start: 10px; bottom: 8px; }
+}
+
+/* ============================================================
+   الأقسام على الرئيسية: أربع خدمات، كل واحدة صورة على بلاطة غامقة
+   (#2c3036) بنفس هامش لوحات الكيت، والعلامة في الركن، والاسم تحتها.
+   ============================================================ */
+#cats .cat-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.cat-tile--svc { padding: 8px 8px 12px; gap: 8px; }
+.cat-photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 7px;
+  border-radius: 12px;
+  background: #2c3036;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07);
+}
+.cat-photo picture { display: block; }
+.cat-photo img {
+  display: block;
+  width: 100%;
+  height: 96px;
+  object-fit: cover;
+  object-position: center 45%;
+  border-radius: 7px;
+}
+.cat-tile--svc .cat-name { font-size: var(--t2); font-weight: 600; }
+@media (min-width: 760px) {
+  #cats .cat-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; max-width: 1100px; }
+  .cat-tile--svc { padding: 10px 10px 14px; aspect-ratio: auto; }
+  .cat-photo { padding: 9px; border-radius: 14px; }
+  .cat-photo img { height: 168px; border-radius: 9px; }
+}

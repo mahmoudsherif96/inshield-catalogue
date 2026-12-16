@@ -4273,12 +4273,15 @@
     if (!dg || !dg.render) return '';
     /* الرسمة كاملة، مقصوصة على القطعة: القطعة في النص واللي حواليها بيبان،
        عشان المربعات ما تبقاش شكلين متطابقين. */
+    /* القطعة بتاعة المربع هي اللي مولّعة، والباقي خفيف حواليها: عشان المربع
+       يقول «دي القطعة» بدل ما يبقى زحمة خطوط كلها بنفس القوة. */
+    var mine = p.anchor ? [p.anchor] : [];
     var all = (dg.slots || []).filter(function (x) { return x.eligible !== false; }).map(function (x) { return x.id; });
-    var svg = dg.render({}, { lang: LANG, active: all.length ? all : null, plain: true });
+    var svg = dg.render({}, { lang: LANG, active: mine.length ? mine : (all.length ? all : null), plain: true });
     var box = null;
     (dg.slots || []).forEach(function (x) { if (x.id === p.anchor && x.box) box = x.box; });
     if (box && svg.indexOf('viewBox=') > -1) {
-      var padX = box[2] * 0.55, padY = box[3] * 0.85;
+      var padX = box[2] * 0.18, padY = box[3] * 0.30;
       svg = svg.replace(/viewBox="[^"]*"/, 'viewBox="' + Math.round(box[0] - padX) + ' ' + Math.round(box[1] - padY) + ' ' +
         Math.round(box[2] + padX * 2) + ' ' + Math.round(box[3] + padY * 2) + '"');
     }
@@ -4287,14 +4290,30 @@
 
   var PIECES_ALL = PIECES;
 
+  /* الأقسام على الرئيسية: أربع خدمات بكلامه هو، وكل واحدة بصورة تدل عليها.
+     صور الخدمات هي نفس صور السلايدر (نفس الملفات، مفيش صور جديدة).
+     القطع التلاتة (الشاشات/العدادات/البيانو بلاك) مكانها صفحة القطع زي ما هي. */
+  var SERVICES = [
+    { ar: 'سيارات', en: 'nav.brands', href: '#/search',
+      m: 'assets/img/hero/car-1.jpg', d: 'assets/img/hero/car-1.jpg' },
+    { ar: 'سيارات كهربائية', en: 'ev.h', href: '#/electric',
+      m: 'assets/img/hero/ev-m.jpg', d: 'assets/img/hero/ev-d.jpg' },
+    { ar: 'شحن لجميع المحافظات', en: 'hs3.h', href: '#/search?delivery=ship',
+      m: 'assets/img/hero/ship-m.jpg', d: 'assets/img/hero/ship-d.jpg' },
+    { ar: 'التركيب عند المنزل', en: 'hs4.h', href: '#/search?delivery=install',
+      m: 'assets/img/hero/home-m.jpg', d: 'assets/img/hero/home-d.jpg' }
+  ];
+
   function buildCats() {
     var host = document.getElementById('catGrid');
     if (!host) return;
-    host.innerHTML = PIECES.map(function (p) {
-      return '<a class="cat-tile" href="#/search?c=' + p.id + '">' +
-        '<span class="cat-art" aria-hidden="true">' + pieceArt(p) + '</span>' +
-        '<span class="cat-name">' + esc(pieceName(p)) + '</span>' +
-        (LANG === 'en' ? '' : '<span class="cat-lat" dir="ltr">' + esc(p.en) + '</span>') +
+    host.innerHTML = SERVICES.map(function (s) {
+      var label = LANG === 'en' ? t(s.en) : s.ar;
+      return '<a class="cat-tile cat-tile--svc" href="' + s.href + '">' +
+        '<span class="cat-photo">' +
+          '<img src="' + s.d + '" alt="" loading="lazy" decoding="async">' +
+        '</span>' +
+        '<span class="cat-name">' + esc(label) + '</span>' +
         '</a>';
     }).join('');
   }
