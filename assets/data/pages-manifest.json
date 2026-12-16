@@ -36,16 +36,18 @@
   {
    "handle": "acura-mdx-2022-2027-interior-protection-kit",
    "pageName": "acura-mdx-2022-2027-interior-protection-kit",
-   "png": "acura-mdx-2022-2027-interior-protection-kit.webp",
+   "png": "acura-mdx-2022-2027-interior-protection-kit.webp?v=4",
    "model": "Acura MDX",
    "file_id": "1DZ4B7XBl-hEsvBSNtBe7BS3jaIecVTBX",
-   "md5": "0e6e9b16b733a10fe1aee948af10d94d",
+   "md5": "bfb91fde39a87395baea539d0a9505bf",
    "legend": "complete",
    "ab": [
     0.0314,
     0.6783
    ],
-   "card": 1
+   "card": 1,
+   "serve_as": "acura-mdx-2022-2027-interior-protection-kit.webp?v=4",
+   "supersedes": true
   },
   {
    "handle": "acura-nsx-interior-protection-kit-2022-2023",
@@ -64,16 +66,18 @@
   {
    "handle": "acura-rdx-interior-protection-kit-2019-2024",
    "pageName": "acura-rdx-interior-protection-kit-2019-2024",
-   "png": "acura-rdx-interior-protection-kit-2019-2024.webp",
+   "png": "acura-rdx-interior-protection-kit-2019-2024.webp?v=4",
    "model": "Acura RDX",
    "file_id": "15i3UjQqis8iBTyVOooAfJSWhRX6A0wqc",
-   "md5": "a728fd696ef19df5121ee1e2a7a6e71b",
+   "md5": "d590e1132a6d5c2f89f7f83a9f84c4e8",
    "legend": "complete",
    "ab": [
     0.0314,
     0.7285
    ],
-   "card": 1
+   "card": 1,
+   "serve_as": "acura-rdx-interior-protection-kit-2019-2024.webp?v=4",
+   "supersedes": true
   },
   {
    "handle": "acura-tlx-interior-protection-kit-2021-2024",
@@ -92,30 +96,34 @@
   {
    "handle": "aion-i60-2027-2026-interior-protection-kit",
    "pageName": "aion-i60-2027-2026-interior-protection-kit",
-   "png": "aion-i60-2027-2026-interior-protection-kit.webp",
+   "png": "aion-i60-2027-2026-interior-protection-kit.webp?v=4",
    "model": "AION i60",
    "file_id": "1Ox-JYTOsx1-SI-rUSvCnSfZuUDQbbPft",
-   "md5": "e24b86b6b195f996b62208b9f7ce7441",
+   "md5": "3a95ae4e897403934e8fe954dd040974",
    "legend": "complete",
    "ab": [
     0.0305,
     0.7294
    ],
-   "card": 1
+   "card": 1,
+   "serve_as": "aion-i60-2027-2026-interior-protection-kit.webp?v=4",
+   "supersedes": true
   },
   {
    "handle": "equation-leopard-8-2024-interior-protection-kit-pre-cut-film-1",
    "pageName": "aion-s-max-2024-interior-protection-kit-pre-cut-film",
-   "png": "equation-leopard-8-2024-interior-protection-kit-pre-cut-film-1.webp",
+   "png": "equation-leopard-8-2024-interior-protection-kit-pre-cut-film-1.webp?v=4",
    "model": "AION S Max",
    "file_id": "1e4JAMQCx4o7CxSNfIsL18RmcQLwU9WB8",
-   "md5": "7380978c974f85856983ffbcf18f5065",
+   "md5": "248a58c0fc9db81c72b54058c5949dcf",
    "legend": "complete",
    "ab": [
     0.0305,
     0.6792
    ],
-   "card": 1
+   "card": 1,
+   "serve_as": "equation-leopard-8-2024-interior-protection-kit-pre-cut-film-1.webp?v=4",
+   "supersedes": true
   },
   {
    "handle": "aion-ut-2025-interior-protection-kit-pre-cut-film",
@@ -134,16 +142,18 @@
   {
    "handle": "aion-v-2024-interior-protection-kit-pre-cut-film",
    "pageName": "aion-v-2024-interior-protection-kit-pre-cut-film",
-   "png": "aion-v-2024-interior-protection-kit-pre-cut-film.webp",
+   "png": "aion-v-2024-interior-protection-kit-pre-cut-film.webp?v=4",
    "model": "AION V",
    "file_id": "1b8Mac7FnnvIMQmZ3S_RvHoSe4tJQvAg0",
-   "md5": "1a9a3d812c2fb454572eb62eb2dee952",
+   "md5": "3e0a6272271ac325cbf82b7fb4f51e09",
    "legend": "complete",
    "ab": [
     0.0305,
     0.6792
    ],
-   "card": 1
+   "card": 1,
+   "serve_as": "aion-v-2024-interior-protection-kit-pre-cut-film.webp?v=4",
+   "supersedes": true
   },
   {
    "handle": "aito-m5-2022-interior-protection-kit-pre-cut-film",
@@ -162,16 +172,18 @@
   {
    "handle": "aito-m7-2024-interior-protection-kit-pre-cut-film",
    "pageName": "aito-m7-2024-interior-protection-kit-pre-cut-film",
-   "png": "aito-m7-2024-interior-protection-kit-pre-cut-film.webp",
+   "png": "aito-m7-2024-interior-protection-kit-pre-cut-film.webp?v=4",
    "model": "AITO M7",
    "file_id": "1IG9jE5zj41YUjgId3bsOKjzW0y7YQcX0",
-   "md5": "869ca75b2253bf8027a14cfca7a475aa",
+   "md5": "1386fe6c932da38f6cb70dffb9816e85",
    "legend": "complete",
    "ab": [
     0.0314,
     0.6783
    ],
-   "card": 1
+   "card": 1,
+   "serve_as": "aito-m7-2024-interior-protection-kit-pre-cut-film.webp?v=4",
+   "supersedes": true
   },
   {
    "handle": "aito-m8-2025-interior-protection-kit-pre-cut-film",
@@ -246,16 +258,18 @@
   {
    "handle": "alpine-eur-a110-interior-protection-kit-pre-cut-film",
    "pageName": "alpine-eur-a110-interior-protection-kit-pre-cut-film",
-   "png": "alpine-eur-a110-interior-protection-kit-pre-cut-film.webp",
+   "png": "alpine-eur-a110-interior-protection-kit-pre-cut-film.webp?v=4",
    "model": "Alpine A110",
    "file_id": "1WSrKn3bLzHUojsMVry8sIyJDf47oJWf4",
-   "md5": "80c4f0997c3e7e316765846ca7a3a478",
+   "md5": "867f3931bff1197e207db6d10ee158e4",
    "legend": "complete",
    "ab": [
     0.0305,
     0.7294
    ],
-   "card": 1
+   "card": 1,
+   "serve_as": "alpine-eur-a110-interior-protection-kit-pre-cut-film.webp?v=4",
+   "supersedes": true
   },
   {
    "handle": "arcfox-alfa-s-2021-2027-interior-protection-kit-pre-cut-film",
@@ -274,10 +288,10 @@
   {
    "handle": "arcfox-alfa-s5-2024-2027-interior-protection-kit-pre-cut-film",
    "pageName": "arcfox-alfa-s5-2024-2027-interior-protection-kit-pre-cut-film",
-   "png": "arcfox-alfa-s5-2024-2027-interior-protection-kit-pre-cut-film.webp",
+   "png": "arcfox-alfa-s5-2024-2027-interior-protection-kit-pre-cut-film.webp?v=4",
    "model": "Arcfox Alfa S5",
    "file_id": "1p-YftewRc8Mnndql8v2z2bXWfwuj8cRB",
-   "md5": "d217f9813df19481f67fddd775c6b226",
+   "md5": "13e75d0299b26223a05e3480760f2146",
    "legend": "complete",
    "droppedDuplicate": [
     "1B5LbyJkRKuNyOY_6dLsIb6-Ukj5fvgcj"
@@ -286,15 +300,17 @@
     0.0305,
     0.6792
    ],
-   "card": 1
+   "card": 1,
+   "serve_as": "arcfox-alfa-s5-2024-2027-interior-protection-kit-pre-cut-film.webp?v=4",
+   "supersedes": true
   },
   {
    "handle": "arcfox-alfa-t-2024-interior-protection-kit-pre-cut-film",
    "pageName": "arcfox-alfa-t-2024-interior-protection-kit-pre-cut-film",
-   "png": "arcfox-alfa-t-2024-interior-protection-kit-pre-cut-film.webp",
+   "png": "arcfox-alfa-t-2024-interior-protection-kit-pre-cut-film.webp?v=4",
    "model": "Arcfox Alfa T",
    "file_id": "1vtCdSOPW9qnVnbD2yGW3Lfu8vwJqu0eZ",
-   "md5": "3913b1084b98c6b6fe8c1904838c2e54",
+   "md5": "bc5aa0235a383091f744b5a88aa2d1b4",
    "legend": "complete",
    "droppedDuplicate": [
     "1N8o_VxSzdediQ3iUEPxdPwNJ7bSniC_u"
@@ -303,7 +319,9 @@
     0.0305,
     0.6299
    ],
-   "card": 1
+   "card": 1,
+   "serve_as": "arcfox-alfa-t-2024-interior-protection-kit-pre-cut-film.webp?v=4",
+   "supersedes": true
   },
   {
    "handle": "arcfox-alfa-t1-2025-2027-interior-protection-kit-pre-cut-film",
@@ -424,10 +442,10 @@
   {
    "handle": "aston-martin-dbs-interior-protection-kit-2018-2023",
    "pageName": "aston-martin-dbs-interior-protection-kit-2018-2023",
-   "png": "aston-martin-dbs-interior-protection-kit-2018-2023.webp",
+   "png": "aston-martin-dbs-interior-protection-kit-2018-2023.webp?v=4",
    "model": "Aston Martin DBS",
    "file_id": "1V5fP_p0W70fADLNPDIQ40zZxvacKP2uz",
-   "md5": "1509ada006ebf8fccc291a6410a7d0be",
+   "md5": "f7d00f149daec625bfa0ec8051cead18",
    "legend": "complete",
    "droppedDuplicate": [
     "1Y1j2OFvOlr1nsRby-JQLDrZKMOwV1RWo",
@@ -437,7 +455,9 @@
     0.0305,
     0.6792
    ],
-   "card": 1
+   "card": 1,
+   "serve_as": "aston-martin-dbs-interior-protection-kit-2018-2023.webp?v=4",
+   "supersedes": true
   },
   {
    "handle": "aston-martin-dbx-2025-2027-interior-protection-kit-pre-cut-film",
