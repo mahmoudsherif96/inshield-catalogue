@@ -1,6 +1,6 @@
 {
  "note": "group-2 interiors: sourced by brand group (Cadillac, Volkswagen, Haval, Changan, Kia, Geely, Land Rover, BAIC, Chevrolet, Porsche, Skoda, Zeekr, Citroen, GAC, Peugeot, Toyota, Bentley, Deepal). One photo may serve several catalogue rows of the same generation; shares_cabin_with records which. Sources are Wikimedia Commons plus, where marked evidence=official-importer, the Egyptian importer gallery; every photo was inspected by eye.",
- "count": 64,
+ "count": 65,
  "entries": [
   {
    "model": "baic-bj30-2024",
@@ -810,6 +810,19 @@
    "evidence": "official-importer",
    "years_hit": [],
    "note": "New-generation Kodiaq cabin, cropped from the wide banner"
+  },
+  {
+   "model": "land-rover-range-rover-defender-2020-2024",
+   "file": "assets/img/interiors/land-rover-range-rover-defender-2020-2024.jpg",
+   "title": "2023 Land Rover Defender interior.jpg",
+   "artist": "deathpallie325",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:2023_Land_Rover_Defender_interior.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/Special:FilePath/2023%20Land%20Rover%20Defender%20interior.jpg",
+   "evidence": "commons-search",
+   "years_hit": [],
+   "note": "Defender L663 cabin"
   }
  ]
 }

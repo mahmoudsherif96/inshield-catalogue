@@ -1,7 +1,7 @@
 # Interior photo gaps
 
-Repo catalogue.json as committed has 94 of 637 models wired; after tools/merge-interiors.mjs at deploy it is 333 of 637, which is what the site serves.
-Gaps after the merge: 304. Mine (lane2-interiors): 134. byd-chery-mg lane: 83. Unassigned: 195.
+Repo catalogue.json as committed has 94 of 637 models wired; after tools/merge-interiors.mjs at deploy it is 336 of 637, which is what the site serves.
+Gaps after the merge: 301. Mine (lane2-interiors): 133. byd-chery-mg lane: 83. Unassigned: 195.
 
 ## Gaps per brand
 
@@ -18,7 +18,7 @@ Gaps after the merge: 304. Mine (lane2-interiors): 134. byd-chery-mg lane: 83. U
 | Kia | lane2-interiors | 6 | 14 |
 | BAIC | lane2-interiors | 9 | 11 |
 | Porsche | lane2-interiors | 8 | 12 |
-| Land Rover | lane2-interiors | 8 | 11 |
+| Land Rover | lane2-interiors | 7 | 11 |
 | GAC | lane2-interiors | 8 | 9 |
 | Zeekr | lane2-interiors | 6 | 8 |
 | Bentley | lane2-interiors | 6 | 7 |
@@ -255,7 +255,6 @@ Gaps after the merge: 304. Mine (lane2-interiors): 134. byd-chery-mg lane: 83. U
 | Kia | lane2-interiors | kia-sorento-prime-2018-2021 | Sorento Prime | 2018-2021 |
 | Kia | lane2-interiors | kia-sportage-2026-2027 | Sportage | 2026-2027 |
 | Kia | lane2-interiors | kia-xceed-2021-2025 | Xceed | 2021-2025 |
-| Land Rover | lane2-interiors | land-rover-range-rover-defender-2020-2024 | Range Rover Defender | 2020-2024 |
 | Land Rover | lane2-interiors | land-rover-range-rover-discovery-2019-2023-sport-2019-2023 | Range Rover Discovery 2019-2023 Sport | 2019-2023 |
 | Land Rover | lane2-interiors | land-rover-range-rover-discovery-2021-2027 | Range Rover Discovery | 2021-2027 |
 | Land Rover | lane2-interiors | land-rover-range-rover-evoque-2020-2023 | Range Rover Evoque | 2020-2023 |
