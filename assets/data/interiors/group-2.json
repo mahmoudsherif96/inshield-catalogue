@@ -1,6 +1,6 @@
 {
  "note": "group-2 interiors: sourced by brand group (Cadillac, Volkswagen, Haval, Changan, Kia, Geely, Land Rover, BAIC, Chevrolet, Porsche, Skoda, Zeekr, Citroen, GAC, Peugeot, Toyota, Bentley, Deepal). One photo may serve several catalogue rows of the same generation; shares_cabin_with records which. Sources are Wikimedia Commons plus, where marked evidence=official-importer, the Egyptian importer gallery; every photo was inspected by eye.",
- "count": 52,
+ "count": 56,
  "entries": [
   {
    "model": "baic-bj30-2024",
@@ -185,7 +185,7 @@
   {
    "model": "citroen-berlingo-2024-2025",
    "file": "assets/img/interiors/citroen-berlingo-2024-2025.jpg",
-   "title": "Citro\u00ebn BERLINGO SHINE BlueHDi XTR PACK (3DA-K9CYH01) interior.jpg",
+   "title": "Citroën BERLINGO SHINE BlueHDi XTR PACK (3DA-K9CYH01) interior.jpg",
    "artist": "Tokumeigakarinoaoshima",
    "license": "CC BY-SA 4.0",
    "license_class": "licensed",
@@ -197,7 +197,7 @@
   {
    "model": "citroen-c3-2020-2024",
    "file": "assets/img/interiors/citroen-c3-2020-2024.jpg",
-   "title": "Citro\u00ebn C3 SHINE (ABA-B6HN01) interior.jpg",
+   "title": "Citroën C3 SHINE (ABA-B6HN01) interior.jpg",
    "artist": "Tokumeigakarinoaoshima",
    "license": "CC BY-SA 4.0",
    "license_class": "licensed",
@@ -497,8 +497,8 @@
   {
    "model": "skoda-rapid-interior-protection-kit-2020",
    "file": "assets/img/interiors/skoda-rapid-interior-protection-kit-2020.jpg",
-   "title": "\u0160koda Rapid (2020 facelift, Russia) interior.png",
-   "artist": "\u0414\u043c\u0438\u0442\u0440\u0438\u0439 \u041c\u0430\u0448\u043a\u043e\u0432",
+   "title": "Škoda Rapid (2020 facelift, Russia) interior.png",
+   "artist": "Дмитрий Машков",
    "license": "CC BY 3.0",
    "license_class": "licensed",
    "source_page": "https://commons.wikimedia.org/wiki/File:%C5%A0koda_Rapid_%282020_facelift%2C_Russia%29_interior.png",
@@ -659,6 +659,54 @@
    "years_hit": [
     2025
    ]
+  },
+  {
+   "model": "cadillac-escalade-2025",
+   "file": "assets/img/interiors/cadillac-escalade-2025.jpg",
+   "title": "2025-vehicle-escalade-feature-story-vip-room-spacious-interior.jpg",
+   "artist": "Cadillac Middle East (General Motors)",
+   "license": "manufacturer marketing image, used with the client's decision to put every photo on our own background",
+   "license_class": "official",
+   "source_page": "https://www.cadillacarabia.com/ae-en/crossovers-suvs/2025-escalade",
+   "evidence": "official-importer",
+   "years_hit": [],
+   "note": "Cadillac Arabia (UAE, official) 2025 Escalade cabin, rear-seat view"
+  },
+  {
+   "model": "cadillac-escalade-esv-2025",
+   "file": "assets/img/interiors/cadillac-escalade-esv-2025.jpg",
+   "title": "2025-vehicle-escalade-feature-story-vip-room-spacious-interior.jpg",
+   "artist": "Cadillac Middle East (General Motors)",
+   "license": "manufacturer marketing image, used with the client's decision to put every photo on our own background",
+   "license_class": "official",
+   "source_page": "https://www.cadillacarabia.com/ae-en/crossovers-suvs/2025-escalade",
+   "evidence": "official-importer",
+   "years_hit": [],
+   "note": "Same 2025 Escalade cabin as the Escalade row; the ESV differs in wheelbase, not interior"
+  },
+  {
+   "model": "geely-coolray-2023-2026",
+   "file": "assets/img/interiors/geely-coolray-2023-2026.jpg",
+   "title": "Interior_Section_1.webp",
+   "artist": "Geely Egypt (GB Auto)",
+   "license": "manufacturer marketing image, used with the client's decision to put every photo on our own background",
+   "license_class": "official",
+   "source_page": "https://www.geely.com.eg/models/coolray",
+   "evidence": "official-importer",
+   "years_hit": [],
+   "note": "Geely Egypt Coolray cabin"
+  },
+  {
+   "model": "geely-coolray-2027",
+   "file": "assets/img/interiors/geely-coolray-2027.jpg",
+   "title": "Interior_Section_1.webp",
+   "artist": "Geely Egypt (GB Auto)",
+   "license": "manufacturer marketing image, used with the client's decision to put every photo on our own background",
+   "license_class": "official",
+   "source_page": "https://www.geely.com.eg/models/coolray",
+   "evidence": "official-importer",
+   "years_hit": [],
+   "note": "Same current Coolray cabin as the 2023-2026 row"
   }
  ]
 }
