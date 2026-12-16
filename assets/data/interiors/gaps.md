@@ -1,7 +1,7 @@
 # Interior photo gaps
 
-Repo catalogue.json as committed has 94 of 637 models wired; after tools/merge-interiors.mjs at deploy it is 209 of 637, which is what the site serves.
-Gaps after the merge: 428. Mine (lane2-interiors): 150. byd-chery-mg lane: 83. Unassigned: 195.
+Repo catalogue.json as committed has 94 of 637 models wired; after tools/merge-interiors.mjs at deploy it is 221 of 637, which is what the site serves.
+Gaps after the merge: 416. Mine (lane2-interiors): 146. byd-chery-mg lane: 83. Unassigned: 195.
 
 ## Gaps per brand
 
@@ -10,7 +10,7 @@ Gaps after the merge: 428. Mine (lane2-interiors): 150. byd-chery-mg lane: 83. U
 | BYD | byd-chery-mg lane | 31 | 37 |
 | Chery | byd-chery-mg lane | 28 | 38 |
 | MG | byd-chery-mg lane | 24 | 27 |
-| Cadillac | lane2-interiors | 16 | 21 |
+| Cadillac | lane2-interiors | 12 | 21 |
 | Changan | lane2-interiors | 15 | 18 |
 | Volkswagen | lane2-interiors | 13 | 22 |
 | Haval | lane2-interiors | 13 | 18 |
@@ -184,16 +184,12 @@ Gaps after the merge: 428. Mine (lane2-interiors): 150. byd-chery-mg lane: 83. U
 | Cadillac | lane2-interiors | cadillac-ct4-2020-2024 | CT4 | 2020-2026 |
 | Cadillac | lane2-interiors | cadillac-ct5-2020-2024 | CT5 | 2020-2024 |
 | Cadillac | lane2-interiors | cadillac-ct5-2022-2024 | CT5 | 2022-2024 |
-| Cadillac | lane2-interiors | cadillac-ct5-2025-2027 | CT5 | 2025-2027 |
 | Cadillac | lane2-interiors | cadillac-ct6-2023 | CT6 | 2023-2023 |
 | Cadillac | lane2-interiors | cadillac-escalade-2021-2023 | Escalade | 2021-2023 |
 | Cadillac | lane2-interiors | cadillac-escalade-2021-2024 | Escalade | 2021-2024 |
 | Cadillac | lane2-interiors | cadillac-escalade-2025 | Escalade | 2025-2025 |
 | Cadillac | lane2-interiors | cadillac-escalade-esv-2025 | Escalade ESV | 2025-2025 |
 | Cadillac | lane2-interiors | cadillac-escalade-v-2023 | Escalade-V | 2023-2023 |
-| Cadillac | lane2-interiors | cadillac-lyriq-2023-2024 | Lyriq | 2023-2024 |
-| Cadillac | lane2-interiors | cadillac-lyriq-2023-2027 | Lyriq | 2023-2027 |
-| Cadillac | lane2-interiors | cadillac-lyriq-v-2026-2027 | Lyriq-V | 2026-2027 |
 | Cadillac | lane2-interiors | cadillac-xt4-2019-2023 | XT4 | 2019-2023 |
 | Cadillac | lane2-interiors | cadillac-xt6-2020-2024 | XT6 | 2020-2024 |
 | Cadillac | lane2-interiors | cadillac-xt6-2020-2025 | XT6 | 2020-2025 |
