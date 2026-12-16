@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 167,
+ "count": 168,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -1377,6 +1377,17 @@
    "license_class": "cc",
    "source_page": "https://commons.wikimedia.org/wiki/File:BMW_G82_M4_Competition_Extended_Merino_Leather_Kyalami_Orange_Black_(14).jpg",
    "evidence": "Commons file names the G82 M4 Competition; dashboard, centre console and both front seats, BMW roundel on the wheel",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-gle-class-coupe-2015-2018",
+   "file": "assets/img/interiors/mercedes-benz-gle-class-coupe-2015-2018.jpg",
+   "title": "Mercedes-AMG GLE 43 4MATIC Coupé (C292) interior",
+   "artist": "Wikimedia Commons contributor",
+   "license": "CC BY-SA 4.0",
+   "license_class": "cc",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Mercedes-AMG_GLE43_4MATIC_Coup%C3%A9_(C292)_interior.JPG",
+   "evidence": "Commons file names the C292 GLE Coupé; cropped below the windscreen line to remove showroom bystanders, leaving dashboard, console and front seats",
    "years_hit": []
   }
  ]
