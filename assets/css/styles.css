@@ -4351,8 +4351,12 @@ body.has-pagebg { background: transparent; }
 .km-media { display: grid; gap: 12px; }
 .km-cabin { margin: 0; }
 .km-cabin img { display: block; width: 100%; height: auto; border-radius: 16px; }
+/* الصورة والرسمة تحت بعض: الصورة بحجم محترم مش مصغّرة في الركن */
+.km-media .km-cabin { order: 2; }
+.km-media .km-art { order: 1; }
 @media (min-width: 760px) {
-  .km-media { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; gap: 16px; }
+  .km-media { gap: 16px; }
+  .km-cabin img { max-height: 420px; object-fit: cover; }
 }
 @media (max-width: 759px) {
   .kit-figure { padding-bottom: 81px; }
