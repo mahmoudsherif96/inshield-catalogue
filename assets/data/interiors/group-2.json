@@ -1,6 +1,6 @@
 {
  "note": "group-2 interiors: sourced by brand group (Cadillac, Volkswagen, Haval, Changan, Kia, Geely, Land Rover, BAIC, Chevrolet, Porsche, Skoda, Zeekr, Citroen, GAC, Peugeot, Toyota, Bentley, Deepal). One photo may serve several catalogue rows of the same generation; shares_cabin_with records which. Sources are Wikimedia Commons plus, where marked evidence=official-importer, the Egyptian importer gallery; every photo was inspected by eye.",
- "count": 60,
+ "count": 63,
  "entries": [
   {
    "model": "baic-bj30-2024",
@@ -759,6 +759,45 @@
    "evidence": "commons-search",
    "years_hit": [],
    "note": "Kia Carnival KA4 cabin, second-row view"
+  },
+  {
+   "model": "haval-h6-2022-2025",
+   "file": "assets/img/interiors/haval-h6-2022-2025.jpg",
+   "title": "2024 Haval H6 HEV Interior in TSM Bandung.jpg",
+   "artist": "MoCars",
+   "license": "CC0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:2024_Haval_H6_HEV_Interior_in_TSM_Bandung.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/Special:FilePath/2024%20Haval%20H6%20HEV%20Interior%20in%20TSM%20Bandung.jpg",
+   "evidence": "commons-search",
+   "years_hit": [],
+   "note": "Haval H6 third-generation cabin, cropped to drop the showroom behind the glass"
+  },
+  {
+   "model": "haval-h6-interior-protection-kit-2021",
+   "file": "assets/img/interiors/haval-h6-interior-protection-kit-2021.jpg",
+   "title": "2024 Haval H6 HEV Interior in TSM Bandung.jpg",
+   "artist": "MoCars",
+   "license": "CC0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:2024_Haval_H6_HEV_Interior_in_TSM_Bandung.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/Special:FilePath/2024%20Haval%20H6%20HEV%20Interior%20in%20TSM%20Bandung.jpg",
+   "evidence": "commons-search",
+   "years_hit": [],
+   "note": "Same third-generation H6 cabin as the 2022-2025 row"
+  },
+  {
+   "model": "porsche-macan-2021-2026",
+   "file": "assets/img/interiors/porsche-macan-2021-2026.jpg",
+   "title": "Porsche Macan S (3BA-J1K30) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Porsche_Macan_S_(3BA-J1K30)_interior.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Porsche%20Macan%20S%20(3BA-J1K30)%20interior.jpg",
+   "evidence": "commons-search",
+   "years_hit": [],
+   "note": "Macan facelift (type J1K30) cabin, cropped to drop the showroom behind the glass"
   }
  ]
 }

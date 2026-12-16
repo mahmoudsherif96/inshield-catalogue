@@ -1,7 +1,7 @@
 # Interior photo gaps
 
-Repo catalogue.json as committed has 94 of 637 models wired; after tools/merge-interiors.mjs at deploy it is 326 of 637, which is what the site serves.
-Gaps after the merge: 311. Mine (lane2-interiors): 138. byd-chery-mg lane: 83. Unassigned: 195.
+Repo catalogue.json as committed has 94 of 637 models wired; after tools/merge-interiors.mjs at deploy it is 331 of 637, which is what the site serves.
+Gaps after the merge: 306. Mine (lane2-interiors): 135. byd-chery-mg lane: 83. Unassigned: 195.
 
 ## Gaps per brand
 
@@ -13,11 +13,11 @@ Gaps after the merge: 311. Mine (lane2-interiors): 138. byd-chery-mg lane: 83. U
 | Cadillac | lane2-interiors | 10 | 21 |
 | Changan | lane2-interiors | 15 | 18 |
 | Volkswagen | lane2-interiors | 12 | 22 |
-| Haval | lane2-interiors | 13 | 18 |
+| Haval | lane2-interiors | 11 | 18 |
 | Geely | lane2-interiors | 8 | 12 |
 | Kia | lane2-interiors | 6 | 14 |
 | BAIC | lane2-interiors | 9 | 11 |
-| Porsche | lane2-interiors | 9 | 12 |
+| Porsche | lane2-interiors | 8 | 12 |
 | Land Rover | lane2-interiors | 8 | 11 |
 | GAC | lane2-interiors | 8 | 9 |
 | Zeekr | lane2-interiors | 6 | 8 |
@@ -243,8 +243,6 @@ Gaps after the merge: 311. Mine (lane2-interiors): 138. byd-chery-mg lane: 83. U
 | Haval | lane2-interiors | haval-f7-interior-protection-kit-2024 | F7 | 2024-2024 |
 | Haval | lane2-interiors | haval-h3-2024 | H3 | 2024-2024 |
 | Haval | lane2-interiors | haval-h5-interior-protection-kit-2020 | H5 | 2020-2020 |
-| Haval | lane2-interiors | haval-h6-2022-2025 | H6 | 2022-2025 |
-| Haval | lane2-interiors | haval-h6-interior-protection-kit-2021 | H6 | 2021-2021 |
 | Haval | lane2-interiors | haval-h9-interior-protection-kit-2021-2024 | H9 | 2021-2024 |
 | Haval | lane2-interiors | haval-h9-interior-protection-kit-2024 | H9 | 2024-2024 |
 | Haval | lane2-interiors | haval-m6-interior-protection-kit-2023 | M6 | 2023-2023 |
@@ -275,7 +273,6 @@ Gaps after the merge: 311. Mine (lane2-interiors): 138. byd-chery-mg lane: 83. U
 | Porsche | lane2-interiors | porsche-cayenne-2024-2025 | Cayenne | 2024-2025 |
 | Porsche | lane2-interiors | porsche-cayenne-type1-protection-kit-2018 | Cayenne Type 1 | 2018-2018 |
 | Porsche | lane2-interiors | porsche-cayenne-type2-protection-kit-2018 | Cayenne Type 2 | 2018-2018 |
-| Porsche | lane2-interiors | porsche-macan-2021-2026 | Macan | 2021-2026 |
 | Porsche | lane2-interiors | porsche-panamera-protection-kit-2018-2023 | Panamera | 2018-2023 |
 | Porsche | lane2-interiors | porsche-panamera-type-1-protection-kit-2017-2023 | Panamera Type 1 | 2017-2023 |
 | Porsche | lane2-interiors | porsche-panamera-type-2-protection-kit-2017-2023 | Panamera Type 2 | 2017-2023 |
