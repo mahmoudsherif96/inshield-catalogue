@@ -1,6 +1,6 @@
 {
  "note": "group-2 interiors: sourced by brand group (Cadillac, Volkswagen, Haval, Changan, Kia, Geely, Land Rover, BAIC, Chevrolet, Porsche, Skoda, Zeekr, Citroen, GAC, Peugeot, Toyota, Bentley, Deepal). One photo may serve several catalogue rows of the same generation; shares_cabin_with records which. Sources are Wikimedia Commons plus, where marked evidence=official-importer, the Egyptian importer gallery; every photo was inspected by eye.",
- "count": 85,
+ "count": 94,
  "entries": [
   {
    "model": "baic-bj30-2024",
@@ -1065,6 +1065,114 @@
    "evidence": "official-importer",
    "years_hit": [],
    "note": "Sibra Changan Eado Plus cabin, moved to the Eado Plus row"
+  },
+  {
+   "model": "cadillac-xt6-2020-2024",
+   "file": "assets/img/interiors/cadillac-xt6-2020-2024.jpg",
+   "title": "cadillac-xt6.jpg",
+   "artist": "Autohome (汽车之家) user/press gallery",
+   "license": "gallery image, used with the client's decision to put every photo on our own background",
+   "license_class": "editorial",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-5102-x-10-x/0.html",
+   "evidence": "gallery-site",
+   "years_hit": [],
+   "note": "凯迪拉克XT6 (Cadillac XT6) interior gallery, page year 2025款"
+  },
+  {
+   "model": "cadillac-xt6-2020-2025",
+   "file": "assets/img/interiors/cadillac-xt6-2020-2025.jpg",
+   "title": "cadillac-xt6.jpg",
+   "artist": "Autohome (汽车之家) user/press gallery",
+   "license": "gallery image, used with the client's decision to put every photo on our own background",
+   "license_class": "editorial",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-5102-x-10-x/0.html",
+   "evidence": "gallery-site",
+   "years_hit": [],
+   "note": "Same XT6 cabin as the 2020-2024 row"
+  },
+  {
+   "model": "cadillac-ct5-2020-2024",
+   "file": "assets/img/interiors/cadillac-ct5-2020-2024.jpg",
+   "title": "cadillac-ct5.jpg",
+   "artist": "Autohome (汽车之家) user/press gallery",
+   "license": "gallery image, used with the client's decision to put every photo on our own background",
+   "license_class": "editorial",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-5349-x-10-x/0.html",
+   "evidence": "gallery-site",
+   "years_hit": [],
+   "note": "凯迪拉克CT5 (Cadillac CT5) interior gallery"
+  },
+  {
+   "model": "cadillac-ct5-2022-2024",
+   "file": "assets/img/interiors/cadillac-ct5-2022-2024.jpg",
+   "title": "cadillac-ct5.jpg",
+   "artist": "Autohome (汽车之家) user/press gallery",
+   "license": "gallery image, used with the client's decision to put every photo on our own background",
+   "license_class": "editorial",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-5349-x-10-x/0.html",
+   "evidence": "gallery-site",
+   "years_hit": [],
+   "note": "Same CT5 cabin as the 2020-2024 row"
+  },
+  {
+   "model": "haval-f7-interior-protection-kit-2019-2021",
+   "file": "assets/img/interiors/haval-f7-interior-protection-kit-2019-2021.jpg",
+   "title": "haval-f7.jpg",
+   "artist": "Autohome (汽车之家) user/press gallery",
+   "license": "gallery image, used with the client's decision to put every photo on our own background",
+   "license_class": "editorial",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-4898-x-10-x/0.html",
+   "evidence": "gallery-site",
+   "years_hit": [],
+   "note": "哈弗F7 (Haval F7) interior gallery, page year 2021款"
+  },
+  {
+   "model": "baic-bj40-2024",
+   "file": "assets/img/interiors/baic-bj40-2024.jpg",
+   "title": "baic-bj40.jpg",
+   "artist": "Autohome (汽车之家) user/press gallery",
+   "license": "gallery image, used with the client's decision to put every photo on our own background",
+   "license_class": "editorial",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-623-x-10-x/0.html",
+   "evidence": "gallery-site",
+   "years_hit": [],
+   "note": "北京越野BJ40 (BAIC BJ40) interior gallery, page year 2026款"
+  },
+  {
+   "model": "baic-beijing-bj40-2024",
+   "file": "assets/img/interiors/baic-beijing-bj40-2024.jpg",
+   "title": "baic-bj40.jpg",
+   "artist": "Autohome (汽车之家) user/press gallery",
+   "license": "gallery image, used with the client's decision to put every photo on our own background",
+   "license_class": "editorial",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-623-x-10-x/0.html",
+   "evidence": "gallery-site",
+   "years_hit": [],
+   "note": "Same BJ40 cabin as the BJ40 row"
+  },
+  {
+   "model": "zeekr-x-2023-2027",
+   "file": "assets/img/interiors/zeekr-x-2023-2027.jpg",
+   "title": "zeekr-x.jpg",
+   "artist": "Autohome (汽车之家) user/press gallery",
+   "license": "gallery image, used with the client's decision to put every photo on our own background",
+   "license_class": "editorial",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-7028-x-10-x/0.html",
+   "evidence": "gallery-site",
+   "years_hit": [],
+   "note": "极氪X (Zeekr X) interior gallery"
+  },
+  {
+   "model": "volkswagen-teramont-atlas-2018-2023",
+   "file": "assets/img/interiors/volkswagen-teramont-atlas-2018-2023.jpg",
+   "title": "vw-teramont.jpg",
+   "artist": "Autohome (汽车之家) user/press gallery",
+   "license": "gallery image, used with the client's decision to put every photo on our own background",
+   "license_class": "editorial",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-4232-x-10-x/0.html",
+   "evidence": "gallery-site",
+   "years_hit": [],
+   "note": "途昂 (VW Teramont) interior gallery"
   }
  ]
 }
