@@ -4351,13 +4351,25 @@ body.has-pagebg { background: transparent; }
 .km-media { display: grid; gap: 12px; }
 .km-cabin { margin: 0; }
 .km-cabin img { display: block; width: 100%; height: auto; border-radius: 16px; }
-/* الصورة والرسمة تحت بعض: الصورة بحجم محترم مش مصغّرة في الركن */
-.km-media .km-cabin { order: 2; }
-.km-media .km-art { order: 1; }
-@media (min-width: 760px) {
-  .km-media { gap: 16px; }
-  .km-cabin img { max-height: 420px; object-fit: cover; }
+/* كارت الصالون: نفس عرض كارت الرسمة، نفس البلاطة ونفس الدوران */
+.km-cabin-card {
+  margin: 16px 0 0;
+  background: #2c3036;
+  border-radius: 20px;
+  padding: 10px;
 }
+.km-cabin-card img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.km-cabin-card figcaption {
+  margin-top: 8px;
+  font-size: var(--t2);
+  font-weight: 700;
+  color: #d6e2da;
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.km-cabin-card .km-cabin-m { font-weight: 400; opacity: .8; }
 @media (max-width: 759px) {
   .kit-figure { padding-bottom: 81px; }
 }

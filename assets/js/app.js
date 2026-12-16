@@ -3443,18 +3443,14 @@
       '<div class="kit-layout">' +
 
       '<div class="kit-media">' +
-      '<div class="km-main' + (drawOff ? ' is-nodraw' : '') + '" id="kmMain">' +
-      (modelPhoto(m) ? '<div class="km-media"><div class="km-art">' + art + '</div>' +
-        '<figure class="km-cabin"><img src="' + esc(modelPhoto(m)) + '" alt="' + esc((b.ar + ' ' + m.name).trim()) + '" loading="lazy" decoding="async"></figure></div>' : art) +
-      '</div>' +
+      '<div class="km-main' + (drawOff ? ' is-nodraw' : '') + '" id="kmMain">' + art + '</div>' +
+      /* كارت الصالون تحت الرسمة بنفس العرض ونفس البلاطة، ومش بيظهر لو مفيش صورة */
+      (modelPhoto(m) ? '<figure class="km-cabin-card">' +
+        '<img src="' + esc(modelPhoto(m)) + '" alt="' + esc((b.ar + ' ' + m.name).trim()) + '" loading="lazy" decoding="async">' +
+        '<figcaption>' + bi('\u0627\u0644\u0635\u0627\u0644\u0648\u0646', 'The cabin') +
+        ' <span class="km-cabin-m" dir="ltr">' + esc(latLine(b, m)) + '</span></figcaption></figure>' : '') +
       ((page && page.png) ? '' : '<p class="km-note">' + (stagePins ? bi('\u0645\u0646 \u0641\u064a\u0644\u0645 \u0625\u0646 \u0634\u064a\u0644\u062f \u00b7 \u0627\u0644\u0631\u0633\u0645 \u0642\u064a\u062f \u0627\u0644\u062a\u062c\u0647\u064a\u0632', 'From the InShield film \u00b7 drawing in preparation') : bi('\u0627\u0644\u0631\u0633\u0645 \u0642\u064a\u062f \u0627\u0644\u062a\u062c\u0647\u064a\u0632', 'Drawing in preparation')) + '</p>') +
-      (photo ? '<div class="km-thumbs" id="kmThumbs">' +
-        '<button type="button" class="km-thumb" data-view="photo" aria-label="' + esc('\u0635\u0648\u0631\u0629 \u0627\u0644\u0627\u0646\u062a\u0631\u064a\u0648\u0631') + '">' +
-        '<img src="' + esc(photo) + '" alt=""></button>' +
-        (drawOff ? '' :
-          '<button type="button" class="km-thumb is-on" data-view="art" aria-label="' + esc('\u0631\u0633\u0645 \u0627\u0644\u0643\u064a\u062a') + '">' +
-          '<span class="km-thumb-art">' + art + '</span></button>') +
-        '</div>' : '') + '</div>' +
+      '</div>' +
 
       '<div class="kit-info">' +
       '<h1 class="ki-name">' + (LANG === 'en'
