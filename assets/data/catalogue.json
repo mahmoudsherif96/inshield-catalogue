@@ -1,6 +1,6 @@
 {
- "version": 5,
- "updated": "2026-12-15",
+ "version": 6,
+ "updated": "2026-12-16",
  "source": {
   "file": "inshield-site-export-2026-12-15-678075ff.json",
   "generated_from": "inshield-eg-catalogue-2026-12-15.csv (Sphinx365 Egypt)",
@@ -8034,7 +8034,7 @@
          "canonical": "LED Reading"
         },
         {
-         "n": "10-16",
+         "n": "10-19",
          "en": "Door Trim",
          "ar": "الأبواب",
          "canonical": "Door Trim"
@@ -8074,7 +8074,7 @@
        "canonical": "LED Reading"
       },
       {
-       "n": "10-16",
+       "n": "10-19",
        "en": "Door Trim",
        "ar": "الأبواب",
        "canonical": "Door Trim"
@@ -10604,7 +10604,34 @@
        "yt": 2027,
        "draw": [],
        "conf": [],
-       "handle": "chery-arrizo-5-interior-protection-kit-2023-2027"
+       "handle": "chery-arrizo-5-interior-protection-kit-2023-2027",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3-4",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "5-6",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "7",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        }
+       ]
       }
      ],
      "interior": "assets/img/interiors/chery-arrizo-5-2023-2027.jpg"
@@ -12345,7 +12372,7 @@
         {
          "n": "2",
          "en": "Dashboard",
-         "ar": "العدادت"
+         "ar": "العدادات"
         },
         {
          "n": "3",
@@ -12740,8 +12767,13 @@
         },
         {
          "n": "2",
-         "en": "",
+         "en": "Center Console",
          "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "3-4",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
         },
         {
          "n": "5",
@@ -13145,7 +13177,7 @@
         {
          "n": "2",
          "en": "Dashboard",
-         "ar": "العدادت"
+         "ar": "العدادات"
         },
         {
          "n": "3",
@@ -16390,7 +16422,7 @@
         },
         {
          "n": "3",
-         "en": "Dashboard",
+         "en": "AC Control",
          "ar": "كنترول المكيف"
         },
         {
@@ -27681,7 +27713,7 @@
          "ar": "تريم الطارة"
         },
         {
-         "n": "7-8",
+         "n": "7-9",
          "en": "Door Trim",
          "ar": "الأبواب"
         }
@@ -46648,13 +46680,13 @@
          "ar": "الشاشة الرئيسية"
         },
         {
-         "n": "3",
+         "n": "2",
          "en": "AC Control",
          "ar": ""
         },
         {
          "n": "3",
-         "en": "LED Reading",
+         "en": "Reading Light",
          "ar": ""
         },
         {
@@ -47719,21 +47751,6 @@
          "n": "14-17",
          "en": "Door Trim",
          "ar": "الأبواب"
-        },
-        {
-         "n": "1",
-         "en": "to",
-         "ar": ""
-        },
-        {
-         "n": "12",
-         "en": "Full Kit from",
-         "ar": ""
-        },
-        {
-         "n": "1",
-         "en": "to",
-         "ar": ""
         }
        ],
        "piecesFrom": "lane-acura-to-bestune.legends.json"
@@ -47771,68 +47788,53 @@
         },
         {
          "n": "2",
-         "en": "Dashboard",
-         "ar": "التابلوه"
+         "en": "Dashboard Screen",
+         "ar": "العدادات"
         },
         {
-         "n": "3",
+         "n": "3-4",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "5",
          "en": "AC Control",
-         "ar": ""
-        },
-        {
-         "n": "4-5",
-         "en": "Centre console",
-         "ar": "الكونسول"
+         "ar": "كنترول المكيف"
         },
         {
          "n": "6-9",
-         "en": "Dash Trim",
-         "ar": ""
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
         },
         {
          "n": "10-11",
          "en": "Rear Screen",
-         "ar": ""
+         "ar": "الشاشة الخلفية"
         },
         {
          "n": "12-13",
          "en": "Front Seats Trim",
-         "ar": ""
+         "ar": "المقاعد"
         },
         {
          "n": "14-15",
          "en": "Rear Console",
-         "ar": "الكونسول"
+         "ar": "الكونسول الخلفي"
         },
         {
          "n": "16",
-         "en": "Steering Wheel",
-         "ar": "عجلة القيادة"
+         "en": "Steering Wheel Trim",
+         "ar": "الطارة"
         },
         {
          "n": "17",
          "en": "Reading LED",
-         "ar": ""
+         "ar": "إضاءة الصالون"
         },
         {
          "n": "18-21",
          "en": "Door Trim",
          "ar": "الأبواب"
-        },
-        {
-         "n": "1",
-         "en": "to",
-         "ar": ""
-        },
-        {
-         "n": "15",
-         "en": "Full Kit from",
-         "ar": ""
-        },
-        {
-         "n": "1",
-         "en": "to",
-         "ar": ""
         }
        ],
        "piecesFrom": "lane-acura-to-bestune.legends.json"
@@ -50172,21 +50174,6 @@
          "n": "12-15",
          "en": "Door Trim",
          "ar": "الأبواب"
-        },
-        {
-         "n": "1",
-         "en": "to",
-         "ar": ""
-        },
-        {
-         "n": "9",
-         "en": "Full Kit from",
-         "ar": ""
-        },
-        {
-         "n": "1",
-         "en": "to",
-         "ar": ""
         }
        ],
        "piecesFrom": "lane-acura-to-bestune.legends.json"
