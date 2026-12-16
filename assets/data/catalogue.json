@@ -7010,7 +7010,8 @@
      ],
      "trims": [],
      "handle": "audi-rs5-sportback-2025-interior-protection-kit-pre-cut-film",
-     "status": "has_diagram",
+     "status": "no_diagram",
+     "pageDroppedNote": "Drawing audit: the sheet on this page is titled 'Audi RS6 - Interior Protection Kit', not RS5 Sportback. Drawing removed until the correct RS5 sheet is loaded.",
      "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/AudiRS62021-2024WMAP02.jpg?v=1765645066",
      "gap": "",
      "kitRows": [
@@ -15732,7 +15733,8 @@
      ],
      "trims": [],
      "handle": "citroen-c4-new-protection-kit-2022-2027",
-     "status": "has_diagram",
+     "status": "no_diagram",
+     "pageDroppedNote": "Drawing audit: the sheet on this page is titled 'Citroen C4 - Interior Protection Kit' but the page sells the Grand C4. Drawing removed until the correct Grand C4 sheet is loaded.",
      "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/CitroenC42224WMap02_99d3ece9-bd63-49f4-bac9-41dbda6b48e0.jpg?v=1736534833",
      "gap": "",
      "kitRows": [
