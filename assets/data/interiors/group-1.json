@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 168,
+ "count": 170,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -1388,6 +1388,28 @@
    "license_class": "cc",
    "source_page": "https://commons.wikimedia.org/wiki/File:Mercedes-AMG_GLE43_4MATIC_Coup%C3%A9_(C292)_interior.JPG",
    "evidence": "Commons file names the C292 GLE Coupé; cropped below the windscreen line to remove showroom bystanders, leaving dashboard, console and front seats",
+   "years_hit": []
+  },
+  {
+   "model": "bmw-ix1-2023-2027",
+   "file": "assets/img/interiors/bmw-ix1-2023-2027.jpg",
+   "title": "BMW U11 iX1 xDrive30 M Sport interior",
+   "artist": "Wikimedia Commons contributor",
+   "license": "CC BY-SA 4.0",
+   "license_class": "cc",
+   "source_page": "https://commons.wikimedia.org/wiki/File:BMW_U11_BEV_iX1_xDrive30_M_Sport_Sensatec_Mocha_(4).jpg",
+   "evidence": "Commons file names the U11 iX1 xDrive30; dashboard, console and both front seats, BMW roundel on the wheel",
+   "years_hit": []
+  },
+  {
+   "model": "bmw-2-series-2019-2023",
+   "file": "assets/img/interiors/bmw-2-series-2019-2023.jpg",
+   "title": "BMW F44 220i Gran Coupé M Sport interior",
+   "artist": "Wikimedia Commons contributor",
+   "license": "CC BY-SA 4.0",
+   "license_class": "cc",
+   "source_page": "https://commons.wikimedia.org/wiki/File:BMW_F44_220i_Gran_Coup%C3%A9_M_Sport_Dakota_Leather_Mocha_(8).jpg",
+   "evidence": "Commons file names the F44 2 Series Gran Coupé; dashboard, console and front seats, BMW roundel on the wheel",
    "years_hit": []
   }
  ]
