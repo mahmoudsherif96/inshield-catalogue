@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 36,
+ "count": 38,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -103,6 +103,17 @@
    ]
   },
   {
+   "model": "bmw-7-series-2023-2025",
+   "file": "assets/img/interiors/bmw-7-series-2023-2025.jpg",
+   "title": "BMW G70's front Interior.jpg",
+   "artist": "RpM Tartar",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ABMW_G70%27s_front_Interior.jpg",
+   "evidence": "Commons file names the generation code (G70)",
+   "years_hit": []
+  },
+  {
    "model": "bmw-i5-2024-2027",
    "file": "assets/img/interiors/bmw-i5-2024-2027.jpg",
    "title": "PIMS 2024 - BMW i5 M60 Touring interior.jpg",
@@ -127,6 +138,17 @@
    "years_hit": [
     2022
    ]
+  },
+  {
+   "model": "bmw-x1-2023-2027",
+   "file": "assets/img/interiors/bmw-x1-2023-2027.jpg",
+   "title": "BMW X1 U11 Interior1.jpg",
+   "artist": "Pixelatedfacealex",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ABMW_X1_U11_Interior1.jpg",
+   "evidence": "Commons file names the generation code (U11)",
+   "years_hit": []
   },
   {
    "model": "bmw-x2-2018-2023",
