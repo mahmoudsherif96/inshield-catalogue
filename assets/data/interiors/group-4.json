@@ -1,6 +1,6 @@
 {
  "note": "group 4 (cabin-batch-2): MG rows first; Soueast S06/S07 frames held back pending a photographic (non-studio) frame",
- "count": 12,
+ "count": 16,
  "entries": [
   {
    "model": "mg-rx9-2023-2027",
@@ -132,6 +132,50 @@
    "license_class": "unclear",
    "source_page": "https://car.autohome.com.cn/pic/series/6950-10.html",
    "evidence": "autohome 中控方向盘 gallery for 理想L6; Li Auto badge on the wheel, centre screen and dash in frame, beige cabin; top edge cropped to remove a bystander outside the glass",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-s-class-580-2023-2026",
+   "file": "assets/img/interiors/mercedes-benz-s-class-580-2023-2026.jpg",
+   "title": "Mercedes-Benz S-Class 580 cabin (autohome interior gallery, series 59)",
+   "artist": "autohome (汽车之家) gallery",
+   "license": "",
+   "license_class": "unclear",
+   "source_page": "https://car.autohome.com.cn/pic/series/59-10.html",
+   "evidence": "autohome 中控方向盘 gallery for 奔驰S级 (W223); Mercedes star on the wheel, twin screens, console and both front seats in frame, tan leather, no people",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-s-class-2021-2026",
+   "file": "assets/img/interiors/mercedes-benz-s-class-2021-2026.jpg",
+   "title": "Mercedes-Benz S-Class cabin, dashboard view (autohome interior gallery, series 59)",
+   "artist": "autohome (汽车之家) gallery",
+   "license": "",
+   "license_class": "unclear",
+   "source_page": "https://car.autohome.com.cn/pic/series/59-10.html",
+   "evidence": "autohome 中控方向盘 gallery for 奔驰S级 (W223), a different frame from the same gallery than the 580 row; Mercedes star on the wheel, twin screens and console, tan leather, no people",
+   "years_hit": []
+  },
+  {
+   "model": "changan-uni-v-2022-2026",
+   "file": "assets/img/interiors/changan-uni-v-2022-2026.jpg",
+   "title": "Changan UNI-V cabin, full interior (autohome interior gallery, series 6335)",
+   "artist": "autohome (汽车之家) gallery",
+   "license": "",
+   "license_class": "unclear",
+   "source_page": "https://car.autohome.com.cn/pic/series/6335-10.html",
+   "evidence": "autohome 中控方向盘 gallery for 长安UNI-V; Changan V badge on the wheel, both screens, console and front seats in frame, no people",
+   "years_hit": []
+  },
+  {
+   "model": "changan-uni-v-2022-2026-pre-cut-film",
+   "file": "assets/img/interiors/changan-uni-v-2022-2026-pre-cut-film.jpg",
+   "title": "Changan UNI-V cabin, driver-side view (autohome interior gallery, series 6335)",
+   "artist": "autohome (汽车之家) gallery",
+   "license": "",
+   "license_class": "unclear",
+   "source_page": "https://car.autohome.com.cn/pic/series/6335-10.html",
+   "evidence": "autohome 中控方向盘 gallery for 长安UNI-V, a different frame from the same gallery than the other UNI-V rows; Changan V badge on the wheel, both screens and console in frame, no people",
    "years_hit": []
   }
  ]
