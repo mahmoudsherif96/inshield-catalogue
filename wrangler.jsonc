@@ -1,1 +1,8 @@
-
+{
+  "name": "inshield-catalogue",
+  "compatibility_date": "2026-12-16",
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist"
+  }
+}
