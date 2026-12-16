@@ -1,6 +1,6 @@
 {
  "note": "Nine accepted cabins placed after main inspected each at full size against the glass bar: three from cabin lane A (re-sent as 1200x800 house cards after the plain-photo hold), three from cabin lane B, the BJ30 pair (the second row replaces a CG render), and the Cadillac CT5 replacement whose bytes change without changing the row's path, so its ledger entry carries serve_as with a cache-busting query. Ledger titles and notes are main's -final wording.",
- "count": 16,
+ "count": 17,
  "entries": [
   {
    "model": "porsche-cayenne-2019-2023",
@@ -298,6 +298,24 @@
    "note": "LEFT-HAND DRIVE. The frame is the 2019 facelift cabin, and the row opens at 2018, which is the pre-facelift dash, so this frame covers 2019 onward. Through the windscreen: a dry hillside and mountains under a plain sky, nothing else. Editorial photograph from an Autoweek gallery.",
    "md5": "a1fd0f40eb59a5092cdfb9ed783d5220",
    "bytes": 230340,
+   "date": "2026-12-16"
+  },
+  {
+   "model": "peugeot-peugeot-2008-2021-2026-interior-protection-kit-pre-cut-film-2008-2026",
+   "file": "assets/img/interiors/peugeot-peugeot-2008-2021-2026-interior-protection-kit-pre-cut-film-2008-2026.jpg",
+   "title": "Peugeot 2008 (second generation, P24) cabin with the 3D i-Cockpit, studio press photo published by L'Argus",
+   "artist": "Peugeot (image published by L'Argus)",
+   "license": "Peugeot press image, published by L'Argus; editorial use with attribution, not licensed for redistribution",
+   "license_class": "editorial",
+   "source_page": "https://www.largus.fr/actualite-automobile/peugeot-2008-2-2020-notre-avis-a-bord-du-nouveau-2008-9842394-miniphotos.html",
+   "source_url": "https://images.largus.fr/images/images/peugeot-2008-2-2020-19.jpg",
+   "evidence": "editorial-gallery",
+   "years_hit": [
+    2020
+   ],
+   "note": "LEFT-HAND DRIVE. Studio frame of the second-generation 2008 cabin, the car launched in 2020 that covers the row's 2021-2026 span: 3D i-Cockpit digital cluster above the small wheel, the freestanding centre touchscreen, the piano-black console with the toggle switches and the automatic selector, and the carbon-look dash insert. Plain white studio behind the glass, no scenery, no people, no other cars, no printed material beyond the car's own screen UI and the PEUGEOT badge on the wheel. Cropped for delivery: the top 96 pixels were removed to take the rear-view mirror out of the frame, because the mirror held the photographer's hand and a studio light stand, and the remainder was then cropped to 1.5:1, giving 1135x757 before the inset. The Chinese-market route was closed first on the frames and only then on the market: Autohome's Dongfeng 2008 series 3234 has 1000 frames across three spec ids and the only wide cabin shots are dealer-yard pictures with white vans and containers behind the glass and airbag warning stickers on both sun visors, so there was no clean frame to compare against the European cabin at all. Delivered file is the house card: 1200x800 canvas of #2C2F36, photograph inset at 984x656 at +108+72, InShield lockup bottom right. The 1135x757 remainder is above the 984x656 inset floor, so nothing was upscaled.",
+   "md5": "3f82761537c8b39fab019e1780c05d54",
+   "bytes": 219676,
    "date": "2026-12-16"
   }
  ],
