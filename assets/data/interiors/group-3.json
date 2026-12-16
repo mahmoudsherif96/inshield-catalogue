@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 72,
+ "count": 76,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -246,6 +246,18 @@
    "note": ""
   },
   {
+   "model": "hyundai-santa-fe-2024-2025",
+   "file": "assets/img/interiors/hyundai-santa-fe-2024-2025.jpg",
+   "title": "Interior of Hyundai Santa Fe MX5.jpg",
+   "artist": "AutobildEs",
+   "license": "CC BY 3.0",
+   "license_class": "free-license",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Interior_of_Hyundai_Santa_Fe_MX5.jpg",
+   "evidence": "commons-file-search",
+   "years_hit": [],
+   "note": "MX5 generation"
+  },
+  {
    "model": "hyundai-staria-2021",
    "file": "assets/img/interiors/hyundai-staria-2021.jpg",
    "title": "Hyundai Staria US4 2.2 CRDi Premium+ HTRAC - front cabin",
@@ -365,6 +377,30 @@
    "evidence": "manufacturer-site",
    "years_hit": [],
    "note": "manufacturer render, not a photograph"
+  },
+  {
+   "model": "kia-sorento-prime-2018-2021",
+   "file": "assets/img/interiors/kia-sorento-prime-2018-2021.jpg",
+   "title": "Kia Sorento (UM) interior.jpg",
+   "artist": "MichalPL",
+   "license": "CC BY-SA 4.0",
+   "license_class": "free-license",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Kia_Sorento_(UM)_interior.jpg",
+   "evidence": "commons-file-search",
+   "years_hit": [],
+   "note": "UM generation"
+  },
+  {
+   "model": "kia-sportage-2026-2027",
+   "file": "assets/img/interiors/kia-sportage-2026-2027.jpg",
+   "title": "Kia Sportage Noblesse NQ5 PE Black (5).jpg",
+   "artist": "Damian B Oh",
+   "license": "CC BY-SA 4.0",
+   "license_class": "free-license",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Kia_Sportage_Noblesse_NQ5_PE_Black_(5).jpg",
+   "evidence": "commons-file-search",
+   "years_hit": [],
+   "note": "NQ5 facelift (PE)"
   },
   {
    "model": "lexus-es-2019-2024",
@@ -781,6 +817,18 @@
    "source_page": "https://commons.wikimedia.org/wiki/File%3ATesla_Model_S_Interior.jpg",
    "evidence": "commons-category-title",
    "years_hit": []
+  },
+  {
+   "model": "toyota-corolla-2023-2027",
+   "file": "assets/img/interiors/toyota-corolla-2023-2027.jpg",
+   "title": "Toyota Corolla 2026 interior.jpg",
+   "artist": "Nissangeniss",
+   "license": "CC BY-SA 4.0",
+   "license_class": "free-license",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Toyota_Corolla_2026_interior.jpg",
+   "evidence": "commons-file-search",
+   "years_hit": [],
+   "note": "E210 generation"
   },
   {
    "model": "volvo-ex30-2025-2027",
