@@ -1,19 +1,5 @@
 {
   "version": 1,
-  "updated": "2026-12-16T14:59:55.432Z",
-  "models": [
-    {
-      "id": "mmxq9bdiy",
-      "handle": "bmw-zz-panel-proof-2026-2027-interior-protection-kit",
-      "brandId": "bmw",
-      "brandName": "BMW",
-      "brandAr": "بي إم دبليو",
-      "name": "ZZ Panel Proof",
-      "ar": "طقم إثبات اللوحة",
-      "yearFrom": 2026,
-      "yearTo": 2027,
-      "file": "admin-mxq9bd3m-lw25a.png",
-      "createdAt": "2026-12-16T14:59:55.066Z"
-    }
-  ]
+  "updated": "2026-12-16T15:00:54.328Z",
+  "models": []
 }
