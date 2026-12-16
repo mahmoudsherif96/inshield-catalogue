@@ -1,6 +1,6 @@
 {
  "note": "group-2 interiors: sourced by brand group (Cadillac, Volkswagen, Haval, Changan, Kia, Geely, Land Rover, BAIC, Chevrolet, Porsche, Skoda, Zeekr, Citroen, GAC, Peugeot, Toyota, Bentley, Deepal). One photo may serve several catalogue rows of the same generation; shares_cabin_with records which. Sources are Wikimedia Commons plus, where marked evidence=official-importer, the Egyptian importer gallery; every photo was inspected by eye.",
- "count": 53,
+ "count": 49,
  "entries": [
   {
    "model": "baic-beijing-bj60-2022-2027",
@@ -559,20 +559,6 @@
    "years_hit": []
   },
   {
-   "model": "volkswagen-polo-2018",
-   "file": "assets/img/interiors/volkswagen-polo-2018.jpg",
-   "title": "2018 Volkswagen Polo SE TSi BlueMotion 1.0 Interior.jpg",
-   "artist": "Vauxford",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:2018_Volkswagen_Polo_SE_TSi_BlueMotion_1.0_Interior.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/2018_Volkswagen_Polo_SE_TSi_BlueMotion_1.0_Interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": [
-    2018
-   ]
-  },
-  {
    "model": "volkswagen-polo-type2-2020",
    "file": "assets/img/interiors/volkswagen-polo-type2-2020.jpg",
    "title": "Volkswagen Polo TSI Highline (ABA-AWCHZ) interior.jpg",
@@ -589,20 +575,6 @@
    "note": "both rows are the Polo VI cabin"
   },
   {
-   "model": "volkswagen-t-roc-interior-protection-kit-2018-2024",
-   "file": "assets/img/interiors/volkswagen-t-roc-interior-protection-kit-2018-2024.jpg",
-   "title": "2018 Volkswagen T-Roc Interior.jpg",
-   "artist": "Vauxford",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:2018_Volkswagen_T-Roc_Interior.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/2/25/2018_Volkswagen_T-Roc_Interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": [
-    2018
-   ]
-  },
-  {
    "model": "volkswagen-tayron-interior-protection-kit-2025-2027",
    "file": "assets/img/interiors/volkswagen-tayron-interior-protection-kit-2025-2027.jpg",
    "title": "Volkswagen Tayron II Rutesheimer Autoschau 2025 DSC 9189.jpg",
@@ -615,20 +587,6 @@
    "years_hit": []
   },
   {
-   "model": "volkswagen-tiguan-2020-2023",
-   "file": "assets/img/interiors/volkswagen-tiguan-2020-2023.jpg",
-   "title": "2020 Volkswagen Tiguan Life facelift Interior.jpg",
-   "artist": "Vauxford",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:2020_Volkswagen_Tiguan_Life_facelift_Interior.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/2020_Volkswagen_Tiguan_Life_facelift_Interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": [
-    2020
-   ]
-  },
-  {
    "model": "volkswagen-tiguan-interior-protection-kit-2017",
    "file": "assets/img/interiors/volkswagen-tiguan-interior-protection-kit-2017.jpg",
    "title": "Volkswagen TIGUAN TDI 4MOTION R-Line (LDA-5NDFGF) interior.jpg",
@@ -637,18 +595,6 @@
    "license_class": "licensed",
    "source_page": "https://commons.wikimedia.org/wiki/File:Volkswagen_TIGUAN_TDI_4MOTION_R-Line_%28LDA-5NDFGF%29_interior.jpg",
    "source_url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Volkswagen_TIGUAN_TDI_4MOTION_R-Line_%28LDA-5NDFGF%29_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": []
-  },
-  {
-   "model": "volkswagen-touareg-2019-2026",
-   "file": "assets/img/interiors/volkswagen-touareg-2019-2026.jpg",
-   "title": "2018 Volkswagen Touareg Interior.jpg",
-   "artist": "Vauxford",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:2018_Volkswagen_Touareg_Interior.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/2018_Volkswagen_Touareg_Interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
    "evidence": "commons-category",
    "years_hit": []
   },
