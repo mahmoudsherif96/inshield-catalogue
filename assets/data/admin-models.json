@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "updated": "2026-12-16T14:27:32.809Z",
+  "models": [
+    {
+      "id": "mmxq85lcu",
+      "handle": "bmw-zz-admin-test-2026-2027-interior-protection-kit",
+      "brandId": "bmw",
+      "brandName": "BMW",
+      "brandAr": "بي إم دبليو",
+      "name": "ZZ Admin Test",
+      "ar": "طقم تجربة لوحة الإدارة BMW ZZ",
+      "yearFrom": 2026,
+      "yearTo": 2027,
+      "file": "admin-mxq85l3o-30q46.webp",
+      "createdAt": "2026-12-16T14:27:25.662Z"
+    }
+  ]
+}
