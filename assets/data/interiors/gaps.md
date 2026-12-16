@@ -112,3 +112,21 @@ Hard-won tonight, and they save tomorrow's searching. Each one is a route that w
 - `tools/merge-interiors.mjs` checks the file exists and runs the guard against the plain path, and writes `serve_as` into the catalogue. Rows without `serve_as` behave exactly as before.
 - Numbering: `v=2` means the second frame on that path, `v=3` the third, and so on. Never restart at `v=1` for a later replacement; the number has to say which frame a reader is looking at.
 - Precedent: cadillac-ct5-2022-2024 and volkswagen-touareg-2019-2026 both serve at `?v=2` today.
+
+## Cabin photos placed with a named caveat (2026-12-17)
+
+Each of these rows now serves a real photograph, but the photo is not an exact match for the whole row. The caveat lives in the group-2 ledger entry and is repeated here so it travels with the row. Row id, what the photo actually is, and which years of the row it does not exactly cover.
+
+- nissan-qashqai-2022-2026 — launch-spec J12 cabin, pre-facelift — does not cover 2025-2026: the 2024 facelift changed the central screen and trim. Covers 2022-2024.
+- seat-ibiza-protection-kit-2020-2024 — facelifted dash with the free-standing screen — does not cover 2020: those cars had the earlier dash with the screen set into the fascia. Covers 2021-2024.
+- porsche-macan-2021-2026 — 2022-on facelift cabin with the haptic centre console — does not cover 2021: that year had the pre-facelift console. Covers 2022-2026.
+- chery-omoda-s5-gt-2023 — a standard Omoda 5 frame, whose cabin the GT shares — no year gap; the caveat is the car, not the years.
+- alfa-romeo-giulia-2016-2024 — 2020 Q4 Ti Sport cabin in red leather — no year gap, the Giulia cabin is unchanged from 2016 to the 2023 update; the caveat is the colour.
+- geely-cityray-interior-protection-kit-2025-2027 — Chinese-market 缤越 2027款, identified as the Cityray from the badge and model name — no year gap known; the caveat is the identification, which rests on no Geely document.
+- opel-mokka-protection-kit-2022-2026 — a Mokka-e cabin, which is the petrol Mokka's cabin — no year gap; the caveat is the variant.
+
+Two further notes that are not about years: porsche-cayenne-2024-2025 sits against an almost featureless background so the place cannot be named, and mercedes-benz-e-class-2024-2027 shows the standard W214 layout with a portrait central screen rather than the optional Superscreen the lane's note named.
+
+## Render-only gap: xpeng-p7-2024-2027 (2026-12-17)
+
+The only large interior frames the interiors lane can find for this row are the manufacturer's official press images, and they are renders, not camera exposures. The rule stands as written: what decides is whether the image is a photograph, not who published it. So the row stays on its kit drawing until a photograph of a physical car turns up. Recorded here rather than treated as a one-row exception, because relaxing it for first-party press renders would apply to every row in the same position at once.

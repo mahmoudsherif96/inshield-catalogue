@@ -1297,7 +1297,9 @@
    "source_page": "https://www.autohome.com.cn/cars/imgs-172-72783-10-x/0.html",
    "source_url": "https://www.autohome.com.cn/cars/imgs-172-72783-10-x/0.html",
    "evidence": "autohome gallery, 2025 Cayenne 3.0T 劲驰版, LHD driver's view; lane note: background beyond the glass is almost featureless and reads like a studio backdrop, car, cabin and reflections consistent with an overcast outdoor shot but the place cannot be named",
-   "years_hit": []
+   "years_hit": [],
+   "serve_as": "assets/img/interiors/porsche-cayenne-2024-2025.jpg?v=2",
+   "supersedes": true
   },
   {
    "model": "mercedes-benz-e-class-2024-2027",
@@ -1309,7 +1311,9 @@
    "source_page": "https://www.autohome.com.cn/cars/imgs-197-79712-10-x/0.html",
    "source_url": "https://www.autohome.com.cn/cars/imgs-197-79712-10-x/0.html",
    "evidence": "autohome gallery, 2026 E 260 L 皓雅版, LHD; lane note: a white SUV nose appears behind the glass at the far left edge, a car behind the glass not behind the dash. The card shows the standard W214 layout with a portrait central screen, not the optional Superscreen the lane named",
-   "years_hit": []
+   "years_hit": [],
+   "serve_as": "assets/img/interiors/mercedes-benz-e-class-2024-2027.jpg?v=2",
+   "supersedes": true
   },
   {
    "model": "volvo-xc90-2023-2024",
@@ -1321,7 +1325,9 @@
    "source_page": "https://www.motortrend.com/reviews/2023-volvo-xc90-b6-awd-first-test-review",
    "source_url": "https://www.motortrend.com/reviews/2023-volvo-xc90-b6-awd-first-test-review",
    "evidence": "second-generation XC90 as updated in 2019; cabin unchanged across the row's two years, LHD",
-   "years_hit": []
+   "years_hit": [],
+   "serve_as": "assets/img/interiors/volvo-xc90-2023-2024.jpg?v=2",
+   "supersedes": true
   },
   {
    "model": "nissan-qashqai-2022-2026",
@@ -1337,7 +1343,9 @@
     "2022",
     "2023",
     "2024"
-   ]
+   ],
+   "serve_as": "assets/img/interiors/nissan-qashqai-2022-2026.jpg?v=2",
+   "supersedes": true
   },
   {
    "model": "subaru-crosstrek-2025-2027",
@@ -1349,7 +1357,9 @@
    "source_page": "https://www.theautopian.com/2025-subaru-crosstrek-limited-review/",
    "source_url": "https://www.theautopian.com/2025-subaru-crosstrek-limited-review/",
    "evidence": "third-generation cabin sold from 2024, Limited trim with the portrait screen, LHD; covers the whole row",
-   "years_hit": []
+   "years_hit": [],
+   "serve_as": "assets/img/interiors/subaru-crosstrek-2025-2027.jpg?v=2",
+   "supersedes": true
   },
   {
    "model": "geely-cityray-interior-protection-kit-2025-2027",
@@ -1361,7 +1371,9 @@
    "source_page": "https://www.autohome.com.cn/cars/imgs-4701-79441-10-x/0.html",
    "source_url": "https://www.autohome.com.cn/cars/imgs-4701-79441-10-x/0.html",
    "evidence": "autohome gallery, 缤越 2027款 1.5L CVT 超能, LHD; identification rests on 缤越 being the Cityray, confirmed from the badge and model name but not from a Geely document",
-   "years_hit": []
+   "years_hit": [],
+   "serve_as": "assets/img/interiors/geely-cityray-interior-protection-kit-2025-2027.jpg?v=2",
+   "supersedes": true
   },
   {
    "model": "chery-omoda-s5-gt-2023",
@@ -1385,7 +1397,9 @@
    "source_page": "https://www.autobild.de/artikel/opel-insignia-b-gebrauchtwagen-test-28527217.html",
    "source_url": "https://www.autobild.de/artikel/opel-insignia-b-gebrauchtwagen-test-28527217.html",
    "evidence": "Opel Insignia B as facelifted in 2019, 2022 build, LHD; cabin unchanged for the rest of the row; no printed mats in frame",
-   "years_hit": []
+   "years_hit": [],
+   "serve_as": "assets/img/interiors/opel-insignia-protection-kit-2019-2023.jpg?v=2",
+   "supersedes": true
   },
   {
    "model": "seat-ibiza-protection-kit-2020-2024",
@@ -1402,7 +1416,9 @@
     "2022",
     "2023",
     "2024"
-   ]
+   ],
+   "serve_as": "assets/img/interiors/seat-ibiza-protection-kit-2020-2024.jpg?v=2",
+   "supersedes": true
   },
   {
    "model": "rolls-royce-phantom-2018-2024",
@@ -1414,7 +1430,9 @@
    "source_page": "https://www.motortrend.com/news/2018-rolls-royce-phantom-first-look-review",
    "source_url": "https://www.motortrend.com/news/2018-rolls-royce-phantom-first-look-review",
    "evidence": "Phantom VIII, LHD, covers the whole row; the lit panel across the fascia is the car's own Gallery feature, not an overlay or watermark",
-   "years_hit": []
+   "years_hit": [],
+   "serve_as": "assets/img/interiors/rolls-royce-phantom-2018-2024.jpg?v=2",
+   "supersedes": true
   },
   {
    "model": "porsche-macan-2021-2026",
@@ -1426,7 +1444,9 @@
    "source_page": "https://www.caranddriver.com/photos/g37446457/2022-porsche-macan-gts-drive-gallery/",
    "source_url": "https://www.caranddriver.com/photos/g37446457/2022-porsche-macan-gts-drive-gallery/",
    "evidence": "2022-on facelift cabin with the haptic centre console, all black leather, LHD; redo after a Python Green GTS was rejected on colour",
-   "years_hit": []
+   "years_hit": [],
+   "serve_as": "assets/img/interiors/porsche-macan-2021-2026.jpg?v=2",
+   "supersedes": true
   },
   {
    "model": "opel-mokka-protection-kit-2022-2026",
@@ -1438,7 +1458,9 @@
    "source_page": "https://www.caranddriver.com/es/opel/mokka",
    "source_url": "https://www.caranddriver.com/es/opel/mokka",
    "evidence": "black cabin with grey quilted seat centres, LHD; the photographed car is the Mokka-e whose cabin is the same as the petrol Mokka, so it stands for the whole row",
-   "years_hit": []
+   "years_hit": [],
+   "serve_as": "assets/img/interiors/opel-mokka-protection-kit-2022-2026.jpg?v=2",
+   "supersedes": true
   },
   {
    "model": "alfa-romeo-giulia-2016-2024",
@@ -1450,7 +1472,9 @@
    "source_page": "https://www.motortrend.com/news/2020-alfa-romeo-giulia-interior-review/",
    "source_url": "https://www.motortrend.com/news/2020-alfa-romeo-giulia-interior-review/",
    "evidence": "2020 Q4 Ti Sport, black dash with red leather seats and red door cards, LHD; CAVEAT: the cabin is red, taken knowingly over an empty row because the only neutral alternative was a tan car shot against a graffiti wall; the Giulia cabin is unchanged from 2016 to the 2023 update so the row span is covered",
-   "years_hit": []
+   "years_hit": [],
+   "serve_as": "assets/img/interiors/alfa-romeo-giulia-2016-2024.jpg?v=2",
+   "supersedes": true
   }
  ]
 }
