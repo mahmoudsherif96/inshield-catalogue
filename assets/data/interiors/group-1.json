@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 27,
+ "count": 29,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -179,6 +179,28 @@
    "years_hit": [
     2025
    ]
+  },
+  {
+   "model": "byd-dolphin-surf-2025-2027",
+   "file": "assets/img/interiors/byd-dolphin-surf-2025-2027.jpg",
+   "title": "BYD Dolphin Surf interior (BYD Egypt model page)",
+   "artist": "BYD Egypt (official site)",
+   "license": "",
+   "license_class": "unclear",
+   "source_page": "https://www.byd-egypt.com/front-assets/img-models/byd-dolphin-surf-interior-01-xl.webp",
+   "evidence": "file named for the model on the official BYD Egypt site; page title states the model",
+   "years_hit": []
+  },
+  {
+   "model": "byd-seal-u-dm-i-2024-2025",
+   "file": "assets/img/interiors/byd-seal-u-dm-i-2024-2025.jpg",
+   "title": "BYD Seal U DM-i interior (BYD Egypt model page)",
+   "artist": "BYD Egypt (official site)",
+   "license": "",
+   "license_class": "unclear",
+   "source_page": "https://www.byd-egypt.com/front-assets/img-models/Seal-u-dmi-interior-04-xl.jpg",
+   "evidence": "file named for the model on the official BYD Egypt site; page title states the model",
+   "years_hit": []
   },
   {
    "model": "byd-shark-2025",
