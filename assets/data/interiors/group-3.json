@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 242,
+ "count": 245,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -2919,6 +2919,51 @@
     2022
    ],
    "note": "A110 S cabin from the passenger door, three-pod binnacle, flat-bottom wheel with the Alpine A badge, R/N/D push-button console, Sabelt seats, orange door trim; lettering limited to the Alpine badge and the Alpine script on the dash."
+  },
+  {
+   "model": "aston-martin-vantage-2025-2027",
+   "file": "assets/img/interiors/aston-martin-vantage-2025-2027.jpg",
+   "title": "2024 Aston Martin Vantage (new generation) interior - carbon dash and centre console",
+   "artist": "Auto Express",
+   "license": "editorial gallery photo",
+   "license_class": "editorial",
+   "source_page": "https://www.autoexpress.co.uk/aston-martin/vantage",
+   "source_url": "https://images.autoexpress.co.uk/autoexpress/2024/05/Aston%20Martin%20Vantage%202024-17.jpg",
+   "evidence": "editorial-gallery",
+   "years_hit": [
+    2024
+   ],
+   "note": "new-generation Vantage cabin on the 2024 UK launch, carbon dash, flat-bottom wheel with the Aston wings, angled centre stack, carbon transmission tunnel; glass shows summer foliage and the door mirror; the only lettering is the factory Bowers & Wilkins speaker grille on the dash top."
+  },
+  {
+   "model": "cupra-formentor-2021-2027",
+   "file": "assets/img/interiors/cupra-formentor-2021-2027.jpg",
+   "title": "2025 Cupra Formentor (facelift) interior - full dashboard and centre console",
+   "artist": "Carwow",
+   "license": "editorial gallery photo",
+   "license_class": "editorial",
+   "source_page": "https://www.carwow.co.uk/cupra/formentor",
+   "source_url": "https://images.prismic.io/carwow/aEAwPLh8WN-LVlF6_cupra-formentor-2025-rhd-interior3.jpg",
+   "evidence": "editorial-gallery",
+   "years_hit": [
+    2025
+   ],
+   "note": "right-hand-drive Formentor cabin from the driver's door, 12.9-inch floating touchscreen, copper-trimmed wheel, raised centre tunnel, bucket seats; the 2024-on facelift cabin, inside this row's 2021-2027 span; glass shows trees and an empty gravel track, lettering only on the factory navigation screen and the badge."
+  },
+  {
+   "model": "jaecoo-j7-2026-2027",
+   "file": "assets/img/interiors/jaecoo-j7-2026-2027.jpg",
+   "title": "2025 Jaecoo J7 interior - dashboard, wheel and centre console",
+   "artist": "Carwow",
+   "license": "editorial gallery photo",
+   "license_class": "editorial",
+   "source_page": "https://www.carwow.co.uk/jaecoo/7",
+   "source_url": "https://images.prismic.io/carwow/aC3QfCdWJ-7kSZhB_Jaecoo72025interiordashboardfullview.jpg",
+   "evidence": "editorial-gallery",
+   "years_hit": [
+    2025
+   ],
+   "note": "J7 cabin down the centre line, 13.2-inch portrait touchscreen, flat-bottom wheel with JAECOO lettering, chunky gear selector, textured door cards; glass shows a hedge and grass verge, lettering only on the factory settings screen and the wheel badge."
   }
  ]
 }

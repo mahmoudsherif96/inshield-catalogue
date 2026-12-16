@@ -40310,7 +40310,7 @@
        "canonical": "Dashboard Trim"
       }
      ],
-     "interior": null
+     "interior": "assets/img/interiors/aston-martin-vantage-2025-2027.jpg"
     },
     {
      "id": "aston-martin-db12-interior-protection-kit-2024-2025",
@@ -49730,7 +49730,7 @@
       }
      ],
      "ownPageOnly": true,
-     "interior": null
+     "interior": "assets/img/interiors/cupra-formentor-2021-2027.jpg"
     }
    ]
   },
@@ -51694,7 +51694,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": null
+     "interior": "assets/img/interiors/jaecoo-j7-2026-2027.jpg"
     }
    ]
   },
