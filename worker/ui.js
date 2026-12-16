@@ -1,0 +1,338 @@
+/* Admin UI for the InShield catalogue. Two pages: sign-in and panel.
+   Both are plain HTML strings with inline CSS/JS so the worker stays one bundle. */
+
+const BASE_CSS = `
+:root{--ink:#050f0a;--panel:#0a1a11;--panel2:#0d2117;--line:rgba(149,203,115,.20);--line2:rgba(149,203,115,.34);
+--green:#95CB73;--green-deep:#2fb45a;--txt:#e9f3ec;--muted:#93a89b;--bad:#ff8a7a}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:radial-gradient(120% 90% at 50% -10%,#0d2417 0%,var(--ink) 60%);color:var(--txt);
+font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;min-height:100vh;-webkit-text-size-adjust:100%}
+a{color:var(--green);text-decoration:none}
+.wrap{max-width:960px;margin:0 auto;padding:18px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand b{font:700 19px/1 "Segoe UI",Arial,sans-serif;letter-spacing:.5px;color:#fff}
+.brand i{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:4px}
+.mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(160deg,var(--green),var(--green-deep));
+display:grid;place-items:center;color:#04120b;font-weight:800;font-size:15px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:18px}
+h1,h2,h3{margin:0}
+h1{font-size:20px}
+h2{font-size:16px;margin-bottom:12px}
+label{display:block;font-size:13px;color:var(--muted);margin:0 0 6px}
+input,select,button,textarea{font:inherit}
+input,select{width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--line);background:#07160e;color:var(--txt)}
+input:focus,select:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(149,203,115,.14)}
+button{cursor:pointer;border-radius:11px;border:1px solid var(--line2);background:#0e2417;color:var(--txt);padding:11px 16px}
+button.primary{background:linear-gradient(160deg,var(--green),var(--green-deep));color:#04120b;border:0;font-weight:700}
+button.ghost{background:transparent}
+button:disabled{opacity:.5;cursor:default}
+.row{display:grid;gap:12px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:1fr 1fr 1fr}
+@media(max-width:640px){.g2,.g3{grid-template-columns:1fr}.wrap{padding:12px}}
+.muted{color:var(--muted);font-size:13px}
+.err{color:var(--bad);font-size:13px;min-height:18px}
+.ok{color:var(--green);font-size:13px}
+.pill{display:inline-block;font-size:11px;padding:3px 8px;border-radius:999px;border:1px solid var(--line2);color:var(--green)}
+`;
+
+export function loginPage() {
+  return `<!doctype html><html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دخول الإدارة — InShield</title><meta name="robots" content="noindex,nofollow">
+<style>${BASE_CSS}
+.login{min-height:100vh;display:grid;place-items:center;padding:18px}
+.login .card{width:100%;max-width:380px}
+.login .brand{margin-bottom:18px}
+.login button{width:100%;margin-top:6px}
+</style></head><body>
+<div class="login"><div class="card">
+  <div class="brand"><span class="mark">IS</span><div><b>InShield</b><i>لوحة الإدارة</i></div></div>
+  <form id="f">
+    <div style="margin-bottom:12px"><label for="u">اسم المستخدم</label><input id="u" name="u" autocomplete="username" dir="ltr" required></div>
+    <div style="margin-bottom:6px"><label for="p">كلمة المرور</label><input id="p" name="p" type="password" autocomplete="current-password" dir="ltr" required></div>
+    <p class="err" id="e"></p>
+    <button class="primary" id="go" type="submit">دخول</button>
+  </form>
+  <p class="muted" style="margin:14px 0 0;text-align:center"><a href="/">رجوع للموقع</a></p>
+</div></div>
+<script>
+var f=document.getElementById('f'),e=document.getElementById('e'),go=document.getElementById('go');
+f.addEventListener('submit',async function(ev){
+  ev.preventDefault();e.textContent='';go.disabled=true;
+  try{
+    var r=await fetch('/api/admin/login',{method:'POST',headers:{'content-type':'application/json','x-inshield':'1'},
+      body:JSON.stringify({u:document.getElementById('u').value,p:document.getElementById('p').value})});
+    var j=await r.json();
+    if(j.ok){location.replace('/admin');return;}
+    e.textContent=j.error||'مش عارف أدخلك';
+  }catch(err){e.textContent='الشبكة مش راضية';}
+  go.disabled=false;
+});
+</script></body></html>`;
+}
+
+export function panelPage() {
+  return `<!doctype html><html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة الإدارة — InShield</title><meta name="robots" content="noindex,nofollow">
+<style>${BASE_CSS}
+header.top{position:sticky;top:0;z-index:5;background:rgba(5,15,10,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+@media(max-width:640px){.stats{grid-template-columns:1fr}}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.stat b{display:block;font-size:22px;color:#fff}
+.stat span{font-size:12px;color:var(--muted)}
+section{margin:18px 0}
+.drop{border:1px dashed var(--line2);border-radius:14px;padding:16px;text-align:center;color:var(--muted);cursor:pointer;background:#07160e}
+.drop.has{border-style:solid;border-color:var(--green);color:var(--txt)}
+.drop img{max-width:100%;max-height:180px;border-radius:10px;display:block;margin:0 auto 8px}
+.draft{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--panel)}
+.draft img{width:74px;height:52px;object-fit:cover;border-radius:8px;background:#000}
+.draft .n{flex:1;min-width:0}
+.draft .n b{display:block;font-size:14px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.draft .n span{font-size:12px;color:var(--muted);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.list{display:grid;gap:8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;position:sticky;top:0;background:#08170f}
+.tbox{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:10px}
+.toast{position:fixed;inset-inline:0;bottom:18px;display:flex;justify-content:center;pointer-events:none;z-index:9}
+.toast div{background:#0e2a19;border:1px solid var(--green);color:#fff;padding:11px 16px;border-radius:12px;font-size:14px;max-width:92vw}
+.pub{display:none;margin-top:12px}
+.pub.on{display:block}
+.pub a{display:inline-block;margin-top:6px}
+.badge{font-size:11px;padding:2px 7px;border-radius:999px;background:rgba(149,203,115,.14);color:var(--green)}
+</style></head><body>
+<header class="top"><div class="wrap">
+  <div class="brand"><span class="mark">IS</span><div><b>InShield</b><i>لوحة الإدارة</i></div></div>
+  <div style="display:flex;gap:8px;align-items:center">
+    <a class="muted" href="/" target="_blank" rel="noopener">الموقع</a>
+    <button class="ghost" id="out">خروج</button>
+  </div>
+</div></header>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><b id="s1">—</b><span>موديل في الكتالوج</span></div>
+    <div class="stat"><b id="s2">—</b><span>مضاف من اللوحة (لايف)</span></div>
+    <div class="stat"><b id="s3">—</b><span>آخر نشر</span></div>
+  </div>
+
+  <section class="card">
+    <h2>أضف موديل</h2>
+    <form id="add" class="row">
+      <div class="row g2">
+        <div><label for="brand">الماركة</label><select id="brand"></select></div>
+        <div><label for="model">اسم الموديل (إنجليزي)</label><input id="model" placeholder="X3" dir="ltr"></div>
+      </div>
+      <div id="newbrand" class="row g2" hidden>
+        <div><label for="bn">اسم الماركة (إنجليزي)</label><input id="bn" dir="ltr" placeholder="BMW"></div>
+        <div><label for="ba">اسم الماركة (عربي)</label><input id="ba" placeholder="بي إم دبليو"></div>
+      </div>
+      <div><label for="ar">عنوان الكارت بالعربي</label><input id="ar" placeholder="طقم الحماية الداخلي BMW X3 2025"></div>
+      <div class="row g3">
+        <div><label for="yf">من سنة</label><input id="yf" type="number" inputmode="numeric" min="1990" max="2100" dir="ltr"></div>
+        <div><label for="yt">إلى سنة</label><input id="yt" type="number" inputmode="numeric" min="1990" max="2100" dir="ltr"></div>
+        <div><label>&nbsp;</label><div class="muted" id="yhint" style="padding-top:11px">السنين تتحط زي ما هي على الكارت</div></div>
+      </div>
+      <div>
+        <label>رسمة الكيت</label>
+        <div class="drop" id="drop">دوس هنا واختار صورة الرسمة (PNG / JPG / WebP)<input id="file" type="file" accept="image/*" hidden></div>
+      </div>
+      <p class="err" id="ae"></p>
+      <div><button class="primary" id="addbtn" type="submit">أضف للمسودة</button></div>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>المسودة (لسه مش على الموقع)</h2>
+    <p class="muted" id="dnote">مفيش حاجة في المسودة.</p>
+    <div class="list" id="dlist"></div>
+    <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="primary" id="pub" disabled>انشر على الموقع</button>
+      <span class="muted" id="pubbusy"></span>
+    </div>
+    <div class="pub" id="pubout"></div>
+  </section>
+
+  <section class="card">
+    <h2>المنشور من اللوحة</h2>
+    <p class="muted" id="lnote">مفيش موديلات مضافة من اللوحة.</p>
+    <div class="list" id="llist"></div>
+  </section>
+
+  <section class="card">
+    <h2>الموديلات على الموقع <span class="badge" id="mtotal"></span></h2>
+    <input id="q" placeholder="دوّر باسم الماركة أو الموديل" style="margin-top:6px">
+    <div class="tbox"><table><thead><tr><th>الماركة</th><th>الموديل</th><th>السنين</th><th>رسمة</th></tr></thead><tbody id="mtb"></tbody></table></div>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+var S={state:null,models:[],file:null};
+function h(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function toast(m){var t=document.getElementById('toast');t.innerHTML='<div>'+h(m)+'</div>';setTimeout(function(){t.innerHTML='';},3200);}
+async function api(p,o){o=o||{};o.headers=Object.assign({'x-inshield':'1'},o.headers||{});
+  var r=await fetch('/api/admin/'+p,o);var j={};try{j=await r.json();}catch(e){}
+  if(r.status===401){location.replace('/admin');throw new Error('401');}
+  return j;}
+
+async function load(){
+  var s=await api('state');
+  S.state=s;
+  document.getElementById('s1').textContent=(s.staticCount+s.liveCount);
+  document.getElementById('s2').textContent=s.liveCount;
+  document.getElementById('s3').textContent=s.publishedAt?new Date(s.publishedAt).toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'}):'—';
+  var sel=document.getElementById('brand');
+  sel.innerHTML='<option value="">— اختار ماركة —</option>'+s.brands.map(function(b){
+    return '<option value="'+h(b.id)+'" data-n="'+h(b.name)+'" data-a="'+h(b.ar||b.name)+'">'+h(b.name)+(b.ar&&b.ar!==b.name?' · '+h(b.ar):'')+'</option>';}).join('')
+    +'<option value="__new">＋ ماركة جديدة</option>';
+  renderDraft(s.draft);
+  renderLive(s.live);
+  document.getElementById('pub').disabled=!s.draftCount;
+}
+function renderDraft(rows){
+  var d=document.getElementById('dlist'),n=document.getElementById('dnote');
+  if(!rows||!rows.length){d.innerHTML='';n.hidden=false;return;}
+  n.hidden=true;
+  d.innerHTML=rows.map(function(r){
+    return '<div class="draft"><img src="'+h(r.url||'')+'" alt=""><div class="n"><b>'+h(r.ar||r.name)+'</b>'+
+      '<span>'+h(r.brandName)+' · '+h(r.name)+' · '+h((r.years||[]).map(function(y){return y.join('-');}).join(', '))+'</span></div>'+
+      '<button class="ghost" data-del="'+h(r.id)+'">احذف</button></div>';
+  }).join('');
+  [].forEach.call(d.querySelectorAll('[data-del]'),function(b){
+    b.addEventListener('click',async function(){
+      b.disabled=true;
+      var j=await api('delete',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:b.getAttribute('data-del')})});
+      if(j.ok){toast('اتشال من المسودة');load();}else{toast(j.error||'مش عارف أشيله');b.disabled=false;}
+    });
+  });
+}
+function renderLive(rows){
+  var d=document.getElementById('llist'),n=document.getElementById('lnote');
+  if(!rows||!rows.length){d.innerHTML='';n.hidden=false;return;}
+  n.hidden=true;
+  d.innerHTML=rows.map(function(r){
+    return '<div class="draft"><img src="'+h(r.url||'')+'" alt=""><div class="n"><b>'+h(r.name)+'</b>'+
+      '<span>'+h(r.brandId)+' · '+h(r.handle)+'</span></div>'+
+      '<a href="/#/kit/'+encodeURIComponent(r.brandId)+'/'+encodeURIComponent(r.handle)+'" target="_blank" rel="noopener" style="padding:0 8px">افتح</a>'+
+      '<button class="ghost" data-unpub="'+h(r.handle)+'">شيله</button></div>';
+  }).join('');
+  [].forEach.call(d.querySelectorAll('[data-unpub]'),function(b){
+    b.addEventListener('click',async function(){
+      if(!confirm('تشيل الموديل ده من الموقع؟'))return;
+      b.disabled=true;
+      var j=await api('unpublish',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({handle:b.getAttribute('data-unpub')})});
+      if(j.ok){toast('اتشال من الموقع');S.models=[];load();loadModels();}else{toast(j.error||'مش عارف أشيله');b.disabled=false;}
+    });
+  });
+}
+async function loadModels(){
+  if(S.models.length)return;
+  var j=await api('models');
+  S.models=j.rows||[];
+  document.getElementById('mtotal').textContent=S.models.length+' موديل';
+  paintModels();
+}
+function paintModels(){
+  var q=document.getElementById('q').value.trim().toLowerCase();
+  var rows=S.models.filter(function(r){return !q||(r.brand+' '+r.model+' '+r.brandAr+' '+r.ar).toLowerCase().indexOf(q)>-1;});
+  document.getElementById('mtb').innerHTML=rows.slice(0,300).map(function(r){
+    return '<tr><td>'+h(r.brand)+'</td><td>'+h(r.model)+(r.admin?' <span class="badge">من اللوحة</span>':'')+'</td><td dir="ltr">'+h(r.years)+'</td><td>'+(r.img?'✓':'—')+'</td></tr>';
+  }).join('')||'<tr><td colspan="4" class="muted">مفيش نتايج</td></tr>';
+}
+
+document.getElementById('brand').addEventListener('change',function(){
+  document.getElementById('newbrand').hidden=this.value!=='__new';
+});
+var drop=document.getElementById('drop'),fileIn=document.getElementById('file');
+drop.addEventListener('click',function(){fileIn.click();});
+fileIn.addEventListener('change',async function(){
+  var f=fileIn.files&&fileIn.files[0];if(!f)return;
+  drop.textContent='بجهّز الصورة...';
+  try{
+    var out=await prep(f);
+    S.file=out;
+    var url=URL.createObjectURL(out);
+    drop.className='drop has';
+    drop.innerHTML='<img src="'+url+'" alt=""><span>'+h(f.name)+' · '+Math.round(out.size/1024)+' ك.ب — دوس تغيّرها</span>';
+  }catch(e){drop.className='drop';drop.textContent='الصورة مش مقروءة، جرّب غيرها';S.file=null;}
+});
+async function prep(f){
+  if(f.type==='image/svg+xml')return f;
+  var bmp=await createImageBitmap(f);
+  var maxW=1600,sc=Math.min(1,maxW/bmp.width);
+  var w=Math.round(bmp.width*sc),ht=Math.round(bmp.height*sc);
+  var c=document.createElement('canvas');c.width=w;c.height=ht;
+  c.getContext('2d').drawImage(bmp,0,0,w,ht);
+  var blob=await new Promise(function(res){c.toBlob(res,'image/webp',0.92);});
+  return blob||f;
+}
+document.getElementById('add').addEventListener('submit',async function(ev){
+  ev.preventDefault();
+  var e=document.getElementById('ae'),btn=document.getElementById('addbtn');
+  e.textContent='';
+  var sel=document.getElementById('brand');
+  var isNew=sel.value==='__new';
+  var brandId=isNew?'':sel.value;
+  var brandName=isNew?document.getElementById('bn').value.trim():(sel.options[sel.selectedIndex]?sel.options[sel.selectedIndex].getAttribute('data-n'):'');
+  var brandAr=isNew?document.getElementById('ba').value.trim():(sel.options[sel.selectedIndex]?sel.options[sel.selectedIndex].getAttribute('data-a'):'');
+  var body={brandId:brandId,brandName:brandName,brandAr:brandAr,
+    name:document.getElementById('model').value.trim(),ar:document.getElementById('ar').value.trim(),
+    yearFrom:document.getElementById('yf').value,yearTo:document.getElementById('yt').value};
+  if(!body.name||!body.ar||!body.brandName){e.textContent='لازم الماركة واسم الموديل والعنوان';return;}
+  if(!S.file){e.textContent='لازم ترفع رسمة الكيت';return;}
+  btn.disabled=true;e.textContent='';
+  try{
+    var up=await fetch('/api/admin/upload',{method:'POST',headers:{'content-type':S.file.type||'application/octet-stream','x-inshield':'1'},body:S.file});
+    var uj=await up.json();
+    if(!uj.ok){e.textContent=uj.error||'الرفع فشل';btn.disabled=false;return;}
+    body.file=uj.file;
+    var j=await api('models',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+    if(!j.ok){e.textContent=j.error||'مش عارف أضيفه';btn.disabled=false;return;}
+    toast('اتضاف للمسودة — اضغط «انشر على الموقع»');
+    document.getElementById('add').reset();
+    document.getElementById('newbrand').hidden=true;
+    S.file=null;drop.className='drop';drop.innerHTML='دوس هنا واختار صورة الرسمة (PNG / JPG / WebP)<input id="file" type="file" accept="image/*" hidden>';
+    bindFile();
+    S.models=[];load();loadModels();
+  }catch(err){e.textContent='حصلت مشكلة في الشبكة';}
+  btn.disabled=false;
+});
+function bindFile(){
+  var d=document.getElementById('drop'),f=document.getElementById('file');
+  d.addEventListener('click',function(){f.click();});
+  f.addEventListener('change',async function(){
+    var x=f.files&&f.files[0];if(!x)return;
+    d.textContent='بجهّز الصورة...';
+    try{var out=await prep(x);S.file=out;var url=URL.createObjectURL(out);
+      d.className='drop has';d.innerHTML='<img src="'+url+'" alt=""><span>'+h(x.name)+' · '+Math.round(out.size/1024)+' ك.ب — دوس تغيّرها</span>';
+    }catch(e){d.className='drop';d.textContent='الصورة مش مقروءة، جرّب غيرها';S.file=null;}
+  });
+}
+document.getElementById('pub').addEventListener('click',async function(){
+  var b=this,note=document.getElementById('pubbusy');
+  b.disabled=true;note.textContent='بنشر...';
+  var j=await api('publish',{method:'POST',headers:{'content-type':'application/json'},body:'{}'});
+  note.textContent='';
+  if(!j.ok){toast(j.error||'النشر فشل');b.disabled=false;return;}
+  var out=document.getElementById('pubout');
+  out.className='pub on';
+  out.innerHTML='<p class="ok">تم النشر على الموقع. اضغط على الموديل تشوف كارتة لايف:</p>'+
+    (j.links||[]).map(function(l){return '<a href="'+h(l.url)+'" target="_blank" rel="noopener">افتح كارت '+h(l.ar||l.name)+' ←</a>';}).join('<br>')+
+    '<p class="muted" style="margin-top:8px">وقت النشر: '+new Date(j.publishedAt).toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'})+'</p>';
+  S.models=[];load();loadModels();
+  b.disabled=true;
+});
+document.getElementById('q').addEventListener('input',paintModels);
+document.getElementById('out').addEventListener('click',async function(){
+  await api('logout',{method:'POST',headers:{'content-type':'application/json'},body:'{}'});
+  location.replace('/admin');
+});
+load();loadModels();
+</script></body></html>`;
+}
