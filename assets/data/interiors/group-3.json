@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 37,
+ "count": 42,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -77,6 +77,32 @@
    ]
   },
   {
+   "model": "ds-7-2019-2025",
+   "file": "assets/img/interiors/ds-7-2019-2025.jpg",
+   "title": "2020 DS 7 Crossback cockpit interior in Chingford, London.jpg",
+   "artist": "Acabashi",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A2020_DS_7_Crossback_cockpit_interior_in_Chingford%2C_London.jpg",
+   "evidence": "commons-category-title",
+   "years_hit": [
+    2020
+   ]
+  },
+  {
+   "model": "fiat-500x-2024-2026",
+   "file": "assets/img/interiors/fiat-500x-2024-2026.jpg",
+   "title": "2018 Fiat 500X Interior.jpg",
+   "artist": "Vauxford",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A2018_Fiat_500X_Interior.jpg",
+   "evidence": "commons-category-title",
+   "years_hit": [
+    2018
+   ]
+  },
+  {
    "model": "honda-hr-v-type1-2023-2024",
    "file": "assets/img/interiors/honda-hr-v-type1-2023-2024.jpg",
    "title": "HONDA HR-V (THIRD GENERATION, CHINA) INTERIOR.jpg",
@@ -84,6 +110,17 @@
    "license": "CC BY-SA 4.0",
    "license_class": "licensed",
    "source_page": "https://commons.wikimedia.org/wiki/File%3AHONDA_HR-V_%28THIRD_GENERATION%2C_CHINA%29_INTERIOR.jpg",
+   "evidence": "commons-category-title",
+   "years_hit": []
+  },
+  {
+   "model": "hongqi-hq9-2022",
+   "file": "assets/img/interiors/hongqi-hq9-2022.jpg",
+   "title": "Dashboard of a Hongqi HQ9 (20230312112813).jpg",
+   "artist": "N509FZ",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ADashboard_of_a_Hongqi_HQ9_%2820230312112813%29.jpg",
    "evidence": "commons-category-title",
    "years_hit": []
   },
@@ -122,6 +159,20 @@
    "source_page": "https://commons.wikimedia.org/wiki/File%3AJaguar_F-TYPE_SVR_Coup%C3%A9_%28X152%29_interior.jpg",
    "evidence": "commons-category-title",
    "years_hit": []
+  },
+  {
+   "model": "jeep-grand-cherokee-4xe-2022-2024",
+   "file": "assets/img/interiors/jeep-grand-cherokee-4xe-2022-2024.jpg",
+   "title": "2021 Jeep Grand Cherokee L interior.jpg",
+   "artist": "deathpallie325",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A2021_Jeep_Grand_Cherokee_L_interior.jpg",
+   "evidence": "commons-category-title",
+   "years_hit": [
+    2021
+   ],
+   "note": "WL-generation Grand Cherokee L cabin; the 2022-2024 Grand Cherokee 4xe uses the same dashboard and console."
   },
   {
    "model": "jetour-dashing-2023-2027",
@@ -320,6 +371,17 @@
    "evidence": "manufacturer-model-page",
    "years_hit": [],
    "note": "manufacturer render, not a photograph"
+  },
+  {
+   "model": "ssangyong-torres-2023-2025",
+   "file": "assets/img/interiors/ssangyong-torres-2023-2025.jpg",
+   "title": "SsangYong Torres J100 Brown Interior (1).jpg",
+   "artist": "Damian B Oh",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ASsangYong_Torres_J100_Brown_Interior_%281%29.jpg",
+   "evidence": "commons-category-title",
+   "years_hit": []
   },
   {
    "model": "subaru-forester-protection-kit-2022-2024",
