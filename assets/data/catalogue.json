@@ -618,7 +618,8 @@
        "ar": "التابلوه",
        "canonical": "Dashboard Trim"
       }
-     ]
+     ],
+     "interior": "assets/img/interiors/bmw-4-series-m4-cs-2024-2025.jpg"
     },
     {
      "id": "bmw-4-series-2024-2027",
@@ -1492,7 +1493,7 @@
        ]
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/bmw-m4-cs-2025.jpg",
      "pieces": [
       {
        "n": "1",

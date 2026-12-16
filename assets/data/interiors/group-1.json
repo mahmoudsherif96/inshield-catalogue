@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 177,
+ "count": 179,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -1488,6 +1488,20 @@
    "source_page": "https://commons.wikimedia.org/wiki/File:2019_BMW_X6_M50d_Interior.jpg",
    "evidence": "Commons file names the G06 X6 M50d; windscreen band cropped off (showroom people), BMW roundel on the wheel",
    "years_hit": []
+  },
+  {
+   "model": "bmw-4-series-m4-cs-2024-2025",
+   "name": "BMW M4 CS",
+   "years": "2024-2025",
+   "file": "assets/img/interiors/bmw-4-series-m4-cs-2024-2025.jpg",
+   "source": "BMW PressClub"
+  },
+  {
+   "model": "bmw-m4-cs-2025",
+   "name": "BMW M4 CS",
+   "years": "2025",
+   "file": "assets/img/interiors/bmw-m4-cs-2025.jpg",
+   "source": "BMW PressClub"
   }
  ]
 }
