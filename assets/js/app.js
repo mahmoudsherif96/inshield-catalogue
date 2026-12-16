@@ -2205,8 +2205,8 @@
     var base = 'assets/img/kit/kit-diagram-' + (ar ? 'ar' : 'en');
     return '<figure class="kit-figure">' +
       '<picture>' +
-        '<source media="(max-width:759px)" srcset="' + base + '-m.svg">' +
-        '<img src="' + base + '.svg" alt="' + (ar ? 'قطع الكيت السبعة في مكانها في العربية' : 'The seven kit pieces in place in the car') + '" loading="lazy" decoding="async">' +
+        '<source media="(max-width:759px)" srcset="' + base + '-m.svg?v=3">' +
+        '<img src="' + base + '.svg?v=3" alt="' + (ar ? 'قطع الكيت السبعة في مكانها في العربية' : 'The seven kit pieces in place in the car') + '" loading="lazy" decoding="async">' +
       '</picture>' +
       '</figure>';
   }
@@ -4329,9 +4329,11 @@
       { c: 'p', d: 'M470,164 L700,156 L704,286 L466,294 Z' },
       { c: 'd', d: 'M496,182 L676,176 L678,266 L494,272 Z' },
       { c: 'p', d: 'M478,302 L640,298 L640,334 L478,338 Z' }] },
-    cluster: { vb: '712 186 328 104', paths: [
-      { c: 'p', d: 'M722,204 L1000,196 Q1026,196 1028,218 L1030,254 Q1032,272 1010,274 L724,280 Z' },
-      { c: 'd', d: 'M944,226 L1002,223 Q1013,223 1014,234 L1015,252 Q1015,262 1004,262 L946,265 Z' }] },
+    /* العدادت: مفيش قطعة عدادات في رسمة الكيت (السبعة كلها تابلوه وشاشة وكونسول وأربع فرش أبواب)،
+       فالكارت بيرسم الكابوني بشكله، مش بياخد قطعة تانية ويسماها عدادات. */
+    cluster: { vb: '0 0 240 170', paths: [
+      { c: 'p', d: 'M20,150 C20,50 62,20 120,20 C178,20 220,50 220,150 Z' },
+      { c: 'd', d: 'M48,140 C48,64 78,44 120,44 C162,44 192,64 192,140 Z' }] },
     piano: { vb: '500 350 180 330', paths: [
       { c: 'p', d: 'M534,382 L652,376 L656,486 L636,494 L638,660 L604,662 L600,500 L582,500 L578,662 L544,660 L542,494 L530,486 Z' },
       { c: 'd', d: 'M566,412 L616,408 L618,456 L568,460 Z' }] }
