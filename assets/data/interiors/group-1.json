@@ -120,7 +120,10 @@
    "license_class": "licensed",
    "source_page": "https://commons.wikimedia.org/wiki/File%3ABMW_G70%27s_front_Interior.jpg",
    "evidence": "Commons file names the generation code (G70)",
-   "years_hit": []
+   "years_hit": [],
+   "source": "bmwblog BMW 7 Series 2023 interior press gallery, BMW roundel verified",
+   "name": "BMW 7 Series (G70)",
+   "years": "2023-2025"
   },
   {
    "model": "bmw-ix-2022-2025",
@@ -636,7 +639,10 @@
    "license_class": "press",
    "source_page": "https://www.press.bmwgroup.com/global/photo/detail/P90554825",
    "evidence": "BMW Group press photo, caption names the model and date; P90554825",
-   "years_hit": []
+   "years_hit": [],
+   "source": "bimmertoday 2021 X3 G01 LCI interior, BMW roundel verified",
+   "name": "BMW X3 (G01 LCI)",
+   "years": "2025"
   },
   {
    "model": "bmw-3-series-2023-2027",
@@ -673,25 +679,31 @@
   },
   {
    "model": "bmw-x3-2026-2027",
-   "file": "assets/img/interiors/bmw-x3-2025.jpg",
+   "file": "assets/img/interiors/bmw-x3-2026-2027.jpg",
    "title": "The new BMW X3 20xDrive - Interior (06/2024)",
    "artist": "BMW Group PressClub",
    "license": "BMW Group press photo (editorial use)",
    "license_class": "press",
    "source_page": "https://www.press.bmwgroup.com/global/photo/detail/P90554825",
    "evidence": "BMW Group press photo, caption names the model and date; P90554825 | shared cabin: G45 X3 cabin, same generation as the 2025 row",
-   "years_hit": []
+   "years_hit": [],
+   "source": "bimmertoday 2025 X3 G45 interior gallery, BMW roundel verified",
+   "name": "BMW X3 (G45)",
+   "years": "2026-2027"
   },
   {
    "model": "bmw-i7-2023-2025",
-   "file": "assets/img/interiors/bmw-7-series-2023-2025.jpg",
+   "file": "assets/img/interiors/bmw-i7-2023-2025.jpg",
    "title": "BMW G70's front Interior.jpg",
    "artist": "RpM Tartar",
    "license": "CC BY-SA 4.0",
    "license_class": "licensed",
    "source_page": "https://commons.wikimedia.org/wiki/File%3ABMW_G70%27s_front_Interior.jpg",
    "evidence": "Commons file names the generation code (G70) | shared cabin: i7 is the electric G70 7 Series; identical cabin generation",
-   "years_hit": []
+   "years_hit": [],
+   "source": "BMW press photo P90480098 via bmwblog, BMW roundel verified",
+   "name": "BMW i7 (G70)",
+   "years": "2023-2025"
   },
   {
    "model": "bmw-3-series-2019-2022",
