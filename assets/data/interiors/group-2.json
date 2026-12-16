@@ -1,6 +1,6 @@
 {
  "note": "group-2 interiors: sourced by brand group (Cadillac, Volkswagen, Haval, Changan, Kia, Geely, Land Rover, BAIC, Chevrolet, Porsche, Skoda, Zeekr, Citroen, GAC, Peugeot, Toyota, Bentley, Deepal). One photo may serve several catalogue rows of the same generation; shares_cabin_with records which. Sources are Wikimedia Commons plus, where marked evidence=official-importer, the Egyptian importer gallery; every photo was inspected by eye.",
- "count": 63,
+ "count": 64,
  "entries": [
   {
    "model": "baic-bj30-2024",
@@ -798,6 +798,18 @@
    "evidence": "commons-search",
    "years_hit": [],
    "note": "Macan facelift (type J1K30) cabin, cropped to drop the showroom behind the glass"
+  },
+  {
+   "model": "skoda-kodiaq-2025-2027",
+   "file": "assets/img/interiors/skoda-kodiaq-2025-2027.jpg",
+   "title": "Kodiaq interior (Skoda Egypt highlights module)",
+   "artist": "Skoda Egypt (Skoda Auto)",
+   "license": "manufacturer marketing image, used with the client's decision to put every photo on our own background",
+   "license_class": "official",
+   "source_page": "https://www.skoda-egypt.com/models/kodiaq/kodiaq",
+   "evidence": "official-importer",
+   "years_hit": [],
+   "note": "New-generation Kodiaq cabin, cropped from the wide banner"
   }
  ]
 }

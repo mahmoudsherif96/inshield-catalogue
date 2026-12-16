@@ -1,7 +1,7 @@
 # Interior photo gaps
 
-Repo catalogue.json as committed has 94 of 637 models wired; after tools/merge-interiors.mjs at deploy it is 331 of 637, which is what the site serves.
-Gaps after the merge: 306. Mine (lane2-interiors): 135. byd-chery-mg lane: 83. Unassigned: 195.
+Repo catalogue.json as committed has 94 of 637 models wired; after tools/merge-interiors.mjs at deploy it is 333 of 637, which is what the site serves.
+Gaps after the merge: 304. Mine (lane2-interiors): 134. byd-chery-mg lane: 83. Unassigned: 195.
 
 ## Gaps per brand
 
@@ -27,7 +27,7 @@ Gaps after the merge: 306. Mine (lane2-interiors): 135. byd-chery-mg lane: 83. U
 | Citroen | lane2-interiors | 5 | 7 |
 | Peugeot | lane2-interiors | 5 | 6 |
 | Toyota | lane2-interiors | 4 | 9 |
-| Skoda | lane2-interiors | 3 | 11 |
+| Skoda | lane2-interiors | 2 | 11 |
 | Audi | unassigned | 25 | 33 |
 | BMW | unassigned | 22 | 40 |
 | Mercedes-Benz | unassigned | 15 | 38 |
@@ -276,7 +276,6 @@ Gaps after the merge: 306. Mine (lane2-interiors): 135. byd-chery-mg lane: 83. U
 | Porsche | lane2-interiors | porsche-panamera-protection-kit-2018-2023 | Panamera | 2018-2023 |
 | Porsche | lane2-interiors | porsche-panamera-type-1-protection-kit-2017-2023 | Panamera Type 1 | 2017-2023 |
 | Porsche | lane2-interiors | porsche-panamera-type-2-protection-kit-2017-2023 | Panamera Type 2 | 2017-2023 |
-| Skoda | lane2-interiors | skoda-kodiaq-2025-2027 | Kodiaq | 2025-2027 |
 | Skoda | lane2-interiors | skoda-octavia-a7-interior-protection-kit-2016-2020 | Octavia A7 | 2016-2020 |
 | Skoda | lane2-interiors | skoda-superb-2025-2027 | Superb | 2025-2027 |
 | Toyota | lane2-interiors | toyota-camry-2021-2024 | Camry | 2021-2024 |
