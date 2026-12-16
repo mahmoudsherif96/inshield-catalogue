@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 55,
+ "count": 63,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -51,6 +51,18 @@
    "years_hit": [
     2021
    ]
+  },
+  {
+   "model": "alfa-romeo-giulia-2016-2024",
+   "file": "assets/img/interiors/alfa-romeo-giulia-2016-2024.jpg",
+   "title": "Alfa Romeo GIULIA 2.0 TURBO VELOCE (3BA-95220 0016) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "free-license",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AAlfa_Romeo_GIULIA_2.0_TURBO_VELOCE_%283BA-95220_0016%29_interior.jpg",
+   "evidence": "commons-category-tree",
+   "years_hit": [],
+   "note": ""
   },
   {
    "model": "alfa-romeo-tonale-2023-2024",
@@ -137,6 +149,18 @@
    "years_hit": [
     2018
    ]
+  },
+  {
+   "model": "honda-cr-v-2023-2025",
+   "file": "assets/img/interiors/honda-cr-v-2023-2025.jpg",
+   "title": "2023 Honda CR-V interior.jpg",
+   "artist": "deathpallie325",
+   "license": "CC BY-SA 4.0",
+   "license_class": "free-license",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A2023_Honda_CR-V_interior.jpg",
+   "evidence": "commons-category-tree",
+   "years_hit": [],
+   "note": ""
   },
   {
    "model": "honda-hr-v-type1-2023-2024",
@@ -269,6 +293,18 @@
    "years_hit": []
   },
   {
+   "model": "jaguar-i-pace-2021-2024",
+   "file": "assets/img/interiors/jaguar-i-pace-2021-2024.jpg",
+   "title": "Jaguar I-Pace intérieur.jpg",
+   "artist": "Y.Leclercq",
+   "license": "CC BY-SA 4.0",
+   "license_class": "free-license",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AJaguar_I-Pace_int%C3%A9rieur.jpg",
+   "evidence": "commons-category-tree",
+   "years_hit": [],
+   "note": ""
+  },
+  {
    "model": "jeep-grand-cherokee-4xe-2022-2024",
    "file": "assets/img/interiors/jeep-grand-cherokee-4xe-2022-2024.jpg",
    "title": "2021 Jeep Grand Cherokee L interior.jpg",
@@ -376,6 +412,18 @@
    "source_page": "https://commons.wikimedia.org/wiki/File%3ALexus_LX570_%28DBA-URJ201W-GNZGK%29_interior.JPG",
    "evidence": "commons-category-title",
    "years_hit": []
+  },
+  {
+   "model": "lexus-lx-2022-2024",
+   "file": "assets/img/interiors/lexus-lx-2022-2024.jpg",
+   "title": "Lexus LX 600 \"EXECUTIVE\" (3BA-VJA310W-GKULZ) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "free-license",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ALexus_LX_600_%22EXECUTIVE%22_%283BA-VJA310W-GKULZ%29_interior.jpg",
+   "evidence": "commons-category-tree",
+   "years_hit": [],
+   "note": ""
   },
   {
    "model": "lexus-rx-2020-2022",
@@ -490,6 +538,30 @@
    ]
   },
   {
+   "model": "rolls-royce-phantom-2018-2024",
+   "file": "assets/img/interiors/rolls-royce-phantom-2018-2024.jpg",
+   "title": "Rolls-Royce Phantom VIII Series II Scivaro Grey Peony Pink Iceland Moss (5).jpg",
+   "artist": "Damian B Oh",
+   "license": "CC BY-SA 4.0",
+   "license_class": "free-license",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ARolls-Royce_Phantom_VIII_Series_II_Scivaro_Grey_Peony_Pink_Iceland_Moss_%285%29.jpg",
+   "evidence": "commons-category-tree",
+   "years_hit": [],
+   "note": ""
+  },
+  {
+   "model": "seat-ibiza-2026-2027",
+   "file": "assets/img/interiors/seat-ibiza-2026-2027.jpg",
+   "title": "2026 SEAT Ibiza FR 6F Auto Zuerich 2025 DSC 3588.jpg",
+   "artist": "Alexander Migl",
+   "license": "CC BY-SA 4.0",
+   "license_class": "free-license",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A2026_SEAT_Ibiza_FR_6F_Auto_Zuerich_2025_DSC_3588.jpg",
+   "evidence": "commons-category-tree",
+   "years_hit": [],
+   "note": ""
+  },
+  {
    "model": "seat-tarraco-interior-protection-kit-2021-2023",
    "file": "assets/img/interiors/seat-tarraco-interior-protection-kit-2021-2023.jpg",
    "title": "2024 SEAT Tarraco SE Technology TDI - 1968cc 2.0 (150PS) Diesel - 06-2024, Interior.jpg",
@@ -526,6 +598,18 @@
    "source_page": "https://commons.wikimedia.org/wiki/File%3ASsangYong_Torres_J100_Brown_Interior_%281%29.jpg",
    "evidence": "commons-category-title",
    "years_hit": []
+  },
+  {
+   "model": "subaru-crosstrek-2025-2027",
+   "file": "assets/img/interiors/subaru-crosstrek-2025-2027.jpg",
+   "title": "Subaru CROSSTREK Limited (5AA-GUE) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "free-license",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ASubaru_CROSSTREK_Limited_%285AA-GUE%29_interior.jpg",
+   "evidence": "commons-category-tree",
+   "years_hit": [],
+   "note": ""
   },
   {
    "model": "subaru-forester-protection-kit-2022-2024",
@@ -640,6 +724,18 @@
    "source_page": "https://commons.wikimedia.org/wiki/File%3AVOLVO_XC40_RECHARGE_INTERIOR.jpg",
    "evidence": "commons-category-title",
    "years_hit": []
+  },
+  {
+   "model": "volvo-xc60-2023-2024",
+   "file": "assets/img/interiors/volvo-xc60-2023-2024.jpg",
+   "title": "2017 Volvo XC60 D4 R-Design Automatic 2.0 Interior.jpg",
+   "artist": "Vauxford",
+   "license": "CC BY-SA 4.0",
+   "license_class": "free-license",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A2017_Volvo_XC60_D4_R-Design_Automatic_2.0_Interior.jpg",
+   "evidence": "commons-category-tree",
+   "years_hit": [],
+   "note": ""
   },
   {
    "model": "volvo-xc90-2023-2024",
