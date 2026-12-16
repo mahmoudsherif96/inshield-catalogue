@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 29,
+ "count": 36,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -332,6 +332,83 @@
    "years_hit": [
     2024
    ]
+  },
+  {
+   "model": "mercedes-benz-a-class-2019-2022",
+   "file": "assets/img/interiors/mercedes-benz-a-class-2019-2022.jpg",
+   "title": "Mercedes-AMG A35 4MATIC Edition 1 (W177) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AMercedes-AMG_A35_4MATIC_Edition_1_%28W177%29_interior.jpg",
+   "evidence": "Commons file names generation W177 and the model",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-c-class-w206-2022-2026",
+   "file": "assets/img/interiors/mercedes-benz-c-class-w206-2022-2026.jpg",
+   "title": "Mercedes-AMG C63 S E PERFORMANCE (W206) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AMercedes-AMG_C63_S_E_PERFORMANCE_%28W206%29_interior.jpg",
+   "evidence": "Commons file names generation W206 and the model",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-e-class-w213-2020-2023",
+   "file": "assets/img/interiors/mercedes-benz-e-class-w213-2020-2023.jpg",
+   "title": "Mercedes-Benz W213 (E-class) interior.jpg",
+   "artist": "Kārlis Dambrāns",
+   "license": "CC BY 2.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AMercedes-Benz_W213_%28E-class%29_interior.jpg",
+   "evidence": "Commons file names generation W213 and the model",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-g-class-2019-2024",
+   "file": "assets/img/interiors/mercedes-benz-g-class-2019-2024.jpg",
+   "title": "Mercedes-Benz G 400 d (W463) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AMercedes-Benz_G_400_d_%28W463%29_interior.jpg",
+   "evidence": "Commons file names generation W463 and the model",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-glc-class-2017-2022",
+   "file": "assets/img/interiors/mercedes-benz-glc-class-2017-2022.jpg",
+   "title": "Mercedes-Benz GLC 220d 4MATIC (X253) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AMercedes-Benz_GLC_220d_4MATIC_%28X253%29_interior.jpg",
+   "evidence": "Commons file names generation X253 and the model",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-glc-class-2023-2027",
+   "file": "assets/img/interiors/mercedes-benz-glc-class-2023-2027.jpg",
+   "title": "Mercedes-Benz GLC 220d 4MATIC (X254) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AMercedes-Benz_GLC_220d_4MATIC_%28X254%29_interior.jpg",
+   "evidence": "Commons file names generation X254 and the model",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-s-class-2021-2026",
+   "file": "assets/img/interiors/mercedes-benz-s-class-2021-2026.jpg",
+   "title": "Mercedes-AMG S 63 E PERFORMANCE (W223) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AMercedes-AMG_S_63_E_PERFORMANCE_%28W223%29_interior.jpg",
+   "evidence": "Commons file names generation W223 and the model",
+   "years_hit": []
   },
   {
    "model": "mg-4-ev-2025",
