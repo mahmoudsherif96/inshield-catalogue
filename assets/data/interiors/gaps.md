@@ -1,7 +1,7 @@
 # Interior photo gaps
 
-Repo catalogue.json as committed has 94 of 637 models wired; after tools/merge-interiors.mjs at deploy it is 336 of 637, which is what the site serves.
-Gaps after the merge: 301. Mine (lane2-interiors): 133. byd-chery-mg lane: 83. Unassigned: 195.
+Repo catalogue.json as committed has 94 of 637 models wired; after tools/merge-interiors.mjs at deploy it is 339 of 637, which is what the site serves.
+Gaps after the merge: 298. Mine (lane2-interiors): 129. byd-chery-mg lane: 83. Unassigned: 195.
 
 ## Gaps per brand
 
@@ -18,9 +18,9 @@ Gaps after the merge: 301. Mine (lane2-interiors): 133. byd-chery-mg lane: 83. U
 | Kia | lane2-interiors | 6 | 14 |
 | BAIC | lane2-interiors | 9 | 11 |
 | Porsche | lane2-interiors | 8 | 12 |
-| Land Rover | lane2-interiors | 7 | 11 |
+| Land Rover | lane2-interiors | 4 | 11 |
 | GAC | lane2-interiors | 8 | 9 |
-| Zeekr | lane2-interiors | 6 | 8 |
+| Zeekr | lane2-interiors | 5 | 8 |
 | Bentley | lane2-interiors | 6 | 7 |
 | Deepal | lane2-interiors | 6 | 8 |
 | Chevrolet | lane2-interiors | 5 | 11 |
@@ -256,10 +256,8 @@ Gaps after the merge: 301. Mine (lane2-interiors): 133. byd-chery-mg lane: 83. U
 | Kia | lane2-interiors | kia-sportage-2026-2027 | Sportage | 2026-2027 |
 | Kia | lane2-interiors | kia-xceed-2021-2025 | Xceed | 2021-2025 |
 | Land Rover | lane2-interiors | land-rover-range-rover-discovery-2019-2023-sport-2019-2023 | Range Rover Discovery 2019-2023 Sport | 2019-2023 |
-| Land Rover | lane2-interiors | land-rover-range-rover-discovery-2021-2027 | Range Rover Discovery | 2021-2027 |
 | Land Rover | lane2-interiors | land-rover-range-rover-evoque-2020-2023 | Range Rover Evoque | 2020-2023 |
 | Land Rover | lane2-interiors | land-rover-range-rover-evoque-2024-2026 | Range Rover Evoque | 2024-2026 |
-| Land Rover | lane2-interiors | land-rover-range-rover-interior-protection-kit-2023-2024 | Range Rover | 2023-2024 |
 | Land Rover | lane2-interiors | land-rover-range-rover-sport-2023-2027 | Range Rover Sport | 2023-2027 |
 | Land Rover | lane2-interiors | land-rover-range-rover-vogue-2013-2016 | Range Rover Vogue | 2013-2016 |
 | Peugeot | lane2-interiors | peugeot-3008-interior-protection-kit-2024 | 3008 | 2024-2024 |
@@ -295,7 +293,6 @@ Gaps after the merge: 301. Mine (lane2-interiors): 133. byd-chery-mg lane: 83. U
 | Volkswagen | lane2-interiors | volkswagen-touareg-2019-2026 | Touareg | 2019-2026 |
 | Zeekr | lane2-interiors | zeekr-001-fr-2024 | 001 FR | 2024-2024 |
 | Zeekr | lane2-interiors | zeekr-007-2024 | 007 | 2024-2024 |
-| Zeekr | lane2-interiors | zeekr-009-grand-2024 | 009 Grand | 2024-2024 |
 | Zeekr | lane2-interiors | zeekr-7x-2024-2027 | 7X | 2024-2027 |
 | Zeekr | lane2-interiors | zeekr-8x-2026-2027 | 8X | 2026-2027 |
 | Zeekr | lane2-interiors | zeekr-x-2023-2027 | X | 2023-2027 |

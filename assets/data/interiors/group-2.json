@@ -1,6 +1,6 @@
 {
  "note": "group-2 interiors: sourced by brand group (Cadillac, Volkswagen, Haval, Changan, Kia, Geely, Land Rover, BAIC, Chevrolet, Porsche, Skoda, Zeekr, Citroen, GAC, Peugeot, Toyota, Bentley, Deepal). One photo may serve several catalogue rows of the same generation; shares_cabin_with records which. Sources are Wikimedia Commons plus, where marked evidence=official-importer, the Egyptian importer gallery; every photo was inspected by eye.",
- "count": 65,
+ "count": 69,
  "entries": [
   {
    "model": "baic-bj30-2024",
@@ -823,6 +823,58 @@
    "evidence": "commons-search",
    "years_hit": [],
    "note": "Defender L663 cabin"
+  },
+  {
+   "model": "land-rover-range-rover-discovery-2019-2023",
+   "file": "assets/img/interiors/land-rover-range-rover-discovery-2019-2023.jpg",
+   "title": "L462 Land Rover Discovery Interior.jpg",
+   "artist": "Iamjosemon",
+   "license": "CC BY 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:L462_Land_Rover_Discovery_Interior.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/Special:FilePath/L462%20Land%20Rover%20Discovery%20Interior.jpg",
+   "evidence": "commons-search",
+   "years_hit": [],
+   "note": "Discovery L462 cabin, cropped to drop the burned-in timestamp"
+  },
+  {
+   "model": "land-rover-range-rover-discovery-2021-2027",
+   "file": "assets/img/interiors/land-rover-range-rover-discovery-2021-2027.jpg",
+   "title": "L462 Land Rover Discovery Interior.jpg",
+   "artist": "Iamjosemon",
+   "license": "CC BY 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:L462_Land_Rover_Discovery_Interior.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/Special:FilePath/L462%20Land%20Rover%20Discovery%20Interior.jpg",
+   "evidence": "commons-search",
+   "years_hit": [],
+   "note": "Same L462 cabin as the 2019-2023 row"
+  },
+  {
+   "model": "land-rover-range-rover-interior-protection-kit-2023-2024",
+   "file": "assets/img/interiors/land-rover-range-rover-interior-protection-kit-2023-2024.jpg",
+   "title": "Land Rover Range Rover Autobiography L460 Deep Garnet (1).jpg",
+   "artist": "Damian B Oh",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Land_Rover_Range_Rover_Autobiography_L460_Deep_Garnet_(1).jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Land%20Rover%20Range%20Rover%20Autobiography%20L460%20Deep%20Garnet%20(1).jpg",
+   "evidence": "commons-search",
+   "years_hit": [],
+   "note": "Range Rover L460 cabin"
+  },
+  {
+   "model": "zeekr-009-grand-2024",
+   "file": "assets/img/interiors/zeekr-009-grand-2024.jpg",
+   "title": "Zeekr 009 008.jpg",
+   "artist": "JustAnotherCarDesigner",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Zeekr_009_008.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Zeekr%20009%20008.jpg",
+   "evidence": "commons-search",
+   "years_hit": [],
+   "note": "Zeekr 009 front cabin; the Grand differs in the rear seats"
   }
  ]
 }
