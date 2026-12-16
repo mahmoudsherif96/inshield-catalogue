@@ -1,6 +1,7 @@
 {
  "group": "group-6",
  "brands": [
+  "bentley",
   "chevrolet",
   "land-rover",
   "lexus",
@@ -61,6 +62,17 @@
    "license_class": "licensed",
    "source_page": "https://commons.wikimedia.org/wiki/File:2023_Volkswagen_Golf_GTI_interior.jpg",
    "evidence": "Commons file described as the dashboard of a 2023 Volkswagen Golf GTI 5-door hatchback, i.e. the Mk8 GTI the 2021-2022 row covers; Mk8 twin-screen dash with the red GTI badge on the wheel rim and the VW roundel on the hub; cropped above the dealer floor mat so no dealer text is in frame; no people, no watermark",
+   "years_hit": []
+  },
+  {
+   "model": "bentley-continental-gt-type1-interior-protection-kit-2020-2024",
+   "file": "assets/img/interiors/bentley-continental-gt-type1-interior-protection-kit-2020-2024.jpg",
+   "title": "宾利欧陆 2024款 4.0T GT V8 中控方向盘",
+   "artist": "汽车之家 autohome (third-party photo)",
+   "license": "unclear",
+   "license_class": "unclear",
+   "source_page": "https://car.autohome.com.cn/pic/series/305-10.html",
+   "evidence": "autohome 中控方向盘 gallery for 宾利欧陆 (Continental GT), page title names the series; frame is the 2024款 4.0T GT V8 cabin, the third-generation GT the 2020-2024 row covers (rotating display, horizontal dash vents, B badge on the wheel); a different frame from the one on the Type 2 row; no people, no watermark",
    "years_hit": []
   }
  ]
