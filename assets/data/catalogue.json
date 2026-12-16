@@ -6436,7 +6436,8 @@
        "ar": "الأبواب",
        "canonical": "Door Trim"
       }
-     ]
+     ],
+     "interior": "assets/img/interiors/byd-qin-l-dm-i-2026-2027.jpg"
     },
     {
      "id": "byd-qin-l-dm-i-2024",
@@ -6962,7 +6963,8 @@
        ],
        "piecesFrom": "legends-index.json"
       }
-     ]
+     ],
+     "interior": "assets/img/interiors/byd-e2-2023.jpg"
     },
     {
      "id": "byd-dolphin-surf-2025-2027",
@@ -21860,7 +21862,8 @@
        "ar": "إضاءة الصالون",
        "canonical": "LED Reading"
       }
-     ]
+     ],
+     "interior": "assets/img/interiors/volkswagen-golf-gti-type2-interior-protection-kit-2021-2022.jpg"
     },
     {
      "id": "volkswagen-tiguan-interior-protection-kit-2017",
@@ -49811,7 +49814,8 @@
        "en": "Dashboard",
        "ar": "العدادات"
       }
-     ]
+     ],
+     "interior": "assets/img/interiors/forthing-s7-2025-2027.jpg"
     },
     {
      "id": "forthing-t5-2022-2027",
@@ -50173,7 +50177,8 @@
        "ar": "الأبواب",
        "canonical": "Door Trim"
       }
-     ]
+     ],
+     "interior": "assets/img/interiors/infiniti-qx80-2018.jpg"
     },
     {
      "id": "infiniti-qx60-2017",
@@ -54677,7 +54682,8 @@
        ],
        "piecesFrom": "lane-acura-to-bestune.legends.json"
       }
-     ]
+     ],
+     "interior": "assets/img/interiors/rox-adamas-2024-2027.jpg"
     },
     {
      "id": "rox-01-2024-2027",

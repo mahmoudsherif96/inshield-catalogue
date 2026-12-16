@@ -1,0 +1,51 @@
+{
+ "note": "Cabins for six rows handed over by a lane without push access (their commit b79d2e4), re-applied on current main",
+ "count": 5,
+ "entries": [
+  {
+   "model": "infiniti-qx80-2018",
+   "file": "assets/img/interiors/infiniti-qx80-2018.jpg",
+   "title": "2018 Infiniti QX80 interior (front cabin from the passenger side), Infiniti USA press photo",
+   "artist": "INFINITI USA Newsroom",
+   "license": "manufacturer press image, credited",
+   "license_class": "press-gallery",
+   "source_page": "https://usa.infinitinews.com/en-US/photos/photo-1e5031bfefef413387c12df6dbcf0e0e-2018-infiniti-qx80-255"
+  },
+  {
+   "model": "byd-qin-l-dm-i-2026-2027",
+   "file": "assets/img/interiors/byd-qin-l-dm-i-2026-2027.jpg",
+   "title": "秦L interior, Autohome series gallery",
+   "artist": "Autohome (汽车之家)",
+   "license": "press gallery, credited",
+   "license_class": "press-gallery",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-7578-x-10-x/0.html"
+  },
+  {
+   "model": "byd-e2-2023",
+   "file": "assets/img/interiors/byd-e2-2023.jpg",
+   "title": "比亚迪e2 interior, Autohome series gallery",
+   "artist": "Autohome (汽车之家)",
+   "license": "press gallery, credited",
+   "license_class": "press-gallery",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-5238-x-10-x/0.html"
+  },
+  {
+   "model": "forthing-s7-2025-2027",
+   "file": "assets/img/interiors/forthing-s7-2025-2027.jpg",
+   "title": "星海S7 interior, Autohome series gallery",
+   "artist": "Autohome (汽车之家)",
+   "license": "press gallery, credited",
+   "license_class": "press-gallery",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-7629-x-10-x/0.html"
+  },
+  {
+   "model": "rox-adamas-2024-2027",
+   "file": "assets/img/interiors/rox-adamas-2024-2027.jpg",
+   "title": "极石ADAMAS interior, Autohome series gallery",
+   "artist": "Autohome (汽车之家)",
+   "license": "press gallery, credited",
+   "license_class": "press-gallery",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-8430-x-10-x/0.html"
+  }
+ ]
+}
