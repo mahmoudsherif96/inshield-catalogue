@@ -647,6 +647,7 @@
     });
     var sw = document.getElementById('shipWa');
     if (sw) {
+      sw.setAttribute('data-wa-live', '1');
       var h = waHref(['السلام عليكم، عايز أعرف الشحن']
         .concat(ORDER_GOV ? [ORDER_GOV.ar] : []).join('\n'));
       if (h) sw.setAttribute('href', h);
@@ -668,6 +669,34 @@
     if (!n) return '';
     return 'https://wa.me/' + n + (text ? '?text=' + encodeURIComponent(text) : '');
   }
+
+  /* سطر الواتساب اللي بيجهز نفسه: بيقول الزائر كان واقف على أنهي صفحة،
+     بكلامه هو مش بكلام محل. صفحة موديل = اسم العربية زي ما عنوان الصفحة
+     بيكتبه بالحرف. ماركة = اسم الماركة بس. أي صفحة تانية = سطر عام،
+     من غير ما نخترع عربية الزائر مطلبش عنها. مفيش سعر ومفيش وعد. */
+  function waPageLine() {
+    var parts = (location.hash || '').split('?')[0].replace(/^#\/?/, '').split('/').filter(Boolean);
+    var brand = null, model = null;
+    if (parts[0] === 'kit' && parts[1] && parts[2]) {
+      brand = brandById[decodeURIComponent(parts[1])] || null;
+      if (brand) {
+        var id = decodeURIComponent(parts[2]);
+        model = (brand.models || []).filter(function (x) { return x.id === id; })[0] || null;
+      }
+    } else if ((parts[0] === 'brand' || parts[0] === 'models') && parts[1]) {
+      brand = brandById[decodeURIComponent(parts[1])] || null;
+    } else if (parts[0] === 'search' && urlState && urlState.b) {
+      brand = brandById[urlState.b] || null;
+    }
+    if (LANG === 'en') {
+      if (brand && model) return 'Hello, I would like a protection kit for a ' + latLine(brand, model);
+      if (brand) return 'Hello, I would like to see the ' + brand.name + ' kits';
+      return 'Hello, I would like to know more about the protection kits';
+    }
+    if (brand && model) return 'السلام عليكم، عايز كيت حماية لعربية ' + arLine(brand, model);
+    if (brand) return 'السلام عليكم، عايز أشوف كيتات ' + brand.ar;
+    return 'السلام عليكم، عايز أعرف أكتر عن كيتات الحماية';
+  }
   function fbHref() { return CONTACT.facebook || ''; }
   /* لينك اللوكيشن: اللينك اللي صاحب المحل بعته بنفسه وبس.
      مفيش بحث على الخريطة بالاسم، لأن ده تخمين بيوصل الناس مكان غلط. */
@@ -686,7 +715,10 @@
     paintGov();
     var scope = root || document;
     [].forEach.call(scope.querySelectorAll('[data-wa]'), function (el) {
-      var href = waHref(el.getAttribute('data-wa-text') || currentWaText || t('wa.hi'));
+      /* الأزرار اللي رسالتها بتتبني في الكود (اختيار القطع، الشحن بالمحافظة)
+         بتفضل بإيدها، والسطر العام مابيمسهاش. */
+      if (el.hasAttribute('data-wa-live')) return;
+      var href = waHref(el.getAttribute('data-wa-text') || currentWaText || waPageLine());
       if (href) { el.setAttribute('href', href); el.setAttribute('target', '_blank'); }
       else { el.classList.add('is-off'); }
     });
@@ -3038,6 +3070,7 @@
   function bindKitPick(host, b, m, baseText) {
     var box = host.querySelector('#kpPick');
     var wa = host.querySelector('.ki-contacts .ki-act.is-wa');
+    if (wa) wa.setAttribute('data-wa-live', '1');
     var allBtn = host.querySelector('#kpAll');
     var bar = document.getElementById('kpBar');
     if (!bar) {
@@ -3447,6 +3480,7 @@
     var countEl = document.getElementById('kpCount');
     var warnEl = document.getElementById('kpWarn');
     var waBtn = document.getElementById('kiWa');
+    if (waBtn) waBtn.setAttribute('data-wa-live', '1');
     var main = document.getElementById('kmMain');
     var thumbs = document.getElementById('kmThumbs');
     var modes = bindModes(host, function () { paintCount(); });
@@ -3985,6 +4019,9 @@
       var target = document.getElementById(h.slice(1));
       if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+    /* أزرار الواتساب في الهيدر والفوتر بتاخد سطر الصفحة اللي الزائر واقف عليها.
+       بعد الرسم، عشان السطر يبقى فيه اسم العربية اللي اتفتحت. */
+    bindContactLinks(document);
   }
 
   /* ---------------- language ---------------- */
