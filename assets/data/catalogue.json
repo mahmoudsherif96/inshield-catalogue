@@ -6693,7 +6693,51 @@
        "yt": 2025,
        "draw": [],
        "conf": [],
-       "handle": "chery-arrizo-8-pro-interior-protection-kit-2025"
+       "handle": "chery-arrizo-8-pro-interior-protection-kit-2025",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "4-5",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "4-5",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -6758,10 +6802,84 @@
        "yt": 2027,
        "draw": [],
        "conf": [],
-       "handle": "chery-arrizo-6-gt-interior-protection-kit-2023-2027"
+       "handle": "chery-arrizo-6-gt-interior-protection-kit-2023-2027",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "AC Control",
+         "ar": "كنترول المكيف"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "4",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "5",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "6",
+         "en": "Rear AC",
+         "ar": "التكييف الخلفي"
+        },
+        {
+         "n": "7-10",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
       }
      ],
-     "interior": "assets/img/interiors/chery-arrizo-6-gt-2023-2027.jpg"
+     "interior": "assets/img/interiors/chery-arrizo-6-gt-2023-2027.jpg",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "AC Control",
+       "ar": "كنترول المكيف"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "4",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "5",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "6",
+       "en": "Rear AC",
+       "ar": "التكييف الخلفي"
+      },
+      {
+       "n": "7-10",
+       "en": "Door Trim",
+       "ar": "الأبواب"
+      }
+     ]
     },
     {
      "id": "chery-arrizo-5-gt-2023",
@@ -6785,7 +6903,81 @@
        "yt": 2023,
        "draw": [],
        "conf": [],
-       "handle": "chery-arrizo-5-gt-interior-protection-kit-2023"
+       "handle": "chery-arrizo-5-gt-interior-protection-kit-2023",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "AC Control",
+         "ar": "كنترول المكيف"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "4",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "5",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "6",
+         "en": "Rear AC",
+         "ar": "التكييف الخلفي"
+        },
+        {
+         "n": "7-10",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "AC Control",
+       "ar": "كنترول المكيف"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "4",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "5",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "6",
+       "en": "Rear AC",
+       "ar": "التكييف الخلفي"
+      },
+      {
+       "n": "7-10",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -6811,7 +7003,71 @@
        "yt": 2025,
        "draw": [],
        "conf": [],
-       "handle": "chery-ant-interior-protection-kit-2025"
+       "handle": "chery-ant-interior-protection-kit-2025",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "4-6",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "7",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "8-9",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "4-6",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "7",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "8-9",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -6839,10 +7095,84 @@
        "yt": 2027,
        "draw": [],
        "conf": [],
-       "handle": "chery-tiggo-9-2024-2027-interior-protection-kit-pre-cut-film"
+       "handle": "chery-tiggo-9-2024-2027-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "4",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "5",
+         "en": "Rear AC",
+         "ar": "التكييف الخلفي"
+        },
+        {
+         "n": "6",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون"
+        },
+        {
+         "n": "7-18",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
       }
      ],
-     "interior": "assets/img/interiors/chery-tiggo-9-2024-2027.jpg"
+     "interior": "assets/img/interiors/chery-tiggo-9-2024-2027.jpg",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "4",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "5",
+       "en": "Rear AC",
+       "ar": "التكييف الخلفي"
+      },
+      {
+       "n": "6",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون"
+      },
+      {
+       "n": "7-18",
+       "en": "Door Trim",
+       "ar": "الأبواب"
+      }
+     ]
     },
     {
      "id": "chery-tiggo-8-pro-2025-2027",
@@ -6869,7 +7199,81 @@
        "yt": 2027,
        "draw": [],
        "conf": [],
-       "handle": "chery-tiggo-8-pro-interior-protection-kit-2025-2026"
+       "handle": "chery-tiggo-8-pro-interior-protection-kit-2025-2026",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "AC Control",
+         "ar": "كنترول المكيف"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "4-6",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "7",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "8",
+         "en": "Rear AC Trim",
+         "ar": "التكييف الخلفي"
+        },
+        {
+         "n": "9-20",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "AC Control",
+       "ar": "كنترول المكيف"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "4-6",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "7",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "8",
+       "en": "Rear AC Trim",
+       "ar": "التكييف الخلفي"
+      },
+      {
+       "n": "9-20",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -6900,10 +7304,74 @@
        "yt": 2027,
        "draw": [],
        "conf": [],
-       "handle": "chery-tiggo-8-pro-max-2025-2027-interior-protection-kit-pre-cut-film"
+       "handle": "chery-tiggo-8-pro-max-2025-2027-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "3-5",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "6",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "7",
+         "en": "Rear AC Trim",
+         "ar": "التكييف الخلفي"
+        },
+        {
+         "n": "8-19",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
       }
      ],
-     "interior": "assets/img/interiors/chery-tiggo-8-pro-max-2025-2027.jpg"
+     "interior": "assets/img/interiors/chery-tiggo-8-pro-max-2025-2027.jpg",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "3-5",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "6",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "7",
+       "en": "Rear AC Trim",
+       "ar": "التكييف الخلفي"
+      },
+      {
+       "n": "8-19",
+       "en": "Door Trim",
+       "ar": "الأبواب"
+      }
+     ]
     },
     {
      "id": "chery-tiggo-8-pro-max-2022-2024",
@@ -7005,10 +7473,84 @@
        "yt": 2024,
        "draw": [],
        "conf": [],
-       "handle": "chery-tiggo-8-pro-interior-protection-kit-2021-2023"
+       "handle": "chery-tiggo-8-pro-interior-protection-kit-2021-2023",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3",
+         "en": "AC Control",
+         "ar": "كنترول المكيف"
+        },
+        {
+         "n": "4",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "5-6",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "7",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "8-11",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
       }
      ],
-     "interior": "assets/img/interiors/chery-tiggo-8-pro-2021-2024.jpg"
+     "interior": "assets/img/interiors/chery-tiggo-8-pro-2021-2024.jpg",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3",
+       "en": "AC Control",
+       "ar": "كنترول المكيف"
+      },
+      {
+       "n": "4",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "5-6",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "7",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "8-11",
+       "en": "Door Trim",
+       "ar": "الأبواب"
+      }
+     ]
     },
     {
      "id": "chery-tiggo-7-pro-max-2024-2027",
@@ -7038,10 +7580,94 @@
        "yt": 2027,
        "draw": [],
        "conf": [],
-       "handle": "chery-tiggo-7-pro-max-2027-2025-interior-protection-kit-pre-cut-film"
+       "handle": "chery-tiggo-7-pro-max-2027-2025-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "AC Control",
+         "ar": "كنترول المكيف"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "4",
+         "en": "Rear AC",
+         "ar": "التكييف الخلفي"
+        },
+        {
+         "n": "5-6",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "7",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "8",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون"
+        },
+        {
+         "n": "9-12",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
       }
      ],
-     "interior": "assets/img/interiors/chery-tiggo-7-pro-max-2024-2027.jpg"
+     "interior": "assets/img/interiors/chery-tiggo-7-pro-max-2024-2027.jpg",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "AC Control",
+       "ar": "كنترول المكيف"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "4",
+       "en": "Rear AC",
+       "ar": "التكييف الخلفي"
+      },
+      {
+       "n": "5-6",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "7",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "8",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون"
+      },
+      {
+       "n": "9-12",
+       "en": "Door Trim",
+       "ar": "الأبواب"
+      }
+     ]
     },
     {
      "id": "chery-tiggo-8-2024-2027",
@@ -7072,10 +7698,64 @@
        "yt": 2027,
        "draw": [],
        "conf": [],
-       "handle": "chery-tiggo-8-interior-protection-kit-2024-2027"
+       "handle": "chery-tiggo-8-interior-protection-kit-2024-2027",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3-4",
+         "en": "AC Control",
+         "ar": "كنترول المكيف"
+        },
+        {
+         "n": "5",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "6",
+         "en": "Frame Of Console",
+         "ar": "فريم الكونسول"
+        }
+       ]
       }
      ],
-     "interior": "assets/img/interiors/chery-tiggo-8-2024-2027.jpg"
+     "interior": "assets/img/interiors/chery-tiggo-8-2024-2027.jpg",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3-4",
+       "en": "AC Control",
+       "ar": "كنترول المكيف"
+      },
+      {
+       "n": "5",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "6",
+       "en": "Frame Of Console",
+       "ar": "فريم الكونسول"
+      }
+     ]
     },
     {
      "id": "chery-tiggo-7-pro-2022-2026",
@@ -7103,10 +7783,74 @@
        "yt": 2026,
        "draw": [],
        "conf": [],
-       "handle": "chery-tiggo-7-pro-interior-protection-kit-2026-2022"
+       "handle": "chery-tiggo-7-pro-interior-protection-kit-2026-2022",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3",
+         "en": "AC Control Screen",
+         "ar": "كنترول المكيف"
+        },
+        {
+         "n": "4",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "5",
+         "en": "Frame Of Console",
+         "ar": "فريم الكونسول"
+        },
+        {
+         "n": "6",
+         "en": "Back Screen",
+         "ar": "شاشة إعدادات الخلفية"
+        }
+       ]
       }
      ],
-     "interior": "assets/img/interiors/chery-tiggo-7-pro-2022-2026.jpg"
+     "interior": "assets/img/interiors/chery-tiggo-7-pro-2022-2026.jpg",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3",
+       "en": "AC Control Screen",
+       "ar": "كنترول المكيف"
+      },
+      {
+       "n": "4",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "5",
+       "en": "Frame Of Console",
+       "ar": "فريم الكونسول"
+      },
+      {
+       "n": "6",
+       "en": "Back Screen",
+       "ar": "شاشة إعدادات الخلفية"
+      }
+     ]
     },
     {
      "id": "chery-tiggo-8-2022-2023",
@@ -7137,7 +7881,61 @@
        "yt": 2023,
        "draw": [],
        "conf": [],
-       "handle": "chery-tiggo-8-interior-protection-kit-360-2022-2023"
+       "handle": "chery-tiggo-8-interior-protection-kit-360-2022-2023",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3-4",
+         "en": "AC Control",
+         "ar": "كنترول المكيف"
+        },
+        {
+         "n": "5",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "6",
+         "en": "Frame Of Console",
+         "ar": "فريم الكونسول"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3-4",
+       "en": "AC Control",
+       "ar": "كنترول المكيف"
+      },
+      {
+       "n": "5",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "6",
+       "en": "Frame Of Console",
+       "ar": "فريم الكونسول"
       }
      ]
     },
@@ -7163,7 +7961,51 @@
        "yt": 2023,
        "draw": [],
        "conf": [],
-       "handle": "chery-tiggo-4-interior-protection-kit-2019-2023"
+       "handle": "chery-tiggo-4-interior-protection-kit-2019-2023",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "4",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "4",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
       }
      ]
     },
@@ -7189,7 +8031,51 @@
        "yt": 2026,
        "draw": [],
        "conf": [],
-       "handle": "chery-arrizo-6-interior-protection-kit-2027-2022"
+       "handle": "chery-arrizo-6-interior-protection-kit-2027-2022",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3",
+         "en": "AC Control",
+         "ar": "كنترول المكيف"
+        },
+        {
+         "n": "4",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3",
+       "en": "AC Control",
+       "ar": "كنترول المكيف"
+      },
+      {
+       "n": "4",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
       }
      ]
     },
@@ -7218,10 +8104,74 @@
        "yt": 2027,
        "draw": [],
        "conf": [],
-       "handle": "chery-arrizo-8-2022-2027-interior-protection-kit-pre-cut-film"
+       "handle": "chery-arrizo-8-2022-2027-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "AC Control",
+         "ar": "كنترول المكيف"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "4",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "5-7",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "8-11",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
       }
      ],
-     "interior": "assets/img/interiors/chery-arrizo-8-2022-2027.jpg"
+     "interior": "assets/img/interiors/chery-arrizo-8-2022-2027.jpg",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "AC Control",
+       "ar": "كنترول المكيف"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "4",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "5-7",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "8-11",
+       "en": "Door Trim",
+       "ar": "الأبواب"
+      }
+     ]
     }
    ]
   },
@@ -11575,7 +12525,61 @@
        "yt": 2024,
        "draw": [],
        "conf": [],
-       "handle": "mg-yunhai-2024-interior-protection-kit-pre-cut-film"
+       "handle": "mg-yunhai-2024-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3-4",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "5",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "6-11",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3-4",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "5",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "6-11",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -11601,7 +12605,51 @@
        "yt": 2024,
        "draw": [],
        "conf": [],
-       "handle": "mg-yep-plus-2024-interior-protection-kit-pre-cut-film"
+       "handle": "mg-yep-plus-2024-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "4-5",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "4-5",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -11627,7 +12675,81 @@
        "yt": 2023,
        "draw": [],
        "conf": [],
-       "handle": "mg-yep-2023-interior-protection-kit-pre-cut-film"
+       "handle": "mg-yep-2023-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Frame Screen",
+         "ar": "فريم الشاشة"
+        },
+        {
+         "n": "3",
+         "en": "AC Control",
+         "ar": "كنترول المكيف"
+        },
+        {
+         "n": "4",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "5-6",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "7",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "8-9",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Frame Screen",
+       "ar": "فريم الشاشة"
+      },
+      {
+       "n": "3",
+       "en": "AC Control",
+       "ar": "كنترول المكيف"
+      },
+      {
+       "n": "4",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "5-6",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "7",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "8-9",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -11653,7 +12775,41 @@
        "yt": 2025,
        "draw": [],
        "conf": [],
-       "handle": "mg-xiangjing-2025-interior-protection-kit-pre-cut-film"
+       "handle": "mg-xiangjing-2025-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3-8",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3-8",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -11679,7 +12835,81 @@
        "yt": 2022,
        "draw": [],
        "conf": [],
-       "handle": "mg-whales-2022-interior-protection-kit-pre-cut-film"
+       "handle": "mg-whales-2022-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "3-4",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "5",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "6",
+         "en": "Rear AC",
+         "ar": "التكييف الخلفي"
+        },
+        {
+         "n": "7",
+         "en": "Cup Holder",
+         "ar": "حامل الاكواب"
+        },
+        {
+         "n": "8-15",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "3-4",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "5",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "6",
+       "en": "Rear AC",
+       "ar": "التكييف الخلفي"
+      },
+      {
+       "n": "7",
+       "en": "Cup Holder",
+       "ar": "حامل الاكواب"
+      },
+      {
+       "n": "8-15",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -11705,7 +12935,61 @@
        "yt": 2022,
        "draw": [],
        "conf": [],
-       "handle": "mg-rx5-max-2022-interior-protection-kit-pre-cut-film"
+       "handle": "mg-rx5-max-2022-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "3-5",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "6",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "7-10",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "3-5",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "6",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "7-10",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -11731,7 +13015,81 @@
        "yt": 2022,
        "draw": [],
        "conf": [],
-       "handle": "mg-r7-2022-interior-protection-kit-pre-cut-film"
+       "handle": "mg-r7-2022-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2-3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "4-5",
+         "en": "Air Ventilation Trim",
+         "ar": "الهويات"
+        },
+        {
+         "n": "6",
+         "en": "Rear AC",
+         "ar": "التكييف الخلفي"
+        },
+        {
+         "n": "7",
+         "en": "Rear Console",
+         "ar": "الكونسول الخلفي"
+        },
+        {
+         "n": "8",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون"
+        },
+        {
+         "n": "9-12",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2-3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "4-5",
+       "en": "Air Ventilation Trim",
+       "ar": "الهويات"
+      },
+      {
+       "n": "6",
+       "en": "Rear AC",
+       "ar": "التكييف الخلفي"
+      },
+      {
+       "n": "7",
+       "en": "Rear Console",
+       "ar": "الكونسول الخلفي"
+      },
+      {
+       "n": "8",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون"
+      },
+      {
+       "n": "9-12",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -11757,7 +13115,41 @@
        "yt": 2021,
        "draw": [],
        "conf": [],
-       "handle": "mg-pilot-2021-interior-protection-kit-pre-cut-film"
+       "handle": "mg-pilot-2021-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
       }
      ]
     },
@@ -11783,7 +13175,71 @@
        "yt": 2023,
        "draw": [],
        "conf": [],
-       "handle": "mg-mulan-2023-interior-protection-kit-pre-cut-film"
+       "handle": "mg-mulan-2023-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "4-5",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "6",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "7-10",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "4-5",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "6",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "7-10",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -11809,7 +13265,21 @@
        "yt": 2027,
        "draw": [],
        "conf": [],
-       "handle": "mg-mgs5-ev-2025-2027-interior-protection-kit-pre-cut-film"
+       "handle": "mg-mgs5-ev-2025-2027-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
       }
      ]
     },
@@ -11835,7 +13305,61 @@
        "yt": 2021,
        "draw": [],
        "conf": [],
-       "handle": "mg-marvel-r-2021-interior-protection-kit-pre-cut-film"
+       "handle": "mg-marvel-r-2021-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3-5",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "6",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "7-10",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3-5",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "6",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "7-10",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -11861,7 +13385,61 @@
        "yt": 2023,
        "draw": [],
        "conf": [],
-       "handle": "mg-f7-2023-interior-protection-kit-pre-cut-film"
+       "handle": "mg-f7-2023-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "3",
+         "en": "Rear Screen",
+         "ar": "الشاشة الخلفية"
+        },
+        {
+         "n": "4",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون"
+        },
+        {
+         "n": "5-14",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "3",
+       "en": "Rear Screen",
+       "ar": "الشاشة الخلفية"
+      },
+      {
+       "n": "4",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون"
+      },
+      {
+       "n": "5-14",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -11887,7 +13465,91 @@
        "yt": 2021,
        "draw": [],
        "conf": [],
-       "handle": "mg-er6-2021-interior-protection-kit-pre-cut-film"
+       "handle": "mg-er6-2021-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "4",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "5",
+         "en": "Air Ventilation Trim",
+         "ar": "الهويات"
+        },
+        {
+         "n": "6",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "7",
+         "en": "Rear AC",
+         "ar": "التكييف الخلفي"
+        },
+        {
+         "n": "8-11",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "4",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "5",
+       "en": "Air Ventilation Trim",
+       "ar": "الهويات"
+      },
+      {
+       "n": "6",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "7",
+       "en": "Rear AC",
+       "ar": "التكييف الخلفي"
+      },
+      {
+       "n": "8-11",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -11913,7 +13575,71 @@
        "yt": 2023,
        "draw": [],
        "conf": [],
-       "handle": "mg-d7-2023-interior-protection-kit-pre-cut-film"
+       "handle": "mg-d7-2023-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "3-4",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "5",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "6",
+         "en": "Rear AC",
+         "ar": "التكييف الخلفي"
+        },
+        {
+         "n": "7-8",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "3-4",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "5",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "6",
+       "en": "Rear AC",
+       "ar": "التكييف الخلفي"
+      },
+      {
+       "n": "7-8",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -11939,7 +13665,81 @@
        "yt": 2024,
        "draw": [],
        "conf": [],
-       "handle": "mg-d5x-2024-interior-protection-kit-pre-cut-film"
+       "handle": "mg-d5x-2024-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "AC Control",
+         "ar": "كنترول المكيف"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "4-5",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "6",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "7",
+         "en": "Rear AC",
+         "ar": "التكييف الخلفي"
+        },
+        {
+         "n": "8-16",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "AC Control",
+       "ar": "كنترول المكيف"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "4-5",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "6",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "7",
+       "en": "Rear AC",
+       "ar": "التكييف الخلفي"
+      },
+      {
+       "n": "8-16",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -11967,10 +13767,64 @@
        "yt": 2025,
        "draw": [],
        "conf": [],
-       "handle": "mg-cyberster-2023-2025-interior-protection-kit-pre-cut-film"
+       "handle": "mg-cyberster-2023-2025-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "AC Control",
+         "ar": "كنترول المكيف"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "4",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "5-6",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
       }
      ],
-     "interior": "assets/img/interiors/mg-cyberster-2023-2025.jpg"
+     "interior": "assets/img/interiors/mg-cyberster-2023-2025.jpg",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "AC Control",
+       "ar": "كنترول المكيف"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "4",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "5-6",
+       "en": "Door Trim",
+       "ar": "الأبواب"
+      }
+     ]
     },
     {
      "id": "mg-4-ev-2025",
@@ -11994,10 +13848,34 @@
        "yt": 2025,
        "draw": [],
        "conf": [],
-       "handle": "mg4-ev-2025-interior-protection-kit-pre-cut-film"
+       "handle": "mg4-ev-2025-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Center Console Screen",
+         "ar": "شاشة الكونسول"
+        }
+       ]
       }
      ],
-     "interior": "assets/img/interiors/mg-4-ev-2025.jpg"
+     "interior": "assets/img/interiors/mg-4-ev-2025.jpg",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Center Console Screen",
+       "ar": "شاشة الكونسول"
+      }
+     ]
     },
     {
      "id": "mg-3-2026-2027",
@@ -12063,7 +13941,81 @@
        "yt": 2027,
        "draw": [],
        "conf": [],
-       "handle": "mg-rx9-2023-2027-interior-protection-kit-pre-cut-film"
+       "handle": "mg-rx9-2023-2027-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "AC Control",
+         "ar": "كنترول المكيف"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "4-5",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "6",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "7",
+         "en": "Rear AC",
+         "ar": "التكييف الخلفي"
+        },
+        {
+         "n": "8-11",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "AC Control",
+       "ar": "كنترول المكيف"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "4-5",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "6",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "7",
+       "en": "Rear AC",
+       "ar": "التكييف الخلفي"
+      },
+      {
+       "n": "8-11",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -12089,7 +14041,81 @@
        "yt": 2027,
        "draw": [],
        "conf": [],
-       "handle": "mg-cloud-2023-2027-interior-protection-kit-pre-cut-film"
+       "handle": "mg-cloud-2023-2027-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3-4",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "5-6",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "7",
+         "en": "Air Ventilation Trim",
+         "ar": "الهويات"
+        },
+        {
+         "n": "8",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "9-18",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3-4",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "5-6",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "7",
+       "en": "Air Ventilation Trim",
+       "ar": "الهويات"
+      },
+      {
+       "n": "8",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "9-18",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -12118,7 +14144,41 @@
        "yt": 2027,
        "draw": [],
        "conf": [],
-       "handle": "mg-gt-2025-2027-interior-protection-kit"
+       "handle": "mg-gt-2025-2027-interior-protection-kit",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
       }
      ]
     },
@@ -12147,10 +14207,44 @@
        "yt": 2027,
        "draw": [],
        "conf": [],
-       "handle": "mg-hs-interior-interior-protection-kit-2025-2027"
+       "handle": "mg-hs-interior-interior-protection-kit-2025-2027",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "3-4",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        }
+       ]
       }
      ],
-     "interior": ""
+     "interior": "",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "3-4",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      }
+     ]
     },
     {
      "id": "mg-7-2023-2027",
@@ -12177,7 +14271,81 @@
        "yt": 2027,
        "draw": [],
        "conf": [],
-       "handle": "mg-7-interior-interior-protection-kit-2023-2027"
+       "handle": "mg-7-interior-interior-protection-kit-2023-2027",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "AC Control",
+         "ar": "كنترول المكيف"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "4",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "5-6",
+         "en": "Seats Trim",
+         "ar": "المقعد"
+        },
+        {
+         "n": "7",
+         "en": "Rear AC Control",
+         "ar": "كنترول التكييف الخلفي"
+        },
+        {
+         "n": "8-15",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "AC Control",
+       "ar": "كنترول المكيف"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "4",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "5-6",
+       "en": "Seats Trim",
+       "ar": "المقعد"
+      },
+      {
+       "n": "7",
+       "en": "Rear AC Control",
+       "ar": "كنترول التكييف الخلفي"
+      },
+      {
+       "n": "8-15",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },

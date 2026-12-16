@@ -31,6 +31,9 @@ def main(files):
             if not line:
                 continue
             rec = json.loads(line)
+            if rec.get('ambiguous'):
+                report.append('SKIP ambiguous ' + rec.get('handle', ''))
+                continue
             h = rec['handle']
             pieces = rec.get('pieces') or []
             models = index.get(h)

@@ -1218,7 +1218,12 @@
         /* أسماء القطع الجديدة من طباعة الشيت */
         [['\u0646\u0638\u0627\u0631\u0629', 'Sunglasses Pocket'],
          ['\u0627\u0644\u0645\u0642\u0627\u0639\u062f', 'Seating'],
-         ['\u0627\u0644\u0645\u0642\u0627\u0639\u062f', 'Seat']].forEach(function (kv) {
+         ['\u0627\u0644\u0645\u0642\u0627\u0639\u062f', 'Seat'],
+         ['\u0627\u0644\u062a\u0643\u064a\u064a\u0641 \u0627\u0644\u062e\u0644\u0641\u064a', 'Rear AC Trim'],
+         ['\u0634\u0627\u0634\u0629 \u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0627\u0644\u062e\u0644\u0641\u064a\u0629', 'Back Screen'],
+         ['\u0641\u0631\u064a\u0645 \u0627\u0644\u0634\u0627\u0634\u0629', 'Frame Screen'],
+         ['\u062d\u0627\u0645\u0644 \u0627\u0644\u0627\u0643\u0648\u0627\u0628', 'Cup Holder'],
+         ['\u0634\u0627\u0634\u0629 \u0627\u0644\u0643\u0648\u0646\u0633\u0648\u0644', 'Center Console Screen']].forEach(function (kv) {
           if (!CANON[kv[0]]) CANON[kv[0]] = kv[1];
         });
         (CAT.brands || []).forEach(function (b) {
