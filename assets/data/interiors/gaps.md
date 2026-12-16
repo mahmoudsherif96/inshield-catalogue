@@ -1,6 +1,6 @@
 # Interior photo gaps
 
-Repo catalogue.json as committed has 584 of 637 models wired; after tools/merge-interiors.mjs at deploy it is 595 of 637, which is what the site serves (live counts read 2026-12-16 22:20 EET).
+Repo catalogue.json as committed has 584 of 637 models wired; after tools/merge-interiors.mjs at deploy it is 610 of 637, which is what the site serves (live counts read 2026-12-16 23:10 EET).
 
 ## Every empty row says which kind of empty it is
 
@@ -17,31 +17,19 @@ A row may not move to **no frame** until a lane has searched it and reported wha
 | Brand | owner | missing | models in catalogue |
 | --- | --- | --- | --- |
 | MG | byd-chery-mg lane | 7 | 27 |
-| Kaiyi | unassigned | 3 | 3 |
 | BAIC | lane2-interiors | 2 | 11 |
 | Haval | lane2-interiors | 2 | 18 |
-| Honda | unassigned | 2 | 6 |
 | IM | unassigned | 2 | 5 |
 | JAC | unassigned | 2 | 4 |
 | Jaecoo | unassigned | 2 | 3 |
-| Porsche | lane2-interiors | 2 | 12 |
+| Kaiyi | unassigned | 2 | 3 |
 | Arcfox | unassigned | 1 | 6 |
-| AVATR | unassigned | 1 | 4 |
 | Chery | byd-chery-mg lane | 1 | 38 |
-| Citroen | lane2-interiors | 1 | 7 |
 | Forthing | unassigned | 1 | 4 |
 | GAC | lane2-interiors | 1 | 9 |
-| iCar | unassigned | 1 | 4 |
-| Infiniti | unassigned | 1 | 4 |
-| Kia | lane2-interiors | 1 | 14 |
-| Land Rover | lane2-interiors | 1 | 11 |
+| Honda | unassigned | 1 | 6 |
 | Lynk & Co | unassigned | 1 | 6 |
-| Opel | unassigned | 1 | 3 |
-| Peugeot | lane2-interiors | 1 | 6 |
-| Seat | unassigned | 1 | 6 |
 | Soueast | unassigned | 1 | 6 |
-| Tesla | unassigned | 1 | 5 |
-| Xpeng | unassigned | 1 | 5 |
 | Zeekr | lane2-interiors | 1 | 8 |
 
 ## Every missing model
@@ -49,30 +37,22 @@ A row may not move to **no frame** until a lane has searched it and reported wha
 | Brand | owner | model id | name | years | state | why |
 | --- | --- | --- | --- | --- | --- | --- |
 | Arcfox | unassigned | arcfox-alfa-t1-2025-2027 | Alfa T1 | [2025, 2027] | fails rules | official set is a CG render, 800px wide |
-| AVATR | unassigned | avatr-12-2024-2025 | 12 | [2024, 2025] | not looked |  |
 | BAIC | lane2-interiors | baic-bj40c-2023-2025 | BJ40c | [2023, 2025] | not looked |  |
 | BAIC | lane2-interiors | baic-x55-2023-2027 | X55 | [2023, 2027] | not looked |  |
 | Chery | byd-chery-mg lane | chery-omoda-s5-gt-2023 | Omoda S5 GT | [2023, 2023] | not looked |  |
-| Citroen | lane2-interiors | citroen-grand-c4-2022-2027 | Grand C4 | [2022, 2027] | not looked |  |
 | Forthing | unassigned | forthing-m4-2023-2024 | M4 | [2023, 2024] | not looked |  |
 | GAC | lane2-interiors | gac-empow-2024-2027 | Empow | [2024, 2027] | fails rules | no full-dash frame on a plain background across two specs; the one real cabin photo carries marketing graphics |
 | Haval | lane2-interiors | haval-h5-interior-protection-kit-2020 | H5 | [2020, 2020] | not looked |  |
 | Haval | lane2-interiors | haval-h9-interior-protection-kit-2021-2024 | H9 | [2021, 2024] | not looked |  |
-| Honda | unassigned | honda-pilot-2018-2022 | Pilot | [2018, 2022] | not looked |  |
 | Honda | unassigned | honda-stepwgn-2022-2027 | StepWGN | [2022, 2027] | not looked |  |
-| iCar | unassigned | icar-v27-2026-2027 | V27 | [2026, 2027] | not looked |  |
 | IM | unassigned | im-5-2025 | 5 | [2025, 2025] | not looked |  |
 | IM | unassigned | im-ls6-2026-2027 | LS6 | [2026, 2027] | not looked |  |
-| Infiniti | unassigned | infiniti-qx80-2020 | QX80 | [2020, 2020] | not looked |  |
 | JAC | unassigned | jac-js7-2025-2027 | JS7 | [2025, 2027] | not looked |  |
 | JAC | unassigned | jac-s8-2026-2027 | S8 | [2026, 2027] | not looked |  |
 | Jaecoo | unassigned | jaecoo-5-2026-2027 | 5 | [2026, 2027] | not looked |  |
 | Jaecoo | unassigned | jaecoo-j8-2025-2027 | J8 | [2025, 2027] | not looked |  |
-| Kaiyi | unassigned | kaiyi-x3-2022 | X3 | [2022, 2022] | not looked |  |
 | Kaiyi | unassigned | kaiyi-x3-pro-2023-2027 | X3 Pro | [2023, 2027] | not looked |  |
 | Kaiyi | unassigned | kaiyi-x7-2025-2027 | X7 | [2025, 2027] | not looked |  |
-| Kia | lane2-interiors | kia-xceed-2021-2025 | Xceed | [2021, 2025] | fails rules | frames found are right-hand drive only; the catalogue sells to Egypt |
-| Land Rover | lane2-interiors | land-rover-range-rover-vogue-2013-2016 | Range Rover Vogue | [2013, 2016] | not looked |  |
 | Lynk & Co | unassigned | lynk-co-07-2024 | 07 | [2024, 2024] | not looked |  |
 | MG | byd-chery-mg lane | mg-d7-2023 | D7 | [2023, 2023] | fails rules | Roewe badge, not an MG (badge test) |
 | MG | byd-chery-mg lane | mg-er6-2021 | ER6 | [2021, 2021] | fails rules | Roewe badge, not an MG (badge test) |
@@ -81,14 +61,7 @@ A row may not move to **no frame** until a lane has searched it and reported wha
 | MG | byd-chery-mg lane | mg-whales-2022 | Whales | [2022, 2022] | not looked |  |
 | MG | byd-chery-mg lane | mg-xiangjing-2025 | Xiangjing | [2025, 2025] | not looked |  |
 | MG | byd-chery-mg lane | mg-yunhai-2024 | Yunhai | [2024, 2024] | fails rules | Baojun badge, not an MG (badge test) |
-| Opel | unassigned | opel-grandland-2025-2027 | Grandland | [2025, 2027] | not looked |  |
-| Peugeot | lane2-interiors | peugeot-peugeot-2008-2021-2026-interior-protection-kit-pre-cut-film-2008-2026 | 2008 | [2021, 2026] | not looked |  |
-| Porsche | lane2-interiors | porsche-panamera-protection-kit-2018-2023 | Panamera | [2018, 2023] | not looked |  |
-| Porsche | lane2-interiors | porsche-panamera-type-2-protection-kit-2017-2023 | Panamera Type 2 | [2017, 2023] | not looked |  |
-| Seat | unassigned | seat-arona-2019-2022 | Arona | [2019, 2022] | not looked |  |
 | Soueast | unassigned | soueast-s05-2024-2027 | S05 | [2024, 2027] | not looked |  |
-| Tesla | unassigned | tesla-model-y-protection-kit-2020-2024 | Model Y | [2020, 2024] | not looked |  |
-| Xpeng | unassigned | xpeng-g9-2023-2025 | G9 | [2023, 2025] | not looked |  |
 | Zeekr | lane2-interiors | zeekr-001-fr-2024 | 001 FR | [2024, 2024] | fails rules | official set is a CG render |
 
 ## Manufacturer material that is CG, not photography (checked 2026-12-16)
