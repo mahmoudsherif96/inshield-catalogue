@@ -2409,12 +2409,8 @@ small, .copy, .foot-credits p { font-size: var(--t12); }
 /* ---- صور المعاينة تحت الرسم مش فوقه: مفيش صورة تغطي رسم ولا ليجنده ----
    (قبل كده كانت absolute جوّه الرسم، وكانت بتغطي صف الليجند اللي تحت على اليمين) */
 .kit-media { position: relative; }
-.km-thumbs { position: static; margin: 10px 0 0; display: flex; gap: 8px; width: 100%; }
-/* صف المصغّرات بعرض الصورة الكبيرة: مش مربعات صغيرة سايبة فراغ حواليها */
-.km-thumb { flex: 1 1 0; width: auto; min-width: 0; height: 72px; border-radius: 10px; }
-/* الصورة الكبيرة بتاخد مقاس الصورة نفسها (3:2) بدل مربع فيه هامش أسود */
-.km-main.is-photo { aspect-ratio: 3 / 2; background: #050706; }
-.km-main.is-photo > img { width: 100%; height: 100%; object-fit: cover; }
+.km-thumbs { position: static; margin: 10px 0 0; }
+.km-thumb { width: 46px; height: 46px; border-radius: 8px; }
 
 /* ---- الفئة اختيار واحد صغير بدل أربع شرائح واخدة شريط كامل ---- */
 .kp-trims { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; -webkit-mask-image: none; mask-image: none; }
@@ -3575,7 +3571,15 @@ body.has-host-badge .kp-bar { bottom: calc(72px + env(safe-area-inset-bottom)); 
 
 /* صورة القطع المرجعية اللي العميل بعتها: أبيض وأخضر، ومش بنعدّل فيها */
 .pieces-ref-wrap { background: #fff; border-radius: 18px; padding: 10px; max-width: 620px; margin: 0 auto; }
+.pieces-ref-btn { display: block; position: relative; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
 .pieces-ref { display: block; width: 100%; height: auto; border-radius: 12px; }
+.pieces-zoom { position: absolute; right: 8px; bottom: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.94); border: 1px solid #95CB73; color: #1f2f1f; font-size: 12px; line-height: 1; }
+@media (max-width: 520px) { .pieces-ref-wrap { min-height: 300px; } }
+.pieces-lb { position: fixed; inset: 0; z-index: 99999; display: flex; flex-direction: column; overflow: auto; background: #fff; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+.pieces-lb-bar { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; background: #fff; border-bottom: 1px solid #e6efe0; font-size: 14px; }
+.pieces-lb-bar a { color: #2f6b23; text-decoration: underline; }
+.pieces-lb-x { border: 1px solid #95CB73; background: #fff; color: #1f2f1f; border-radius: 999px; padding: 7px 14px; font-size: 14px; }
+.pieces-lb img { display: block; width: 100%; max-width: 1400px; margin: auto; touch-action: pinch-zoom; }
 .group-list.is-three .group-card { background: #fff; border: 2px solid #95CB73; border-radius: 14px; }
 .group-list.is-three .group-card h3 { color: #1f2f1f; }
 .group-list.is-three .group-card .en { color: #448335; }

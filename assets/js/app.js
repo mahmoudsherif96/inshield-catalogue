@@ -1509,14 +1509,46 @@
       ];
       /* صورة القطع بتاعة العميل نفسه، زي ما بعتها: مش بنرسمها ولا بنعيد تلوينها.
          هي اللي بتعرض الشكل، والتلات أصناف تحتها بنفس اللغة (أبيض وأخضر). */
+  /* الصورة المرجعية على الموبايل: مش مصغّرة ومفيش حاجة تتكبّر.
+     الضغط بيفتحها على الشاشة كلها، وفيها لينك للصورة الأصلية لو حب يزوّم بنفسه. */
+  function openPiecesLb() {
+    var old = document.getElementById('piecesLb');
+    if (old) old.parentNode.removeChild(old);
+    var lb = document.createElement('div');
+    lb.className = 'pieces-lb'; lb.id = 'piecesLb';
+    lb.innerHTML = '<div class="pieces-lb-bar">' +
+      '<a href="assets/img/pieces/interior-pieces.jpg" target="_blank" rel="noopener">' + bi('افتح الصورة بالحجم الكامل','Open the full-size picture') + '</a>' +
+      '<button type="button" class="pieces-lb-x" data-pieces-close aria-label="' + (LANG === 'en' ? 'Close' : 'اقفل') + '">' + bi('اقفل','Close') + '</button>' +
+      '</div>' +
+      '<img src="assets/img/pieces/interior-pieces.jpg" alt="" width="1072" height="960">';
+    document.body.appendChild(lb);
+    document.documentElement.style.overflow = 'hidden';
+    lb.addEventListener('click', function (e) {
+      if (e.target.closest('[data-pieces-close]') || e.target === lb) closePiecesLb();
+    });
+    document.addEventListener('keydown', piecesLbEsc);
+  }
+  function closePiecesLb() {
+    var lb = document.getElementById('piecesLb');
+    if (lb) lb.parentNode.removeChild(lb);
+    document.documentElement.style.overflow = '';
+    document.removeEventListener('keydown', piecesLbEsc);
+  }
+  function piecesLbEsc(e) { if (e.key === 'Escape') closePiecesLb(); }
+
       kitGrid.innerHTML =
         '<div class="pieces-ref-wrap">' +
+        '<button type="button" class="pieces-ref-btn" data-pieces-open aria-label="' + (LANG === 'en' ? 'Tap to zoom' : 'دوس للتكبير') + '">' +
         '<img class="pieces-ref" src="assets/img/pieces/interior-pieces.jpg" alt="" width="1072" height="960" loading="lazy" decoding="async">' +
+        '<span class="pieces-zoom">' + bi('دوس للتكبير','Tap to zoom') + '</span>' +
+        '</button>' +
         '</div>' +
         '<div class="group-list is-three">' + HOME_PIECES.map(function (k) {
           return '<article class="group-card"><h3>' + esc(k.ar) + '</h3>' +
             '<p class="en">' + esc(k.en) + '</p></article>';
         }).join('') + '</div>';
+      var pbtn = kitGrid.querySelector('[data-pieces-open]');
+      if (pbtn) pbtn.addEventListener('click', openPiecesLb);
     }
 
     bindPickCard();
@@ -3221,10 +3253,8 @@
         [].forEach.call(thumbs.querySelectorAll('.km-thumb'), function (x) { x.classList.remove('is-on'); });
         btn.classList.add('is-on');
         if (btn.getAttribute('data-view') === 'photo') {
-          main.classList.add('is-photo');
           main.innerHTML = '<img src="' + esc(photo) + '" alt="' + esc(nameAr + ' ' + m.name) + '">';
         } else {
-          main.classList.remove('is-photo');
           main.innerHTML = artHTML;
           bindArt();
         }
