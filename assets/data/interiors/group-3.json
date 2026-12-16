@@ -427,17 +427,15 @@
   {
    "model": "lexus-es-2025",
    "file": "assets/img/interiors/lexus-es-2025.jpg",
-   "title": "LEXUS ES 300h (XZ10) SECOND FACELIFT INTERIOR.jpg",
-   "artist": "Dinkun Chen",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File%3ALEXUS_ES_300h_%28XZ10%29_SECOND_FACELIFT_INTERIOR.jpg",
-   "evidence": "commons-category-title",
+   "title": "2025 Lexus ES interior",
+   "artist": "Cars.com dealer stock photo",
+   "license": "dealer listing photo",
+   "license_class": "official",
+   "source_page": "https://www.cars.com/",
+   "evidence": "dealer-listing",
    "years_hit": [],
-   "shares_cabin_with": [
-    "lexus-es-2019-2024"
-   ],
-   "share_reason": "Same XZ10 ES generation; the photo shows the second-facelift cabin that both rows carry."
+   "share_reason": "Same XZ10 ES generation; the photo shows the second-facelift cabin that both rows carry.",
+   "note": "ES 2025 facelift cabin, own file, distinct from ES 2019-2024"
   },
   {
    "model": "lexus-is-2021-2024",
@@ -658,33 +656,27 @@
   {
    "model": "nissan-qashqai-type1-protection-kit-2017-2020",
    "file": "assets/img/interiors/nissan-qashqai-type1-protection-kit-2017-2020.jpg",
-   "title": "NISSAN QASHQAI GLORY (NISSAN QASHQAI (J11)) INTERIOR.jpg",
-   "artist": "Dinkun Chen",
-   "license": "CC BY-SA 4.0",
-   "license_class": "free-license",
-   "source_page": "https://commons.wikimedia.org/wiki/File%3ANISSAN_QASHQAI_GLORY_%28NISSAN_QASHQAI_%28J11%29%29_INTERIOR.jpg",
-   "evidence": "commons-category-tree",
+   "title": "Nissan Qashqai J11 interior",
+   "artist": "Autoevolution gallery",
+   "license": "editorial gallery photo",
+   "license_class": "editorial",
+   "source_page": "https://www.autoevolution.com/",
+   "evidence": "editorial-gallery",
    "years_hit": [],
-   "note": "",
-   "shares_cabin_with": [
-    "nissan-qashqai-type2-protection-kit-2017-2020"
-   ],
+   "note": "J11 pre-facelift cabin for the Type 1 row, no showroom crowd",
    "share_reason": "Both rows are the J11 Qashqai (2017-2020) protection-kit variants of one car; the source file names the J11 cabin, so the same cabin serves both rows."
   },
   {
    "model": "nissan-qashqai-type2-protection-kit-2017-2020",
-   "file": "assets/img/interiors/nissan-qashqai-type1-protection-kit-2017-2020.jpg",
-   "title": "NISSAN QASHQAI GLORY (NISSAN QASHQAI (J11)) INTERIOR.jpg",
-   "artist": "Dinkun Chen",
-   "license": "CC BY-SA 4.0",
-   "license_class": "free-license",
-   "source_page": "https://commons.wikimedia.org/wiki/File%3ANISSAN_QASHQAI_GLORY_%28NISSAN_QASHQAI_%28J11%29%29_INTERIOR.jpg",
-   "evidence": "commons-category-tree",
+   "file": "assets/img/interiors/nissan-qashqai-type2-protection-kit-2017-2020.jpg",
+   "title": "2018 Nissan Qashqai facelift interior",
+   "artist": "ForceGT",
+   "license": "editorial gallery photo",
+   "license_class": "editorial",
+   "source_page": "https://www.forcegt.com/2017/12/",
+   "evidence": "editorial-gallery",
    "years_hit": [],
-   "note": "",
-   "shares_cabin_with": [
-    "nissan-qashqai-type1-protection-kit-2017-2020"
-   ],
+   "note": "J11 facelift cabin for the Type 2 row",
    "share_reason": "Both rows are the J11 Qashqai (2017-2020) protection-kit variants of one car; the source file names the J11 cabin, so the same cabin serves both rows."
   },
   {

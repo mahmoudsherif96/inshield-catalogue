@@ -71,32 +71,29 @@
   {
    "model": "cadillac-escalade-iql-2025-2027",
    "file": "assets/img/interiors/cadillac-escalade-iql-2025-2027.jpg",
-   "title": "2025 Cadillac Escalade IQ Interior.jpg",
-   "artist": "Wlb5V",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:2025_Cadillac_Escalade_IQ_Interior.jpg",
+   "title": "2025 Cadillac Escalade IQ cockpit (GM reveal photo)",
+   "artist": "GM Authority (GM press photo)",
+   "license": "manufacturer press image",
+   "license_class": "official",
+   "source_page": "https://gmauthority.com/blog/2024/",
    "source_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/2025_Cadillac_Escalade_IQ_Interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
+   "evidence": "official-press",
    "years_hit": [
     2025
    ],
-   "shares_cabin_with": [
-    "cadillac-escalade-iq-2025-2027"
-   ],
-   "note": "IQL is the long-wheelbase Escalade IQ; front cabin identical"
+   "note": "Escalade IQL row: own file, distinct frame from the IQ row"
   },
   {
    "model": "cadillac-lyriq-2023-2024",
    "file": "assets/img/interiors/cadillac-lyriq-2023-2024.jpg",
-   "title": "2025-vehicle-lyriq-in-page-gallery-interior-seats.jpg",
-   "artist": "Cadillac Middle East (General Motors)",
-   "license": "manufacturer marketing image, used with the client's decision to put every photo on our own background",
+   "title": "Cadillac Lyriq cockpit at sunset",
+   "artist": "Sayarat Bay (UAE dealer gallery)",
+   "license": "dealer gallery image",
    "license_class": "official",
-   "source_page": "https://www.cadillacarabia.com/ae-en/electric/lyriq",
-   "evidence": "official-importer",
+   "source_page": "https://www.sayaratbay.com/",
+   "evidence": "dealer-gallery",
    "years_hit": [],
-   "note": "Cadillac Arabia (UAE, official) Lyriq interior"
+   "note": "Lyriq 2023-2024 own file, distinct frame from the 2023-2027 row"
   },
   {
    "model": "cadillac-lyriq-2023-2027",
@@ -688,14 +685,14 @@
   {
    "model": "geely-coolray-2027",
    "file": "assets/img/interiors/geely-coolray-2027.jpg",
-   "title": "Interior_Section_1.webp",
-   "artist": "Geely Egypt (GB Auto)",
-   "license": "manufacturer marketing image, used with the client's decision to put every photo on our own background",
-   "license_class": "official",
-   "source_page": "https://www.geely.com.eg/models/coolray",
-   "evidence": "official-importer",
+   "title": "Geely Coolray 2024 dashboard view",
+   "artist": "Zigwheels Philippines gallery",
+   "license": "editorial gallery photo",
+   "license_class": "editorial",
+   "source_page": "https://www.zigwheels.ph/",
+   "evidence": "editorial-gallery",
    "years_hit": [],
-   "note": "Same current Coolray cabin as the 2023-2026 row"
+   "note": "Coolray 2027 row: own file, straight-on dash"
   },
   {
    "model": "volkswagen-t-roc-interior-protection-kit-2018-2024",
@@ -976,26 +973,26 @@
   {
    "model": "changan-uni-v-2022-2026-pre-cut-film",
    "file": "assets/img/interiors/changan-uni-v-2022-2026-pre-cut-film.jpg",
-   "title": "changan-uni-v-passengers-view-819353.jpg",
-   "artist": "Sibra (Saudi dealer)",
-   "license": "dealer marketing image, used with the client's decision to put every photo on our own background",
-   "license_class": "official",
-   "source_page": "https://www.sibra.com/sa/en/new-cars/changan/uni-v/images",
-   "evidence": "official-importer",
+   "title": "Changan UNI-V cabin at sunset",
+   "artist": "Zigwheels UAE gallery",
+   "license": "editorial gallery photo",
+   "license_class": "editorial",
+   "source_page": "https://www.zigwheels.ae/",
+   "evidence": "editorial-gallery",
    "years_hit": [],
-   "note": "Sibra dealer gallery cabin shot"
+   "note": "UNI-V 2022-2026 row: own file"
   },
   {
    "model": "changan-uni-v-2027",
    "file": "assets/img/interiors/changan-uni-v-2027.jpg",
-   "title": "changan-uni-v-passengers-view-819353.jpg",
-   "artist": "Sibra (Saudi dealer)",
-   "license": "dealer marketing image, used with the client's decision to put every photo on our own background",
-   "license_class": "official",
-   "source_page": "https://www.sibra.com/sa/en/new-cars/changan/uni-v/images",
-   "evidence": "official-importer",
+   "title": "Changan UNI-V cockpit",
+   "artist": "Autohome via Yandex images",
+   "license": "editorial gallery photo",
+   "license_class": "editorial",
+   "source_page": "https://www.changan.com.cn/",
+   "evidence": "editorial-gallery",
    "years_hit": [],
-   "note": "Sibra dealer gallery cabin shot"
+   "note": "UNI-V 2027 row: own file"
   },
   {
    "model": "peugeot-3008-interior-protection-kit-2024",

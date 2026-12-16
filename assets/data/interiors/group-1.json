@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 205,
+ "count": 206,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -1712,6 +1712,18 @@
    "evidence": "official-press",
    "years_hit": [],
    "note": "2025 Escalade cockpit press frame; ESV row keeps its own file so the two rows never share an image"
+  },
+  {
+   "file": "assets/img/interiors/baic-beijing-bj30-2024.jpg",
+   "title": "BAIC Beijing BJ30 cabin",
+   "artist": "DSF.my (Malaysian launch report)",
+   "license": "editorial gallery photo",
+   "license_class": "editorial",
+   "source_page": "https://www.dsf.my/2024/05/",
+   "evidence": "editorial-gallery",
+   "note": "Beijing BJ30 row: own file, distinct from the BAIC BJ30 2024-2027 row",
+   "model": "baic-beijing-bj30-2024",
+   "years_hit": []
   }
  ]
 }
