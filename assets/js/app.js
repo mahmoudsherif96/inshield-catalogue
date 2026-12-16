@@ -1122,27 +1122,6 @@
     return items.filter(function (it) { return !it.placeholder; });
   }
 
-  /* صفوف اتأكد إنها غلط: القايمة اللي بتتعرض مش هي قطع الكيت. بنشيل الصف
-     من الموقع بدل ما نعرض قايمة ناقصة أو فاضية، ومش بنصلحها بإيدنا -
-     بتيجي متصلحة من الـ export. */
-  var HELD_ROWS = [
-    { b: 'chery', m: 'tiggo-4-pro', v: 'trim ladder not established', why: 'row holds 10 pieces, page renders an empty list' },
-    { b: 'forthing', m: 't5', v: 'T5 EVO', why: 'row holds center-display and dash-panel, page omits both' },
-    { b: 'forthing', m: 't5', v: 'REEV', why: 'row holds center-display and dash-panel, page omits both' }
-  ];
-  function holdBadRows(data) {
-    (data.brands || []).forEach(function (b) {
-      (b.models || []).forEach(function (m) {
-        if (!m.kitRows || !m.kitRows.length) return;
-        var drop = HELD_ROWS.filter(function (h) { return h.b === b.id && h.m === m.id; })
-          .map(function (h) { return h.v; });
-        if (!drop.length) return;
-        m.kitRows = m.kitRows.filter(function (r) { return drop.indexOf(r.v) === -1; });
-      });
-    });
-    return data;
-  }
-
   /* صفحة الكيت = صفحة مركّبة من الباك. مفيش صفحة مركّبة = مفيش رسم على الموقع. */
   var PAGES = [];
   var LEGENDS = {};
@@ -4480,7 +4459,7 @@
       .catch(function () { renderReviews({}); });
     fetch('assets/data/catalogue.json', { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error('catalogue ' + r.status); return r.json(); })
-      .then(function (data) { CAT = foldDeep(holdBadRows(data)); return loadPages(); })
+      .then(function (data) { CAT = foldDeep(data); return loadPages(); })
       .then(function () { init(); bindStage(); })
       .catch(function (err) {
         var el = document.getElementById('view-app');

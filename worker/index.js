@@ -610,16 +610,38 @@ async function api(request, env, url) {
   return jsonResp({ ok: false, error: 'مسار غير معروف' }, 404);
 }
 
+
+/* الكاش: الملف اللي بيتنادى بـ?v= رقم ثابت مايتغيرش، فبيتخزن سنة immutable.
+   الصور اللي من غير نسخة بتتخزن أسبوع، والـjs/css من غير نسخة يوم، والـHTML
+   نفسه مايتخزنش عشان أي نشر يبان فوراً. */
+function cacheControlFor(pathname, search) {
+  if (/[?&]v=\d+/.test(search || '')) return 'public, max-age=31536000, immutable';
+  if (/\.(?:webp|jpe?g|png|avif|gif|svg|ico)$/i.test(pathname)) return 'public, max-age=604800';
+  if (/\.(?:woff2?|ttf|otf)$/i.test(pathname)) return 'public, max-age=31536000, immutable';
+  if (/\.(?:css|js|mjs)$/i.test(pathname)) return 'public, max-age=86400';
+  return 'public, max-age=0, must-revalidate';
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const path = url.pathname;
+    /* أي طلب جاي على http بيتحول لـhttps بـ308 دائم، بنفس المسار والاستعلام. */
+    const proto = (request.headers.get('x-forwarded-proto') || url.protocol.replace(':', '')).toLowerCase();
+    if (proto === 'http') {
+      const httpsUrl = new URL(request.url);
+      httpsUrl.protocol = 'https:';
+      return new Response(null, { status: 308, headers: { location: httpsUrl.toString(), 'cache-control': 'public, max-age=3600' } });
+    }
     try {
       if (path.startsWith('/api/admin/')) return await api(request, env, url);
       if (path === '/admin' || path === '/admin/' || path === '/admin/index.html') {
         const session = await sessionFrom(request, env);
         const html = session ? panelPage() : loginPage();
+        /* من غير كوكي: الصفحة بتترجع 401 مع فورم الدخول، فالزائر بيشوف الفورم
+           والسكانر بيعرف إن المسار مقفول مش مفتوح. */
         return new Response(html, {
+          status: session ? 200 : 401,
           headers: {
             'content-type': 'text/html; charset=utf-8',
             'cache-control': 'no-store',
@@ -632,7 +654,10 @@ export default {
       if (path.startsWith('/assets/img/pages/admin-')) return await serveKit(env, request, path);
       if (path === '/assets/data/catalogue.json') return await mergedCatalogue(env, request);
       if (path === '/assets/data/pages-manifest.json') return await mergedPages(env, request);
-      return env.ASSETS.fetch(request);
+      const res = await env.ASSETS.fetch(request);
+      const out = new Response(res.body, res);
+      out.headers.set('cache-control', cacheControlFor(path, url.search));
+      return out;
     } catch (err) {
       return new Response('Server error: ' + (err && err.message ? err.message : 'unknown'), { status: 500, headers: { 'content-type': 'text/plain; charset=utf-8' } });
     }
