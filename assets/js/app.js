@@ -481,7 +481,12 @@
       var sel = scope.querySelector('.kp-gov-sel[data-mode-gov="' + k + '"]');
       if (!sel) return;
       var list = sel.querySelector('.kp-gov-list');
-      govList().forEach(function (g) {
+      /* التركيب المنزلي في القاهرة والجيزة بس: القايمة نفسها بتتضيّق،
+         مش بنعرض محافظة ونرفضها بعدين. الشحن زي ما هو، كل المحافظات. */
+      var govs = (k === 'install') ? govList().filter(function (g) {
+        return g.ar === 'القاهرة' || g.ar === 'الجيزة';
+      }) : govList();
+      govs.forEach(function (g) {
         var li = document.createElement('li');
         li.className = 'kp-gov-opt';
         li.setAttribute('role', 'option');
