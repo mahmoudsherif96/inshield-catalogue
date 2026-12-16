@@ -3551,3 +3551,8 @@ body.has-host-badge .kp-bar { bottom: calc(72px + env(safe-area-inset-bottom)); 
 .km-main img.km-page.is-full {
   filter: brightness(1.28) contrast(1.22) saturate(1.45);
 }
+
+/* حجز معاد: يوم ووقت تحت التوجل، بنفس لغة الشيبس */
+.kp-appt { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.kp-appt-in { font: inherit; font-size: 14px; padding: 7px 9px; border: 1px solid var(--line);
+  border-radius: 10px; background: #fff; color: var(--text); min-width: 130px; }

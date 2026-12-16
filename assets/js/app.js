@@ -429,9 +429,20 @@
         '<ul class="kp-gov-list" role="listbox" hidden></ul>' +
         '</div></div></div>';
     }
+    /* الحجز: نفس شكل التوجل، وتحته يوم ووقت. مدخلات المتصفح نفسها
+       (type=date / type=time) عشان تشتغل على موبايل العميل من أول مرة. */
+    var appt = '<div class="kp-mode-item">' +
+      '<button type="button" class="kp-chip kp-mode-btn" data-mode="appt" aria-pressed="false">' + bi('حجز معاد', 'Book an appointment') + '</button>' +
+      '<div class="kp-gov kp-appt" id="kpApptWrap" hidden>' +
+      '<label class="kp-gov-lab" for="kpApptDay">' + bi('اليوم', 'Day') + '</label>' +
+      '<input class="kp-appt-in" id="kpApptDay" type="date" />' +
+      '<label class="kp-gov-lab" for="kpApptTime">' + bi('الوقت', 'Time') + '</label>' +
+      '<input class="kp-appt-in" id="kpApptTime" type="time" />' +
+      '</div></div>';
     return '<div class="kp-mode">' +
       one('ship', 'شحن', 'Shipping', 'محافظة الشحن', 'Shipping governorate') +
       one('install', 'تركيب عند البيت', 'Fitted at your place', 'محافظة التركيب', 'Fitting governorate') +
+      appt +
       '<p class="kp-mode-warn" id="kpModeWarn" hidden></p>' +
       '</div>';
   }
@@ -442,7 +453,7 @@
     function changed() { if (onChange) onChange(); }
     var MODES = {};
     try { MODES = JSON.parse(sessionStorage.getItem('inshield.modes') || '{}') || {}; } catch (e) { MODES = {}; }
-    var keys = ['ship', 'install'];
+    var keys = ['ship', 'install', 'appt'];
     function cap(k) { return k.charAt(0).toUpperCase() + k.slice(1); }
     function on(k) { return !!(MODES[k] && MODES[k].on); }
     function save() { try { sessionStorage.setItem('inshield.modes', JSON.stringify(MODES)); } catch (e) {} }
@@ -496,6 +507,26 @@
         save(); paint(); changed();
       });
     });
+    var dayIn = scope.querySelector('#kpApptDay');
+    var timeIn = scope.querySelector('#kpApptTime');
+    if (dayIn) {
+      /* مفيش يوم فات: الحد الأدنى هو تاريخ الجهاز نفسه */
+      try {
+        var d = new Date();
+        var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+        dayIn.min = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+      } catch (e) {}
+      dayIn.value = (MODES.appt && MODES.appt.day) || '';
+      dayIn.addEventListener('change', function () {
+        MODES.appt = MODES.appt || {}; MODES.appt.day = dayIn.value; save(); paint(); changed();
+      });
+    }
+    if (timeIn) {
+      timeIn.value = (MODES.appt && MODES.appt.time) || '';
+      timeIn.addEventListener('change', function () {
+        MODES.appt = MODES.appt || {}; MODES.appt.time = timeIn.value; save(); paint(); changed();
+      });
+    }
     var wrap = scope.querySelector('.kp-mode');
     if (wrap) wrap.addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('.kp-mode-btn') : null;
@@ -511,8 +542,9 @@
       keys.forEach(function (k) {
         var b = scope.querySelector('.kp-mode-btn[data-mode="' + k + '"]');
         if (b) { b.classList.toggle('is-on', on(k)); b.setAttribute('aria-pressed', on(k) ? 'true' : 'false'); }
-        var w = scope.querySelector('#kpGovWrap' + cap(k));
+        var w = scope.querySelector(k === 'appt' ? '#kpApptWrap' : ('#kpGovWrap' + cap(k)));
         if (w) w.hidden = !on(k);
+        if (k === 'appt') return;
         var sel = scope.querySelector('.kp-gov-sel[data-mode-gov="' + k + '"]');
         if (!sel) return;
         var v = (MODES[k] && MODES[k].gov) || '';
@@ -525,24 +557,39 @@
           li.setAttribute('aria-selected', isOn ? 'true' : 'false');
         });
       });
-      var miss = keys.filter(function (k) { return on(k) && !(MODES[k] && MODES[k].gov); });
+      var missGov = keys.filter(function (k) { return k !== 'appt' && on(k) && !(MODES[k] && MODES[k].gov); });
+      var apptMissing = on('appt') && (!(MODES.appt && MODES.appt.day) || !(MODES.appt && MODES.appt.time));
       var warn = scope.querySelector('#kpModeWarn');
       if (warn) {
-        warn.hidden = !miss.length;
-        warn.textContent = miss.length ? (LANG === 'en' ? 'Choose the governorate' : 'اختار المحافظة') : '';
+        var msg = '';
+        if (missGov.length) msg = LANG === 'en' ? 'Choose the governorate' : 'اختار المحافظة';
+        else if (apptMissing) msg = LANG === 'en' ? 'Choose the day and the time' : 'اختار اليوم والوقت';
+        warn.hidden = !msg;
+        warn.textContent = msg;
       }
     }
     function lines() {
       var out = [];
       keys.forEach(function (k) {
         if (!on(k)) return;
+        if (k === 'appt') {
+          var dy = MODES.appt.day || '', tm = MODES.appt.time || '';
+          var dparts = dy.split('-');
+          var shown = dparts.length === 3 ? dparts[2] + '/' + dparts[1] + '/' + dparts[0] : dy;
+          out.push('حجز معاد · ' + shown + (tm ? ' · ' + tm : ''));
+          return;
+        }
         var head = k === 'install' ? 'تركيب عند البيت' : 'شحن';
         var g = MODES[k].gov;
         out.push(g ? head + ' · ' + g : head);
       });
       return out;
     }
-    function ready() { return !keys.some(function (k) { return on(k) && !(MODES[k] && MODES[k].gov); }); }
+    function ready() {
+      if (keys.some(function (k) { return k !== 'appt' && on(k) && !(MODES[k] && MODES[k].gov); })) return false;
+      if (on('appt') && (!(MODES.appt && MODES.appt.day) || !(MODES.appt && MODES.appt.time))) return false;
+      return true;
+    }
     paint();
     return { paint: paint, lines: lines, ready: ready };
   }
@@ -2944,8 +2991,8 @@
       modeBlockHTML() +
       '<div class="ki-contacts">' +
       '<a class="ki-act is-wa" id="kiWa" href="#" rel="noopener" target="_blank" aria-label="' + esc(t('cta.whatsapp')) + '">' + ICON.wa + '</a>' +
-      '<a class="ki-act" id="kiTel" href="#" aria-label="' + esc(t('cta.call')) + '">' + ICON.call + '</a>' +
-      '<a class="ki-act" id="kiFb" href="#" rel="noopener" target="_blank" aria-label="' + esc(t('cta.facebook')) + '">' + ICON.fb + '</a>' +
+      '<a class="ki-act" id="kiTel" data-tel href="#" aria-label="' + esc(t('cta.call')) + '">' + ICON.call + '</a>' +
+      '<a class="ki-act" id="kiFb" data-fb href="#" rel="noopener" target="_blank" aria-label="' + esc(t('cta.facebook')) + '">' + ICON.fb + '</a>' +
       '</div>' +
       '</div></div></div>';
 
