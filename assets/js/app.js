@@ -3443,7 +3443,9 @@
       '<div class="kit-layout">' +
 
       '<div class="kit-media">' +
-      '<div class="km-main' + (drawOff ? ' is-nodraw' : '') + '" id="kmMain">' + art +
+      '<div class="km-main' + (drawOff ? ' is-nodraw' : '') + '" id="kmMain">' +
+      (modelPhoto(m) ? '<div class="km-media"><div class="km-art">' + art + '</div>' +
+        '<figure class="km-cabin"><img src="' + esc(modelPhoto(m)) + '" alt="' + esc((b.ar + ' ' + m.name).trim()) + '" loading="lazy" decoding="async"></figure></div>' : art) +
       '</div>' +
       ((page && page.png) ? '' : '<p class="km-note">' + (stagePins ? bi('\u0645\u0646 \u0641\u064a\u0644\u0645 \u0625\u0646 \u0634\u064a\u0644\u062f \u00b7 \u0627\u0644\u0631\u0633\u0645 \u0642\u064a\u062f \u0627\u0644\u062a\u062c\u0647\u064a\u0632', 'From the InShield film \u00b7 drawing in preparation') : bi('\u0627\u0644\u0631\u0633\u0645 \u0642\u064a\u062f \u0627\u0644\u062a\u062c\u0647\u064a\u0632', 'Drawing in preparation')) + '</p>') +
       (photo ? '<div class="km-thumbs" id="kmThumbs">' +

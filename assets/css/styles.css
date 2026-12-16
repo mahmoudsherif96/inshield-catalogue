@@ -4342,3 +4342,18 @@ body.has-pagebg { background: transparent; }
     rgba(250, 250, 248, 0) 100%);
   pointer-events: none;
 }
+
+/* ============================================================
+   صورة الكابينة جنب رسمة الكيت على صفحة الموديل، والرسمة لوحدها لما
+   مفيش صورة. وعلى الموبايل: هامش تحت الرسمة بقدر الشريط الثابت (61px)
+   + مسافة مريحة، عشان آخر سطر في الليجند ما يختفيش تحته.
+   ============================================================ */
+.km-media { display: grid; gap: 12px; }
+.km-cabin { margin: 0; }
+.km-cabin img { display: block; width: 100%; height: auto; border-radius: 16px; }
+@media (min-width: 760px) {
+  .km-media { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; gap: 16px; }
+}
+@media (max-width: 759px) {
+  .kit-figure { padding-bottom: 81px; }
+}
