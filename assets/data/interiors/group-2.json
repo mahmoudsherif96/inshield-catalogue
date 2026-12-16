@@ -1,6 +1,6 @@
 {
  "note": "group-2 interiors: sourced by brand group (Cadillac, Volkswagen, Haval, Changan, Kia, Geely, Land Rover, BAIC, Chevrolet, Porsche, Skoda, Zeekr, Citroen, GAC, Peugeot, Toyota, Bentley, Deepal). One photo may serve several catalogue rows of the same generation; shares_cabin_with records which. Sources are Wikimedia Commons plus, where marked evidence=official-importer, the Egyptian importer gallery; every photo was inspected by eye.",
- "count": 56,
+ "count": 57,
  "entries": [
   {
    "model": "baic-bj30-2024",
@@ -707,6 +707,19 @@
    "evidence": "official-importer",
    "years_hit": [],
    "note": "Same current Coolray cabin as the 2023-2026 row"
+  },
+  {
+   "model": "volkswagen-t-roc-interior-protection-kit-2018-2024",
+   "file": "assets/img/interiors/volkswagen-t-roc-interior-protection-kit-2018-2024.jpg",
+   "title": "2018 Volkswagen T-Roc Interior.jpg",
+   "artist": "Matti Blume",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:2018_Volkswagen_T-Roc_Interior.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/Special:FilePath/2018%20Volkswagen%20T-Roc%20Interior.jpg",
+   "evidence": "commons-search",
+   "years_hit": [],
+   "note": "First-generation T-Roc cabin"
   }
  ]
 }

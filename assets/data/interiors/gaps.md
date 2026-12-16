@@ -1,7 +1,7 @@
 # Interior photo gaps
 
-Repo catalogue.json as committed has 94 of 637 models wired; after tools/merge-interiors.mjs at deploy it is 221 of 637, which is what the site serves.
-Gaps after the merge: 416. Mine (lane2-interiors): 146. byd-chery-mg lane: 83. Unassigned: 195.
+Repo catalogue.json as committed has 94 of 637 models wired; after tools/merge-interiors.mjs at deploy it is 322 of 637, which is what the site serves.
+Gaps after the merge: 315. Mine (lane2-interiors): 141. byd-chery-mg lane: 83. Unassigned: 195.
 
 ## Gaps per brand
 
@@ -10,11 +10,11 @@ Gaps after the merge: 416. Mine (lane2-interiors): 146. byd-chery-mg lane: 83. U
 | BYD | byd-chery-mg lane | 31 | 37 |
 | Chery | byd-chery-mg lane | 28 | 38 |
 | MG | byd-chery-mg lane | 24 | 27 |
-| Cadillac | lane2-interiors | 12 | 21 |
+| Cadillac | lane2-interiors | 10 | 21 |
 | Changan | lane2-interiors | 15 | 18 |
-| Volkswagen | lane2-interiors | 13 | 22 |
+| Volkswagen | lane2-interiors | 12 | 22 |
 | Haval | lane2-interiors | 13 | 18 |
-| Geely | lane2-interiors | 10 | 12 |
+| Geely | lane2-interiors | 8 | 12 |
 | Kia | lane2-interiors | 9 | 14 |
 | BAIC | lane2-interiors | 9 | 11 |
 | Porsche | lane2-interiors | 9 | 12 |
@@ -187,8 +187,6 @@ Gaps after the merge: 416. Mine (lane2-interiors): 146. byd-chery-mg lane: 83. U
 | Cadillac | lane2-interiors | cadillac-ct6-2023 | CT6 | 2023-2023 |
 | Cadillac | lane2-interiors | cadillac-escalade-2021-2023 | Escalade | 2021-2023 |
 | Cadillac | lane2-interiors | cadillac-escalade-2021-2024 | Escalade | 2021-2024 |
-| Cadillac | lane2-interiors | cadillac-escalade-2025 | Escalade | 2025-2025 |
-| Cadillac | lane2-interiors | cadillac-escalade-esv-2025 | Escalade ESV | 2025-2025 |
 | Cadillac | lane2-interiors | cadillac-escalade-v-2023 | Escalade-V | 2023-2023 |
 | Cadillac | lane2-interiors | cadillac-xt4-2019-2023 | XT4 | 2019-2023 |
 | Cadillac | lane2-interiors | cadillac-xt6-2020-2024 | XT6 | 2020-2024 |
@@ -233,8 +231,6 @@ Gaps after the merge: 416. Mine (lane2-interiors): 146. byd-chery-mg lane: 83. U
 | GAC | lane2-interiors | gac-m8-2024 | M8 | 2024-2024 |
 | GAC | lane2-interiors | gac-s9-2026-2027 | S9 | 2026-2027 |
 | Geely | lane2-interiors | geely-cityray-interior-protection-kit-2025-2027 | Cityray | 2025-2027 |
-| Geely | lane2-interiors | geely-coolray-2023-2026 | Coolray | 2023-2026 |
-| Geely | lane2-interiors | geely-coolray-2027 | Coolray | 2027-2027 |
 | Geely | lane2-interiors | geely-coolray-interior-protection-kit-2020-2022 | Coolray | 2020-2022 |
 | Geely | lane2-interiors | geely-ex2-2024-2027 | EX2 | 2024-2027 |
 | Geely | lane2-interiors | geely-ex5-2024-2027 | EX5 | 2024-2027 |
@@ -298,7 +294,6 @@ Gaps after the merge: 416. Mine (lane2-interiors): 146. byd-chery-mg lane: 83. U
 | Volkswagen | lane2-interiors | volkswagen-id-4-corzz-interior-protection-kit-2021-2024 | ID.4 CROZZ | 2021-2024 |
 | Volkswagen | lane2-interiors | volkswagen-id6-interior-protection-kit-2021 | ID6 | 2021-2021 |
 | Volkswagen | lane2-interiors | volkswagen-jetta-2020-2024 | Jetta | 2020-2024 |
-| Volkswagen | lane2-interiors | volkswagen-t-roc-interior-protection-kit-2018-2024 | T-Roc | 2018-2024 |
 | Volkswagen | lane2-interiors | volkswagen-t6-2019 | T6 | 2019-2019 |
 | Volkswagen | lane2-interiors | volkswagen-taos-2021 | Taos | 2021-2021 |
 | Volkswagen | lane2-interiors | volkswagen-teramont-atlas-2018-2023 | Teramont Atlas | 2018-2023 |
