@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 143,
+ "count": 147,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -1723,6 +1723,54 @@
    "years_hit": [
     2019
    ]
+  },
+  {
+   "model": "porsche-cayenne-type2-protection-kit-2018",
+   "file": "assets/img/interiors/porsche-cayenne-type2-protection-kit-2018.jpg",
+   "title": "cayenne interior (autohome official gallery)",
+   "artist": "Manufacturer",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-172-x-10-x/0.html",
+   "evidence": "manufacturer-press-gallery",
+   "years_hit": [],
+   "note": "manufacturer official interior photograph, via autohome.com.cn; current-generation gallery"
+  },
+  {
+   "model": "bentley-continental-gt-type2-2020-2027",
+   "file": "assets/img/interiors/bentley-continental-gt-type2-2020-2027.jpg",
+   "title": "continental-gt interior (autohome official gallery)",
+   "artist": "Manufacturer",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-305-x-10-x/0.html",
+   "evidence": "manufacturer-press-gallery",
+   "years_hit": [],
+   "note": "manufacturer official interior photograph, via autohome.com.cn; current-generation gallery"
+  },
+  {
+   "model": "bentley-flying-spur-type2-interior-protection-kit-2020-2024",
+   "file": "assets/img/interiors/bentley-flying-spur-type2-interior-protection-kit-2020-2024.jpg",
+   "title": "flying-spur interior (autohome official gallery)",
+   "artist": "Manufacturer",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-3014-x-10-x/0.html",
+   "evidence": "manufacturer-press-gallery",
+   "years_hit": [],
+   "note": "manufacturer official interior photograph, via autohome.com.cn; current-generation gallery"
+  },
+  {
+   "model": "volkswagen-golf-gti-type2-interior-protection-kit-2021-2022",
+   "file": "assets/img/interiors/volkswagen-golf-gti-type2-interior-protection-kit-2021-2022.jpg",
+   "title": "golf-gti interior (autohome official gallery)",
+   "artist": "Manufacturer",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-7829-x-10-x/0.html",
+   "evidence": "manufacturer-press-gallery",
+   "years_hit": [],
+   "note": "manufacturer official interior photograph, via autohome.com.cn; current-generation gallery"
   }
  ]
 }
