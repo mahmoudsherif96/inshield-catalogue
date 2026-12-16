@@ -4419,9 +4419,17 @@
   }
 
   /* كارت البيانو بلاك: صورة الكونسول نفسها، مش رسمة */
+  var CAT_PHOTO = {
+    screens: 'piece-screen.jpg',
+    cluster: 'piece-cluster.jpg',
+    console: 'piece-console.jpg',
+    door:    'piece-door.jpg',
+    piano:   'piece-piano-black.jpg'
+  };
   function catArt(p) {
-    if (p && p.id === 'piano') {
-      return '<img class="cat-photo-art" src="assets/img/kit/piano-black.jpg" width="700" height="405" alt="" loading="lazy" decoding="async">';
+    var f = p && CAT_PHOTO[p.id];
+    if (f) {
+      return '<img class="cat-photo-art" src="assets/img/kit/' + f + '?v=1" width="700" height="405" alt="" loading="lazy" decoding="async">';
     }
     return pieceArt(p);
   }
