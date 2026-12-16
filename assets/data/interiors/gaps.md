@@ -119,6 +119,18 @@ The search results grid keeps the previous render's cards in the DOM under the n
 
 This is for the audit lane's brief: it is a known rendering behaviour, not a bug. Do not file it as a defect, and do not screenshot mid-settle.
 
+## Source rules the cabin lanes established (2026-12-16)
+
+Hard-won tonight, and they save tomorrow's searching. Each one is a route that works or a route to stop using.
+
+1. Caradisiac "essai" galleries: the full-size frame is the same URL with the size token swapped to `S0`.
+2. L'Argus numbered series: `/actualite-automobile/<id>-miniphotos.html` serves 1280x853 frames.
+3. Netcarshow: out. Watermarks, and filenames that do not match the pictures.
+4. Paultan: out. Watermarks, and the cars are right-hand drive.
+5. press.porsche.com: usable, but mostly exteriors; attachment ids come in blocks of six.
+6. Autohome's `getpiclist` endpoint enumerates honestly, but walking `id+1` repeats frames.
+7. Manufacturer newsrooms beat portals whenever the pack contains a cabin.
+
 ## Replacing a photo without changing the row's path: serve_as and version queries
 
 `/assets/img/interiors/*` is served with `cache-control: public, max-age=604800` (seven days). So when a row's file is replaced in place, the row keeps the same path and browsers keep the old bytes. The fix is a version query on the row, not a new filename.
