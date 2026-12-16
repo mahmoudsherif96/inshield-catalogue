@@ -1,6 +1,6 @@
 {
  "note": "group 4 (cabin-batch-2): MG rows first; Soueast S06/S07 frames held back pending a photographic (non-studio) frame",
- "count": 18,
+ "count": 20,
  "entries": [
   {
    "model": "mg-rx9-2023-2027",
@@ -205,6 +205,32 @@
    "supersedes": true,
    "years_hit": [
     2024
+   ]
+  },
+  {
+   "model": "baic-beijing-212-2024",
+   "file": "assets/img/interiors/baic-beijing-212-2024.jpg",
+   "title": "212 T01 2024款 2.0T 探险家 interior",
+   "artist": "BAIC / 212 (manufacturer press image via autohome)",
+   "license": "manufacturer press image",
+   "license_class": "press",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-7798-x-10-x/0.html",
+   "evidence": "steering-wheel badge reads 212; T01 dash with portrait screen and console shift lever; page title names 212 T01 2024款 2.0T 探险家",
+   "years_hit": [
+    2024
+   ]
+  },
+  {
+   "model": "baic-beijing-bj60-2022-2027",
+   "file": "assets/img/interiors/baic-beijing-bj60-2022-2027.jpg",
+   "title": "北京越野BJ60 2023款 2.0T 千里版 五座 interior",
+   "artist": "BAIC (manufacturer press image via autohome)",
+   "license": "manufacturer press image",
+   "license_class": "press",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-6590-x-10-x/0.html",
+   "evidence": "steering-wheel badge reads 北京; BJ60 dash with widescreen and wood-look band; page title names 北京越野BJ60 2023款 2.0T 千里版 五座",
+   "years_hit": [
+    2023
    ]
   }
  ]
