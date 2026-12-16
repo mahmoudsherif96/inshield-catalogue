@@ -2807,6 +2807,15 @@
     [].slice.call((root || document).querySelectorAll('.km-page.is-art')).forEach(frameArt);
   }
 
+  /* صورة الصفحة كاملة على الكارت: ملف الموديل نفسه، من غير أي قص من شبكة.
+     الخلية كانت بتعرض عربية تانية باسم عربية تانية - الكارت مش مكانها. */
+  function pageFullImg(pg, extra) {
+    if (!pg || !pg.png) return '';
+    var dead = "this.style.display='none';var p=this.parentNode;if(p)p.classList.add('is-nofig')";
+    return '<img class="km-page is-full' + (extra ? ' ' + extra : '') + '" src="' + esc(pg.png) +
+      '" alt="" loading="lazy" decoding="async" onerror="' + dead + '">';
+  }
+
   function pageMediaHTML(pg, extra, frame) {
     if (!pg) return '';
     var cls = 'km-page' + (extra ? ' ' + extra : '');
