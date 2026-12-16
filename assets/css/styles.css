@@ -4223,3 +4223,18 @@ h1, .hero h1, .page-head h1, .sp-h { font-size: 23px; line-height: 1.28; font-we
   h1, .hero h1, .page-head h1, .sp-h { font-size: 30px; }
   .sec-head h2 { font-size: 22px; }
 }
+
+/* سابقة الأعمال: الفيديوهات الطولية بتتشغّل في مكانها */
+.work-tile.is-vert { aspect-ratio: 9 / 16; }
+.work-tile.is-vert .wt-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  background: #000;
+}
+.work-strip .work-tile.is-vert { aspect-ratio: 9 / 16; }
+@media (min-width: 760px) {
+  .work-grid .work-tile.is-vert { aspect-ratio: 9 / 16; }
+}

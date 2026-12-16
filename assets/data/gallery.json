@@ -2,6 +2,46 @@
  "items": [
   {
    "type": "video",
+   "src": "assets/video/work-1.mp4",
+   "poster": "assets/video/work-1.jpg",
+   "capAr": "",
+   "capEn": "",
+   "model": ""
+  },
+  {
+   "type": "video",
+   "src": "assets/video/work-2.mp4",
+   "poster": "assets/video/work-2.jpg",
+   "capAr": "",
+   "capEn": "",
+   "model": ""
+  },
+  {
+   "type": "video",
+   "src": "assets/video/work-3.mp4",
+   "poster": "assets/video/work-3.jpg",
+   "capAr": "",
+   "capEn": "",
+   "model": ""
+  },
+  {
+   "type": "video",
+   "src": "assets/video/work-4.mp4",
+   "poster": "assets/video/work-4.jpg",
+   "capAr": "",
+   "capEn": "",
+   "model": ""
+  },
+  {
+   "type": "video",
+   "src": "assets/video/work-5.mp4",
+   "poster": "assets/video/work-5.jpg",
+   "capAr": "",
+   "capEn": "",
+   "model": ""
+  },
+  {
+   "type": "video",
    "src": "assets/media/inshield-film.mp4",
    "poster": "assets/media/inshield-film-poster.jpg",
    "capAr": "فيلم إن شيلد",

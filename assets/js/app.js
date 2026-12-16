@@ -1284,6 +1284,18 @@
     document.body.appendChild(sc);
   }
   function fbParse(el) { loadFb(function () { try { window.FB.XFBML.parse(el); } catch (e) {} }); }
+  /* فيديو واحد بس بيشتغل: أول ما واحد يتشغّل، الباقي بيقف */
+  function initWorkVideos(root) {
+    var vids = [].slice.call((root || document).querySelectorAll('video.wt-video'));
+    vids.forEach(function (v) {
+      if (v.getAttribute('data-wired')) return;
+      v.setAttribute('data-wired', '1');
+      v.addEventListener('play', function () {
+        vids.forEach(function (o) { if (o !== v && !o.paused) o.pause(); });
+      });
+    });
+  }
+
   function initFbVideos(root) {
     var boxes = [].slice.call((root || document).querySelectorAll('.fb-video[data-href]'));
     if (!boxes.length) return;
@@ -1308,6 +1320,16 @@
         '</figure>';
     }
     var isVid = it.type === 'video';
+    /* فيديو محلي: بيتعرض في مكانه بنفسه، بغلاف بس ومن غير أي تحميل
+       (preload=none). مفيش تشغيل تلقائي ومفيش صوت لحد ما حد يدوس. */
+    if (isVid && /\.mp4($|\?)/i.test(it.src || '')) {
+      var capV = bi(it.capAr || it.capEn || '', it.capEn || it.capAr || '');
+      return '<figure class="work-tile is-vid is-vert">' +
+        '<video class="wt-video" src="' + esc(it.src) + '" poster="' + esc(it.poster || '') + '"' +
+        ' preload="none" playsinline controls' + (capV ? ' aria-label="' + esc(it.capAr || it.capEn || '') + '"' : '') + '></video>' +
+        (capV ? '<figcaption class="wt-cap">' + capV + '</figcaption>' : '') +
+        '</figure>';
+    }
     // الفيديو بيبان بصورته الغلاف، والصورة العادية هي بنفسها الصورة
     var shot = isVid ? (it.poster || '') : (it.src || '');
     var cap = bi(it.capAr || it.capEn || '', it.capEn || it.capAr || '');
@@ -1368,6 +1390,8 @@
   function bindTiles(root) {
     if (!root) return;
     root.addEventListener('click', function (e) {
+      /* الدوس جوه الفيديو نفسه بتاع المشغّل، مش فتح اللايت بوكس */
+      if (e.target.closest && e.target.closest('video')) return;
       var b = e.target.closest ? e.target.closest('.work-tile') : null;
       if (!b) return;
       openLightbox(Number(b.getAttribute('data-i')));
@@ -1388,6 +1412,7 @@
     sec.hidden = false;
     grid.innerHTML = GALLERY.items.slice(0, stripCount()).map(tileHTML).join('');
     initFbVideos(grid);
+    initWorkVideos(grid);
   }
 
   function renderWork() {
@@ -1408,6 +1433,7 @@
       '</div>';
     bindTiles(document.getElementById('workGrid'));
     initFbVideos(host);
+    initWorkVideos(host);
     window.scrollTo(0, 0);
   }
 
