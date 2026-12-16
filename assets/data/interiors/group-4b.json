@@ -74,6 +74,39 @@
    "source_page": "https://commons.wikimedia.org/wiki/File%3A2017_Hongqi_H5_interior.jpg",
    "evidence": "commons-file, cabin matches the generation on the source page; wheel badge confirms brand",
    "years_hit": []
+  },
+  {
+   "model": "deepal-s09-2025",
+   "file": "assets/img/interiors/deepal-s09-2025.jpg",
+   "title": "深蓝S09  深蓝汽车 1/916张图片大全_汽车图库-汽车之家",
+   "artist": "汽车之家 autohome (third-party photo)",
+   "license": "unclear",
+   "license_class": "unclear",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-7979-x-10-x/0.html",
+   "evidence": "autohome 中控 interior gallery, image 1 of the series gallery; page names the model and the gallery is 2025款; GWM/GAC/Deepal badge on the wheel matches the row",
+   "years_hit": []
+  },
+  {
+   "model": "gac-empow-2024-2027",
+   "file": "assets/img/interiors/gac-empow-2024-2027.jpg",
+   "title": "影豹  广汽传祺 1/1291张图片大全_汽车内饰图库-汽车之家",
+   "artist": "汽车之家 autohome (third-party photo)",
+   "license": "unclear",
+   "license_class": "unclear",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-5944-x-10-x/0.html",
+   "evidence": "autohome 中控 interior gallery, image 1 of the series gallery; page names the model and the gallery is 2025款; GWM/GAC/Deepal badge on the wheel matches the row",
+   "years_hit": []
+  },
+  {
+   "model": "great-wall-poer-2025-2027",
+   "file": "assets/img/interiors/great-wall-poer-2025-2027.jpg",
+   "title": "炮  长城 1/5730张图片大全_汽车内饰图库-汽车之家",
+   "artist": "汽车之家 autohome (third-party photo)",
+   "license": "unclear",
+   "license_class": "unclear",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-5202-x-10-x/0.html",
+   "evidence": "autohome 中控 interior gallery, image 1 of the series gallery; page names the model and the gallery is 2026款; GWM/GAC/Deepal badge on the wheel matches the row",
+   "years_hit": []
   }
  ]
 }
