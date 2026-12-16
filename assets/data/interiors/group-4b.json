@@ -112,7 +112,11 @@
     {
       "model": "cadillac-escalade-2021-2024",
       "why": "wrong car: an Escalade IQ cabin, not this row"
+    },
+    {
+      "model": "cadillac-escalade-2021-2023",
+      "why": "legible printed material in the frame"
     }
   ],
-  "count": 16
+  "count": 17
 }
