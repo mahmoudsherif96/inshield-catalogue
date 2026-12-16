@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 241,
+ "count": 243,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -2914,6 +2914,32 @@
     2026
    ],
    "note": "V23 cabin down the centre line, round-cornered dash with the BORN TO PLAY trim badge, portrait touchscreen showing the surround camera, three rotary dials, wheel with the iCAR badge, two-tone seats; cropped from the 4032x3024 original to drop the top of the windscreen and a no-entry sign outside; background is an empty paved car park; factory marks in frame are the BORN TO PLAY badge, the screen UI and a small glass-compliance label with a QR mark at the lower right of the windscreen."
+  },
+  {
+   "model": "haval-h6-2022-2025",
+   "file": "assets/img/interiors/haval-h6-2022-2025.jpg",
+   "title": "Haval H6 (New H6) cabin, Haval Egypt official model page",
+   "artist": "Haval Egypt / GB Auto",
+   "license": "manufacturer press asset",
+   "license_class": "official-press",
+   "source_page": "https://greatwall.eg/en/model/new-h6/",
+   "source_url": "https://greatwall.eg/media/intDesignImages/new_h6_interior__.jpg",
+   "evidence": "manufacturer-model-page",
+   "years_hit": [],
+   "note": "Third-generation H6 cabin as sold in Egypt: cream dash, landscape centre screen, HAVAL badge readable on the wheel. Frame 1120x824, cropped to 1120x747, downscaled to 984x656, no upscaling."
+  },
+  {
+   "model": "byd-e2-2023",
+   "file": "assets/img/interiors/byd-e2-2023.jpg",
+   "title": "BYD e2 interior, BitAuto global model album",
+   "artist": "BitAuto",
+   "license": "editorial gallery photo",
+   "license_class": "editorial",
+   "source_page": "https://www.bitauto.com/-global/byd/e2/",
+   "source_url": "https://global-img.bitauto.com/usercenter/autoalbum/20250407/332/w1920_yichecar_399420633226946.JPG",
+   "evidence": "editorial-gallery",
+   "years_hit": [],
+   "note": "BYD e2 cabin: floating centre screen, twin round vents, rotary selector on the gloss console, BYD badge legible on the wheel. 1920x1280, exactly the inset ratio, no crop needed. Parked cars and trees behind the glass, no people, no stickers. Model year confirmed as the 2023-on cabin against April 2023 Chinese launch photography."
   }
  ],
  "pulled": [

@@ -6964,7 +6964,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": null
+     "interior": "assets/img/interiors/byd-e2-2023.jpg"
     },
     {
      "id": "byd-dolphin-surf-2025-2027",
@@ -24572,7 +24572,7 @@
      ],
      "pageAlias": "haval-h6-interior-protection-kit-2023",
      "pageAliasNote": "year ranges overlap; recorded so the page is not lost, pending the sheet title-band review",
-     "interior": null
+     "interior": "assets/img/interiors/haval-h6-2022-2025.jpg"
     }
    ]
   },
