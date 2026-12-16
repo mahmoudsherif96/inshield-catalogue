@@ -2709,12 +2709,13 @@
     if (!pg || !pg.png) return '';
     /* كارت مقصوص وقت البناء: ملف منفصل فيه الرسم بس، من غير شريط الليجند
        المطبوع. الليجند بيتبني من صورة الصفحة الكاملة (ab محسوب لكل صفحة). */
-    var cardH = pg.handle || String(pg.png).replace(/\.webp$/i, '');
-    if (pg.card && cardH) {
+    var ent = pg.entry || pg;
+    var cardH = ent.handle || String(pg.png).replace(/\.webp$/i, '');
+    if (ent.card && cardH) {
       return '<img class="km-page is-full' + (extra ? ' ' + extra : '') + '" src="assets/img/cards/' + esc(cardH) +
         '.webp" alt="" loading="lazy" decoding="async" onerror="' + "this.style.display='none';var p=this.parentNode;if(p)p.classList.add('is-nofig')" + '">';
     }
-    if (pg.cardFail) return '';
+    if (ent.cardFail) return '';
     var dead = "this.style.display='none';var p=this.parentNode;if(p)p.classList.add('is-nofig')";
     /* الكارت بيوري الرسم بس: حدود الرسم محسوبة لكل صفحة (ab = من فوق،
        ارتفاع)، فشريط الليجند المطبوع بيتقص والرسم بيكبر في نفس المربع.
