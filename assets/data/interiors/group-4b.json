@@ -63,20 +63,12 @@
    "why": "a yellow printed new-vehicle form is stuck to the inside of the windscreen at the right, with rows of printed fields, a stamp, a logo at the top right and a barcode block, and a small yellow circular sticker above it. Transport film is still on the dash top"
   },
   {
-   "model": "avatr-12-2024-2025",
-   "why": "a dealership, with a man in a dark jacket walking across the glass, red display banners with white characters, and two cars behind him"
-  },
-  {
    "model": "haval-h5-interior-protection-kit-2020",
    "why": "a shopping mall behind the glass with a large red and yellow poster reading TOYS STAR in letters, plus Chinese characters on the same poster"
   },
   {
    "model": "haval-h9-interior-protection-kit-2021-2024",
    "why": "a mall behind the glass with several people, a woman in a beige top and a man in a white shirt in the foreground and others walking past"
-  },
-  {
-   "model": "icar-v27-2026-2027",
-   "why": "a mall behind the glass with VALENTINO and STRADIVARIUS legible as words, a large poster of a face, and people walking past including one in a cap at the lower left"
   },
   {
    "model": "infiniti-qx80-2020",
@@ -106,13 +98,6 @@
    "md5": "271a7850b4e341ac35b83fcdd2a7d45a",
    "date": "2026-12-16",
    "why": "LEGIBLE DEALER NAME: the show stand behind the glass carries amag in white on blue and Q3 Sport in large letters, both readable at display size."
-  },
-  {
-   "model": "xpeng-g9-2023-2025",
-   "file": "assets/img/interiors/xpeng-g9-2023-2025.jpg",
-   "md5": "4ce3595273189a93f4e4f3b844d31cd4",
-   "date": "2026-12-16",
-   "why": "PRINTED MATERIAL ON THE GLASS: a green and white ticket with characters and a code is stuck to the inside of the windscreen at the driver side."
   },
   {
    "model": "baic-x55-2023-2027",

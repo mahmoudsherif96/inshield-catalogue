@@ -1,6 +1,6 @@
 {
  "note": "Nine accepted cabins placed after main inspected each at full size against the glass bar: three from cabin lane A (re-sent as 1200x800 house cards after the plain-photo hold), three from cabin lane B, the BJ30 pair (the second row replaces a CG render), and the Cadillac CT5 replacement whose bytes change without changing the row's path, so its ledger entry carries serve_as with a cache-busting query. Ledger titles and notes are main's -final wording.",
- "count": 21,
+ "count": 24,
  "entries": [
   {
    "model": "porsche-cayenne-2019-2023",
@@ -388,6 +388,51 @@
    "note": "LEFT-HAND DRIVE. Fourth-generation Range Rover (L405) cabin, the body the row covers, shot straight down the car from the rear bench: the two-spoke wheel with the wood rim and the RANGE ROVER bar on the airbag cover, the digital instrument pack behind it, the centre screen, the climate panel with its three dials, the wood veneer across the console, the rotary gear selector and the terrain-response dial, and the black perforated leather seats. The trim in the frame is the Autobiography press car rather than the Vogue the row names; the dash, wheel, console and selector are the same parts across the L405 range and the difference is materials, not cabin shape. The car is a 2013 model year L405 and the essai was published in April 2013, so the frame sits inside the row's span. Behind the glass: a pine forest, plain sky and low sun, no people, no other cars, no printed text, no rain on the glass. Crop cost, stated so nobody reads it as an accident: the frame was cut from 2592x1728 down to 2151x1434 with the right side and the top removed, which drops the rear-view mirror out of frame entirely (so there is no mirror reflection to worry about) and also removes a small roadside card that was visible through the passenger-side window on the right edge. Nothing was upscaled: the crop is 2151x1434 before the resize to 984x656. Delivered file is the house card: 1200x800 canvas of #2C2F36, photograph inset at 984x656 at +108+72, InShield lockup bottom right.",
    "md5": "9898280f3d61bc8a143ead9e74872bad",
    "bytes": 144277,
+   "date": "2026-12-16"
+  },
+  {
+   "model": "xpeng-g9-2023-2025",
+   "file": "assets/img/interiors/xpeng-g9-2023-2025.jpg",
+   "title": "Xpeng G9 cabin, white studio cyclorama, Autohome editorial photograph",
+   "artist": "Autohome",
+   "license": "© Autohome, editorial use with attribution",
+   "license_class": "editorial",
+   "source_page": "Autohome gallery (URL not supplied by the sourcing lane; to be filled)",
+   "evidence": "editorial-gallery",
+   "note": "LEFT-HAND DRIVE. White studio cyclorama behind the glass, Xpeng mark on the wheel boss, the twin-screen dash and the floating centre console. Two stickers sit on the upper right of the windscreen: a yellow Chinese regulatory sticker and a green disc sticker. They are inside the car and small, so the frame passes the rules, but the screen is not clean and the note says so rather than claiming it is.",
+   "card": "1200x800",
+   "md5": "d1360abd8eb1a5c776f77a0747c1b940",
+   "bytes": 131029,
+   "date": "2026-12-16"
+  },
+  {
+   "model": "avatr-12-2024-2025",
+   "file": "assets/img/interiors/avatr-12-2024-2025.jpg",
+   "title": "Avatr 12 cabin in tan, 2025 Kim Jones limited edition, Autohome editorial photograph",
+   "artist": "Autohome",
+   "license": "© Autohome, editorial use with attribution",
+   "license_class": "editorial",
+   "source_page": "Autohome gallery (URL not supplied by the sourcing lane; to be filled)",
+   "evidence": "editorial-gallery",
+   "note": "LEFT-HAND DRIVE. Tan cabin of the Avatr 12. This is the 2025 Kim Jones limited edition, so the upholstery and trim materials are specific to that edition; the cabin structure, screens, wheel and console are the standard car's. The standard 2024 gallery was rejected first: every wide frame had a red city bus through the windscreen.",
+   "card": "1200x800",
+   "md5": "c8132dec56e2ba34ba6f0d0c64cdd5ef",
+   "bytes": 139763,
+   "date": "2026-12-16"
+  },
+  {
+   "model": "icar-v27-2026-2027",
+   "file": "assets/img/interiors/icar-v27-2026-2027.jpg",
+   "title": "iCar V27 cabin, Autohome editorial photograph",
+   "artist": "Autohome",
+   "license": "© Autohome, editorial use with attribution",
+   "license_class": "editorial",
+   "source_page": "Autohome gallery (URL not supplied by the sourcing lane; to be filled)",
+   "evidence": "editorial-gallery",
+   "note": "LEFT-HAND DRIVE. Cabin of the iCar V27: upright dash, freestanding centre screen showing the car's own interface, rotary selector on the console. Behind the glass: a louvered facade and a fence, nothing legible, no people, no other cars.",
+   "card": "1200x800",
+   "md5": "3c30cc299c466248e54da8e643675005",
+   "bytes": 186590,
    "date": "2026-12-16"
   }
  ],
