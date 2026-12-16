@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 259,
+ "count": 265,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -3114,6 +3114,78 @@
    "license": "Manufacturer press image",
    "license_class": "official-press",
    "source_page": "https://www.autohome.com.cn/cars/imgs-6998-x-10-x/0.html",
+   "evidence": "manufacturer-press-gallery",
+   "years_hit": [],
+   "note": "manufacturer official interior photograph, via autohome.com.cn"
+  },
+  {
+   "model": "aion-i60-2026-2027",
+   "file": "assets/img/interiors/aion-i60-2026-2027.jpg",
+   "title": "AION i60 interior (autohome official gallery)",
+   "artist": "Manufacturer",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-8245-x-10-x/0.html",
+   "evidence": "manufacturer-press-gallery",
+   "years_hit": [],
+   "note": "manufacturer official interior photograph, via autohome.com.cn"
+  },
+  {
+   "model": "aion-ut-2025",
+   "file": "assets/img/interiors/aion-ut-2025.jpg",
+   "title": "AION UT interior (autohome official gallery)",
+   "artist": "Manufacturer",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-7918-x-10-x/0.html",
+   "evidence": "manufacturer-press-gallery",
+   "years_hit": [],
+   "note": "manufacturer official interior photograph, via autohome.com.cn"
+  },
+  {
+   "model": "aion-v-2024",
+   "file": "assets/img/interiors/aion-v-2024.jpg",
+   "title": "AION V interior (autohome official gallery)",
+   "artist": "Manufacturer",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-5622-x-10-x/0.html",
+   "evidence": "manufacturer-press-gallery",
+   "years_hit": [],
+   "note": "manufacturer official interior photograph, via autohome.com.cn"
+  },
+  {
+   "model": "exeed-lx-2022-2023",
+   "file": "assets/img/interiors/exeed-lx-2022-2023.jpg",
+   "title": "星途追风 interior (autohome official gallery)",
+   "artist": "Manufacturer",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-4822-x-10-x/0.html",
+   "evidence": "manufacturer-press-gallery",
+   "years_hit": [],
+   "note": "manufacturer official interior photograph, via autohome.com.cn"
+  },
+  {
+   "model": "forthing-friday-2023-2025",
+   "file": "assets/img/interiors/forthing-friday-2023-2025.jpg",
+   "title": "风行游艇 interior (autohome official gallery)",
+   "artist": "Manufacturer",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-6429-x-10-x/0.html",
+   "evidence": "manufacturer-press-gallery",
+   "years_hit": [],
+   "note": "manufacturer official interior photograph, via autohome.com.cn"
+  },
+  {
+   "model": "great-wall-poer-2022",
+   "file": "assets/img/interiors/great-wall-poer-2022.jpg",
+   "title": "炮 interior (autohome official gallery)",
+   "artist": "Manufacturer",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-5202-x-10-x/0.html",
    "evidence": "manufacturer-press-gallery",
    "years_hit": [],
    "note": "manufacturer official interior photograph, via autohome.com.cn"
