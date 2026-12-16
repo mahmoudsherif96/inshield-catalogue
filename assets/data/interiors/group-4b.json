@@ -78,10 +78,6 @@
       "why": "a person is in the frame"
     },
     {
-      "model": "mercedes-benz-glc-class-2023-2027",
-      "why": "a person is in the frame"
-    },
-    {
       "model": "lexus-is-2021-2024",
       "why": "a person is in the frame"
     },
@@ -118,5 +114,5 @@
       "why": "legible printed material in the frame"
     }
   ],
-  "count": 17
+  "count": 16
 }
