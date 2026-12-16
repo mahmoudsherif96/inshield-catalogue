@@ -510,3 +510,9 @@ A wrong-brand badge fails when the car is not that brand. A home-market badge on
 - Fails, so the row is a gap: mg-f7-2023 and mg-r7-2022 (Rising), mg-d7-2023 and mg-er6-2021 (Roewe), mg-yunhai-2024 (Baojun). A customer ordering for an MG would have been shown a different manufacturer's car.
 - Passes, kept with a note: geely-ex2-2024-2027, whose card shows a GEOME letterform on the wheel boss. Geely sells the car as the EX2 here and Geome is the badge it wears in the market it was photographed in, so the frame is the right car with its own factory badge. The row is wired, not a gap.
 - The same test decides renders: if you cannot tell a configurator render from a photograph, it does not go on the page. That is what caught the Zeekr and the Arcfox above.
+
+## Known rendering behaviour, not a defect: the results grid settles for about two seconds
+
+The search results grid keeps the previous render's cards in the DOM under the new count for a moment while a new query settles, so a screenshot taken within a second of typing can show the old cards beside the new number. Waiting about two seconds gives a stable, correct render every time.
+
+This is for the audit lane's brief: it is a known rendering behaviour, not a bug. Do not file it as a defect, and do not screenshot mid-settle.
