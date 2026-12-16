@@ -1,0 +1,3801 @@
+/* ============================================================
+   InShield — app
+   كل البيانات من assets/data/catalogue.json، وكل بيانات التواصل من
+   assets/js/config.js. الملف ده مش فيه أي رقم أو لينك مكتوب بإيده.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  /* الكتالوج اللي على الموقع مش الكتالوج المسوّى النهائي: الأرقام اللي بتتحسب منه
+     (عدد الموديلات، عدد القطع في كل فئة) مش أرقامه. لحد ما الملف النهائي ييجي،
+     بنشيل الأرقام بدل ما نطبع رقم غلط. */
+  /* الكتالوج بقى تصدير المتجر نفسه (687 كيت في 80 ماركة)، فالعدد بيتقال زي ما هو */
+  var CATALOGUE_STALE = false;
+
+  var CFG = window.INSHIELD_CONFIG || {};
+  var CAT = { brands: [], groups: [], material: [], yearWindow: [2020, 2027] };
+  var CONTACT = CFG.contact || {};
+
+  /* ---------------- i18n ---------------- */
+  var I18N = {
+    'nav.home': ['الرئيسية', 'Home'],
+    'nav.brands': ['الماركات', 'Brands'],
+    'nav.kits': ['القطع', 'Pieces'],
+    'nav.material': ['الماتريال', 'Material'],
+    'nav.why': ['ليه إن شيلد', 'Why InShield'],
+    'nav.contact': ['تواصل', 'Contact'],
+    'cta.whatsapp': ['واتساب', 'WhatsApp'],
+    'cta.call': ['اتصال', 'Call'],
+    'cta.facebook': ['فيسبوك', 'Facebook'],
+    'cta.pickCar': ['اختار ماركة عربيتك', 'Find your car'],
+    'cta.allBrands': ['كل الماركات', 'All makes'],
+    'hs1.h': ['', ''],
+    'hs1.p': ['', ''],
+    'hs2.h': ['', ''],
+    'hs2.p': ['', ''],
+    'hs3.h': ['شحن لجميع المحافظات', 'Shipping to every governorate'],
+    'hs4.h': ['بنركب قدام بيتك', 'We fit it at your home'],
+    'hs3.p': ['اختار عربيتك واطلب اونلاين', 'Choose your car and order online'],
+    'hs.cta': ['اختار عربيتك', 'Choose your car'],
+    'hs3.cta': ['اختار عربيتك ومكان التوصيل', 'Choose your car and delivery location'],
+    'hs4.cta': ['اختار عربيتك وقولنا المكان', 'Choose your car and tell us the place'],
+    'hero.eyebrow': ['', ''],
+    'hero.h1': ['', ''],
+    'hero.lede': ['', ''],
+    'hero.lede2': ['', ''],
+    'hero.micro': ['', ''],
+    'stats.note': ['دي اللي في المعرض دلوقتي. وعربيات تانية كتير بنفصّلها على الطلب.', 'That is what is in the showcase today. Plenty of other cars we make to order.'],
+    'stats.models': ['موديل', 'models'],
+    'stats.brands': ['ماركة', 'makes'],
+    'stats.kits': ['مجموعة', 'groups'],
+    'chip.clear': ['شفاف', 'Clear'],
+    'chip.selfheal': ['معالجة ذاتية', 'Self-healing'],
+    'why.p1': ['كل يوم بتتعرض الشاشات، والعدادات الرقمية، والـ <span class="nb" dir="ltr">Piano Black</span> للخدوش بسبب الاستخدام اليومي.',
+      'Every day the screens, the digital clusters and the piano black are exposed to scratches from ordinary use.'],
+    'why.p2': ['مع <span class="nb" dir="ltr">InShield</span> نوفر لك فيلم حماية شفاف مصمم خصيصًا للحفاظ على أكثر الأجزاء حساسية داخل سيارتك، بدون التأثير على شكلها أو تجربة استخدامها.',
+      'With InShield you get a clear protective film made for the most sensitive parts inside your car, without affecting how it looks or how it feels to use.'],
+    'why.g1': ['حماية للشاشات والعدادات الرقمية', 'Protection for screens and digital clusters'],
+    'why.g2': ['حماية للـ <span class="nb" dir="ltr">Piano Black</span> والأسطح اللامعة', 'Protection for piano black and gloss surfaces'],
+    'why.g3': ['تقنية المعالجة الذاتية للخدوش السطحية (<span class="nb" dir="ltr">Self-Healing</span>)', 'Self-healing technology for surface scratches'],
+    'why.g4': ['قص مخصص لكل سيارة بدقة عالية', 'A custom cut for every car, with high precision'],
+    'why.g5': ['ضمان لمدة 5 سنوات', 'A five-year warranty'],
+    'why.g6': ['بنركب العربية في مكانك', 'We fit the car at your place'],
+    'why.g7': ['فنين على أعلى مستوى', 'Top-level fitters'],
+    'why.close': ['سيارتك تستحق أفضل حماية… من الداخل.', 'Your car deserves the best protection… from the inside.'],
+    'why.phone': ['للحجز والاستفسار: 01147020100', 'To book or ask: 01147020100'],
+    'why.h2': ['ليه إن شيلد', 'Why InShield'],
+    'foot.credits': ['\u0645\u0635\u0627\u062f\u0631 \u0627\u0644\u0635\u0648\u0631', 'Image credits'],
+    'mat.h2': ['الماتريال', 'The material'],
+    'mat.p': ['', ''],
+    'mat.more': ['كل تفاصيل الماتريال', 'Full material details'],
+    'mat.page.p': ['', ''],
+    'mat.note': ['', ''],
+    'years.label': ['أو دور بالسنة:', 'Or browse by year:'],
+    'years.h1': ['', ''],
+    'years.sub': ['', ''],
+    'years.none': ['', ''],
+    'nav.models': ['الموديلات', 'Models'],
+    'search.ph': ['دور على ماركة أو موديل…', 'Search a make or model…'],
+    'search.cancel': ['إلغاء', 'Cancel'],
+    'brands.browse': ['أو اختار من القايمة', 'Or browse the catalogue'],
+    'search.none': ['\u0645\u0641\u064a\u0634 \u0646\u062a\u0627\u0626\u062c', 'No results'],
+    'search.h': ['نتايج البحث', 'Search results'],
+    'search.count': ['نتيجة', 'results'],
+    'foot.callwa': ['اتصال وواتساب', 'Call and WhatsApp'],
+    'cats.h2': ['الأقسام', 'Categories'],
+    'cats.more': ['شوف الباقي', 'Show more'],
+    'search.sort': ['ترتيب', 'Sort by'],
+    'search.rel': ['الأقرب', 'Relevance'],
+    'ship.h2': ['', ''],
+    'ship.sub': ['', ''],
+    'ship.pick': ['اختار محافظتك', 'Pick your governorate'],
+    'ship.go': ['اختار عربيتك ومكان التوصيل', 'Pick your car and where it goes'],
+    'ship.tool': ['شحن', 'Shipping'],
+    'custom.t': ['', ''],
+    'custom.ask': ['', ''],
+    'custom.car.ph': ['', ''],
+    'custom.pieces.ph': ['', ''],
+    'custom.send': ['', ''],
+    'ship.note': ['', ''],
+    'ship.cta': ['', ''],
+    'ship.gov': ['محافظة', 'governorates'],
+    'models.h1': ['كل الموديلات', 'All models'],
+    'strip.text': ['', ''],
+    'sel.h': ['اختار عربيتك', 'Choose your car'],
+    'sel.go': ['اعرض الكيت', 'Show the kit'],
+    'sel.brand': ['الماركة', 'Make'],
+    'sel.model': ['الموديل', 'Model'],
+    'grid.promise': ['', ''],
+    'models.subStale': ['', 'The showcase counts are being updated. Pick the make and year, or type your car - and if it is not here, ask us about it.'],
+    'models.sub': ['', ''],
+    'pick.title': ['اختار عربيتك', 'Choose your car'],
+    'pick.model': ['الموديل', 'Model'],
+    'pick.year': ['السنة', 'Year'],
+    'pick.trim': ['الفئة', 'Trim'],
+    'pick.ph': ['اكتب ماركة أو موديل…', 'Type a make or model...'],
+    'pick.anyYear': ['كل السنين', 'All years'],
+    'pick.anyTrim': ['كل الفئات', 'All trims'],
+    'pick.go': ['اعرض الكيت', 'Show the kit'],
+    'models.view': ['شكل العرض', 'View'],
+    'models.viewGrid': ['شبكة', 'Grid'],
+    'models.viewList': ['قائمة', 'List'],
+    'models.sort': ['', ''],
+    'models.sortNew': ['الأحدث', 'Newest'],
+    'models.sortAz': ['أبجدي', 'A to Z'],
+    'nav.lang': ['اللغة', 'Language'],
+    'models.brand': ['', ''],
+    'models.allBrands': ['كل الماركات', 'All makes'],
+    'models.year': ['', ''],
+    'models.doc': ['', ''],
+    'models.unc': ['', ''],
+    'models.uncNote': ['', 'These models are listed, but we have no kit on record for them. Ask us on WhatsApp - the answer comes from us, not from the page.'],
+    'models.docNote': ['', 'Every model here has a kit on record with its pieces. Where we have drawn it, the card shows it; where we have not, ask us on WhatsApp.'],
+    'models.more': ['', ''],
+    'models.none': ['', ''],
+    'models.allYears': ['كل السنين', 'All years'],
+    'tile.noPhoto': ['الصورة جاية', 'Photo coming'],
+    'tile.noPhoto.hint': ['', 'Interior photos are being shot model by model'],
+    'model.yearPick': ['سنة عربيتك', 'Your car\u2019s model year'],
+    'model.yearPick.hint': ['', 'Pick the model year so the kit comes out the right size.'],
+    'model.yearUnc': ['السنين دي لسه مش موثقة للموديل ده. الكيت اللي تحت هو كيت الموديل وجاهز يتركب. اللي بيتأكد معاك هو سنتك، ولو عايز نتأكد منها قبل التركيب كلمنا على واتساب.',
+      'These years are not documented for this model yet. The kit below is the model kit, ready to fit. What we confirm with you is your year - message us on WhatsApp if you want it confirmed before fitting.'],
+    'model.yearDoc': ['سنة {y} موثقة للموديل ده.', '{y} is documented for this model.'],
+    'model.yearStdOnly': ['سنة {y} موثقة للموديل، بس الكيت اللي تحت هو القياسي بتاع الموديل، ومش مقصوص على السنة دي بالتحديد. ابعتلنا صورة الشاشة والكونسول على واتساب وهنأكدلك قطع سنتك.', 'Model year {y} is documented for this car, but the kit below is the standard one for the model, not cut for this year specifically. Send us a photo of the screen and console on WhatsApp and we will confirm your year\u2019s pieces.'],
+    'askKit': ['الكيت محتاج تأكيد', 'kit needs confirming'],
+    'model.yearPick.none': ['اختار السنة', 'Pick the year'],
+    'year.doc': ['', ''],
+    'year.unc': ['', ''],
+    'model.trim': ['الفئة', 'Trim'],
+    'model.trim.lab': ['', ''],
+    'model.trim.hint': ['', ''],
+    'model.trim.none': ['', ''],
+    'model.trim.other': ['', ''],
+    'model.trim.other.tag': ['', ''],
+    'model.trim.other.ph': ['', ''],
+    'model.trim.other.note': ['', ''],
+    'trim.doc': ['', ''],
+    'trim.unc': ['', ''],
+    'order.s.trim': ['الفئة', 'Trim'],
+    'order.need': ['', ''],
+    'order.need.short': ['', ''],
+    'pick.h': ['القطع اللي محتاجها', 'The pieces you need'],
+    'pick.hint': ['علّم على القطع اللي عايزها. العدد بيتحسب لوحده، والرسم فوق بيوريك مكان كل قطعة في عربيتك.', 'Tick the pieces you want. The count follows, and the drawing shows where each piece sits in your car.'],
+    'pick.count': ['مختار {n} قطعة', '{n} pieces picked'],
+    'pick.none': ['مفيش قطع مختارة', 'No pieces picked'],
+    'pick.all': ['اختار الطقم كامل', 'Pick the full set'],
+    'piece.unc': ['', ''],
+    'piece.trim': ['', ''],
+    'kit.trimNote': ['',
+      'Pieces vary by trim, so the card shows only the pieces every trim gets. Pick your trim and we confirm its pieces on WhatsApp.'],
+    'filter.year': ['', ''],
+    'filter.all': ['\u0627\u0644\u0643\u0644', 'All'],
+    'pieces.h2': ['القطع', 'The pieces'],
+    'pieces.p': ['', ''],
+    'diagram.cap': ['', ''],
+    'piece.ph': ['', ''],
+    'piece.material': ['', ''],
+    'brands.h2': ['اختار عربيتك', 'Choose your car'],
+    'brands.p': ['', ''],
+    'search.ph': ['اكتب ماركة أو موديل', 'Type a make or model'],
+    'how.h2': ['', ''],
+    'how.s1.t': ['', ''],
+    'how.s1.d': ['', ''],
+    'how.s2.t': ['', ''],
+    'how.s2.d': ['', ''],
+    'how.s3.t': ['', ''],
+    'how.s3.d': ['', ''],
+    'contact.h2': ['', ''],
+    'contact.p': ['', ''],
+    'foot.tag': ['', ''],
+    'count.models': ['موديل', 'models'],
+    'count.parts': ['قطعة', 'pieces'],
+    'count.kits': ['قطعة', 'pieces'],
+    'crumb.home': ['الرئيسية', 'Home'],
+    'crumb.brands': ['', ''],
+    'brand.subStale': ['', 'The showcase counts are being updated.'],
+    'brand.sub': ['', ''],
+    'brand.modelSearch': ['دور على موديل في {b}', 'Search models in {b}'],
+    'model.year': ['', ''],
+    'model.year.hint': ['', ''],
+    'model.kit': ['', ''],
+    'model.kit.hint': ['', ''],
+    'model.variant': ['', ''],
+    'model.variant.hint': ['', ''],
+    'variant.std': ['', ''],
+    'variant.unverified': ['', ''],
+    'variant.verified': ['', ''],
+    'model.types': ['', ''],
+    'model.types.hint': ['', ''],
+
+    'model.variant.pending': ['', ''],
+
+    'order.h': ['', ''],
+    'order.sub': ['', ''],
+    'order.s.year': ['السنة', 'Year'],
+    'order.s.kits': ['القطع', 'Pieces'],
+    'order.s.none': ['', ''],
+    'order.note': ['', ''],
+    'order.pickFirst': ['اختار الكيت الأول', 'Pick a kit first'],
+    'contact.wa.sub': ['\u0648\u0627\u062a\u0633\u0627\u0628', 'WhatsApp'],
+    'contact.call.sub': ['\u0627\u062a\u0635\u0627\u0644', 'Call'],
+    'contact.fb.sub': ['\u0641\u064a\u0633\u0628\u0648\u0643', 'Facebook'],
+    'foot.fbLink': ['افتح صفحتنا', 'Open our page'],
+    'contact.addr': ['العنوان', 'Address'],
+    'contact.map': ['', ''],
+    'contact.plus': ['', ''],
+    'askYear': ['السنين: اسألنا', 'Years: ask us'],
+    'ask.cta': ['اسألنا عنه', 'Ask us'],
+    'ask.line': ['', ''],
+    'ask.wa': ['', ''],
+    'ask.years': ['', ''],
+    'ask.back': ['', ''],
+    'ask.more': ['', ''],
+    'ask.artcap': ['', ''],
+    'ask.spec': ['', ''],
+    'ask.nophoto': ['', ''],
+    'brands.showAll': ['', 'Show all {n} makes'],
+    'noResults': ['\u0645\u0641\u064a\u0634 \u0646\u062a\u0627\u0626\u062c', 'No results'],
+    'notFound': ['', 'This page does not exist.'],
+    'wa.hi': ['', ''],
+    'wa.for': ['لعربية', 'for'],
+    'foot.shop': ['تسوّق', 'Shop'],
+    'foot.contact': ['تواصل', 'Contact'],
+    'foot.call': ['', ''],
+    'foot.wa': ['واتساب', 'WhatsApp'],
+    'foot.fb': ['', ''],
+    'foot.loc': ['اللوكيشن', 'Location'],
+    'foot.locLink': ['افتح على الخريطة', 'Open in Maps'],
+    'foot.catalogue': ['الكتالوج', 'Catalogue'],
+    'foot.search': ['', ''],
+    'foot.faq': ['', ''],
+    'foot.address': ['', ''],
+    'faq.h': ['', ''],
+    'faq.q1': ['فيه أسعار على الموقع؟', 'Are there prices on the site?'],
+    'faq.a1': ['', ''],
+    'faq.q2': ['الكيت بيجي جاهز ولا بيتركب عندكم؟', 'Does the kit arrive ready to fit?'],
+    'faq.a2': ['', ''],
+    'faq.q3': ['بتشحنوا فين؟', 'Where do you ship?'],
+    'faq.a3': ['', ''],
+    'faq.q4': ['الماتريال إيه؟', 'What is the material?'],
+    'faq.a4': ['', ''],
+    'faq.q5': ['فيه ضمان؟', 'Is there a warranty?'],
+    'faq.a5': ['ضمان خمس سنوات.', 'Five-year warranty.'],
+    'nav.work': ['سابقة الأعمال', 'Our work'],
+    'work.h': ['سابقة الأعمال', 'Our work'],
+    'work.p': ['', ''],
+    'work.all': ['', ''],
+    'work.empty': ['', ''],
+    'work.open': ['شغّل الفيديو', 'Play the video'],
+    'work.watchFb': ['', 'If the player does not load, watch it on Facebook'],
+    'rv.h': ['', ''],
+    'wa.kits': ['', ''],
+    'wa.year': ['سنة', 'Year']
+  };
+
+  /* العربي هو لغة الموقع، والإنجليزي بيظهر تحته دايماً. مفيش تبديل. */
+  /* مسار واحد للعلامة: لو الملف اتغيّر، بيتغيّر من هنا وبس */
+  var MARK_SRC = 'assets/img/mark-192.png';
+  var LANG = (function () {
+    try { var v = localStorage.getItem('inshield-lang'); return v === 'en' ? 'en' : 'ar'; }
+    catch (e) { return 'ar'; }
+  })();
+
+  function t(key, vars) {
+    var row = I18N[key];
+    var s = row ? row[LANG === 'en' ? 1 : 0] : key;
+    if (vars) {
+      Object.keys(vars).forEach(function (k) {
+        s = s.replace('{' + k + '}', vars[k]);
+      });
+    }
+    return s;
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  /* الأرقام الهندية في نص العميل بتتحوّل لاتيني وقت العرض، والملف بتاعه ما بيتلمسش:
+     ٠١٢٣٤٥٦٧٨٩ و ۰۱۲۳۴۵۶۷۸۹ -> 0-9 */
+  function foldDigits(s) {
+    return String(s)
+      .replace(/[\u0660-\u0669]/g, function (c) { return String(c.charCodeAt(0) - 0x0660); })
+      .replace(/[\u06F0-\u06F9]/g, function (c) { return String(c.charCodeAt(0) - 0x06F0); });
+  }
+  function foldDeep(o) {
+    if (typeof o === 'string') return foldDigits(o);
+    if (Array.isArray(o)) { for (var i = 0; i < o.length; i++) o[i] = foldDeep(o[i]); return o; }
+    if (o && typeof o === 'object') { Object.keys(o).forEach(function (k) { o[k] = foldDeep(o[k]); }); return o; }
+    return o;
+  }
+
+  /* ---------------- الإنجليزي تحت العربي، في نفس المكان ----------------
+     مفيش سويتش لغة: العربي هو الأساس، والإنجليزي سطر تحته أصغر وباهت.
+     bi() بتاخد نص عادي (مش HTML) وبتعمل الاتنين. الأرقام في السطر الإنجليزي
+     لاتينية عشان تتقرا صح، وفي العربي عربي-هندي. */
+  function toLatin(s) {
+    return String(s).replace(/[\u0660-\u0669]/g, function (d) {
+      return String('\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d));
+    });
+  }
+  /* واجهة بلغة واحدة: اللي بيتكلم بيها العميل بس. السطر التاني بيفضل موجود
+     في أسماء القطع (المتجر بيسميها بالعربي والإنجليزي)، مش في الواجهة. */
+  function bi(ar, en) {
+    var a = ar || en || '', e = en || ar || '';
+    if (LANG === 'en') return '<span class="bi is-one"><span class="bi-en" dir="ltr">' + esc(toLatin(e)) + '</span></span>';
+    return '<span class="bi is-one"><span class="bi-ar">' + esc(a) + '</span></span>';
+  }
+
+  /* الجدول ده بيحوّل أي نص عربي من I18N لسطر إنجليزي تحته، عشان كل
+     الصفحات القديمة تبقى مزدوجة اللغة من غير ما نلمس كل سطر. */
+  var BI_INDEX = {};
+  function normBi(s) { return String(s).replace(/\s+/g, ' ').trim(); }
+  function buildBiIndex() {
+    BI_INDEX = {};
+    Object.keys(I18N).forEach(function (k) {
+      var r = I18N[k];
+      if (!r || !r[0] || !r[1] || r[0] === r[1]) return;
+      if (/[<{]/.test(r[0])) return;
+      BI_INDEX[normBi(r[0])] = r[1];
+    });
+  }
+  var BI_SKIP = { SCRIPT: 1, STYLE: 1, SVG: 1, TEXTAREA: 1, CODE: 1, OPTION: 1 };
+  var biBusy = false;
+  function bilingualize(root) {
+    /* اتقفل: الواجهة بقت بلغة واحدة، واللي بيفضل مزدوج هو أسماء القطع */
+    return;
+    if (!root || root.nodeType !== 1) return;
+    var walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var hits = [], n;
+    while ((n = walk.nextNode())) {
+      var raw = n.nodeValue;
+      if (!raw || !normBi(raw)) continue;
+      var en = BI_INDEX[normBi(raw)];
+      if (!en) continue;
+      var bad = false;
+      for (var el = n.parentNode; el && el.nodeType === 1; el = el.parentNode) {
+        if (BI_SKIP[el.tagName] || el.hasAttribute('data-nobi') || (el.classList && el.classList.contains('bi'))) { bad = true; break; }
+      }
+      if (!bad) hits.push([n, en]);
+    }
+    hits.forEach(function (h) {
+      var span = document.createElement('span');
+      span.className = 'bi';
+      var a = document.createElement('span'); a.className = 'bi-ar'; a.textContent = h[0].nodeValue;
+      var e = document.createElement('span'); e.className = 'bi-en'; e.dir = 'ltr'; e.textContent = toLatin(h[1]);
+      span.appendChild(a); span.appendChild(e);
+      if (h[0].parentNode) h[0].parentNode.replaceChild(span, h[0]);
+    });
+  }
+  var biFrame = null;
+  function scheduleBi() {
+    if (biFrame || biBusy) return;
+    biFrame = (window.requestAnimationFrame || setTimeout)(function () {
+      biFrame = null;
+      if (biBusy) return;
+      biBusy = true;
+      try { bilingualize(document.body); } catch (e) {}
+      biBusy = false;
+    }, 16);
+  }
+  function watchBi() {
+    if (!window.MutationObserver) return;
+    var mo = new MutationObserver(function () { if (!biBusy) scheduleBi(); });
+    mo.observe(document.body, { childList: true, characterData: true, subtree: true });
+  }
+
+  /* ---------------- contact links (all from config) ---------------- */
+  function waNumber() { return (CONTACT.whatsapp || '').replace(/[^0-9]/g, ''); }
+  function telHref() {
+    var n = (CONTACT.phoneIntl || '').replace(/[^0-9+]/g, '');
+    return n ? 'tel:' + n : '';
+  }
+  /* ---------------- سطر الطلب الواحد ----------------
+     العربية بتتقرا من الصفحة اللي العميل واقف عليها، والمحافظة بتتحفظ للجلسة بس
+     عشان تفضل منوّرة وهو بيتنقل بين الكيتات. مفيش عربية محفوظة ومستعادة. */
+  /* المحافظات بتظهر بس لو العميل دخل من قسم الشحن.
+     زرار الشحن بيولّع العلم، وزرار «اختار عربيتك» العادي بيطفيه. */
+  var DELIVERY = false;
+  try { DELIVERY = sessionStorage.getItem('inshield.delivery') === '1'; } catch (e) { DELIVERY = false; }
+  function setDelivery(on) {
+    DELIVERY = !!on;
+    try {
+      if (DELIVERY) sessionStorage.setItem('inshield.delivery', '1');
+      else sessionStorage.removeItem('inshield.delivery');
+    } catch (e) {}
+  }
+
+  var ORDER_GOV = null;
+  try { ORDER_GOV = JSON.parse(sessionStorage.getItem('inshield.gov') || 'null'); } catch (e) { ORDER_GOV = null; }
+
+  function govList() { return (CAT.shipping && CAT.shipping.governorates) || []; }
+
+  /* رسالة التفصيل: نفس شكل رسالة الكيت، والعنوان بيقول منين الطلب جاي. */
+  function customMessage(car, pieces, kind) {
+    var lines = ['السلام عليكم، عايز أفصّل كيت لعربيتي'];
+    if (car) lines.push(car);
+    if (pieces) lines.push(pieces);
+    return lines.join('\n');
+  }
+
+  function emptyCustomHTML(msg) {
+    /* حالة فاضية = جملة حالة واحدة. مفيش فورم ليه ليفل فاضي */
+    return '<div class="sr-empty-wrap"><p class="sr-empty">' + esc(msg) + '</p></div>';
+  }
+
+  function setGov(ar) {
+    var g = null;
+    for (var i = 0; i < govList().length; i++) if (govList()[i].ar === ar) { g = govList()[i]; break; }
+    ORDER_GOV = (g && ORDER_GOV && ORDER_GOV.ar === g.ar) ? null : g;   /* دوسة تانية بتطفي */
+    try {
+      if (ORDER_GOV) sessionStorage.setItem('inshield.gov', JSON.stringify(ORDER_GOV));
+      else sessionStorage.removeItem('inshield.gov');
+    } catch (e) {}
+    paintGov();
+  }
+
+  function govButtons() {
+    return '<div class="gov-chips">' + govList().map(function (g) {
+      return '<button type="button" class="gov-chip" data-gov="' + esc(g.ar) + '" aria-pressed="false">' +
+        esc(g.ar) + '</button>';
+    }).join('') + '</div>';
+  }
+
+  function paintGov() {
+    [].forEach.call(document.querySelectorAll('[data-gov]'), function (b) {
+      var on = !!ORDER_GOV && b.getAttribute('data-gov') === ORDER_GOV.ar;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var sw = document.getElementById('shipWa');
+    if (sw) {
+      var h = waHref(['السلام عليكم، عايز أعرف الشحن']
+        .concat(ORDER_GOV ? [ORDER_GOV.ar] : []).join('\n'));
+      if (h) sw.setAttribute('href', h);
+    }
+  }
+
+  /* برّه المأزق: رسالة واتساب جاهزة بما الصفحة عارفاه (ماركة الفلتر + اللي اتكتب في البحث) */
+  function escapeMessage(brandAr, q) {
+    var lines = ['\u0627\u0644\u0633\u0644\u0627\u0645 \u0639\u0644\u064a\u0643\u0645\u060c \u0639\u0631\u0628\u064a\u062a\u064a \u0645\u0634 \u0645\u0648\u062c\u0648\u062f\u0629 \u0641\u064a \u0627\u0644\u0645\u0648\u0642\u0639 \u0648\u0639\u0627\u064a\u0632 \u0643\u064a\u062a'];
+    if (brandAr) lines.push('\u0627\u0644\u0645\u0627\u0631\u0643\u0629: ' + brandAr);
+    if (q) lines.push('\u0627\u0644\u0644\u064a \u062f\u0648\u0631\u062a \u0639\u0644\u064a\u0647: ' + q);
+    lines.push('\u0627\u0644\u0645\u0648\u062f\u064a\u0644: ');
+    lines.push('\u0627\u0644\u0633\u0646\u0629: ');
+    return lines.join('\n');
+  }
+
+  function waHref(text) {
+    var n = waNumber();
+    if (!n) return '';
+    return 'https://wa.me/' + n + (text ? '?text=' + encodeURIComponent(text) : '');
+  }
+  function fbHref() { return CONTACT.facebook || ''; }
+  /* لينك اللوكيشن: اللينك اللي صاحب المحل بعته بنفسه وبس.
+     مفيش بحث على الخريطة بالاسم، لأن ده تخمين بيوصل الناس مكان غلط. */
+  function mapsHref() {
+    return (CONTACT.mapsUrl || '').trim();
+  }
+
+  function addressText() {
+    var a = CONTACT.address || {};
+    return LANG === 'en' ? (a.en || a.ar || '') : (a.ar || a.en || '');
+  }
+
+  var currentWaText = null;
+
+  function bindContactLinks(root) {
+    paintGov();
+    var scope = root || document;
+    [].forEach.call(scope.querySelectorAll('[data-wa]'), function (el) {
+      var href = waHref(el.getAttribute('data-wa-text') || currentWaText || t('wa.hi'));
+      if (href) { el.setAttribute('href', href); el.setAttribute('target', '_blank'); }
+      else { el.classList.add('is-off'); }
+    });
+    [].forEach.call(scope.querySelectorAll('[data-tel]'), function (el) {
+      var href = telHref();
+      if (href) el.setAttribute('href', href);
+      else el.classList.add('is-off');
+    });
+    [].forEach.call(scope.querySelectorAll('[data-phone]'), function (el) {
+      el.textContent = CONTACT.phoneDisplay || '';
+    });
+    [].forEach.call(scope.querySelectorAll('[data-fb-text]'), function (el) {
+      el.textContent = String(CONTACT.facebook || '').replace(/^https?:\/\//, '').replace(/\/$/, '');
+    });
+    var locRow = document.getElementById('footLoc');
+    if (locRow) {
+      var mh = mapsHref();
+      locRow.hidden = !mh;
+      var la = locRow.querySelector('[data-maps]');
+      if (la && mh) la.setAttribute('href', mh);
+    }
+    [].forEach.call(scope.querySelectorAll('[data-maps]'), function (el) {
+      var href = mapsHref();
+      if (href) { el.setAttribute('href', href); el.setAttribute('target', '_blank'); el.setAttribute('rel', 'noopener'); }
+      else { el.classList.add('is-off'); }
+    });
+    [].forEach.call(scope.querySelectorAll('[data-fb]'), function (el) {
+      var href = fbHref();
+      if (href) { el.setAttribute('href', href); el.setAttribute('target', '_blank'); }
+      else el.classList.add('is-off');
+    });
+  }
+
+  /* ---------------- helpers ---------------- */
+  var ICON = {
+    wa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.1-.3 0-.5l-.7-1.7c-.1-.3-.3-.3-.5-.3h-.5c-.2 0-.5.1-.7.4-.3.3-.9 1-.9 2.3s1 2.7 1.1 2.9c.1.2 1.9 3 4.7 4.1 2.3.9 2.8.8 3.3.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3Z"/></svg>',
+    call: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .6 3.6 1 1 0 0 1-.2 1Z"/></svg>',
+    fb: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.7c0-.9.2-1.5 1.6-1.5h1.6V4.3A21 21 0 0 0 14.4 4c-2.3 0-3.9 1.4-3.9 4v2.8H7.8V14h2.7v8Z"/></svg>',
+    pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>'
+  };
+
+  var brandById = {};
+  var modelsFlat = [];
+  var GROUPS = [];
+  var pendingVariant = null;
+  var groupById = {};
+  /* الترتيب الأبجدي: Intl.Collator بالعربي، لأنه ترتيب الحروف اللي القارئ
+     العربي بيعرفه. الترتيب بكود النقطة بيحط الحروف في ترتيب محدش بيقراه.
+     المفتاح هو السطر اللي القارئ شايفه: العربي في الوضع العربي، اللاتيني في الإنجليزي. */
+  var SORT_COLL = (function () {
+    try { return new Intl.Collator('ar', { numeric: true, sensitivity: 'base' }); }
+    catch (e) { return null; }
+  })();
+  function modelSortKey(b, m) {
+    var brand = LANG === 'en' ? (b.name || '') : (b.ar || b.name || '');
+    return (brand + ' ' + (m.name || '')).replace(/\s+/g, ' ').trim();
+  }
+  function sortModels(rows) {
+    rows.sort(function (x, y) {
+      var a = modelSortKey(x.b, x.m), c = modelSortKey(y.b, y.m);
+      if (SORT_COLL) {
+        var r = SORT_COLL.compare(a, c);
+        if (r) return r;
+      }
+      return a < c ? -1 : (a > c ? 1 : 0);
+    });
+    return rows;
+  }
+  function buildIndex() {
+    brandById = {};
+    modelsFlat = [];
+    GROUPS = CAT.groups || [];
+    groupById = {};
+    (CAT.brands || []).forEach(function (b) {
+      brandById[b.id] = b;
+      /* كل ماركة بترتب موديلاتها أبجدياً مرة واحدة، فكل قايمة في الموقع
+         (شريط الاختيار، صفحة الماركة، صفحة الموديلات، نتايج البحث) بتطلع مرتبة */
+      var sorted = sortModels(b.models.map(function (m) { return { b: b, m: m }; }));
+      b.models = sorted.map(function (r) { return r.m; });
+      sorted.forEach(function (r) { modelsFlat.push(r); });
+    });
+    GROUPS.forEach(function (k) { groupById[k.id] = k; });
+  }
+
+  /* عدد القطع بالعربي الصح: قطعة واحدة / قطعتين / 3 قطع / 13 قطعة */
+  /* رقم كل قطعة على الرسم، بنفس ترتيب قائمة القطع */
+  function slotNumbers(slots) {
+    var all = (window.INSHIELD_DIAGRAM ? window.INSHIELD_DIAGRAM.slots : []).filter(function (s) {
+      return s.eligible !== false;
+    });
+    var out = [];
+    (slots || []).forEach(function (id) {
+      for (var i = 0; i < all.length; i++) {
+        if (all[i].id === id) { out.push(i + 1); return; }
+      }
+    });
+    out.sort(function (a, b) { return a - b; });
+    return out;
+  }
+
+  /* نظام أرقام واحد في اللغتين: لاتيني. رقم التليفون لازم يفضل لاتيني،
+     فأي تحويل للأرقام العربية-الهندية بيعمل نظامين في نفس الصفحة.
+     الأرقام اللي جاية جوه اقتباس (وصف صاحب الصورة) بتفضل زي ما هي. */
+  function num(n) {
+    return String(n);
+  }
+  function numsList(list) { return list.map(num).join('، '); }
+  /* الأرقام المتتالية بتتكتب كمدى، لأن القايمة الطويلة بتلتف وتبان غلط.
+     بنعدّد بس لما الأرقام تكون متقطعة، لأن ساعتها هي اللي بتنقل المعلومة. */
+  function numsLabel(list) {
+    var n = list.length;
+    if (!n) return '';
+    var sorted = list.slice().sort(function (x, y) { return x - y; });
+    var contiguous = sorted.every(function (v, i) { return i === 0 || v === sorted[i - 1] + 1; });
+    if (contiguous && n > 2) {
+      return LANG === 'en'
+        ? 'from ' + sorted[0] + ' to ' + sorted[n - 1]
+        : 'من ' + num(sorted[0]) + ' لـ ' + num(sorted[n - 1]);
+    }
+    /* تصاعدي دايماً، بنفس ترتيب أرقام الرسم وترتيب الرسالة */
+    return numsList(sorted);
+  }
+
+  function piecesCount(n) {
+    if (LANG === 'en') return n + (n === 1 ? ' piece' : ' pieces');
+    if (n === 1) return 'قطعة واحدة';
+    if (n === 2) return 'قطعتين';
+    if (n >= 3 && n <= 10) return num(n) + ' قطع';
+    return num(n) + ' قطعة';
+  }
+
+  function groupName(k) { return LANG === 'en' ? (k.en || k.ar) : (k.ar || k.en); }
+  function groupTag(k) { return LANG === 'en' ? (k.taglineEn || '') : (k.taglineAr || ''); }
+
+  function isNarrow() {
+    return (window.matchMedia ? window.matchMedia('(max-width:760px)').matches : window.innerWidth <= 760);
+  }
+
+  function diagram(model, activeSlots) {
+    return (window.INSHIELD_DIAGRAM || { render: function () { return ''; } })
+      .render(model || {}, { lang: LANG, active: activeSlots, compact: isNarrow() });
+  }
+
+  function diagramCard(model, activeSlots) {
+    return (window.INSHIELD_DIAGRAM || { render: function () { return ''; } })
+      .render(model || {}, { lang: LANG, active: activeSlots, plain: true, mark: true });
+  }
+
+  /* القطع المؤهلة: شاشة، عداد، زراير، بيانو بلاك. الباقي مش بيرسم ولا بيتباع. */
+  function eligibleSlotIds() {
+    return (window.INSHIELD_DIAGRAM ? window.INSHIELD_DIAGRAM.slots : [])
+      .filter(function (s) { return s.eligible !== false; })
+      .map(function (s) { return s.id; });
+  }
+  /* قطع الفئة: slots بتاعتها لو متسجلة، وإلا كل المؤهل للموديل */
+  /* حالة القطعة على الموديل: مؤكدة / محتاجة تأكيد / مش في العربية.
+     بتيجي من ملف الكيتات (pieceStates)، ولو مفيش بيانات بنرجع للقايمة القديمة. */
+  function slotState(m, id) {
+    var st = (m && m.pieceStates) || null;
+    if (st && st[id]) return st[id];
+    var miss = (m && m.missing) || [];
+    /* مفيش كيت مسجل: القطعة موجودة كخريطة، بس مش مؤكدة للعربية دي */
+    return miss.indexOf(id) === -1 ? 'unconfirmed' : 'absent';
+  }
+
+  function variantSlots(m, v) {
+    if (!hasKit(m)) return [];
+    var elig = eligibleSlotIds();
+    if (v && v.slots && v.slots.length) {
+      return v.slots.filter(function (id) { return elig.indexOf(id) !== -1; });
+    }
+    return elig.filter(function (id) { return slotState(m, id) !== 'absent'; });
+  }
+  function brandName(b) { return LANG === 'en' ? b.name : b.ar; }
+
+  /* كل عربية بتتسمى بسطرين: العربي فوق واللاتيني تحته.
+     العربي = اسم الماركة بالعربي + اسم الموديل زي ما هو في الشيت
+     (مفيش اسم موديل عربي بيتألف). اللاتيني = الماركة والموديل بحروفهم. */
+  function arLine(b, m) {
+    return (((b && b.ar) || '') + ' ' + (m ? m.name : '')).replace(/\s+/g, ' ').trim();
+  }
+  function latLine(b, m) {
+    return (((b && b.name) || '') + ' ' + (m ? m.name : '')).replace(/\s+/g, ' ').trim();
+  }
+  function twoLine(b, m, cls) {
+    var c = 'nm' + (cls ? ' ' + cls : '');
+    if (LANG === 'en') return '<span class="' + c + '"><bdi dir="ltr">' + esc(latLine(b, m)) + '</bdi></span>';
+    return '<span class="' + c + '"><span class="nm-ar">' + esc(arLine(b, m)) + '</span>' +
+      '<span class="nm-lat" dir="ltr">' + esc(latLine(b, m)) + '</span></span>';
+  }
+
+  var WINDOW = (CAT.yearWindow && CAT.yearWindow.length === 2) ? CAT.yearWindow : [2020, 2027];
+
+  function windowYears(m) {
+    return allYears(m).filter(function (y) { return y >= WINDOW[0] && y <= WINDOW[1]; });
+  }
+
+  function openEndedLabel(m) {
+    if (!(m && m.openEnded && m.openFrom)) return '';
+    return LANG === 'en' ? (m.openFrom + ' and up')
+      : ('\u0645\u0646 ' + num(m.openFrom) + ' \u0648\u0637\u0627\u0644\u0639');
+  }
+
+  function windowLabel(m) {
+    var oe = openEndedLabel(m);
+    if (oe) return oe;
+    var ys = windowYears(m);
+    if (!ys.length) return '';
+    return rangesLabel(ys);
+  }
+
+  function rangesLabel(list) {
+    var out = [];
+    var start = list[0], prev = list[0];
+    for (var i = 1; i < list.length; i++) {
+      if (list[i] === prev + 1) { prev = list[i]; continue; }
+      out.push([start, prev]); start = prev = list[i];
+    }
+    out.push([start, prev]);
+    return out.map(function (r) { return r[0] === r[1] ? String(r[0]) : '\u2066' + r[0] + '–' + r[1] + '\u2069'; }).join(', ');
+  }
+
+  function coversYear(m, y) {
+    return allYears(m).indexOf(y) !== -1;
+  }
+
+  /* سنة الموديل = اتحاد سنين كيتاته. النهارده بترجّع m.years زي ما هي،
+     وبكرة لما اليونيفرس يوصل بيتغيّر هنا وبس. */
+  function modelYearsOf(m) {
+    if (m && m.years && m.years.length) return m.years;
+    var out = [];
+    ((m && m.kitRows) || []).forEach(function (r) {
+      var a = parseInt(r && r.yf, 10), b = parseInt(r && r.yt, 10);
+      if (!isNaN(a)) out.push([a, isNaN(b) ? (WINDOW[1] || a) : b]);
+    });
+    return out;
+  }
+
+  function yearsLabel(m) {
+    var oe = openEndedLabel(m);
+    if (oe) return oe;
+    var ys = modelYearsOf(m);
+    if (!ys.length) return '';
+    return ys.map(function (r) {
+      return r[0] === r[1] ? String(r[0]) : '\u2066' + r[0] + '–' + r[1] + '\u2069';
+    }).join(', ');
+  }
+
+  function allYears(m) {
+    var out = [];
+    var ranges = modelYearsOf(m).slice();
+    ((m && m.variants) || []).forEach(function (v) {
+      (v.years || []).forEach(function (r) { if (Array.isArray(r)) ranges.push(r); });
+    });
+    ranges.forEach(function (r) {
+      for (var y = r[0]; y <= r[1]; y++) if (out.indexOf(y) === -1) out.push(y);
+    });
+    out.sort(function (a, b) { return a - b; });
+    return out;
+  }
+
+  /* أسماء البياعة فيها أخطاء إملائية، واسم الموديل على الصفحة هو اللي بيظهر
+     للعميل. الجدول ده بيوحّد الطرفين قبل المطابقة بس، فالبحث بالاسمين يوصل
+     لنفس العربية والعرض ما بيتغيرش. زوّد الزوج اللي يتلاقى، مفيش حالة خاصة. */
+  var SPELL_SAME = [
+    ['crozz', 'corzz']   /* Volkswagen: البيان بيقول crozz والاسم في المتجر corzz */
+  ];
+  function spellFix(t) {
+    for (var i = 0; i < SPELL_SAME.length; i++) {
+      var canon = SPELL_SAME[i][0];
+      for (var j = 1; j < SPELL_SAME[i].length; j++) {
+        if (t.indexOf(SPELL_SAME[i][j]) !== -1) t = t.split(SPELL_SAME[i][j]).join(canon);
+      }
+    }
+    return t;
+  }
+  function norm(s) {
+    return spellFix(String(s || '')
+      .toLowerCase()
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+      .replace(/[أإآٱ]/g, 'ا')
+      .replace(/ى/g, 'ي')
+      .replace(/ة/g, 'ه')
+      .replace(/[^a-z0-9\u0600-\u06FF ]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim());
+  }
+  /* كلمة واحدة أو أكتر، وكمان من غير مسافات: «id4» لازم توصل لـ«ID.4» */
+  function textHit(hay, q) {
+    if (!q) return true;
+    var words = q.split(' ').filter(Boolean);
+    if (words.every(function (w) { return hay.indexOf(w) !== -1; })) return true;
+    var flatQ = q.replace(/ /g, '');
+    return !!flatQ && hay.replace(/ /g, '').indexOf(flatQ) !== -1;
+  }
+
+  /* ---------------- home ---------------- */
+  /* ================= آراء العملاء =================
+     التقييم من ملف محلي (assets/data/reviews.json) مش من جوجل: مفيش Places API
+     ولا حساب فوترة. طول ما مفيش تقييم بنقوله «كن أول من يقيّم»، وطول ما مفيش
+     لينك الزرار بيقف مكانه مقفول بدل ما يودي على بحث جوجل. */
+  var STAR_PATH = 'M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9z';
+
+  function starsHTML(rating) {
+    var out = '';
+    for (var i = 0; i < 5; i++) {
+      var f = Math.max(0, Math.min(1, (rating || 0) - i));
+      var id = 'stargrad' + i;
+      out += '<svg class="rv-star" viewBox="0 0 24 24" aria-hidden="true">' +
+        '<defs><linearGradient id="' + id + '" x1="1" y1="0" x2="0" y2="0">' +
+        '<stop offset="' + f + '" stop-color="#f0a92a"/><stop offset="' + f + '" stop-color="#d5ded9"/></linearGradient></defs>' +
+        '<path fill="url(#' + id + ')" d="' + STAR_PATH + '"/></svg>';
+    }
+    return out;
+  }
+
+  var RV = null;
+  function renderReviews(rv) {
+    var el = document.getElementById('rvBody');
+    if (!el) return;
+    rv = rv || {};
+    RV = rv;
+    var rating = (typeof rv.rating === 'number' && isFinite(rv.rating)) ? Math.max(0, Math.min(5, rv.rating)) : null;
+    var count = (typeof rv.count === 'number' && isFinite(rv.count)) ? Math.max(0, Math.round(rv.count)) : 0;
+    var url = String(rv.url || '').trim();
+    /* مفيش تقييم حقيقي ومفيش لينك: البلوك كله بيتشال. نجوم فاضية و«كن أول من
+       يقيم» على موقع عميل بتبان كأن حاجة باظت، مش كأنها حالة مقصودة. */
+    var wrap = document.getElementById('reviews');
+    if (rating === null && !url) { if (wrap) wrap.style.display = 'none'; return; }
+    if (wrap) wrap.style.display = '';
+    var meta;
+    if (rating === null) {
+      meta = bi('\u0643\u0646 \u0623\u0648\u0644 \u0645\u0646 \u064a\u0642\u064a\u0651\u0645', 'Be the first to review');
+    } else {
+      var rt = rating.toFixed(1).replace(/\.0$/, '');
+      var cnt = count === 1 ? '1 review' : count + ' reviews';
+      meta = bi(num(rt) + ' \u0645\u0646 \u0665 \u00b7 ' + num(count) + ' \u062a\u0642\u064a\u064a\u0645',
+        rt + ' out of 5 \u00b7 ' + cnt);
+    }
+    var label = bi('\u0642\u064a\u0651\u0645\u0646\u0627 \u0639\u0644\u0649 \u062c\u0648\u062c\u0644', 'Review us on Google');
+    var btn = url
+      ? '<a class="btn rv-btn" href="' + esc(url) + '" target="_blank" rel="noopener">' + label + '</a>'
+      : '<span class="btn rv-btn is-off" role="link" aria-disabled="true">' + label + '</span>';
+    el.innerHTML = '<div class="rv-line"><span class="rv-stars">' + starsHTML(rating) + '</span>' +
+      '<span class="rv-meta">' + meta + '</span></div>' + btn;
+  }
+
+  /* ================= سابقة الأعمال =================
+     المصدر: شيت جوجل منشور للويب (سطر واحد في config.js)، أو الملف المحلي
+     assets/data/gallery.json لو الشيت فاضي. كل صف بايظ بيتشال لوحده من غير ما
+     يوقع الصفحة. مفيش تشغيل تلقائي لأي فيديو في أي مكان. */
+  var GALLERY = { items: [] };
+
+  function csvRows(text) {
+    var rows = [], row = [], cell = '', q = false;
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (q) {
+        if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+        else if (c === '"') q = false;
+        else cell += c;
+      } else if (c === '"') q = true;
+      else if (c === ',') { row.push(cell); cell = ''; }
+      else if (c === '\n' || c === '\r') {
+        if (cell !== '' || row.length) { row.push(cell); rows.push(row); row = []; cell = ''; }
+        if (c === '\r' && text[i + 1] === '\n') i++;
+      } else cell += c;
+    }
+    if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+
+  // الفيديوهات بتيجي من صفحة الفيس بوك. بنحوّل لينك الفيديو لصفحة المشغّل
+  // بتاعة فيسبوك، والطلب ده مش بيتبعت غير لما حد يفتح الفيديو.
+  function fbEmbed(url) {
+    var u = String(url || '');
+    if (!/(^https?:\/\/)?([a-z0-9-]+\.)?(facebook\.com|fb\.watch)\//i.test(u)) return '';
+    if (/^\/\//.test(u)) u = 'https:' + u;
+    if (!/^https?:/i.test(u)) u = 'https://' + u;
+    return 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(u) +
+      '&show_text=false&width=720&autoplay=1';
+  }
+
+  function normItem(row) {
+    if (!row) return null;
+    var type = String(row.type || '').toLowerCase().trim();
+    var src = String(row.src || '').trim();
+    if ((type !== 'photo' && type !== 'video') || !src) return null;
+    // صف الفيديو لازم يكون معاه صورة غلاف، لأن صورة فيديو الفيس بوك مش بتيجي
+    // من غير صلاحيات صفحة. صف فيديو من غير غلاف بيتشال، مش بيتعرض مربع فاضي.
+    var poster = String(row.poster || '').trim();
+    if (type === 'video' && !poster) return null;
+    var model = String(row.model || '').trim();
+    var ph = row.placeholder;
+    return {
+      type: type, src: src, poster: poster,
+      capAr: String(row.capAr || row.caption_ar || '').trim(),
+      capEn: String(row.capEn || row.caption_en || '').trim(),
+      fit: String(row.fit || '').trim().toLowerCase(),
+      model: model,
+      placeholder: (ph === true || String(ph).toLowerCase() === 'true')
+    };
+  }
+
+  // صفوف مؤقتة للعرض على جهازنا بس. أول ما الموقع يبقى على النت (أي هوست مش
+  // localhost) الصفوف دي بتتشال لوحدها، فمستحيل تتنشر بالغلط.
+  function isLocalPreview() {
+    var h = location.hostname;
+    return location.protocol === 'file:' ||
+      h === 'localhost' || h === '127.0.0.1' || h === '[::1]' || h === '0.0.0.0' || h === '';
+  }
+
+  function dropPlaceholders(items) {
+    var allow = isLocalPreview() || (CFG.gallery && CFG.gallery.showPlaceholders === true);
+    if (allow) return items;
+    return items.filter(function (it) { return !it.placeholder; });
+  }
+
+  /* صفوف اتأكد إنها غلط: القايمة اللي بتتعرض مش هي قطع الكيت. بنشيل الصف
+     من الموقع بدل ما نعرض قايمة ناقصة أو فاضية، ومش بنصلحها بإيدنا -
+     بتيجي متصلحة من الـ export. */
+  var HELD_ROWS = [
+    { b: 'chery', m: 'tiggo-4-pro', v: 'trim ladder not established', why: 'row holds 10 pieces, page renders an empty list' },
+    { b: 'forthing', m: 't5', v: 'T5 EVO', why: 'row holds center-display and dash-panel, page omits both' },
+    { b: 'forthing', m: 't5', v: 'REEV', why: 'row holds center-display and dash-panel, page omits both' }
+  ];
+  function holdBadRows(data) {
+    (data.brands || []).forEach(function (b) {
+      (b.models || []).forEach(function (m) {
+        if (!m.kitRows || !m.kitRows.length) return;
+        var drop = HELD_ROWS.filter(function (h) { return h.b === b.id && h.m === m.id; })
+          .map(function (h) { return h.v; });
+        if (!drop.length) return;
+        m.kitRows = m.kitRows.filter(function (r) { return drop.indexOf(r.v) === -1; });
+      });
+    });
+    return data;
+  }
+
+  /* صفحة الكيت = صفحة مركّبة من الباك. مفيش صفحة مركّبة = مفيش رسم على الموقع. */
+  var PAGES = [];
+  var LEGENDS = {};
+  /* مكان صور الصفحات، بمفتاح واحد:
+     'sprite' = شبكة مضغوطة في كام ملف (اللي بيشحن على استضافة بعدد ملفات محدود)
+     'file'   = ملف WebP لكل صفحة بحجمها الكامل (اللانش)
+     'remote' = درايف، لما الفولدر يبقى متشارك بلينك
+     الصورة اللي ما بتحملش بتتشال، وقايمة القطع بتفضل زي ما هي. */
+  var PAGES_MODE = 'sprite';
+  function normName(x) { return String(x || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
+  function pageFor(b, m, row) {
+    var handle = (row && row.handle) || m.handle || b.handle || '';
+    var hit = null;
+    if (handle) hit = PAGES.filter(function (p) { return p.handle === handle; })[0] || null;
+    /* الصفحة بتيجي بحاجة واحدة من اتنين: مطابقة الـhandle بالظبط، أو alias
+       مسجّل على الصف نفسه (pageAlias). مفيش مطابقة بالاسم: الاسم كان بيجيب
+       صفحة عربية تانية بسنين تانية، والرسم يبقى مش رسم العربية دي.
+       ownPageOnly بيمنع الاتنين - الصف ده مالوش صفحة أصلاً. */
+    if (!hit && !m.ownPageOnly && m.pageAlias) {
+      hit = PAGES.filter(function (p) { return p.handle === m.pageAlias; })[0] || null;
+    }
+    if (!hit) return null;
+    if (hit.legend ? hit.legend !== 'complete' : hit.legend_complete === false) return null;
+    var items = LEGENDS[hit.handle] || hit.items || null;
+    /* الصفحة المركّبة بتحمل ليجندها المطبوع جوه الصورة نفسها، فغياب سجل قطع
+       منفصل مش سبب يمنع عرضها. القطع بتتعرض من السجل لما يكون موجود. */
+    if (!hit.png && (!items || !items.length)) return null;
+    /* مكان صور الصفحات: ملفات محلية في الموقع (الافتراضي)، أو درايف لما
+       الفولدر يكون متشارك بلينك. مفتاح واحد بيقلب الاتنين. */
+    var png = hit.png ? ('assets/img/pages/' + hit.png) : (hit.png_path || null);
+    if (PAGES_MODE === 'remote' && hit.file_id) {
+      png = 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(hit.file_id) + '&sz=w1200';
+    }
+    var sprite = (PAGES_MODE === 'sprite' && hit.sprite)
+      ? { file: hit.sprite, cx: hit.cx || 0, cy: hit.cy || 0, cols: hit.cols || 1, rows: hit.rows || 1 }
+      : null;
+    if (sprite) png = 'assets/img/pages/' + sprite.file;
+    return { entry: hit, items: items, png: png, sprite: sprite };
+  }
+  function loadPages() {
+    function get(u) {
+      return fetch(u, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : { entries: [] }; })
+        .catch(function () { return { entries: [] }; });
+    }
+    return Promise.all([get('assets/data/pages-manifest.json'), get('assets/data/legends-index.json')])
+      .then(function (res) {
+        PAGES = (res[0] && (res[0].pages || res[0].entries)) || [];
+        ((res[1] && res[1].entries) || []).forEach(function (e) {
+          if (e.items && e.items.length) LEGENDS[e.handle] = e.items;
+        });
+        /* قطع الكيت المسجلة على صف الكيت نفسه (من سجلات ليجند حزمة الرسم)
+           بتغلب الملف القديم: ده اللي بيتكتب في catalogue.json */
+        (CAT.brands || []).forEach(function (b) {
+          (b.models || []).forEach(function (m) {
+            if (!m.handle) return;
+            var out = [];
+            (m.kitRows || []).forEach(function (r) {
+              (r.pieces || []).forEach(function (p2) { out.push({ nums: [p2.n], en: p2.en, ar: p2.ar, n: p2.n }); });
+            });
+            if (out.length) LEGENDS[m.handle] = out;
+          });
+        });
+      });
+  }
+
+  function loadGallery() {
+    var g = CFG.gallery || {};
+    var url = (g.sheetUrl || '').trim();
+    if (!url) {
+      return fetch('assets/data/gallery.json', { cache: 'no-cache' })
+        .then(function (r) { return r.ok ? r.json() : { items: [] }; })
+        .then(function (j) { GALLERY.items = foldDeep(dropPlaceholders((j.items || []).map(normItem).filter(Boolean))); })
+        .catch(function () { GALLERY.items = []; });
+    }
+    return fetch(url, { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error('gallery ' + r.status); return r.text(); })
+      .then(function (txt) {
+        var rows;
+        if (/^\s*[\[{]/.test(txt)) {
+          var j = JSON.parse(txt);
+          rows = (j.items || j).map(function (o) {
+            return { type: o.type, src: o.src, poster: o.poster, capAr: o.caption_ar || o.capAr, capEn: o.caption_en || o.capEn, model: o.model };
+          });
+        } else {
+          var cells = csvRows(txt);
+          var head = (cells.shift() || []).map(function (h) { return String(h).trim().toLowerCase(); });
+          rows = cells.map(function (r) {
+            var o = {};
+            head.forEach(function (h, i) { o[h] = r[i]; });
+            return o;
+          });
+        }
+        GALLERY.items = foldDeep(dropPlaceholders(rows.map(normItem).filter(Boolean)));
+      })
+      .catch(function () { GALLERY.items = []; });
+  }
+
+  function tileHTML(it, i) {
+    var isVid = it.type === 'video';
+    // الفيديو بيبان بصورته الغلاف، والصورة العادية هي بنفسها الصورة
+    var shot = isVid ? (it.poster || '') : (it.src || '');
+    var cap = bi(it.capAr || it.capEn || '', it.capEn || it.capAr || '');
+    var inner = shot
+      ? '<img decoding="async" src="' + esc(shot) + '" alt="' + esc(it.capAr || it.capEn || '') + '">'
+      : '<span class="wt-noimg"></span>';
+    return '<button type="button" class="work-tile ' + (isVid ? 'is-vid' : 'is-photo') + (it.fit === 'contain' ? ' is-contain' : '') + '" data-i="' + i + '" aria-label="' +
+      esc(isVid ? t('work.open') : (it.capAr || it.capEn || '')) + '">' + inner +
+      (isVid ? '<span class="wt-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>' : '') +
+      (cap ? '<span class="wt-cap">' + cap + '</span>' : '') + '</button>';
+  }
+
+  function openLightbox(i) {
+    var it = GALLERY.items[i];
+    if (!it) return;
+    var lb = document.getElementById('lightbox');
+    var body = document.getElementById('lbBody');
+    if (!lb || !body) return;
+    if (it.type === 'video') {
+      var embed = fbEmbed(it.src);
+      var direct = esc(it.src);
+      var fallback = '<div class="lb-fallback" hidden>' +
+        (it.poster ? '<img src="' + esc(it.poster) + '" alt="">' : '') +
+        '<a class="btn btn-primary" href="' + direct + '" target="_blank" rel="noopener">' + t('work.watchFb') + '</a></div>';
+      var link = '<a class="lb-fblink" href="' + direct + '" target="_blank" rel="noopener">' + t('work.watchFb') + '</a>';
+      if (embed) {
+        body.innerHTML = '<div class="lb-video"><iframe src="' + esc(embed) + '" title="" scrolling="no" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>' + fallback + link;
+        // لو المشغّل اتحظر أو الشبكة ضعيفة، بنبدّل المربع الأسود بلينك عادي
+        var fr = body.querySelector('iframe');
+        var box = body.querySelector('.lb-video');
+        var fb = body.querySelector('.lb-fallback');
+        var ok = false;
+        if (fr) fr.addEventListener('load', function () { ok = true; });
+        setTimeout(function () {
+          if (ok || !box || !fb || !box.isConnected) return;
+          box.hidden = true;
+          fb.hidden = false;
+        }, 6000);
+      } else {
+        body.innerHTML = '<div class="lb-video"><video src="' + direct + '" controls autoplay playsinline preload="metadata"' +
+          (it.poster ? ' poster="' + esc(it.poster) + '"' : '') + '></video></div>';
+      }
+    } else {
+      body.innerHTML = '<img src="' + esc(it.src) + '" alt="' + esc(it.capAr || it.capEn || '') + '">';
+    }
+    lb.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    var lb = document.getElementById('lightbox');
+    var body = document.getElementById('lbBody');
+    if (!lb || lb.hidden) return;
+    lb.hidden = true;
+    if (body) body.innerHTML = '';
+    document.documentElement.style.overflow = '';
+  }
+
+  function bindTiles(root) {
+    if (!root) return;
+    root.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.work-tile') : null;
+      if (!b) return;
+      openLightbox(Number(b.getAttribute('data-i')));
+    });
+  }
+
+  // على الموبايل الشريط بيمشي بالعرض ويبان منه شريحة زيادة، وعلى الديسكتوب
+  // تلات كروت وبس، والباقي في صفحة «سابقة الأعمال».
+  function stripCount() {
+    return (window.matchMedia && window.matchMedia('(min-width: 760px)').matches) ? 3 : 6;
+  }
+
+  function renderWorkStrip() {
+    var sec = document.getElementById('workStrip');
+    var grid = document.getElementById('workStripGrid');
+    if (!sec || !grid) return;
+    if (!GALLERY.items.length) { sec.hidden = true; return; }
+    sec.hidden = false;
+    grid.innerHTML = GALLERY.items.slice(0, stripCount()).map(tileHTML).join('');
+  }
+
+  function renderWork() {
+    var host = document.getElementById('view-work');
+    var appEl2 = document.getElementById('view-app');
+    var home = document.getElementById('view-home');
+    if (!host) return;
+    if (home) home.hidden = true;
+    if (appEl2) appEl2.hidden = true;
+    host.hidden = false;
+    var items = GALLERY.items;
+    host.innerHTML = '<div class="wrap page">' +
+      '<header class="page-head"><h1>' + bi('سابقة الأعمال', 'Our work') + '</h1>' +
+      '<p class="sub">' + bi('شغل حقيقي على عربيات حقيقية.', 'Real work on real cars.') + '</p></header>' +
+      (items.length
+        ? '<div class="work-grid' + (items.length <= 2 ? ' is-two' : '') + '" id="workGrid">' + items.map(tileHTML).join('') + '</div>'
+        : '<p class="note">' + bi('مفيش شغل منشور لسه.', 'No work published yet.') + '</p>') +
+      '</div>';
+    bindTiles(document.getElementById('workGrid'));
+    window.scrollTo(0, 0);
+  }
+
+  /* كارت اختيار العربية على الرئيسية: موديل بالكتابة (بيلاقي) + فئة + سنة + اعرض الكيت */
+  function bindPickCard() {
+    var inp = document.getElementById('pickModel');
+    var dl = document.getElementById('pickModelList');
+    var trim = document.getElementById('pickTrim');
+    var year = document.getElementById('pickYear');
+    var go = document.getElementById('pickGo');
+    if (!inp || !dl || !trim || !year || !go) return;
+  /* اللغة بتتبدّل من غير ما الصفحة تتبني من الأول، فالقوايم بتتبني تاني ولازم ما تتكررش */
+  if (inp.getAttribute('data-bound')) return;
+  inp.setAttribute('data-bound', '1');
+    var rows = [];
+    CAT.brands.forEach(function (b) {
+      (b.models || []).forEach(function (m) {
+        rows.push({ b: b, m: m, label: (LANG === 'en' ? b.name : b.ar) + ' — ' + m.name });
+      });
+    });
+    dl.innerHTML = rows.map(function (r) {
+      return '<option value="' + esc(r.label) + '"></option>';
+    }).join('');
+    var chosen = null;
+    function pickRow() {
+      var v = norm(inp.value);
+      if (!v) return null;
+      for (var i = 0; i < rows.length; i++) {
+        if (norm(rows[i].label) === v || norm(rows[i].m.name) === v) return rows[i];
+      }
+      return chosen;
+    }
+    function fillTrims(r) {
+      var out = ['<option value="">' + t('pick.anyTrim') + '</option>'];
+      ((r && r.m.kitRows) || []).forEach(function (x) {
+        if (x && x.v) out.push('<option value="' + esc(x.v) + '">' + esc(x.v) + '</option>');
+      });
+      trim.innerHTML = out.join('');
+    }
+    function fillYears(r) {
+      var known = !!(r && modelYearsOf(r.m).length);
+      /* «كل السنين» اختيار حقيقي مش إجابة على سؤال: اللي مش عارف السنة ما يحسّش إن الفورم بيستجوبه */
+      var out = ['<option value="">' + t('pick.anyYear') + '</option>'];
+      var list = [];
+      modelYearsOf(r && r.m).forEach(function (y) { for (var k = y[0]; k <= y[1]; k++) list.push(k); });
+      /* موديل من غير سنين موثقة: «مش متأكد» بدل ما نخترع سنين، والسؤال بيمشي مع الطلب */
+      var unsure = !!(r && !list.length);
+      if (unsure) list.push('');
+      list.sort(function (a, b) { return b - a; });
+      list.forEach(function (y) { out.push('<option value="' + y + '">' + y + '</option>'); });
+      year.innerHTML = out.join('');
+    }
+    function needsTrim(r) {
+      return !!(r && ((r.m.kitRows || []).length > 1));
+    }
+    function sync() {
+      var r = pickRow();
+      chosen = r;
+      if (r) inp.value = r.m.name;   /* بعد ما يتختار: اسم الموديل لوحده، والماركة مكانها في القايمة */
+      fillTrims(r); fillYears(r);
+      go.disabled = !(r && (year.value || !modelYearsOf(r.m).length) && (!needsTrim(r) || trim.value));
+    }
+    inp.addEventListener('input', sync);
+    inp.addEventListener('change', sync);
+    /* السنة بتفتح الزرار بس، ومش بتعيد بناء القوايم عشان الاختيار ما يضيعش */
+    trim.addEventListener('change', function () {
+      var r = pickRow();
+      go.disabled = !(r && (year.value || !modelYearsOf(r.m).length) && (!needsTrim(r) || trim.value));
+    });
+    year.addEventListener('change', function () {
+      var r = pickRow();
+      go.disabled = !(r && (year.value || !modelYearsOf(r.m).length) && (!needsTrim(r) || trim.value));
+    });
+    go.addEventListener('click', function () {
+      var r = pickRow();
+      if (!r || !year.value) return;
+      var qs = ['y=' + encodeURIComponent(year.value)];
+      if (trim.value) qs.push('t=' + encodeURIComponent(trim.value));
+      /* الاختيار بيفتح صفحة الموديل بالشبكة، مش صفحة كيت واحدة: العميل
+         بيشوف كل الكيتات اللي طلعت من اختياره، ولو واحد بس يبقى شبكة بكارت واحد
+         ومعاها العدد والفلتر. */
+      location.hash = '#/model/' + r.b.id + '/' + r.m.id + '?' + qs.join('&');
+    });
+    sync();
+  }
+
+  function renderHome() {
+    var modelCount = modelsFlat.length;
+    [].forEach.call(document.querySelectorAll('[data-stat="models"]'), function (el) {
+      el.textContent = modelCount;
+    });
+    [].forEach.call(document.querySelectorAll('[data-stat="brands"]'), function (el) {
+      el.textContent = CAT.brands.length;
+    });
+    [].forEach.call(document.querySelectorAll('[data-stat="kits"]'), function (el) {
+      el.textContent = GROUPS.length;
+    });
+
+    var kitGrid = document.getElementById('kitGrid');
+    if (kitGrid) {
+      /* الرسم في الرئيسية بيوري كيت مسجل بجد، وقطعه هي قطعه. مش كل القطع عشان تبان مليانة. */
+      var demo = modelsFlat.filter(function (r) { return orderableKitCount(r.m) && modelYearsOf(r.m).length; })[0];
+      var demoIds = [];
+      if (demo) orderableKits(demo.m).forEach(function (k) {
+        (k.slots || []).forEach(function (id) { if (demoIds.indexOf(id) === -1) demoIds.push(id); });
+      });
+      /* القطع على الرئيسية تلات أصناف بس، بكلامه هو: الشاشات، العدادات، البيانو بلاك.
+         التفصيل الكامل لكل قطعة بيفضل في صفحة الكيت، وهي اللي بيتقص عليها وبيتبعت في الطلب. */
+      var HOME_PIECES = [
+        { ar: 'الشاشات', en: 'Screens' },
+        { ar: 'العدادات', en: 'Cluster' },
+        { ar: 'البيانو بلاك', en: 'Piano black' }
+      ];
+      kitGrid.innerHTML =
+        '<div class="diagram-wrap"><div class="diagram-frame">' + diagram(demo ? demo.m : null, demoIds) + '</div>' +
+        '<p class="diagram-cap">' + (LANG === 'en'
+          ? 'The drawing shows the pieces where they sit in the car.'
+          : '') + '</p></div>' +
+        '<div class="group-list is-three">' + HOME_PIECES.map(function (k) {
+          return '<article class="group-card"><h3>' + esc(k.ar) + '</h3>' +
+            '<p class="en">' + esc(k.en) + '</p></article>';
+        }).join('') + '</div>';
+    }
+
+    bindPickCard();
+
+    var ych = document.getElementById('yearChipsHome');
+    if (ych) {
+      /* سنة من غير أي موديل موثق مش بتتعرض، عشان مفيش لينك يودي على صفحة فاضية. */
+      var ys = [];
+      for (var y = WINDOW[0]; y <= WINDOW[1]; y++) {
+        var n = modelsFlat.filter(function (r) { return coversYear(r.m, y); }).length;
+        if (n) ys.push([y, n]);
+      }
+      var yrow = ych.closest ? ych.closest('.year-row') : null;
+      if (yrow) yrow.hidden = !ys.length;
+      ych.innerHTML = ys.map(function (p) {
+        return '<a class="chip chip-year" href="#/models/' + p[0] + '">' + p[0] +
+          (CATALOGUE_STALE ? '' : '<span class="chip-n">' + p[1] + '</span>') + '</a>';
+      }).join('');
+    }
+
+    var teaser = document.getElementById('specTeaser');
+    if (teaser) {
+      var mat = CAT.material || [];
+      /* اللينك بيتشال من مكانه جوه الشبكة، فلازم نمسكه قبل ما نفضّي الشبكة،
+         وإلا بيتشال خالص أول ما الصفحة تتبني تاني (تبديل اللغة مثلاً) */
+      var moreSpec = document.querySelector('#material .spec-more');
+      teaser.innerHTML = mat.map(function (row) {
+        return '<div class="spec-row"><span class="spec-dot"></span><span>' +
+          esc(LANG === 'en' ? row.en : row.ar) + '</span></div>';
+      }).join('');
+      /* لينك «كل تفاصيل الماتريال» بيدخل جوه الشبكة، عشان يسدّ الفراغ في آخر صف */
+      if (moreSpec) teaser.appendChild(moreSpec);
+    }
+
+    /* الأكثر مبيعاً: قايمة مختارة بإيد العميل، بالترتيب اللي كتبها بيه */
+    var featWrap = document.getElementById('featured');
+    var featGrid = document.getElementById('featuredGrid');
+    if (featWrap && featGrid) {
+      var list = (CAT.featured || []).map(function (key) {
+        var parts = String(key).split('/');
+        var bb = brandById[parts[0]];
+        /* موديل من غير سجل في الكتالوج: الكارت بيفضل زي ما العميل اختاره،
+           وبيروح لصفحة الماركة بدل ما يودي على صفحة مش موجودة */
+        if (bb && !parts[1]) return { b: bb, m: null };
+        var mm = bb && bb.models.filter(function (x) { return x.id === parts[1]; })[0];
+        return (bb && mm) ? { b: bb, m: mm } : null;
+      }).filter(Boolean).filter(function (r) {
+        /* كل كارت في الأكثر مبيعاً لازم يكون معاه صورة: رسم الكيت، أو صورة
+           المتجر. اللي مفيش فيه ولا واحدة بيتشال من الصف بدل ما يظهر فاضي. */
+        if (!r || !r.m) return false;
+        var pg = pageFor(r.b, r.m, null);
+        return !!modelPhoto(r.m) || !!(pg && pg.png);
+      });
+      featWrap.hidden = !list.length;
+      if (list.length) {
+        var ft = CAT.featuredTitle || {};
+        var ftEl = document.getElementById('featuredTitle');
+        if (ftEl) ftEl.textContent = LANG === 'en' ? (ft.en || '') : (ft.ar || '');
+        /* كارت الأكثر مبيعاً: صورة داخلية العربية في الراحة، ورسم الكيت بتاعها
+           لما يتحط عليها الماوس أو تتلمس - بس لو الموديل عنده رسم بتاعه.
+           موديل من غير صورة = تايل «اسألنا» بيفتح صفحته. مفيش رسم بديل. */
+        featGrid.innerHTML = list.map(function (r) {
+          var href = r.m ? ('#/model/' + r.b.id + '/' + r.m.id) : ('#/brand/' + r.b.id);
+          var lab = r.m ? (windowLabel(r.m) || yearsLabel(r.m)) : '';
+          var nm = r.m ? arLine(r.b, r.m) : (r.b.ar || '');
+          var lat = r.m ? latLine(r.b, r.m) : (r.b.name || '');
+          var src = r.m ? modelPhoto(r.m) : '';
+          var ownDraw = !!(r.m && r.m.slots && r.m.slots.length);
+          if (!src) {
+            /* مفيش صورة متجر: الكارت بيعرض رسم الكيت نفسه، مش فاضي. */
+            var pgF = pageFor(r.b, r.m, null);
+            return '<article class="feat-card is-photo">' +
+              '<a class="fc-img" href="' + href + '">' + pageMediaHTML(pgF, null, true) + '</a>' +
+              '<div class="fc-body">' +
+              '<a class="fc-name" href="' + href + '">' + esc(nm) + '</a>' +
+              '<span class="fc-ar" dir="ltr">' + esc(lat) + '</span>' +
+              (lab ? '<span class="fc-years">' + esc(lab) + '</span>' : '') +
+              '</div></article>';
+          }
+          return '<article class="feat-card is-photo">' +
+            '<a class="fc-img' + (ownDraw ? ' has-swap' : '') + '" href="' + href + '">' +
+            '<img loading="lazy" decoding="async" src="' + esc(src) + '" alt="' + esc(nm) + '">' +
+            (ownDraw ? '<span class="fc-draw" aria-hidden="true">' + kitTileArt(r.m) + '</span>' : '') +
+            '<span class="ph-mark" aria-hidden="true"><img src="' + MARK_SRC + '" alt=""></span>' +
+            '</a>' +
+            '<div class="fc-body">' +
+            '<a class="fc-name" href="' + href + '">' + esc(nm) + '</a>' +
+            '<span class="fc-ar" dir="ltr">' + esc(lat) + '</span>' +
+            (lab ? '<span class="fc-years">' + esc(lab) + '</span>' : '') +
+            '</div></article>';
+        }).join('');
+      }
+    }
+
+    var selRowEl = document.getElementById('selRow');
+    if (selRowEl) { selRowEl.innerHTML = chooserMarkup('sel'); initChooser('sel'); }
+
+    buildCats();
+
+    var grid = document.getElementById('brandGrid');
+    if (grid) {
+      /* الترتيب على حسب الحضور في مصر: الماركات المعلّمة popular الأول (دي الماركات اللي بنشتغل عليها)،
+         وبعدين اللي عندها سنين موثقة، وبعدين حجم القايمة. الأبجدي مش ترتيب مفيد لقايمة عربيات. */
+      function docCount(b) {
+        return (b.models || []).filter(function (m) { return modelYearsOf(m).length; }).length;
+      }
+      var brandOrder = CAT.brands.slice().sort(function (x, y) {
+        var px = x.popular ? 1 : 0, py = y.popular ? 1 : 0;
+        if (px !== py) return py - px;
+        var dx = docCount(x), dy = docCount(y);
+        if (dx !== dy) return dy - dx;
+        var mx = (x.models || []).length, my = (y.models || []).length;
+        if (mx !== my) return my - mx;
+        return 0;
+      });
+      grid.innerHTML = brandOrder.map(function (b) {
+        return '<a class="brand-card" href="#/brand/' + b.id + '">' +
+          '<span class="ar">' + esc(b.ar) + '</span>' +
+          '<span class="en">' + esc(b.name) + '</span>' +
+          '<span class="cnt">' + b.models.length + ' ' + t('count.models') + '</span>' +
+          '</a>';
+      }).join('');
+    }
+
+    var more = document.getElementById('brandMore');
+    if (more) {
+      more.innerHTML = '';
+      if (grid && grid.querySelectorAll('.brand-card').length > 18) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn btn-ghost btn-sm';
+        btn.textContent = t('brands.showAll', { n: CAT.brands.length });
+        btn.addEventListener('click', function () {
+          grid.classList.add('show-all');
+          more.hidden = true;
+        });
+        more.appendChild(btn);
+      }
+    }
+
+    var note = document.getElementById('brandNote');
+    if (note) {
+      note.textContent = LANG === 'en'
+        ? 'Not seeing your model? Message us on WhatsApp with the make, model and year, and we will confirm the kit.'
+        : '';
+    }
+
+    var cg = document.getElementById('contactGrid');
+    if (cg) {
+      var addr = addressText();
+      var a = CONTACT.address || {};
+      var pending = /هيتبعت|to be added/i.test(addr);
+      cg.innerHTML =
+        '<a class="contact-card cc-wa cc-phone" data-wa href="#" rel="noopener" target="_blank">' +
+        '<span class="cc-ico">' + ICON.wa + '</span><span class="cc-body">' +
+        '<span class="cc-label">' + t('contact.wa.sub') + '</span>' +
+        '<span class="cc-value" dir="ltr">' + esc(CONTACT.phoneDisplay || '') + '</span></span></a>' +
+        '<a class="contact-card cc-call cc-phone" data-tel href="#">' +
+        '<span class="cc-ico">' + ICON.call + '</span><span class="cc-body">' +
+        '<span class="cc-label">' + t('contact.call.sub') + '</span>' +
+        '<span class="cc-value" dir="ltr">' + esc(CONTACT.phoneDisplay || '') + '</span></span></a>' +
+        '<a class="contact-card cc-fb" data-fb href="#" rel="noopener" target="_blank">' +
+        '<span class="cc-ico">' + ICON.fb + '</span><span class="cc-body">' +
+        '<span class="cc-label">' + t('contact.fb.sub') + '</span>' +
+        '<span class="cc-value">' + esc(CFG.brand ? CFG.brand.nameAr : 'InShield') + '</span></span></a>' +
+        (mapsHref()
+          ? '<a class="contact-card wide cc-loc" href="' + esc(mapsHref()) + '" target="_blank" rel="noopener">' +
+            '<span class="cc-ico">' + ICON.pin + '</span><span class="cc-body">' +
+            '<span class="cc-label">' + t('foot.loc') + '</span>' +
+            '<span class="cc-value">' + t('foot.locLink') + '</span></span></a>'
+          : '');
+      bindContactLinks(cg);
+    }
+    renderShipping();
+    bindContactLinks(document);
+  }
+
+  document.addEventListener('click', function (e) {
+    var st = e.target.closest ? e.target.closest('[data-ship-toggle]') : null;
+    if (st) {
+      e.preventDefault();
+      setDelivery(!DELIVERY);
+      route();
+      return;
+    }
+    var cu = e.target.closest ? e.target.closest('[data-custom]') : null;
+    if (cu) {
+      var box = cu.closest ? cu.closest('.mk-custom') : null;
+      var carEl = box ? box.querySelector('[data-custom-car]') : null;
+      var pcEl = box ? box.querySelector('[data-custom-pieces]') : null;
+      var h = waHref(customMessage(carEl ? carEl.value.trim() : '', pcEl ? pcEl.value.trim() : '', 'miss'));
+      if (h) cu.setAttribute('href', h); else e.preventDefault();
+      return;
+    }
+    var d = e.target.closest ? e.target.closest('[data-delivery]') : null;
+    if (d) setDelivery(true);
+    var n = e.target.closest ? e.target.closest('[data-clear-delivery]') : null;
+    if (n) setDelivery(false);
+  });
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-gov]') : null;
+    if (!b) return;
+    e.preventDefault();
+    setGov(b.getAttribute('data-gov'));
+  });
+
+  /* ---------------- shipping ---------------- */
+  function renderShipping() {
+    var grid = document.getElementById('govGrid');
+    if (!grid) return;
+    var ship = CAT.shipping || {};
+    var list = ship.governorates || [];
+    grid.innerHTML = list.map(function (g) {
+      return '<button type="button" class="gov" data-gov="' + esc(g.ar) + '" aria-pressed="false">' +
+        '<span class="gov-ar">' + esc(g.ar) + '</span>' +
+        '<span class="gov-en" dir="ltr">' + esc(g.en) + '</span></button>';
+    }).join('');
+    paintGov();
+  }
+
+  /* ---------------- search ---------------- */
+  /* العربي بيتكتب زي ما بيتنطق: بنحوّله لحروف لاتينية، بنشيل الحروف اللي مش بتتسمع،
+     وبعدين بنقارن كل كلمة لوحدها. «صني» توصل لـ Sunny و«كورولا» لـ Corolla من غير ما نخترع أسماء عربية. */
+  var AR_LAT = { 'ا': 'a', 'أ': 'a', 'إ': 'a', 'آ': 'a', 'ب': 'b', 'ت': 't', 'ث': 't', 'ج': 'g', 'ح': 'h',
+    'خ': 'k', 'د': 'd', 'ذ': 'd', 'ر': 'r', 'ز': 'z', 'س': 's', 'ش': 'x', 'ص': 's', 'ض': 'd', 'ط': 't',
+    'ظ': 'z', 'ع': '', 'غ': 'g', 'ف': 'f', 'ق': 'k', 'ك': 'k', 'ل': 'l', 'م': 'm', 'ن': 'n', 'ه': 'h',
+    'و': 'o', 'ي': 'y', 'ى': 'a', 'ة': 'a', 'ء': '', 'ئ': 'y', 'ؤ': 'o' };
+
+  function skelWord(w) {
+    var lat = String(w || '').toLowerCase().replace(/[\u0621-\u064A]/g, function (ch) {
+      return AR_LAT[ch] !== undefined ? AR_LAT[ch] : '';
+    });
+    return lat
+      .replace(/ch/g, 'k').replace(/sh/g, 'x').replace(/ph/g, 'f').replace(/th/g, 't')
+      .replace(/c(?=[ei])/g, 's').replace(/c/g, 'k')
+      .replace(/q/g, 'k').replace(/x/g, 'ks').replace(/v/g, 'f').replace(/p/g, 'b').replace(/j/g, 'g')
+      .replace(/[aeiouy]/g, '')
+      .replace(/(.)\1+/g, '$1');
+  }
+
+  function lcs(a, b) {
+    var m = a.length, n = b.length;
+    if (!m || !n) return 0;
+    var prev = new Array(n + 1), cur = new Array(n + 1), i, j;
+    for (j = 0; j <= n; j++) prev[j] = 0;
+    for (i = 1; i <= m; i++) {
+      cur[0] = 0;
+      for (j = 1; j <= n; j++) {
+        cur[j] = a[i - 1] === b[j - 1] ? prev[j - 1] + 1 : (prev[j] > cur[j - 1] ? prev[j] : cur[j - 1]);
+      }
+      for (j = 0; j <= n; j++) prev[j] = cur[j];
+    }
+    return prev[n];
+  }
+
+  /* 1 لو الكلمة هي نفس الهيكل، وإلا نسبة الحروف المشتركة بترتيبها */
+  function skelScore(q, w) {
+    if (!q || !w) return 0;
+    if (q === w) return 1;
+    if (w.length < q.length || w.length > q.length * 2 + 2) return 0;
+    return lcs(q, w) / q.length;
+  }
+
+  /* السنين جزء من البحث: الناس بتكتب «باترول 2026»، والسنة مش في اسم الموديل */
+  function yearsHay(m) {
+    var out = [];
+    (modelYearsOf(m) || []).forEach(function (v) {
+      if (v && v.length === 2) {
+        var a = parseInt(v[0], 10), b = parseInt(v[1], 10);
+        if (!isNaN(a)) { out.push(a); if (!isNaN(b)) { out.push(b); for (var y = a; y <= b && y - a < 40; y++) out.push(y); } }
+      } else if (!isNaN(parseInt(v, 10))) out.push(parseInt(v, 10));
+    });
+    return out.join(' ');
+  }
+  function searchAll(q) {
+    var nq = norm(q);
+    if (!nq) return [];
+    var words = nq.split(' ').filter(Boolean);
+    var hits = [];
+    modelsFlat.forEach(function (row) {
+      var hay = norm([row.b.name, row.b.ar, row.m.name, row.m.kw || '', yearsHay(row.m)].join(' '));
+      var ok = textHit(hay, q);
+      if (ok) hits.push(row);
+    });
+    if (hits.length) return hits;
+
+    var qs = words.map(function (w) { return skelWord(w.replace(/^\u0627\u0644/, '')); }).filter(function (s) { return s.length >= 2; });
+    if (!qs.length || qs.length !== words.length) return [];
+    var scored = [];
+    modelsFlat.forEach(function (row) {
+      var mWords = row.m.name.split(/[\s\-\/]+/).filter(Boolean);
+      var bWords = row.b.name.split(/[\s\-\/]+/).filter(Boolean);
+      var aliasWords = (row.m.alias || []).join(' ').split(/[\s\-\/]+/).filter(Boolean);
+      var best = null;
+      var allHit = true;
+      qs.forEach(function (qq) {
+        var wordBest = null;
+        function take(w, fromModel) {
+          var sk = skelWord(w);
+          if (!sk) return;
+          var s = skelScore(qq, sk);
+          /* لازم تطابق شبه كامل: الكلمة لازم تشيل كل حروف الاستعلام بترتيبها.
+             والاستعلام القصير (حرفين) لازم يطابق الكلمة بالظبط، عشان «ماتي» تجيب Miata ومش تجيب أي حاجة فيها م وت. */
+          if (s < 0.99) return;
+          if (qq.length <= 2 && sk !== qq) return;
+          var cand = { s: s, exact: sk === qq ? 1 : 0, fromModel: fromModel ? 1 : 0, wlen: sk.length };
+          if (!wordBest || cand.s > wordBest.s ||
+              (cand.s === wordBest.s && (cand.exact > wordBest.exact ||
+              (cand.exact === wordBest.exact && (cand.fromModel > wordBest.fromModel ||
+              (cand.fromModel === wordBest.fromModel && cand.wlen < wordBest.wlen)))))) {
+            wordBest = cand;
+          }
+        }
+        mWords.forEach(function (w) { take(w, true); });
+        aliasWords.forEach(function (w) { take(w, true); });
+        bWords.forEach(function (w) { take(w, false); });
+        if (!wordBest) { allHit = false; return; }
+        if (!best || wordBest.s > best.s) best = wordBest;
+      });
+      if (allHit && best) scored.push({ r: row, k: best });
+    });
+    scored.sort(function (x, y) {
+      var a = x.k, b = y.k;
+      return (b.s - a.s) || (b.exact - a.exact) || (b.fromModel - a.fromModel) ||
+        (a.wlen - b.wlen) || (x.r.m.name.length - y.r.m.name.length);
+    });
+    var top = scored.length ? scored[0].k.s : 0;
+    return scored.filter(function (x) { return x.k.s >= top - 0.001; }).map(function (x) { return x.r; });
+  }
+
+
+  /* ---------- صفحة نتايج البحث: خانة، عدد، سطر ترتيب، وشبكة العربيات ---------- */
+  /* ---------- شريط الاختيار: الموديل، الماركة، السنة (اختيارية)، «شوف الكيت» ----------
+     الحقل التاني قايمته ماركات، فعنوانه «الماركة» مش «الفئة»: «الفئة» في الموقع
+     معناها الفئة بتاعة الكيت (Elite / Luxury)، وكان العنوان بيخلط الاتنين. */
+  function chooserMarkup(p) {
+    /* الترتيب: الماركة الأول، بعدها الموديل، بعدها السنة. العميل بيدوّر على
+       الشركة الأول وبعدين العربية؛ والموديل قبل الماركة كان بيخلي أول حاجة
+       تفتح قايمة 690 عربية من كل ماركة. */
+    return '<div class="sel-row">' +
+      '<label class="sel-f"><span class="sel-lbl">' + bi('الماركة', 'Make') + '</span><select id="' + p + 'Brand" aria-label="' + esc(bi('الماركة', 'Make')) + '"></select></label>' +
+      '<label class="sel-f"><span class="sel-lbl">' + bi('الموديل', 'Model') + '</span><select id="' + p + 'Model" aria-label="' + esc(bi('الموديل', 'Model')) + '"></select></label>' +
+      '<label class="sel-f"><span class="sel-lbl">' + bi('السنة', 'Year') + '</span><select id="' + p + 'Year" aria-label="' + esc(bi('السنة', 'Year')) + '"></select></label>' +
+      '<button class="btn btn-primary" id="' + p + 'Go" type="button">' + bi('شوف الكيت', 'See the kit') + '</button>' +
+      '</div>';
+  }
+
+  function chooserRows() {
+    var rows = [];
+    (CAT.brands || []).forEach(function (b) {
+      (b.models || []).forEach(function (m) { rows.push({ b: b, m: m }); });
+    });
+    return rows;
+  }
+
+  /* سنين الموديل مسجلة مدى [من، لِ]، فالسنة بتتقارن بالمدى مش بالمساواة */
+  function yearInModel(m, y) {
+    var ys = modelYearsOf(m) || [];
+    for (var i = 0; i < ys.length; i++) {
+      var r = ys[i];
+      if (Object.prototype.toString.call(r) === '[object Array]') {
+        if (y >= r[0] && y <= (r[1] || r[0])) return true;
+      } else if (Number(r) === y) return true;
+    }
+    return false;
+  }
+
+  function modelYearList(m) {
+    var ys = modelYearsOf(m) || [], out = [], seen = {};
+    ys.forEach(function (r) {
+      var a = Object.prototype.toString.call(r) === '[object Array]' ? r[0] : Number(r);
+      var b = Object.prototype.toString.call(r) === '[object Array]' ? (r[1] || r[0]) : Number(r);
+      for (var y = a; y <= b; y++) if (!seen[y]) { seen[y] = 1; out.push(y); }
+    });
+    return out;
+  }
+
+  /* النتايج من الاختيار: موديل بالسنة، أو فئة بالسنة، أو الاتنين فاضيين = مفيش اختيار */
+  function chooserHits(st) {
+    st = st || {};
+    var rows = chooserRows(), out = [];
+    rows.forEach(function (r) {
+      if (st.m && r.m.id !== st.m) return;
+      if (st.b && r.b.id !== st.b) return;
+      if (st.y && !yearInModel(r.m, Number(st.y))) return;
+      out.push(r);
+    });
+    return out;
+  }
+
+  function initChooser(p, sel) {
+    sel = sel || {};
+    var sb = document.getElementById(p + 'Brand');
+    var sm = document.getElementById(p + 'Model');
+    var sy = document.getElementById(p + 'Year');
+    var sg = document.getElementById(p + 'Go');
+    if (!sb || !sm || !sy || !sg) return;
+    var rows = chooserRows();
+    /* الماركات أبجدي بترتيب عربي: الترتيب الافتراضي بيرتّب بكود الحرف،
+       والعربي بيطلع بيه ترتيب يبان عشوائي للقارئ. */
+    var coll = new Intl.Collator('ar', { sensitivity: 'base', numeric: true });
+    var brands = CAT.brands.slice().sort(function (a, b) { return coll.compare(brandName(a), brandName(b)); });
+    sb.innerHTML = '<option value=""></option>' + brands.map(function (b) {
+      return '<option value="' + b.id + '">' + esc(brandName(b)) + '</option>';
+    }).join('');
+    sb.value = sel.b || '';
+    function rowsNow() {
+      return rows.filter(function (r) { return !sb.value || r.b.id === sb.value; });
+    }
+    function fillModels() {
+      /* الموديل مقفول لحد ما الماركة تتختار: قايمة 690 عربية من كل ماركة
+         مش اختيار، وبعد اختيار الماركة بتيجي موديلاتها هي بس. */
+      if (!sb.value) {
+        sm.innerHTML = '<option value="">' + bi('اختار الماركة الأول', 'Choose the make first') + '</option>';
+        sm.value = '';
+        sm.disabled = true;
+        return;
+      }
+      sm.disabled = false;
+      /* قايمة موديلات مسطّحة: اسم الماركة مع الموديل في نفس السطر.
+         من غير optgroup، لأن عناوين المجموعات كانت هي أول اللي بيتقري
+         في القايمة، فيبقى اللي فاتح «الموديل» شايف ماركات. */
+      var list = rowsNow();
+      var html = '<option value=""></option>' + list.map(function (r) {
+        return '<option value="' + r.m.id + '">' + esc(brandName(r.b) + ' \u2014 ' + r.m.name) + '</option>';
+      }).join('');
+      sm.innerHTML = html;
+      sm.value = sel.m || '';
+      if (sm.value !== (sel.m || '')) sm.value = '';
+    }
+    function fillYears() {
+      var r = sm.value ? rows.filter(function (x) { return x.m.id === sm.value; })[0] : null;
+      var ys;
+      if (r) ys = modelYearList(r.m);
+      else {
+        var set = {};
+        rowsNow().forEach(function (x) { modelYearList(x.m).forEach(function (y) { set[y] = 1; }); });
+        ys = Object.keys(set).map(Number);
+      }
+      var html = '<option value=""></option>';
+      ys.slice().sort(function (x, y) { return y - x; }).forEach(function (y) {
+        html += '<option value="' + y + '">' + y + '</option>';
+      });
+      sy.innerHTML = html;
+      sy.value = sel.y || '';
+      if (sy.value !== (sel.y || '')) sy.value = '';
+    }
+    fillModels(); fillYears();
+    sb.addEventListener('change', function () { sel = {}; fillModels(); fillYears(); });
+    sm.addEventListener('change', function () { fillYears(); });
+    /* السنة اختيارية: من غيرها الزرار بيروح لنتايج الموديل زي ما هي */
+    sg.addEventListener('click', function () {
+      if (!sb.value && !sm.value) { sb.focus(); return; }
+      /* موديل متختار: الزرار بيفتح صفحة الموديل بالشبكة على طول.
+         قبل كده كان بيروح لصفحة نتايج فيها كارت واحد للموديل، والعميل
+         بيدوّر على الشبكة فمش بيلاقيها. */
+      if (sm.value) {
+        var pick = rows.filter(function (r) { return r.m.id === sm.value; })[0];
+        if (pick) {
+          var qs = [];
+          if (sy.value) qs.push('y=' + sy.value);
+          location.hash = '#/model/' + pick.b.id + '/' + pick.m.id + (qs.length ? '?' + qs.join('&') : '');
+          return;
+        }
+      }
+      var q = [];
+      if (sb.value) q.push('b=' + sb.value);
+      if (sy.value) q.push('y=' + sy.value);
+      location.hash = '#/search' + (q.length ? '?' + q.join('&') : '');
+    });
+  }
+
+  function searchModels(q) { return searchAll(q).slice(0, 40); }
+
+  function renderSearch(q, st) {
+    var host = document.getElementById('view-app');
+    st = st || {};
+    var picked = !!(st.b || st.m || st.y);
+    var piece = st.c ? pieceById(st.c) : null;
+    var hits = picked ? chooserHits(st) : (piece ? chooserRows() : searchAll(q || ''));
+    /* النتايج نص لحد ما الرسومات توصل: مفيش مربعات فاضية */
+    var tiles = hits.slice(0, 60).map(function (r) {
+      return '<a class="sp-card" href="#/model/' + r.b.id + '/' + r.m.id + '">' +
+        twoLine(r.b, r.m, 'sp-name') +
+        '<span class="sp-years" dir="ltr">' + esc(windowLabel(r.m) || yearsLabel(r.m) || '') + '</span></a>';
+    }).join('');
+    host.innerHTML = '<div class="wrap page search-page">' +
+      '<h1 class="sp-h">' + (piece ? esc(pieceName(piece)) : t('search.h')) + '</h1>' +
+      '<div class="chooser chooser-inline" id="spChooser">' + chooserMarkup('r') + '</div>' +
+      '<form class="hero-search sp-form" id="spForm" role="search">' +
+        '<input id="spInput" type="search" dir="auto" autocomplete="off" value="' + esc(q || '') + '" placeholder="' + esc(t('search.ph')) + '" aria-label="' + esc(t('search.ph')) + '">' +
+        '<button type="submit" class="hs-go" aria-label="' + esc(t('search.ph')) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12Zm0-2a8 8 0 1 0 4.9 14.3l4.4 4.4 1.4-1.4-4.4-4.4A8 8 0 0 0 10 2Z"/></svg></button>' +
+      '</form>' +
+      /* صفحة فاضية من غير اختيار ولا كلمة بحث: مفيش عدّاد ومفيش «مفيش نتائج».
+         العدّاد صفر هنا كان بيقول للعميل إن الكتالوج فاضي وهو لسه ما سألش حاجة. */
+      (picked || (q || '').trim() || piece
+        ? '<div class="sp-bar">' +
+            '<span class="sp-count"><b>' + hits.length + '</b> ' + (LANG === 'en' && hits.length === 1 ? 'result' : t('search.count')) + '</span>' +
+          '</div>' +
+          (hits.length
+            ? '<div class="sp-grid' + (hits.length <= 3 ? ' is-few' : '') + '" id="spGrid">' + tiles + '</div>'
+            : '<p class="sp-none">' + esc(t('search.none')) + '</p>')
+        : '') +
+      (hits.length > 60 ? '<div class="sp-more-wrap"><button type="button" class="btn btn-ghost sp-more" id="spMore">' +
+        t('cats.more') + '</button></div>' : '') +
+      '</div>';
+    initChooser('r', { b: st.b || '', m: st.m || '', y: st.y || '' });
+    var moreBtn = document.getElementById('spMore');
+    if (moreBtn) moreBtn.addEventListener('click', function () {
+      var grid = document.getElementById('spGrid');
+      if (!grid) return;
+      var from = grid.children.length;
+      grid.insertAdjacentHTML('beforeend', hits.slice(from, from + 60).map(function (r) {
+        return '<a class="sp-card" href="#/model/' + r.b.id + '/' + r.m.id + '">' +
+          twoLine(r.b, r.m, 'sp-name') +
+          '<span class="sp-years" dir="ltr">' + esc(windowLabel(r.m) || yearsLabel(r.m) || '') + '</span></a>';
+      }).join(''));
+      if (grid.children.length >= hits.length) moreBtn.parentNode.removeChild(moreBtn);
+    });
+    var f = document.getElementById('spForm');
+    if (f) f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = (document.getElementById('spInput').value || '').trim();
+      location.hash = '#/search?q=' + encodeURIComponent(v);
+    });
+  }
+
+  function searchResultsHTML(q) {
+    var hits = searchModels(q);
+    if (!hits.length) return emptyCustomHTML(t('search.none'), q);
+    return hits.map(function (r) {
+      return '<a class="sr-item" href="#/model/' + r.b.id + '/' + r.m.id + '">' +
+        '<span>' + twoLine(r.b, r.m, 'sr-name') + '</span>' +
+        '<span class="sr-years">' + esc(windowLabel(r.m) || yearsLabel(r.m) || t('askYear')) + '</span></a>';
+    }).join('');
+  }
+
+  /* البحث في الهيدر: خانة على الديسكتوب وزر بيفتح شيت على الموبايل */
+  function bindHeadSearch() {
+    var input = document.getElementById('headSearch');
+    var box = document.getElementById('headSearchResults');
+    var btn = document.getElementById('headSearchBtn');
+    var sheet = document.getElementById('searchSheet');
+    var sInput = document.getElementById('sheetSearch');
+    var sRes = document.getElementById('sheetResults');
+    var sClose = document.getElementById('sheetClose');
+
+    function close() {
+      if (!sheet) return;
+      sheet.hidden = true;
+      document.body.classList.remove('sheet-open');
+    }
+
+    function wire(inp, out) {
+      if (!inp || !out) return;
+      inp.addEventListener('input', function () {
+        var q = inp.value.trim();
+        if (!q) { out.hidden = true; out.innerHTML = ''; return; }
+        out.innerHTML = searchResultsHTML(q);
+        out.hidden = false;
+      });
+      inp.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter') return;
+        var first = out.querySelector('.sr-item');
+        if (first) {
+          location.hash = first.getAttribute('href');
+          out.hidden = true;
+          inp.value = '';
+          close();
+        }
+      });
+    }
+    wire(input, box);
+    wire(sInput, sRes);
+
+    if (btn && sheet) {
+      /* زرار البحث في الهيدر: على الرئيسية بيروح لخانة البحث اللي تحت السلايدر،
+         وعلى أي صفحة تانية بيفتح صفحة النتايج بالكلمة اللي مكتوبة */
+      btn.addEventListener('click', function () {
+        var hero = document.getElementById('heroSearch');
+        if (hero && !document.body.classList.contains('is-page')) {
+          location.hash = '#brands';
+          setTimeout(function () { hero.focus(); }, 120);
+          return;
+        }
+        location.hash = '#/search?q=' + encodeURIComponent((input && input.value || '').trim());
+      });
+    }
+    [].slice.call(document.querySelectorAll('.js-pick')).forEach(function (p) {
+      p.addEventListener('click', function (e) { e.preventDefault(); location.hash = '#brands'; });
+    });
+    /* زرار سلايد الشحن: نفس زرار «شوف الكيت» في شريط الاختيار بالظبط */
+    function hsGoKit() {
+      var selGo = document.getElementById('selGo');
+      if (selGo) { selGo.click(); return; }
+      location.hash = '#/search';
+    }
+    var hsShipGo = document.getElementById('hsShipGo');
+    if (hsShipGo) hsShipGo.addEventListener('click', hsGoKit);
+    var hsHomeGo = document.getElementById('hsHomeGo');
+    if (hsHomeGo) hsHomeGo.addEventListener('click', hsGoKit);
+    if (sClose) sClose.addEventListener('click', close);
+    if (sRes) sRes.addEventListener('click', function (e) { if (e.target.closest('.sr-item')) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { close(); if (box) box.hidden = true; } });
+    document.addEventListener('click', function (e) {
+      if (box && !box.hidden && !e.target.closest('#headSearchWrap')) box.hidden = true;
+    });
+  }
+
+  /* لينك القسم اللي اتشال نصه (مفيش مصدر) ميسيبش سهم لوحده */
+  function hideEmptyLinks() {
+    [].slice.call(document.querySelectorAll('.sec-link, .grid-promise, .chip')).forEach(function (a) {
+      var txt = (a.textContent || '').replace(/\s+/g, '');
+      a.style.display = txt ? '' : 'none';
+    });
+  }
+
+  function bindSearch() {
+    var input = document.getElementById('search');
+    var box = document.getElementById('searchResults');
+    var grid = document.getElementById('brandGrid');
+    if (!input || !box || !grid) return;
+
+    input.addEventListener('input', function () {
+      var q = input.value.trim();
+      if (!q) {
+        box.hidden = true;
+        box.innerHTML = '';
+        grid.hidden = false;
+        return;
+      }
+      var hits = searchModels(q);
+      grid.hidden = true;
+      box.hidden = false;
+      if (!hits.length) {
+        box.innerHTML = emptyCustomHTML(t('noResults'), q);
+        return;
+      }
+      box.innerHTML = hits.map(function (r) {
+        return '<a class="sr-item" href="#/model/' + r.b.id + '/' + r.m.id + '">' +
+          '<span>' + twoLine(r.b, r.m, 'sr-name') + '</span>' +
+          '<span class="sr-years">' + esc(yearsLabel(r.m) || t('askYear')) + '</span></a>';
+      }).join('');
+    });
+  }
+
+  function diagSlots() {
+    return (window.INSHIELD_DIAGRAM ? window.INSHIELD_DIAGRAM.slots : []).filter(function (s) { return s.eligible !== false; });
+  }
+  function slotName(id) {
+    var all = diagSlots();
+    for (var i = 0; i < all.length; i++) if (all[i].id === id) return LANG === 'en' ? all[i].en : all[i].ar;
+    return '';
+  }
+  function slotNo(id) {
+    var all = diagSlots();
+    for (var i = 0; i < all.length; i++) if (all[i].id === id) return i + 1;
+    return 0;
+  }
+
+  /* كارت الموديل: صورة جوه العربية وبعدها بوكس البيانات تحتها.
+     الموديل اللي ملهوش صورة بياخد مكان فاضي واضح - مش صورة عربية تانية. */
+  /* حالة الكارت: عندنا كيت مسجل للعربية دي ولا لأ. الحالتين دول بس،
+     والفرق بينهم باين من غير دوسة: كيت = صورة أو رسم على خلفية غامقة،
+     مفيش كيت = كارت بالحروف على ورقة فاتحة و«اسألنا». */
+  function tileState(m) { return orderableKitCount(m) ? 'kit' : 'ask'; }
+
+  /* الرسم على الكارت بس لما فيه كيت مسجل. مفيش كيت = مفيش رسم خالص.
+     مفاتيح القطع وأرقامها مكانها صفحة الكيت، مش على كارت بحجم إيد. */
+  function kitTileArt(m) {
+    if (!drawModel(m)) return '';
+    /* الكارت بيرسم الكيت اللي بنقصه فعلاً: اتحاد قطع صفوف الكيت المسجلة.
+       مفيش صفوف (رسم من طابور الرسم) = خريطة القطع كلها. */
+    var ids = [];
+    orderableKits(m).forEach(function (k) {
+      if (k.drawingOff) return;          /* فئة مالهاش رسم، حتى لو الموديل ليه */
+      (k.slots || []).forEach(function (id) { if (ids.indexOf(id) === -1) ids.push(id); });
+    });
+    if (!ids.length) {
+      ids = diagSlots().filter(function (s) { return slotState(m, s.id) !== 'absent'; })
+        .map(function (s) { return s.id; });
+    }
+    var art = (window.INSHIELD_DIAGRAM || { render: function () { return ''; } })
+      .render(m || {}, { lang: LANG, active: ids, plain: true, mark: true });
+    return '<span class="mc-kit-art">' + art + '</span>';
+  }
+
+  /* آخر الكارت مش سعر: طرق التواصل الأربعة اللي صاحب المحل سمّاها.
+     صغيرة وهادية، عشان الاسم والرسم يفضلوا هم اللي بيتقروا الأول. */
+  function contactRow() {
+    var c = (window.INSHIELD_CONFIG && window.INSHIELD_CONFIG.contact) || {};
+    var wa = c.whatsapp ? '<a class="mc-c" href="https://wa.me/' + esc(c.whatsapp) + '" target="_blank" rel="noopener" aria-label="WhatsApp">WhatsApp</a>' : '';
+    var tel = c.phoneIntl ? '<a class="mc-c" href="tel:' + esc(c.phoneIntl) + '" aria-label="' + esc(c.phoneDisplay) + '" dir="ltr">' + esc(c.phoneDisplay) + '</a>' : '';
+    var fb = c.facebook ? '<a class="mc-c" href="' + esc(c.facebook) + '" target="_blank" rel="noopener" aria-label="Facebook">Facebook</a>' : '';
+    if (!wa && !tel && !fb) return '';
+    return '<span class="mc-contacts">' +
+      '<img class="mc-logo" src="' + MARK_SRC + '" alt="" aria-hidden="true">' +
+      wa + fb + tel + '</span>';
+  }
+
+  /* مفيش صورة ومفيش كيت: كارت بالحروف. الاسم هو الصورة، و«اسألنا» هي اللي بيقوله.
+     مفيش رسم بديل ومفيش صورة عربية تانية. */
+  function typeBody(r, lab, noteKey, noAsk, noBrand) {
+    return '<span class="mc-type">' +
+      twoLine(r.b, r.m, 'mt-name') +
+      (noteKey ? '<span class="mt-note">' + t(noteKey) + '</span>' : '') +
+      '<span class="mt-foot">' + (noAsk ? '' : '<span class="mt-ask">' + t('ask.cta') + '</span>') +
+      (lab ? '<span class="mt-years"><bdi dir="ltr">' + esc(lab) + '</bdi></span>' : '') +
+      '</span></span>';
+  }
+
+  /* صورة الفئة صورة للموديل برضه: لو مفيش صورة على الموديل نفسه نستخدم صورة الفئة */
+  /* الرسم بتاع الموديل نفسه بس: القطع اللي جوه سجله.
+     مفيش قطع = مفيش رسم، والكارت بيقول «اسألنا» بدل رسم مش بتاعه. */
+  function hasOwnDrawing(m) {
+    return !!(m && m.slots && m.slots.length);
+  }
+
+  function modelPhoto(m) {
+    /* photoUnusable حكم على الصورة نفسها: الكارت بيطيعه حتى لو الملف موجود،
+       عشان أي حد يرفع الصورة تاني ما يلغيش الحكم من غير ما يعرف. */
+    if (m && m.photoUnusable) return '';
+    if (m && m.interior) return m.interior;
+    var vs = (m && m.variants) || [];
+    for (var i = 0; i < vs.length; i++) if (vs[i] && vs[i].interior) return vs[i].interior;
+    return '';
+  }
+
+  function modelTile(r, label, noBrand) {
+    var src = modelPhoto(r.m);
+    var lab = label === undefined ? (windowLabel(r.m) || yearsLabel(r.m)) : label;
+    var st = tileState(r.m);
+    /* صف المتجر: الكارت حروف، وفوقه الصفحة المركّبة لو اللجنة ودّعتها.
+       مفيش رسم بديل بيتولّد من غير قطع موثّقة. */
+    var pgTile = pageFor(r.b, r.m, null);
+    if (r.m.handle && pgTile && pgTile.png) {
+      var pg = pgTile;
+      /* في وضع الشبكة المضغوطة، png هو ملف الشبكة نفسه: الكارت لازم يعرض
+         خليته هو، مش الصفحة كلها. pageMediaHTML بيعمل ده للصورة والخلية. */
+      return '<div class="model-card is-kit">' +
+        '<a class="mc-hit" href="#/kit/' + r.b.id + '/' + r.m.id + '" aria-label="' + esc(r.b.ar + ' ' + r.m.name) + '"></a>' +
+        '<span class="mc-photo is-pg">' + pageMediaHTML(pg, null, true) + '</span>' +
+        typeBody(r, lab, '', true, noBrand) + contactRow() + '</div>';
+    }
+    /* photoUnusable بيمنع الصورة بس. الرسم بيفضل لأنه بيوصف كيت مسجل، مش صورة كابينة.
+       اللي بيمنع الرسم حاجة تانية: فئة بتحمل drawingOff. */
+    /* صفحة الماركة: الرسم هو اللي بيملا الكارت. لغاية ما يوصل رسم الموديل،
+       الكارت بيقول حالته بدل ما يعرض رسم عام مش بتاعه. */
+    var own = hasOwnDrawing(r.m);
+    var art = src
+      ? '<img loading="lazy" decoding="async" src="' + esc(src) + '" alt="' + esc(r.b.ar + ' ' + r.m.name) + '">' +
+        (own ? '<span class="mc-draw" aria-hidden="true">' + kitTileArt(r.m) + '</span>' : '') +
+        '<span class="ph-mark" aria-hidden="true"><img src="' + MARK_SRC + '" alt=""></span>'
+      : (noBrand || !own ? '' : kitTileArt(r.m));
+    /* مفيش صورة ومفيش رسم (المدير شال الموديل من الرسم): كارت فهرس، مش فراغ */
+    if (!art) {
+      /* مفيش رسم ومفيش صورة: كارت مقصود، مش سطر في جدول.
+         الاسم والسنين وحالة واحدة صريحة: الرسم بيتجهز. */
+      return '<div class="model-card is-drawing">' +
+        '<a class="mc-hit" href="#/model/' + r.b.id + '/' + r.m.id + '" aria-label="' + esc(r.b.ar + ' ' + r.m.name) + '"></a>' +
+        '<span class="mc-draw" aria-hidden="true"><img src="assets/img/hero/mark-96.png" alt=""></span>' +
+        '<span class="mc-body">' +
+        twoLine(r.b, r.m, 'mc-nm') +
+        (lab ? '<span class="m-years">' + esc(lab) + '</span>' : '') +
+        '<span class="m-ask">' + t('ask.cta') + '</span>' +
+        '</span>' + contactRow() + '</div>';
+    }
+    return '<div class="model-card is-' + st + '">' +
+      '<a class="mc-hit" href="#/model/' + r.b.id + '/' + r.m.id + '" aria-label="' + esc(r.b.ar + ' ' + r.m.name) + '"></a>' +
+      '<span class="mc-photo' + (src ? (own ? ' has-swap' : '') : ' mc-kit') + '">' + art + '</span>' +
+      '<span class="mc-body">' +
+      twoLine(r.b, r.m, 'mc-nm') +
+      (st === 'ask'
+        ? '<span class="m-ask">' + t('ask.cta') + '</span>' +
+          (lab ? '<span class="m-years is-ask">' + esc(lab) + '</span>' : '')
+        : (lab ? '<span class="m-years is-kit">' + esc(lab) + '</span>' : '')) +
+      '</span>' + contactRow() + '</div>';
+  }
+
+  /* ---------------- brand page ---------------- */
+  function renderBrand(id) {
+    var b = brandById[id];
+    var host = document.getElementById('view-app');
+    if (!b) { host.innerHTML = notFound(); return; }
+    var sub = CATALOGUE_STALE ? t('brand.subStale') : t('brand.sub', { n: b.models.length });
+
+    host.innerHTML =
+      '<div class="wrap page">' +
+      '<nav class="crumb"><a href="#/">' + t('crumb.home') + '</a><span>›</span>' +
+      (t('crumb.brands') ? '<a href="#brands">' + t('crumb.brands') + '</a><span>›</span>' : '') + '<span>' + esc(brandName(b)) + '</span></nav>' +
+      /* 53 ماركة في التصدير اسمها العربي هو نفسه اللاتيني. لما يكونوا نفس الحاجة بنكتبه مرة واحدة. */
+      '<header class="page-head"><h1>' + esc(b.ar) + (b.ar === b.name ? ''
+        : ' <span style="color:#8ea79a;font-weight:700;font-size:.6em">' + esc(b.name) + '</span>') + '</h1>' +
+      '<p class="sub">' + esc(sub) + '</p></header>' +
+      '<div class="search-wrap"><svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12Zm0-2a8 8 0 1 0 4.9 14.3l4.4 4.4 1.4-1.4-4.4-4.4A8 8 0 0 0 10 2Z"/></svg>' +
+      '<input id="modelSearch" type="search" autocomplete="off" placeholder="' + esc(t('brand.modelSearch', { b: brandName(b) })) + '" aria-label="' + esc(t('brand.modelSearch', { b: brandName(b) })) + '"></div>' +
+      (function () {
+        var counts = {};
+        b.models.forEach(function (m) {
+          for (var y = WINDOW[0]; y <= WINDOW[1]; y++) if (coversYear(m, y)) counts[y] = (counts[y] || 0) + 1;
+        });
+        var keys = Object.keys(counts).sort(function (x, y) { return y - x; });
+        if (!keys.length) return '';
+        /* السنين ورا بعضها من الأحدث، و«الكل» في الآخر، والأعمدة متساوية
+           عشان الصفوف تنزل مستوية على الموبايل. */
+        var n = keys.length + 1;
+        var cols = n <= 4 ? n : (n % 3 === 0 ? 3 : (n % 4 === 0 ? 4 : 3));
+        return '<div class="chips" id="brandYearFilter" style="--ycols:' + cols + '">' +
+          '<button type="button" class="chip is-on" data-year="all">' + t('filter.all') + '</button>' +
+          keys.map(function (y) {
+            return '<button type="button" class="chip" data-year="' + y + '">' + y +
+              (CATALOGUE_STALE ? '' : '<span class="chip-n">' + counts[y] + '</span>') + '</button>';
+          }).join('') + '</div>';
+      })() +
+      '<p class="grid-promise">' + t('grid.promise') + '</p>' +
+      '<div class="model-grid" id="modelGrid"></div>' +
+      '<div id="modelSentinel" aria-hidden="true"></div>' +
+      /* مفيش باب زيادة على صفحة الماركة: كل كارت فيها بيوصل لبابه، والباب
+         المتكرر على كل صفحة بيفقد معناه. */
+      '</div>';
+
+    bindContactLinks(host);
+
+    /* الكروت بتترسم على دفعات: أول شاشة بتتحمل الأول، والباقي بيوصل وانت بتنزل.
+       الترتيب والمنظر زي ما هما، بس الصفحة بتفتح أسرع. */
+    /* أبجدي زي ما طلب: b.models مرتبة مرة واحدة في buildIndex بمقارن عربي،
+       والترتيب ده بيتحافظ عليه هنا. */
+    var ordered = b.models.slice();
+    var shownTiles = 0, CHUNK = 24, io = null;
+    function growTiles(all) {
+      var grid = document.getElementById('modelGrid');
+      if (!grid) return;
+      var next = all ? ordered.slice(shownTiles) : ordered.slice(shownTiles, shownTiles + CHUNK);
+      if (!next.length) { if (io) { io.disconnect(); io = null; } return; }
+      grid.insertAdjacentHTML('beforeend', next.map(function (m) { return modelTile({ b: b, m: m }, undefined, true); }).join(''));
+      frameArtAll(grid);
+      shownTiles += next.length;
+      if (shownTiles >= ordered.length && io) { io.disconnect(); io = null; }
+    }
+    growTiles(false);
+    var sentinel = document.getElementById('modelSentinel');
+    if (sentinel && 'IntersectionObserver' in window && ordered.length > CHUNK) {
+      io = new IntersectionObserver(function (es) {
+        for (var i = 0; i < es.length; i++) if (es[i].isIntersecting) growTiles(false);
+      }, { rootMargin: '700px 0px' });
+      io.observe(sentinel);
+    }
+
+    var yf = document.getElementById('brandYearFilter');
+    if (yf) {
+      yf.addEventListener('click', function (e) {
+        var btn = e.target.closest('.chip');
+        if (!btn) return;
+        growTiles(true);
+        [].forEach.call(yf.querySelectorAll('.chip'), function (c) { c.classList.remove('is-on'); });
+        btn.classList.add('is-on');
+        var y = btn.getAttribute('data-year');
+        [].forEach.call(document.querySelectorAll('#modelGrid .model-card'), function (card) {
+          if (y === 'all') { card.style.display = ''; return; }
+          card.style.display = card.getAttribute('data-years').split(' ').indexOf(y) !== -1 ? '' : 'none';
+        });
+      });
+    }
+
+    var ms = document.getElementById('modelSearch');
+    if (ms) {
+      /* بنجهز الجريد كله أول ما الخانة تاخد فوكس، عشان الفلتر ما يستناش */
+      ms.addEventListener('focus', function () { growTiles(true); });
+      ms.addEventListener('input', function () {
+        growTiles(true);
+        var q = norm(ms.value);
+        [].forEach.call(document.querySelectorAll('#modelGrid .model-card'), function (card) {
+          var hay = norm(card.getAttribute('data-name') + ' ' + card.textContent);
+          card.style.display = !q || textHit(hay, q) ? '' : 'none';
+        });
+      });
+    }
+  }
+
+  /* ---------------- model page ---------------- */
+  /* ================= موديل من غير كيت مسجل =================
+     الصفحة بتقول اللي نعرفه وبس: الاسم، الصورة لو عندنا واحدة، السنين لو
+     متوثقة، وباب «اسألنا» اللي بيفتح واتساب باللي الصفحة عارفاه.
+     مفيش رسم، ومفيش كيت، ومفيش وعد إننا بنعمل العربية دي. */
+  function askMessage(b, m) {
+    var lines = ['السلام عليكم، عايز أسأل على كيت حماية داخلية'];
+    lines.push(((b.ar || '') + ' ' + (m.ar || '')).replace(/\s+/g, ' ').trim() + ' ' + m.name);
+    var ys = modelYearsOf(m);
+    if (ys.length) lines.push('السنة: ' + rangesBi(ys).ar);
+    return lines.join('\n');
+  }
+
+  function askPage(b, m) {
+    var nameAr = ((b.ar || '') + ' ' + (m.ar || '')).replace(/\s+/g, ' ').trim();
+    var photo = modelPhoto(m);
+    var ys = modelYearsOf(m);
+    var yearsTxt = ys.length ? rangesBi(ys) : null;
+    /* نفس الماركة، واللي عندنا كيت مسجل ليها الأول: باب تاني بدل صفحة فاضية */
+    var sibs = modelsFlat.filter(function (x) { return x.b.id === b.id && x.m.id !== m.id; })
+      .sort(function (x, y) { return orderableKitCount(y.m) - orderableKitCount(x.m); })
+      .slice(0, 8);
+    return '<div class="wrap page">' +
+      '<nav class="crumb"><a href="#/">' + t('crumb.home') + '</a><span>\u203a</span>' +
+      '<a href="#/brand/' + b.id + '">' + esc(brandName(b)) + '</a><span>\u203a</span>' +
+      '<span dir="ltr">' + esc(m.name) + '</span></nav>' +
+      '<section class="ask-panel' + (photo || !drawModel(m) ? ' is-solo' : '') + '">' +
+      '<div class="ap-txt">' +
+      '<h1 class="ap-name">' +
+      (LANG === 'en'
+        ? '<span class="ap-en" dir="ltr">' + esc(latLine(b, m)) + '</span>'
+        : '<span class="ap-ar">' + esc(arLine(b, m)) + '</span>' +
+          '<span class="ap-en" dir="ltr">' + esc(latLine(b, m)) + '</span>') + '</h1>' +
+      '<p class="ap-years">' + (yearsTxt ? bi(yearsTxt.ar, yearsTxt.en) : t('ask.years')) + '</p>' +
+      '<p class="ap-line">' + t('ask.line') + '</p>' +
+      '<div class="ap-acts">' +
+      '<a class="btn btn-wa ap-go" href="' + esc(waHref(askMessage(b, m))) + '" rel="noopener" target="_blank">' +
+      ICON.wa + '<span>' + t('ask.wa') + '</span></a>' +
+      '<a class="ki-act" data-tel href="#" aria-label="' + esc(t('cta.call')) + '">' + ICON.call + '</a>' +
+      '<a class="ki-act" data-fb href="#" rel="noopener" target="_blank" aria-label="' + esc(t('cta.facebook')) + '">' + ICON.fb + '</a>' +
+      '</div>' +
+      '<p class="ap-back"><a href="#/brand/' + b.id + '">' + t('ask.back', { b: b.ar }) + '</a></p>' +
+      '</div>' +
+      (photo
+        ? '<div class="ap-photo"><img src="' + esc(photo) + '" alt="' + esc(nameAr + ' ' + m.name) + '"></div>'
+        : (drawModel(m)
+            ? '<figure class="ap-art">' + kitTileArt(m) +
+              '<figcaption>' + t('ask.artcap') + '</figcaption></figure>'
+            : '')) +
+      '</section>' +
+      (sibs.length
+        ? '<section class="block"><div class="m-head"><h2>' + t('ask.more', { b: b.ar }) + '</h2></div>' +
+          '<div class="model-grid">' + sibs.map(function (r) { return modelTile(r, undefined, true); }).join('') + '</div></section>'
+        : '') +
+      '</div>';
+  }
+
+  /* ================= صفحة النتيجة: كارت لكل كيت =================
+     الكيت = أمر القص. الفئة اللي بتغير القطع = كيت لوحده. الموديل اللي
+     مفيهوش فئات مسجلة = كيت واحد بيغطي كل الفئات. */
+
+  function rangesBi(list) {
+    var en = list.map(function (r) {
+      if (r[1] == null) return 'From ' + r[0];
+      return r[0] === r[1] ? String(r[0]) : r[0] + '\u2013' + r[1];
+    }).join(', ');
+    var ar = list.map(function (r) {
+      if (r[1] == null) return '\u0645\u0646 ' + String(r[0]) + ' \u0648\u0637\u0627\u0644\u0639';
+      return r[0] === r[1] ? String(r[0]) : '\u2066' + String(r[0]) + '\u2013' + String(r[1]) + '\u2069';
+    }).join('\u060c ');
+    return { ar: ar, en: en };
+  }
+
+  /* الكيت = صف حقيقي في جدول الكيتات، للفئة والسنة بتاعته.
+     مفيش صف = مفيش كيت، ومفيش رسم. مفيش كيت قياسي ومفيش «كل الفئات» بديل. */
+  function hasKit(m) { return !!((m && m.kitRows) || []).length; }
+
+  /* صف الكيت بيتـرسم بس لو قطعه متأكدة. الصف اللي قطعه مش متأكدة كيت موجود
+     من ناحية الورق، بس مش بنعرف قطعه، فرسمه يبقى اختراع. */
+  function kitDrawable(k) { return !!(k && k.conf && k.conf.length); }
+
+  function kitsFor(m) {
+    return ((m && m.kitRows) || []).map(function (r, i) {
+      var yf = Number(r.yf);
+      var yt = (r.yt === 'unconfirmed' || r.yt === '' || r.yt == null) ? null : Number(r.yt);
+      return {
+        id: r.v || ('kit-' + (i + 1)),
+        ar: r.v || '', en: r.v || '',
+        slots: (r.draw || []).slice(),
+        conf: (r.conf || []).slice(),
+        years: [yf, yt],
+        openEnded: !yt,
+        drawingOff: r.drawingOff || '',
+        merge: (r.merge || []).map(function (g) { return g.slice(); }),
+        verified: true,
+        interior: r.interior || null,
+        row: r
+      };
+    });
+  }
+
+  /* علمين منفصلين، وبيتقروا من مكانين مختلفين:
+     drawModel   = نرسم الموديل. الرسم صورة للعربية وأماكن القطع، مش وعد بكيت.
+     isOrderable = فيه صف كيت حقيقي للفئة والسنة دي. الزرار والطلب بس عليه.
+     لو المدير شال صف كيت، الزرار بيمشي والرسم بيفضل. لو شال الموديل نفسه
+     (أو حطّ noDraw)، الكارت بيبقى كارت فهرس ومش بيسيب فراغ في الشبكة. */
+  function drawModel(m) {
+    if (!m || m.noDraw) return false;
+    /* رسم عربية من طابور الرسم (مش كيت) بيتفعّل من الداتا بعلامة واحدة */
+    if (m.drawing === true) return true;
+    /* الرسم الوحيد اللي عندنا هو رسم كيت مسجل، فبيظهر بس للموديل اللي ليه كيت */
+    return orderableKitCount(m) > 0;
+  }
+  /* صف المتجر: الكيت موجود من ناحية الورق (handle)، حتى لو الرسم لسه ما اتركّبش.
+     kitDrawable بيفضل شرط الرسم نفسه، مش شرط وجود الكيت. */
+  function isOrderable(k) { return kitDrawable(k) || !!(k.row && k.row.handle); }
+  function orderableKits(m) { return kitsFor(m).filter(isOrderable); }
+  function orderableKitCount(m) { return orderableKits(m).length; }
+
+  function renderResult(brandId, modelId) {
+    var b = brandById[brandId];
+    var host = document.getElementById('view-app');
+    var m = b && b.models.filter(function (x) { return x.id === modelId; })[0];
+    if (!b || !m) { location.replace('#/models'); return; }
+
+    /* صفحة الموديل هي الشبكة دايماً: كل كيت طالع من الاختيار بيتعرض كارت،
+       والسنة والفئة بيضيّقوا الشبكة مش بيحوّلوها لصفحة واحدة. */
+
+    /* السنة والفئة اختياريين: اللي يتساب فاضي بيوسّع الشبكة مش بيمنعها.
+       الشبكة هي الشكل الأساسي للصفحة، والنتيجة الواحدة هي شبكة بكارت واحد. */
+    var yq = urlState.y ? Number(urlState.y) : null;
+    if (yq && (yq < WINDOW[0] || yq > WINDOW[1])) yq = null;
+    var tq = urlState.t || '';
+    var tqTyped = urlState.tn || '';
+
+    var allKits = orderableKits(m);
+    /* مفيش كيت مسجل وقطعه متأكدة = مفيش صفحة كيت. الباب هو الصفحة. */
+    if (!allKits.length) { host.innerHTML = askPage(b, m); bindContactLinks(host); return; }
+
+    function kitCovers(k, y) { return !!(k.years && k.years.length) && y >= k.years[0] && (k.years[1] == null || y <= k.years[1]); }
+    var kits = allKits.filter(function (k) {
+      if (tq && tq !== 'all' && tq !== 'other' && k.id !== tq) return false;
+      if (yq) return kitCovers(k, yq);
+      return true;
+    });
+    /* سنة اختارها العميل ومفيش كيت مسجل بيغطيها: بنقولها صريح بدل ما نخمن */
+    var yearUnconfirmed = !!yq && !allKits.some(function (k) { return kitCovers(k, yq); });
+
+    var nameAr = (b.ar + ' ' + (m.ar || '')).replace(/\s+/g, ' ').trim();
+    var modelYears = modelYearsOf(m).length ? rangesBi(modelYearsOf(m)) : null;
+
+    function kitTrim(k) { return { ar: k.demoAr || k.ar, en: k.demoEn || k.en }; }
+
+    function kitHasYears(k) { return !!((k.years && k.years.length) || modelYears); }
+    function kitMeta(k) {
+      var y = (k.years && k.years.length) ? rangesBi([k.years]) : modelYears;
+      var tr = kitTrim(k);
+      if (!y) return bi('\u0627\u0644\u0633\u0646\u064a\u0646: \u0627\u0633\u0623\u0644\u0646\u0627 \u00b7 ' + tr.ar, 'Years: ask us \u00b7 ' + tr.en);
+      return bi(y.ar + ' \u00b7 ' + tr.ar, y.en + ' \u00b7 ' + tr.en);
+    }
+
+    /* سطر البانر: السنة والفئة لو اتختاروا، وإلا «كل الكيتات» */
+    var subAr = [], subEn = [];
+    var anyTrim = tq && tq !== 'all' && !(tq === 'other' && !tqTyped);
+    if (yq) { subAr.push(num(yq)); subEn.push(String(yq)); }
+    else if (anyTrim) { subAr.push('\u0643\u0644 \u0627\u0644\u0633\u0646\u064a\u0646'); subEn.push('All years'); }
+    if (yq && !anyTrim) { subAr.push('\u0643\u0644 \u0627\u0644\u0641\u0626\u0627\u062a'); subEn.push('All trims'); }
+    if (tq && tq !== 'all') {
+      if (tq === 'other') {
+        if (tqTyped) { subAr.push(tqTyped); subEn.push(tqTyped); }
+      } else {
+        allKits.forEach(function (k) { if (k.id === tq) { var tr = kitTrim(k); subAr.push(tr.ar); subEn.push(tr.en); } });
+      }
+    }
+    var bannerSub = subAr.length
+      ? bi(subAr.join(' \u00b7 '), subEn.join(' \u00b7 '))
+      : bi('\u0643\u0644 \u0627\u0644\u0643\u064a\u062a\u0627\u062a', 'All kits');
+
+    function acts() {
+      return '<div class="kc-actions">' +
+        '<a class="fc-act" data-wa href="#" rel="noopener" target="_blank" aria-label="' + esc(t('cta.whatsapp')) + '">' + ICON.wa + '</a>' +
+        '<a class="fc-act" data-tel href="#" aria-label="' + esc(t('cta.call')) + '">' + ICON.call + '</a>' +
+        '<a class="fc-act" data-fb href="#" rel="noopener" target="_blank" aria-label="' + esc(t('cta.facebook')) + '">' + ICON.fb + '</a>' +
+        '</div>';
+    }
+
+    /* كارت الكيت: الرسم وبس، واللوجو عليه. مفيش أرقام ولا ليجند على الكارت. */
+    function card(k) {
+      var qs = [];
+      if (k.id && k.id !== 'std' && k.id !== 'demo-2') qs.push('v=' + encodeURIComponent(k.id));
+      if (yq) qs.push('y=' + yq);
+      if (tq) qs.push('t=' + encodeURIComponent(tq));
+      if (tq === 'other' && tqTyped) qs.push('tn=' + encodeURIComponent(tqTyped));
+      var href = '#/kit/' + b.id + '/' + m.id + (qs.length ? '?' + qs.join('&') : '');
+      var my = modelYearsOf(m);
+      var yMax = (k.years && k.years.length) ? (k.years[1] == null ? 9999 : k.years[1]) : (my.length ? my[my.length - 1][1] : 0);
+      /* كارت الكيت بيوري رسم الموديل نفسه (الصفحة المركّبة لما تكون واصلة)،
+         وبعدها صورة الكابينة بتاعته. رسم عام مش بتاع العربية ممنوع هنا،
+         فالكارت اللي مالوش رسم بيقول حالته بدل ما يعرض رسم حد تاني. */
+      var pg = pageFor(b, m, k.row || null);
+      var photo = (pg && pg.png) ? '' : (k.interior || m.interior || '');
+      return '<article class="kit-card" data-kit="' + esc(k.id) + '" data-y="' + yMax + '">' +
+        '<a class="kc-img" href="' + href + '">' +
+        (pg && pg.png
+          ? pageMediaHTML(pg)
+          : (photo
+            ? '<img loading="lazy" decoding="async" src="' + esc(photo) + '" alt="' + esc(nameAr + ' ' + m.name) + '">' +
+              '<span class="ph-mark" aria-hidden="true"><img src="' + MARK_SRC + '" alt=""></span>'
+            : '<span class="kc-art is-ask">' + t('ask.cta') + '</span>')) +
+        '</a>' +
+        '<div class="kc-body">' +
+        '<a class="kc-ar" href="' + href + '">' + esc(nameAr) + '</a>' +
+        '<span class="kc-en" dir="ltr">' + esc(m.name) + '</span>' +
+        '<span class="kc-meta' + (kitHasYears(k) ? '' : ' is-ask') + '">' + kitMeta(k) + '</span>' +
+        acts() +
+        '</div></article>';
+    }
+
+    host.innerHTML =
+      '<div class="wrap page">' +
+      '<nav class="crumb"><a href="#/">' + t('crumb.home') + '</a><span>\u203a</span>' +
+      (t('crumb.brands') ? '<a href="#brands">' + t('crumb.brands') + '</a><span>\u203a</span>' : '') +
+      '<a href="#/brand/' + b.id + '">' + esc(brandName(b)) + '</a><span>\u203a</span>' +
+      '<span dir="ltr">' + esc(m.name) + '</span></nav>' +
+      '<section class="res-hero"><div class="rh-in">' +
+      '<div class="rh-txt">' +
+      '<h1 class="rh-name"><span class="rh-ar">' + esc(nameAr) + '</span>' +
+      '<span class="rh-en" dir="ltr">' + esc(m.name) + '</span></h1>' +
+      '<p class="rh-sub">' + bannerSub + '</p>' +
+      '</div>' +
+      ((kits[0] && kits[0].interior) || m.interior
+        ? '<div class="rh-photo"><img src="' + esc((kits[0] && kits[0].interior) || m.interior) + '" alt="' + esc(nameAr + ' ' + m.name) + '"></div>'
+        : '<div class="rh-photo is-mark"><img src="assets/img/mark-192.png" alt="InShield" width="96" height="96"></div>') +
+      '</div></section>' +
+      '<div class="res-bar">' +
+      '<button class="rb-btn" type="button" id="resFilter" aria-expanded="false">' + bi('\u0641\u0644\u062a\u0631', 'Filter') + '</button>' +
+      '<span class="rb-count">' + bi(num(kits.length) + ' \u0643\u064a\u062a', kits.length + (kits.length === 1 ? ' kit' : ' kits')) + '</span>' +
+      '<button class="rb-btn" type="button" id="resSort">' + bi('\u062a\u0631\u062a\u064a\u0628', 'Sort') + '</button>' +
+      '</div>' +
+      '<div class="rb-menu" id="resFilterMenu" hidden></div>' +
+      (yearUnconfirmed ? '<p class="res-note">' + bi('\u0627\u0644\u0633\u0646\u0629 ' + num(yq) + ' \u0644\u0633\u0647 \u0645\u0634 \u0645\u0648\u062b\u0642\u0629 \u0639\u0646\u062f\u0646\u0627 \u0644\u0644\u0645\u0648\u062f\u064a\u0644 \u062f\u0647 \u2014 \u0628\u0646\u0623\u0643\u062f\u0647\u0627 \u0645\u0639\u0627\u0643 \u0639\u0644\u0649 \u0648\u0627\u062a\u0633\u0627\u0628 \u0642\u0628\u0644 \u0627\u0644\u062a\u0631\u0643\u064a\u0628.', 'Model year ' + yq + ' is not documented for this model yet \u2014 we confirm it with you on WhatsApp before fitting.') + '</p>' : '') +
+      (kits.length
+        ? '<div class="kit-grid" id="kitGrid">' + kits.map(card).join('') + '</div>'
+        : '<div class="res-empty">' + bi('', 'That choice is not in the showcase. Try leaving the year or the trim open, or send us your car and we make it to order.') +
+          '<a class="btn btn-wa" data-wa href="#" rel="noopener" target="_blank">' + bi('\u0643\u0644\u0645\u0646\u0627 \u0639\u0644\u0649 \u0648\u0627\u062a\u0633\u0627\u0628', 'Message us on WhatsApp') + '</a></div>') +
+      '</div>';
+
+    var grid = document.getElementById('kitGrid');
+    var fBtn = document.getElementById('resFilter');
+    var fMenu = document.getElementById('resFilterMenu');
+    if (fBtn && fMenu && grid) {
+      var opts = [{ id: '', ar: '\u0643\u0644 \u0627\u0644\u0641\u0626\u0627\u062a', en: 'All trims' }];
+      if (allKits.length > 1) allKits.forEach(function (k) { var tr = kitTrim(k); opts.push({ id: k.id, ar: tr.ar, en: tr.en }); });
+      fMenu.innerHTML = opts.map(function (o, i) {
+        return '<button class="rb-opt' + (i === 0 ? ' is-on' : '') + '" type="button" data-only="' + esc(o.id) + '">' + bi(o.ar, o.en) + '</button>';
+      }).join('');
+      fBtn.addEventListener('click', function () {
+        var open = fMenu.hidden;
+        fMenu.hidden = !open;
+        fBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      fMenu.addEventListener('click', function (e) {
+        var btn = e.target.closest ? e.target.closest('.rb-opt') : null;
+        if (!btn) return;
+        [].forEach.call(fMenu.querySelectorAll('.rb-opt'), function (x) { x.classList.remove('is-on'); });
+        btn.classList.add('is-on');
+        var only = btn.getAttribute('data-only');
+        [].forEach.call(grid.querySelectorAll('.kit-card'), function (c) {
+          c.hidden = !!(only && c.getAttribute('data-kit') !== only);
+        });
+        fMenu.hidden = true;
+        fBtn.setAttribute('aria-expanded', 'false');
+      });
+    }
+    var sBtn = document.getElementById('resSort');
+    if (sBtn && grid) {
+      var asc = false;
+      sBtn.addEventListener('click', function () {
+        asc = !asc;
+        var cards = [].slice.call(grid.querySelectorAll('.kit-card'));
+        cards.sort(function (x, y) {
+          var a = Number(x.getAttribute('data-y')) || 0, c = Number(y.getAttribute('data-y')) || 0;
+          return asc ? a - c : c - a;
+        });
+        cards.forEach(function (c) { grid.appendChild(c); });
+        sBtn.classList.toggle('is-asc', asc);
+        sBtn.innerHTML = bi(asc ? '\u0627\u0644\u0623\u0642\u062f\u0645 \u0623\u0648\u0644' : '\u0627\u0644\u0623\u062d\u062f\u062b \u0623\u0648\u0644', asc ? 'Oldest first' : 'Newest first');
+      });
+    }
+    bindContactLinks(host);
+  }
+
+  /* ================= صفحة الكيت =================
+     صفحة واحدة لكيت واحد: الرسم الكبير بأرقامه، قايمة القطع بتيكات كلها
+     متعلمة، وعدد القطع المختارة بيتحدث مع كل تيك. مفيش سعر ولا سلة:
+     مكانهم التلاتة أزرار التواصل، والواتساب بيتبني من الاختيار لحظة الضغط. */
+  /* صف من المتجر لسه من غير صفحة مركّبة: صفحة صادقة، مش فراغ.
+     الاسم والسنين والطرق اللي بيتكلم بيها، ومكان الرسم بيقول حقيقته بالظبط. */
+  /* جسم القطع: صورة من فيلمه، والقطع التلاتة عليها بأرقامها وكلماته تحتها */
+  function kpStageHTML() {
+    /* الصورة بديل مؤقت: مفيش دبابيس على عربية مش بتاعت الموديل.
+       أسماء القطع بكلماته تحت الصورة، والدبابيس بتيجي مع الرسم الحقيقي. */
+    var PIECES = [
+      ['\u0634\u0627\u0634\u0627\u062a', 'Screens'],
+      ['\u0639\u062f\u0627\u062f\u0627\u062a', 'Gauges'],
+      ['\u0628\u064a\u0627\u0646\u0648 \u0628\u0644\u0627\u0643', 'Piano black']
+    ];
+    return '<div class="kp-stage">' +
+      '<img class="kp-stage-img" src="assets/img/hero/car-1.jpg" alt="" width="1080" height="1920">' +
+      '</div>';
+  }
+
+  /* تفصيل الكيت: القطع التلاتة كشريط كامل العرض تحت الصورة */
+  function kpBreakHTML() {
+    return '<div class="kp-break">' +
+      '<p class="kp-break-h">' + bi('\u062a\u0641\u0635\u064a\u0644 \u0627\u0644\u0643\u064a\u062a', 'What the kit covers') + '</p>' +
+      '<div class="kp-break-grid">' +
+      PIECES_ALL.map(function (p3) {
+        return '<a class="kp-piece" href="#/search?c=' + p3.id + '">' +
+          '<span class="kp-piece-art" aria-hidden="true">' + pieceArt(p3) + '</span>' +
+          '<span class="kp-piece-n">' + esc(pieceName(p3)) + '</span>' +
+          (LANG === 'en' ? '' : '<span class="kp-piece-l" dir="ltr">' + esc(p3.en) + '</span>') +
+          '</a>';
+      }).join('') +
+      '</div></div>';
+  }
+
+  /* نص الواتساب: اسم الكيت زي ما هو في الشيت، من غير أي زيادة */
+  function kitWaText(b, m) {
+    var yrs = yearsLabel(m);
+    if (LANG === 'en') return 'Hello, I would like the interior protection kit\n' + b.name + ' ' + m.name + (yrs ? ' \u00b7 ' + yrs : '');
+    return '\u0627\u0644\u0633\u0644\u0627\u0645 \u0639\u0644\u064a\u0643\u0645\u060c \u0639\u0627\u064a\u0632 \u0643\u064a\u062a \u062d\u0645\u0627\u064a\u0629 \u062f\u0627\u062e\u0644\u064a\u0629\n' +
+      (b.ar + ' ' + m.name).replace(/\s+/g, ' ').trim() + (yrs ? ' \u00b7 ' + yrs : '');
+  }
+
+  /* القطع اللي في الكيت ده بالتحديد، من تفصيل الشيت بتاعه.
+     الكيت اللي مالوش تفصيل مسجل بيتعرض كالحاجة الواحدة اللي هو عليها -
+     مفيش قطع بتتألف ومفيش اسم بيتخترع. */
+  /* القطع بتتقرا من سجل الكيت بتاع الموديل نفسه، مش من قايمة مكتوبة بإيد:
+     الأول من القطع المسجلة على صفوف الكيت (draw/conf)، وبعدها من تفصيل الشيت
+     اللي اترجم لصفوف الكيت. الكيت اللي مالوش أي حاجة مسجلة = مفيش قايمة. */
+  function kitPieceItems(m) {
+    if (!m) return null;
+    /* الأول: القطع المسجلة على صف الكيت (من ليجند الحزمة)، وبرقمها على الرسم */
+    var own = [];
+    (m.kitRows || []).forEach(function (r) {
+      (r.pieces || []).forEach(function (p2) {
+        var ar = (p2.ar || '').trim(), en = (p2.en || '').trim();
+        if (ar || en) own.push({ n: p2.n || '', ar: ar, en: en });
+      });
+    });
+    if (own.length) return own;
+    var ids = [];
+    (m.kitRows || []).forEach(function (r) {
+      (r.draw || []).concat(r.conf || []).forEach(function (id) { if (ids.indexOf(id) === -1) ids.push(id); });
+    });
+    if (ids.length) {
+      var all = (window.INSHIELD_DIAGRAM && window.INSHIELD_DIAGRAM.slots) || [];
+      var out = [];
+      ids.forEach(function (id) {
+        all.forEach(function (sl) { if (sl.id === id) out.push({ ar: sl.ar, en: sl.en }); });
+      });
+      if (out.length) return out;
+    }
+    var items = LEGENDS[m.handle] || null;
+    if (!items || !items.length) return null;
+    return items.filter(function (it) { return (it.ar || it.en || '').trim(); });
+  }
+
+  /* شبكة القطع: خلية لكل قطعة، ورقمها زي ما هو مرسوم على الرسم فوقها */
+  function kpPickHTML(m) {
+    var items = kitPieceItems(m);
+    if (!items || !items.length) return '';
+    return '<div class="kp-pick" id="kpPick">' +
+      '<div class="kp-pick-head">' +
+        '<button type="button" class="kp-all" id="kpAll" aria-pressed="false">' + bi('\u0627\u062e\u062a\u0627\u0631 \u0627\u0644\u0643\u0644', 'Select all') + '</button>' +
+      '</div>' +
+      '<div class="kp-pick-list" role="group" aria-label="' + esc(bi('\u0642\u0637\u0639 \u0627\u0644\u0643\u064a\u062a', 'Kit pieces')) + '">' +
+      items.map(function (it) {
+        var ar = (it.ar || '').trim(), en = (it.en || '').trim();
+        return '<button type="button" class="kp-chip kp-cell" data-piece="' + esc((ar || en).replace(/\s+/g, ' ')) + '" aria-pressed="false">' +
+          '<span class="kp-cell-n" dir="ltr">' + esc(it.n || '') + '</span>' +
+          '<span class="kp-chip-ar">' + esc(ar || en) + '</span>' +
+          (ar && en ? '<span class="kp-chip-en" dir="ltr">' + esc(en) + '</span>' : '') +
+          '</button>';
+      }).join('') +
+      '</div></div>';
+  }
+
+  /* الدواير بتاعت التواصل في آخر صفحة الكيت: الواتساب بيطلع بالكيت
+     وبالقطع اللي العميل داس عليها، ولو مفيش حاجة متعلمة بيطلع بالكيت بس. */
+  /* اختيار القطع: العميل بيدوس على القطعة، والشريط تحت بيقول اختار كام
+     وبيبعت الاختيار على واتساب. مفيش أي حفظ: اللي بيعمل ريفريش بيبدأ من
+     الأول، والرسالة نفسها هي اللي بتوصل، مش سيرفر. */
+  function bindKitPick(host, b, m, baseText) {
+    var box = host.querySelector('#kpPick');
+    var wa = host.querySelector('.ki-contacts .ki-act.is-wa');
+    var allBtn = host.querySelector('#kpAll');
+    var bar = document.getElementById('kpBar');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'kpBar';
+      bar.className = 'kp-bar';
+      bar.hidden = true;
+      bar.innerHTML = '<span class="kp-bar-n" id="kpBarN"></span>' +
+        '<a class="kp-bar-go" id="kpBarGo" href="#" rel="noopener" target="_blank">' +
+        bi('\u0627\u0628\u0639\u062a \u0627\u062e\u062a\u064a\u0627\u0631\u0643 \u0639\u0644\u0649 \u0648\u0627\u062a\u0633\u0627\u0628', 'Send your selection on WhatsApp') + '</a>';
+      document.body.appendChild(bar);
+    }
+    var barN = document.getElementById('kpBarN');
+    var barGo = document.getElementById('kpBarGo');
+
+    function pickedChips() {
+      if (!box) return [];
+      return [].slice.call(box.querySelectorAll('.kp-chip.is-on'));
+    }
+    /* رقم القطعة واسمها العربي، سطر لكل قطعة */
+    function pieceLines() {
+      return pickedChips().map(function (c) {
+        var n = (c.querySelector('.kp-cell-n') || {}).textContent || '';
+        var ar = (c.querySelector('.kp-chip-ar') || {}).textContent || '';
+        n = n.replace(/\s+/g, ' ').trim(); ar = ar.replace(/\s+/g, ' ').trim();
+        return (n ? n + ' - ' : '') + ar;
+      }).filter(Boolean);
+    }
+    function countLabel(n) {
+      if (LANG === 'en') return n === 1 ? '1 piece selected' : n + ' pieces selected';
+      if (n === 1) return '\u0642\u0637\u0639\u0629 \u0648\u0627\u062d\u062f\u0629 \u0645\u062e\u062a\u0627\u0631\u0629';
+      if (n === 2) return '\u0642\u0637\u0639\u062a\u064a\u0646 \u0645\u062e\u062a\u0627\u0631\u062a\u064a\u0646';
+      return n + ' \u0642\u0637\u0639 \u0645\u062e\u062a\u0627\u0631\u0629';
+    }
+    function paint() {
+      var lines = pieceLines();
+      var msg = baseText;
+      if (lines.length) msg += '\n\n' + lines.join('\n') + '\n\n' + location.href;
+      if (wa) { wa.setAttribute('data-wa-text', msg); wa.setAttribute('href', waHref(msg)); }
+      if (bar) {
+        bar.hidden = !lines.length;
+        if (barN) barN.textContent = countLabel(lines.length);
+        if (barGo) barGo.setAttribute('href', waHref(msg));
+      }
+      if (allBtn) {
+        var chips = box ? box.querySelectorAll('.kp-chip') : [];
+        var allOn = !!chips.length && lines.length === chips.length;
+        allBtn.classList.toggle('is-on', allOn);
+        allBtn.setAttribute('aria-pressed', allOn ? 'true' : 'false');
+      }
+    }
+    if (box) {
+      box.addEventListener('click', function (e) {
+        var c = e.target.closest ? e.target.closest('.kp-chip') : null;
+        if (!c) return;
+        var on = c.classList.toggle('is-on');
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+        paint();
+      });
+    }
+    if (allBtn) {
+      allBtn.addEventListener('click', function () {
+        var chips = [].slice.call(box ? box.querySelectorAll('.kp-chip') : []);
+        var turnOn = chips.some(function (c) { return !c.classList.contains('is-on'); });
+        chips.forEach(function (c) {
+          c.classList.toggle('is-on', turnOn);
+          c.setAttribute('aria-pressed', turnOn ? 'true' : 'false');
+        });
+        paint();
+      });
+    }
+    paint();
+  }
+
+  /* صورة الصفحة: ملف كامل، أو خلية من شبكة مضغوطة. الاتنين بيسقطوا بأدب. */
+  /* الكارت بيعرض الرسم نفسه مش الصفحة كلها: عنوان الصفحة تحت الصورة أصلاً،
+     واللِيجند مش مقروء في مربع صغير. ab = حدود الرسم جوه الصفحة. */
+  function spriteFrame(pg) {
+    var sp = pg.sprite, e = pg.entry || {}, ab = e.ab;
+    if (!sp || !ab) return null;
+    var C = e.cell || 340;
+    var SW = sp.cols * C, SH = sp.rows * C;
+    var bw = ab[2] * C, bh = ab[3] * C;
+    if (!(bw > 0 && bh > 0) || SW <= bw || SH <= bh) return null;
+    return {
+      sx: sp.cx * C + ab[0] * C,
+      sy: sp.cy * C + ab[1] * C,
+      bw: bw, bh: bh, sw: SW, sh: SH
+    };
+  }
+
+  /* الكادر بيتقاس بعد ما الكارت يترسم: مقاسه معروف ساعتها، فالرسم بيتحط
+     جوّاه كامل بحواف متساوية من غير ما يتقص. */
+  function frameArt(el) {
+    var sw = +el.getAttribute('data-sw'), sh = +el.getAttribute('data-sh');
+    var sx = +el.getAttribute('data-sx'), sy = +el.getAttribute('data-sy');
+    var bw = +el.getAttribute('data-bw'), bh = +el.getAttribute('data-bh');
+    var box = el.parentNode;
+    var Ew = box.clientWidth, Eh = box.clientHeight;
+    if (!(sw && sh && bw && bh && Ew && Eh)) return;
+    var s = Math.min(Ew / bw, Eh / bh);
+    /* الكادر بيبقى بنفس نسبة الرسم بالظبط، فاللي بيتشاف هو الرسم بس:
+       لا شريط عنوان فوقه ولا صفوف لِيجند تحته. */
+    el.style.width = (bw * s).toFixed(1) + 'px';
+    el.style.height = (bh * s).toFixed(1) + 'px';
+    el.style.backgroundSize = (sw * s).toFixed(2) + 'px ' + (sh * s).toFixed(2) + 'px';
+    el.style.backgroundPosition = (-sx * s).toFixed(2) + 'px ' + (-sy * s).toFixed(2) + 'px';
+  }
+  function frameArtAll(root) {
+    [].slice.call((root || document).querySelectorAll('.km-page.is-art')).forEach(frameArt);
+  }
+
+  function pageMediaHTML(pg, extra, frame) {
+    if (!pg) return '';
+    var cls = 'km-page' + (extra ? ' ' + extra : '');
+    var dead = "this.style.display='none';var p=this.parentNode;if(p)p.classList.add('is-nofig')";
+    if (pg.sprite) {
+      var sp = pg.sprite;
+      var fr = frame ? spriteFrame(pg) : null;
+      if (fr) {
+        return '<div class="' + cls + ' is-sprite is-art" role="img" data-sw="' + fr.sw + '" data-sh="' + fr.sh +
+          '" data-sx="' + fr.sx.toFixed(2) + '" data-sy="' + fr.sy.toFixed(2) +
+          '" data-bw="' + fr.bw.toFixed(2) + '" data-bh="' + fr.bh.toFixed(2) +
+          '" style="background-image:url(' + esc(pg.png) + ');background-repeat:no-repeat" ' +
+          'onerror="' + dead + '"></div>';
+      }
+      var bx = sp.cols > 1 ? (sp.cx / (sp.cols - 1)) * 100 : 0;
+      var by = sp.rows > 1 ? (sp.cy / (sp.rows - 1)) * 100 : 0;
+      return '<div class="' + cls + ' is-sprite" role="img" style="background-image:url(' + esc(pg.png) + ');' +
+        'background-size:' + (sp.cols * 100) + '% ' + (sp.rows * 100) + '%;' +
+        'background-position:' + bx.toFixed(4) + '% ' + by.toFixed(4) + '%" ' +
+        'onerror="' + dead + '"></div>';
+    }
+    return '<img class="' + cls + '" src="' + esc(pg.png) + '" alt="" onerror="' + dead + '">';
+  }
+
+  function kitNoSheetHTML(b, m) {
+    var yrs = yearsLabel(m);
+    var nameAr = (b.ar + ' ' + m.name).replace(/\s+/g, ' ').trim();
+    var hasSheet = m.status !== 'no_diagram';
+    /* الصفحة بتقول اللي عندنا: اسم العربية، فئاتها، وحاجة واحدة يعملها العميل.
+       غياب الرسم سطر تحتها، مش عنوان فوقها. */
+    var note = hasSheet
+      ? ''
+      : bi('\u0627\u0644\u0645\u0648\u0631\u062f \u0645\u0634 \u0646\u0627\u0634\u0631 \u0631\u0633\u0645 \u0643\u064a\u062a \u0644\u0644\u0645\u0648\u062f\u064a\u0644 \u062f\u0647\u060c \u0648\u0628\u0646\u0623\u0643\u062f\u0644\u0643 \u0627\u0644\u0642\u0637\u0639 \u0639\u0644\u0649 \u0648\u0627\u062a\u0633\u0627\u0628.',
+          'The supplier publishes no kit sheet for this model. We confirm every piece with you on WhatsApp.');
+    var trimUniq = [];
+    (m.trims || []).forEach(function (t2) { var v = (t2 || '').trim(); if (v && trimUniq.indexOf(v) === -1) trimUniq.push(v); });
+    var trimList = trimUniq.length ? esc(trimUniq.join(' \u00b7 ')) : '';
+    var waText = kitWaText(b, m);
+    var pg = pageFor(b, m, null);
+    return '<div class="wrap page kit-empty kit-solo">' +
+      '<nav class="crumb"><a href="#/">' + t('crumb.home') + '</a><span>\u203a</span>' +
+      (t('crumb.brands') ? '<a href="#brands">' + t('crumb.brands') + '</a><span>\u203a</span>' : '') +
+      '<a href="#/brand/' + b.id + '">' + esc(brandName(b)) + '</a><span>\u203a</span>' +
+      '<span dir="ltr">' + esc(m.name) + '</span></nav>' +
+      '<div class="kit-head">' +
+      '<h1 class="ki-name">' + (LANG === 'en'
+        ? '<span class="ki-en" dir="ltr">' + esc(latLine(b, m)) + '</span>'
+        : '<span class="ki-ar">' + esc(arLine(b, m)) + '</span>' +
+          '<span class="ki-lat" dir="ltr">' + esc(latLine(b, m)) + '</span>') + '</h1>' +
+      (note ? '<p class="ki-note">' + note + '</p>' : '') +
+      '<p class="ki-meta">' + (yrs ? '<span dir="ltr">' + esc(yrs) + '</span>'
+        : bi('\u0627\u0644\u0633\u0646\u0629: \u0645\u0634 \u0645\u0648\u062b\u0642\u0629', 'Year: not documented')) + '</p>' +
+      (trimList ? '<p class="ki-meta">' + bi('\u0627\u0644\u0641\u0626\u0627\u062a:\u00a0', 'Trims:\u00a0') +
+        '<span dir="ltr">' + trimList + '</span></p>' : '') +
+      '</div>' +
+      '<div class="ki-stage">' + (pg ? pageMediaHTML(pg) : kpStageHTML()) + '</div>' +
+      kpPickHTML(m) +
+      '<div class="ki-contacts">' +
+      '<a class="ki-act is-wa" data-wa data-wa-text="' + esc(waText) + '" href="#" rel="noopener" target="_blank" aria-label="WhatsApp">' + ICON.wa + '</a>' +
+      '<a class="ki-act is-tel" data-tel href="#" aria-label="' + esc(t('cta.call')) + '">' + ICON.call + '</a>' +
+      '<a class="ki-act is-fb" data-fb href="#" rel="noopener" target="_blank" aria-label="' + esc(t('cta.facebook')) + '">' + ICON.fb + '</a>' +
+      '</div>' +
+      '</div>';
+  }
+
+  function renderModel(brandId, modelId) {
+    var b = brandById[brandId];
+    var host = document.getElementById('view-app');
+    var m = b && b.models.filter(function (x) { return x.id === modelId; })[0];
+    if (!b || !m) { location.replace('#/models'); return; }
+
+    var kits = orderableKits(m);
+    /* مفيش كيت مسجل للفئة دي = مفيش صفحة كيت. الصفحة بترجع لباب «اسألنا». */
+    if (!kits.length) { host.innerHTML = askPage(b, m); bindContactLinks(host); return; }
+    /* الكيت ليه صفحة مركّبة بس لسه ما وصلتش: صفحة صادقة من غير رسم. */
+    if (!pageFor(b, m, null)) { host.innerHTML = kitNoSheetHTML(b, m); bindContactLinks(host);
+      bindKitPick(host, b, m, kitWaText(b, m)); return; }
+    var vId = urlState.v || '';
+    var kit = kits.filter(function (k) { return k.id === vId; })[0] || kits[0];
+
+    /* الفئات: لو الموديل قطعته بتختلف من فئة لفئة، القايمة والرسم بيمشوا
+       ورا الفئة اللي الزائر اختارها. من غير اختيار، بيشوف أوسع شكل للموديل. */
+    var kitRows = (m.kitRows && m.kitRows.length > 1) ? m.kitRows : null;
+    var eligIds = eligibleSlotIds();
+    var rowPick = null;
+    if (kitRows) {
+      var wantT = (urlState.t || '').trim();
+      if (wantT) rowPick = kitRows.filter(function (r) { return r.v === wantT; })[0] || null;
+    }
+    var varyIds = [];
+    if (kitRows) {
+      kitRows.forEach(function (r) {
+        r.draw.forEach(function (id) { if (varyIds.indexOf(id) === -1) varyIds.push(id); });
+      });
+    }
+    function trimHref(label) {
+      var qs = [];
+      if (kit.id && kit.id !== 'std' && kit.id !== 'demo-2') qs.push('v=' + encodeURIComponent(kit.id));
+      qs.push('t=' + encodeURIComponent(label));
+      return '#/kit/' + b.id + '/' + m.id + '?' + qs.join('&');
+    }
+    var slots = rowPick
+      ? rowPick.draw.filter(function (id) { return eligIds.indexOf(id) !== -1; })
+      : variantSlots(m, (kit.id === 'std') ? null : kit);
+    var page = pageFor(b, m, rowPick);
+    var all = diagSlots();
+    var number = {};
+    all.forEach(function (sl, i) { number[sl.id] = i + 1; });
+
+    var yearsText = (kit.years && kit.years.length) ? rangesBi([kit.years])
+      : (modelYearsOf(m).length ? rangesBi(modelYearsOf(m)) : null);
+    var trimAr = (rowPick && rowPick.v) ? rowPick.v
+      : ((m.trims && m.trims.length) ? m.trims.join('\u060c ') : '\u0643\u0644 \u0627\u0644\u0641\u0626\u0627\u062a');
+    var trimEn = (rowPick && rowPick.v) ? rowPick.v
+      : ((m.trims && m.trims.length) ? m.trims.join(' \u00b7 ') : 'All trims');
+    /* الفئات لاتينية ومفصولة بفاصلة عربية (محايدة)، فالترتيب كان بيتقلب والسنين
+       بتقع في نص القائمة. bdi بيخليها كتلة واحدة شمال-يمين، والسنين تفضل بعدها. */
+    /* كل فئة في صندوق منع الكسر، عشان الفئة ما تتقسمش على سطرين والسنين ما تدخلش وسطها. */
+    var trimSpansAr = (m.trims && m.trims.length && !(rowPick && rowPick.v))
+      ? m.trims.map(function (t2) { return '<span class="trm">' + esc(t2) + '</span>'; }).join('\u060c ')
+      : esc(trimAr);
+    var trimSpansEn = (m.trims && m.trims.length && !(rowPick && rowPick.v))
+      ? m.trims.map(function (t2) { return '<span class="trm">' + esc(t2) + '</span>'; }).join(' \u00b7 ')
+      : esc(trimEn);
+    var nameAr = (b.ar + ' ' + m.name).replace(/\s+/g, ' ').trim();
+    var fullSet = groupById['full-set'] || { ar: '\u0627\u0644\u0637\u0642\u0645 \u0627\u0644\u0643\u0627\u0645\u0644', en: 'Full set' };
+    var photo = kit.interior || m.interior || '';
+    var yearAr = yearsText ? yearsText.ar : '\u0627\u0644\u0633\u0646\u0629: \u0645\u0634 \u0645\u0648\u062b\u0642\u0629';
+    var yearEn = yearsText ? yearsText.en : 'Year: not documented';
+
+    function slotName(id, lang) {
+      for (var i = 0; i < all.length; i++) if (all[i].id === id) return all[i][lang] || all[i].ar;
+      return '';
+    }
+
+    var hasUnc = false, hasVary = false;
+    var sheetRows = (page && page.items) ? page.items.map(function (it) {
+      var nums = (it.nums && it.nums.length) ? it.nums.join('') : '';
+      return '<li class="kp-row"><span class="kp-num" dir="ltr">' + esc(nums) + '</span>' +
+        '<span class="kp-names"><span class="kp-ar">' + esc(it.ar || it.en || '') + '</span>' +
+        (it.ar && it.en ? '<span class="kp-en" dir="ltr">' + esc(it.en) + '</span>' : '') +
+        '</span>' +
+        '<input class="kp-check" type="checkbox" checked data-slot="' + esc(nums) + '" aria-label="' +
+        esc(it.ar || it.en || '') + '"></li>';
+    }).join('') : null;
+    var rows = slots.map(function (id) {
+      var unc = slotState(m, id) === 'unconfirmed';
+      var varies = kitRows && varyIds.indexOf(id) !== -1 && !kitRows.every(function (r) {
+        return r.draw.indexOf(id) !== -1;
+      });
+      if (unc) hasUnc = true;
+      if (varies) hasVary = true;
+      return '<li class="kp-row"><span class="kp-num" dir="ltr">' + number[id] + '</span>' +
+        '<span class="kp-names"><span class="kp-ar">' + esc(slotName(id, 'ar')) +
+        (unc ? '<span class="kp-dot" title="' + esc(t('piece.unc')) + '" aria-label="' + esc(t('piece.unc')) + '"></span>' : '') +
+        (varies ? '<span class="kp-dot is-trim" title="' + esc(t('piece.trim')) + '" aria-label="' + esc(t('piece.trim')) + '"></span>' : '') +
+        '</span>' +
+        '<span class="kp-en" dir="ltr">' + esc(slotName(id, 'en')) + '</span></span>' +
+        '<input class="kp-check" type="checkbox" checked data-slot="' + esc(id) + '" aria-label="' + esc(slotName(id, 'ar')) + '"></li>';
+    }).join('');
+
+    /* فئة بتحمل drawingOff: الرسم بتاع الموديل مش بتاعها، فبيتشال ويقعد مكانه
+       سطر بيقول السبب. القطع والطلب بيفضلوا زي ما هما. */
+    /* ليجند الصفحة المركّبة هو اللي بيتعرض: النقاط بتاعة خريطة المواضع مالهاش لازمة هنا */
+    if (sheetRows) { rows = sheetRows; hasUnc = false; hasVary = false; }
+    /* صفحة مركّبة من غير سجل قطع: الرسم نفسه شايل ليجنده المطبوع، فقايمة
+       من خريطة المواضع هتطلع أسماء وأرقام مش اللي على الرسم. مفيش قايمة
+       أحسن من قايمة غلط. */
+    var noPieceRecord = !!(page && page.png && !(page.items && page.items.length));
+    var drawOff = (rowPick && rowPick.drawingOff) ? rowPick.drawingOff : '';
+    var art = drawOff
+      ? '<div class="kp-nodraw"><p>' + bi(
+          '\u0627\u0644\u0631\u0633\u0645 \u062f\u0647 \u0645\u0634 \u0628\u062a\u0627\u0639 \u0627\u0644\u0641\u0626\u0629 \u062f\u064a\u060c \u0641\u0645\u0634 \u0628\u0646\u0639\u0631\u0636\u0647. \u0627\u0644\u0642\u0637\u0639 \u0627\u0644\u0644\u064a \u062a\u062d\u062a \u0647\u064a \u0627\u0644\u0644\u064a \u0628\u0646\u0623\u0643\u062f\u0647\u0627 \u0645\u0639\u0627\u0643.',
+          'This drawing is not this trim\u2019s, so we do not show it. The pieces below are the ones we confirm with you.') + '</p></div>'
+      : (window.INSHIELD_DIAGRAM || { render: function () { return ''; } })
+        .render(m || {}, { lang: 'ar', active: slots, badges: true, big: true, mark: true });
+
+    if (page && page.png) art = pageMediaHTML(page);
+    var stagePins = false;
+    if (!(page && page.png)) {
+      var PIN = function (n, x, y) {
+        return '<span class="kp-pin" style="--x:' + x + '%;--y:' + y + '%">' + n + '</span>';
+      };
+      var PIECES = [
+        ['\u0634\u0627\u0634\u0627\u062a', 'Screens'],
+        ['\u0639\u062f\u0627\u062f\u0627\u062a', 'Gauges'],
+        ['\u0628\u064a\u0627\u0646\u0648 \u0628\u0644\u0627\u0643', 'Piano black']
+      ];
+      art = '<div class="kp-stage">' +
+        '<img class="kp-stage-img" src="assets/img/hero/car-1.jpg" alt="" width="1080" height="1920">' +
+        PIN(1, 68, 28) + PIN(2, 35, 25) + PIN(3, 55, 50) +
+        '</div>' +
+        '<ol class="kp-legend3">' +
+        PIECES.map(function (p2, k) {
+          return '<li><span class="kpn">' + (k + 1) + '</span>' + bi(p2[0], p2[1]) + '</li>';
+        }).join('') +
+        '</ol>';
+      stagePins = true;
+    }
+    /* صفحة مركّبة من غير سجل قطع: الرسم شايل ليجنده المطبوع، وقايمة من
+       خريطة المواضع هتطلع أسماء وأرقام مش اللي على الرسم. مفيش قايمة أحسن. */
+    var piecesBlock = noPieceRecord ? '' :
+      '<ul class="kp-list" id="kpList">' + rows + '</ul>' +
+      ((hasUnc || hasVary) ? '<p class="kp-legend">' +
+        (hasUnc ? '<span><i class="kp-dot"></i>' + bi('', 'confirmed with you on WhatsApp') + '</span>' : '') +
+        (hasVary ? '<span><i class="kp-dot is-trim"></i>' + bi('حسب الفئة', 'depends on the trim') + '</span>' : '') +
+        '</p>' : '') +
+      '<p class="kp-count" id="kpCount"></p>' +
+      '<p class="kp-warn" id="kpWarn" hidden>' + bi('\u0627\u062e\u062a\u0627\u0631 \u0642\u0637\u0639\u0629 \u0648\u0627\u062d\u062f\u0629 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644.', 'Tick at least one piece.') + '</p>';
+
+    host.innerHTML =
+      '<div class="wrap page">' +
+      '<nav class="crumb"><a href="#/">' + t('crumb.home') + '</a><span>\u203a</span>' +
+      '<span>' + esc(b.ar + ' ' + m.name) + '</span><span>\u203a</span>' +
+      '<span>' + bi('\u0627\u0644\u0643\u064a\u062a', 'The kit') + '</span></nav>' +
+      (kitRows ? '<div class="kp-trims"><label class="kpt-lab" for="kpTrim">' + bi('\u0627\u0644\u0641\u0626\u0629', 'Trim') + '</label>' +
+        '<span class="kp-trim-pick"><select id="kpTrim">' +
+        '<option value="">' + '\u0643\u0644 \u0627\u0644\u0641\u0626\u0627\u062a \u00b7 All trims' + '</option>' +
+        kitRows.map(function (r) {
+          var on = rowPick && rowPick.v === r.v;
+          return '<option value="' + esc(r.v) + '"' + (on ? ' selected' : '') + '>' + esc(r.v) + '</option>';
+        }).join('') + '</select><span class="kpt-chev" aria-hidden="true">\u25be</span></span></div>' : '') +
+      '<div class="kit-layout">' +
+
+      '<div class="kit-media">' +
+      '<div class="km-main' + (drawOff ? ' is-nodraw' : '') + '" id="kmMain">' + art +
+      '</div>' +
+      ((page && page.png) ? '' : '<p class="km-note">' + (stagePins ? bi('\u0645\u0646 \u0641\u064a\u0644\u0645 \u0625\u0646 \u0634\u064a\u0644\u062f \u00b7 \u0627\u0644\u0631\u0633\u0645 \u0642\u064a\u062f \u0627\u0644\u062a\u062c\u0647\u064a\u0632', 'From the InShield film \u00b7 drawing in preparation') : bi('\u0627\u0644\u0631\u0633\u0645 \u0642\u064a\u062f \u0627\u0644\u062a\u062c\u0647\u064a\u0632', 'Drawing in preparation')) + '</p>') +
+      (photo ? '<div class="km-thumbs" id="kmThumbs">' +
+        '<button type="button" class="km-thumb" data-view="photo" aria-label="' + esc('\u0635\u0648\u0631\u0629 \u0627\u0644\u0627\u0646\u062a\u0631\u064a\u0648\u0631') + '">' +
+        '<img src="' + esc(photo) + '" alt=""></button>' +
+        (drawOff ? '' :
+          '<button type="button" class="km-thumb is-on" data-view="art" aria-label="' + esc('\u0631\u0633\u0645 \u0627\u0644\u0643\u064a\u062a') + '">' +
+          '<span class="km-thumb-art">' + art + '</span></button>') +
+        '</div>' : '') + '</div>' +
+
+      '<div class="kit-info">' +
+      '<h1 class="ki-name">' + (LANG === 'en'
+        ? '<span class="ki-en" dir="ltr">' + esc(latLine(b, m)) + '</span>'
+        : '<span class="ki-ar">' + esc(arLine(b, m)) + '</span>' +
+          '<span class="ki-lat" dir="ltr">' + esc(latLine(b, m)) + '</span>') + '</h1>' +
+      /* موديل في القايمة ومش قادرين نأكده: الباب هو واتساب جاهز باسمه، مش ليبل «اسألنا» */
+      (!modelYearsOf(m).length
+        ? '<div class="escape escape-kit"><span class="escape-t">' + bi(
+            '\u0627\u0644\u0633\u0646\u0629 \u062f\u064a \u0644\u0633\u0647 \u0645\u0634 \u0645\u0648\u062b\u0642\u0629 \u0639\u0646\u062f\u0646\u0627\u060c \u0648\u0627\u0628\u0639\u062a\u0644\u0646\u0627 \u0648\u0628\u0646\u0623\u0643\u062f\u0644\u0643 \u0627\u0644\u0643\u064a\u062a',
+            'This year is not documented yet. Send it to us and we will confirm the kit') +
+            '</span><a class="btn btn-wa btn-sm" href="' + esc(waHref(
+              '\u0627\u0644\u0633\u0644\u0627\u0645 \u0639\u0644\u064a\u0643\u0645\u060c \u0639\u0627\u064a\u0632 \u0623\u0623\u0643\u062f \u0643\u064a\u062a ' +
+              nameAr + ' ' + m.name + ' \u00b7 \u0627\u0644\u0633\u0646\u0629: ')) +
+            '" rel="noopener" target="_blank">' + bi('\u0627\u0628\u0639\u062a\u0647\u0627 \u0639\u0644\u0649 \u0648\u0627\u062a\u0633\u0627\u0628', 'Send it on WhatsApp') + '</a></div>'
+        : '') +
+      /* السنين أرقام: لازم تتحاط في سطر شمال-يمين، وإلا الشرطة بتقلب الترتيب */
+      '<p class="ki-meta">' +
+      (LANG === 'en'
+        ? esc((fullSet.en || 'Full set')) + ' \u00b7 <span dir="ltr">' + esc(yearEn) + ' \u00b7 ' + trimSpansEn + '</span>'
+        : (m.trims && m.trims.length
+            ? esc(fullSet.ar) + ' \u00b7 <span dir="ltr">' + esc(yearAr) + ' \u00b7 ' + trimSpansAr + '</span>'
+            : esc(fullSet.ar) + ' \u00b7 <span dir="ltr">' + esc(yearAr) + '</span> \u00b7 ' + esc(trimAr))) +
+      '</p>' +
+      piecesBlock +
+      '<div class="kp-tools">' +
+      '<button type="button" class="kp-tool' + (DELIVERY ? ' is-on' : '') + '" data-ship-toggle aria-pressed="' +
+        (DELIVERY ? 'true' : 'false') + '">' + bi('شحن', 'Shipping') + '</button>' +
+      '<a class="kp-tool kp-tool-custom" id="kiCustom" href="#" rel="noopener" target="_blank">' + bi('تفصيل كيت', 'Made to order') + '</a>' +
+      '</div>' +
+      (DELIVERY ? '<div class="kp-gov"><span class="kp-gov-lab">' + bi('المحافظة', 'Governorate') + '</span>' + govButtons() + '</div>' : '') +
+      '<div class="ki-contacts">' +
+      '<a class="ki-act is-wa" id="kiWa" href="#" rel="noopener" target="_blank" aria-label="' + esc(t('cta.whatsapp')) + '">' + ICON.wa + '</a>' +
+      '<a class="ki-act" id="kiTel" href="#" aria-label="' + esc(t('cta.call')) + '">' + ICON.call + '</a>' +
+      '<a class="ki-act" id="kiFb" href="#" rel="noopener" target="_blank" aria-label="' + esc(t('cta.facebook')) + '">' + ICON.fb + '</a>' +
+      '</div>' +
+      '</div></div></div>';
+
+    /* ---- عدد القطع المختارة + رسالة واتساب من الاختيار لحظة الضغط ---- */
+    var trimSel = document.getElementById('kpTrim');
+    if (trimSel) trimSel.addEventListener('change', function () {
+      location.hash = '#/kit/' + b.id + '/' + m.id + (this.value ? '?v=' + encodeURIComponent(this.value) : '');
+    });
+
+    var list = document.getElementById('kpList');
+    var countEl = document.getElementById('kpCount');
+    var warnEl = document.getElementById('kpWarn');
+    var waBtn = document.getElementById('kiWa');
+    var main = document.getElementById('kmMain');
+    var thumbs = document.getElementById('kmThumbs');
+
+    function picked() {
+      if (!list) return [];
+      return [].slice.call(list.querySelectorAll('.kp-check')).filter(function (c) { return c.checked; })
+        .map(function (c) { return c.getAttribute('data-slot'); });
+    }
+    function paintCount() {
+      if (!countEl || !warnEl || !waBtn) return;
+      var n = picked().length;
+      countEl.innerHTML = bi(n === 1 ? '\u0642\u0637\u0639\u0629 \u0648\u0627\u062d\u062f\u0629 \u0645\u062e\u062a\u0627\u0631\u0629'
+        : (n === 0 ? '\u0645\u0641\u064a\u0634 \u0642\u0637\u0639 \u0645\u062e\u062a\u0627\u0631\u0629' : String(n) + ' \u0642\u0637\u0639 \u0645\u062e\u062a\u0627\u0631\u0629'),
+        n === 1 ? '1 piece selected' : (n === 0 ? 'No pieces selected' : n + ' pieces selected'));
+      warnEl.hidden = n > 0;
+      waBtn.classList.toggle('is-off', n === 0);
+    }
+    /* رسالة واتساب: سطر لكل حقيقة، من غير عناوين ولا نقطتين ولا أقواس ولا إيموجي.
+       العميل هو اللي بيكتبها، وصاحب المحل بيقراها مرة واحدة. */
+    function buildMessage() {
+      var ids = picked();
+      var names = ids.map(function (id) { return slotName(id, 'ar'); });
+      var lines = [
+        'السلام عليكم، عايز كيت حماية داخلية',
+        nameAr + ' ' + m.name + ' · ' + trimAr + ' · ' + yearAr
+      ];
+      var pieces = num(ids.length) + ' ' + (ids.length === 1 ? 'قطعة' : 'قطع');
+      if (kitRows && kitRows.length > 1) pieces += ' · كيت فئة ' + trimAr;
+      lines.push(pieces);
+      if (names.length) lines.push(names.join('، '));
+      if (DELIVERY && ORDER_GOV) lines.push(ORDER_GOV.ar);
+      return lines.join('\n');
+    }
+    /* ---- الاختيار على الرسم نفسه ----
+       كل قطعة على الرسم هدف دوسة: دوسة بتولّعها، دوسة تانية بتطفيها.
+       الحركة أكتر من ٨ بكسل تبقى سكرول مش اختيار، عشان الصفحة تفضل بتتزحلق. */
+    var svgMain = null;
+    function boxOf(id) { return list.querySelector('.kp-check[data-slot="' + id + '"]'); }
+    function paintSel() {
+      if (!list) return;
+      [].forEach.call(list.querySelectorAll('.kp-row'), function (row) {
+        var c = row.querySelector('.kp-check');
+        row.classList.toggle('is-off', !c.checked);
+      });
+      if (svgMain) {
+        [].forEach.call(svgMain.querySelectorAll('.dg-slot[data-slot]'), function (g) {
+          var c = boxOf(g.getAttribute('data-slot'));
+          var on = c ? c.checked : true;
+          g.classList.toggle('is-on', on);
+          g.classList.toggle('is-off', !on);
+        });
+      }
+      paintCount();
+    }
+    function bindArt() {
+      svgMain = main ? main.querySelector('svg.dg') : null;
+      /* الصفحة المركّبة صورة مش SVG: العدّاد لازم يتلوّن برضه */
+      if (!svgMain) { paintSel(); return; }
+      var down = null;
+      svgMain.addEventListener('pointerdown', function (e) {
+        var g = e.target.closest ? e.target.closest('.dg-slot[data-slot]') : null;
+        down = g ? { g: g, x: e.clientX, y: e.clientY } : null;
+      });
+      svgMain.addEventListener('pointerup', function (e) {
+        if (!down) return;
+        var g = e.target.closest ? e.target.closest('.dg-slot[data-slot]') : null;
+        var moved = Math.abs(e.clientX - down.x) + Math.abs(e.clientY - down.y);
+        if (g && g === down.g && moved < 8) {
+          var c = boxOf(g.getAttribute('data-slot'));
+          if (c) { c.checked = !c.checked; paintSel(); }
+        }
+        down = null;
+      });
+      svgMain.addEventListener('pointercancel', function () { down = null; });
+      paintSel();
+    }
+    /* السطر كله هدف دوسة، مش المربع الصغير بس.
+       صفحة من غير سجل قطع مالهاش قايمة أصلاً، فمفيش حاجة نربط عليها. */
+    if (list) {
+      list.addEventListener('click', function (e) {
+        var row = e.target.closest ? e.target.closest('.kp-row') : null;
+        if (!row) return;
+        var c = row.querySelector('.kp-check');
+        if (!c || e.target === c) return;
+        c.checked = !c.checked;
+        paintSel();
+      });
+      list.addEventListener('change', paintSel);
+    }
+    bindArt();
+
+    var customBtn = document.getElementById('kiCustom');
+    if (customBtn) {
+      customBtn.addEventListener('click', function (e) {
+        var names = picked().map(function (id) { return slotName(id, 'ar'); });
+        var h = waHref(customMessage(nameAr + ' ' + m.name + ' · ' + trimAr + ' · ' + yearAr,
+          names.length ? names.join('، ') : 'الكيت كامل', 'fit'));
+        if (h) customBtn.setAttribute('href', h); else e.preventDefault();
+      });
+    }
+
+    waBtn.addEventListener('click', function (e) {
+      if (!picked().length) { e.preventDefault(); return; }
+      var href = waHref(buildMessage());
+      if (href) { waBtn.setAttribute('href', href); } else { e.preventDefault(); }
+    });
+
+    /* ---- تبديل الصورة الكبيرة بين الرسم وصورة الانتروور ---- */
+    if (thumbs && main) {
+      var artHTML = art;  /* العلامة بقت جوه الرسم نفسه، في الركن المحجوز */
+      thumbs.addEventListener('click', function (e) {
+        var btn = e.target.closest ? e.target.closest('.km-thumb') : null;
+        if (!btn) return;
+        [].forEach.call(thumbs.querySelectorAll('.km-thumb'), function (x) { x.classList.remove('is-on'); });
+        btn.classList.add('is-on');
+        if (btn.getAttribute('data-view') === 'photo') {
+          main.innerHTML = '<img src="' + esc(photo) + '" alt="' + esc(nameAr + ' ' + m.name) + '">';
+        } else {
+          main.innerHTML = artHTML;
+          bindArt();
+        }
+      });
+    }
+
+    bindContactLinks(host);
+  }
+
+  function renderModels(yearSel) {
+    var host = document.getElementById('view-app');
+    var years = [];
+    for (var yy = WINDOW[0]; yy <= WINDOW[1]; yy++) years.push(yy);
+
+    host.innerHTML =
+      '<div class="wrap page">' +
+      '<nav class="crumb"><a href="#/">' + t('crumb.home') + '</a><span>›</span>' +
+      (t('crumb.brands') ? '<a href="#brands">' + t('crumb.brands') + '</a><span>›</span>' : '') + '<span>' + t('models.h1') + '</span></nav>' +
+      '<header class="page-head"><h1>' + t('models.h1') + '</h1>' +
+      '<p class="sub">' + esc(CATALOGUE_STALE ? t('models.subStale') : t('models.sub', { n: modelsFlat.length })) + '</p></header>' +
+      '<div class="models-bar">' +
+      '<button class="rb-btn" type="button" id="mFilter" aria-expanded="false">' + bi('\u0641\u0644\u062a\u0631 \u0648\u062a\u0631\u062a\u064a\u0628', 'Filter & Sort') + '</button>' +
+      '<span class="rb-count" id="mCount"></span>' +
+      '<div class="view-toggle" role="group" aria-label="' + esc(t('models.view')) + '">' +
+      '<button class="vt-btn is-on" type="button" data-view="grid" aria-label="' + esc(t('models.viewGrid')) + '">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg></button>' +
+      '<button class="vt-btn" type="button" data-view="list" aria-label="' + esc(t('models.viewList')) + '">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v2H3zM3 11h18v2H3zM3 17h18v2H3z"/></svg></button>' +
+      '</div></div>' +
+      '<div class="models-controls">' +
+      '<div class="search-wrap"><svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12Zm0-2a8 8 0 1 0 4.9 14.3l4.4 4.4 1.4-1.4-4.4-4.4A8 8 0 0 0 10 2Z"/></svg>' +
+      '<input id="mSearch" type="search" autocomplete="off" placeholder="' + esc(t('search.ph')) + '" aria-label="' + esc(t('search.ph')) + '"></div>' +
+      '<div class="m-panel" id="mFilterPanel" hidden>' +
+      '<div class="m-row"><label class="m-lab" for="mBrand">' + t('models.brand') + '</label>' +
+      '<select id="mBrand" class="m-select"><option value="">' + t('models.allBrands') + '</option>' +
+      CAT.brands.slice().sort(function (x, y) { return x.ar.localeCompare(y.ar, 'ar'); }).map(function (b) {
+        return '<option value="' + b.id + '">' + esc(b.ar) + (b.ar === b.name ? '' : ' · ' + esc(b.name)) + '</option>';
+      }).join('') + '</select></div>' +
+      '<div class="m-row"><span class="m-lab">' + t('models.year') + '</span>' +
+      '<div class="chips" id="mYears">' +
+      '<button type="button" class="chip is-on" data-year="">' + t('models.allYears') + '</button>' +
+      years.slice().reverse().map(function (y) {
+        var n = modelsFlat.filter(function (r) { return coversYear(r.m, y); }).length;
+        return '<button type="button" class="chip" data-year="' + y + '">' + y +
+          (n && !CATALOGUE_STALE ? '<span class="chip-n">' + n + '</span>' : '') + '</button>';
+      }).join('') + '</div></div>' +
+      '<div class="m-row"><span class="m-lab">' + t('models.sort') + '</span>' +
+      '<div class="chips" id="mSort">' +
+      '<button type="button" class="chip is-on" data-sort="az">' + t('models.sortAz') + '</button>' +
+      '<button type="button" class="chip" data-sort="new">' + t('models.sortNew') + '</button>' +
+      '</div></div></div>' +
+      '<div class="escape" id="mEscapeBox"><span class="escape-t">' + (LANG === 'en'
+        ? 'Your car is not here? Send it to us and we will confirm the kit.'
+        : '\u0639\u0631\u0628\u064a\u062a\u0643 \u0645\u0634 \u0645\u0648\u062c\u0648\u062f\u0629\u061f \u0627\u0628\u0639\u062a\u0647\u0627\u0644\u0646\u0627 \u0648\u0628\u0646\u0623\u0643\u062f\u0644\u0643 \u0627\u0644\u0643\u064a\u062a.') +
+        '</span><a class="btn btn-wa btn-sm" id="mEscape" href="#" rel="noopener" target="_blank">' +
+        (LANG === 'en' ? 'Send it on WhatsApp' : '\u0627\u0628\u0639\u062a\u0647\u0627 \u0639\u0644\u0649 \u0648\u0627\u062a\u0633\u0627\u0628') + '</a></div>' +
+      '</div>' +
+      '<section class="block" id="mDocSec"><div class="m-head"><h2>' + t('models.doc') + '</h2></div>' +
+      '<p class="m-unc-note" id="mDocNote">' + t('models.docNote') + '</p>' +
+      '<div class="model-grid" id="mDocGrid"></div></section>' +
+      '<section class="block" id="mUncSec"><div class="m-head"><h2>' + t('models.unc') + '</h2></div>' +
+      '<p class="m-unc-note">' + t('models.uncNote') + '</p>' +
+      '<div class="model-grid" id="mUncGrid"></div>' +
+      '<div class="brand-more" id="mUncMore"></div></section>' +
+      '<div class="nudge"><p>' + (LANG === 'en'
+        ? 'Not seeing your car? Send us the make, model and year and we will confirm the kit.'
+        : '') + '</p>' +
+      '<a class="btn btn-wa btn-sm" data-wa href="#" rel="noopener" target="_blank">' + ICON.wa +
+      '<span>' + t('cta.whatsapp') + '</span></a></div>' +
+      '</div>';
+
+    bindContactLinks(host);
+
+    var state = { q: '', brand: '', year: yearSel ? String(yearSel) : '', shown: 48,
+      sort: 'az', view: (function () { try { return localStorage.getItem('inshield-view') === 'list' ? 'list' : 'grid'; } catch (e) { return 'grid'; } })() };
+
+    function syncEscape() {
+      var a = document.getElementById('mEscape');
+      if (!a) return;
+      var b = state.brand ? brandById[state.brand] : null;
+      a.setAttribute('href', waHref(escapeMessage(b ? b.ar : '', state.q)) || '#');
+    }
+
+    function tile(r, label) { return modelTile(r, label); }
+
+    /* الترتيب: الأحدث سنةً الأول (آخر سنة في مدى الموديل)، أو أبجدي على اسم الموديل */
+    function lastYear(m) {
+      var ys = modelYearsOf(m), out = 0;
+      ys.forEach(function (r) { if (r[1] > out) out = r[1]; });
+      return out;
+    }
+    function sorted(list) {
+      var out = list.slice();
+      if (state.sort === 'az') out.sort(function (x, y) {
+        var kx = String((x.b && x.b.name) || '') + ' ' + String(x.m.name || '');
+        var ky = String((y.b && y.b.name) || '') + ' ' + String(y.m.name || '');
+        return kx.localeCompare(ky, 'en');
+      });
+      else out.sort(function (x, y) { return lastYear(y.m) - lastYear(x.m); });
+      return out;
+    }
+    function paintView() {
+      [].forEach.call(document.querySelectorAll('#mDocGrid, #mUncGrid'), function (g) {
+        g.classList.toggle('is-list', state.view === 'list');
+      });
+      [].forEach.call(document.querySelectorAll('.vt-btn'), function (b) {
+        b.classList.toggle('is-on', b.getAttribute('data-view') === state.view);
+      });
+    }
+
+    function paint() {
+      syncEscape();
+      var q = norm(state.q);
+      var base = modelsFlat.filter(function (r) {
+        if (state.brand && r.b.id !== state.brand) return false;
+        if (!q) return true;
+        var hay = norm([r.b.name, r.b.ar, r.m.name, r.m.kw || ''].join(' '));
+        return textHit(hay, q);
+      });
+      if (state.year) base = base.filter(function (r) { return coversYear(r.m, Number(state.year)); });
+      var doc = base.filter(function (r) { return hasKit(r.m); });
+      var unc = base.filter(function (r) { return !hasKit(r.m); });
+
+      var dg = document.getElementById('mDocGrid');
+      var ug = document.getElementById('mUncGrid');
+      doc = sorted(doc); unc = sorted(unc);
+      var cnt = document.getElementById('mCount');
+      /* أرقام غربية زي باقي الموقع */
+      /* رقم واحد على الصفحة: اللي معروض دلوقتي، بيتغيّر مع الفلتر */
+      if (cnt) cnt.innerHTML = bi((doc.length + unc.length) + ' \u0645\u0648\u062f\u064a\u0644',
+        (doc.length + unc.length) + (doc.length + unc.length === 1 ? ' model' : ' models'));
+      document.getElementById('mUncSec').hidden = !unc.length;
+      document.getElementById('mDocSec').hidden = !doc.length && !unc.length;
+      document.getElementById('mDocNote').hidden = !doc.length && !state.year;
+      /* نتيجة فاضية: صندوق "ابعتلنا عربيتك" اللي فوق بيتشال، لأن صندوق آخر الصفحة بيقول نفس الكلام */
+      var eb = document.getElementById('mEscapeBox');
+      if (eb) eb.hidden = !(doc.length + unc.length);
+      dg.innerHTML = doc.length ? doc.map(function (r) { return tile(r, state.year ? String(state.year) : undefined); }).join('')
+        : '<p class="m-unc-note" id="mDocEmpty">' + (state.year
+            ? (LANG === 'en' ? 'No model has a documented ' + state.year + ' yet.' : 'مفيش موديل سنة ' + state.year + ' موثقة عندنا لسه.')
+            : t('models.none')) + '</p>';
+      ug.innerHTML = unc.length ? unc.slice(0, state.shown).map(function (r) { return tile(r, ''); }).join('')
+        : '<p class="m-unc-note">' + t('models.none') + '</p>';
+      /* الكروت المركّبة بتحتاج تتقاس بعد ما تتحط في الصفحة، وإلا خلية الرسم
+         تفضل 0x0 والكارت يطلع مربع أسود. صفحة الماركة بتعمل ده في growTiles،
+         وصفحة الموديلات كانت ناسياه. */
+      frameArtAll(dg);
+      frameArtAll(ug);
+      var more = document.getElementById('mUncMore');
+      more.innerHTML = '';
+      if (unc.length > state.shown) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn btn-ghost btn-sm';
+        b.textContent = t('models.more', { n: Math.min(48, unc.length - state.shown) });
+        b.addEventListener('click', function () { state.shown += 48; paint(); });
+        more.appendChild(b);
+      }
+      paintView();
+    }
+
+    var ys = document.getElementById('mYears');
+    if (ys) {
+      ys.addEventListener('click', function (e) {
+        var b = e.target.closest('.chip');
+        if (!b) return;
+        [].forEach.call(ys.querySelectorAll('.chip'), function (c) { c.classList.remove('is-on'); });
+        b.classList.add('is-on');
+        state.year = b.getAttribute('data-year') || '';
+        state.shown = 48;
+        paint();
+      });
+    }
+    var bs = document.getElementById('mBrand');
+    if (bs) bs.addEventListener('change', function () { state.brand = bs.value; state.shown = 48; paint(); });
+    var fb = document.getElementById('mFilter'), fp = document.getElementById('mFilterPanel');
+    if (fb && fp) fb.addEventListener('click', function () {
+      var open = fp.hidden;
+      fp.hidden = !open;
+      fb.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    var so = document.getElementById('mSort');
+    if (so) so.addEventListener('click', function (e) {
+      var b = e.target.closest('.chip');
+      if (!b) return;
+      [].forEach.call(so.querySelectorAll('.chip'), function (c) { c.classList.remove('is-on'); });
+      b.classList.add('is-on');
+      state.sort = b.getAttribute('data-sort') || 'new';
+      paint();
+    });
+    [].forEach.call(document.querySelectorAll('.vt-btn'), function (b) {
+      b.addEventListener('click', function () {
+        state.view = b.getAttribute('data-view') === 'list' ? 'list' : 'grid';
+        try { localStorage.setItem('inshield-view', state.view); } catch (e) {}
+        paintView();
+      });
+    });
+    var ms = document.getElementById('mSearch');
+    if (ms) ms.addEventListener('input', function () { state.q = ms.value; state.shown = 48; paint(); });
+
+    if (state.year) {
+      var on = document.querySelector('#mYears .chip[data-year="' + state.year + '"]');
+      if (on) {
+        [].forEach.call(document.querySelectorAll('#mYears .chip'), function (c) { c.classList.remove('is-on'); });
+        on.classList.add('is-on');
+      }
+    }
+    paint();
+  }
+
+  /* ---------------- year page ---------------- */
+  function renderYear(y) {
+    var host = document.getElementById('view-app');
+    var rows = modelsFlat.filter(function (r) { return coversYear(r.m, y); });
+    host.innerHTML =
+      '<div class="wrap page">' +
+      '<nav class="crumb"><a href="#/">' + t('crumb.home') + '</a><span>›</span>' +
+      (t('crumb.brands') ? '<a href="#brands">' + t('crumb.brands') + '</a><span>›</span>' : '') + '<span>' + y + '</span></nav>' +
+      /* سنة فاضية: سطر واحد بيقول الحقيقة. العدّاد "0 موديل" فوقه كان بيكرر نفس الكلام. */
+      '<header class="page-head"><h1>' + esc(t('years.h1', { y: y })) + '</h1>' +
+      (rows.length ? '<p class="sub">' + esc(t('years.sub', { n: rows.length, y: y })) + '</p>' : '') + '</header>' +
+      (rows.length
+        ? '<div class="model-grid">' + rows.map(function (r) { return modelTile(r, String(y)); }).join('') + '</div>'
+        : '<p class="note">' + t('years.none') + '</p>') +
+      '<div class="nudge"><p>' + (LANG === 'en'
+        ? 'Model not listed? Send us the make, model and year and we will confirm the kit.'
+        : '') + '</p>' +
+      '<a class="btn btn-wa btn-sm" data-wa href="#" rel="noopener" target="_blank">' + ICON.wa +
+      '<span>' + t('cta.whatsapp') + '</span></a></div>' +
+      '</div>';
+    bindContactLinks(host);
+  }
+
+  /* ---------------- material page ---------------- */
+  function renderMaterial() {
+    var host = document.getElementById('view-app');
+    var mat = CAT.material || [];
+    host.innerHTML =
+      '<div class="wrap page">' +
+      '<nav class="crumb"><a href="#/">' + t('crumb.home') + '</a><span>›</span>' +
+      '<span>' + t('mat.h2') + '</span></nav>' +
+      '<header class="page-head"><h1>' + t('mat.h2') + '</h1>' +
+      '<p class="sub">' + t('mat.page.p') + '</p></header>' +
+      '<ol class="spec-list">' + mat.map(function (row, i) {
+        return '<li><span class="spec-n">' + (i + 1) + '</span>' +
+          '<span class="spec-text">' + esc(LANG === 'en' ? row.en : row.ar) + '</span></li>';
+      }).join('') + '</ol>' +
+      '<p class="note spec-note">' + t('mat.note') + '</p>' +
+      '<div class="nudge"><p>' + (LANG === 'en'
+        ? 'Want to know if it fits your car? Send us the make, model and year.'
+        : '') + '</p>' +
+      '<a class="btn btn-wa btn-sm" data-wa href="#" rel="noopener" target="_blank">' + ICON.wa +
+      '<span>' + t('cta.whatsapp') + '</span></a></div>' +
+      '</div>';
+    bindContactLinks(host);
+  }
+
+  function notFound() {
+    return '<div class="wrap page"><header class="page-head"><h1>' + t('notFound') + '</h1>' +
+      '<p class="sub"><a href="#/">' + t('crumb.home') + '</a></p></header></div>';
+  }
+
+  /* حالة الصفحة في الرابط: السنة، الفئة، والقطع المختارة */
+  var urlState = {};
+  function parseHashState() {
+    var h = location.hash || '';
+    var i = h.indexOf('?');
+    var out = {};
+    if (i === -1) return out;
+    h.slice(i + 1).split('&').forEach(function (kv) {
+      var p = kv.split('=');
+      if (p[0]) out[decodeURIComponent(p[0])] = decodeURIComponent(p[1] || '');
+    });
+    return out;
+  }
+
+  /* ---------------- routing ---------------- */
+  var homeEl = document.getElementById('view-home');
+  var appEl = document.getElementById('view-app');
+
+  function showHome() {
+    currentWaText = null;
+    document.body.classList.add('is-home');
+    bindContactLinks(document.querySelector('.mobile-bar'));
+    appEl.hidden = true;
+    var wk = document.getElementById('view-work');
+    if (wk) wk.hidden = true;
+    homeEl.hidden = false;
+  }
+
+  /* المنيو والهيدر من مصدر واحد: المنيو بياخد نفس لينكات الهيدر بالظبط،
+     فمستحيل يختلفوا عن بعض. */
+  function cloneNavIntoPanel() {
+    var src = document.querySelector('.site-head .nav');
+    var dst = document.querySelector('.nav-panel-in');
+    if (!src || !dst || dst.getAttribute('data-cloned')) return;
+    dst.innerHTML = src.innerHTML;
+    dst.setAttribute('data-cloned', '1');
+  }
+
+  function route() {
+    currentWaText = null;
+    pendingVariant = null;
+    document.body.classList.remove('is-home');
+    bindContactLinks(document.querySelector('.mobile-bar'));
+    var h = location.hash || '#/';
+    urlState = parseHashState();
+    if (h.indexOf('#/') === 0) {
+      var parts = h.split('?')[0].slice(2).split('/').filter(Boolean);
+      homeEl.hidden = true;
+      var wk = document.getElementById('view-work');
+      if (wk && parts[0] !== 'work') wk.hidden = true;
+      appEl.hidden = false;
+      if (parts[0] === 'brand' && parts[1]) renderBrand(decodeURIComponent(parts[1]));
+      else if (parts[0] === 'search') renderSearch(urlState.q || '', urlState);
+      else if (parts[0] === 'models') renderModels(parts[1] ? decodeURIComponent(parts[1]) : '');
+      else if (parts[0] === 'year' && parts[1]) renderYear(decodeURIComponent(parts[1]));
+      else if (parts[0] === 'material') renderMaterial();
+      else if (parts[0] === 'work') renderWork();
+      else if (parts[0] === 'model' && parts[1] && parts[2]) renderResult(decodeURIComponent(parts[1]), decodeURIComponent(parts[2]));
+      else if (parts[0] === 'kit' && parts[1] && parts[2]) renderModel(decodeURIComponent(parts[1]), decodeURIComponent(parts[2]));
+      else if (!parts.length) { showHome(); }
+      /* عنوان مش معروف (موديل اتشال، أو لينك قديم مكتوب بالإيد): العميل
+         بيتبعت لقايمة الموديلات بدل صفحة فاضية، لأن عنوان «مش موجود»
+         بالعربي لسه من غير كلام منه والعنصر الفاضي بيتشال من العرض. */
+      else if (location.hash !== '#/models') { location.replace('#/models'); return; }
+      else { appEl.innerHTML = notFound(); }
+      window.scrollTo(0, 0);
+    } else {
+      showHome();
+      var target = document.getElementById(h.slice(1));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  /* ---------------- language ---------------- */
+  function applyLang() {
+    document.documentElement.lang = LANG;
+    document.documentElement.dir = LANG === 'en' ? 'ltr' : 'rtl';
+    [].forEach.call(document.querySelectorAll('[data-i18n]'), function (el) {
+      var v = t(el.getAttribute('data-i18n'));
+      /* قاموس ناقص ما بيمسحش نص مكتوب: القيمة الفاضية بتسيب النص اللي في
+         الصفحة زي ما هو. العنصر بيتشال بس لو هو فاضي أصلاً - عشان مفيش
+         عنصر بيفتح فاضي (زي سؤال في الأسئلة الشائعة من غير جواب). */
+      if (String(v).trim() !== '') { el.textContent = v; el.style.display = ''; }
+      else if (String(el.textContent || '').trim() === '') { el.style.display = 'none'; }
+      else { el.style.display = ''; }
+    });
+    [].forEach.call(document.querySelectorAll('[data-i18n-html]'), function (el) {
+      el.innerHTML = t(el.getAttribute('data-i18n-html'));
+    });
+    [].forEach.call(document.querySelectorAll('[data-i18n-ph]'), function (el) {
+      el.setAttribute('placeholder', t(el.getAttribute('data-i18n-ph')));
+    });
+    /* القايمتين بيعيدوا بناء نفسهم من الكود، فالسطر الأول بيتكتب هنا كمان */
+    var ysel = document.getElementById('pickYear');
+    if (ysel && ysel.options[0]) ysel.options[0].textContent = t('pick.anyYear');
+    var tsel = document.getElementById('pickTrim');
+    if (tsel && tsel.options[0]) tsel.options[0].textContent = t('pick.anyTrim');
+    var lt = document.getElementById('langToggle');
+    if (lt) { lt.textContent = LANG === 'en' ? 'ع' : 'EN'; lt.setAttribute('data-lang', LANG); }
+    var lt2 = document.getElementById('langToggle2');
+    if (lt2) lt2.textContent = LANG === 'en' ? 'ع' : 'EN';
+    /* بلوك التقييم بيتبني بالجافاسكريبت عند التحميل، فلازم يتبني تاني مع تغيير اللغة */
+    if (RV !== null) renderReviews(RV);
+    /* الشاشة الأولى بتتبني بالجافاسكريبت كمان */
+    if (STAGE && STAGE.row) stagePick(STAGE.row);
+  }
+
+  /* اللغة اختيار العميل، ومحفوظ: القايمة والعناوين والاتجاه كلهم بيتبنوا من LANG */
+  function setLang(l) {
+    LANG = (l === 'en') ? 'en' : 'ar';
+    try { localStorage.setItem('inshield-lang', LANG); } catch (e) {}
+    applyLang();
+    route();
+    /* اللي بيتبني بالجافاسكريبت (الماتريال، الأكثر مبيعاً، الماركات، التواصل) لازم يتبني
+       تاني باللغة الجديدة، وإلا نص الصفحة بيفضل بلغة قديمة */
+    renderHome();
+    bindContactLinks(document);
+    scheduleBi();
+  }
+
+  /* ---------------- hero slider ---------------- */
+  function initSlider() {
+    var root = document.getElementById('hslider');
+    if (!root) return;
+    var slides = [].slice.call(root.querySelectorAll('.hs-slide'));
+    var dots = [].slice.call(root.querySelectorAll('.hs-dot'));
+    if (slides.length < 2) return;
+
+    var i = 0, timer = null;
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var DWELL = 5600;
+
+    function show(n) {
+      i = (n + slides.length) % slides.length;
+      slides.forEach(function (s, k) {
+        s.classList.toggle('is-on', k === i);
+        s.setAttribute('aria-hidden', k === i ? 'false' : 'true');
+      });
+      /* الحلقة بتقفل: أول سلايد بياخد الأخير على شماله، وآخر سلايد بياخد الأول على يمينه */
+      slides.forEach(function (s) { s.classList.remove('is-left', 'is-right'); });
+      if (slides.length > 2) {
+        if (i === 0) slides[slides.length - 1].classList.add('is-left');
+        if (i === slides.length - 1) slides[0].classList.add('is-right');
+      }
+      dots.forEach(function (d, k) {
+        d.classList.toggle('is-on', k === i);
+        d.setAttribute('aria-selected', k === i ? 'true' : 'false');
+      });
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    function start() {
+      if (calm) return;
+      stop();
+      timer = setInterval(function () { if (!document.hidden) show(i + 1); }, DWELL);
+    }
+
+    dots.forEach(function (d, k) {
+      d.addEventListener('click', function () { show(k); start(); });
+    });
+    root.addEventListener('mouseenter', stop);
+    root.addEventListener('mouseleave', start);
+    root.addEventListener('focusin', stop);
+    root.addEventListener('focusout', start);
+    root.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { show(i + 1); start(); }
+      else if (e.key === 'ArrowRight') { show(i - 1); start(); }
+    });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+
+    show(0);
+    if (/[?&]still=1/.test(location.href)) return;
+    start();
+  }
+
+  /* ---------------- init ---------------- */
+  function init() {
+    buildIndex();
+    buildBiIndex();
+    document.getElementById('year').textContent = new Date().getFullYear();
+    applyLang();
+    initSlider();
+    renderHome();
+    bindSearch();
+    hideEmptyLinks();
+    bindHeadSearch();
+    bindContactLinks(document);
+    route();
+
+    var lb = document.getElementById('lightbox');
+    if (lb) {
+      lb.addEventListener('click', function (e) { if (e.target === lb) closeLightbox(); });
+      var lc = document.getElementById('lbClose');
+      if (lc) lc.addEventListener('click', closeLightbox);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLightbox(); });
+    }
+    var strip = document.getElementById('workStripGrid');
+    bindTiles(strip);
+    var stripN = stripCount();
+    window.addEventListener('resize', function () {
+      var n = stripCount();
+      if (n === stripN) return;
+      stripN = n;
+      renderWorkStrip();
+    });
+    var frameT = null;
+    window.addEventListener('resize', function () {
+      clearTimeout(frameT);
+      frameT = setTimeout(function () { frameArtAll(document); }, 140);
+    });
+    watchBi();
+    bilingualize(document.body);
+    /* الرسم بيتكبّر بلمسة: نفس خلية الشبكة في طبقة فوق الشاشة بعرضها،
+       واللمسة أو Esc بتقفلها. مفيش أصل جديد ولا صورة تانية. */
+    document.addEventListener('click', function (e) {
+      var t = e.target && e.target.closest ? e.target.closest('.km-page') : null;
+      if (!t) return;
+      var ov = document.createElement('div');
+      ov.className = 'km-zoom';
+      var box = document.createElement('div');
+      var st = t.style || {};
+      box.style.backgroundImage = st.backgroundImage || ('url("' + (t.getAttribute('src') || '') + '")');
+      box.style.backgroundSize = st.backgroundSize || 'contain';
+      box.style.backgroundPosition = st.backgroundPosition || 'center';
+      box.style.backgroundRepeat = 'no-repeat';
+      ov.appendChild(box);
+      function close() { if (ov.parentNode) ov.parentNode.removeChild(ov); document.removeEventListener('keydown', onKey); }
+      function onKey(ev) { if (ev.key === 'Escape') close(); }
+      ov.addEventListener('click', close);
+      document.addEventListener('keydown', onKey);
+      document.body.appendChild(ov);
+    });
+    window.addEventListener('hashchange', function () { route(); scheduleBi(); });
+
+    /* ---- زرار القائمة + سويتش اللغة: مكوّن واحد في الهيدر، على كل صفحة ---- */
+    var menuBtn = document.getElementById('menuBtn');
+    var panel = document.getElementById('navPanel');
+    function closeMenu() {
+      if (!panel || panel.hidden) return;
+      panel.hidden = true;
+      if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+    }
+    if (menuBtn && panel) {
+      menuBtn.addEventListener('click', function () {
+        var open = panel.hidden;
+        panel.hidden = !open;
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      panel.addEventListener('click', function (e) {
+        if (e.target.closest && e.target.closest('a')) closeMenu();
+      });
+      document.addEventListener('click', function (e) {
+        if (panel.hidden) return;
+        if (menuBtn.contains(e.target) || panel.contains(e.target)) return;
+        closeMenu();
+      });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+    }
+    function bindLangBtn(el) {
+      if (!el) return;
+      el.addEventListener('click', function () {
+        setLang(LANG === 'en' ? 'ar' : 'en');
+        closeMenu();
+      });
+    }
+    bindLangBtn(document.getElementById('langToggle'));
+    bindLangBtn(document.getElementById('langToggle2'));
+  }
+
+
+  /* ============================================================
+     الشاشة الأولى: العربية هي الكتالوج.
+     رسمة واحدة كبيرة، أرقامها هي الواجهة، والرسم بيلف باللمس.
+     ============================================================ */
+  var STAGE = { row: null, focus: null, turn: 0 };
+
+  function stageSlotName(id) {
+    var all = (window.INSHIELD_DIAGRAM && window.INSHIELD_DIAGRAM.slots) || [];
+    for (var i = 0; i < all.length; i++) if (all[i].id === id) return LANG === 'en' ? (all[i].en || all[i].ar) : (all[i].ar || all[i].en);
+    return id;
+  }
+  function stageRows() {
+    var rows = [];
+    (CAT && CAT.brands ? CAT.brands : []).forEach(function (b) {
+      (b.models || []).forEach(function (m) { rows.push({ b: b, m: m }); });
+    });
+    return rows;
+  }
+  function stageDefault() {
+    var rows = stageRows();
+    for (var i = 0; i < rows.length; i++) if (rows[i].m.status === 'has_diagram') return rows[i];
+    return rows[0] || null;
+  }
+  function stageTurn(v) {
+    STAGE.turn = Math.max(-20, Math.min(20, v));
+    var t = document.querySelector('.stage-turn');
+    if (t) t.style.setProperty('--turn', STAGE.turn.toFixed(1) + 'deg');
+  }
+  function stageFocus(id) {
+    var host = document.getElementById('stageCar');
+    if (!host) return;
+    STAGE.focus = (STAGE.focus === id) ? null : id;
+    host.classList.toggle('is-focus', !!STAGE.focus);
+    [].forEach.call(host.querySelectorAll('.dg-slot'), function (g) {
+      g.classList.toggle('is-focus', g.getAttribute('data-slot') === STAGE.focus);
+    });
+    [].forEach.call(host.querySelectorAll('.dg-nums'), function (g) {
+      g.classList.toggle('is-focus', g.getAttribute('data-slot') === STAGE.focus);
+    });
+    [].forEach.call(document.querySelectorAll('#stagePieces li'), function (li) {
+      li.classList.toggle('is-on', li.getAttribute('data-slot') === STAGE.focus);
+    });
+  }
+  function stagePick(row) {
+    var host = document.getElementById('stageCar');
+    if (!host || !row) return;
+    STAGE.row = row; STAGE.focus = null;
+    var ids = variantSlots(row.m, null);
+    var svg = (window.INSHIELD_DIAGRAM || { render: function () { return ''; } })
+      .render(row.m || {}, { lang: LANG, active: ids, big: true });
+    host.classList.remove('is-focus');
+    host.innerHTML = '<div class="stage-turn">' + svg + '</div>';
+    stageTurn(STAGE.turn);
+    var nm = document.getElementById('stageName');
+    if (nm) nm.textContent = (LANG === 'en' ? row.b.name : (row.b.ar || row.b.name)) + ' ' + row.m.name;
+    var list = document.getElementById('stagePieces');
+    var slots = [].slice.call(host.querySelectorAll('.dg-slot'));
+    if (list) list.innerHTML = slots.map(function (g, i) {
+      var id = g.getAttribute('data-slot');
+      return '<li data-slot="' + esc(id) + '"><span class="sp-n">' + (i + 1) + '</span>' + esc(stageSlotName(id)) + '</li>';
+    }).join('');
+    [].forEach.call(host.querySelectorAll('.dg-nums'), function (g) {
+      g.addEventListener('click', function () { stageFocus(g.getAttribute('data-slot')); });
+    });
+    [].forEach.call(host.querySelectorAll('.dg-slot'), function (g) {
+      g.addEventListener('click', function () { stageFocus(g.getAttribute('data-slot')); });
+    });
+    if (list) [].forEach.call(list.querySelectorAll('li'), function (li) {
+      li.addEventListener('click', function () { stageFocus(li.getAttribute('data-slot')); });
+    });
+    bindContactLinks(document.querySelector('.stage'));
+  }
+  function bindStage() {
+    var host = document.getElementById('stageCar');
+    var inp = document.getElementById('stageSearch');
+    var hits = document.getElementById('stageHits');
+    if (!host) return;
+    if (!host.getAttribute('data-bound')) {
+      host.setAttribute('data-bound', '1');
+      var sx = null, base = 0;
+      host.addEventListener('pointerdown', function (e) { sx = e.clientX; base = STAGE.turn; });
+      host.addEventListener('pointermove', function (e) {
+        if (sx === null) return;
+        stageTurn(base + (e.clientX - sx) * 0.16);
+      });
+      host.addEventListener('pointerup', function () { sx = null; });
+      host.addEventListener('pointercancel', function () { sx = null; });
+    }
+    if (inp && hits && !inp.getAttribute('data-bound')) {
+      inp.setAttribute('data-bound', '1');
+      inp.addEventListener('input', function () {
+        var q = inp.value.trim();
+        if (!q) { hits.hidden = true; hits.innerHTML = ''; return; }
+        var found = searchModels(q);
+        if (!found.length) {
+          hits.innerHTML = '<div class="sr-empty">' + esc(t('search.none')) + '</div>';
+          hits.hidden = false;
+          return;
+        }
+        hits.innerHTML = found.slice(0, 6).map(function (r) {
+          return '<a class="sr-item" data-i="' + stageRows().indexOf(r) + '" href="#">' +
+            '<span><span class="sr-name">' + esc(r.b.ar || r.b.name) + ' ' + esc(r.m.name) + '</span>' +
+            '<span class="sr-brand">' + esc(r.b.name) + '</span></span>' +
+            '<span class="sr-years">' + esc(windowLabel(r.m) || yearsLabel(r.m) || t('askYear')) + '</span></a>';
+        }).join('');
+        hits.hidden = false;
+        [].forEach.call(hits.querySelectorAll('.sr-item'), function (a) {
+          a.addEventListener('click', function (ev) {
+            ev.preventDefault();
+            var r = stageRows()[Number(a.getAttribute('data-i'))];
+            if (r) { stagePick(r); hits.hidden = true; inp.value = ''; stageTurn(0); }
+          });
+        });
+      });
+      inp.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter') return;
+        var q = inp.value.trim();
+        var found = q ? searchModels(q) : [];
+        if (found.length) { stagePick(found[0]); hits.hidden = true; inp.value = ''; }
+      });
+    }
+    stagePick(STAGE.row || stageDefault());
+  }
+
+  /* الأقسام: تلات قطع بس، بكلام العميل نفسه: الشاشات والعدادات والبيانو بلاك.
+     مفيش قسم رابع ومفيش قسم من عندنا. كل قسم بيفتح النتايج. */
+  var PIECES = [
+    { id: 'screens', ar: 'الشاشات', en: 'Screens', slots: ['center-display'], anchor: 'center-display' },
+    { id: 'cluster', ar: 'العدادات', en: 'Instrument clusters', slots: ['cluster'], anchor: 'cluster' },
+    { id: 'piano', ar: 'البيانو بلاك', en: 'Piano black', slots: ['dash-panel', 'ac-panel', 'gear-shift'], anchor: 'dash-panel' }
+  ];
+  function pieceById(id) {
+    for (var i = 0; i < PIECES.length; i++) if (PIECES[i].id === id) return PIECES[i];
+    return null;
+  }
+  function pieceName(p) { return LANG === 'en' ? p.en : p.ar; }
+
+  /* صورة القسم: نفس رسمة الكيت، مقصوصة على القطعة نفسها */
+  function pieceArt(p) {
+    var dg = window.INSHIELD_DIAGRAM;
+    if (!dg || !dg.render) return '';
+    /* الرسمة كاملة، مقصوصة على القطعة: القطعة في النص واللي حواليها بيبان،
+       عشان المربعات ما تبقاش شكلين متطابقين. */
+    var all = (dg.slots || []).filter(function (x) { return x.eligible !== false; }).map(function (x) { return x.id; });
+    var svg = dg.render({}, { lang: LANG, active: all.length ? all : null, plain: true });
+    var box = null;
+    (dg.slots || []).forEach(function (x) { if (x.id === p.anchor && x.box) box = x.box; });
+    if (box && svg.indexOf('viewBox=') > -1) {
+      var padX = box[2] * 0.55, padY = box[3] * 0.85;
+      svg = svg.replace(/viewBox="[^"]*"/, 'viewBox="' + Math.round(box[0] - padX) + ' ' + Math.round(box[1] - padY) + ' ' +
+        Math.round(box[2] + padX * 2) + ' ' + Math.round(box[3] + padY * 2) + '"');
+    }
+    return svg;
+  }
+
+  var PIECES_ALL = PIECES;
+
+  function buildCats() {
+    var host = document.getElementById('catGrid');
+    if (!host) return;
+    host.innerHTML = PIECES.map(function (p) {
+      return '<a class="cat-tile" href="#/search?c=' + p.id + '">' +
+        '<span class="cat-art" aria-hidden="true">' + pieceArt(p) + '</span>' +
+        '<span class="cat-name">' + esc(pieceName(p)) + '</span>' +
+        (LANG === 'en' ? '' : '<span class="cat-lat" dir="ltr">' + esc(p.en) + '</span>') +
+        '</a>';
+    }).join('');
+  }
+
+  function boot() {
+    cloneNavIntoPanel();
+    loadGallery().then(function () { renderWorkStrip(); });
+    fetch('assets/data/reviews.json', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : {}; })
+      .then(function (rv) { renderReviews(rv); })
+      .catch(function () { renderReviews({}); });
+    fetch('assets/data/catalogue.json', { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error('catalogue ' + r.status); return r.json(); })
+      .then(function (data) { CAT = foldDeep(holdBadRows(data)); return loadPages(); })
+      .then(function () { init(); bindStage(); })
+      .catch(function (err) {
+        var el = document.getElementById('view-app');
+        if (el) { el.hidden = false; el.innerHTML = '<div class="wrap" style="padding:48px 0"><p>' +
+          (LANG === 'en' ? 'The catalogue could not load.' : 'الكتالوج مافتحش.') + '</p></div>'; }
+        if (window.console) console.error(err);
+      });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+
+  /* خانة البحث اللي تحت السلايدر: بتودّي لصفحة النتايج */
+  (function () {
+    var f = document.getElementById('heroSearchForm');
+    if (!f) return;
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = (document.getElementById('heroSearch').value || '').trim();
+      location.hash = '#/search?q=' + encodeURIComponent(v);
+    });
+  })();
+
+/* كارت الأكثر مبيعاً على الموبايل: أول لمسة بتقلب على رسم الكيت، والتانية بتفتح الصفحة.
+   مفيش رسم للموديل = مفيش has-swap، فاللمسة بتروح للصفحة على طول. */
+document.addEventListener('click', function (e) {
+  var a = e.target && e.target.closest ? e.target.closest('.fc-img.has-swap') : null;
+  if (!a) return;
+  if (!a.classList.contains('is-swapped')) { e.preventDefault(); a.classList.add('is-swapped'); }
+}, false);
+
+/* شريط التواصل الثابت تحت على الموبايل بيقع تحت شريط الاستضافة،
+   فيغطّي الواتساب والاتصال. لو الشريط ده موجود بنرفع شريطنا فوقه،
+   ولو مش موجود مفيش أي حاجة بتتغير. */
+(function () {
+  var tries = 0;
+  function lift() {
+    if (document.querySelector('ship-page-badge') || document.querySelector('[class*="ship-badge"]')) {
+      document.body.classList.add('has-host-badge');
+      return true;
+    }
+    return false;
+  }
+  if (lift()) return;
+  var iv = setInterval(function () {
+    tries++;
+    if (lift() || tries > 20) clearInterval(iv);
+  }, 500);
+})();

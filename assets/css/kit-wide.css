@@ -1,0 +1,30 @@
+/* صفحة الكيت على الشاشة الواسعة: كونتينر واحد بعرض معقول،
+   الصورة في عمود، والاسم والدواير في عمود جنبها، وتفصيل الكيت شريط بعرض الكونتينر.
+   الكلام والدواير بلوك واحد متركز قصاد الصورة — مفيش عمود فاضي ولا زراير مرمية في الفراغ. */
+@media (min-width: 900px) {
+  .kit-solo { max-width: 1100px !important; margin-inline: auto !important;
+    display: grid !important; grid-template-columns: 440px 440px !important;
+    grid-template-rows: auto auto auto !important;
+    column-gap: 45px !important; align-items: center !important; justify-content: center !important; }
+  .kit-solo > .crumb { grid-column: 1 / -1 !important; grid-row: 1 !important; align-self: start !important; }
+  .kit-solo > .kit-head { grid-column: 1 !important; grid-row: 1 !important; align-self: end !important;
+    justify-self: start !important; max-width: 440px !important; }
+  .kit-solo > .ki-stage { grid-column: 2 !important; grid-row: 1 / span 3 !important; margin: 0 !important; }
+  .kit-solo > .ki-stage { background: none !important; }
+  .kit-solo > .ki-stage .kp-stage { background: none !important; height: 550px !important;
+    min-height: 0 !important; overflow: hidden !important; }
+  .kit-solo > .ki-stage .kp-stage-img { width: 440px !important; max-width: 100% !important;
+    height: 550px !important; object-fit: cover !important;
+    border-radius: 18px !important; display: block !important; }
+  .kit-solo > .kp-break { grid-column: 1 / -1 !important; grid-row: 4 !important; margin-top: 40px !important; }
+  .kit-solo > .kp-break .kp-break-grid { display: grid !important; grid-template-columns: repeat(3, 1fr) !important;
+    gap: 20px !important; }
+  .kit-solo > .kp-break .kp-piece { padding: 22px 14px !important; }
+  .kit-solo > .kp-break .kp-piece-art { height: 190px !important; }
+  .kit-solo > .kp-break .kp-piece-n { font-size: var(--t3) !important; white-space: nowrap !important; }
+  .kit-solo > .ki-contacts { grid-column: 1 !important; grid-row: 2 !important;
+    align-self: start !important; justify-self: start !important;
+    margin-top: 20px !important; justify-content: flex-start !important; }
+  /* الدواير في صف، والاختيار تحتها في الصف اللي بعده: نفس الصف كان بيخليهم يركبوا على بعض */
+  .kit-solo > .kp-pick { grid-column: 1 !important; grid-row: 3 !important; align-self: start !important; margin-top: 18px !important; }
+}

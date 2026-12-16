@@ -1,0 +1,21 @@
+{
+ "items": [
+  {
+   "type": "video",
+   "src": "assets/media/inshield-film.mp4",
+   "poster": "assets/media/inshield-film-poster.jpg",
+   "capAr": "فيلم إن شيلد",
+   "capEn": "The InShield film",
+   "model": ""
+  },
+  {
+   "type": "photo",
+   "src": "assets/media/inshield-logo.jpg",
+   "capAr": "شعار إن شيلد",
+   "capEn": "The InShield logo",
+   "model": "",
+   "fit": "contain"
+  }
+ ],
+ "note": "سابقة الأعمال. كل عنصر: {type: photo|video, src, poster, capAr, capEn, model}. الفيديو لازم يكون معاه poster (صورة غلاف) وإلا الصف بيتشال. العنصرين الحاليين أصول إن شيلد نفسه (فيلم المنتج والشعار) وبيتعرضوا مؤقتًا بدل الصور المؤقتة. لو items فاضية القسم مش بيظهر خالص. الشيت المنشور بياخد نفس الأعمدة: type, src, poster, caption_ar, caption_en, model."
+}

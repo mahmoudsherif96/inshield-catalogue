@@ -1,0 +1,517 @@
+{
+ "pack": "inshield legends index",
+ "generated": "2026-12-15 18:22",
+ "note": "transcription is the SELLER list from the product body_html; items[].nums is the badge group; empty items means no transcription yet",
+ "entries": [
+  {
+   "model": "Skoda Superb 2025-2027",
+   "handle": "skoda-superb-2025-2027-interior-protection-kit-pre-cut-film",
+   "brand": "Skoda",
+   "sheet": "skodasuperb2025interiorprotection-precutfilmWMap-P6107831.png?v=1786651044",
+   "items": [
+    {
+     "nums": [
+      "1"
+     ],
+     "en": "Display Screen",
+     "ar": "الشاشة الرئيسية"
+    },
+    {
+     "nums": [
+      "2"
+     ],
+     "en": "Dashboard",
+     "ar": "العدادات"
+    },
+    {
+     "nums": [
+      "3"
+     ],
+     "en": "AC Control",
+     "ar": "كنترول المكيف"
+    },
+    {
+     "nums": [
+      "4"
+     ],
+     "en": "Centre console",
+     "ar": "الكونسول الوسطي"
+    }
+   ],
+   "arabic_source": "ok"
+  },
+  {
+   "model": "SKoda Kodiaq 2025-2027",
+   "handle": "skoda-kodiaq-interior-protection-kit-2025-2027",
+   "brand": "Skoda",
+   "sheet": "SkodaKodiaq20222025WMap02.png?v=1742656492",
+   "items": [
+    {
+     "nums": [
+      "1"
+     ],
+     "en": "Display Screen",
+     "ar": ""
+    },
+    {
+     "nums": [
+      "2"
+     ],
+     "en": "Dashboard",
+     "ar": ""
+    },
+    {
+     "nums": [
+      "3"
+     ],
+     "en": "Dashboard Frame",
+     "ar": ""
+    },
+    {
+     "nums": [
+      "4"
+     ],
+     "en": "Dashboard Trim",
+     "ar": ""
+    },
+    {
+     "nums": [
+      "5"
+     ],
+     "en": "AC Control",
+     "ar": ""
+    },
+    {
+     "nums": [
+      "6"
+     ],
+     "en": "LED Lighting",
+     "ar": ""
+    },
+    {
+     "nums": [
+      "7",
+      "8",
+      "9",
+      "10"
+     ],
+     "en": "Door Trim",
+     "ar": ""
+    }
+   ],
+   "arabic_source": "no-arabic-list"
+  },
+  {
+   "model": "SKoda Rapid",
+   "handle": "skoda-rapid-interior-protection-kit-2020",
+   "brand": "Skoda",
+   "sheet": "SkodaRapid2020WMAP02.jpg?v=1697361323",
+   "items": [
+    {
+     "nums": [
+      "1"
+     ],
+     "en": "Display Screen",
+     "ar": "الشاشة الرئيسية"
+    },
+    {
+     "nums": [
+      "2"
+     ],
+     "en": "Dashboard",
+     "ar": "العدادات"
+    },
+    {
+     "nums": [
+      "3"
+     ],
+     "en": "AC Control",
+     "ar": "كنترول المكيف"
+    },
+    {
+     "nums": [
+      "4",
+      "5",
+      "6"
+     ],
+     "en": "Dash Trim",
+     "ar": "التابلوة"
+    },
+    {
+     "nums": [
+      "7"
+     ],
+     "en": "Steering Wheel Trim",
+     "ar": ""
+    },
+    {
+     "nums": [
+      "8",
+      "9",
+      "10",
+      "11"
+     ],
+     "en": "Door Trim",
+     "ar": ""
+    }
+   ],
+   "arabic_source": "ok"
+  },
+  {
+   "model": "Skoda Fabia",
+   "handle": "skoda-fabia-interior-protection-kit-2015-2023",
+   "brand": "Skoda",
+   "sheet": "SkodaFabia2015-2023WMap02.jpg?v=1697361157",
+   "items": [
+    {
+     "nums": [
+      "1"
+     ],
+     "en": "Display Screen",
+     "ar": "الشاشة الرئيسية"
+    },
+    {
+     "nums": [
+      "2",
+      "3",
+      "4"
+     ],
+     "en": "Dash Trim",
+     "ar": "التابلوة Trim"
+    }
+   ],
+   "arabic_source": "ok"
+  },
+  {
+   "model": "Skoda Enyaq iV",
+   "handle": "skoda-enyaq-iv-interior-protection-kit-2021-2024",
+   "brand": "Skoda",
+   "sheet": "SkodaEnyaqiV2021-2023WMap02.jpg?v=1697361114",
+   "items": [
+    {
+     "nums": [
+      "1"
+     ],
+     "en": "Display Screen",
+     "ar": "الشاشة الرئيسية"
+    },
+    {
+     "nums": [
+      "2"
+     ],
+     "en": "Centre console",
+     "ar": "الكونسول الوسطي"
+    },
+    {
+     "nums": [
+      "3"
+     ],
+     "en": "Dash Trim",
+     "ar": "التابلوة Trim"
+    },
+    {
+     "nums": [
+      "4"
+     ],
+     "en": "Steering Wheel Trim",
+     "ar": "الطارة"
+    },
+    {
+     "nums": [
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "en": "Door Trim",
+     "ar": ""
+    }
+   ],
+   "arabic_source": "ok"
+  },
+  {
+   "model": "Skoda Octavia A7",
+   "handle": "skoda-octavia-a7-interior-protection-kit-2016-2020",
+   "brand": "Skoda",
+   "sheet": "SkodaOctaviaA7WMAP.jpg?v=1697361257",
+   "items": [
+    {
+     "nums": [
+      "1"
+     ],
+     "en": "Display Screen",
+     "ar": "الشاشة الرئيسية"
+    },
+    {
+     "nums": [
+      "2"
+     ],
+     "en": "Dashboard",
+     "ar": "العدادات"
+    },
+    {
+     "nums": [
+      "3"
+     ],
+     "en": "AC Control",
+     "ar": "كنترول المكيف"
+    }
+   ],
+   "arabic_source": "ok"
+  },
+  {
+   "model": "Skoda Kamiq Protection Kit 2020-2024",
+   "handle": "skoda-kamiq-protection-kit-2020-2024",
+   "brand": "Skoda",
+   "sheet": "SkodaKamiq2020-2023WMap02.jpg?v=1697361184",
+   "items": [
+    {
+     "nums": [
+      "1"
+     ],
+     "en": "Display Screen",
+     "ar": "الشاشة الرئيسية"
+    }
+   ],
+   "arabic_source": "ok"
+  },
+  {
+   "model": "Skoda Scala Protection Kit 2019-2027",
+   "handle": "skoda-scala-protection-kit-2019-2027",
+   "brand": "Skoda",
+   "sheet": "SkodaScala2019-2023WMap02.jpg?v=1697361344",
+   "items": [
+    {
+     "nums": [
+      "1"
+     ],
+     "en": "Display Screen",
+     "ar": "الشاشة الرئيسية"
+    },
+    {
+     "nums": [
+      "2"
+     ],
+     "en": "Dashboard",
+     "ar": "العدادات"
+    },
+    {
+     "nums": [
+      "3"
+     ],
+     "en": "AC Control",
+     "ar": "كنترول المكيف"
+    },
+    {
+     "nums": [
+      "4"
+     ],
+     "en": "Center Console",
+     "ar": "الكونسول الوسطي"
+    }
+   ],
+   "arabic_source": "ok"
+  },
+  {
+   "model": "Skoda Karoq Protection Kit 2018-2026",
+   "handle": "skoda-karoq-protection-kit-2018-2026",
+   "brand": "Skoda",
+   "sheet": "SkodaKaroq2018-2023WMAP.jpg?v=1697361207",
+   "items": [
+    {
+     "nums": [
+      "1"
+     ],
+     "en": "Display Screen",
+     "ar": "الشاشة الرئيسية"
+    },
+    {
+     "nums": [
+      "2"
+     ],
+     "en": "Dashboard",
+     "ar": "العدادات"
+    },
+    {
+     "nums": [
+      "3"
+     ],
+     "en": "AC Control",
+     "ar": "كنترول المكيف"
+    }
+   ],
+   "arabic_source": "ok"
+  },
+  {
+   "model": "Skoda Superb 2016-2024",
+   "handle": "skoda-superb-interior-protection-kit-2016-2024",
+   "brand": "Skoda",
+   "sheet": "SkodaSuperb2016-2023WMAP02.jpg?v=1697361365",
+   "items": [
+    {
+     "nums": [
+      "1"
+     ],
+     "en": "Display Screen",
+     "ar": "الشاشة الرئيسية"
+    },
+    {
+     "nums": [
+      "2"
+     ],
+     "en": "Dashboard",
+     "ar": "العدادات"
+    },
+    {
+     "nums": [
+      "3"
+     ],
+     "en": "AC Control",
+     "ar": "كنترول المكيف"
+    }
+   ],
+   "arabic_source": "ok"
+  },
+  {
+   "model": "Skoda Kodiaq 2017-2024",
+   "handle": "protection-kit-2020-2024",
+   "brand": "Skoda",
+   "sheet": "SkodaKodiaq2022-2023WMAP.png?v=1697361229",
+   "items": [
+    {
+     "nums": [
+      "1"
+     ],
+     "en": "Display Screen",
+     "ar": "الشاشة الرئيسية"
+    },
+    {
+     "nums": [
+      "2"
+     ],
+     "en": "Dashboard",
+     "ar": "العدادات"
+    },
+    {
+     "nums": [
+      "3"
+     ],
+     "en": "AC Control",
+     "ar": "كنترول المكيف"
+    },
+    {
+     "nums": [
+      "4",
+      "5",
+      "6"
+     ],
+     "en": "Centre console",
+     "ar": "الكونسول الوسطي"
+    },
+    {
+     "nums": [
+      "7",
+      "8",
+      "9"
+     ],
+     "en": "Dash Trim",
+     "ar": "التابلو"
+    },
+    {
+     "nums": [
+      "10",
+      "11",
+      "12",
+      "13"
+     ],
+     "en": "Door Trim",
+     "ar": ""
+    }
+   ],
+   "arabic_source": "ok"
+  },
+  {
+   "model": "Audi A4 2019-2024",
+   "handle": "audi-a4-interior-protection-basic-kit-360-2019-2024",
+   "brand": "Audi",
+   "sheet": "AudiA4WMAP800-800.png",
+   "items": [
+    {
+     "nums": [
+      "1"
+     ],
+     "en": "Display Screen",
+     "ar": "الشاشة الرئيسية"
+    },
+    {
+     "nums": [
+      "2"
+     ],
+     "en": "Dashboard",
+     "ar": "العدادات"
+    },
+    {
+     "nums": [
+      "3"
+     ],
+     "en": "AC Control",
+     "ar": "كنترول المكيف"
+    },
+    {
+     "nums": [
+      "4"
+     ],
+     "en": "Centre console",
+     "ar": "الكونسول الوسطي"
+    },
+    {
+     "nums": [
+      "5"
+     ],
+     "en": "Frame Of Console",
+     "ar": "فريم الكونسول الوسطي"
+    }
+   ],
+   "arabic_source": "ok"
+  },
+  {
+   "model": "Mercedes-Benz GLA 2020-2025",
+   "handle": "mercedes-gla-class-interior-protection-2020-2024",
+   "brand": "Mercedes-Benz",
+   "sheet": "MercedesGLAWMAP800-800.jpg",
+   "items": [
+    {
+     "nums": [
+      "1"
+     ],
+     "en": "Display Screen",
+     "ar": "الشاشة الرئيسية"
+    },
+    {
+     "nums": [
+      "2"
+     ],
+     "en": "AC Control",
+     "ar": "شاشة اعدادات التكييف"
+    }
+   ],
+   "arabic_source": "ok"
+  },
+  {
+   "model": "Mercedes-Benz EQA 2021-2026",
+   "handle": "mercedes-benz-eqa-class-2021-2026-interior-protection-kit-pre-cut-film",
+   "brand": "Mercedes-Benz",
+   "sheet": "eqa.png",
+   "items": [],
+   "arabic_source": "no-english-list"
+  },
+  {
+   "model": "BYD Atto 2 2026-2027",
+   "handle": "byd-atto-2-2026-2027-interior-protection-kit-pre-cut-film",
+   "brand": "BYD",
+   "sheet": "BYDATTO2.png",
+   "items": [],
+   "arabic_source": "no-english-list"
+  }
+ ]
+}
