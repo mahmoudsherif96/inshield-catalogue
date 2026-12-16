@@ -2860,8 +2860,14 @@
       '</ul>' +
       '<p class="kp-count" id="kpCount"></p>' +
       '<p class="kp-warn" id="kpWarn" hidden>' + bi('\u0627\u062e\u062a\u0627\u0631 \u0642\u0637\u0639\u0629 \u0648\u0627\u062d\u062f\u0629 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644.', 'Tick at least one piece.') + '</p>';
+    /* الطقم الكامل فوق القايمة في كل صفحة: تحديده بيحدد كل القطع، وأي قطعة
+       تتشال بتشيله هو. مش حالة تالتة مستقلة. */
+    var fullSetRow = '<li class="kp-row is-full"><span class="kp-num" dir="ltr"></span>' +
+      '<span class="kp-names"><span class="kp-ar">' + esc(fullSet.ar) + '</span>' +
+      '<span class="kp-en" dir="ltr">' + esc(fullSet.en) + '</span></span>' +
+      '<input class="kp-check" type="checkbox" checked data-slot="full-set" aria-label="' + esc(fullSet.ar) + '"></li>';
     var piecesBlock = noPieceRecord ? wholeKitBlock :
-      '<ul class="kp-list" id="kpList">' + rows + '</ul>' +
+      '<ul class="kp-list" id="kpList">' + fullSetRow + rows + '</ul>' +
       ((hasUnc || hasVary) ? '<p class="kp-legend">' +
         (hasUnc ? '<span><i class="kp-dot"></i>' + bi('', 'confirmed with you on WhatsApp') + '</span>' : '') +
         (hasVary ? '<span><i class="kp-dot is-trim"></i>' + bi('حسب الفئة', 'depends on the trim') + '</span>' : '') +
@@ -2948,21 +2954,47 @@
     }
     function paintCount() {
       if (!countEl || !warnEl || !waBtn) return;
-      var n = picked().length;
+      syncFullSet();
+      var reals = realChecks();
+      var n = reals.length ? reals.filter(function (c) { return c.checked; }).length
+        : picked().length;
       countEl.innerHTML = bi(n === 1 ? '\u0642\u0637\u0639\u0629 \u0648\u0627\u062d\u062f\u0629 \u0645\u062e\u062a\u0627\u0631\u0629'
         : (n === 0 ? '\u0645\u0641\u064a\u0634 \u0642\u0637\u0639 \u0645\u062e\u062a\u0627\u0631\u0629' : String(n) + ' \u0642\u0637\u0639 \u0645\u062e\u062a\u0627\u0631\u0629'),
         n === 1 ? '1 piece selected' : (n === 0 ? 'No pieces selected' : n + ' pieces selected'));
       if (modes) modes.paint();
       warnEl.hidden = n > 0;
-      waBtn.classList.toggle('is-off', n === 0 || !(modes && modes.ready()));
+      var ready = n > 0 && (!modes || modes.ready());
+      /* زرار واتساب بيتبني من الاختيار نفسه: كان href="#" ومفيش حاجة بتحطه،
+         فالزرار ما كانش بيعمل حاجة على أي صفحة كيت. */
+      waBtn.setAttribute('href', ready ? (waHref(buildMessage()) || '#') : '#');
+      waBtn.classList.toggle('is-off', !ready);
     }
     /* رسالة واتساب: سطر لكل حقيقة، من غير عناوين ولا نقطتين ولا أقواس ولا إيموجي.
        القطع بأسمائها وأرقامها من القايمة نفسها، واللي اختاره من شحن/تركيب بمحافظته. */
+    /* الطقم الكامل بيتظبط من القطع، والقطع بتتظبط منه */
+    function syncFullSet() {
+      if (!list) return;
+      var full = list.querySelector('.kp-check[data-slot="full-set"]');
+      if (!full) return;
+      var reals = realChecks();
+      if (!reals.length) return;
+      full.checked = reals.every(function (c) { return c.checked; });
+    }
+    function realChecks() {
+      return list ? [].slice.call(list.querySelectorAll('.kp-check')).filter(function (c) {
+        return c.getAttribute('data-slot') !== 'full-set';
+      }) : [];
+    }
     function pickedRows() {
       if (!list) return [];
+      var reals = realChecks();
       return [].slice.call(list.querySelectorAll('.kp-row')).filter(function (row) {
         var c = row.querySelector('.kp-check');
-        return !!(c && c.checked);
+        if (!c || !c.checked) return false;
+        /* الطقم الكامل بيوصف الاختيار، مش قطعة تتحسب لوحدها - إلا في صفحة
+           مفيهاش قطع أصلاً، فساعتها هو الاختيار نفسه. */
+        if (c.getAttribute('data-slot') === 'full-set' && reals.length) return false;
+        return true;
       }).map(function (row) {
         var c = row.querySelector('.kp-check');
         var ar = ((row.querySelector('.kp-ar') || {}).textContent || '').trim();
@@ -2972,7 +3004,8 @@
     }
     function buildMessage() {
       var rows = pickedRows();
-      var total = list ? list.querySelectorAll('.kp-check').length : rows.length;
+      var reals = realChecks();
+      var total = reals.length ? reals.length : rows.length;
       /* الهيدر: العربية والسنين بس. الفئة بتوصل من سطر «كيت فئة»، والكيت الكامل
          ليه سطره، فمفيش «كل الفئات» فوق قايمة قطع. */
       var lines = [
@@ -3043,9 +3076,20 @@
         var c = row.querySelector('.kp-check');
         if (!c || e.target === c) return;
         c.checked = !c.checked;
+        if (c.getAttribute('data-slot') === 'full-set') {
+          var on = c.checked;
+          realChecks().forEach(function (x) { x.checked = on; });
+        }
         paintSel();
       });
-      list.addEventListener('change', paintSel);
+      list.addEventListener('change', function (e) {
+        var t2 = e.target;
+        if (t2 && t2.getAttribute && t2.getAttribute('data-slot') === 'full-set') {
+          var on = t2.checked;
+          realChecks().forEach(function (c) { c.checked = on; });
+        }
+        paintSel();
+      });
     }
     bindArt();
 
