@@ -1365,14 +1365,14 @@
   {
    "model": "peugeot-3008-interior-protection-kit-2024",
    "file": "assets/img/interiors/peugeot-3008-interior-protection-kit-2024.jpg",
-   "title": "2021 Peugeot 3008 facelift Interior",
-   "artist": "Vauxford",
-   "license": "CC BY-SA 4.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:2021_Peugeot_3008_facelift_Interior.jpg",
-   "evidence": "commons-file",
+   "title": "2022 Peugeot 3008 i-Cockpit",
+   "artist": "Top Gear",
+   "license": "editorial gallery photo",
+   "license_class": "editorial",
+   "source_page": "https://www.topgear.com/car-reviews/peugeot/3008",
+   "evidence": "editorial-gallery",
    "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
+   "note": "Second-generation 3008 cabin for the 2024 row; the 2025-2027 row keeps the new-generation photo"
   },
   {
    "model": "peugeot-5008-interior-protection-kit-2025-2027",

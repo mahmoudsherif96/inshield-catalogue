@@ -710,15 +710,15 @@
   {
    "model": "kia-stinger-gt-interior-protection-kit-2018-2020",
    "file": "assets/img/interiors/kia-stinger-gt-interior-protection-kit-2018-2020.jpg",
-   "title": "Kia Stinger interior.jpg",
-   "artist": "MichalPL",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Kia_Stinger_interior.jpg",
+   "title": "2019 Kia Stinger GT dashboard",
+   "artist": "Clavey's Corner",
+   "license": "editorial gallery photo",
+   "license_class": "editorial",
+   "source_page": "https://claveyscorner.com/2019/11/",
    "source_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kia%20Stinger%20interior.jpg",
-   "evidence": "commons-search",
+   "evidence": "editorial-gallery",
    "years_hit": [],
-   "note": "Kia Stinger cabin, unchanged across 2018-2023"
+   "note": "Pre-facelift Stinger cabin for the 2018-2020 row"
   },
   {
    "model": "kia-stinger-gt-interior-protection-kit-2021-2023",
@@ -762,15 +762,15 @@
   {
    "model": "haval-h6-interior-protection-kit-2021",
    "file": "assets/img/interiors/haval-h6-interior-protection-kit-2021.jpg",
-   "title": "2024 Haval H6 HEV Interior in TSM Bandung.jpg",
-   "artist": "MoCars",
-   "license": "CC0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:2024_Haval_H6_HEV_Interior_in_TSM_Bandung.jpg",
+   "title": "Haval H6 2021 interior",
+   "artist": "Megautos",
+   "license": "editorial gallery photo",
+   "license_class": "editorial",
+   "source_page": "https://www.megautos.com/",
    "source_url": "https://commons.wikimedia.org/wiki/Special:FilePath/2024%20Haval%20H6%20HEV%20Interior%20in%20TSM%20Bandung.jpg",
-   "evidence": "commons-search",
+   "evidence": "editorial-gallery",
    "years_hit": [],
-   "note": "Same third-generation H6 cabin as the 2022-2025 row"
+   "note": "H6 2021 row: own file, distinct from the H6 2022-2025 row"
   },
   {
    "model": "porsche-macan-2021-2026",
@@ -997,14 +997,14 @@
   {
    "model": "peugeot-3008-interior-protection-kit-2024",
    "file": "assets/img/interiors/peugeot-3008-interior-protection-kit-2024.jpg",
-   "title": "peugeot-3008-dashboard-view-686813.jpg",
-   "artist": "Sibra (Saudi dealer)",
-   "license": "dealer marketing image, used with the client's decision to put every photo on our own background",
-   "license_class": "official",
-   "source_page": "https://www.sibra.com/sa/en/new-cars/peugeot/3008/images",
-   "evidence": "official-importer",
+   "title": "2022 Peugeot 3008 i-Cockpit",
+   "artist": "Top Gear",
+   "license": "editorial gallery photo",
+   "license_class": "editorial",
+   "source_page": "https://www.topgear.com/car-reviews/peugeot/3008",
+   "evidence": "editorial-gallery",
    "years_hit": [],
-   "note": "Sibra dealer gallery cabin shot, model named on the page"
+   "note": "Second-generation 3008 cabin for the 2024 row; the 2025-2027 row keeps the new-generation photo"
   },
   {
    "model": "peugeot-3008-interior-protection-kit-2025-2027",
