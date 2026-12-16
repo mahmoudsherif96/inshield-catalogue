@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 32,
+ "count": 36,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -88,6 +88,18 @@
    "years_hit": []
   },
   {
+   "model": "hongqi-hs5-2020",
+   "file": "assets/img/interiors/hongqi-hs5-2020.jpg",
+   "title": "Hongqi HS5 interior (hongqi-auto.com, HS5 model page img4)",
+   "artist": "FAW Hongqi",
+   "license": "Manufacturer press asset",
+   "license_class": "official-press",
+   "source_page": "https://www.hongqi-auto.com/pages/cartype/cartype_hs5.html",
+   "evidence": "manufacturer-model-page",
+   "years_hit": [],
+   "note": "manufacturer render, not a photograph"
+  },
+  {
    "model": "hyundai-elantra-cn7-2020-2026",
    "file": "assets/img/interiors/hyundai-elantra-cn7-2020-2026.jpg",
    "title": "2021 Hyundai Elantra 1.6 Premium black interior view in Brunei.jpg",
@@ -110,6 +122,42 @@
    "source_page": "https://commons.wikimedia.org/wiki/File%3AJaguar_F-TYPE_SVR_Coup%C3%A9_%28X152%29_interior.jpg",
    "evidence": "commons-category-title",
    "years_hit": []
+  },
+  {
+   "model": "jetour-dashing-2023-2027",
+   "file": "assets/img/interiors/jetour-dashing-2023-2027.jpg",
+   "title": "Jetour Dashing cabin (jetourglobal.com, Dashing page p2_2)",
+   "artist": "Jetour",
+   "license": "Manufacturer press asset",
+   "license_class": "official-press",
+   "source_page": "https://www.jetourglobal.com/dashing",
+   "evidence": "manufacturer-model-page",
+   "years_hit": [],
+   "note": "manufacturer render, not a photograph"
+  },
+  {
+   "model": "jetour-t1-2025-2026",
+   "file": "assets/img/interiors/jetour-t1-2025-2026.jpg",
+   "title": "Jetour T1 cabin (jetourglobal.com, T1 page p1_2)",
+   "artist": "Jetour",
+   "license": "Manufacturer press asset",
+   "license_class": "official-press",
+   "source_page": "https://www.jetourglobal.com/t1",
+   "evidence": "manufacturer-model-page",
+   "years_hit": [],
+   "note": "manufacturer render, not a photograph"
+  },
+  {
+   "model": "jetour-t2-2023-2027",
+   "file": "assets/img/interiors/jetour-t2-2023-2027.jpg",
+   "title": "Jetour T2 cabin (jetourglobal.com, T2 page p1_2)",
+   "artist": "Jetour",
+   "license": "Manufacturer press asset",
+   "license_class": "official-press",
+   "source_page": "https://www.jetourglobal.com/t2",
+   "evidence": "manufacturer-model-page",
+   "years_hit": [],
+   "note": "manufacturer render, not a photograph"
   },
   {
    "model": "lexus-es-2019-2024",
