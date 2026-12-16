@@ -61,6 +61,23 @@
     return slug.replace(/\b\w/g, function (c) { return c.toUpperCase(); });
   }
 
+  /* the two titles the band carries: the Arabic name the page already prints for the car,
+     and the English one. Both are read from the page, never invented. */
+  function pageTitles(img) {
+    function t(sel) {
+      var el = document.querySelector(sel);
+      return el ? (el.textContent || '').replace(/\s+/g, ' ').trim() : '';
+    }
+    var ar = t('.ki-ar') || t('[data-plate-title] .ki-ar') || BRAND_AR;
+    var en = t('.ki-lat') || carName(img);
+    if (en && en.toLowerCase() === ar.toLowerCase()) en = '';
+    /* the years are on the page twice: the kit meta line and the drawing's alt text */
+    var yr = (t('.ki-meta').match(/(19|20)\d{2}\s*[-\u2013\u2014]\s*(19|20)\d{2}/) || [])[0]
+          || ((img.getAttribute('alt') || '').match(/(19|20)\d{2}\s*[-\u2013\u2014]\s*(19|20)\d{2}/) || [])[0]
+          || '';
+    return { ar: ar, en: en, years: yr.replace(/[^0-9]+/g, '-').replace(/^-+|-+$/g, '') };
+  }
+
   /* keep clear of a fixed bar at the bottom of the page (the site has a sticky WhatsApp bar on
      phones): sit above it rather than under it */
   function bottomOffset() {
@@ -91,7 +108,18 @@
     });
   }
 
-  function draw(plate, name) {
+  /* shrink a line until it fits the width it is given, instead of letting it run off the edge */
+  function fitText(ctx, text, maxW, family, weight, size, minSize) {
+    var s = size;
+    for (;;) {
+      ctx.font = weight + ' ' + s + 'px ' + family + ', sans-serif';
+      if (ctx.measureText(text).width <= maxW || s <= minSize) break;
+      s -= 2;
+    }
+    return s;
+  }
+
+  function draw(plate, titles) {
     var c = document.createElement('canvas');
     c.width = OUT_W; c.height = OUT_H;
     var ctx = c.getContext('2d');
@@ -108,46 +136,68 @@
     ctx.fillStyle = ACCENT;
     ctx.fillRect(0, PLATE_BOX, OUT_W, 6);
 
+    var pad = 48, maxW = OUT_W - pad * 2;
+
+    /* one thing per line. the Arabic name is the line the customer reads first */
     ctx.textBaseline = 'alphabetic';
-    ctx.direction = 'ltr';
-    ctx.textAlign = 'left';
-    ctx.fillStyle = '#ffffff';
-    ctx.font = '600 58px InshieldLa, sans-serif';
-    ctx.fillText(name, 48, PLATE_BOX + 84);
-
-    ctx.fillStyle = ACCENT;
-    ctx.font = '700 96px InshieldLa, sans-serif';
-    ctx.fillText(PHONE, 48, PLATE_BOX + 206);
-
     ctx.direction = 'rtl';
     ctx.textAlign = 'right';
     ctx.fillStyle = '#ffffff';
-    ctx.font = '700 62px InshieldAr, sans-serif';
-    ctx.fillText(BRAND_AR, OUT_W - 48, PLATE_BOX + 92);
+    fitText(ctx, titles.ar, maxW, 'InshieldAr', '700', 62, 34);
+    ctx.fillText(titles.ar, OUT_W - pad, PLATE_BOX + 92);
+
+    /* the English name underneath, smaller, shrunk to fit; dropped if it would not stay legible */
+    if (titles.en) {
+      var enSize = fitText(ctx, titles.en, maxW, 'InshieldLa', '600', 40, 26);
+      if (enSize >= 26) {
+        ctx.direction = 'ltr';
+        ctx.fillStyle = '#cfd6dc';
+        ctx.font = '600 ' + enSize + 'px InshieldLa, sans-serif';
+        ctx.fillText(titles.en, OUT_W - pad, PLATE_BOX + 152);
+      }
+    }
 
     ctx.direction = 'ltr';
+    ctx.textAlign = 'left';
+    ctx.fillStyle = ACCENT;
+    ctx.font = '700 84px InshieldLa, sans-serif';
+    ctx.fillText(PHONE, pad, PLATE_BOX + 236);
+
     ctx.textAlign = 'right';
     ctx.fillStyle = '#8b939a';
-    ctx.font = '600 30px InshieldLa, sans-serif';
-    ctx.fillText(BRAND_EN, OUT_W - 48, PLATE_BOX + 146);
+    ctx.font = '600 28px InshieldLa, sans-serif';
+    ctx.fillText(BRAND_EN, OUT_W - pad, PLATE_BOX + 232);
 
     return c;
   }
 
+  /* a filename a person would recognise: inshield-toyota-rav4-2019-2024.png,
+     built from the car and its years, never from the image src */
+  function fileName(titles) {
+    var raw = (titles.en || titles.ar || 'inshield').toLowerCase();
+    var yr = raw.match(/(19|20)\d{2}\s*[-\u2013\u2014]\s*(19|20)\d{2}/);
+    var years = titles.years || (yr ? yr[0].replace(/[^0-9]+/g, '-') : '');
+    var base = raw.replace(/(19|20)\d{2}\s*[-\u2013\u2014]\s*(19|20)\d{2}/, ' ')
+      .replace(/\b(interior|exterior|protection|protector|advanced|basic|full|set|kit|kits|pre|cut|film|inside|inner)\b/g, ' ')
+      .replace(/[^a-z0-9\u0600-\u06FF]+/g, '-').replace(/^-+|-+$/g, '');
+    if (!base) base = 'inshield';
+    return 'inshield-' + base + (years ? '-' + years : '') + '.png';
+  }
+
   function save(img) {
-    var name = carName(img);
+    var titles = pageTitles(img);
     var src = img.currentSrc || img.src;
     return loadFonts().then(function () {
       return loadImage(src);
     }).then(function (plate) {
-      var c = draw(plate, name);
+      var c = draw(plate, titles);
       return new Promise(function (resolve, reject) {
         c.toBlob(function (blob) {
           if (!blob) { reject(new Error('no blob')); return; }
           var url = URL.createObjectURL(blob);
           var a = document.createElement('a');
           a.href = url;
-          a.download = 'inshield-' + name.toLowerCase().replace(/[^a-z0-9\u0600-\u06FF]+/g, '-').replace(/^-|-$/g, '') + '.png';
+          a.download = fileName(titles);
           document.body.appendChild(a);
           a.click();
           setTimeout(function () {
@@ -184,6 +234,8 @@
         b.disabled = false;
       });
     });
+    b.__img = img;
+    b.dataset.src = img.src;
     document.body.appendChild(b);
     return b;
   }
@@ -193,12 +245,23 @@
   function scan() {
     var img = document.querySelector('img[src*="assets/img/pages/"]');
     var have = document.getElementById(BTN_ID);
-    if (img && img.complete && img.naturalWidth > 0) {
-      if (!have) makeButton(img);
-      else if (have.dataset.src !== img.src) { have.dataset.src = img.src; have.__img = img; }
-    } else if (!img && have) {
-      have.remove();
+    if (!img) {
+      if (have) have.remove();
+      return;
     }
+    /* the plate can finish loading long after the last DOM change, and nothing else will
+       call us again, so the image's own load is what we wait on */
+    if (img.__scHooked !== true) {
+      img.__scHooked = true;
+      img.addEventListener('load', scan);
+      img.addEventListener('error', scan);
+    }
+    if (!(img.complete && img.naturalWidth > 0)) {
+      if (have && have.__img !== img) have.remove();
+      return;
+    }
+    if (!have) { makeButton(img); return; }
+    if (have.__img !== img) { have.__img = img; have.dataset.src = img.src; }
   }
 
   if (document.readyState === 'loading') {
