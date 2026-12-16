@@ -1,0 +1,28 @@
+{
+ "note": "group 4 (cabin-batch-2): MG rows first; Soueast S06/S07 frames held back pending a photographic (non-studio) frame",
+ "count": 2,
+ "entries": [
+  {
+   "model": "mg-rx9-2023-2027",
+   "file": "assets/img/interiors/mg-rx9-2023-2027.jpg",
+   "title": "MG RX9 cabin (Sibra KSA model gallery, file mg-rx9-stereo-view-825019)",
+   "artist": "Sibra (Saudi dealer) MG RX9 gallery",
+   "license": "",
+   "license_class": "unclear",
+   "source_page": "https://www.sibra.com/sa/en/new-cars/mg/rx9/images",
+   "evidence": "dealer gallery keyed to the RX9 model page; MG octagon on the wheel, full dash, screen and centre console in frame, photographic cabin with the city through the glass",
+   "years_hit": []
+  },
+  {
+   "model": "mg-gt-2025-2027",
+   "file": "assets/img/interiors/mg-gt-2025-2027.jpg",
+   "title": "MG GT cabin (Sibra KSA model gallery, file mg-gt-dashboard-view-601737)",
+   "artist": "Sibra (Saudi dealer) MG GT gallery",
+   "license": "",
+   "license_class": "unclear",
+   "source_page": "https://www.sibra.com/sa/en/new-cars/mg/gt/images",
+   "evidence": "dealer gallery keyed to the MG GT model page; MG octagon on the wheel, dash and centre console in frame, photographic cabin with the city through the glass",
+   "years_hit": []
+  }
+ ]
+}
