@@ -3583,33 +3583,3 @@ body.has-host-badge .kp-bar { bottom: calc(72px + env(safe-area-inset-bottom)); 
 .group-list.is-three .group-card { background: #fff; border: 2px solid #95CB73; border-radius: 14px; }
 .group-list.is-three .group-card h3 { color: #1f2f1f; }
 .group-list.is-three .group-card .en { color: #448335; }
-
-/* ============================================================
-   الكارت بقى حاجة واحدة: حد وزوايا وتعبئة بيجمعوا الرسم والاسم
-   والسنين وسطر التواصل. الفاصل الرقيق قبل التواصل بيخليه تابع
-   للعربية نفسها، مش سطر سايب على الصفحة.
-   ============================================================ */
-.model-card {
-  border: 1px solid rgba(149, 203, 115, .9);
-  border-radius: 16px;
-  background: #fff;
-  box-shadow: 0 1px 2px rgba(68, 131, 53, .07);
-  padding: 10px 12px 0;
-  overflow: hidden;
-}
-.model-card .mc-photo { border-radius: 10px; overflow: hidden; }
-.model-card .mc-body { padding-block: 8px 2px; }
-.model-card .mc-contacts {
-  margin-block-start: auto;
-  border-top: 1px solid rgba(149, 203, 115, .55);
-  padding-block: 8px;
-}
-/* الوضع المضغوط (سطر سطر) بيفضل من غير حد: الحد بيقفل الصفوف على بعضها */
-.model-grid.is-list .model-card, #modelGrid.is-list > .model-card,
-#mDocGrid.is-list > .model-card, #mUncGrid.is-list > .model-card {
-  border: 0; border-radius: 0; background: transparent; box-shadow: none; padding: 0;
-}
-.model-grid.is-list .model-card .mc-contacts, #modelGrid.is-list > .model-card .mc-contacts,
-#mDocGrid.is-list > .model-card .mc-contacts, #mUncGrid.is-list > .model-card .mc-contacts {
-  border-top: 0; padding-block: 0;
-}
