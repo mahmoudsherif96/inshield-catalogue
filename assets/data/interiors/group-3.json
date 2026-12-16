@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 42,
+ "count": 44,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -75,6 +75,30 @@
    "years_hit": [
     2025
    ]
+  },
+  {
+   "model": "avatr-06-2025",
+   "file": "assets/img/interiors/avatr-06-2025.jpg",
+   "title": "AVATR 06 cabin (avatr.com, 06 model page, huawei-cockpit_01)",
+   "artist": "AVATR",
+   "license": "Manufacturer press asset",
+   "license_class": "official-press",
+   "source_page": "https://www.avatr.com/06",
+   "evidence": "manufacturer-model-page",
+   "years_hit": [],
+   "note": "manufacturer press photograph"
+  },
+  {
+   "model": "avatr-11-2023-2025",
+   "file": "assets/img/interiors/avatr-11-2023-2025.jpg",
+   "title": "AVATR 11 cabin (avatr.com, 11 model page, luxury-cockpit)",
+   "artist": "AVATR",
+   "license": "Manufacturer press asset",
+   "license_class": "official-press",
+   "source_page": "https://www.avatr.com/11",
+   "evidence": "manufacturer-model-page",
+   "years_hit": [],
+   "note": "manufacturer render, not a photograph"
   },
   {
    "model": "ds-7-2019-2025",
