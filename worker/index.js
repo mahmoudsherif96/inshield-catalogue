@@ -116,6 +116,84 @@ function yearsOf(row) {
   return [];
 }
 
+function b64(bytes) {
+  const b = new Uint8Array(bytes);
+  let s = '';
+  for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+
+function ghHeaders(env) {
+  return {
+    authorization: 'Bearer ' + env.GITHUB_TOKEN,
+    accept: 'application/vnd.github+json',
+    'user-agent': 'inshield-admin-panel',
+    'content-type': 'application/json'
+  };
+}
+
+/* One atomic commit for every file the panel touches, against the live head.
+   files: [{path, content}] where content is a string (text) or Uint8Array,
+   or {path, content: null} to delete. */
+async function commitFiles(env, message, files) {
+  const repo = env.GITHUB_REPO || 'mahmoudsherif96/inshield-catalogue';
+  const get = async (p) => {
+    const r = await fetch('https://api.github.com' + p, { headers: ghHeaders(env) });
+    if (!r.ok) throw new Error('github ' + p + ' ' + r.status);
+    return r.json();
+  };
+  const post = async (p, body, method) => {
+    const r = await fetch('https://api.github.com' + p, { method: method || 'POST', headers: ghHeaders(env), body: JSON.stringify(body) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error('github ' + p + ' ' + r.status + ' ' + (j.message || ''));
+    return j;
+  };
+  const ref = await get('/repos/' + repo + '/git/ref/heads/main');
+  const headSha = ref.object.sha;
+  const head = await get('/repos/' + repo + '/git/commits/' + headSha);
+  const tree = [];
+  for (const f of files) {
+    if (f.content === null) { tree.push({ path: f.path, mode: '100644', type: 'blob', sha: null }); continue; }
+    const bytes = typeof f.content === 'string' ? new TextEncoder().encode(f.content) : f.content;
+    const blob = await post('/repos/' + repo + '/git/blobs', { content: b64(bytes), encoding: 'base64' });
+    tree.push({ path: f.path, mode: '100644', type: 'blob', sha: blob.sha });
+  }
+  const newTree = await post('/repos/' + repo + '/git/trees', { base_tree: head.tree.sha, tree });
+  const commit = await post('/repos/' + repo + '/git/commits', { message, tree: newTree.sha, parents: [headSha] });
+  const upd = await fetch('https://api.github.com/repos/' + repo + '/git/refs/heads/main', {
+    method: 'PATCH', headers: ghHeaders(env), body: JSON.stringify({ sha: commit.sha, force: false })
+  });
+  if (!upd.ok) throw new Error('github ref update ' + upd.status);
+  return { sha: commit.sha, url: 'https://github.com/' + repo + '/commit/' + commit.sha };
+}
+
+/* The repo file the panel owns. The deploy copies it into KV as a cache; the
+   worker reads the repo copy first and only falls back to KV. */
+const REPO_MODELS = '/assets/data/admin-models.json';
+
+async function readRepoModels(env, request) {
+  try {
+    const res = await env.ASSETS.fetch(new Request(new URL(REPO_MODELS, request.url).toString(), { headers: { accept: 'application/json' } }));
+    if (res.ok) {
+      const j = await res.json();
+      if (j && Array.isArray(j.models)) return j;
+    }
+  } catch (e) {}
+  try {
+    const cached = env.CATALOGUE_KV ? await env.CATALOGUE_KV.get('repo:admin-models', 'json') : null;
+    if (cached && Array.isArray(cached.models)) return cached;
+  } catch (e) {}
+  return { models: [] };
+}
+
+/* Rows the panel published that the last deploy has not picked up yet. */
+async function pendingRows(env) {
+  try {
+    const live = await readLive(env);
+    return live.models || [];
+  } catch (e) { return []; }
+}
+
 async function readLive(env) {
   if (!env.CATALOGUE_KV) return { models: [], publishedAt: null };
   const live = await env.CATALOGUE_KV.get('live:v1', 'json');
@@ -130,14 +208,19 @@ async function readDraft(env) {
 async function mergedCatalogue(env, request) {
   const data = await assetJson(env, request, '/assets/data/catalogue.json');
   if (!data) return env.ASSETS.fetch(request);
-  let live = { models: [], publishedAt: null };
-  try { live = await readLive(env); } catch (e) { live = { models: [], publishedAt: null }; }
-  if (!live.models.length) {
-    data.adminOverlay = { count: 0, publishedAt: live.publishedAt || null };
+  let rows = [];
+  try {
+    const repoRows = await readRepoModels(env, request);
+    rows = rows.concat(repoRows.models || []);
+    const pend = await pendingRows(env);
+    rows = rows.concat(pend);
+  } catch (e) { rows = []; }
+  if (!rows.length) {
+    data.adminOverlay = { count: 0, publishedAt: null };
     return jsonResp(data);
   }
   try {
-  for (const row of live.models) {
+  for (const row of rows) {
     let brand = (data.brands || []).find((b) => b.id === row.brandId);
     if (!brand) {
       brand = { id: row.brandId, name: row.brandName, ar: row.brandAr || row.brandName, popular: false, models: [] };
@@ -158,7 +241,7 @@ async function mergedCatalogue(env, request) {
       });
     }
   }
-  data.adminOverlay = { count: live.models.length, publishedAt: live.publishedAt || null };
+  data.adminOverlay = { count: rows.length, publishedAt: null };
   } catch (e) {
     /* never let the overlay break the catalogue: fall back to the static file */
   }
@@ -169,10 +252,12 @@ async function mergedPages(env, request) {
   const data = await assetJson(env, request, '/assets/data/pages-manifest.json');
   if (!data) return env.ASSETS.fetch(request);
   try {
-    const live = await readLive(env);
-    if (live.models.length) {
+    const repoRows = await readRepoModels(env, request);
+    const pend = await pendingRows(env);
+    const rows = (repoRows.models || []).concat(pend);
+    if (rows.length) {
       if (!Array.isArray(data.pages)) data.pages = [];
-      for (const row of live.models) {
+      for (const row of rows) {
         if (!row.file) continue;
         if (!data.pages.some((p) => p.handle === row.handle)) {
           data.pages.push({ handle: row.handle, pageName: row.handle, png: row.file, model: row.name, legend: 'complete', addedBy: 'panel' });
@@ -187,8 +272,8 @@ async function mergedPages(env, request) {
 
 async function serveKit(env, request, path) {
   const file = path.slice('/assets/img/pages/'.length);
-  const hit = await env.CATALOGUE_KV.get('img:' + file, 'arrayBuffer');
-  if (!hit) return new Response('Not found', { status: 404, headers: { 'content-type': 'text/plain' } });
+  const hit = env.CATALOGUE_KV ? await env.CATALOGUE_KV.get('img:' + file, 'arrayBuffer') : null;
+  if (!hit) return env.ASSETS.fetch(request);
   const ext = (file.split('.').pop() || '').toLowerCase();
   const type = ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : ext === 'svg' ? 'image/svg+xml' : ext === 'jpg' || ext === 'jpeg' ? 'image/jpeg' : 'application/octet-stream';
   return new Response(hit, {
@@ -248,20 +333,22 @@ async function api(request, env, url) {
       brands.push({ id: b.id, name: b.name, ar: b.ar });
     });
     const seen = new Set(brands.map((b) => b.id));
-    live.models.forEach((r) => {
+    const repoRows = await readRepoModels(env, request);
+    const allRows = (repoRows.models || []).concat(live.models.filter((r) => !(repoRows.models || []).some((x) => x.handle === r.handle)));
+    allRows.forEach((r) => {
       if (!seen.has(r.brandId)) { seen.add(r.brandId); brands.push({ id: r.brandId, name: r.brandName, ar: r.brandAr || r.brandName }); }
     });
     brands.sort((a, b) => String(a.name).localeCompare(String(b.name), 'en'));
     return jsonResp({
       ok: true,
       user: String(env.ADMIN_USER || ''),
-      liveCount: live.models.length,
+      liveCount: allRows.length,
       draftCount: draft.models.length,
       publishedAt: live.publishedAt || null,
       staticCount,
       brands,
       draft: draft.models.map((r) => ({ id: r.id, brandName: r.brandName, name: r.name, ar: r.ar, years: yearsOf(r), file: r.file || null, url: r.file ? '/assets/img/pages/' + r.file : null })),
-      live: live.models.map((r) => ({ id: r.id, handle: r.handle, brandId: r.brandId, name: r.name, url: r.file ? '/assets/img/pages/' + r.file : null }))
+      live: allRows.map((r) => ({ id: r.id, handle: r.handle, brandId: r.brandId, name: r.name, ar: r.ar, url: r.file ? '/assets/img/pages/' + r.file : null }))
     });
   }
 
@@ -351,39 +438,59 @@ async function api(request, env, url) {
     let body = {};
     try { body = await request.json(); } catch (e) {}
     const handle = String(body.handle || '');
+    const repoDoc = await readRepoModels(env, request);
+    const inRepo = (repoDoc.models || []).some((r) => r.handle === handle);
     const live = await readLive(env);
-    const gone = live.models.find((r) => r.handle === handle);
-    if (!gone) return jsonResp({ ok: false, error: 'الموديل مش منشور من اللوحة' }, 404);
-    live.models = live.models.filter((r) => r.handle !== handle);
-    live.publishedAt = new Date().toISOString();
-    live.version = (live.version || 0) + 1;
-    await env.CATALOGUE_KV.put('live:v1', JSON.stringify(live));
-    if (gone.file) {
-      const draft = await readDraft(env);
-      if (!draft.models.some((r) => r.file === gone.file)) await env.CATALOGUE_KV.delete('img:' + gone.file);
+    const inPending = live.models.some((r) => r.handle === handle);
+    if (!inRepo && !inPending) return jsonResp({ ok: false, error: 'الموديل مش من اللوحة' }, 404);
+    let commit = null;
+    if (inRepo) {
+      const gone = repoDoc.models.find((r) => r.handle === handle);
+      const kept = repoDoc.models.filter((r) => r.handle !== handle);
+      const files = [{ path: 'assets/data/admin-models.json', content: JSON.stringify({ version: 1, updated: new Date().toISOString(), models: kept }, null, 2) + '\n' }];
+      if (gone && gone.file && !kept.some((r) => r.file === gone.file)) files.push({ path: 'assets/img/pages/' + gone.file, content: null });
+      commit = await commitFiles(env, 'InShield admin: remove ' + (gone && gone.name ? gone.name : handle) + ' from the catalogue', files);
     }
-    return jsonResp({ ok: true, count: live.models.length, handle });
+    if (inPending) {
+      live.models = live.models.filter((r) => r.handle !== handle);
+      live.publishedAt = new Date().toISOString();
+      await env.CATALOGUE_KV.put('live:v1', JSON.stringify(live));
+    }
+    return jsonResp({ ok: true, handle, commit });
   }
 
   if (path === 'publish' && method === 'POST') {
+    if (!env.GITHUB_TOKEN) return jsonResp({ ok: false, error: 'النشر للسيرفر مش متظبط (توكن GitHub ناقص)' }, 503);
     const draft = await readDraft(env);
     if (!draft.models.length) return jsonResp({ ok: false, error: 'مفيش حاجة في المسودة' }, 400);
     for (const r of draft.models) {
       if (!r.handle || !r.name || !r.ar || !r.brandName || !r.file) return jsonResp({ ok: false, error: 'فيه موديل ناقص بيانات' }, 400);
       if (!(await env.CATALOGUE_KV.get('img:' + r.file))) return jsonResp({ ok: false, error: 'صورة ' + r.name + ' مش موجودة' }, 400);
     }
-    const live = await readLive(env);
+    const repoDoc = await readRepoModels(env, request);
+    const models = (repoDoc.models || []).slice();
+    for (const r of draft.models) if (!models.some((x) => x.handle === r.handle)) models.push(r);
+    const files = [{
+      path: 'assets/data/admin-models.json',
+      content: JSON.stringify({ version: 1, updated: new Date().toISOString(), models }, null, 2) + '\n'
+    }];
     for (const r of draft.models) {
-      if (!live.models.some((x) => x.handle === r.handle)) live.models.push(r);
+      const buf = await env.CATALOGUE_KV.get('img:' + r.file, 'arrayBuffer');
+      if (buf) files.push({ path: 'assets/img/pages/' + r.file, content: new Uint8Array(buf) });
     }
+    const names = draft.models.map((r) => r.name).join(', ');
+    const commit = await commitFiles(env, 'InShield admin: add ' + names + ' (panel)', files);
+    /* keep the new rows visible in the seconds before the deploy lands */
+    const live = await readLive(env);
+    for (const r of draft.models) if (!live.models.some((x) => x.handle === r.handle)) live.models.push(r);
     live.publishedAt = new Date().toISOString();
-    live.version = (live.version || 0) + 1;
     await env.CATALOGUE_KV.put('live:v1', JSON.stringify(live));
     await env.CATALOGUE_KV.put('draft:v1', JSON.stringify({ models: [], updatedAt: live.publishedAt }));
     return jsonResp({
       ok: true,
+      commit,
       publishedAt: live.publishedAt,
-      count: live.models.length,
+      count: models.length,
       links: draft.models.map((r) => ({ name: r.name, ar: r.ar, url: '/#/kit/' + r.brandId + '/' + r.handle, image: '/assets/img/pages/' + r.file }))
     });
   }

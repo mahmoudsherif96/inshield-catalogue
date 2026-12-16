@@ -322,9 +322,10 @@ document.getElementById('pub').addEventListener('click',async function(){
   if(!j.ok){toast(j.error||'النشر فشل');b.disabled=false;return;}
   var out=document.getElementById('pubout');
   out.className='pub on';
-  out.innerHTML='<p class="ok">تم النشر على الموقع. اضغط على الموديل تشوف كارتة لايف:</p>'+
+  out.innerHTML='<p class="ok">اتحفظ في الريبو واتنشر. اضغط على الموديل تشوف كارتة لايف:</p>'+
     (j.links||[]).map(function(l){return '<a href="'+h(l.url)+'" target="_blank" rel="noopener">افتح كارت '+h(l.ar||l.name)+' ←</a>';}).join('<br>')+
-    '<p class="muted" style="margin-top:8px">وقت النشر: '+new Date(j.publishedAt).toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'})+'</p>';
+    (j.commit&&j.commit.url?'<p style="margin:8px 0 0"><a href="'+h(j.commit.url)+'" target="_blank" rel="noopener">شوف الكوميت في جيتهاب ←</a></p>':'')+
+    '<p class="muted" style="margin-top:8px">وقت النشر: '+new Date(j.publishedAt).toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'})+' · الكارت بيظهر لكل الناس بعد ما الديبلوي يخلص (حوالي دقيقة)</p>';
   S.models=[];load();loadModels();
   b.disabled=true;
 });
