@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 48,
+ "count": 49,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -147,6 +147,18 @@
    "source_page": "https://commons.wikimedia.org/wiki/File%3ADashboard_of_a_Hongqi_HQ9_%2820230312112813%29.jpg",
    "evidence": "commons-category-title",
    "years_hit": []
+  },
+  {
+   "model": "hongqi-hs3-2024-2027",
+   "file": "assets/img/interiors/hongqi-hs3-2024-2027.jpg",
+   "title": "Hongqi HS3 front cabin (hongqi-auto.com, hs3 high_5)",
+   "artist": "Hongqi",
+   "license": "Manufacturer press asset",
+   "license_class": "official-press",
+   "source_page": "https://www.hongqi-auto.com/pages/cartype/cartype_hs3.html",
+   "evidence": "manufacturer-model-page",
+   "years_hit": [],
+   "note": "manufacturer render, not a photograph"
   },
   {
    "model": "hongqi-hs5-2020",
