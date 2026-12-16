@@ -52,7 +52,13 @@ export function loginPage() {
   <div class="brand"><span class="mark">IS</span><div><b>InShield</b><i>لوحة الإدارة</i></div></div>
   <form id="f">
     <div style="margin-bottom:12px"><label for="u">اسم المستخدم</label><input id="u" name="u" autocomplete="username" dir="ltr" required></div>
-    <div style="margin-bottom:6px"><label for="p">كلمة المرور</label><input id="p" name="p" type="password" autocomplete="current-password" dir="ltr" required></div>
+    <div style="margin-bottom:6px"><label for="p">كلمة المرور</label>
+      <div style="position:relative">
+        <input id="p" name="p" type="password" autocomplete="current-password" dir="ltr" required
+               autocapitalize="none" autocorrect="off" spellcheck="false" style="padding-inline-end:64px">
+        <button type="button" id="eye" aria-label="إظهار كلمة المرور"
+                style="position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);padding:6px 10px;font-size:12px;background:transparent;border:1px solid var(--line)">إظهار</button>
+      </div></div>
     <p class="err" id="e"></p>
     <button class="primary" id="go" type="submit">دخول</button>
   </form>
@@ -60,11 +66,18 @@ export function loginPage() {
 </div></div>
 <script>
 var f=document.getElementById('f'),e=document.getElementById('e'),go=document.getElementById('go');
+var pw=document.getElementById('p'),eye=document.getElementById('eye');
+eye.addEventListener('click',function(){
+  var on=pw.type==='password';
+  pw.type=on?'text':'password';
+  eye.textContent=on?'إخفاء':'إظهار';
+  eye.setAttribute('aria-label',on?'إخفاء كلمة المرور':'إظهار كلمة المرور');
+});
 f.addEventListener('submit',async function(ev){
   ev.preventDefault();e.textContent='';go.disabled=true;
   try{
     var r=await fetch('/api/admin/login',{method:'POST',headers:{'content-type':'application/json','x-inshield':'1'},
-      body:JSON.stringify({u:document.getElementById('u').value,p:document.getElementById('p').value})});
+      body:JSON.stringify({u:document.getElementById('u').value,p:document.getElementById('p').value.trim()})});
     var j=await r.json();
     if(j.ok){location.replace('/admin');return;}
     e.textContent=j.error||'مش عارف أدخلك';
@@ -163,6 +176,20 @@ th{color:var(--muted);font-weight:600;position:sticky;top:0;background:#08170f}
     <h2>المنشور من اللوحة</h2>
     <p class="muted" id="lnote">مفيش موديلات مضافة من اللوحة.</p>
     <div class="list" id="llist"></div>
+  </section>
+
+  <section class="card">
+    <h2>تغيير كلمة المرور</h2>
+    <form id="pwf" class="row">
+      <div><label for="pwc">كلمة المرور الحالية</label><input id="pwc" type="password" dir="ltr" autocomplete="current-password" autocapitalize="none" spellcheck="false"></div>
+      <div class="row g2">
+        <div><label for="pwn">الجديدة</label><input id="pwn" type="password" dir="ltr" autocomplete="new-password" autocapitalize="none" spellcheck="false"></div>
+        <div><label for="pwn2">الجديدة تاني</label><input id="pwn2" type="password" dir="ltr" autocomplete="new-password" autocapitalize="none" spellcheck="false"></div>
+      </div>
+      <p class="muted" style="margin:0">٨ حروف على الأقل. بعد التغيير، أي جهاز تاني كان داخل بيتشال.</p>
+      <p class="err" id="pwe"></p>
+      <div><button class="primary" id="pwbtn" type="submit">غيّر كلمة المرور</button></div>
+    </form>
   </section>
 
   <section class="card">
@@ -329,6 +356,22 @@ document.getElementById('pub').addEventListener('click',async function(){
     '<p class="muted" style="margin-top:8px">وقت النشر: '+new Date(j.publishedAt).toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'})+' · الكارت بيظهر لكل الناس بعد ما الديبلوي يخلص (حوالي دقيقة)</p>';
   S.models=[];load();loadModels();
   b.disabled=true;
+});
+document.getElementById('pwf').addEventListener('submit',async function(ev){
+  ev.preventDefault();
+  var e=document.getElementById('pwe'),b=document.getElementById('pwbtn');
+  e.textContent='';b.disabled=true;
+  var j=await api('password',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({
+    current:document.getElementById('pwc').value,
+    next:document.getElementById('pwn').value,
+    again:document.getElementById('pwn2').value
+  })});
+  if(j.ok){
+    e.textContent='';
+    toast('اتغيرت. أي جهاز تاني اتعمله خروج.');
+    document.getElementById('pwf').reset();
+  } else { e.textContent=j.error||'مش عارف أغيّرها'; }
+  b.disabled=false;
 });
 document.getElementById('q').addEventListener('input',paintModels);
 document.getElementById('out').addEventListener('click',async function(){

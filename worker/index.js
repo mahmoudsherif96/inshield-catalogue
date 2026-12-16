@@ -10,7 +10,7 @@
 import { loginPage, panelPage } from './ui.js';
 
 const COOKIE = 'inshield_admin';
-const SESSION_SECONDS = 8 * 60 * 60;
+const SESSION_SECONDS = 30 * 24 * 60 * 60;
 const FAIL_LIMIT = 8;
 const FAIL_WINDOW_MS = 15 * 60 * 1000;
 const MAX_UPLOAD = 6 * 1024 * 1024;
@@ -51,12 +51,47 @@ async function pbkdf2(pw, salt, iterations) {
 }
 
 /* ADMIN_PASS_HASH = pbkdf2$sha256$<iterations>$<salt b64url>$<hash b64url> */
+function normPass(p) {
+  try { return String(p == null ? '' : p).normalize('NFKC').trim(); }
+  catch (e) { return String(p == null ? '' : p).trim(); }
+}
+
+/* The panel can change its own password, so the hash lives in KV; the Worker
+   secret is the seed that a fresh deploy or a wiped KV falls back to. */
+async function effectiveHash(env) {
+  try {
+    if (env.CATALOGUE_KV) {
+      const stored = await env.CATALOGUE_KV.get('admin:pass');
+      if (stored && stored.indexOf('pbkdf2$') === 0) return stored;
+    }
+  } catch (e) {}
+  return env.ADMIN_PASS_HASH || '';
+}
+
+async function sessionEpoch(env) {
+  try {
+    if (env.CATALOGUE_KV) {
+      const v = await env.CATALOGUE_KV.get('admin:epoch');
+      const n = parseInt(v, 10);
+      if (Number.isFinite(n)) return n;
+    }
+  } catch (e) {}
+  return 0;
+}
+
+async function hashPassword(pw) {
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const iterations = 100000;
+  const bits = await pbkdf2(normPass(pw), salt, iterations);
+  return 'pbkdf2$sha256$' + iterations + '$' + b64u(salt) + '$' + b64u(bits);
+}
+
 async function verifyPassword(pw, stored) {
   const p = String(stored || '').split('$');
   if (p.length !== 5 || p[0] !== 'pbkdf2' || p[1] !== 'sha256') return false;
   const iterations = parseInt(p[2], 10);
   if (!iterations || iterations < 1000) return false;
-  const got = await pbkdf2(pw, unb64u(p[3]), iterations);
+  const got = await pbkdf2(normPass(pw), unb64u(p[3]), iterations);
   return eqBytes(got, unb64u(p[4]));
 }
 
@@ -78,13 +113,23 @@ function cookieValue(req, name) {
 async function sessionFrom(req, env) {
   if (!env.SESSION_SECRET) return null;
   const raw = cookieValue(req, COOKIE);
-  const dot = raw.indexOf('.');
-  if (dot < 1) return null;
-  const exp = parseInt(raw.slice(0, dot), 10);
+  const parts = raw.split('.');
+  if (parts.length !== 3) return null;
+  const exp = parseInt(parts[0], 10);
+  const ep = parseInt(parts[1], 10);
   if (!exp || exp < Math.floor(Date.now() / 1000)) return null;
-  const want = await sign(env.SESSION_SECRET, 'v1.' + exp);
-  if (!eqBytes(enc.encode(want), enc.encode(raw.slice(dot + 1)))) return null;
-  return { exp };
+  if (!Number.isFinite(ep)) return null;
+  const want = await sign(env.SESSION_SECRET, 'v2.' + exp + '.' + ep);
+  if (!eqBytes(enc.encode(want), enc.encode(parts[2]))) return null;
+  if (ep !== (await sessionEpoch(env))) return null;
+  return { exp, ep };
+}
+
+async function issueSession(env, res) {
+  const exp = Math.floor(Date.now() / 1000) + SESSION_SECONDS;
+  const ep = await sessionEpoch(env);
+  const token = exp + '.' + ep + '.' + (await sign(env.SESSION_SECRET, 'v2.' + exp + '.' + ep));
+  return jsonResp(res, 200, { 'set-cookie': `${COOKIE}=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${SESSION_SECONDS}` });
 }
 
 function clientIp(req) {
@@ -295,23 +340,19 @@ async function api(request, env, url) {
     let body = {};
     try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات غير مقروءة' }, 400); }
     const user = String(body.u || '').trim();
-    const pass = String(body.p || '');
-    if (!env.ADMIN_USER || !env.ADMIN_PASS_HASH || !env.SESSION_SECRET) {
+    const pass = normPass(body.p);
+    if (!env.ADMIN_USER || !env.SESSION_SECRET || !(await effectiveHash(env))) {
       return jsonResp({ ok: false, error: 'إعداد الأكونت لسه ما اكتملش على السيرفر' }, 503);
     }
     const userOk = eqBytes(enc.encode(user), enc.encode(String(env.ADMIN_USER)));
-    const passOk = await verifyPassword(pass, env.ADMIN_PASS_HASH);
+    const passOk = await verifyPassword(pass, await effectiveHash(env));
     if (!userOk || !passOk) {
       noteFail(ip);
       await new Promise((r) => setTimeout(r, 350));
       return jsonResp({ ok: false, error: 'الاسم أو كلمة المرور غلط' }, 401);
     }
     fails.delete(ip);
-    const exp = Math.floor(Date.now() / 1000) + SESSION_SECONDS;
-    const token = exp + '.' + (await sign(env.SESSION_SECRET, 'v1.' + exp));
-    return jsonResp({ ok: true, user: String(env.ADMIN_USER) }, 200, {
-      'set-cookie': `${COOKIE}=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${SESSION_SECONDS}`
-    });
+    return issueSession(env, { ok: true, user: String(env.ADMIN_USER) });
   }
 
   if (path === 'logout' && method === 'POST') {
@@ -322,6 +363,22 @@ async function api(request, env, url) {
   if (!session) return jsonResp({ ok: false, error: 'مش مسجل دخول' }, 401);
   if (method !== 'GET' && request.headers.get('x-inshield') !== '1') {
     return jsonResp({ ok: false, error: 'طلب مرفوض' }, 403);
+  }
+
+  if (path === 'password' && method === 'POST') {
+    let body = {};
+    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات غير مقروءة' }, 400); }
+    const current = normPass(body.current);
+    const next = normPass(body.next);
+    const again = normPass(body.again);
+    if (!(await verifyPassword(current, await effectiveHash(env)))) return jsonResp({ ok: false, error: 'كلمة المرور الحالية غلط' }, 401);
+    if (next.length < 8) return jsonResp({ ok: false, error: 'الجديدة لازم ٨ حروف على الأقل' }, 400);
+    if (next !== again) return jsonResp({ ok: false, error: 'الجديدة مش متطابقة في الخانتين' }, 400);
+    if (next === current) return jsonResp({ ok: false, error: 'الجديدة هي هي القديمة' }, 400);
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    await env.CATALOGUE_KV.put('admin:pass', await hashPassword(next));
+    await env.CATALOGUE_KV.put('admin:epoch', String(Date.now()));
+    return issueSession(env, { ok: true, changed: true });
   }
 
   if (path === 'state' && method === 'GET') {
