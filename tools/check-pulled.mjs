@@ -4,9 +4,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const dist = process.argv[2] || '.';
-const cat = JSON.parse(fs.readFileSync(path.join(dist, 'assets/data/catalogue.json'), 'utf8'));
-const dir = path.join(dist, 'assets/data/interiors');
+const arg = process.argv[2] || 'live';
+const LIVE = 'https://inshield-catalogue.inshield-eg.workers.dev/assets/data/catalogue.json';
+const dist = arg === 'live' ? null : arg;
+// The deployed catalogue is the one customers load, and the merge rewrites the
+// interior fields on every deploy, so the repo copy is not the thing to test.
+const cat = arg === 'live'
+  ? JSON.parse(await (await fetch(LIVE + '?cb=' + Date.now())).text())
+  : JSON.parse(fs.readFileSync(path.join(dist, 'assets/data/catalogue.json'), 'utf8'));
+const dir = path.join(process.cwd(), 'assets/data/interiors');
 const pulled = new Map();
 for (const f of fs.readdirSync(dir)) {
   if (!/^group-.*\.json$/.test(f)) continue;
@@ -21,7 +27,7 @@ for (const [id, p] of pulled) {
   if (!m) { bad.push(`${id}: pulled (${p.file}) but no catalogue row`); continue; }
   if (m.interior) bad.push(`${id}: pulled (${p.file}) but still serves ${m.interior}`);
 }
-console.log(`pulled rows: ${pulled.size}`);
+console.log(`pulled rows: ${pulled.size} (catalogue: ${arg === 'live' ? 'live' : dist})`);
 if (bad.length) {
   console.error(`::error::${bad.length} pulled row(s) still serve a photo`);
   for (const b of bad) console.error('  ' + b);

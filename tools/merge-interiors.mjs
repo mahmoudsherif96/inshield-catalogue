@@ -88,6 +88,17 @@ for (const brand of cat.brands || []) {
   }
 }
 
+const bad = summary.filter(s => s.missingFile.length || s.unknownModel.length || s.keptExisting.length);
+if (bad.length) {
+  for (const s of bad) {
+    for (const m of s.missingFile) console.error(`[interiors] FAIL ${s.group}: no image file for ${m}`);
+    for (const m of s.unknownModel) console.error(`[interiors] FAIL ${s.group}: no such model id ${m}`);
+    for (const m of s.keptExisting) console.error(`[interiors] FAIL ${s.group}: ${m} (add supersedes:true to replace an existing photo)`);
+  }
+  const n = bad.reduce((t, s) => t + s.missingFile.length + s.unknownModel.length + s.keptExisting.length, 0);
+  console.error(`::error::${n} ledger entr(y/ies) could not be wired; failing the build`);
+  process.exit(1);
+}
 if (totalChanged > 0) {
   fs.writeFileSync(CAT, JSON.stringify(cat, null, 1) + '\n');
 }
@@ -99,17 +110,6 @@ for (const s of summary) {
   for (const m of s.missingFile) console.log(`[interiors]   skipped, no image file: ${m}`);
   for (const m of s.unknownModel) console.log(`[interiors]   skipped, no such model id: ${m}`);
   for (const m of s.keptExisting) console.log(`[interiors]   kept existing: ${m}`);
-}
-const bad = summary.filter(s => s.missingFile.length || s.unknownModel.length || s.keptExisting.length);
-if (bad.length) {
-  for (const s of bad) {
-    for (const m of s.missingFile) console.error(`[interiors] FAIL ${s.group}: no image file for ${m}`);
-    for (const m of s.unknownModel) console.error(`[interiors] FAIL ${s.group}: no such model id ${m}`);
-    for (const m of s.keptExisting) console.error(`[interiors] FAIL ${s.group}: ${m} (add supersedes:true to replace an existing photo)`);
-  }
-  const n = bad.reduce((t, s) => t + s.missingFile.length + s.unknownModel.length + s.keptExisting.length, 0);
-  console.error(`::error::${n} ledger entr(y/ies) could not be wired; failing the build`);
-  process.exit(1);
 }
 console.log(`[interiors] total wired models: ${totalWired}, newly set in this deploy: ${totalChanged}`);
 
