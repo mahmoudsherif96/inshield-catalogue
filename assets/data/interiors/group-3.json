@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 270,
+ "count": 269,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -2600,18 +2600,6 @@
    "license": "Manufacturer press image",
    "license_class": "official-press",
    "source_page": "https://www.autohome.com.cn/cars/imgs-7513-x-10-x/0.html",
-   "evidence": "manufacturer-press-gallery",
-   "years_hit": [],
-   "note": "manufacturer official interior photograph, via autohome.com.cn"
-  },
-  {
-   "model": "baic-bj40c-2023-2025",
-   "file": "assets/img/interiors/baic-bj40c-2023-2025.jpg",
-   "title": "北京越野BJ40 interior (autohome official gallery)",
-   "artist": "Manufacturer",
-   "license": "Manufacturer press image",
-   "license_class": "official-press",
-   "source_page": "https://www.autohome.com.cn/cars/imgs-623-x-10-x/0.html",
    "evidence": "manufacturer-press-gallery",
    "years_hit": [],
    "note": "manufacturer official interior photograph, via autohome.com.cn"
