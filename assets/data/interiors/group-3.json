@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 268,
+ "count": 253,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -919,30 +919,6 @@
    "note": "photograph from Wikimedia Commons"
   },
   {
-   "model": "aston-martin-dbx-interior-protection-kit-2022-2024",
-   "file": "assets/img/interiors/aston-martin-dbx-interior-protection-kit-2022-2024.jpg",
-   "title": "Aston Martin DBX 707 (2023) (52956724429)",
-   "artist": "Charles from Port Chester, New York",
-   "license": "CC BY 2.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Aston_Martin_DBX_707_(2023)_(52956724429).jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
-   "model": "avatr-12-2024-2025",
-   "file": "assets/img/interiors/avatr-12-2024-2025.jpg",
-   "title": "Avatr 12 003",
-   "artist": "Zoerides",
-   "license": "CC0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Avatr_12_003.jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
    "model": "baic-u5-plus-2023-2027",
    "file": "assets/img/interiors/baic-u5-plus-2023-2027.jpg",
    "title": "2025 BAIC U5 Plus interior",
@@ -1010,18 +986,6 @@
    "license": "CC0",
    "license_class": "commons",
    "source_page": "https://commons.wikimedia.org/wiki/File:Changan_CS75_Plus_interior.jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
-   "model": "cupra-formentor-2021-2027",
-   "file": "assets/img/interiors/cupra-formentor-2021-2027.jpg",
-   "title": "Cupra Formentor VZ5 Auto Zuerich 2021 IMG 0569",
-   "artist": "Alexander Migl",
-   "license": "CC BY-SA 4.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Cupra_Formentor_VZ5_Auto_Zuerich_2021_IMG_0569.jpg",
    "evidence": "commons-file",
    "years_hit": [],
    "note": "photograph from Wikimedia Commons"
@@ -1099,78 +1063,6 @@
    "note": "photograph from Wikimedia Commons"
   },
   {
-   "model": "haval-h5-interior-protection-kit-2020",
-   "file": "assets/img/interiors/haval-h5-interior-protection-kit-2020.jpg",
-   "title": "2017 Hongqi H5 interior",
-   "artist": "User3204",
-   "license": "CC BY-SA 4.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:2017_Hongqi_H5_interior.jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
-   "model": "haval-h9-interior-protection-kit-2021-2024",
-   "file": "assets/img/interiors/haval-h9-interior-protection-kit-2021-2024.jpg",
-   "title": "GWM Haval H9 2.4 LUX 4x4 interior",
-   "artist": "Ethan Llamas",
-   "license": "CC BY-SA 4.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:GWM_Haval_H9_2.4_LUX_4x4_interior.jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
-   "model": "honda-pilot-2018-2022",
-   "file": "assets/img/interiors/honda-pilot-2018-2022.jpg",
-   "title": "2023 Honda Pilot interior",
-   "artist": "deathpallie325",
-   "license": "CC BY-SA 4.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:2023_Honda_Pilot_interior.jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
-   "model": "honda-stepwgn-2022-2027",
-   "file": "assets/img/interiors/honda-stepwgn-2022-2027.jpg",
-   "title": "Honda STEPWGN SPADA・Cool Spirit Honda SENSING (DBA-RP3) interior",
-   "artist": "Tokumeigakarinoaoshima",
-   "license": "CC BY-SA 4.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Honda_STEPWGN_SPADA%E3%83%BBCool_Spirit_Honda_SENSING_(DBA-RP3)_interior.jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
-   "model": "icar-v23-2025",
-   "file": "assets/img/interiors/icar-v23-2025.jpg",
-   "title": "ICAUR V23 Luxury AWD interior",
-   "artist": "Ethan Llamas",
-   "license": "CC BY-SA 4.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:ICAUR_V23_Luxury_AWD_interior.jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
-   "model": "icar-v27-2026-2027",
-   "file": "assets/img/interiors/icar-v27-2026-2027.jpg",
-   "title": "ICAUR V27 Luxury AWD interior",
-   "artist": "Ethan Llamas",
-   "license": "CC BY-SA 4.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:ICAUR_V27_Luxury_AWD_interior.jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
    "model": "im-l6-2024-2025",
    "file": "assets/img/interiors/im-l6-2024-2025.jpg",
    "title": "2026 Lepas L6 EV (Thailand) interior",
@@ -1207,30 +1099,6 @@
    "note": "photograph from Wikimedia Commons"
   },
   {
-   "model": "infiniti-qx80-2020",
-   "file": "assets/img/interiors/infiniti-qx80-2020.jpg",
-   "title": "2025 Infiniti QX80 (United States) interior",
-   "artist": "Charles",
-   "license": "CC BY 2.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:2025_Infiniti_QX80_(United_States)_interior.jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
-   "model": "jaecoo-j7-2026-2027",
-   "file": "assets/img/interiors/jaecoo-j7-2026-2027.jpg",
-   "title": "Jaecoo J7 Limited Edition interior",
-   "artist": "Throwawayacc222",
-   "license": "CC0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Jaecoo_J7_Limited_Edition_interior.jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
    "model": "kgm-actyon-2024-2027",
    "file": "assets/img/interiors/kgm-actyon-2024-2027.jpg",
    "title": "KGM Actyon J120 Camel Beige (10)",
@@ -1250,18 +1118,6 @@
    "license": "CC BY-SA 4.0",
    "license_class": "commons",
    "source_page": "https://commons.wikimedia.org/wiki/File:2018_Land_Rover_Range_Rover_Evoque_HSE_Interior.jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
-   "model": "land-rover-range-rover-vogue-2013-2016",
-   "file": "assets/img/interiors/land-rover-range-rover-vogue-2013-2016.jpg",
-   "title": "2018 Land Rover Range Rover Vogue Interior",
-   "artist": "Vauxford",
-   "license": "CC BY-SA 4.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:2018_Land_Rover_Range_Rover_Vogue_Interior.jpg",
    "evidence": "commons-file",
    "years_hit": [],
    "note": "photograph from Wikimedia Commons"
@@ -1562,18 +1418,6 @@
    "license": "CC BY-SA 4.0",
    "license_class": "commons",
    "source_page": "https://commons.wikimedia.org/wiki/File:2018_Toyota_Camry_Interior.jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
-   "model": "aston-martin-vantage-2025-2027",
-   "file": "assets/img/interiors/aston-martin-vantage-2025-2027.jpg",
-   "title": "Aston Martin Vantage Roadster (2024) Classic-Gala 2025 DSC 0922",
-   "artist": "Alexander-93",
-   "license": "CC BY-SA 4.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Aston_Martin_Vantage_Roadster_(2024)_Classic-Gala_2025_DSC_0922.jpg",
    "evidence": "commons-file",
    "years_hit": [],
    "note": "photograph from Wikimedia Commons"
@@ -1888,18 +1732,6 @@
    "license": "CC BY-SA 4.0",
    "license_class": "commons",
    "source_page": "https://commons.wikimedia.org/wiki/File:Aito_M7_010.jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
-   "model": "alpine-a110-2018-2024",
-   "file": "assets/img/interiors/alpine-a110-2018-2024.jpg",
-   "title": "2018 Alpine A110 interior",
-   "artist": "Falcon® Photography from France",
-   "license": "CC BY-SA 2.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:2018_Alpine_A110_interior.jpg",
    "evidence": "commons-file",
    "years_hit": [],
    "note": "photograph from Wikimedia Commons"
@@ -2420,18 +2252,6 @@
    "license": "Manufacturer press image",
    "license_class": "official-press",
    "source_page": "https://www.autohome.com.cn/cars/imgs-8183-x-10-x/0.html",
-   "evidence": "manufacturer-press-gallery",
-   "years_hit": [],
-   "note": "manufacturer official interior photograph, via autohome.com.cn"
-  },
-  {
-   "model": "lynk-co-07-2024",
-   "file": "assets/img/interiors/lynk-co-07-2024.jpg",
-   "title": "领克07 EM-P interior (autohome official gallery)",
-   "artist": "Manufacturer",
-   "license": "Manufacturer press image",
-   "license_class": "official-press",
-   "source_page": "https://www.autohome.com.cn/cars/imgs-5576-x-10-x/0.html",
    "evidence": "manufacturer-press-gallery",
    "years_hit": [],
    "note": "manufacturer official interior photograph, via autohome.com.cn"

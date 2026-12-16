@@ -101,6 +101,66 @@
   {
    "model": "peugeot-5008-interior-protection-kit-2025-2027",
    "why": "wrong generation: the row sells the new 5008, whose kit is Display Screen, Center Console, AC Screen, Dashboard Trim, Steering Wheel Trim, Rear AC Screen and LED Reading with no door trim, and Peugeot Egypt launched the all-new 5008 with the 21-inch Panoramic i-Cockpit in April 2025. The photo shows the previous generation, the small landscape screen with the piano-key toggles and door trim. The 2024 row keeps its own old-generation photo and is untouched."
+  },
+  {
+   "model": "icar-v23-2025",
+   "why": "the whole windscreen is a shopping mall. A large LED billboard fills the left half showing a woman in a yellow dress, several people stand and walk in a corridor in the middle, and a second advertising panel at the right shows two faces close together with part of a word legible"
+  },
+  {
+   "model": "lynk-co-07-2024",
+   "why": "a yellow printed new-vehicle form is stuck to the inside of the windscreen at the right, with rows of printed fields, a stamp, a logo at the top right and a barcode block, and a small yellow circular sticker above it. Transport film is still on the dash top"
+  },
+  {
+   "model": "aston-martin-vantage-2025-2027",
+   "why": "a person stands at the left of the car and their legs and shoes fill the top left corner of the glass band, close enough to point at"
+  },
+  {
+   "model": "aston-martin-dbx-interior-protection-kit-2022-2024",
+   "why": "a man in a white shirt stands at the left window, whole torso legible, and a group of people in white, blue and green stands behind the car across the glass"
+  },
+  {
+   "model": "alpine-a110-2018-2024",
+   "why": "the car is inside an Alpine showroom and the dealer sign reading Centre Alpine is legible through the side glass at display size, with a display stand and posters. Confirmed as a fail under the display-size test"
+  },
+  {
+   "model": "avatr-12-2024-2025",
+   "why": "a dealership, with a man in a dark jacket walking across the glass, red display banners with white characters, and two cars behind him"
+  },
+  {
+   "model": "haval-h5-interior-protection-kit-2020",
+   "why": "a shopping mall behind the glass with a large red and yellow poster reading TOYS STAR in letters, plus Chinese characters on the same poster"
+  },
+  {
+   "model": "haval-h9-interior-protection-kit-2021-2024",
+   "why": "a mall behind the glass with several people, a woman in a beige top and a man in a white shirt in the foreground and others walking past"
+  },
+  {
+   "model": "honda-pilot-2018-2022",
+   "why": "a dealership office behind the glass, a man in a dark jacket sitting at a desk at the right, and the word POWER legible on a blue display at the left"
+  },
+  {
+   "model": "icar-v27-2026-2027",
+   "why": "a mall behind the glass with VALENTINO and STRADIVARIUS legible as words, a large poster of a face, and people walking past including one in a cap at the lower left"
+  },
+  {
+   "model": "infiniti-qx80-2020",
+   "why": "a group of people outside the car, a woman in a white coat centre frame and a further group at the right, all legible through the glass"
+  },
+  {
+   "model": "honda-stepwgn-2022-2027",
+   "why": "a crowd in a street or market fills the windscreen, a dozen or more figures walking"
+  },
+  {
+   "model": "cupra-formentor-2021-2027",
+   "why": "a showroom behind the glass with a person in a grey top centre frame and others at the left, in reflection and in view"
+  },
+  {
+   "model": "land-rover-range-rover-vogue-2013-2016",
+   "why": "a Range Rover parked outside with its yellow plate VE66 WXL legible, and the Range Rover dealer name legible on a sign at the right, beside a red banner"
+  },
+  {
+   "model": "jaecoo-j7-2026-2027",
+   "why": "a printed brochure card stands on the dashboard with a rate figure and words legible on it, in frame over the trim"
   }
  ],
  "count": 3

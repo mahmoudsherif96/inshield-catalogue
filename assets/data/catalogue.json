@@ -23916,7 +23916,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/haval-h5-interior-protection-kit-2020.jpg"
+     "interior": null
     },
     {
      "id": "haval-h6-interior-protection-kit-2021",
@@ -24058,7 +24058,7 @@
      ],
      "pageAlias": "haval-h9-interior-protection-kit-2024",
      "pageAliasNote": "year ranges overlap; recorded so the page is not lost, pending the sheet title-band review",
-     "interior": "assets/img/interiors/haval-h9-interior-protection-kit-2021-2024.jpg"
+     "interior": null
     },
     {
      "id": "haval-h9-interior-protection-kit-2024",
@@ -27997,7 +27997,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/land-rover-range-rover-vogue-2013-2016.jpg"
+     "interior": null
     },
     {
      "id": "land-rover-range-rover-sport-2013-2016",
@@ -40026,7 +40026,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/lynk-co-07-2024.jpg"
+     "interior": null
     },
     {
      "id": "lynk-co-06-2024",
@@ -40298,7 +40298,7 @@
        "canonical": "Dashboard Trim"
       }
      ],
-     "interior": "assets/img/interiors/aston-martin-vantage-2025-2027.jpg"
+     "interior": null
     },
     {
      "id": "aston-martin-db12-interior-protection-kit-2024-2025",
@@ -40629,7 +40629,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/aston-martin-dbx-interior-protection-kit-2022-2024.jpg"
+     "interior": null
     },
     {
      "id": "aston-martin-dbs-2018-2023",
@@ -40989,7 +40989,7 @@
        "canonical": "Steering Wheel Trim"
       }
      ],
-     "interior": "assets/img/interiors/honda-stepwgn-2022-2027.jpg"
+     "interior": null
     },
     {
      "id": "honda-hr-v-type1-2023-2024",
@@ -41148,7 +41148,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/honda-pilot-2018-2022.jpg"
+     "interior": null
     },
     {
      "id": "honda-e-np1-2022-2024",
@@ -49404,7 +49404,7 @@
        "piecesFrom": "lane-acura-to-bestune.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/avatr-12-2024-2025.jpg"
+     "interior": null
     },
     {
      "id": "avatr-11-2023-2025",
@@ -49712,7 +49712,7 @@
       }
      ],
      "ownPageOnly": true,
-     "interior": "assets/img/interiors/cupra-formentor-2021-2027.jpg"
+     "interior": null
     }
    ]
   },
@@ -50056,7 +50056,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/infiniti-qx80-2020.jpg"
+     "interior": null
     },
     {
      "id": "infiniti-qx80-2018",
@@ -51240,7 +51240,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/icar-v27-2026-2027.jpg"
+     "interior": null
     },
     {
      "id": "icar-v23-2025",
@@ -51331,7 +51331,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/icar-v23-2025.jpg"
+     "interior": null
     },
     {
      "id": "icar-03-2024",
@@ -51673,7 +51673,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/jaecoo-j7-2026-2027.jpg"
+     "interior": null
     }
    ]
   },
@@ -53945,7 +53945,7 @@
       }
      ],
      "ownPageOnly": true,
-     "interior": "assets/img/interiors/alpine-a110-2018-2024.jpg"
+     "interior": null
     }
    ]
   },
