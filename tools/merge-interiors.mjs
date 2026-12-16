@@ -1,0 +1,93 @@
+#!/usr/bin/env node
+// Merge staged interior photos into the catalogue before deploy.
+//
+// Every interiors lane stages its work in assets/data/interiors/group-<n>.json
+// instead of hand-editing assets/data/catalogue.json. This script is the only
+// thing that writes a model's `interior` field. It runs in the deploy workflow
+// ahead of the gates, so a bad merge fails the deploy instead of the site.
+//
+// Rules:
+//  - set `interior` only when the image file exists in the repo
+//  - never replace an existing, different interior unless the entry carries
+//    "supersedes": true
+//  - an entry's shares_cabin_with rows get the same photo
+//  - print per-group counts so the deploy log is auditable
+
+import fs from 'node:fs';
+import path from 'node:path';
+
+const ROOT = process.cwd();
+const CAT = path.join(ROOT, 'assets/data/catalogue.json');
+const GROUPS = path.join(ROOT, 'assets/data/interiors');
+
+const cat = JSON.parse(fs.readFileSync(CAT, 'utf8'));
+
+// id -> model object, across every brand
+const byId = new Map();
+for (const brand of cat.brands || []) {
+  for (const model of brand.models || []) {
+    if (model && model.id) byId.set(model.id, model);
+  }
+}
+
+const groups = fs.existsSync(GROUPS)
+  ? fs.readdirSync(GROUPS).filter(f => /^group-.*\.json$/.test(f)).sort()
+  : [];
+
+let totalWired = 0;
+let totalChanged = 0;
+const summary = [];
+
+for (const name of groups) {
+  const data = JSON.parse(fs.readFileSync(path.join(GROUPS, name), 'utf8'));
+  const entries = Array.isArray(data) ? data : (data.entries || []);
+  const stat = {
+    group: name, entries: entries.length, wired: 0, changed: 0,
+    already: 0, missingFile: [], unknownModel: [], keptExisting: []
+  };
+
+  for (const entry of entries) {
+    const modelId = String(entry.model || '').trim();
+    if (!modelId) continue;
+    const rel = String(entry.file || `assets/img/interiors/${modelId}.jpg`).trim();
+    const abs = path.join(ROOT, rel);
+    const targets = [modelId, ...(entry.shares_cabin_with || [])];
+
+    for (const id of targets) {
+      const model = byId.get(id);
+      if (!model) { stat.unknownModel.push(id); continue; }
+      if (!fs.existsSync(abs)) { stat.missingFile.push(`${id} -> ${rel}`); continue; }
+      const current = model.interior || '';
+      if (current === rel) { stat.already++; stat.wired++; continue; }
+      if (current && !entry.supersedes) {
+        stat.keptExisting.push(`${id} keeps ${current} (entry wanted ${rel})`);
+        stat.wired++;
+        continue;
+      }
+      model.interior = rel;
+      stat.wired++;
+      stat.changed++;
+      totalChanged++;
+    }
+  }
+
+  totalWired += stat.wired;
+  summary.push(stat);
+}
+
+if (totalChanged > 0) {
+  fs.writeFileSync(CAT, JSON.stringify(cat, null, 1) + '\n');
+}
+
+for (const s of summary) {
+  console.log(`[interiors] ${s.group}: ${s.entries} entries, wired ${s.wired} models (${s.changed} newly set, ${s.already} already correct)`);
+  for (const m of s.missingFile) console.log(`[interiors]   skipped, no image file: ${m}`);
+  for (const m of s.unknownModel) console.log(`[interiors]   skipped, no such model id: ${m}`);
+  for (const m of s.keptExisting) console.log(`[interiors]   kept existing: ${m}`);
+}
+console.log(`[interiors] total wired models: ${totalWired}, newly set in this deploy: ${totalChanged}`);
+
+const withPhoto = (cat.brands || []).reduce(
+  (n, b) => n + (b.models || []).filter(m => m.interior).length, 0);
+const allModels = (cat.brands || []).reduce((n, b) => n + (b.models || []).length, 0);
+console.log(`[interiors] catalogue now has an interior on ${withPhoto} of ${allModels} models`);
