@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 71,
+ "count": 72,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -111,6 +111,18 @@
    "evidence": "manufacturer-model-page",
    "years_hit": [],
    "note": "manufacturer render, not a photograph"
+  },
+  {
+   "model": "bmw-x1-2019-2022",
+   "file": "assets/img/interiors/bmw-x1-2019-2022.jpg",
+   "title": "BMW X1 xDrive25d (F48) interior",
+   "artist": "ThomasGigold",
+   "license": "CC BY-SA 4.0",
+   "license_class": "free-license",
+   "source_page": "https://commons.wikimedia.org/wiki/File:BMW_X1_xDrive25d_(F48)_-_Innenraum.jpg",
+   "evidence": "commons-file-search",
+   "years_hit": [],
+   "note": "F48 generation, matches 2019-2022"
   },
   {
    "model": "ds-7-2019-2025",
