@@ -1,6 +1,6 @@
 {
- "note": "source of every interior photo; licensed = usable with attribution, unclear = licence not established, recorded for the owner to decide",
- "count": 80,
+ "note": "source of every interior photo; licensed = free licence with attribution in credits.html, unclear = licence not established but source recorded",
+ "count": 55,
  "entries": [
   {
    "model": "aito-m9-2024",
@@ -120,97 +120,6 @@
    ]
   },
   {
-   "model": "bmw-1-series-2020-2024",
-   "file": "assets/img/interiors/bmw-1-series-2020-2024.jpg",
-   "title": "BMW 1-Series (2020)",
-   "artist": "NetCarShow.com",
-   "license": "",
-   "license_class": "unclear",
-   "source_page": "https://www.netcarshow.com/bmw/2020-1-series/",
-   "evidence": "page title states model and year; interior photo from that page",
-   "years_hit": [
-    2020
-   ]
-  },
-  {
-   "model": "bmw-2-series-2019-2023",
-   "file": "assets/img/interiors/bmw-2-series-2019-2023.jpg",
-   "title": "BMW 2-Series Coupe (2022)",
-   "artist": "NetCarShow.com",
-   "license": "",
-   "license_class": "unclear",
-   "source_page": "https://www.netcarshow.com/bmw/2022-2-series_coupe/",
-   "evidence": "page title states model and year; interior photo from that page",
-   "years_hit": [
-    2022
-   ]
-  },
-  {
-   "model": "bmw-3-series-2019-2022",
-   "file": "assets/img/interiors/bmw-3-series-2019-2022.jpg",
-   "title": "BMW 3-Series (2019)",
-   "artist": "NetCarShow.com",
-   "license": "",
-   "license_class": "unclear",
-   "source_page": "https://www.netcarshow.com/bmw/2019-3-series/",
-   "evidence": "page title states model and year; interior photo from that page",
-   "years_hit": [
-    2019
-   ]
-  },
-  {
-   "model": "bmw-4-series-2024-2027",
-   "file": "assets/img/interiors/bmw-4-series-2024-2027.jpg",
-   "title": "BMW 4-Series Convertible (2025)",
-   "artist": "NetCarShow.com",
-   "license": "",
-   "license_class": "unclear",
-   "source_page": "https://www.netcarshow.com/bmw/2025-4-series_convertible/",
-   "evidence": "page title states model and year; interior photo from that page",
-   "years_hit": [
-    2025
-   ]
-  },
-  {
-   "model": "bmw-5-series-2024-2027",
-   "file": "assets/img/interiors/bmw-5-series-2024-2027.jpg",
-   "title": "BMW 5-Series (2024)",
-   "artist": "NetCarShow.com",
-   "license": "",
-   "license_class": "unclear",
-   "source_page": "https://www.netcarshow.com/bmw/2024-5-series/",
-   "evidence": "page title states model and year; interior photo from that page",
-   "years_hit": [
-    2024
-   ]
-  },
-  {
-   "model": "bmw-7-series-2023-2025",
-   "file": "assets/img/interiors/bmw-7-series-2023-2025.jpg",
-   "title": "BMW 7-Series (2023)",
-   "artist": "NetCarShow.com",
-   "license": "",
-   "license_class": "unclear",
-   "source_page": "https://www.netcarshow.com/bmw/2023-7-series/",
-   "evidence": "page title states model and year; interior photo from that page",
-   "years_hit": [
-    2023
-   ]
-  },
-  {
-   "model": "bmw-i4-2022-2025",
-   "file": "assets/img/interiors/bmw-i4-2022-2025.jpg",
-   "title": "BMW i4 (2025)",
-   "artist": "NetCarShow.com",
-   "license": "",
-   "license_class": "unclear",
-   "source_page": "https://www.netcarshow.com/bmw/2025-i4/",
-   "evidence": "page title states model and year; interior photo from that page",
-   "years_hit": [
-    2025
-   ]
-  },
-  {
    "model": "bmw-i5-2024-2027",
    "file": "assets/img/interiors/bmw-i5-2024-2027.jpg",
    "title": "PIMS 2024 - BMW i5 M60 Touring interior.jpg",
@@ -221,19 +130,6 @@
    "evidence": "title-year",
    "years_hit": [
     2024
-   ]
-  },
-  {
-   "model": "bmw-i7-2023-2025",
-   "file": "assets/img/interiors/bmw-i7-2023-2025.jpg",
-   "title": "BMW i7 (2023)",
-   "artist": "NetCarShow.com",
-   "license": "",
-   "license_class": "unclear",
-   "source_page": "https://www.netcarshow.com/bmw/2023-i7/",
-   "evidence": "page title states model and year; interior photo from that page",
-   "years_hit": [
-    2023
    ]
   },
   {
@@ -250,123 +146,6 @@
    ]
   },
   {
-   "model": "bmw-ix1-2023-2027",
-   "file": "assets/img/interiors/bmw-ix1-2023-2027.jpg",
-   "title": "BMW iX1 (2023)",
-   "artist": "NetCarShow.com",
-   "license": "",
-   "license_class": "unclear",
-   "source_page": "https://www.netcarshow.com/bmw/2023-ix1/",
-   "evidence": "page title states model and year; interior photo from that page",
-   "years_hit": [
-    2023
-   ]
-  },
-  {
-   "model": "bmw-ix2-2024",
-   "file": "assets/img/interiors/bmw-ix2-2024.jpg",
-   "title": "BMW iX2 (2024)",
-   "artist": "NetCarShow.com",
-   "license": "",
-   "license_class": "unclear",
-   "source_page": "https://www.netcarshow.com/bmw/2024-ix2/",
-   "evidence": "page title states model and year; interior photo from that page",
-   "years_hit": [
-    2024
-   ]
-  },
-  {
-   "model": "bmw-ix3-2022-2024",
-   "file": "assets/img/interiors/bmw-ix3-2022-2024.jpg",
-   "title": "BMW iX3 (2022)",
-   "artist": "NetCarShow.com",
-   "license": "",
-   "license_class": "unclear",
-   "source_page": "https://www.netcarshow.com/bmw/2022-ix3/",
-   "evidence": "page title states model and year; interior photo from that page",
-   "years_hit": [
-    2022
-   ]
-  },
-  {
-   "model": "bmw-m2-2023-2025",
-   "file": "assets/img/interiors/bmw-m2-2023-2025.jpg",
-   "title": "BMW M2 (2025)",
-   "artist": "NetCarShow.com",
-   "license": "",
-   "license_class": "unclear",
-   "source_page": "https://www.netcarshow.com/bmw/2025-m2/",
-   "evidence": "page title states model and year; interior photo from that page",
-   "years_hit": [
-    2025
-   ]
-  },
-  {
-   "model": "bmw-m3-cs-2023-2024",
-   "file": "assets/img/interiors/bmw-m3-cs-2023-2024.jpg",
-   "title": "BMW M3 CS (2024)",
-   "artist": "NetCarShow.com",
-   "license": "",
-   "license_class": "unclear",
-   "source_page": "https://www.netcarshow.com/bmw/2024-m3_cs/",
-   "evidence": "page title states model and year; interior photo from that page",
-   "years_hit": [
-    2024
-   ]
-  },
-  {
-   "model": "bmw-m4-cs-2025",
-   "file": "assets/img/interiors/bmw-m4-cs-2025.jpg",
-   "title": "BMW M4 CS (2025)",
-   "artist": "NetCarShow.com",
-   "license": "",
-   "license_class": "unclear",
-   "source_page": "https://www.netcarshow.com/bmw/2025-m4_cs/",
-   "evidence": "page title states model and year; interior photo from that page",
-   "years_hit": [
-    2025
-   ]
-  },
-  {
-   "model": "bmw-m5-2025",
-   "file": "assets/img/interiors/bmw-m5-2025.jpg",
-   "title": "BMW M5 (2025)",
-   "artist": "NetCarShow.com",
-   "license": "",
-   "license_class": "unclear",
-   "source_page": "https://www.netcarshow.com/bmw/2025-m5/",
-   "evidence": "page title states model and year; interior photo from that page",
-   "years_hit": [
-    2025
-   ]
-  },
-  {
-   "model": "bmw-x1-2019-2022",
-   "file": "assets/img/interiors/bmw-x1-2019-2022.jpg",
-   "title": "BMW X1 (2020)",
-   "artist": "NetCarShow.com",
-   "license": "",
-   "license_class": "unclear",
-   "source_page": "https://www.netcarshow.com/bmw/2020-x1/",
-   "evidence": "page title states model and year; interior photo from that page",
-   "years_hit": [
-    2020
-   ]
-  },
-  {
-   "model": "bmw-x1-2023-2027",
-   "file": "assets/img/interiors/bmw-x1-2023-2027.jpg",
-   "title": "BMW X1 (2023)",
-   "artist": "NetCarShow.com",
-   "license": "",
-   "license_class": "unclear",
-   "source_page": "https://www.netcarshow.com/bmw/2023-x1/",
-   "evidence": "page title states model and year; interior photo from that page",
-   "years_hit": [
-    2023
-   ]
-  },
-  {
    "model": "bmw-x2-2018-2023",
    "file": "assets/img/interiors/bmw-x2-2018-2023.jpg",
    "title": "2018 BMW X2 xDrive 20d M Sport X Automatic 2.0 Interior.jpg",
@@ -377,19 +156,6 @@
    "evidence": "title-year",
    "years_hit": [
     2018
-   ]
-  },
-  {
-   "model": "bmw-x2-2024-2027",
-   "file": "assets/img/interiors/bmw-x2-2024-2027.jpg",
-   "title": "BMW X2 M35i xDrive (2024)",
-   "artist": "NetCarShow.com",
-   "license": "",
-   "license_class": "unclear",
-   "source_page": "https://www.netcarshow.com/bmw/2024-x2_m35i_xdrive/",
-   "evidence": "page title states model and year; interior photo from that page",
-   "years_hit": [
-    2024
    ]
   },
   {
@@ -406,84 +172,6 @@
    ]
   },
   {
-   "model": "bmw-x3-2020-2024",
-   "file": "assets/img/interiors/bmw-x3-2020-2024.jpg",
-   "title": "BMW X3 (2022)",
-   "artist": "NetCarShow.com",
-   "license": "",
-   "license_class": "unclear",
-   "source_page": "https://www.netcarshow.com/bmw/2022-x3/",
-   "evidence": "page title states model and year; interior photo from that page",
-   "years_hit": [
-    2022
-   ]
-  },
-  {
-   "model": "bmw-x3-2025",
-   "file": "assets/img/interiors/bmw-x3-2025.jpg",
-   "title": "BMW X3 (2025)",
-   "artist": "NetCarShow.com",
-   "license": "",
-   "license_class": "unclear",
-   "source_page": "https://www.netcarshow.com/bmw/2025-x3/",
-   "evidence": "page title states model and year; interior photo from that page",
-   "years_hit": [
-    2025
-   ]
-  },
-  {
-   "model": "bmw-x4-2022-2025",
-   "file": "assets/img/interiors/bmw-x4-2022-2025.jpg",
-   "title": "BMW X4 M40i (2022)",
-   "artist": "NetCarShow.com",
-   "license": "",
-   "license_class": "unclear",
-   "source_page": "https://www.netcarshow.com/bmw/2022-x4_m40i/",
-   "evidence": "page title states model and year; interior photo from that page",
-   "years_hit": [
-    2022
-   ]
-  },
-  {
-   "model": "bmw-x5-2024-2025",
-   "file": "assets/img/interiors/bmw-x5-2024-2025.jpg",
-   "title": "BMW X5 (2024)",
-   "artist": "NetCarShow.com",
-   "license": "",
-   "license_class": "unclear",
-   "source_page": "https://www.netcarshow.com/bmw/2024-x5/",
-   "evidence": "page title states model and year; interior photo from that page",
-   "years_hit": [
-    2024
-   ]
-  },
-  {
-   "model": "bmw-x6-2020-2023",
-   "file": "assets/img/interiors/bmw-x6-2020-2023.jpg",
-   "title": "BMW X6 (2020)",
-   "artist": "NetCarShow.com",
-   "license": "",
-   "license_class": "unclear",
-   "source_page": "https://www.netcarshow.com/bmw/2020-x6/",
-   "evidence": "page title states model and year; interior photo from that page",
-   "years_hit": [
-    2020
-   ]
-  },
-  {
-   "model": "bmw-x6-2024-2027",
-   "file": "assets/img/interiors/bmw-x6-2024-2027.jpg",
-   "title": "BMW X6 M60i (2024)",
-   "artist": "NetCarShow.com",
-   "license": "",
-   "license_class": "unclear",
-   "source_page": "https://www.netcarshow.com/bmw/2024-x6_m60i/",
-   "evidence": "page title states model and year; interior photo from that page",
-   "years_hit": [
-    2024
-   ]
-  },
-  {
    "model": "bmw-xm-2023-2027",
    "file": "assets/img/interiors/bmw-xm-2023-2027.jpg",
    "title": "BMW XM by Kith Interior in der BMW Welt München 2025-04-15.jpg",
@@ -494,19 +182,6 @@
    "evidence": "title-year",
    "years_hit": [
     2025
-   ]
-  },
-  {
-   "model": "bmw-z4-2020-2025",
-   "file": "assets/img/interiors/bmw-z4-2020-2025.jpg",
-   "title": "BMW Z4 (2023)",
-   "artist": "NetCarShow.com",
-   "license": "",
-   "license_class": "unclear",
-   "source_page": "https://www.netcarshow.com/bmw/2023-z4/",
-   "evidence": "page title states model and year; interior photo from that page",
-   "years_hit": [
-    2023
    ]
   },
   {
@@ -1038,6 +713,6 @@
  ],
  "summary": {
   "licensed": 49,
-  "unclear": 31
+  "unclear": 6
  }
 }
