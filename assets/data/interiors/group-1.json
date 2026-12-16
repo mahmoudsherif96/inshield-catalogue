@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 67,
+ "count": 68,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -780,6 +780,19 @@
    "source_page": "https://commons.wikimedia.org/wiki/File%3AMercedes-AMG_S_63_E_PERFORMANCE_%28W223%29_interior.jpg",
    "evidence": "W223 generation code in the file title",
    "years_hit": []
+  },
+  {
+   "model": "bmw-4-series-2024-2027",
+   "file": "assets/img/interiors/bmw-4-series-2024-2027.jpg",
+   "title": "The new BMW 4 Series Coupé - Interior (01/2024)",
+   "artist": "BMW Group PressClub",
+   "license": "BMW Group press photo (editorial use)",
+   "license_class": "press",
+   "source_page": "https://www.press.bmwgroup.com/global/photo/detail/P90535791",
+   "evidence": "BMW Group press photo, caption names the model and date; P90535791",
+   "years_hit": [
+    2024
+   ]
   }
  ]
 }
