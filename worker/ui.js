@@ -119,6 +119,38 @@ th{color:var(--muted);font-weight:600;position:sticky;top:0;background:#08170f}
 .pub.on{display:block}
 .pub a{display:inline-block;margin-top:6px}
 .badge{font-size:11px;padding:2px 7px;border-radius:999px;background:rgba(149,203,115,.14);color:var(--green)}
+.themerow{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:#07160e}
+.themerow .lbl{flex:1;min-width:0;font-size:13px;color:var(--txt)}
+.themerow .lbl small{display:block;color:var(--muted);font-size:11px;direction:ltr;text-align:right;margin-top:2px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.themerow input[type=color]{width:38px;height:34px;padding:2px;border-radius:9px;border:1px solid var(--line2);background:#07160e;flex:0 0 auto;cursor:pointer}
+.themerow input.hex{width:96px;flex:0 0 auto;padding:8px 10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;direction:ltr;text-align:center}
+.themegrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:640px){.themegrid{grid-template-columns:1fr}}
+.tgroup{margin-top:16px}
+.tgroup h3{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 8px}
+.tgroup .cnt{color:var(--muted);font-size:11px;font-weight:400}
+.tsw{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}
+.tsw .cell{border:1px solid var(--line);border-radius:10px;padding:6px;background:#07160e;display:flex;flex-direction:column;gap:5px}
+.tsw .cell .lb{font-size:10px;color:var(--muted);text-align:center;line-height:1.3;min-height:13px}
+.tsw input[type=color]{width:100%;height:30px;padding:0;border:0;border-radius:7px;background:transparent;cursor:pointer}
+.tsw input.hex{width:100%;padding:3px 4px;font-size:10px;font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:center;border-radius:6px;background:#04120b;border:1px solid var(--line);color:var(--txt)}
+.tprev{margin-top:14px;border-radius:14px;padding:16px;border:1px solid var(--line);background:#fafaf8}
+.tprev .pcard{background:#ffffff;border:1px solid #e6e4df;border-radius:6px;padding:14px}
+.tprev .pcard b{color:#0b0f0c;font-size:15px}
+.tprev .pcard p{color:#6b6f6a;font-size:12px;margin:6px 0 12px}
+.tprev .pchip{display:inline-block;background:#2fb45a;color:#04150a;font-weight:700;font-size:12px;padding:6px 12px;border-radius:4px}
+.tprev .plink{color:#0b7a37;font-weight:700;font-size:12px;margin-inline-start:10px}
+.tprev .pmeta{margin-top:12px;color:#6b6f6a;font-size:11px}
+.tcontrast{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#07160e}
+.tcontrast h3{font-size:12px;color:var(--muted);margin:0 0 8px;font-weight:600}
+.tcontrast .row2{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:4px 0;border-top:1px solid rgba(149,203,115,.10)}
+.tcontrast .row2:first-of-type{border-top:0}
+.tcontrast .r{font-variant-numeric:tabular-nums;direction:ltr;flex:0 0 auto}
+.tcontrast .ok{color:var(--green)}
+.tcontrast .warn{color:#ffb4a2}
+.tcontrast .note{color:var(--muted);font-size:11px;margin-top:8px;line-height:1.6}
+.tstate{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--muted)}
+.tstate.dirty{color:#ffd479;border-color:#7a5c1e}
 </style></head><body>
 <header class="top"><div class="wrap">
   <div class="brand"><span class="mark">IS</span><div><b>InShield</b><i>لوحة الإدارة</i></div></div>
@@ -176,6 +208,30 @@ th{color:var(--muted);font-weight:600;position:sticky;top:0;background:#08170f}
     <h2>المنشور من اللوحة</h2>
     <p class="muted" id="lnote">مفيش موديلات مضافة من اللوحة.</p>
     <div class="list" id="llist"></div>
+  </section>
+
+  <section class="card">
+    <h2>ألوان الموقع</h2>
+    <p class="muted" style="margin:0 0 12px">دي ألوان الموقع كلها، مقسّمة: الألوان الأساسية، وخلفيات فاتحة وغامقة، ودرجات الأخضر. بتتعدل هنا، وبتتحفظ في مسودة الأول — الموقع ما بيتغيرش غير لما تدوس «انشر على الموقع».</p>
+    <div id="tgroups"></div>
+    <div class="tcontrast" id="tcontrast"></div>
+    <div class="tprev" id="tprev">
+      <div class="pcard">
+        <b>شكل الكارت على الموقع</b>
+        <p>ده مثال صغير بيتغير معاك وانت بتختار، من غير ما تنشر حاجة.</p>
+        <span class="pchip">اختيار</span><span class="plink">لينك أخضر</span>
+      </div>
+      <div class="pmeta">الخط الفاصل، الكلام الثانوي، والخلفية بيتغيروا كلهم مع نفس الألوان دي.</div>
+    </div>
+    <p class="err" id="terr"></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px">
+      <button class="primary" id="tsave" type="button">احفظ في المسودة</button>
+      <button id="tpublish" type="button">انشر على الموقع</button>
+      <button class="ghost" id="treset" type="button">رجّع الألوان الأصلية</button>
+      <button class="ghost" id="tdiscard" type="button">امسح تعديلاتي</button>
+      <span class="tstate" id="tstate">—</span>
+    </div>
+    <div class="pub" id="tpubout"></div>
   </section>
 
   <section class="card">
@@ -397,11 +453,160 @@ document.getElementById('pwf').addEventListener('submit',async function(ev){
   } else { e.textContent=j.error||'مش عارف أغيّرها'; }
   b.disabled=false;
 });
+/* ---- ألوان الموقع ----
+   T.local هي اللي في الشاشة. T.effective هي اللي الموقع شايفها دلوقتي.
+   الحفظ بيروح للمسودة في KV، والنشر هو اللي بيكتب في الريبو. */
+var T={groups:[],defaults:null,effective:null,local:null};
+var T_HEX=/^#[0-9a-f]{6}$/;
+function tDirty(){
+  if(!T.local||!T.effective)return false;
+  var k=Object.keys(T.local);
+  for(var i=0;i<k.length;i++){if(T.local[k[i]]!==T.effective[k[i]])return true;}
+  return false;
+}
+function tState(){
+  var el=document.getElementById('tstate');if(!el)return;
+  var d=tDirty();
+  el.className='tstate'+(d?' dirty':'');
+  el.textContent=d?'فيه تغييرات لسه ما نزلتش على الموقع':'الألوان اللي على الموقع هي اللي شايفها';
+}
+function tLum(hex){
+  var n=parseInt(String(hex).slice(1),16);
+  var r=((n>>16)&255)/255,g=((n>>8)&255)/255,b=(n&255)/255;
+  function f(c){return c<=0.03928?c/12.92:Math.pow((c+0.055)/1.055,2.4);}
+  return 0.2126*f(r)+0.7152*f(g)+0.0722*f(b);
+}
+function tRatio(a,b){
+  if(!T_HEX.test(String(a||''))||!T_HEX.test(String(b||'')))return null;
+  var la=tLum(a),lb=tLum(b),hi=Math.max(la,lb),lo=Math.min(la,lb);
+  return (hi+0.05)/(lo+0.05);
+}
+function tContrast(){
+  var host=document.getElementById('tcontrast');if(!host||!T.pairs)return;
+  var rows=T.pairs.map(function(p){
+    var r=tRatio(T.local[p.fg],T.local[p.bg]);
+    if(r===null)return '';
+    var bad=r<4.5;
+    return '<div class="row2"><span>'+h(p.label)+'</span><span class="r '+(bad?'warn':'ok')+'">'+r.toFixed(1)+':1 '+(bad?'· صعب يتقرأ':'· تمام')+'</span></div>';
+  }).join('');
+  host.innerHTML='<h3>التباين</h3>'+rows+'<div class="note">النسبة دي بتتحسب من الألوان اللي في الشاشة دلوقتي، على الخلفية اللي الكلام ده بيقعد عليها فعلاً. 4.5:1 هو الحد اللي النص العادي بيتقرأ عنده كويس؛ تحت كده النص بيتعب العين على الموبايل وفي الشمس. ده تنبيه مش منع — القرار قرارك.</div>';
+}
+function tPrev(){
+  var p=document.getElementById('tprev');if(!p||!T.local)return;
+  var card=p.querySelector('.pcard'),b=card.querySelector('b'),t=card.querySelector('p');
+  var chip=card.querySelector('.pchip'),link=card.querySelector('.plink'),meta=p.querySelector('.pmeta');
+  p.style.background=T.local['--bg'];p.style.borderColor=T.local['--line-2'];
+  card.style.background=T.local['--panel'];card.style.borderColor=T.local['--line'];
+  b.style.color=T.local['--text'];t.style.color=T.local['--muted'];meta.style.color=T.local['--muted'];
+  chip.style.background=T.local['--accent'];chip.style.color=T.local['--text'];
+  link.style.color=T.local['--green-deep'];
+}
+function tSet(token,val){
+  T.local[token]=val;
+  var cell=document.querySelector('[data-tok="'+token+'"]');
+  if(cell){cell.querySelector('input[type=color]').value=val;cell.querySelector('input.hex').value=val;}
+  tPrev();tState();tContrast();
+}
+function tBind(scope,token){
+  var cell=scope.querySelector('[data-tok="'+token+'"]');
+  var col=cell.querySelector('input[type=color]'),hex=cell.querySelector('input.hex');
+  col.addEventListener('input',function(){tSet(token,col.value);});
+  hex.addEventListener('change',function(){
+    var v=String(hex.value||'').trim().toLowerCase();
+    if(v&&v.charAt(0)!=='#')v='#'+v;
+    if(!T_HEX.test(v)){toast('اللون لازم ٦ خانات زي #2fb45a');hex.value=T.local[token];return;}
+    tSet(token,v);
+  });
+}
+function tPaint(){
+  var host=document.getElementById('tgroups');
+  host.innerHTML='';
+  T.groups.forEach(function(g){
+    if(g.rows){
+      var wrap=document.createElement('div');
+      wrap.innerHTML='<div class="themegrid">'+g.tokens.filter(function(t){return !t.hidden;}).map(function(t){
+        return '<div class="themerow" data-tok="'+h(t.token)+'">'+
+          '<input type="color" value="'+h(T.local[t.token]||'#000000')+'" aria-label="'+h(t.label)+'">'+
+          '<div class="lbl">'+h(t.label)+'<small>'+h(t.token)+'</small></div>'+
+          '<input class="hex" dir="ltr" spellcheck="false" autocapitalize="none" value="'+h(T.local[t.token]||'')+'">'+
+          '</div>';
+      }).join('')+'</div>';
+      var grid=wrap.firstChild;
+      host.appendChild(grid);
+      g.tokens.filter(function(t){return !t.hidden;}).forEach(function(t){tBind(grid,t.token);});
+      // التباين بيقعد جنب صفوف الكلام نفسها، مش في آخر الصفحة
+      var cbox=document.getElementById('tcontrast');
+      if(cbox)host.appendChild(cbox);
+    }else{
+      var box=document.createElement('div');
+      box.className='tgroup';
+      var list=g.tokens.map(function(t){return typeof t==='string'?{token:t,label:''}:t;});
+      box.innerHTML='<h3>'+h(g.label)+' <span class="cnt">'+list.length+'</span></h3>'+
+        '<div class="tsw">'+list.map(function(it){
+          return '<div class="cell" data-tok="'+h(it.token)+'">'+
+            '<span class="lb">'+h(it.label||'')+'</span>'+
+            '<input type="color" value="'+h(T.local[it.token]||'#000000')+'" aria-label="'+h(it.label||it.token)+'">'+
+            '<input class="hex" dir="ltr" spellcheck="false" autocapitalize="none" value="'+h(T.local[it.token]||'')+'">'+
+            '</div>';
+        }).join('')+'</div>';
+      host.appendChild(box);
+      list.forEach(function(it){tBind(box,it.token);});
+    }
+  });
+  tPrev();tState();tContrast();
+}
+async function loadTheme(){
+  var e=document.getElementById('terr');
+  var j=await api('theme');
+  if(!j.ok){e.textContent=j.error||'مش عارف أقرا الألوان';return;}
+  T.groups=j.groups||[];T.pairs=j.pairs||[];T.defaults=j.defaults;T.effective=j.effective;
+  T.local=Object.assign({},j.draft||j.effective||j.defaults||{});
+  document.getElementById('tpublish').disabled=!j.canPublish;
+  tPaint();
+}
+document.getElementById('tsave').addEventListener('click',async function(){
+  var b=this,e=document.getElementById('terr');e.textContent='';b.disabled=true;
+  var j=await api('theme',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({tokens:T.local})});
+  b.disabled=false;
+  if(!j.ok){e.textContent=j.error||'مش عارف أحفظ';return;}
+  toast('اتحفظت في المسودة — الموقع لسه زي ما هو لحد ما تنشر');
+  tState();
+});
+document.getElementById('treset').addEventListener('click',async function(){
+  var b=this,e=document.getElementById('terr');e.textContent='';b.disabled=true;
+  var j=await api('theme/reset',{method:'POST',headers:{'content-type':'application/json'},body:'{}'});
+  b.disabled=false;
+  if(!j.ok){e.textContent=j.error||'مش عارف أرجّعها';return;}
+  T.local=Object.assign({},j.tokens);
+  toast('رجعت لألوان الموقع الأصلية — لسه في المسودة، انشر لو عايز تثبتها');
+  tPaint();
+});
+document.getElementById('tdiscard').addEventListener('click',async function(){
+  await api('theme/discard',{method:'POST',headers:{'content-type':'application/json'},body:'{}'});
+  T.local=Object.assign({},T.effective);
+  toast('اتمسحت تعديلاتك، رجعنا للي على الموقع');
+  tPaint();
+});
+document.getElementById('tpublish').addEventListener('click',async function(){
+  var b=this,e=document.getElementById('terr');e.textContent='';
+  b.disabled=true;tState();
+  var j=await api('theme/publish',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({tokens:T.local})});
+  if(!j.ok){e.textContent=j.error||'النشر فشل';b.disabled=false;return;}
+  var out=document.getElementById('tpubout');
+  out.className='pub on';
+  out.innerHTML='<p class="ok">الألوان اتحفظت في الريبو واتنشرت.</p>'+
+    (j.commit&&j.commit.url?'<p style="margin:6px 0 0"><a href="'+h(j.commit.url)+'" target="_blank" rel="noopener">شوف الكوميت في جيتهاب ←</a></p>':'')+
+    '<p class="muted" style="margin-top:8px">وقت النشر: '+new Date(j.publishedAt).toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'})+' · الألوان بتبان لكل الناس بعد ما الديبلوي يخلص (حوالي دقيقة).</p>';
+  T.effective=Object.assign({},j.tokens);
+  tState();
+  b.disabled=false;
+});
+
 document.getElementById('q').addEventListener('input',paintModels);
 document.getElementById('out').addEventListener('click',async function(){
   await api('logout',{method:'POST',headers:{'content-type':'application/json'},body:'{}'});
   location.replace('/admin');
 });
-load();loadModels();
+load();loadModels();loadTheme();
 </script></body></html>`;
 }

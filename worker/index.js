@@ -236,6 +236,374 @@ async function commitFiles(env, message, files) {
   return { sha: commit.sha, url: 'https://github.com/' + repo + '/commit/' + commit.sha };
 }
 
+/* ---- ألوان الموقع ----------------------------------------------------------
+   كل لون في التصميم بقى له token في assets/css/styles.css، وكل token بيقرا من
+   assets/data/theme.json. الملف ده بيتشحن بقيم النهاردة بالظبط، فالصفحة بعد ما
+   التغيير ده ينزل هي هي قبل ما أي حد يلمس أي لون.
+
+   في CSS كل استعمال مكتوب var(--token, <القيمة الأصلية>) — يعني لو /theme.css
+   ما وصلش لأي سبب، الموقع بيرجع للقيم الأصلية بدل ما يقع.
+
+   اللوحة بتعدّل tokens، بتحفظهم في مسودة KV، وبتنشرهم كوميت واحد على
+   assets/data/theme.json. مفاتيح KV: theme:draft, theme:live, repo:theme. */
+const THEME_FILE = '/assets/data/theme.json';
+const THEME_GROUPS = [
+  { id: 'core', label: 'الألوان الأساسية', rows: true, tokens: [
+    { token: '--bg', label: 'خلفية الصفحة', hidden: true },
+    { token: '--bg-2', label: 'خلفية ثانوية (الأقسام الفاتحة)' },
+    { token: '--panel', label: 'خلفية الكروت' },
+    { token: '--panel-2', label: 'خلفية الكروت الثانوية', hidden: true },
+    { token: '--line', label: 'الخطوط الفاصلة' },
+    { token: '--line-2', label: 'الخطوط الفاصلة الواضحة' },
+    { token: '--accent', label: 'الأخضر الأساسي (الاختيار والأزرار)' },
+    { token: '--accent-hi', label: 'الأخضر الفاتح', hidden: true },
+    { token: '--green-deep', label: 'الأخضر الغامق (اللينكات والتفاصيل)' },
+    { token: '--silver', label: 'الفضي' },
+    { token: '--text', label: 'لون الكلام' },
+    { token: '--muted', label: 'الكلام الثانوي' }
+  ] },
+  { id: 'text', label: 'ألوان الكلام', rows: false, tokens: [
+    { token: '--sf-dark-18', label: 'كلام غامق' },
+    { token: '--sf-dark-19', label: 'كلام غامق 2' },
+    { token: '--sf-dark-22', label: 'كلام غامق 3' },
+    { token: '--sf-dark-29', label: 'كلام غامق 4' },
+    { token: '--sf-dark-30', label: 'كلام غامق 5' },
+    { token: '--sf-dark-31', label: 'كلام غامق 6' },
+    { token: '--sf-dark-32', label: 'كلام غامق 7' },
+    { token: '--sf-dark-33', label: 'كلام غامق 8' },
+    { token: '--sf-dark-34', label: 'كلام غامق 9' },
+    { token: '--sf-dark-35', label: 'كلام غامق 10' },
+    { token: '--sf-dark-36', label: 'كلام غامق 11' },
+    { token: '--sf-dark-37', label: 'كلام غامق 12' },
+    { token: '--sf-dark-38', label: 'كلام غامق 13' },
+    { token: '--sf-dark-39', label: 'كلام غامق 14' },
+    { token: '--sf-dark-40', label: 'كلام غامق 15' },
+    { token: '--sf-dark-41', label: 'كلام غامق 16' },
+    { token: '--sf-dark-42', label: 'كلام غامق 17' },
+    { token: '--sf-dark-43', label: 'كلام غامق 18' },
+    { token: '--sf-dark-44', label: 'كلام غامق 19' },
+    { token: '--sf-dark-45', label: 'كلام غامق 20' },
+    { token: '--sf-green-02', label: 'كلام فاتح' },
+    { token: '--sf-green-09', label: 'كلام غامق 21' },
+    { token: '--sf-light-03', label: 'كلام فاتح 2' },
+    { token: '--sf-light-14', label: 'كلام متوسط' },
+    { token: '--sf-light-15', label: 'كلام فاتح 3' },
+    { token: '--sf-light-16', label: 'كلام فاتح 4' },
+    { token: '--sf-other-02', label: 'كلام متوسط 2' },
+    { token: '--sf-other-05', label: 'كلام غامق 22' },
+    { token: '--sf-other-06', label: 'كلام غامق 23' },
+    { token: '--sf-other-07', label: 'كلام غامق 24' },
+    { token: '--sf-other-08', label: 'كلام غامق 25' },
+    { token: '--sf-other-09', label: 'كلام متوسط 3' },
+    { token: '--sf-other-10', label: 'كلام متوسط 4' },
+    { token: '--sf-other-11', label: 'كلام متوسط 5' },
+    { token: '--sf-other-12', label: 'كلام غامق 26' },
+    { token: '--sf-other-13', label: 'كلام غامق 27' },
+    { token: '--sf-rgb-dark-13', label: 'كلام غامق 28' },
+    { token: '--sf-rgb-light-01', label: 'كلام فاتح 5' }
+  ] },
+  { id: 'border', label: 'ألوان الحدود', rows: false, tokens: [
+    { token: '--sf-green-10', label: 'حدود متوسط' },
+    { token: '--sf-light-13', label: 'حدود متوسط 2' },
+    { token: '--sf-light-17', label: 'حدود فاتح' },
+    { token: '--sf-rgb-dark-01', label: 'حدود غامق' },
+    { token: '--sf-rgb-dark-04', label: 'حدود غامق 2' },
+    { token: '--sf-rgb-dark-11', label: 'حدود غامق 3' },
+    { token: '--sf-rgb-dark-17', label: 'حدود غامق 4' },
+    { token: '--sf-rgb-green-01', label: 'حدود متوسط 3' },
+    { token: '--sf-rgb-green-02', label: 'حدود متوسط 4' },
+    { token: '--sf-rgb-green-04', label: 'حدود متوسط 5' },
+    { token: '--sf-rgb-other-01', label: 'حدود متوسط 6' },
+    { token: '--sf-rgb-other-03', label: 'حدود متوسط 7' }
+  ] },
+  { id: 'shadow', label: 'الظلال', rows: false, tokens: [
+    { token: '--sf-rgb-dark-06', label: 'ظل' },
+    { token: '--sf-rgb-dark-12', label: 'ظل 2' },
+    { token: '--sf-rgb-dark-14', label: 'ظل 3' },
+    { token: '--sf-rgb-dark-15', label: 'ظل 4' },
+    { token: '--sf-rgb-dark-16', label: 'ظل 5' },
+    { token: '--sf-rgb-green-05', label: 'ظل 6' },
+    { token: '--sf-rgb-other-02', label: 'ظل' },
+    { token: '--sf-rgb-other-05', label: 'ظل' },
+    { token: '--sf-rgb-other-06', label: 'ظل 2' }
+  ] },
+  { id: 'light', label: 'خلفيات فاتحة', rows: false, tokens: [
+    '--sf-light-01',
+    '--sf-light-02',
+    '--sf-light-04',
+    '--sf-light-05',
+    '--sf-light-06',
+    '--sf-light-07',
+    '--sf-light-08',
+    '--sf-light-09',
+    '--sf-light-10',
+    '--sf-light-11',
+    '--sf-light-12',
+    '--sf-rgb-light-02'
+  ] },
+  { id: 'dark', label: 'خلفيات غامقة', rows: false, tokens: [
+    '--sf-dark-01',
+    '--sf-dark-02',
+    '--sf-dark-03',
+    '--sf-dark-04',
+    '--sf-dark-05',
+    '--sf-dark-06',
+    '--sf-dark-07',
+    '--sf-dark-08',
+    '--sf-dark-09',
+    '--sf-dark-10',
+    '--sf-dark-11',
+    '--sf-dark-12',
+    '--sf-dark-13',
+    '--sf-dark-14',
+    '--sf-dark-15',
+    '--sf-dark-16',
+    '--sf-dark-17',
+    '--sf-dark-20',
+    '--sf-dark-21',
+    '--sf-dark-23',
+    '--sf-dark-24',
+    '--sf-dark-25',
+    '--sf-dark-26',
+    '--sf-dark-27',
+    '--sf-dark-28',
+    '--sf-rgb-dark-02',
+    '--sf-rgb-dark-03',
+    '--sf-rgb-dark-05',
+    '--sf-rgb-dark-07',
+    '--sf-rgb-dark-08',
+    '--sf-rgb-dark-09',
+    '--sf-rgb-dark-10'
+  ] },
+  { id: 'green', label: 'درجات الأخضر', rows: false, tokens: [
+    '--sf-green-01',
+    '--sf-green-03',
+    '--sf-green-04',
+    '--sf-green-05',
+    '--sf-green-06',
+    '--sf-green-07',
+    '--sf-green-08',
+    '--sf-rgb-green-03'
+  ] },
+  { id: 'other', label: 'ألوان تانية', rows: false, tokens: [
+    '--sf-other-01',
+    '--sf-other-03',
+    '--sf-other-04',
+    '--sf-rgb-other-04'
+  ] }
+];
+const THEME_ALIASES = { '--paper': '--bg', '--hair': '--line', '--green': '--accent', '--green-soft': '--green-deep', '--ink': '--text', '--ink-2': '--muted' };
+/* أزواج الكلام/الخلفية اللي بتظهر فعلاً على الصفحة، بالترتيب حسب عدد العناصر
+   اللي بيستخدموها (اتقاس من الـDOM على الصفحة الرئيسية وصفحة كيت). اللوحة
+   بتحسب النسبة بينهم من القيم الحالية، عشان يشوفها قبل ما ينشر. */
+const TEXT_PAIRS = [
+  { fg: '--text', bg: '--panel', label: 'الكلام الأساسي على الكروت' },
+  { fg: '--muted', bg: '--panel', label: 'الكلام الثانوي على الكروت' },
+  { fg: '--green-deep', bg: '--panel', label: 'اللينكات الخضراء على الكروت' },
+  { fg: '--sf-dark-18', bg: '--panel', label: 'الأخضر الغامق الصغير على الكروت' },
+  { fg: '--panel', bg: '--sf-dark-20', label: 'الكلام الأبيض على الأقسام الغامقة' }
+];
+
+const tokName = (t) => (typeof t === 'string' ? t : t.token);
+const THEME_TOKENS = THEME_GROUPS.reduce((a, g) => a.concat(g.tokens.map(tokName)), []);
+const THEME_LABELS = {};
+THEME_GROUPS.forEach((g) => { g.tokens.forEach((t) => { if (typeof t !== 'string' && t.label) THEME_LABELS[t.token] = t.label; }); });
+const THEME_HEX = /^#[0-9a-f]{6}$/;
+
+/* الألوان اللي الموقع اتبنى بيها. زر «رجّع الألوان الأصلية» بيرجّع دي بالظبط،
+   حتى بعد ما تكون نشرت ألوان تانية. */
+const THEME_ORIGINAL = {
+  '--accent': '#2fb45a',
+  '--accent-hi': '#74e39a',
+  '--bg': '#fafaf8',
+  '--bg-2': '#f6f9f7',
+  '--green-deep': '#0b7a37',
+  '--line': '#e6e4df',
+  '--line-2': '#d8d5ce',
+  '--muted': '#6b6f6a',
+  '--panel': '#ffffff',
+  '--panel-2': '#f2f6f4',
+  '--silver': '#cfd9d4',
+  '--text': '#0b0f0c',
+  '--sf-light-01': '#f7f9f8',
+  '--sf-light-02': '#f7fbf4',
+  '--sf-light-03': '#eef3f0',
+  '--sf-light-04': '#f7f9f7',
+  '--sf-light-05': '#eef2f0',
+  '--sf-light-06': '#f2f2ee',
+  '--sf-light-07': '#f4f7f5',
+  '--sf-light-08': '#f4f8f5',
+  '--sf-light-09': '#f5f5f2',
+  '--sf-light-10': '#f5f8f6',
+  '--sf-light-11': '#f7f9f5',
+  '--sf-light-12': '#f8fbf9',
+  '--sf-light-13': '#b0c0b8',
+  '--sf-light-14': '#b9c6bf',
+  '--sf-light-15': '#d6e2da',
+  '--sf-light-16': '#d8e6de',
+  '--sf-light-17': '#e6efe0',
+  '--sf-rgb-light-01': '#ffffff',
+  '--sf-rgb-light-02': '#fafaf8',
+  '--sf-dark-01': '#0b110e',
+  '--sf-dark-02': '#000000',
+  '--sf-dark-03': '#050706',
+  '--sf-dark-04': '#0b1a12',
+  '--sf-dark-05': '#2c3036',
+  '--sf-dark-06': '#14432b',
+  '--sf-dark-07': '#020202',
+  '--sf-dark-08': '#050a07',
+  '--sf-dark-09': '#060a08',
+  '--sf-dark-10': '#111a15',
+  '--sf-dark-11': '#040b07',
+  '--sf-dark-12': '#050806',
+  '--sf-dark-13': '#071009',
+  '--sf-dark-14': '#080f0b',
+  '--sf-dark-15': '#0a1710',
+  '--sf-dark-16': '#0a2114',
+  '--sf-dark-17': '#0a2a1f',
+  '--sf-dark-18': '#0a6b31',
+  '--sf-dark-19': '#0b0d0c',
+  '--sf-dark-20': '#0b0f0c',
+  '--sf-dark-21': '#0b1d13',
+  '--sf-dark-22': '#0d1512',
+  '--sf-dark-23': '#0d3a2a',
+  '--sf-dark-24': '#0e8f42',
+  '--sf-dark-25': '#101a14',
+  '--sf-dark-26': '#101a15',
+  '--sf-dark-27': '#123f28',
+  '--sf-dark-28': '#14231b',
+  '--sf-dark-29': '#04150a',
+  '--sf-dark-30': '#0b6b31',
+  '--sf-dark-31': '#8a6a1f',
+  '--sf-dark-32': '#3d4b45',
+  '--sf-dark-33': '#0f3d2a',
+  '--sf-dark-34': '#33413a',
+  '--sf-dark-35': '#1f2f1f',
+  '--sf-dark-36': '#7a5f1c',
+  '--sf-dark-37': '#04140b',
+  '--sf-dark-38': '#08220f',
+  '--sf-dark-39': '#6b5214',
+  '--sf-dark-40': '#06210f',
+  '--sf-dark-41': '#1f6b3d',
+  '--sf-dark-42': '#22302a',
+  '--sf-dark-43': '#26322c',
+  '--sf-dark-44': '#2f6b23',
+  '--sf-dark-45': '#4a5a53',
+  '--sf-rgb-dark-01': '#0d1512',
+  '--sf-rgb-dark-02': '#050706',
+  '--sf-rgb-dark-03': '#060a08',
+  '--sf-rgb-dark-04': '#000000',
+  '--sf-rgb-dark-05': '#020805',
+  '--sf-rgb-dark-06': '#0b0f0c',
+  '--sf-rgb-dark-07': '#060e0a',
+  '--sf-rgb-dark-08': '#0b1a12',
+  '--sf-rgb-dark-09': '#040b07',
+  '--sf-rgb-dark-10': '#080c0a',
+  '--sf-rgb-dark-11': '#0b7a37',
+  '--sf-rgb-dark-12': '#04140c',
+  '--sf-rgb-dark-13': '#04150a',
+  '--sf-rgb-dark-14': '#08120c',
+  '--sf-rgb-dark-15': '#091811',
+  '--sf-rgb-dark-16': '#0a2814',
+  '--sf-rgb-dark-17': '#8a6a1f',
+  '--sf-green-01': '#12a24c',
+  '--sf-green-02': '#3ee878',
+  '--sf-green-03': '#22c25a',
+  '--sf-green-04': '#24c25a',
+  '--sf-green-05': '#25d366',
+  '--sf-green-06': '#1faf55',
+  '--sf-green-07': '#31d465',
+  '--sf-green-08': '#45e37a',
+  '--sf-green-09': '#448335',
+  '--sf-green-10': '#95cb73',
+  '--sf-rgb-green-01': '#31d465',
+  '--sf-rgb-green-02': '#25d366',
+  '--sf-rgb-green-03': '#3ad77e',
+  '--sf-rgb-green-04': '#95cb73',
+  '--sf-rgb-green-05': '#448335',
+  '--sf-other-01': '#1877f2',
+  '--sf-other-02': '#7b8b84',
+  '--sf-other-03': '#b7e600',
+  '--sf-other-04': '#b8862a',
+  '--sf-other-05': '#55635c',
+  '--sf-other-06': '#6a7872',
+  '--sf-other-07': '#55645d',
+  '--sf-other-08': '#1558b0',
+  '--sf-other-09': '#6a7a72',
+  '--sf-other-10': '#7b8a83',
+  '--sf-other-11': '#7d8d85',
+  '--sf-other-12': '#8a2b2b',
+  '--sf-other-13': '#b3261e',
+  '--sf-rgb-other-01': '#1877f2',
+  '--sf-rgb-other-02': '#b7e600',
+  '--sf-rgb-other-03': '#c99e2d',
+  '--sf-rgb-other-04': '#e6c060',
+  '--sf-rgb-other-05': '#b8862a',
+  '--sf-rgb-other-06': '#7b8b84'
+};
+
+/* مستند كامل ولا حاجة: أي token ناقص أو قيمة مش hex سليمة بيرجّع null، عشان ما
+   ينفعش نص نشر لموقع بقيمة ناقصة. */
+function themeFromDoc(doc) {
+  if (!doc || typeof doc !== 'object') return null;
+  const src = doc.tokens && typeof doc.tokens === 'object' ? doc.tokens : (doc.theme && typeof doc.theme === 'object' ? doc.theme : doc);
+  const out = {};
+  for (const t of THEME_TOKENS) {
+    const v = typeof src[t] === 'string' ? src[t].trim().toLowerCase() : '';
+    if (!THEME_HEX.test(v)) return null;
+    out[t] = v;
+  }
+  return out;
+}
+
+function themeRgb(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  return ((n >> 16) & 255) + ', ' + ((n >> 8) & 255) + ', ' + (n & 255);
+}
+
+function themeCss(theme) {
+  if (!theme) return '';
+  const parts = [];
+  for (const t of THEME_TOKENS) {
+    const v = theme[t];
+    if (!THEME_HEX.test(String(v || ''))) continue;
+    parts.push(t + ':' + (t.indexOf('-rgb') > -1 ? themeRgb(v) : v));
+  }
+  for (const [alias, master] of Object.entries(THEME_ALIASES)) {
+    const v = theme[master];
+    if (THEME_HEX.test(String(v || ''))) parts.push(alias + ':' + v);
+  }
+  if (THEME_HEX.test(String(theme['--accent'] || ''))) parts.push('--accent-rgb:' + themeRgb(theme['--accent']));
+  return '/* ألوان الموقع — من assets/data/theme.json، بتتعدل من /admin */\n:root{' + parts.join(';') + '}\n';
+}
+
+/* قراءة KV ما تكسرش اللوحة: قيمة تالفة بترجع null بدل ما ترمي استثناء. */
+async function kvJson(env, key) {
+  try { return env.CATALOGUE_KV ? await env.CATALOGUE_KV.get(key, 'json') : null; } catch (e) { return null; }
+}
+
+/* القيم اللي في الريبو. دي الأصل، ولو الملف مش موجود الموقع بيرجع لقيم الـCSS. */
+async function readShippedTheme(env, request) {
+  try {
+    const res = await env.ASSETS.fetch(new Request(new URL(THEME_FILE, request.url).toString(), { headers: { accept: 'application/json' } }));
+    if (res.ok) {
+      const t = themeFromDoc(await res.json());
+      if (t) return t;
+    }
+  } catch (e) {}
+  return themeFromDoc(await kvJson(env, 'repo:theme'));
+}
+
+/* اللي الموقع بيشتغل بيه دلوقتي: المنشور من اللوحة لو لسه الديبلوي ما لحقوش،
+   وإلا اللي في الريبو. */
+async function effectiveTheme(env, request) {
+  const live = themeFromDoc(await kvJson(env, 'theme:live'));
+  if (live) return { theme: live, source: 'published' };
+  const shipped = await readShippedTheme(env, request);
+  if (shipped) return { theme: shipped, source: 'repo' };
+  return { theme: null, source: 'none' };
+}
+
 /* The repo file the panel owns. The deploy copies it into KV as a cache; the
    worker reads the repo copy first and only falls back to KV. */
 const REPO_MODELS = '/assets/data/admin-models.json';
@@ -351,6 +719,19 @@ async function mergedPages(env, request) {
     /* same guard as the catalogue */
   }
   return jsonResp(data);
+}
+
+/* الألوان اللي الموقع بيقراها. ملف صغير (سطر واحد) وبيتجدد كل دقيقة، عشان أي
+   نشر يبان بسرعة من غير ما نكسر كاش الـCSS الأساسي. */
+async function themeStyles(env, request) {
+  const { theme } = await effectiveTheme(env, request);
+  return new Response(themeCss(theme), {
+    headers: {
+      'content-type': 'text/css; charset=utf-8',
+      'cache-control': 'public, max-age=60',
+      'access-control-allow-origin': '*'
+    }
+  });
 }
 
 async function serveKit(env, request, path) {
@@ -607,6 +988,92 @@ async function api(request, env, url) {
     });
   }
 
+  if (path === 'theme' && method === 'GET') {
+    const defaults = await readShippedTheme(env, request);
+    const draftDoc = await kvJson(env, 'theme:draft');
+    const liveDoc = await kvJson(env, 'theme:live');
+    const draft = themeFromDoc(draftDoc);
+    const live = themeFromDoc(liveDoc);
+    const effective = live || defaults;
+    const differs = draft && effective ? THEME_TOKENS.some((t) => draft[t] !== effective[t]) : !!draft;
+    return jsonResp({
+      ok: true,
+      groups: THEME_GROUPS,
+      pairs: TEXT_PAIRS,
+      defaults,
+      draft,
+      published: live,
+      effective,
+      draftUpdatedAt: (draftDoc && draftDoc.updatedAt) || null,
+      publishedAt: (liveDoc && liveDoc.publishedAt) || null,
+      hasDraft: !!draft,
+      differs: differs,
+      canPublish: !!env.GITHUB_TOKEN
+    });
+  }
+
+  /* حفظ المسودة. ما بيلمسش الموقع: الموقع بيفضل على اللي منشور لحد ما تنشر. */
+  if (path === 'theme' && method === 'POST') {
+    let body = {};
+    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات غير مقروءة' }, 400); }
+    const src = body && typeof body.tokens === 'object' ? body.tokens : {};
+    const tokens = {};
+    for (const t of THEME_TOKENS) {
+      const v = typeof src[t] === 'string' ? src[t].trim().toLowerCase() : '';
+      if (!THEME_HEX.test(v)) {
+        const label = THEME_LABELS[t] || t;
+        return jsonResp({ ok: false, error: 'اللون «' + label + '» مش مظبوط. لازم يكون زي #2fb45a' }, 400);
+      }
+      tokens[t] = v;
+    }
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    const doc = { tokens, updatedAt: new Date().toISOString() };
+    await env.CATALOGUE_KV.put('theme:draft', JSON.stringify(doc));
+    const defaults = await readShippedTheme(env, request);
+    const differs = defaults ? THEME_TOKENS.some((t) => tokens[t] !== defaults[t]) : true;
+    return jsonResp({ ok: true, tokens, updatedAt: doc.updatedAt, differs });
+  }
+
+  /* رجّع المسودة لألوان الموقع الأصلية. */
+  if (path === 'theme/reset' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    const tokens = Object.assign({}, THEME_ORIGINAL);
+    const doc = { tokens, updatedAt: new Date().toISOString() };
+    await env.CATALOGUE_KV.put('theme:draft', JSON.stringify(doc));
+    return jsonResp({ ok: true, tokens, updatedAt: doc.updatedAt });
+  }
+
+  if (path === 'theme/discard' && method === 'POST') {
+    if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('theme:draft');
+    return jsonResp({ ok: true });
+  }
+
+  /* النشر: كوميت واحد فيه assets/data/theme.json، وبعده theme:live عشان التغيير
+     يبان في نفس الثانية قبل ما الديبلوي يخلص. الديبلوي نفسه بيمسح theme:live
+     وبيقرا من الريبو. */
+  if (path === 'theme/publish' && method === 'POST') {
+    if (!env.GITHUB_TOKEN) return jsonResp({ ok: false, error: 'النشر للسيرفر مش متظبط (توكن GitHub ناقص)' }, 503);
+    let body = {};
+    try { body = await request.json(); } catch (e) {}
+    let tokens = body && typeof body.tokens === 'object' ? themeFromDoc({ tokens: body.tokens }) : null;
+    if (!tokens) tokens = themeFromDoc(await kvJson(env, 'theme:draft'));
+    if (!tokens) return jsonResp({ ok: false, error: 'مفيش ألوان مظبوطة تنشرها' }, 400);
+    const doc = {
+      version: 2,
+      updated: new Date().toISOString(),
+      note: 'ألوان الموقع كلها. كل قيمة هنا هي اللون اللي التصميم بيشتغل بيه، واللوحة (/admin) بتكتب فوقها. الملف بيتكتب من اللوحة لما تنشر.',
+      tokens
+    };
+    const commit = await commitFiles(env, 'InShield admin: ألوان الموقع من اللوحة', [
+      { path: 'assets/data/theme.json', content: JSON.stringify(doc, null, 2) + '\n' }
+    ]);
+    if (env.CATALOGUE_KV) {
+      await env.CATALOGUE_KV.put('theme:live', JSON.stringify({ tokens, publishedAt: doc.updated }));
+      await env.CATALOGUE_KV.delete('theme:draft');
+    }
+    return jsonResp({ ok: true, commit, tokens, publishedAt: doc.updated });
+  }
+
   return jsonResp({ ok: false, error: 'مسار غير معروف' }, 404);
 }
 
@@ -651,6 +1118,7 @@ export default {
           }
         });
       }
+      if (path === '/theme.css') return await themeStyles(env, request);
       if (path.startsWith('/assets/img/pages/admin-')) return await serveKit(env, request, path);
       if (path === '/assets/data/catalogue.json') return await mergedCatalogue(env, request);
       if (path === '/assets/data/pages-manifest.json') return await mergedPages(env, request);
