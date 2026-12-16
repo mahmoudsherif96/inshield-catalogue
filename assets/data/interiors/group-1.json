@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 116,
+ "count": 125,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -976,6 +976,42 @@
   {
    "model": "mg-rx5-2022-2027",
    "file": "assets/img/interiors/mg-rx5-2022-2027.jpg"
+  },
+  {
+   "model": "chery-exeed-tx-2020",
+   "file": "assets/img/interiors/chery-exeed-tx-2020.jpg"
+  },
+  {
+   "model": "chery-fulwin-3x-2025",
+   "file": "assets/img/interiors/chery-fulwin-3x-2025.jpg"
+  },
+  {
+   "model": "chery-fulwin-a8l-2025",
+   "file": "assets/img/interiors/chery-fulwin-a8l-2025.jpg"
+  },
+  {
+   "model": "chery-fulwin-t10-2024",
+   "file": "assets/img/interiors/chery-fulwin-t10-2024.jpg"
+  },
+  {
+   "model": "chery-tiggo-9x-2026-2027",
+   "file": "assets/img/interiors/chery-tiggo-9x-2026-2027.jpg"
+  },
+  {
+   "model": "mg-3-2026-2027",
+   "file": "assets/img/interiors/mg-3-2026-2027.jpg"
+  },
+  {
+   "model": "mg-r7-2022",
+   "file": "assets/img/interiors/mg-r7-2022.jpg"
+  },
+  {
+   "model": "mg-rx5-max-2022",
+   "file": "assets/img/interiors/mg-rx5-max-2022.jpg"
+  },
+  {
+   "model": "mg-yep-2023",
+   "file": "assets/img/interiors/mg-yep-2023.jpg"
   }
  ]
 }
