@@ -1907,12 +1907,15 @@
        الـselect نفسه قاعد في الصفحة زي ما هو (مخفي) ولسه هو اللي شايل القيمة،
        فأي كود بيقرا value أو بيسمع change بيفضل شغال زي ما هو. */
     function combo(id, label) {
+      /* label جاي من bi() ومعاه وسم <span> للعرض؛ الـaria-label لازم نص عادي
+         عشان قارئ الشاشة ما يقراش الوسم. */
+      var plain = String(label).replace(/<[^>]*>/g, '');
       return '<span class="sel-lbl">' + label + '</span>' +
         '<input class="sel-inp" id="' + p + id + 'Inp" type="text" role="combobox" autocomplete="off"' +
         ' aria-expanded="false" aria-controls="' + p + id + 'List" aria-autocomplete="list"' +
-        ' aria-label="' + esc(label) + '" data-sel="' + p + id + '">' +
-        '<select id="' + p + id + '" aria-label="' + esc(label) + '" tabindex="-1" aria-hidden="true"></select>' +
-        '<ul class="sel-list" id="' + p + id + 'List" role="listbox" aria-label="' + esc(label) + '" hidden></ul>';
+        ' aria-label="' + esc(plain) + '" data-sel="' + p + id + '">' +
+        '<select id="' + p + id + '" aria-label="' + esc(plain) + '" tabindex="-1" aria-hidden="true"></select>' +
+        '<ul class="sel-list" id="' + p + id + 'List" role="listbox" aria-label="' + esc(plain) + '" hidden></ul>';
     }
     return '<div class="sel-row">' +
       '<label class="sel-f">' + combo('Brand', bi('الماركة', 'Make')) + '</label>' +
