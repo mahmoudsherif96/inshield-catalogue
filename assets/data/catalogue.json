@@ -6840,38 +6840,32 @@
         {
          "n": "1",
          "en": "Display Screen",
-         "ar": "الشاشة الرئيسية",
-         "canonical": "Display Screen"
+         "ar": "الشاشة الرئيسية"
         },
         {
          "n": "2",
          "en": "Dashboard",
-         "ar": "العدادات",
-         "canonical": "Dashboard"
+         "ar": "العدادات"
         },
         {
          "n": "3",
          "en": "Center Console",
-         "ar": "الكونسول الوسطي",
-         "canonical": "Center Console"
+         "ar": "الكونسول الوسطي"
         },
         {
          "n": "4-7",
          "en": "Dashboard Trim",
-         "ar": "التابلوه",
-         "canonical": "Dashboard Trim"
+         "ar": "التابلوه"
         },
         {
          "n": "8",
          "en": "Steering Wheel Trim",
-         "ar": "عجلة القيادة",
-         "canonical": "Steering Wheel Trim"
+         "ar": "عجلة القيادة"
         },
         {
-         "n": "9-16",
+         "n": "9-14",
          "en": "Door Trim",
-         "ar": "الأبواب",
-         "canonical": "Door Trim"
+         "ar": "الأبواب"
         }
        ]
       }
