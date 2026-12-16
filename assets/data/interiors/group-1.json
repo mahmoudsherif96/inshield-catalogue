@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 193,
+ "count": 196,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -1603,6 +1603,27 @@
    "years": "2024-2026",
    "file": "assets/img/interiors/mercedes-benz-eqs-class-2024-2026.jpg",
    "source": "Motor1 2022 EQS 450 interior dashboard, Mercedes star verified"
+  },
+  {
+   "model": "mercedes-benz-gt-class-2019-2023",
+   "name": "Mercedes-AMG GT 4-Door (X290)",
+   "years": "2019-2023",
+   "file": "assets/img/interiors/mercedes-benz-gt-class-2019-2023.jpg",
+   "source": "autoevolution 2019 Geneva gallery, AMG wheel, Mercedes star verified"
+  },
+  {
+   "model": "audi-rs7-interior-protection-kit-2021-2024",
+   "name": "Audi RS7 Sportback (C8)",
+   "years": "2021-2024",
+   "file": "assets/img/interiors/audi-rs7-interior-protection-kit-2021-2024.jpg",
+   "source": "ForceGT 2020 RS7 Sportback interior, Audi rings verified"
+  },
+  {
+   "model": "audi-rs6-interior-protection-kit-2020-2025",
+   "name": "Audi RS6 Avant (C8)",
+   "years": "2020-2025",
+   "file": "assets/img/interiors/audi-rs6-interior-protection-kit-2020-2025.jpg",
+   "source": "carwow RS6 Avant interior dash, Audi rings verified"
   }
  ]
 }
