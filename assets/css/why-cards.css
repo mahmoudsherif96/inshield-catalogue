@@ -29,3 +29,23 @@
 #why .feat { min-height: 236px; }
 #why .feat .feat-ico.is-art > picture { display: block; }
 #why .feat .feat-ico.is-art img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+
+/* below 1000px: the last card closes the grid as a full-width banner with its
+   plate beside the caption, so no row is left with an empty cell at any width */
+@media (max-width: 999px) {
+  #why .feat-grid > .feat:last-child {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  #why .feat-grid > .feat:last-child .feat-ico.is-art {
+    flex: 0 0 auto;
+    width: 45%;
+    margin-bottom: 0;
+  }
+  #why .feat-grid > .feat:last-child h3 { flex: 1 1 auto; }
+}
+@media (max-width: 999px) {
+  #why .feat-grid > .feat:last-child { min-height: 0; }
+}
