@@ -124,6 +124,7 @@ Each of these rows now serves a real photograph, but the photo is not an exact m
 - alfa-romeo-giulia-2016-2024 — 2020 Q4 Ti Sport cabin in red leather — no year gap, the Giulia cabin is unchanged from 2016 to the 2023 update; the caveat is the colour.
 - geely-cityray-interior-protection-kit-2025-2027 — Chinese-market 缤越 2027款, identified as the Cityray from the badge and model name — no year gap known; the caveat is the identification, which rests on no Geely document.
 - opel-mokka-protection-kit-2022-2026 — a Mokka-e cabin, which is the petrol Mokka's cabin — no year gap; the caveat is the variant.
+- mercedes-benz-e-class-2024-2027 — a Chinese-market W214 cabin, standard layout with the portrait central screen — no year gap; two things a customer could notice, neither a defect: the screen UI is in Chinese, which marks it as a Chinese-market car, and another parked car is visible through the driver's window. Stays live; replace only if a clean studio frame for the W214 turns up.
 
 Two further notes that are not about years: porsche-cayenne-2024-2025 sits against an almost featureless background so the place cannot be named, and mercedes-benz-e-class-2024-2027 shows the standard W214 layout with a portrait central screen rather than the optional Superscreen the lane's note named.
 
