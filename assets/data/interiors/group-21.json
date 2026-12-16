@@ -1,6 +1,6 @@
 {
  "note": "Nine accepted cabins placed after main inspected each at full size against the glass bar: three from cabin lane A (re-sent as 1200x800 house cards after the plain-photo hold), three from cabin lane B, the BJ30 pair (the second row replaces a CG render), and the Cadillac CT5 replacement whose bytes change without changing the row's path, so its ledger entry carries serve_as with a cache-busting query. Ledger titles and notes are main's -final wording.",
- "count": 29,
+ "count": 30,
  "entries": [
   {
    "model": "porsche-cayenne-2019-2023",
@@ -511,6 +511,22 @@
    "note": "LEFT-HAND DRIVE. This is the Limited trim, so the seats and door cards are that edition's pale quilted leather while the standard cars use the same dashboard, console and floor geometry in darker leather; and the frame is a 2019 car from the same 2018-2021 generation because Infiniti's own 2020 press kit serves only a 928x522 preview, below the size floor. Dark studio backdrop behind the glass, nothing else.",
    "md5": "8b5bd9e9677a7c4bc641c901d3612971",
    "bytes": 193320,
+   "date": "2026-12-16",
+   "card": "1200x800"
+  },
+  {
+   "model": "tesla-model-y-protection-kit-2020-2024",
+   "file": "assets/img/interiors/tesla-model-y-protection-kit-2020-2024.jpg",
+   "title": "Tesla Model Y cabin, Auto Bild photograph from a used-car test",
+   "artist": "Auto Bild",
+   "license": "Auto Bild, editorial photograph, editorial use with attribution",
+   "license_class": "editorial",
+   "source_page": "https://www.autobild.de/artikel/tesla-model-y-performance-dual-motor-awd-gebraucht-23168721.html",
+   "source_url": "https://i.auto-bild.de/ir_img/3/2/8/7/3/1/1/Tesla-Model-Y-3053-4800x3194-03f06da65e42f4c5.jpg",
+   "evidence": "editorial-gallery",
+   "note": "LEFT-HAND DRIVE. This car has the sliding-lid centre console Tesla fitted from early 2021, while the 2020 cars came with the glossy flip-lid console, so this frame shows the 2021-2024 part of the row.",
+   "md5": "51114d2665a0abd1d64c13f4d246fb1b",
+   "bytes": 215794,
    "date": "2026-12-16",
    "card": "1200x800"
   }
