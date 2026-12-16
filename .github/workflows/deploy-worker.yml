@@ -50,6 +50,24 @@ jobs:
             fi
           done
           echo all-json-parses
+      - name: Seed KV from the repo (KV is a cache, the repo is the source of truth)
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          ACCT=05c8b21915ac24240b44db40dc84da85
+          NS=d042972394a3456b89aec26254e12010
+          seed() {
+            curl -sS -X PUT "https://api.cloudflare.com/client/v4/accounts/$ACCT/storage/kv/namespaces/$NS/values/$1" \
+              -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" --data-binary @"$2" > /dev/null
+            echo "seeded $1"
+          }
+          seed repo:catalogue assets/data/catalogue.json
+          seed repo:pages assets/data/pages-manifest.json
+          if [ -f assets/data/admin-models.json ]; then seed repo:admin-models assets/data/admin-models.json; fi
+          curl -sS -X DELETE "https://api.cloudflare.com/client/v4/accounts/$ACCT/storage/kv/namespaces/$NS/values/live:v1" \
+            -H "Authorization: Bearer $CF_TOKEN" > /dev/null || true
+          echo kv-seeded
       - name: Stage site files
         run: |
           set -euo pipefail
