@@ -1,6 +1,6 @@
 {
  "note": "group-2 interiors: sourced by brand group (Cadillac, Volkswagen, Haval, Changan, Kia, Geely, Land Rover, BAIC, Chevrolet, Porsche, Skoda, Zeekr, Citroen, GAC, Peugeot, Toyota, Bentley, Deepal). One photo may serve several catalogue rows of the same generation; shares_cabin_with records which. Sources are Wikimedia Commons plus, where marked evidence=official-importer, the Egyptian importer gallery; every photo was inspected by eye.",
- "count": 86,
+ "count": 85,
  "entries": [
   {
    "model": "baic-bj30-2024",
@@ -1052,18 +1052,6 @@
    "license": "dealer marketing image, used with the client's decision to put every photo on our own background",
    "license_class": "official",
    "source_page": "https://www.sibra.com/sa/en/new-cars/toyota/corolla/images",
-   "evidence": "official-importer",
-   "years_hit": [],
-   "note": "Sibra dealer gallery cabin shot, model named on the page"
-  },
-  {
-   "model": "toyota-hilux-2020-2022",
-   "file": "assets/img/interiors/toyota-hilux-2020-2022.jpg",
-   "title": "toyota-hilux-dashboard-view-916897.png",
-   "artist": "Sibra (Saudi dealer)",
-   "license": "dealer marketing image, used with the client's decision to put every photo on our own background",
-   "license_class": "official",
-   "source_page": "https://www.sibra.com/sa/en/new-cars/toyota/hilux/images",
    "evidence": "official-importer",
    "years_hit": [],
    "note": "Sibra dealer gallery cabin shot, model named on the page"
