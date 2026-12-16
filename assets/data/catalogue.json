@@ -1574,7 +1574,7 @@
        ]
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/bmw-m4-2025.jpg",
      "pieces": [
       {
        "n": "1",
@@ -1764,7 +1764,7 @@
        ]
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/bmw-m3-cs-2023-2024.jpg",
      "pieces": [
       {
        "n": "1",
@@ -2065,7 +2065,8 @@
        "ar": "الأبواب",
        "canonical": "Door Trim"
       }
-     ]
+     ],
+     "interior": "assets/img/interiors/bmw-i3-2023-2025.jpg"
     },
     {
      "id": "bmw-ix3-2022-2024",
@@ -3240,7 +3241,7 @@
        ]
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/bmw-2-series-2024-2027.jpg",
      "pieces": [
       {
        "n": "1",
@@ -4432,7 +4433,7 @@
        ]
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/bmw-x4-2022-2025.jpg",
      "pieces": [
       {
        "n": "1",

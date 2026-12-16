@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 179,
+ "count": 184,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -1502,6 +1502,41 @@
    "years": "2025",
    "file": "assets/img/interiors/bmw-m4-cs-2025.jpg",
    "source": "BMW PressClub"
+  },
+  {
+   "model": "bmw-m3-cs-2023-2024",
+   "name": "BMW M3 CS",
+   "years": "2023-2024",
+   "file": "assets/img/interiors/bmw-m3-cs-2023-2024.jpg",
+   "source": "BMW PressClub mediapool"
+  },
+  {
+   "model": "bmw-i3-2023-2025",
+   "name": "BMW i3 (G28 sedan)",
+   "years": "2023-2025",
+   "file": "assets/img/interiors/bmw-i3-2023-2025.jpg",
+   "source": "BMW press via bmwblog"
+  },
+  {
+   "model": "bmw-x4-2022-2025",
+   "name": "BMW X4 (G02)",
+   "years": "2022-2025",
+   "file": "assets/img/interiors/bmw-x4-2022-2025.jpg",
+   "source": "cars.com OEM photo"
+  },
+  {
+   "model": "bmw-2-series-2024-2027",
+   "name": "BMW 2 Series Coupé (G42)",
+   "years": "2024-2027",
+   "file": "assets/img/interiors/bmw-2-series-2024-2027.jpg",
+   "source": "BMW press via bmwblog"
+  },
+  {
+   "model": "bmw-m4-2025",
+   "name": "BMW M4 Competition",
+   "years": "2025",
+   "file": "assets/img/interiors/bmw-m4-2025.jpg",
+   "source": "Carscoops review gallery"
   }
  ]
 }
