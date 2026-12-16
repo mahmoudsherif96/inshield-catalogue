@@ -131,3 +131,19 @@ Two further notes that are not about years: porsche-cayenne-2024-2025 sits again
 ## Render-only gap: xpeng-p7-2024-2027 (2026-12-17)
 
 The only large interior frames the interiors lane can find for this row are the manufacturer's official press images, and they are renders, not camera exposures. The rule stands as written: what decides is whether the image is a photograph, not who published it. So the row stays on its kit drawing until a photograph of a physical car turns up. Recorded here rather than treated as a one-row exception, because relaxing it for first-party press renders would apply to every row in the same position at once.
+
+## Legend-Arabic plate fill: the numbers (2026-12-17)
+
+Recorded so the figures travel with the repo rather than with a thread.
+
+- 357 cells on the source plates had ever been empty.
+- 345 of those were filled by the narrow pass.
+- 9 were filled by the final single-cell pass.
+- 4 turned out never to have been empty.
+- Net: zero legend cells are left without Arabic.
+
+The drawings lane also caught four of its own false positives, where a full-width Door Trim row had its label box running over existing Arabic, and restored those four plates byte-identical to source.
+
+What not to trust: any re-scan number taken from the rendered files. That detector reads a drawn word ending inside the label box as an empty cell, which is where both the false positives and the wrong "clean" claims came from.
+
+What to trust: a plate is only as good as the source render plus the pixel gate at delivery, which requires every pixel differing by more than 150 levels to fall inside the legend band.
