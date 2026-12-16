@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 201,
+ "count": 203,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -1659,6 +1659,20 @@
    "years": "2021-2024",
    "file": "assets/img/interiors/audi-sq5-interior-protection-kit-2021-2024.jpg",
    "source": "cars.com 2021 SQ5 cockpit shot, Audi rings verified"
+  },
+  {
+   "model": "audi-q4-interior-protection-kit-2023-2025",
+   "name": "Audi Q4 e-tron",
+   "years": "2023-2025",
+   "file": "assets/img/interiors/audi-q4-interior-protection-kit-2023-2025.jpg",
+   "source": "theevreport Q4 e-tron interior, Audi rings verified"
+  },
+  {
+   "model": "audi-q8-e-tron-interior-protection-kit-2023-2024",
+   "name": "Audi Q8 e-tron",
+   "years": "2023-2024",
+   "file": "assets/img/interiors/audi-q8-e-tron-interior-protection-kit-2023-2024.jpg",
+   "source": "bauersecure Q8 e-tron interior, Audi rings verified"
   }
  ]
 }
