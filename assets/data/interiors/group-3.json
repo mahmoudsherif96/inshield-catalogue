@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 36,
+ "count": 37,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -308,6 +308,18 @@
     1968,
     2024
    ]
+  },
+  {
+   "model": "soueast-s09-2025-2027",
+   "file": "assets/img/interiors/soueast-s09-2025-2027.jpg",
+   "title": "SOUEAST S09 cabin (soueast-motor.com, S09 page gg_02_01_03)",
+   "artist": "SOUEAST",
+   "license": "Manufacturer press asset",
+   "license_class": "official-press",
+   "source_page": "https://www.soueast-motor.com/s09/",
+   "evidence": "manufacturer-model-page",
+   "years_hit": [],
+   "note": "manufacturer render, not a photograph"
   },
   {
    "model": "subaru-forester-protection-kit-2022-2024",
