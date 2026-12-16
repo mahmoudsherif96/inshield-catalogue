@@ -1208,24 +1208,24 @@
           ['Console Arch', '\u0642\u0648\u0633 \u0627\u0644\u0643\u0648\u0646\u0633\u0648\u0644', ['console arch']],
           ['Frame Of Console', '\u0641\u0631\u064a\u0645 \u0627\u0644\u0643\u0648\u0646\u0633\u0648\u0644', ['frame of console']],
           ['Frame Screen', '\u0641\u0631\u064a\u0645 \u0627\u0644\u0634\u0627\u0634\u0629', ['frame screen', 'frame of display screen']],
-          ['AC Control', '\u0627\u0644\u062a\u0643\u064a\u064a\u0641', ['ac control', 'ac control display', 'ac button']],
+          ['AC Control', '\u0643\u0646\u062a\u0631\u0648\u0644 \u0627\u0644\u0645\u0643\u064a\u0641', ['ac control', 'ac control display', 'ac button']],
           ['AC Screen', '\u0634\u0627\u0634\u0629 \u0627\u0644\u0645\u0643\u064a\u0641', ['ac screen']],
-          ['Rear AC', '\u0627\u0644\u0645\u0643\u064a\u0641 \u0627\u0644\u062e\u0644\u0641\u064a', ['rear ac', 'rear ac trim']],
-          ['Rear AC Control', '\u0627\u0644\u0643\u0646\u062a\u0631\u0648\u0644 \u0627\u0644\u062e\u0644\u0641\u064a', ['rear ac control']],
+          ['Rear AC', '\u0627\u0644\u062a\u0643\u064a\u064a\u0641 \u0627\u0644\u062e\u0644\u0641\u064a', ['rear ac', 'rear ac trim']],
+          ['Rear AC Control', '\u0643\u0646\u062a\u0631\u0648\u0644 \u0627\u0644\u062a\u0643\u064a\u064a\u0641 \u0627\u0644\u062e\u0644\u0641\u064a', ['rear ac control']],
           ['Rear AC Display', '\u0627\u0644\u0645\u0643\u064a\u0641 \u0627\u0644\u062e\u0644\u0641\u064a', ['rear ac display']],
           ['Gearbox Trim', '\u0645\u0646\u0637\u0642\u0629 \u0627\u0644\u0641\u062a\u064a\u0633', ['gearbox trim']],
-          ['Frame of Dashboard', '\u0627\u0644\u0639\u062f\u0627\u062f\u062a', ['frame of dashboard']],
+          ['Frame of Dashboard', '\u0641\u0631\u064a\u0645 \u0627\u0644\u0639\u062f\u0627\u062f\u0627\u062a', ['frame of dashboard']],
           ['Passenger Display', '\u0634\u0627\u0634\u0629 \u0627\u0644\u0631\u0627\u0643\u0628', ['passenger display']],
           ['Left Air Ventilation Trim', '\u0641\u062a\u062d\u0629 \u0627\u0644\u062a\u0647\u0648\u064a\u0629 \u0627\u0644\u0634\u0645\u0627\u0644', ['left air ventilation trim']],
           ['Rear AC Screen', '\u0634\u0627\u0634\u0629 \u0627\u0644\u062a\u0643\u064a\u064a\u0641 \u0627\u0644\u062e\u0644\u0641\u064a', ['rear ac screen']],
           ['Rear Console', '\u0627\u0644\u0643\u0648\u0646\u0633\u0648\u0644 \u0627\u0644\u062e\u0644\u0641\u064a', ['rear console', 'back console']],
           ['Rear Screen', '\u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u062e\u0644\u0641\u064a\u0629', ['rear screen', 'back screen']],
-          ['Door Trim', '\u0641\u0631\u0634 \u0627\u0644\u0628\u0627\u0628', ['door trim', 'doors']],
+          ['Door Trim', '\u0627\u0644\u0623\u0628\u0648\u0627\u0628', ['door trim', 'doors']],
           ['Steering Wheel Trim', '\u062a\u0631\u064a\u0645 \u0627\u0644\u0637\u0627\u0631\u0629', ['steering wheel trim', 'steering trim']],
-          ['Gear Shift Trim', '\u0646\u0642\u0644 \u0627\u0644\u062d\u0631\u0643\u0629', ['gear shift trim', 'shift trim']],
+          ['Gear Shift Trim', '\u0646\u0627\u0642\u0644 \u0627\u0644\u062d\u0631\u0643\u0629', ['gear shift trim', 'shift trim']],
           ['Seats Trim', '\u0627\u0644\u0645\u0642\u0627\u0639\u062f', ['seats trim', 'seat trim', 'seat', 'seating']],
           ['Seats Control', '\u0627\u0644\u062a\u062d\u0643\u0645 \u0641\u064a \u0627\u0644\u0645\u0642\u0627\u0639\u062f', ['seats control', 'seat control']],
-          ['LED Reading', '\u0627\u0636\u0627\u0621\u0629 \u0627\u0644\u0635\u0627\u0644\u0648\u0646', ['led reading', 'reading led', 'reading light', 'lead reading', 'front led', 'reading led trim']],
+          ['LED Reading', '\u0625\u0636\u0627\u0621\u0629 \u0627\u0644\u0635\u0627\u0644\u0648\u0646', ['led reading', 'reading led', 'reading light', 'lead reading', 'front led', 'reading led trim']],
           ['Rear Reading LED', '\u0627\u0636\u0627\u0621\u0629 \u0627\u0644\u0635\u0627\u0644\u0648\u0646 \u0627\u0644\u062e\u0644\u0641\u064a', ['rear reading led', 'rear led reading', 'back reading led']],
           ['LED Trim', '\u0627\u0644\u0627\u0636\u0627\u0621\u0629', ['led trim']],
           ['Door Handle Trim', '\u0645\u0642\u0628\u0636 \u0627\u0644\u0628\u0627\u0628', ['door handle trim']],
@@ -4428,7 +4428,9 @@
       .catch(function () { renderReviews({}); });
     fetch('assets/data/catalogue.json', { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error('catalogue ' + r.status); return r.json(); })
-      .then(function (data) { CAT = foldDeep(data); return loadPages(); })
+      .then(function (data) { CAT = foldDeep(data);
+        if (CAT.yearWindow && CAT.yearWindow.length === 2) WINDOW = CAT.yearWindow;
+        return loadPages(); })
       .then(function () { init(); bindStage(); })
       .catch(function (err) {
         var el = document.getElementById('view-app');
