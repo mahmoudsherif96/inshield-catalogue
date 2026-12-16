@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 58,
+ "count": 65,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -686,6 +686,83 @@
    "license_class": "licensed",
    "source_page": "https://commons.wikimedia.org/wiki/File%3AMercedes-Benz_EQA250_%28H243%29_interior.jpg",
    "evidence": "Commons file title carries generation code H243",
+   "years_hit": []
+  },
+  {
+   "model": "bmw-x3-2025",
+   "file": "assets/img/interiors/bmw-x3-2025.jpg",
+   "title": "The new BMW X3 20xDrive - Interior (06/2024)",
+   "artist": "BMW Group PressClub",
+   "license": "BMW Group press photo (editorial use)",
+   "license_class": "press",
+   "source_page": "https://www.press.bmwgroup.com/global/photo/detail/P90554825",
+   "evidence": "BMW Group press photo, caption names the model and date; P90554825",
+   "years_hit": []
+  },
+  {
+   "model": "bmw-3-series-2023-2027",
+   "file": "assets/img/interiors/bmw-3-series-2023-2027.jpg",
+   "title": "The new BMW 330i Sedan - Interior (05/2024)",
+   "artist": "BMW Group PressClub",
+   "license": "BMW Group press photo (editorial use)",
+   "license_class": "press",
+   "source_page": "https://www.press.bmwgroup.com/global/photo/detail/P90549640",
+   "evidence": "BMW Group press photo, caption names the model and date; P90549640",
+   "years_hit": []
+  },
+  {
+   "model": "bmw-5-series-2024-2027",
+   "file": "assets/img/interiors/bmw-5-series-2024-2027.jpg",
+   "title": "The new BMW i5 eDrive40 - Interior (05/2023)",
+   "artist": "BMW Group PressClub",
+   "license": "BMW Group press photo (editorial use)",
+   "license_class": "press",
+   "source_page": "https://www.press.bmwgroup.com/global/photo/detail/P90505129",
+   "evidence": "BMW Group press photo, caption names the model and date; P90505129",
+   "years_hit": []
+  },
+  {
+   "model": "bmw-x2-2024-2027",
+   "file": "assets/img/interiors/bmw-x2-2024-2027.jpg",
+   "title": "The all-new BMW X2 M35i xDrive - Interior (10/2023)",
+   "artist": "BMW Group PressClub",
+   "license": "BMW Group press photo (editorial use)",
+   "license_class": "press",
+   "source_page": "https://www.press.bmwgroup.com/global/photo/detail/P90525143",
+   "evidence": "BMW Group press photo, caption names the model and date; P90525143",
+   "years_hit": []
+  },
+  {
+   "model": "bmw-x3-2026-2027",
+   "file": "assets/img/interiors/bmw-x3-2025.jpg",
+   "title": "The new BMW X3 20xDrive - Interior (06/2024)",
+   "artist": "BMW Group PressClub",
+   "license": "BMW Group press photo (editorial use)",
+   "license_class": "press",
+   "source_page": "https://www.press.bmwgroup.com/global/photo/detail/P90554825",
+   "evidence": "BMW Group press photo, caption names the model and date; P90554825 | shared cabin: G45 X3 cabin, same generation as the 2025 row",
+   "years_hit": []
+  },
+  {
+   "model": "bmw-i7-2023-2025",
+   "file": "assets/img/interiors/bmw-7-series-2023-2025.jpg",
+   "title": "BMW G70's front Interior.jpg",
+   "artist": "RpM Tartar",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ABMW_G70%27s_front_Interior.jpg",
+   "evidence": "Commons file names the generation code (G70) | shared cabin: i7 is the electric G70 7 Series; identical cabin generation",
+   "years_hit": []
+  },
+  {
+   "model": "bmw-ix1-2023-2027",
+   "file": "assets/img/interiors/bmw-x1-2023-2027.jpg",
+   "title": "BMW X1 U11 Interior1.jpg",
+   "artist": "Pixelatedfacealex",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ABMW_X1_U11_Interior1.jpg",
+   "evidence": "Commons file names the generation code (U11) | shared cabin: iX1 is the electric U11 X1; identical cabin generation",
    "years_hit": []
   }
  ]
