@@ -1986,6 +1986,17 @@
 
   function searchModels(q) { return searchAll(q).slice(0, 40); }
 
+  /* طريقة الاستلام اللي جاية من لينك السلايدر: بنثبتها في حالة الجلسة
+     قبل ما صفحة البحث تترسم، فصفحة الكيت بتفتح والاختيار مطبوع عليه.
+     delivery=none معناها «من غير شحن»: بنطفّي الاتنين. */
+  function applyDeliveryParam(v) {
+    if (v === undefined || v === null || v === '') return;
+    var m = { ship: { on: false }, install: { on: false }, appt: { on: false } };
+    if (v === 'ship' || v === 'install') { m[v] = { on: true }; setDelivery(true); }
+    else { setDelivery(false); }
+    try { sessionStorage.setItem('inshield.modes', JSON.stringify(m)); } catch (e) {}
+  }
+
   function renderSearch(q, st) {
     var host = document.getElementById('view-app');
     st = st || {};
@@ -2116,10 +2127,9 @@
       if (selGo) { selGo.click(); return; }
       location.hash = '#/search';
     }
-    var hsShipGo = document.getElementById('hsShipGo');
-    if (hsShipGo) hsShipGo.addEventListener('click', hsGoKit);
-    var hsHomeGo = document.getElementById('hsHomeGo');
-    if (hsHomeGo) hsHomeGo.addEventListener('click', hsGoKit);
+    /* أزرار السلايدر بقت لينكات لصفحة البحث نفسها: كل واحد بيفتح البحث
+       وهو محدد طريقة الاستلام اللي السلايد وعد بيها. مفيش مستمع كليك هنا:
+       اللينك نفسه هو اللي بيمشي. */
     if (sClose) sClose.addEventListener('click', close);
     if (sRes) sRes.addEventListener('click', function (e) { if (e.target.closest('.sr-item')) close(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { close(); if (box) box.hidden = true; } });
@@ -3544,7 +3554,7 @@
       if (wk && parts[0] !== 'work') wk.hidden = true;
       appEl.hidden = false;
       if (parts[0] === 'brand' && parts[1]) renderBrand(decodeURIComponent(parts[1]));
-      else if (parts[0] === 'search') renderSearch(urlState.q || '', urlState);
+      else if (parts[0] === 'search') { applyDeliveryParam(urlState.delivery); renderSearch(urlState.q || '', urlState); }
       else if (parts[0] === 'models') renderModels(parts[1] ? decodeURIComponent(parts[1]) : '');
       else if (parts[0] === 'year' && parts[1]) renderYear(decodeURIComponent(parts[1]));
       else if (parts[0] === 'material') renderMaterial();
