@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 206,
+ "count": 204,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -862,10 +862,6 @@
    "file": "assets/img/interiors/chery-omoda-5-ev-2023.jpg"
   },
   {
-   "model": "mg-d7-2023",
-   "file": "assets/img/interiors/mg-d7-2023.jpg"
-  },
-  {
    "model": "byd-seal-06-gt-ev-2024",
    "file": "assets/img/interiors/byd-seal-06-gt-ev-2024.jpg"
   },
@@ -1194,10 +1190,6 @@
   {
    "model": "mg-3-2026-2027",
    "file": "assets/img/interiors/mg-3-2026-2027.jpg"
-  },
-  {
-   "model": "mg-r7-2022",
-   "file": "assets/img/interiors/mg-r7-2022.jpg"
   },
   {
    "model": "mg-rx5-max-2022",

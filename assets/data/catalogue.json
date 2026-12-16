@@ -17189,7 +17189,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/mg-r7-2022.jpg"
+     "interior": null
     },
     {
      "id": "mg-pilot-2021",
@@ -17812,7 +17812,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/mg-d7-2023.jpg"
+     "interior": null
     },
     {
      "id": "mg-d5x-2024",
