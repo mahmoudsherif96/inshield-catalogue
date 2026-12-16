@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 96,
+ "count": 106,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -896,6 +896,46 @@
   {
    "model": "chery-tiggo-8-pro-2025-2027",
    "file": "assets/img/interiors/chery-tiggo-8-pro-2025-2027.jpg"
+  },
+  {
+   "model": "byd-qin-l-dm-i-2024",
+   "file": "assets/img/interiors/byd-qin-l-dm-i-2024.jpg"
+  },
+  {
+   "model": "byd-sea-lion-05-dm-i-2024-2025",
+   "file": "assets/img/interiors/byd-sea-lion-05-dm-i-2024-2025.jpg"
+  },
+  {
+   "model": "byd-sealion-7-i-2024-2025",
+   "file": "assets/img/interiors/byd-sealion-7-i-2024-2025.jpg"
+  },
+  {
+   "model": "byd-song-ev-plus-interior-protection-kit-2023-2025",
+   "file": "assets/img/interiors/byd-song-ev-plus-2023-2025.jpg"
+  },
+  {
+   "model": "byd-song-l-2024-2025",
+   "file": "assets/img/interiors/byd-song-l-2024-2025.jpg"
+  },
+  {
+   "model": "byd-song-plus-interior-protection-kit-2020-2022",
+   "file": "assets/img/interiors/byd-song-plus-2020-2022.jpg"
+  },
+  {
+   "model": "chery-fulwin-t11-2026-2027",
+   "file": "assets/img/interiors/chery-fulwin-t11-2026-2027.jpg"
+  },
+  {
+   "model": "chery-omoda-c5-2022-2024",
+   "file": "assets/img/interiors/chery-omoda-c5-2022-2024.jpg"
+  },
+  {
+   "model": "chery-tiggo-7-pro-2027",
+   "file": "assets/img/interiors/chery-tiggo-7-pro-2027.jpg"
+  },
+  {
+   "model": "mg-yep-plus-2024",
+   "file": "assets/img/interiors/mg-yep-plus-2024.jpg"
   }
  ]
 }
