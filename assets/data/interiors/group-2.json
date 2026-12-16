@@ -901,18 +901,6 @@
    "note": "Sibra (Saudi Haval dealer) V7 dashboard gallery"
   },
   {
-   "model": "changan-cs35-plus-interior-protection-kit-2019-2021",
-   "file": "assets/img/interiors/changan-cs35-plus-interior-protection-kit-2019-2021.jpg",
-   "title": "changan-cs35-plus-dashboard-view-657292.png",
-   "artist": "Sibra (Saudi dealer)",
-   "license": "dealer marketing image, used with the client's decision to put every photo on our own background",
-   "license_class": "official",
-   "source_page": "https://www.sibra.com/sa/en/new-cars/changan/cs35-plus/images",
-   "evidence": "official-importer",
-   "years_hit": [],
-   "note": "Sibra Changan CS35 Plus dashboard"
-  },
-  {
    "model": "changan-uni-t-interior-protection-kit-2023-2025",
    "file": "assets/img/interiors/changan-uni-t-interior-protection-kit-2023-2025.jpg",
    "title": "changan-uni-t-front-seats-259542.png",
@@ -1019,6 +1007,18 @@
    "evidence": "official-importer",
    "years_hit": [],
    "note": "Sibra dealer gallery cabin shot"
+  },
+  {
+   "model": "changan-eado-2024-2027",
+   "file": "assets/img/interiors/changan-eado-2024-2027.jpg",
+   "title": "changan-eado-plus-steering-wheel-154670.jpg",
+   "artist": "Sibra (Saudi dealer)",
+   "license": "dealer marketing image, used with the client's decision to put every photo on our own background",
+   "license_class": "official",
+   "source_page": "https://www.sibra.com/sa/en/new-cars/changan/eado-plus/images",
+   "evidence": "official-importer",
+   "years_hit": [],
+   "note": "Sibra Changan Eado Plus cabin"
   }
  ]
 }
