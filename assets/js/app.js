@@ -2071,6 +2071,7 @@
       '</form>' +
       /* صفحة فاضية من غير اختيار ولا كلمة بحث: مفيش عدّاد ومفيش «مفيش نتائج».
          العدّاد صفر هنا كان بيقول للعميل إن الكتالوج فاضي وهو لسه ما سألش حاجة. */
+      '<div id="spResults">' +
       (picked || (q || '').trim() || piece
         ? '<div class="sp-bar">' +
             '<span class="sp-count"><b>' + hits.length + '</b> ' + (LANG === 'en' && hits.length === 1 ? 'result' : t('search.count')) + '</span>' +
@@ -2085,6 +2086,7 @@
               (LANG === 'en' ? '' : '<span class="cat-lat" dir="ltr">' + esc(p.en) + '</span>') +
               '</a>';
           }).join('') + '</div>') +
+      '</div>' +
       (hits.length > 60 ? '<div class="sp-more-wrap"><button type="button" class="btn btn-ghost sp-more" id="spMore">' +
         t('cats.more') + '</button></div>' : '') +
       '</div>';
@@ -2107,6 +2109,70 @@
       var v = (document.getElementById('spInput').value || '').trim();
       location.hash = '#/search?q=' + encodeURIComponent(v);
     });
+
+    /* ---------- الكتابة بترشّح على طول ----------
+       الخانة كانت بتختار من قايمة وبس. دلوقتي أي حرف بيفلتر الشبكة فوراً،
+       عربي أو لاتيني، اسم موديل أو ماركة أو سنين، والمسح بيرجّع الشبكة كلها. */
+    var spInput = document.getElementById('spInput');
+    function liveBase() {
+      if (picked) return chooserHits(st);
+      if (piece) return chooserRows();
+      return modelsFlat;
+    }
+    function liveHits(val) {
+      var nq = norm(val);
+      if (!nq) return liveBase();
+      if (!picked && !piece) return searchAll(val);
+      return liveBase().filter(function (r) {
+        var hay = norm([r.b.name, r.b.ar, r.m.name, r.m.kw || '', yearsHay(r.m)].join(' '));
+        return hay.indexOf(nq) >= 0;
+      });
+    }
+    function spTile(r) {
+      return '<a class="sp-card" href="#/kit/' + r.b.id + '/' + r.m.id + '">' +
+        twoLine(r.b, r.m, 'sp-name') +
+        '<span class="sp-years" dir="ltr">' + esc(windowLabel(r.m) || yearsLabel(r.m) || '') + '</span></a>';
+    }
+    function paintResults(list) {
+      var box = document.getElementById('spResults');
+      if (!box) return;
+      box.innerHTML = '<div class="sp-bar"><span class="sp-count"><b>' + list.length + '</b> ' +
+          (LANG === 'en' && list.length === 1 ? 'result' : t('search.count')) + '</span></div>' +
+        (list.length
+          ? '<div class="sp-grid' + (list.length <= 3 ? ' is-few' : '') + '" id="spGrid">' +
+            list.slice(0, 60).map(spTile).join('') + '</div>'
+          : '<p class="sp-none">' + esc(t('search.none')) + '</p>');
+      var old = document.getElementById('spMore');
+      if (old && old.parentNode) old.parentNode.removeChild(old);
+      if (list.length > 60) {
+        var wrap = document.createElement('div');
+        wrap.className = 'sp-more-wrap';
+        wrap.innerHTML = '<button type="button" class="btn btn-ghost sp-more" id="spMore">' + t('cats.more') + '</button>';
+        box.parentNode.insertBefore(wrap, box.nextSibling);
+        wrap.firstChild.addEventListener('click', function () {
+          var grid = document.getElementById('spGrid');
+          if (!grid) return;
+          var from = grid.children.length;
+          grid.insertAdjacentHTML('beforeend', list.slice(from, from + 60).map(spTile).join(''));
+          if (grid.children.length >= list.length) wrap.parentNode.removeChild(wrap);
+        });
+      }
+    }
+    if (spInput) {
+      var liveTimer = null;
+      spInput.addEventListener('input', function () {
+        clearTimeout(liveTimer);
+        var val = spInput.value;
+        liveTimer = setTimeout(function () {
+          paintResults(liveHits(val.trim()));
+          var h = document.querySelector('.sp-h');
+          if (h) h.textContent = val.trim() ? t('search.h') : (piece ? pieceName(piece) : t('nav.kits'));
+        }, 90);
+      });
+      spInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { spInput.value = ''; paintResults(liveHits('')); }
+      });
+    }
   }
 
   /* ================= قسم السيارات الكهربائية =================
