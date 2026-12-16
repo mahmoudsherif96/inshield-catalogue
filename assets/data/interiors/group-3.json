@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 143,
+ "count": 154,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -1729,6 +1729,138 @@
    "evidence": "commons-file",
    "years_hit": [],
    "note": "photograph from Wikimedia Commons"
+  },
+  {
+   "model": "cadillac-xt6-2020-2024",
+   "file": "assets/img/interiors/cadillac-xt6-2020-2024.jpg",
+   "title": "Cadillac Xt6 2020 2024 interior",
+   "artist": "Manufacturer",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://www.netcarshow.com/cadillac/2020-xt6/",
+   "evidence": "manufacturer-press-gallery",
+   "years_hit": [],
+   "note": "manufacturer press photograph (interior), via netcarshow.com"
+  },
+  {
+   "model": "cadillac-escalade-v-2023",
+   "file": "assets/img/interiors/cadillac-escalade-v-2023.jpg",
+   "title": "Cadillac Escalade V 2023 interior",
+   "artist": "Manufacturer",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://www.netcarshow.com/cadillac/2023-escalade-v/",
+   "evidence": "manufacturer-press-gallery",
+   "years_hit": [],
+   "note": "manufacturer press photograph (interior), via netcarshow.com"
+  },
+  {
+   "model": "kia-ceed-2022-2025",
+   "file": "assets/img/interiors/kia-ceed-2022-2025.jpg",
+   "title": "Kia Ceed 2022 2025 interior",
+   "artist": "Manufacturer",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://www.netcarshow.com/kia/2022-ceed_sw/",
+   "evidence": "manufacturer-press-gallery",
+   "years_hit": [],
+   "note": "manufacturer press photograph (interior), via netcarshow.com"
+  },
+  {
+   "model": "baic-beijing-bj60-2022-2027",
+   "file": "assets/img/interiors/baic-beijing-bj60-2022-2027.jpg",
+   "title": "Baic Beijing Bj60 2022 2027 interior",
+   "artist": "Manufacturer",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://www.netcarshow.com/baic/2023-beijing_bj60/",
+   "evidence": "manufacturer-press-gallery",
+   "years_hit": [],
+   "note": "manufacturer press photograph (interior), via netcarshow.com"
+  },
+  {
+   "model": "citroen-c5-2023-2026",
+   "file": "assets/img/interiors/citroen-c5-2023-2026.jpg",
+   "title": "Citroen C5 2023 2026 interior",
+   "artist": "Manufacturer",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://www.netcarshow.com/citroen/2026-c5_aircross/",
+   "evidence": "manufacturer-press-gallery",
+   "years_hit": [],
+   "note": "manufacturer press photograph (interior), via netcarshow.com"
+  },
+  {
+   "model": "aston-martin-db12-interior-protection-kit-2024-2025",
+   "file": "assets/img/interiors/aston-martin-db12-interior-protection-kit-2024-2025.jpg",
+   "title": "Aston Martin Db12 Interior Protection Kit 2024 2025 interior",
+   "artist": "Manufacturer",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://www.netcarshow.com/aston_martin/2024-db12/",
+   "evidence": "manufacturer-press-gallery",
+   "years_hit": [],
+   "note": "manufacturer press photograph (interior), via netcarshow.com"
+  },
+  {
+   "model": "acura-adx-2025-2027",
+   "file": "assets/img/interiors/acura-adx-2025-2027.jpg",
+   "title": "Acura Adx 2025 2027 interior",
+   "artist": "Manufacturer",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://www.netcarshow.com/acura/2025-adx/",
+   "evidence": "manufacturer-press-gallery",
+   "years_hit": [],
+   "note": "manufacturer press photograph (interior), via netcarshow.com"
+  },
+  {
+   "model": "acura-mdx-2022-2027",
+   "file": "assets/img/interiors/acura-mdx-2022-2027.jpg",
+   "title": "Acura Mdx 2022 2027 interior",
+   "artist": "Manufacturer",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://www.netcarshow.com/acura/2025-mdx/",
+   "evidence": "manufacturer-press-gallery",
+   "years_hit": [],
+   "note": "manufacturer press photograph (interior), via netcarshow.com"
+  },
+  {
+   "model": "jaguar-f-pace-2020-2024",
+   "file": "assets/img/interiors/jaguar-f-pace-2020-2024.jpg",
+   "title": "Jaguar F Pace 2020 2024 interior",
+   "artist": "Manufacturer",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://www.netcarshow.com/jaguar/2021-f-pace/",
+   "evidence": "manufacturer-press-gallery",
+   "years_hit": [],
+   "note": "manufacturer press photograph (interior), via netcarshow.com"
+  },
+  {
+   "model": "jeep-grand-cherokee-2020-2024",
+   "file": "assets/img/interiors/jeep-grand-cherokee-2020-2024.jpg",
+   "title": "Jeep Grand Cherokee 2020 2024 interior",
+   "artist": "Manufacturer",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://www.netcarshow.com/jeep/2022-grand_cherokee/",
+   "evidence": "manufacturer-press-gallery",
+   "years_hit": [],
+   "note": "manufacturer press photograph (interior), via netcarshow.com"
+  },
+  {
+   "model": "lexus-tx-2024",
+   "file": "assets/img/interiors/lexus-tx-2024.jpg",
+   "title": "Lexus Tx 2024 interior",
+   "artist": "Manufacturer",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://www.netcarshow.com/lexus/2024-tx/",
+   "evidence": "manufacturer-press-gallery",
+   "years_hit": [],
+   "note": "manufacturer press photograph (interior), via netcarshow.com"
   }
  ]
 }
