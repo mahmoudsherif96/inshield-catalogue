@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 38,
+ "count": 43,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -101,6 +101,17 @@
    "years_hit": [
     2020
    ]
+  },
+  {
+   "model": "bmw-1-series-2020-2024",
+   "file": "assets/img/interiors/bmw-1-series-2020-2024.jpg",
+   "title": "BMW 118i M Sport (F40) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ABMW_118i_M_Sport_%28F40%29_interior.jpg",
+   "evidence": "Commons file names generation code F40",
+   "years_hit": []
   },
   {
    "model": "bmw-7-series-2023-2025",
@@ -367,6 +378,17 @@
    "years_hit": []
   },
   {
+   "model": "mercedes-benz-a-class-2024-2027",
+   "file": "assets/img/interiors/mercedes-benz-a-class-2024-2027.jpg",
+   "title": "Mercedes-Benz A 180 SEDAN (V177) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AMercedes-Benz_A_180_SEDAN_%28V177%29_interior.jpg",
+   "evidence": "Commons file names generation code V177",
+   "years_hit": []
+  },
+  {
    "model": "mercedes-benz-c-class-w206-2022-2026",
    "file": "assets/img/interiors/mercedes-benz-c-class-w206-2022-2026.jpg",
    "title": "Mercedes-AMG C63 S E PERFORMANCE (W206) interior.jpg",
@@ -389,6 +411,17 @@
    "years_hit": []
   },
   {
+   "model": "mercedes-benz-eqc-class-2020-2024",
+   "file": "assets/img/interiors/mercedes-benz-eqc-class-2020-2024.jpg",
+   "title": "Mercedes-Benz EQC400 4MATIC (N293) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AMercedes-Benz_EQC400_4MATIC_%28N293%29_interior.jpg",
+   "evidence": "Commons file names generation code N293",
+   "years_hit": []
+  },
+  {
    "model": "mercedes-benz-g-class-2019-2024",
    "file": "assets/img/interiors/mercedes-benz-g-class-2019-2024.jpg",
    "title": "Mercedes-Benz G 400 d (W463) interior.jpg",
@@ -397,6 +430,17 @@
    "license_class": "licensed",
    "source_page": "https://commons.wikimedia.org/wiki/File%3AMercedes-Benz_G_400_d_%28W463%29_interior.jpg",
    "evidence": "Commons file names generation W463 and the model",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-gla-class-2020-2025",
+   "file": "assets/img/interiors/mercedes-benz-gla-class-2020-2025.jpg",
+   "title": "Mercedes-AMG GLA 35 4MATIC (H247) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AMercedes-AMG_GLA_35_4MATIC_%28H247%29_interior.jpg",
+   "evidence": "Commons file names generation code H247",
    "years_hit": []
   },
   {
@@ -419,6 +463,17 @@
    "license_class": "licensed",
    "source_page": "https://commons.wikimedia.org/wiki/File%3AMercedes-Benz_GLC_220d_4MATIC_%28X254%29_interior.jpg",
    "evidence": "Commons file names generation X254 and the model",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-gls-class-maybach-2020-2025",
+   "file": "assets/img/interiors/mercedes-benz-gls-class-maybach-2020-2025.jpg",
+   "title": "Mercedes-Maybach GLS 600 (X167) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AMercedes-Maybach_GLS_600_%28X167%29_interior.jpg",
+   "evidence": "Commons file names generation code X167",
    "years_hit": []
   },
   {
