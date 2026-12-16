@@ -1,6 +1,6 @@
 {
  "note": "Nine accepted cabins placed after main inspected each at full size against the glass bar: three from cabin lane A (re-sent as 1200x800 house cards after the plain-photo hold), three from cabin lane B, the BJ30 pair (the second row replaces a CG render), and the Cadillac CT5 replacement whose bytes change without changing the row's path, so its ledger entry carries serve_as with a cache-busting query. Ledger titles and notes are main's -final wording.",
- "count": 27,
+ "count": 29,
  "entries": [
   {
    "model": "porsche-cayenne-2019-2023",
@@ -479,6 +479,38 @@
    "note": "From Kia's 2022 facelift press set; the dashboard layout is unchanged from the 2021 cars so it reads across the row. LEFT-HAND DRIVE. The frame is cropped from the left 65% to cut an eco sticker on the windscreen, so the passenger door edge is trimmed.",
    "md5": "bbd84a5e1686d17222998d52e298e7a6",
    "bytes": 170973,
+   "date": "2026-12-16",
+   "card": "1200x800"
+  },
+  {
+   "model": "opel-grandland-2025-2027",
+   "file": "assets/img/interiors/opel-grandland-2025-2027.jpg",
+   "title": "Opel Grandland (second generation) cabin, Auto Bild photograph of a German test car",
+   "artist": "Auto Bild",
+   "license": "Auto Bild, editorial photograph of a German test car, editorial use with attribution.",
+   "license_class": "editorial",
+   "source_page": "https://www.autobild.de/artikel/opel-grandland-hybrid-test-28094797.html",
+   "source_url": "https://i.auto-bild.de/ir_img/3/9/4/7/5/6/9/Opel-Grandland-Hybrid-3051-2400x1600-33a0312082ba073a.jpg",
+   "evidence": "editorial-gallery",
+   "note": "Second-generation Grandland, the cabin sold from 2024 onward, so it covers the whole row. LEFT-HAND DRIVE. This is Auto Bild's photograph of a test car rather than Opel's studio image, because the studio frame reads like a render. Glass: plain overcast sky, nothing else; no people, no other cars, no legible signage.",
+   "md5": "20e2c02d5c7ba0b59b7d7f18f42733d3",
+   "bytes": 167988,
+   "date": "2026-12-16",
+   "card": "1200x800"
+  },
+  {
+   "model": "infiniti-qx80-2020",
+   "file": "assets/img/interiors/infiniti-qx80-2020.jpg",
+   "title": "Infiniti QX80 (2018-2021 generation) cabin in Limited trim, Infiniti press image",
+   "artist": "Infiniti",
+   "license": "© Infiniti, press image, editorial use with attribution.",
+   "license_class": "official-press",
+   "source_page": "https://www.automobilesreview.com/pictures/infiniti/2019-qx80-limited-edition/",
+   "source_url": "https://www.automobilesreview.com/img/2019-infiniti-qx80-limited-edition/2018-infiniti-qx80-limited-06.jpg",
+   "evidence": "manufacturer-press",
+   "note": "LEFT-HAND DRIVE. This is the Limited trim, so the seats and door cards are that edition's pale quilted leather while the standard cars use the same dashboard, console and floor geometry in darker leather; and the frame is a 2019 car from the same 2018-2021 generation because Infiniti's own 2020 press kit serves only a 928x522 preview, below the size floor. Dark studio backdrop behind the glass, nothing else.",
+   "md5": "8b5bd9e9677a7c4bc641c901d3612971",
+   "bytes": 193320,
    "date": "2026-12-16",
    "card": "1200x800"
   }

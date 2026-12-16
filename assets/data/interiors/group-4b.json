@@ -71,10 +71,6 @@
    "why": "a mall behind the glass with several people, a woman in a beige top and a man in a white shirt in the foreground and others walking past"
   },
   {
-   "model": "infiniti-qx80-2020",
-   "why": "a group of people outside the car, a woman in a white coat centre frame and a further group at the right, all legible through the glass"
-  },
-  {
    "model": "honda-stepwgn-2022-2027",
    "why": "a crowd in a street or market fills the windscreen, a dozen or more figures walking"
   },
@@ -91,13 +87,6 @@
    "md5": "f86d7f4159576793680cc5feace27272",
    "date": "2026-12-16",
    "why": "PRINTED MATERIAL ON THE GLASS: a printed A4 specification sheet is taped to the inside of the windscreen at the driver side, its heading and rows of text legible in mirror image."
-  },
-  {
-   "model": "opel-grandland-2025-2027",
-   "file": "assets/img/interiors/opel-grandland-2025-2027.jpg",
-   "md5": "4541a63fc6d7a368a38e5d2f5ad75eb2",
-   "date": "2026-12-16",
-   "why": "PEOPLE IN FRAME: a showroom worker sits at a desk behind the windscreen with a laptop, beside a pink poster carrying text and a white sign with a blue border."
   },
   {
    "model": "im-ls6-2026-2027",
