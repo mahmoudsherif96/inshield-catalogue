@@ -3568,3 +3568,10 @@ body.has-host-badge .kp-bar { bottom: calc(72px + env(safe-area-inset-bottom)); 
 /* الكادر نسبة ثابتة، والصورة بتتزحزح جوه الكادر على أول الرسم (من ab) */
 .mc-photo.is-pg, .fc-img { aspect-ratio: 1.45; }
 .mc-photo.is-pg img.km-page.is-full, .fc-img img.km-page.is-full { width: 100%; height: 100%; object-fit: cover; }
+
+/* صورة القطع المرجعية اللي العميل بعتها: أبيض وأخضر، ومش بنعدّل فيها */
+.pieces-ref-wrap { background: #fff; border-radius: 18px; padding: 10px; max-width: 620px; margin: 0 auto; }
+.pieces-ref { display: block; width: 100%; height: auto; border-radius: 12px; }
+.group-list.is-three .group-card { background: #fff; border: 2px solid #95CB73; border-radius: 14px; }
+.group-list.is-three .group-card h3 { color: #1f2f1f; }
+.group-list.is-three .group-card .en { color: #448335; }

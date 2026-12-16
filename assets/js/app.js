@@ -1507,11 +1507,12 @@
         { ar: 'العدادات', en: 'Cluster' },
         { ar: 'البيانو بلاك', en: 'Piano black' }
       ];
+      /* صورة القطع بتاعة العميل نفسه، زي ما بعتها: مش بنرسمها ولا بنعيد تلوينها.
+         هي اللي بتعرض الشكل، والتلات أصناف تحتها بنفس اللغة (أبيض وأخضر). */
       kitGrid.innerHTML =
-        '<div class="diagram-wrap"><div class="diagram-frame">' + diagram(demo ? demo.m : null, demoIds) + '</div>' +
-        '<p class="diagram-cap">' + (LANG === 'en'
-          ? 'The drawing shows the pieces where they sit in the car.'
-          : '') + '</p></div>' +
+        '<div class="pieces-ref-wrap">' +
+        '<img class="pieces-ref" src="assets/img/pieces/interior-pieces.jpg" alt="" width="1072" height="960" loading="lazy" decoding="async">' +
+        '</div>' +
         '<div class="group-list is-three">' + HOME_PIECES.map(function (k) {
           return '<article class="group-card"><h3>' + esc(k.ar) + '</h3>' +
             '<p class="en">' + esc(k.en) + '</p></article>';
