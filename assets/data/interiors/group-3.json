@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 268,
+ "count": 270,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -3224,6 +3224,30 @@
    "license": "Manufacturer press image",
    "license_class": "official-press",
    "source_page": "https://www.autohome.com.cn/cars/imgs-5202-x-10-x/0.html",
+   "evidence": "manufacturer-press-gallery",
+   "years_hit": [],
+   "note": "manufacturer official interior photograph, via autohome.com.cn"
+  },
+  {
+   "model": "exeed-lx-2024-2027",
+   "file": "assets/img/interiors/exeed-lx-2024-2027.jpg",
+   "title": "interior (autohome official gallery)",
+   "artist": "Manufacturer",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-6593-x-10-x/0.html",
+   "evidence": "manufacturer-press-gallery",
+   "years_hit": [],
+   "note": "manufacturer official interior photograph, via autohome.com.cn"
+  },
+  {
+   "model": "tesla-model-s-plaid-protection-kit-2021-2023",
+   "file": "assets/img/interiors/tesla-model-s-plaid-protection-kit-2021-2023.jpg",
+   "title": "interior (autohome official gallery)",
+   "artist": "Manufacturer",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-2357-x-10-x/0.html",
    "evidence": "manufacturer-press-gallery",
    "years_hit": [],
    "note": "manufacturer official interior photograph, via autohome.com.cn"
