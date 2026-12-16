@@ -21060,56 +21060,47 @@
         {
          "n": "1",
          "en": "Display Screen",
-         "ar": "الشاشة الرئيسية",
-         "canonical": "Display Screen"
+         "ar": "الشاشة الرئيسية"
         },
         {
          "n": "2",
          "en": "Dashboard Screen",
-         "ar": "شاشة التابلو",
-         "canonical": "Dashboard Screen"
+         "ar": "شاشة التابلو"
         },
         {
          "n": "3",
          "en": "Center Console",
-         "ar": "الكونسول الوسطي",
-         "canonical": "Center Console"
+         "ar": "الكونسول الوسطي"
         },
         {
          "n": "4",
          "en": "LED Trim",
-         "ar": "الاضاءة",
-         "canonical": "LED Trim"
+         "ar": "الاضاءة"
         },
         {
          "n": "5-6",
          "en": "Dashboard Trim",
-         "ar": "التابلوه",
-         "canonical": "Dashboard Trim"
+         "ar": "التابلوه"
         },
         {
          "n": "7",
          "en": "Shift Trim",
-         "ar": "ناقل الحركة",
-         "canonical": "Gear Shift Trim"
+         "ar": "ناقل الحركة"
         },
         {
          "n": "8",
          "en": "Key Trim",
-         "ar": "ريموت السيارة",
-         "canonical": "Key Trim"
+         "ar": "ريموت السيارة"
         },
         {
          "n": "9",
          "en": "Rear AC",
-         "ar": "التكييف الخلفي",
-         "canonical": "Rear AC"
+         "ar": "التكييف الخلفي"
         },
         {
-         "n": "10-15",
+         "n": "10-13",
          "en": "Door Trim",
-         "ar": "الأبواب",
-         "canonical": "Door Trim"
+         "ar": "الأبواب"
         }
        ]
       }
