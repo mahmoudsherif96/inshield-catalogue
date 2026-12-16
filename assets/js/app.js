@@ -4177,7 +4177,36 @@
       document.addEventListener('keydown', onKey);
       document.body.appendChild(ov);
     });
-    window.addEventListener('hashchange', function () { route(); scheduleBi(); });
+    window.addEventListener('hashchange', function () { route(); scheduleBi(); countCarView(); });
+    countCarView();   /* لينك متشير على عربية معينة: أول فتحة بتتحسب من غير hashchange */
+
+    /* ---- عدّاد فتح صفحات العربيات ----
+       نبضة واحدة كل ما المسار يبقى صفحة عربية. بتتبعت بعد ما الصفحة تبقى جاهزة،
+       ولو فشلت مفيش حاجة على الصفحة بتحس. مش بتعد مرتين لنفس العربية في نفس
+       الفتحة، ومش بتعد لمسة الصورة في الرئيسية لأنها مش بتغير المسار. */
+    var lastViewKey = '';
+    function countCarView() {
+      try {
+        var h = (location.hash || '').split('?')[0];
+        var m = h.match(/^#\/kit\/([A-Za-z0-9-]+)\/([A-Za-z0-9-]+)$/);
+        if (!m) return;
+        var key = m[1].toLowerCase() + '/' + m[2].toLowerCase();
+        if (key === lastViewKey) return;
+        lastViewKey = key;
+        var body = JSON.stringify({ b: m[1], m: m[2] });
+        var fire = function () {
+          try {
+            if (navigator.sendBeacon) {
+              navigator.sendBeacon('/api/view', new Blob([body], { type: 'application/json' }));
+            } else if (window.fetch) {
+              fetch('/api/view', { method: 'POST', body: body, headers: { 'content-type': 'application/json' }, keepalive: true })['catch'](function () {});
+            }
+          } catch (e) {}
+        };
+        if (window.requestIdleCallback) window.requestIdleCallback(fire, { timeout: 2000 });
+        else window.setTimeout(fire, 700);
+      } catch (e) {}
+    }
 
     /* ---- زرار القائمة + سويتش اللغة: مكوّن واحد في الهيدر، على كل صفحة ---- */
     var menuBtn = document.getElementById('menuBtn');

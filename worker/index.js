@@ -8,6 +8,7 @@
    Storage: KV namespace bound as CATALOGUE_KV (keys: live:v1, draft:v1, img:<file>).
 */
 import { loginPage, panelPage } from './ui.js';
+export { ViewCounter } from './views.js';
 
 const COOKIE = 'inshield_admin';
 const SESSION_SECONDS = 30 * 24 * 60 * 60;
@@ -734,6 +735,49 @@ async function themeStyles(env, request) {
   });
 }
 
+/* ---- عدّاد فتح صفحات العربيات -------------------------------------------
+   مسار عام بالضرورة (الزائر هو اللي بينده)، فبيتنفذ عليه:
+   - POST بس، وbody صغير، ومفاتيح متحققة الشكل (حروف وأرقام وشرطة، بأطوال محددة)
+   - سقف لكل IP في الساعة، في الذاكرة
+   - الكتابة الوحيدة اللي يقدر يعملها هي زيادة عدّاد في جدول واحد
+   مفيش أي حاجة عن الزائر بتتخزن. */
+const VIEW_LIMIT = 60;
+const VIEW_WINDOW = 60 * 60 * 1000;
+const viewHits = new Map();
+
+function viewAllowed(ip) {
+  const now = Date.now();
+  const rec = viewHits.get(ip);
+  if (!rec || now - rec.at > VIEW_WINDOW) {
+    viewHits.set(ip, { n: 1, at: now });
+    if (viewHits.size > 2000) viewHits.clear();
+    return true;
+  }
+  if (rec.n >= VIEW_LIMIT) return false;
+  rec.n += 1;
+  return true;
+}
+
+async function recordView(request, env, ctx) {
+  if (!env.VIEWS) return new Response(null, { status: 204 });
+  if (!viewAllowed(clientIp(request))) return new Response(null, { status: 429 });
+  let body = '';
+  try { body = await request.text(); } catch (e) { return new Response(null, { status: 400 }); }
+  if (!body || body.length > 300) return new Response(null, { status: 400 });
+  let j = {};
+  try { j = JSON.parse(body); } catch (e) { return new Response(null, { status: 400 }); }
+  const b = String(j.b || '').toLowerCase();
+  const m = String(j.m || '').toLowerCase();
+  if (!/^[a-z0-9-]{1,64}$/.test(b) || !/^[a-z0-9-]{1,80}$/.test(m)) return new Response(null, { status: 400 });
+  const d = new Date().toISOString().slice(0, 10);
+  const call = env.VIEWS.get(env.VIEWS.idFromName('v1'))
+    .fetch('https://views/hit?d=' + d + '&b=' + encodeURIComponent(b) + '&m=' + encodeURIComponent(m), { method: 'POST' })
+    .catch(function () {});
+  if (ctx && ctx.waitUntil) ctx.waitUntil(call);
+  else await call;
+  return new Response(null, { status: 204 });
+}
+
 async function serveKit(env, request, path) {
   const file = path.slice('/assets/img/pages/'.length);
   const hit = env.CATALOGUE_KV ? await env.CATALOGUE_KV.get('img:' + file, 'arrayBuffer') : null;
@@ -1074,6 +1118,29 @@ async function api(request, env, url) {
     return jsonResp({ ok: true, commit, tokens, publishedAt: doc.updated });
   }
 
+  /* قراءة العدّاد. بتتنادي من اللوحة بس، ورا الجلسة. */
+  if (path === 'views' && method === 'GET') {
+    if (!env.VIEWS) return jsonResp({ ok: false, error: 'العدّاد مش مربوط على السيرفر' }, 503);
+    const days = url.searchParams.get('days') === '30' ? 30 : 7;
+    let data = null;
+    try {
+      const r = await env.VIEWS.get(env.VIEWS.idFromName('v1')).fetch('https://views/top?days=' + days);
+      data = await r.json();
+    } catch (e) {
+      return jsonResp({ ok: false, error: 'العدّاد مش راضي يرد دلوقتي' }, 502);
+    }
+    const cat = await assetJson(env, request, '/assets/data/catalogue.json');
+    const names = {};
+    ((cat && cat.brands) || []).forEach(function (b) {
+      (b.models || []).forEach(function (mm) { names[b.id + '/' + mm.id] = { ar: mm.ar || mm.name, brand: b.ar || b.name }; });
+    });
+    const rows = (data.rows || []).map(function (row) {
+      const hit = names[row.brand + '/' + row.model];
+      return { brand: row.brand, model: row.model, n: row.n, label: hit ? hit.ar : row.brand + ' / ' + row.model, known: !!hit };
+    });
+    return jsonResp({ ok: true, days: data.days, since: data.since, total: data.total, last: data.last || null, rows: rows });
+  }
+
   return jsonResp({ ok: false, error: 'مسار غير معروف' }, 404);
 }
 
@@ -1090,7 +1157,7 @@ function cacheControlFor(pathname, search) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname;
     /* أي طلب جاي على http بيتحول لـhttps بـ308 دائم، بنفس المسار والاستعلام. */
@@ -1102,6 +1169,7 @@ export default {
     }
     try {
       if (path.startsWith('/api/admin/')) return await api(request, env, url);
+      if (path === '/api/view' && request.method === 'POST') return await recordView(request, env, ctx);
       if (path === '/admin' || path === '/admin/' || path === '/admin/index.html') {
         const session = await sessionFrom(request, env);
         const html = session ? panelPage() : loginPage();

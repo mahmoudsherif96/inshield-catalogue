@@ -235,6 +235,18 @@ th{color:var(--muted);font-weight:600;position:sticky;top:0;background:#08170f}
   </section>
 
   <section class="card">
+    <h2>السيارات الأكتر فتحاً</h2>
+    <p class="muted" style="margin:0 0 10px">دي عدد مرات فتح صفحة العربية. كل مرة حد يفتح صفحة عربية بتتحسب مرة واحدة، سواء وصلها من كارت على الموقع أو من لينك حد بعتهوله. مش عدد الزوار، ومش عدد مرات الظهور.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center">
+      <button class="primary" id="vw7" type="button">آخر ٧ أيام</button>
+      <button class="ghost" id="vw30" type="button">آخر ٣٠ يوم</button>
+      <span class="muted" id="vwtotal"></span>
+    </div>
+    <div class="tbox"><table><thead><tr><th>#</th><th>العربية</th><th>مرات الفتح</th></tr></thead><tbody id="vwtb"><tr><td colspan="3" class="muted">…</td></tr></tbody></table></div>
+    <p class="muted" id="vwnote" style="margin-top:8px"></p>
+  </section>
+
+  <section class="card">
     <h2>بيانات الدخول</h2>
     <p class="muted" style="margin:0 0 10px">اسم المستخدم الحالي: <b id="cuser" dir="ltr" style="color:#fff">—</b></p>
     <form id="unf" class="row" style="margin-bottom:18px">
@@ -602,11 +614,42 @@ document.getElementById('tpublish').addEventListener('click',async function(){
   b.disabled=false;
 });
 
+/* ---- السيارات الأكتر فتحاً ---- */
+var VW={days:7};
+async function loadViews(days){
+  VW.days=days;
+  document.getElementById('vw7').className=days===7?'primary':'ghost';
+  document.getElementById('vw30').className=days===30?'primary':'ghost';
+  var tb=document.getElementById('vwtb'),note=document.getElementById('vwnote'),tot=document.getElementById('vwtotal');
+  tb.innerHTML='<tr><td colspan="3" class="muted">بقرا…</td></tr>';
+  var j=await api('views?days='+days);
+  if(!j.ok){tb.innerHTML='<tr><td colspan="3" class="muted">'+h(j.error||'مش عارف أقرا العدّاد')+'</td></tr>';tot.textContent='';return;}
+  tot.textContent=(j.total||0)+' فتحة في الفترة';
+  if(!j.rows||!j.rows.length){
+    tb.innerHTML='<tr><td colspan="3" class="muted">مفيش ولا فتحة متسجلة في الفترة دي.</td></tr>';
+  }else{
+    tb.innerHTML=j.rows.map(function(r,i){
+      return '<tr><td dir="ltr">'+(i+1)+'</td><td>'+h(r.label)+(r.known?'':' <span class="badge">مش في الكتالوج</span>')+'</td><td dir="ltr">'+r.n+'</td></tr>';
+    }).join('');
+  }
+  var line='من '+j.since+' لحد النهاردة. اليوم هنا بيتحسب بتوقيت UTC، يعني بيقفل الساعة ٢ أو ٣ الفجر بتوقيت القاهرة — فلو حد فتح عربية الساعة ١ بعد نص الليل عندك، بتتحسب على اليوم اللي قبله.';
+  if(j.last){
+    var d=new Date(j.last);
+    var hh=('0'+d.getUTCHours()).slice(-2)+':'+('0'+d.getUTCMinutes()).slice(-2);
+    line+=' آخر فتحة اتسجلت: '+d.toISOString().slice(0,10)+' الساعة '+hh+' UTC.';
+  }else{
+    line+=' مفيش ولا فتحة اتسجلت في الفترة دي.';
+  }
+  note.textContent=line;
+}
+document.getElementById('vw7').addEventListener('click',function(){loadViews(7);});
+document.getElementById('vw30').addEventListener('click',function(){loadViews(30);});
+
 document.getElementById('q').addEventListener('input',paintModels);
 document.getElementById('out').addEventListener('click',async function(){
   await api('logout',{method:'POST',headers:{'content-type':'application/json'},body:'{}'});
   location.replace('/admin');
 });
-load();loadModels();loadTheme();
+load();loadModels();loadTheme();loadViews(7);
 </script></body></html>`;
 }

@@ -10,5 +10,14 @@
   },
   "kv_namespaces": [
     { "binding": "CATALOGUE_KV", "id": "d042972394a3456b89aec26254e12010" }
+  ],
+  // عدّاد فتح صفحات العربيات. Durable Object بـSQLite — متاح على خطة Workers Free.
+  "durable_objects": {
+    "bindings": [
+      { "name": "VIEWS", "class_name": "ViewCounter" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["ViewCounter"] }
   ]
 }
