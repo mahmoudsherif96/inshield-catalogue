@@ -1,6 +1,6 @@
 {
  "note": "Nine accepted cabins placed after main inspected each at full size against the glass bar: three from cabin lane A (re-sent as 1200x800 house cards after the plain-photo hold), three from cabin lane B, the BJ30 pair (the second row replaces a CG render), and the Cadillac CT5 replacement whose bytes change without changing the row's path, so its ledger entry carries serve_as with a cache-busting query. Ledger titles and notes are main's -final wording.",
- "count": 10,
+ "count": 11,
  "entries": [
   {
    "model": "porsche-cayenne-2019-2023",
@@ -190,6 +190,24 @@
    "note": "LEFT-HAND DRIVE. Driver's-side view of the facelifted Mk2 Tiguan in R-Line trim, the trim the row names: black cabin, R-Line wheel with the digital cockpit behind it, freestanding centre screen, touch climate panel and the leather gear lever. Through the windscreen: a gravel forecourt, a dry-stone wall and the corner of a stone building with a green door; through the left door glass the same wall and gravel; the mirror shows a brick wall. No people, no other cars, no printed material. This is the 2020 facelift car from Volkswagen's own Mk2 album, so it sits at the start of the row's 2020-2023 span. Delivered file is the house card: 1200x800 canvas of #2C2F36, the photograph inset at 984x656 at +108+72, InShield lockup bottom right.",
    "md5": "07a4ffd137bf153c22a3fb52d0960b5f",
    "bytes": 252341,
+   "date": "2026-12-16"
+  },
+  {
+   "model": "jac-js6-2020-2026",
+   "file": "assets/img/interiors/jac-js6-2020-2026.jpg",
+   "title": "JAC JS6 cabin in red leather, wide view from between the rear seats with the panoramic roof and sunset through the windscreen",
+   "artist": "JAC Motors",
+   "license": "© JAC Motors, manufacturer press image, used with attribution, not licensed for redistribution",
+   "license_class": "official-press",
+   "source_page": "JAC official JS6 picture page (URL not supplied by the sourcing lane; to be filled)",
+   "evidence": "manufacturer-model-page",
+   "years_hit": [
+    2021,
+    2026
+   ],
+   "note": "LEFT-HAND DRIVE. Wide cabin view from between the rear seats: red leather seats and door cards, panoramic roof open to a clouded sunset sky, the centre screen and console ahead. Through the glass: open desert plain, a low fence line, distant mountains, sunset sky; no people, no other cars, nothing legible. A small dark airbag label sits on the right sun visor, not legible at card size. Years: the row opens at 2020 but the JS6 went on sale in 2021, so the first year of the span has no frame of its own; this cabin is launch-and-later. Original 1920x1280, cropped to the house card, no upscaling.",
+   "md5": "f5cd0d9bb23e6e1f5c600306623696d9",
+   "bytes": 180619,
    "date": "2026-12-16"
   }
  ],
