@@ -1,6 +1,6 @@
 {
  "note": "Nine accepted cabins placed after main inspected each at full size against the glass bar: three from cabin lane A (re-sent as 1200x800 house cards after the plain-photo hold), three from cabin lane B, the BJ30 pair (the second row replaces a CG render), and the Cadillac CT5 replacement whose bytes change without changing the row's path, so its ledger entry carries serve_as with a cache-busting query. Ledger titles and notes are main's -final wording.",
- "count": 12,
+ "count": 13,
  "entries": [
   {
    "model": "porsche-cayenne-2019-2023",
@@ -227,6 +227,23 @@
    "note": "LEFT-HAND DRIVE. Studio frame of the Volt cabin from the passenger side: black and grey perforated leather, the bowtie wheel with the digital cluster behind it, the centre screen showing the efficiency ball at 60.0 mpg, and the button-and-knob climate stack below. Behind the glass is a plain studio backdrop, so the windscreen shows only the pale cyc wall and its floor line, no scenery, no people, no other cars, no printed material. Generation is the open question on this row: the gallery is titled 2015 Volt and the exterior frames in it are the first-generation car, but the rotary knob in the centre stack is a layout I cannot place with certainty on the 2011-2015 dash rather than the 2016 car, so treat the model year as unconfirmed until someone checks it against the row's 2015. Delivered file is the house card: 1200x800 canvas of #2C2F36, photograph inset at 984x656 at +108+72, InShield lockup bottom right.",
    "md5": "dbe5d4d788a1beab7a9e54731e1677f0",
    "bytes": 145265,
+   "date": "2026-12-16"
+  },
+  {
+   "model": "chery-omoda-s5-2023",
+   "file": "assets/img/interiors/chery-omoda-s5-2023.jpg",
+   "title": "OMODA 5 cabin, driver's three-quarter: CHERY wordmark on the wheel, twin screens, tan-accented console",
+   "artist": "Autohome (汽车之家)",
+   "license": "© Autohome (汽车之家), not licensed for redistribution; gallery image used at the client's direction",
+   "license_class": "editorial",
+   "source_page": "Autohome OMODA 5 interior gallery (URL not supplied by the sourcing lane; to be filled)",
+   "evidence": "editorial-gallery",
+   "years_hit": [
+    2023
+   ],
+   "note": "LEFT-HAND DRIVE. CHERY wordmark on the wheel confirms the car from the frame itself. Factory UI on both screens, which passes. Through the windscreen a plain corrugated metal wall with nothing legible; behind the quarter glass at the top right a dark out-of-focus mass that cannot be identified as a vehicle or equipment at this size. No people, no printed material.",
+   "md5": "fba9ab5d3a5197a52672c5b4c8756a71",
+   "bytes": 139513,
    "date": "2026-12-16"
   }
  ],
