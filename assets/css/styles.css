@@ -4272,3 +4272,20 @@ h1, .hero h1, .page-head h1, .sp-h { font-size: 23px; line-height: 1.28; font-we
 .cat-art .dg-detail { stroke: #3f7a2e; stroke-width: 3; filter: none; }
 .sp-cats .cat-name, .sp-h { text-shadow: none; filter: none; }
 @media (max-width: 759px) { .kit-figure { padding: 10px 8px; border-radius: 16px; } }
+
+/* ============================================================
+   كارت البيانو بلاك: صورة الكونسول على البلاطة، والبادج على كارت الضمان
+   ============================================================ */
+.cat-art .cat-photo-art { display: block; width: 100%; height: 100%; object-fit: cover; }
+.feat-ico.is-art { position: relative; }
+.feat-ico.is-art .why-badge {
+  position: absolute;
+  inset-inline-end: 10px;
+  bottom: 10px;
+  width: 62px;
+  height: auto;
+  pointer-events: none;
+}
+@media (min-width: 760px) {
+  .feat-ico.is-art .why-badge { width: 82px; }
+}

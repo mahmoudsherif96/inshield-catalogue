@@ -2243,7 +2243,7 @@
             : '<p class="sp-none">' + esc(t('search.none')) + '</p>')
         : kitFigure() + '<div class="sp-cats">' + PIECES.map(function (p) {
             return '<a class="cat-tile" href="#/search?c=' + p.id + '">' +
-              '<span class="cat-art" aria-hidden="true">' + pieceArt(p) + '</span>' +
+              '<span class="cat-art" aria-hidden="true">' + catArt(p) + '</span>' +
               '<span class="cat-name">' + esc(pieceName(p)) + '</span>' +
               (LANG === 'en' ? '' : '<span class="cat-lat" dir="ltr">' + esc(p.en) + '</span>') +
               '</a>';
@@ -3185,6 +3185,14 @@
       '</div>';
   }
 
+  /* المانيفست بيذكر صفحة وملفها مش موجود في الموقع: مفيش صورة نعرضها. */
+  function pageMissingFile(m) {
+    var h = (m && m.handle) || '';
+    if (!h) return false;
+    for (var i = 0; i < PAGES.length; i++) if (PAGES[i].handle === h && PAGES[i].missingFile) return true;
+    return false;
+  }
+
   function renderModel(brandId, modelId) {
     var b = brandById[brandId];
     var host = document.getElementById('view-app');
@@ -3195,7 +3203,10 @@
     /* مفيش كيت مسجل للفئة دي = مفيش صفحة كيت. الصفحة بترجع لباب «اسألنا». */
     if (!kits.length) { host.innerHTML = askPage(b, m); bindContactLinks(host); return; }
     /* الكيت ليه صفحة مركّبة بس لسه ما وصلتش: صفحة صادقة من غير رسم. */
-    if (!pageFor(b, m, null)) { host.innerHTML = kitNoSheetHTML(b, m); bindContactLinks(host);
+    if (!pageFor(b, m, null)) {
+      /* الصفحة مذكورة في المانيفست وملفها مش موجود: باب «اسألنا» بدل صورة مكسورة. */
+      if (pageMissingFile(m)) { host.innerHTML = askPage(b, m); bindContactLinks(host); return; }
+      host.innerHTML = kitNoSheetHTML(b, m); bindContactLinks(host);
       bindKitPick(host, b, m, kitWaText(b, m)); return; }
     var vId = urlState.v || '';
     var kit = kits.filter(function (k) { return k.id === vId; })[0] || kits[0];
@@ -4311,26 +4322,29 @@
   /* رسمة القطعة نفسها: كل قطعة بشكلها هي، مش مربع.
      من لغة رسمة العميل: مساحة خضرا كاملة، حد غامق واحد، والفتحات فتحات
      في الشكل نفسه (evenodd) فبتبان بلون البلاتة الغامق. */
+  /* كل قطعة = نفس المسارات المرسومة في رسمة الكيت، مش نسخة مبسطة منها:
+     إطار الشاشة والشرايط اللي تحته، كابوني العدادات والدش الطالع منه. */
   var PIECE_SIL = {
-    /* الشاشات: إطار الشاشة زي ما هو في رسمة الكيت */
-    screens: { vb: '440 130 300 190',
-      outer: 'M470,164 L700,156 L704,286 L466,294 Z',
-      inner: 'M496,182 L676,176 L678,266 L494,272 Z' },
-    /* العدادت: الكابوني فوق العدسات */
-    cluster: { vb: '0 0 240 170',
-      outer: 'M20,150 C20,50 62,20 120,20 C178,20 220,50 220,150 Z',
-      inner: 'M48,140 C48,64 78,44 120,44 C162,44 192,64 192,140 Z' },
-    /* البيانو بلاك: قوس الكونسول زي ما هو في الرسمة */
-    piano: { vb: '500 350 180 330',
-      outer: 'M534,382 L652,376 L656,486 L636,494 L638,660 L604,662 L600,500 L582,500 L578,662 L544,660 L542,494 L530,486 Z',
-      inner: 'M566,412 L616,408 L618,456 L568,460 Z' }
+    screens: { vb: '452 146 270 210', paths: [
+      { c: 'p', d: 'M470,164 L700,156 L704,286 L466,294 Z' },
+      { c: 'd', d: 'M496,182 L676,176 L678,266 L494,272 Z' },
+      { c: 'p', d: 'M478,302 L640,298 L640,334 L478,338 Z' }] },
+    cluster: { vb: '712 186 328 104', paths: [
+      { c: 'p', d: 'M722,204 L1000,196 Q1026,196 1028,218 L1030,254 Q1032,272 1010,274 L724,280 Z' },
+      { c: 'd', d: 'M944,226 L1002,223 Q1013,223 1014,234 L1015,252 Q1015,262 1004,262 L946,265 Z' }] },
+    piano: { vb: '500 350 180 330', paths: [
+      { c: 'p', d: 'M534,382 L652,376 L656,486 L636,494 L638,660 L604,662 L600,500 L582,500 L578,662 L544,660 L542,494 L530,486 Z' },
+      { c: 'd', d: 'M566,412 L616,408 L618,456 L568,460 Z' }] }
   };
   function pieceSilhouette(id) {
     var p = PIECE_SIL[id];
     if (!p) return '';
+    var body = '';
+    (p.paths || []).forEach(function (s) {
+      body += '<path class="' + (s.c === 'd' ? 'dg-detail' : 'dg-piece') + '" d="' + s.d + '"></path>';
+    });
     return '<svg class="dg-sil" viewBox="' + p.vb + '" preserveAspectRatio="xMidYMid meet" focusable="false" aria-hidden="true">' +
-      '<path class="dg-piece" d="' + p.outer + '"></path>' +
-      (p.inner ? '<path class="dg-detail" fill="none" d="' + p.inner + '"></path>' : '') + '</svg>';
+      body + '</svg>';
   }
 
   function pieceArt(p) {
@@ -4352,6 +4366,14 @@
         Math.round(box[2] + padX * 2) + ' ' + Math.round(box[3] + padY * 2) + '"');
     }
     return svg;
+  }
+
+  /* كارت البيانو بلاك: صورة الكونسول نفسها، مش رسمة */
+  function catArt(p) {
+    if (p && p.id === 'piano') {
+      return '<img class="cat-photo-art" src="assets/img/kit/piano-black.jpg" width="700" height="405" alt="" loading="lazy" decoding="async">';
+    }
+    return pieceArt(p);
   }
 
   var PIECES_ALL = PIECES;
