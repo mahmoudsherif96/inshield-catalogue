@@ -179,6 +179,14 @@ th{color:var(--muted);font-weight:600;position:sticky;top:0;background:#08170f}
   </section>
 
   <section class="card">
+    <h2>بيانات الدخول</h2>
+    <p class="muted" style="margin:0 0 10px">اسم المستخدم الحالي: <b id="cuser" dir="ltr" style="color:#fff">—</b></p>
+    <form id="unf" class="row" style="margin-bottom:18px">
+      <div><label for="un">اسم المستخدم الجديد</label><input id="un" dir="ltr" autocapitalize="none" spellcheck="false" placeholder="admin"></div>
+      <div><label for="unc">كلمة المرور الحالية للتأكيد</label><input id="unc" type="password" dir="ltr" autocapitalize="none" spellcheck="false"></div>
+      <p class="err" id="une"></p>
+      <div><button class="primary" id="unbtn" type="submit">غيّر اسم المستخدم</button></div>
+    </form>
     <h2>تغيير كلمة المرور</h2>
     <form id="pwf" class="row">
       <div><label for="pwc">كلمة المرور الحالية</label><input id="pwc" type="password" dir="ltr" autocomplete="current-password" autocapitalize="none" spellcheck="false"></div>
@@ -219,6 +227,7 @@ async function load(){
   sel.innerHTML='<option value="">— اختار ماركة —</option>'+s.brands.map(function(b){
     return '<option value="'+h(b.id)+'" data-n="'+h(b.name)+'" data-a="'+h(b.ar||b.name)+'">'+h(b.name)+(b.ar&&b.ar!==b.name?' · '+h(b.ar):'')+'</option>';}).join('')
     +'<option value="__new">＋ ماركة جديدة</option>';
+  var cu=document.getElementById('cuser'); if(cu) cu.textContent=s.user||'—';
   renderDraft(s.draft);
   renderLive(s.live);
   document.getElementById('pub').disabled=!s.draftCount;
@@ -356,6 +365,21 @@ document.getElementById('pub').addEventListener('click',async function(){
     '<p class="muted" style="margin-top:8px">وقت النشر: '+new Date(j.publishedAt).toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'})+' · الكارت بيظهر لكل الناس بعد ما الديبلوي يخلص (حوالي دقيقة)</p>';
   S.models=[];load();loadModels();
   b.disabled=true;
+});
+document.getElementById('unf').addEventListener('submit',async function(ev){
+  ev.preventDefault();
+  var e=document.getElementById('une'),b=document.getElementById('unbtn');
+  e.textContent='';b.disabled=true;
+  var j=await api('username',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({
+    user:document.getElementById('un').value,
+    current:document.getElementById('unc').value
+  })});
+  if(j.ok){
+    toast('اتغير اسم المستخدم. أي جهاز تاني اتعمله خروج.');
+    document.getElementById('unf').reset();
+    load();
+  } else { e.textContent=j.error||'مش عارف أغيّره'; }
+  b.disabled=false;
 });
 document.getElementById('pwf').addEventListener('submit',async function(ev){
   ev.preventDefault();

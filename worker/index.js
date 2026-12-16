@@ -69,6 +69,16 @@ async function effectiveHash(env) {
   return env.ADMIN_PASS_HASH || '';
 }
 
+async function effectiveUser(env) {
+  try {
+    if (env.CATALOGUE_KV) {
+      const u = await env.CATALOGUE_KV.get('admin:user');
+      if (u && u.trim()) return u.trim();
+    }
+  } catch (e) {}
+  return String(env.ADMIN_USER || '');
+}
+
 async function sessionEpoch(env) {
   try {
     if (env.CATALOGUE_KV) {
@@ -359,7 +369,7 @@ async function api(request, env, url) {
     if (!env.ADMIN_USER || !env.SESSION_SECRET || !(await effectiveHash(env))) {
       return jsonResp({ ok: false, error: 'إعداد الأكونت لسه ما اكتملش على السيرفر' }, 503);
     }
-    const userOk = eqBytes(enc.encode(user), enc.encode(String(env.ADMIN_USER)));
+    const userOk = eqBytes(enc.encode(user), enc.encode(await effectiveUser(env)));
     const passOk = await verifyPassword(pass, await effectiveHash(env));
     if (!userOk || !passOk) {
       noteFail(ip);
@@ -369,7 +379,7 @@ async function api(request, env, url) {
     }
     fails.delete(ip);
     globalFails = { n: 0, at: 0, lockedUntil: 0 };
-    return issueSession(env, { ok: true, user: String(env.ADMIN_USER) });
+    return issueSession(env, { ok: true, user: await effectiveUser(env) });
   }
 
   if (path === 'logout' && method === 'POST') {
@@ -380,6 +390,20 @@ async function api(request, env, url) {
   if (!session) return jsonResp({ ok: false, error: 'مش مسجل دخول' }, 401);
   if (method !== 'GET' && request.headers.get('x-inshield') !== '1') {
     return jsonResp({ ok: false, error: 'طلب مرفوض' }, 403);
+  }
+
+  if (path === 'username' && method === 'POST') {
+    let body = {};
+    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات غير مقروءة' }, 400); }
+    const current = normPass(body.current);
+    const user = String(body.user || '').trim();
+    if (!(await verifyPassword(current, await effectiveHash(env)))) return jsonResp({ ok: false, error: 'كلمة المرور الحالية غلط' }, 401);
+    if (user.length < 3) return jsonResp({ ok: false, error: 'اسم المستخدم لازم ٣ حروف على الأقل' }, 400);
+    if (!/^[A-Za-z0-9._@-]+$/.test(user)) return jsonResp({ ok: false, error: 'حروف إنجليزي وأرقام ونقطة أو شرطة بس' }, 400);
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    await env.CATALOGUE_KV.put('admin:user', user);
+    await env.CATALOGUE_KV.put('admin:epoch', String(Date.now()));
+    return issueSession(env, { ok: true, changed: true, user });
   }
 
   if (path === 'password' && method === 'POST') {
@@ -415,7 +439,7 @@ async function api(request, env, url) {
     brands.sort((a, b) => String(a.name).localeCompare(String(b.name), 'en'));
     return jsonResp({
       ok: true,
-      user: String(env.ADMIN_USER || ''),
+      user: await effectiveUser(env),
       liveCount: allRows.length,
       draftCount: draft.models.length,
       publishedAt: live.publishedAt || null,
