@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 44,
+ "count": 46,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -307,6 +307,18 @@
    ]
   },
   {
+   "model": "lynk-co-08-2024-2027",
+   "file": "assets/img/interiors/lynk-co-08-2024-2027.jpg",
+   "title": "Lynk & Co 08 cabin (lynkco.com/lynkco08, highlightslider2)",
+   "artist": "Lynk & Co",
+   "license": "Manufacturer press asset",
+   "license_class": "official-press",
+   "source_page": "https://www.lynkco.com/lynkco08",
+   "evidence": "manufacturer-model-page",
+   "years_hit": [],
+   "note": "manufacturer render, not a photograph"
+  },
+  {
    "model": "maserati-ghibli-2020-2024",
    "file": "assets/img/interiors/maserati-ghibli-2020-2024.jpg",
    "title": "2018 Maserati Ghibli Diesel GranSport Interior.jpg",
@@ -534,6 +546,18 @@
     2024,
     2024
    ]
+  },
+  {
+   "model": "xpeng-g6-2025",
+   "file": "assets/img/interiors/xpeng-g6-2025.jpg",
+   "title": "XPENG G6 dashboard in Dark Gray (xpeng.com/g6)",
+   "artist": "XPENG",
+   "license": "Manufacturer press asset",
+   "license_class": "official-press",
+   "source_page": "https://www.xpeng.com/g6",
+   "evidence": "manufacturer-model-page",
+   "years_hit": [],
+   "note": "manufacturer press photograph"
   }
  ]
 }
