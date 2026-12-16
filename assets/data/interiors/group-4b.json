@@ -94,10 +94,6 @@
       "why": "a person is in the frame"
     },
     {
-      "model": "cadillac-vistiq-2026-2027",
-      "why": "legible printed material in the frame"
-    },
-    {
       "model": "chevrolet-tahoe-interior-protection-kit-2014",
       "why": "legible printed material in the frame"
     },
@@ -106,5 +102,5 @@
       "why": "wrong car: an Escalade IQ cabin, not this row"
     }
   ],
-  "count": 14
+  "count": 13
 }
