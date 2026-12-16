@@ -1156,7 +1156,9 @@
   function pageFor(b, m, row) {
     var handle = (row && row.handle) || m.handle || b.handle || '';
     var hit = null;
-    if (handle) hit = PAGES.filter(function (p) { return p.handle === handle; })[0] || null;
+    /* ownPageOnly معناها الموديل ده مالوش صفحة أصلاً: بتمنع مطابقة الـhandle
+       زي ما بتمنع الـalias، وإلا الـhandle الغلط بيرجّع رسم عربية تانية. */
+    if (handle && !m.ownPageOnly) hit = PAGES.filter(function (p) { return p.handle === handle; })[0] || null;
     /* الصفحة بتيجي بحاجة واحدة من اتنين: مطابقة الـhandle بالظبط، أو alias
        مسجّل على الصف نفسه (pageAlias). مفيش مطابقة بالاسم: الاسم كان بيجيب
        صفحة عربية تانية بسنين تانية، والرسم يبقى مش رسم العربية دي.
