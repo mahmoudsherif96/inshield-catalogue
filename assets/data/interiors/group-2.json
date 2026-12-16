@@ -1315,6 +1315,26 @@
    "evidence": "editorial-gallery",
    "years_hit": [],
    "note": "EX30 cabin with the single centre screen and no driver display; replaces the frame with the showroom crowd behind the glass; windscreen shows a hedge, no people, plates or lettering."
+  },
+  {
+   "model": "cadillac-ct5-2022-2024",
+   "file": "assets/img/interiors/cadillac-ct5-2022-2024.jpg",
+   "title": "2023 Cadillac CT5 (pre-facelift) cabin, driver's three-quarter: black interior, whole dash, wheel, console and centre screen",
+   "artist": "Autohome (汽车之家) gallery, 2023款 CT5 28T 风尚型",
+   "license": "© Autohome (汽车之家), not licensed for redistribution; gallery image used at the client's direction",
+   "license_class": "editorial",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-5349-61893-10-x/0.html",
+   "source_url": "https://car3.autoimg.cn/cardfs/product/g27/M02/3C/B7/autohomecar__CjIFVWTLz_SAdULWAEEFY2wTaDI444.jpg",
+   "evidence": "gallery-site",
+   "years_hit": [
+    2023
+   ],
+   "note": "Replaces a byte-copy of the 2020-2024 row's frame, so this row and cadillac-ct5-2020-2024 now carry two different photographs of the same pre-facelift cabin. Full-size 3840x2880 original, cropped 3840x2560. Behind the glass: a weathered concrete wall, a strip of sky, and one blurred white vehicle at the far right corner that is not identifiable as a make or model. No people, no dealer sticker, no paper, no hanging tag, no signage. The centre screen shows a Chinese factory warning dialog, which is car UI, not applied text. Gallery enumerated through the Autohome piclist JSON endpoint across all five CT5 specs (61896, 61893, 54742, 51173, 42019): 323 distinct interior frames, 157 in the 2022-2024 specs. This is the only frame in the set with a plain background behind the glass; do not re-run the hunt expecting a second one.",
+   "md5": "acf46beb9937bd19f7e48613b2a20811",
+   "bytes": 134893,
+   "date": "2026-12-16",
+   "supersedes": true,
+   "serve_as": "assets/img/interiors/cadillac-ct5-2022-2024.jpg?v=2"
   }
  ]
 }

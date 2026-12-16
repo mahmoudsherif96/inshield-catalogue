@@ -50,6 +50,10 @@ for (const name of groups) {
     const modelId = String(entry.model || '').trim();
     if (!modelId) continue;
     const rel = String(entry.file || `assets/img/interiors/${modelId}.jpg`).trim();
+    // serve_as lets a row carry a cache-busting query (?v=N) while the file on
+    // disk stays at the plain path. Existence and the guard use the plain path;
+    // the catalogue gets serve_as.
+    const serveRel = String(entry.serve_as || rel).trim();
     const abs = path.join(ROOT, rel);
     const targets = [modelId, ...(entry.shares_cabin_with || [])];
 
@@ -58,13 +62,13 @@ for (const name of groups) {
       if (!model) { stat.unknownModel.push(id); continue; }
       if (!fs.existsSync(abs)) { stat.missingFile.push(`${id} -> ${rel}`); continue; }
       const current = model.interior || '';
-      if (current === rel) { stat.already++; stat.wired++; continue; }
+      if (current === serveRel) { stat.already++; stat.wired++; continue; }
       if (current && !entry.supersedes) {
-        stat.keptExisting.push(`${id} keeps ${current} (entry wanted ${rel})`);
+        stat.keptExisting.push(`${id} keeps ${current} (entry wanted ${serveRel})`);
         stat.wired++;
         continue;
       }
-      model.interior = rel;
+      model.interior = serveRel;
       stat.wired++;
       stat.changed++;
       totalChanged++;
@@ -80,7 +84,8 @@ for (const name of groups) {
 const cleared = [];
 for (const brand of cat.brands || []) {
   for (const model of brand.models || []) {
-    if (model.interior && !fs.existsSync(path.join(ROOT, model.interior))) {
+    const plainPath = String(model.interior || '').split('?')[0];
+    if (model.interior && !fs.existsSync(path.join(ROOT, plainPath))) {
       cleared.push(`${model.id} (${model.interior})`);
       model.interior = null;
       totalChanged++;

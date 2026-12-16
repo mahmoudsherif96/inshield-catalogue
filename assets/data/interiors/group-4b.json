@@ -51,10 +51,6 @@
    "why": "people in the glass band and a legible banner"
   },
   {
-   "model": "porsche-cayenne-2019-2023",
-   "why": "a person visible through the windscreen"
-  },
-  {
    "model": "hyundai-tucson-2020-2024",
    "why": "people and a legible shop sign in the glass band, plus a bottle on the console"
   },
@@ -69,14 +65,6 @@
   {
    "model": "mg-d7-2023",
    "why": "CG render, not a photograph: cloudless even sky, flat gradient horizon through the glass, no dust or camera reflection in the gloss, rendered scene on the screen"
-  },
-  {
-   "model": "hongqi-h5-2023",
-   "why": "showroom behind the glass with legible red banner characters, a framed board of small print, a lit product shelf and a red lantern, plus a second Hongqi's grille and plate at the right; the cabin itself is the correct H5 II with the portrait screen"
-  },
-  {
-   "model": "aston-martin-dbs-2018-2023",
-   "why": "Paris motor show stand: a crowd of people round the car in the side glass and the windscreen, a lit exhibition hall, a red display car on a plinth, and an illuminated sign legible through the glass"
   },
   {
    "model": "lynk-co-07-2024",
@@ -115,13 +103,6 @@
    "why": "a Range Rover parked outside with its yellow plate VE66 WXL legible, and the Range Rover dealer name legible on a sign at the right, beside a red banner"
   },
   {
-   "model": "subaru-impreza-protection-kit-2020-2023",
-   "file": "assets/img/interiors/subaru-impreza-protection-kit-2020-2023.jpg",
-   "md5": "92c37fbbcfcb53ad2dfe7d384468afdd",
-   "date": "2026-12-16",
-   "why": "PEOPLE: four showroom visitors stand beyond the windscreen, legs and torsos in frame over the dash."
-  },
-  {
    "model": "tesla-model-y-protection-kit-2020-2024",
    "file": "assets/img/interiors/tesla-model-y-protection-kit-2020-2024.jpg",
    "md5": "8c9e6a1503955a224b1ecfad4f37f2e4",
@@ -155,13 +136,6 @@
    "md5": "a9b8d74ce9e83867b32ab87a8b6ecf72",
    "date": "2026-12-16",
    "why": "WRONG CAR: the frame is a 1970s Peugeot 504 cabin, wood dash strip, chrome bezels, manual window winder and a floor-mounted choke, not a 2008."
-  },
-  {
-   "model": "jaguar-xj-2016",
-   "file": "assets/img/interiors/jaguar-xj-2016.jpg",
-   "md5": "b063dbda934e207d49af725a19b1b890",
-   "date": "2026-12-16",
-   "why": "LEGIBLE TEXT: a white printed card with red lettering lies on the seat beside the console, words readable."
   },
   {
    "model": "seat-arona-2019-2022",
