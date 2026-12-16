@@ -1,6 +1,6 @@
 {
  "note": "group-2 interiors: sourced by brand group (Cadillac, Volkswagen, Haval, Changan, Kia, Geely, Land Rover, BAIC, Chevrolet, Porsche, Skoda, Zeekr, Citroen, GAC, Peugeot, Toyota, Bentley, Deepal). One photo may serve several catalogue rows of the same generation; shares_cabin_with records which. Sources are Wikimedia Commons plus, where marked evidence=official-importer, the Egyptian importer gallery; every photo was inspected by eye.",
- "count": 88,
+ "count": 91,
  "entries": [
   {
    "model": "baic-beijing-bj60-2022-2027",
@@ -163,6 +163,30 @@
    "years_hit": []
   },
   {
+   "model": "changan-cs75-plus-2024-2027",
+   "file": "assets/img/interiors/changan-cs75-plus-2024-2027.jpg",
+   "title": "CS-75-PLUS-CS75-feature3_0.webp",
+   "artist": "Changan",
+   "license": "official distributor marketing image",
+   "license_class": "official",
+   "source_page": "https://changan-ksa.com/vehicle/CS-75-PLUS",
+   "evidence": "official-importer",
+   "years_hit": [],
+   "note": "Changan Saudi Arabia (official distributor) CS75 Plus gallery"
+  },
+  {
+   "model": "changan-uni-k-interior-protection-kit-2022",
+   "file": "assets/img/interiors/changan-uni-k-interior-protection-kit-2022.jpg",
+   "title": "UNI-K-uni-k-feature1.webp",
+   "artist": "Changan",
+   "license": "official distributor marketing image",
+   "license_class": "official",
+   "source_page": "https://changan-ksa.com/vehicle/UNI-K",
+   "evidence": "official-importer",
+   "years_hit": [],
+   "note": "Changan Saudi Arabia (official distributor) UNI-K gallery"
+  },
+  {
    "model": "chevrolet-corvette-interior-protection-kit-2025-2026",
    "file": "assets/img/interiors/chevrolet-corvette-interior-protection-kit-2025-2026.jpg",
    "title": "MIAS 2024 - 2024 Chevrolet Corvette C8 6.2 LT2 V8 interior.jpg",
@@ -253,6 +277,18 @@
    "source_url": "https://upload.wikimedia.org/wikipedia/commons/8/80/Citro%C3%ABn_GRAND_C4_SPACETOURER_SHINE_BlueHDi_%28LDA-V787AH01%29_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
    "evidence": "commons-category",
    "years_hit": []
+  },
+  {
+   "model": "deepal-s07-2024",
+   "file": "assets/img/interiors/deepal-s07-2024.jpg",
+   "title": "1-black-interior-front-view-large-jpeg",
+   "artist": "Deepal",
+   "license": "official distributor marketing image",
+   "license_class": "official",
+   "source_page": "https://www.altayermotors.com/deepal/new-models/s07/",
+   "evidence": "official-importer",
+   "years_hit": [],
+   "note": "Deepal UAE (Al Tayer Motors) S07 interior gallery"
   },
   {
    "model": "gac-gn8-interior-protection-kit-2022",
