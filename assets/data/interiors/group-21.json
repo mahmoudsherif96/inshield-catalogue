@@ -1,6 +1,6 @@
 {
  "note": "Nine accepted cabins placed after main inspected each at full size against the glass bar: three from cabin lane A (re-sent as 1200x800 house cards after the plain-photo hold), three from cabin lane B, the BJ30 pair (the second row replaces a CG render), and the Cadillac CT5 replacement whose bytes change without changing the row's path, so its ledger entry carries serve_as with a cache-busting query. Ledger titles and notes are main's -final wording.",
- "count": 9,
+ "count": 10,
  "entries": [
   {
    "model": "porsche-cayenne-2019-2023",
@@ -157,19 +157,39 @@
   {
    "model": "volkswagen-touareg-2019-2026",
    "file": "assets/img/interiors/volkswagen-touareg-2019-2026.jpg",
-   "title": "2023 Volkswagen Touareg cabin, driver's three-quarter: full dashboard, centre screen, steering wheel and centre console, windscreen onto an empty hillside",
-   "artist": "Carwow (editorial gallery)",
-   "license": "© Carwow, not licensed for redistribution; gallery image used at the client's direction",
-   "license_class": "editorial",
-   "source_page": "https://www.carwow.co.uk/volkswagen/touareg",
-   "source_url": "https://images.prismic.io/carwow/e5505d0b-3d95-4b77-9d65-39a7ca3ce843_2023+Volkswagen+Touareg+interior.jpg",
-   "evidence": "gallery-site",
+   "title": "Touareg (CR generation) cabin in black with blue ambient lighting, Volkswagen press interior photo",
+   "artist": "Volkswagen AG",
+   "license": "© Volkswagen AG, press image from the Volkswagen Newsroom; press/editorial use with attribution, not licensed for redistribution",
+   "license_class": "official-press",
+   "source_page": "https://www.volkswagen-newsroom.com/en/leading-the-way-the-new-touareg-2405/interior-concept-a-new-era-of-vehicle-interiors-2418",
+   "source_url": "https://uploads.vw-mms.de/system/production/images/vwn/024/594/images/717c166910bd27376186f6428dbde9575050769f/DB2018AU00327_retina_2400.jpg",
+   "evidence": "manufacturer-model-page",
    "years_hit": [
-    2023
+    2018
    ],
-   "note": "CR-generation Touareg cabin, full-size 1920x1079 cropped to 1618x1079. Replaces a pulled frame whose glass showed a car lot. Nothing behind the glass but hillside and overcast sky: no people, no legible text, no sticker, no tag. Left-hand drive. Caveat recorded rather than hidden: this is the pre-facelift CR dashboard with the physical-button wheel, so it represents 2019-2023 of a row that runs to 2026; the facelift dash differs and this row should be split if a facelift frame is ever sourced.",
-   "md5": "fd781ce1380eb67f24ccdac8faaef32e",
-   "bytes": 103690,
+   "note": "LEFT-HAND DRIVE. Wide cabin view from between the rear seats of the CR-generation Touareg, the generation the row's 2019-2026 span covers; the photo is from the car's 2018 launch. Black leather and fabric with the blue ambient light band across dash and doors, Innovision cockpit with the map on the centre screen, and the silver off-road control cluster on the console. Through the windscreen: open water, a plain overcast sky, a wooden pier deck and two mooring posts, no people, no cars, no signage. One caveat a reviewer should see: the door mirror at the left carries a distant reflection of a rock face, a low building and a few small parked cars at the bottom of the mirror glass. The glass itself is clear and dry. Delivered file is the house card: 1200x800 canvas of #2C2F36, the photograph inset at 984x656 at +108+72, InShield lockup bottom right. Replaces the Carwow editorial frame placed earlier tonight (commit 1514516); the press-room frame wins on licence and on car certainty.",
+   "md5": "69e6b538e0472db4fec405c28a115ffd",
+   "bytes": 218316,
+   "date": "2026-12-16",
+   "serve_as": "assets/img/interiors/volkswagen-touareg-2019-2026.jpg?v=2",
+   "supersedes": true
+  },
+  {
+   "model": "volkswagen-tiguan-2020-2023",
+   "file": "assets/img/interiors/volkswagen-tiguan-2020-2023.jpg",
+   "title": "Tiguan (Mk2 facelift) R-Line cabin in black with the digital cockpit, Volkswagen press interior photo",
+   "artist": "Volkswagen AG",
+   "license": "© Volkswagen AG, press image from the Volkswagen Newsroom; press/editorial use with attribution, not licensed for redistribution",
+   "license_class": "official-press",
+   "source_page": "https://www.volkswagen-newsroom.com/de/bilder/alben/tiguan-2-generation-archiv-2054",
+   "source_url": "https://uploads.vw-mms.de/system/production/images/vwn/034/639/images/0f68016b29e9e495c46eae7569ec5954ca0061f0/DB2020AU01630_retina_2400.jpg",
+   "evidence": "manufacturer-model-page",
+   "years_hit": [
+    2020
+   ],
+   "note": "LEFT-HAND DRIVE. Driver's-side view of the facelifted Mk2 Tiguan in R-Line trim, the trim the row names: black cabin, R-Line wheel with the digital cockpit behind it, freestanding centre screen, touch climate panel and the leather gear lever. Through the windscreen: a gravel forecourt, a dry-stone wall and the corner of a stone building with a green door; through the left door glass the same wall and gravel; the mirror shows a brick wall. No people, no other cars, no printed material. This is the 2020 facelift car from Volkswagen's own Mk2 album, so it sits at the start of the row's 2020-2023 span. Delivered file is the house card: 1200x800 canvas of #2C2F36, the photograph inset at 984x656 at +108+72, InShield lockup bottom right.",
+   "md5": "07a4ffd137bf153c22a3fb52d0960b5f",
+   "bytes": 252341,
    "date": "2026-12-16"
   }
  ],
