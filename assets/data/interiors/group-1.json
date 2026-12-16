@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 164,
+ "count": 166,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -1344,6 +1344,28 @@
    "license_class": "press",
    "source_page": "https://www.press.bmwgroup.com/global/photo/compilation/T0409039EN",
    "evidence": "BMW Group PressClub X6 M Competition pack (02/2023, the X6 G06 LCI reveal), caption names the model and Interior; BMW roundel on the wheel",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-glc-class-electric-ev-hyperscreen-2027",
+   "file": "assets/img/interiors/mercedes-benz-glc-class-electric-ev-hyperscreen-2027.jpg",
+   "title": "Mercedes-Benz GLC with MBUX Hyperscreen - interior (Mercedes-Benz Egypt)",
+   "artist": "Mercedes-Benz Egypt (official importer site)",
+   "license": "Mercedes-Benz press photo (editorial use)",
+   "license_class": "press",
+   "source_page": "https://www.mercedes-benz.com.eg/content/dam/hq/passengercars/cars/glc/glc-suv-x540-pi/pad/spa/07-2025/images/mercedes-benz-glc-x540-pad-spa-hyperscreen-2400x2400-07-2025.jpg",
+   "evidence": "Mercedes-Benz Egypt model page image set, filename names the hyperscreen interior; Mercedes star on the wheel",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-cla-class-2026-2027",
+   "file": "assets/img/interiors/mercedes-benz-cla-class-2026-2027.jpg",
+   "title": "Mercedes-Benz CLA (C178) interior design (Mercedes-Benz Egypt)",
+   "artist": "Mercedes-Benz Egypt (official importer site)",
+   "license": "Mercedes-Benz press photo (editorial use)",
+   "license_class": "press",
+   "source_page": "https://www.mercedes-benz.com.eg/content/dam/hq/passengercars/cars/cla/cla-c178-pi/overview/spa/12-2025/images/mercedes-benz-cla-c178-spa-interior-design-2400x2400-12-2025.jpg",
+   "evidence": "Mercedes-Benz Egypt model page image set, filename names the interior; C178 screen, vents and centre console with front seats",
    "years_hit": []
   }
  ]
