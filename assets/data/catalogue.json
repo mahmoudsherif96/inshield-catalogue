@@ -1137,7 +1137,7 @@
      ],
      "handle": "bmw-x3-2025-interior-protection-kit",
      "status": "has_diagram",
-     "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/BWMX32023WMAP02.jpg?v=1743736261",
+     "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/BMWX3Series2025WMap.png?v=1792064764",
      "gap": "",
      "kitRows": [
       {
@@ -1151,50 +1151,37 @@
         {
          "n": "1",
          "en": "Display Screen",
-         "ar": "الشاشة الرئيسية",
-         "canonical": "Display Screen"
+         "ar": "الشاشة الرئيسية"
         },
         {
          "n": "2",
-         "en": "Dashboard",
-         "ar": "العدادات",
-         "canonical": "Dashboard"
-        },
-        {
-         "n": "3",
          "en": "AC Control",
-         "ar": "كنترول المكيف",
-         "canonical": "AC Control"
+         "ar": "كنترول المكيف"
         },
         {
-         "n": "4",
+         "n": "3-4",
          "en": "Center Console",
-         "ar": "الكونسول الوسطي",
-         "canonical": "Center Console"
+         "ar": "الكونسول الوسطي"
         },
         {
-         "n": "5-7",
+         "n": "5-6",
          "en": "Dashboard Trim",
-         "ar": "التابلوه",
-         "canonical": "Dashboard Trim"
+         "ar": "التابلوه"
+        },
+        {
+         "n": "7",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
         },
         {
          "n": "8",
          "en": "LED Reading",
-         "ar": "إضاءة الصالون",
-         "canonical": "LED Reading"
+         "ar": "إضاءة الصالون"
         },
         {
-         "n": "9",
-         "en": "Rear AC Control",
-         "ar": "كنترول التكييف الخلفي",
-         "canonical": "Rear AC"
-        },
-        {
-         "n": "10-13",
+         "n": "9-12",
          "en": "Door Trim",
-         "ar": "الأبواب",
-         "canonical": "Door Trim"
+         "ar": "الأبواب"
         }
        ]
       }
@@ -1204,50 +1191,37 @@
       {
        "n": "1",
        "en": "Display Screen",
-       "ar": "الشاشة الرئيسية",
-       "canonical": "Display Screen"
+       "ar": "الشاشة الرئيسية"
       },
       {
        "n": "2",
-       "en": "Dashboard",
-       "ar": "العدادات",
-       "canonical": "Dashboard"
-      },
-      {
-       "n": "3",
        "en": "AC Control",
-       "ar": "كنترول المكيف",
-       "canonical": "AC Control"
+       "ar": "كنترول المكيف"
       },
       {
-       "n": "4",
+       "n": "3-4",
        "en": "Center Console",
-       "ar": "الكونسول الوسطي",
-       "canonical": "Center Console"
+       "ar": "الكونسول الوسطي"
       },
       {
-       "n": "5-7",
+       "n": "5-6",
        "en": "Dashboard Trim",
-       "ar": "التابلوه",
-       "canonical": "Dashboard Trim"
+       "ar": "التابلوه"
+      },
+      {
+       "n": "7",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
       },
       {
        "n": "8",
        "en": "LED Reading",
-       "ar": "إضاءة الصالون",
-       "canonical": "LED Reading"
+       "ar": "إضاءة الصالون"
       },
       {
-       "n": "9",
-       "en": "Rear AC Control",
-       "ar": "كنترول التكييف الخلفي",
-       "canonical": "Rear AC"
-      },
-      {
-       "n": "10-13",
+       "n": "9-12",
        "en": "Door Trim",
-       "ar": "الأبواب",
-       "canonical": "Door Trim"
+       "ar": "الأبواب"
       }
      ]
     },
