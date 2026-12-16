@@ -75,9 +75,24 @@ for (const name of groups) {
   summary.push(stat);
 }
 
+// Clear any interior that points at a file no longer in the repo, so a pulled
+// photo never leaves a broken image on a card.
+const cleared = [];
+for (const brand of cat.brands || []) {
+  for (const model of brand.models || []) {
+    if (model.interior && !fs.existsSync(path.join(ROOT, model.interior))) {
+      cleared.push(`${model.id} (${model.interior})`);
+      delete model.interior;
+      totalChanged++;
+    }
+  }
+}
+
 if (totalChanged > 0) {
   fs.writeFileSync(CAT, JSON.stringify(cat, null, 1) + '\n');
 }
+for (const c of cleared) console.log(`[interiors]   cleared, image missing: ${c}`);
+if (cleared.length) console.log(`[interiors] cleared ${cleared.length} interiors pointing at missing files`);
 
 for (const s of summary) {
   console.log(`[interiors] ${s.group}: ${s.entries} entries, wired ${s.wired} models (${s.changed} newly set, ${s.already} already correct)`);
