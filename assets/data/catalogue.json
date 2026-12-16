@@ -36372,7 +36372,7 @@
       "Adventure - 2.8 L Diesel"
      ],
      "handle": "toyota-land-cruiser-prado-interior-protection-kit-2020-2022",
-     "status": "no_diagram",
+     "status": "has_diagram",
      "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/ToyotaLandCruiserPradoWMAP.jpg?v=1697361995",
      "gap": "",
      "kitRows": [
@@ -36450,7 +36450,7 @@
       }
      ],
      "interior": "assets/img/interiors/toyota-land-cruiser-prado-2021-2023.jpg",
-     "pageDroppedNote": "Drawing audit: no Prado plate exists under either name in the tree or on the live site. This row's handle says 2020-2022 while its years and manifest pageName say 2021-2023; the plate was never drawn under either. Sheet is on file. Plate needs drawing; page falls back rather than rendering a broken image."
+     "pageDroppedNote": null
     },
     {
      "id": "toyota-hilux-2020-2022",

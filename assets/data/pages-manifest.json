@@ -9172,13 +9172,13 @@
   },
   {
    "handle": "toyota-land-cruiser-prado-interior-protection-kit-2020-2022",
-   "pageName": "toyota-land-cruiser-prado-interior-protection-kit-2021-2023",
+   "pageName": "toyota-land-cruiser-prado-interior-protection-kit-2020-2022",
    "png": "toyota-land-cruiser-prado-interior-protection-kit-2020-2022.webp",
    "model": "Toyota Land Cruiser Prado",
    "file_id": "1PzdtoxaBYFju-Ws_w9FlgYWJiYnjLLky",
    "md5": "50345aed753ea49aa6ed8c8e6f8ba20e",
    "legend": "complete",
-   "missingFile": true,
+   "missingFile": false,
    "cardFail": 1
   },
   {
