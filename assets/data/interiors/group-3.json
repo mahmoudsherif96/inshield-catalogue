@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 68,
+ "count": 71,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -535,6 +535,18 @@
    "note": ""
   },
   {
+   "model": "mazda-xc-30-2020-2024",
+   "file": "assets/img/interiors/mazda-xc-30-2020-2024.jpg",
+   "title": "Mazda CX-30 20S L Package 2WD (5BA-DMEP) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "free-license",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AMazda_CX-30_20S_L_Package_2WD_%285BA-DMEP%29_interior.jpg",
+   "evidence": "commons-category-tree",
+   "years_hit": [],
+   "note": ""
+  },
+  {
    "model": "mitsubishi-destinator-2025-2027",
    "file": "assets/img/interiors/mitsubishi-destinator-2025-2027.jpg",
    "title": "2025 Mitsubishi Destinator Ultimate prototype spec (Indonesia) interior 01.jpg",
@@ -571,6 +583,38 @@
    "evidence": "commons-category-tree",
    "years_hit": [],
    "note": ""
+  },
+  {
+   "model": "nissan-qashqai-type1-protection-kit-2017-2020",
+   "file": "assets/img/interiors/nissan-qashqai-type1-protection-kit-2017-2020.jpg",
+   "title": "NISSAN QASHQAI GLORY (NISSAN QASHQAI (J11)) INTERIOR.jpg",
+   "artist": "Dinkun Chen",
+   "license": "CC BY-SA 4.0",
+   "license_class": "free-license",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ANISSAN_QASHQAI_GLORY_%28NISSAN_QASHQAI_%28J11%29%29_INTERIOR.jpg",
+   "evidence": "commons-category-tree",
+   "years_hit": [],
+   "note": "",
+   "shares_cabin_with": [
+    "nissan-qashqai-type2-protection-kit-2017-2020"
+   ],
+   "share_reason": "Both rows are the J11 Qashqai (2017-2020) protection-kit variants of one car; the source file names the J11 cabin, so the same cabin serves both rows."
+  },
+  {
+   "model": "nissan-qashqai-type2-protection-kit-2017-2020",
+   "file": "assets/img/interiors/nissan-qashqai-type1-protection-kit-2017-2020.jpg",
+   "title": "NISSAN QASHQAI GLORY (NISSAN QASHQAI (J11)) INTERIOR.jpg",
+   "artist": "Dinkun Chen",
+   "license": "CC BY-SA 4.0",
+   "license_class": "free-license",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ANISSAN_QASHQAI_GLORY_%28NISSAN_QASHQAI_%28J11%29%29_INTERIOR.jpg",
+   "evidence": "commons-category-tree",
+   "years_hit": [],
+   "note": "",
+   "shares_cabin_with": [
+    "nissan-qashqai-type1-protection-kit-2017-2020"
+   ],
+   "share_reason": "Both rows are the J11 Qashqai (2017-2020) protection-kit variants of one car; the source file names the J11 cabin, so the same cabin serves both rows."
   },
   {
    "model": "renault-austral-2024-2026",
