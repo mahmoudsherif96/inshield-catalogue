@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 155,
+ "count": 161,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -1288,6 +1288,30 @@
    "source_page": "https://www.audi.com/en/images/detail/audi-s6-sedan-tdi-until-2025-75924",
    "evidence": "audi.com official photo database, alt text names the model and \"Cockpit\"",
    "years_hit": []
+  },
+  {
+   "model": "chery-fulwin-t6-2024",
+   "file": "assets/img/interiors/chery-fulwin-t6-2024.jpg"
+  },
+  {
+   "model": "mg-hs-2025-2027",
+   "file": "assets/img/interiors/mg-hs-2025-2027.jpg"
+  },
+  {
+   "model": "mg-marvel-r-2021",
+   "file": "assets/img/interiors/mg-marvel-r-2021.jpg"
+  },
+  {
+   "model": "mg-one-mg-1-2022-2027",
+   "file": "assets/img/interiors/mg-one-mg-1-2022-2027.jpg"
+  },
+  {
+   "model": "chery-tiggo-8l-2024",
+   "file": "assets/img/interiors/chery-tiggo-8l-2024.jpg"
+  },
+  {
+   "model": "chery-fulwin-a8-2024",
+   "file": "assets/img/interiors/chery-fulwin-a8-2024.jpg"
   }
  ]
 }
