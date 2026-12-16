@@ -91,6 +91,15 @@
     <section class="chooser" id="chooserBar">
       <div class="wrap">
         <div class="sel-row" id="selRow">
+          <!-- Static placeholder: a slow phone shows the chooser's real shape
+               instead of an empty dark bar while catalogue.json resolves.
+               app.js replaces this whole subtree when the catalogue is ready. -->
+          <div class="sel-row" aria-hidden="true">
+            <label class="sel-f"><span class="sel-lbl">الماركة</span><input class="sel-inp" type="text" placeholder="اختار الماركة" readonly tabindex="-1"></label>
+            <label class="sel-f"><span class="sel-lbl">الموديل</span><input class="sel-inp" type="text" placeholder="اختار الموديل" readonly tabindex="-1"></label>
+            <label class="sel-f"><span class="sel-lbl">السنة</span><input class="sel-inp" type="text" placeholder="اختار السنة" readonly tabindex="-1"></label>
+            <button class="btn btn-primary" type="button" disabled tabindex="-1">شوف الكيت</button>
+          </div>
         </div>
       </div>
     </section>
