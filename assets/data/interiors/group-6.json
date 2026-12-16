@@ -86,6 +86,50 @@
    "source_page": "https://newsroom.porsche.com/en/products/porsche-cayenne-2017-interior-advanced-cockpit-pcm-connectivity-third-generation-suv-14079.html",
    "evidence": "Porsche Newsroom press release on the third-generation Cayenne interior (2018 model year, E3). Generation confirmed from the release itself, which announces the new Cayenne Advanced Cockpit for the third-generation SUV, and from the frame: the E3 integrated 12.3-inch centre screen and wide touch-sensitive console, not the 2011-2017 E2 and not the 2024 facelift. Porsche crest on the wheel, press studio photography, no people, no watermark",
    "years_hit": []
+  },
+  {
+   "model": "cupra-leon-protection-kit-2021-2027",
+   "file": "assets/img/interiors/cupra-leon-protection-kit-2021-2027.jpg",
+   "title": "CUPRA Leon 5D interior (Taiga Grey), fourth-generation Leon",
+   "artist": "SEAT/CUPRA Media Center press kit",
+   "license": "press use",
+   "license_class": "press",
+   "source_page": "https://www.seat-cupra-mediacenter.com/CUPRA-Brand/presskits/new-cupra-leon/Photos",
+   "evidence": "Official CUPRA press-kit image CUPRA_LEON_5D_TAIGA_GREY_INTERIOR_003 from the June 2024 CUPRA Leon press kit (5D = five-door hatchback, so not the Sportstourer body). Generation confirmed as the Leon Mk4 (2021-2027): the Mk4 wraparound dash with the floating centre screen, the hexagonal passenger-side vent and the copper-finished steering-wheel logo are the Mk4 cabin, not the Mk3 Leon. Press photography, no people, no watermark",
+   "years_hit": []
+  },
+  {
+   "model": "mitsubishi-outlander-sport-2025-2026",
+   "file": "assets/img/interiors/mitsubishi-outlander-sport-2025-2026.jpg",
+   "title": "Mitsubishi Xforce interior (Outlander Sport in Mexico)",
+   "artist": "Mitsubishi Motors Corporation newsroom",
+   "license": "editorial/press use",
+   "license_class": "press",
+   "source_page": "https://www.mitsubishi-motors.com/en/newsroom/newsrelease/2023/20230810_1.html",
+   "evidence": "Mitsubishi Motors official press image 1443-3 from the all-new Xforce world premiere release (Indonesia, 10 Aug 2023). Mitsubishi Motors itself states the Xforce is sold as the Outlander Sport in Mexico (see the April 2026 newsroom release, which labels the model \"Xforce (Outlander Sport in Mexico)\"), which is the 2025-2026 Outlander Sport this row covers; the US Outlander Sport ended with the 2024 model year. Studio press photography, screens lit, no people, no watermark",
+   "years_hit": []
+  },
+  {
+   "model": "renault-koleos-2026-2027",
+   "file": "assets/img/interiors/renault-koleos-2026-2027.jpg",
+   "title": "Renault Koleos interior, dashboard and portrait R-Link screen",
+   "artist": "Renault Deutschland press site (presse.renault.de)",
+   "license": "press use",
+   "license_class": "press",
+   "source_page": "https://presse.renault.de/der-neue-renault-koleos-stilvolles-multitalent-fur-reise-und-freizeit/?lang=deu",
+   "evidence": "Renault press image from the German press kit for the current Koleos, whose cabin this is: the Koleos II dash with the portrait 8.7-inch R-Link 2 screen, three-spoke wheel and the wide silver trim strip. That matches the car still sold as the 2026-2027 Koleos in Egypt (2.5-litre 170 hp CVT, 8.7-inch portrait screen, Bose), i.e. the same generation as the 2020-2024 row, so a different frame from that row was used here. No people, no watermark",
+   "years_hit": []
+  },
+  {
+   "model": "bugatti-chiron-interior-protection-kit-2020-2024",
+   "file": "assets/img/interiors/bugatti-chiron-interior-protection-kit-2020-2024.jpg",
+   "title": "Bugatti Chiron Sport cabin",
+   "artist": "Bugatti Newsroom (newsroom.bugatti.com)",
+   "license": "press use",
+   "license_class": "press",
+   "source_page": "https://newsroom.bugatti.com/en/press-releases/88th-geneva-international-motor-show-2018",
+   "evidence": "Bugatti Newsroom press image 08_bugatti_chiron-sport_interior. Chiron cabin: the aluminium centre spine running from dash to console, the C-line sweeping round the driver, the horseshoe-shaped airbag cover on the wheel and the four round instrument dials. This is a Chiron Sport (red-accented trim, Sport script on the sill), the same cabin architecture as the 2020-2024 Chiron this row covers. Studio press photography, no people, no watermark",
+   "years_hit": []
   }
  ]
 }

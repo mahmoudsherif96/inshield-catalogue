@@ -23266,7 +23266,8 @@
        "ar": "نور الصالون",
        "canonical": "LED Reading"
       }
-     ]
+     ],
+     "interior": "assets/img/interiors/volkswagen-golf-gti-type1-2021-2022.jpg"
     },
     {
      "id": "volkswagen-arteon-2018-2020",
@@ -32303,7 +32304,8 @@
        "ar": "الأبواب",
        "canonical": "Door Trim"
       }
-     ]
+     ],
+     "interior": "assets/img/interiors/porsche-cayenne-type2-protection-kit-2018.jpg"
     },
     {
      "id": "porsche-cayenne-type1-protection-kit-2018",
@@ -32417,7 +32419,8 @@
        "ar": "الأبواب",
        "canonical": "Door Trim"
       }
-     ]
+     ],
+     "interior": "assets/img/interiors/porsche-cayenne-type1-protection-kit-2018.jpg"
     },
     {
      "id": "porsche-911-interior-protection-kit-2023-2027",
@@ -37377,7 +37380,8 @@
        "ar": "الأبواب",
        "canonical": "Door Trim"
       }
-     ]
+     ],
+     "interior": "assets/img/interiors/bentley-flying-spur-type2-interior-protection-kit-2020-2024.jpg"
     },
     {
      "id": "bentley-flying-spur-type1-interior-protection-kit-2020-2024",
@@ -37503,7 +37507,8 @@
        "ar": "الأبواب",
        "canonical": "Door Trim"
       }
-     ]
+     ],
+     "interior": "assets/img/interiors/bentley-flying-spur-type1-interior-protection-kit-2020-2024.jpg"
     },
     {
      "id": "bentley-mulsanne-interior-protection-kit-2020-2022",
@@ -37792,7 +37797,8 @@
        "ar": "الأبواب",
        "canonical": "Door Trim"
       }
-     ]
+     ],
+     "interior": "assets/img/interiors/bentley-continental-gt-type2-2020-2027.jpg"
     },
     {
      "id": "bentley-continental-gt-type1-interior-protection-kit-2020-2024",
@@ -37894,7 +37900,8 @@
        "ar": "الأبواب",
        "canonical": "Door Trim"
       }
-     ]
+     ],
+     "interior": "assets/img/interiors/bentley-continental-gt-type1-interior-protection-kit-2020-2024.jpg"
     },
     {
      "id": "bentley-bentayga-2021-2024",
@@ -41551,7 +41558,8 @@
        "ar": "الأبواب",
        "canonical": "Door Trim"
       }
-     ]
+     ],
+     "interior": "assets/img/interiors/renault-koleos-2026-2027.jpg"
     },
     {
      "id": "renault-koleos-2020-2024",
@@ -47098,7 +47106,8 @@
        ],
        "piecesFrom": "lane-acura-to-bestune.legends.json"
       }
-     ]
+     ],
+     "interior": "assets/img/interiors/exeed-lx-2024-2027.jpg"
     }
    ]
   },
@@ -48467,7 +48476,8 @@
        ],
        "piecesFrom": "lane-f.legends.json"
       }
-     ]
+     ],
+     "interior": "assets/img/interiors/tesla-model-s-plaid-protection-kit-2021-2023.jpg"
     },
     {
      "id": "tesla-model-s-protection-kit-2016-2021",
@@ -49636,7 +49646,8 @@
        "piecesFrom": "lane-acura-to-bestune.legends.json"
       }
      ],
-     "ownPageOnly": true
+     "ownPageOnly": true,
+     "interior": "assets/img/interiors/cupra-leon-protection-kit-2021-2027.jpg"
     },
     {
      "id": "cupra-formentor-2021-2027",
@@ -50956,7 +50967,8 @@
        ],
        "piecesFrom": "lane-f.legends.json"
       }
-     ]
+     ],
+     "interior": "assets/img/interiors/mitsubishi-outlander-sport-2025-2026.jpg"
     }
    ]
   },
@@ -54863,7 +54875,8 @@
        ],
        "piecesFrom": "legends-index.json"
       }
-     ]
+     ],
+     "interior": "assets/img/interiors/bugatti-chiron-interior-protection-kit-2020-2024.jpg"
     }
    ]
   },
