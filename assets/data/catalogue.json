@@ -31476,7 +31476,7 @@
      ],
      "trims": [],
      "handle": "porsche-macan-protection-kit-2019-2021",
-     "status": "no_diagram",
+     "status": "has_diagram",
      "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/2019-2021_porsche_macan_WMAP.png?v=1721826582",
      "gap": "",
      "kitRows": [
@@ -31554,7 +31554,7 @@
       }
      ],
      "interior": "assets/img/interiors/porsche-macan-protection-kit-2019-2021.jpg",
-     "pageDroppedNote": "Drawing audit: no 2019-2021 Macan plate exists in the tree or on the live site; only porsche-macan-protection-kit-2021-2024.webp is present, and it is the 2021-2024 plate, not this row's. The row's own sheet is on file. Plate needs drawing; page falls back rather than rendering a broken image."
+     "pageDroppedNote": null
     },
     {
      "id": "porsche-panamera-protection-kit-2018-2023",
