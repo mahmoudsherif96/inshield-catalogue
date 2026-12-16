@@ -89,10 +89,6 @@
       "why": "BACKGROUND DOMINATES: a giant cartoon mascot head fills the upper half of the windscreen and a mall shopfront with characters sits behind it, so the eye lands on the shop rather than the dash."
     },
     {
-      "model": "volvo-xc90-2023-2024",
-      "why": "a person is in the frame"
-    },
-    {
       "model": "volkswagen-teramont-interior-protection-kit-2024-2025",
       "why": "a person is in the frame"
     },
@@ -101,19 +97,11 @@
       "why": "a person is in the frame"
     },
     {
-      "model": "mercedes-benz-e-class-2024-2027",
-      "why": "a person is in the frame"
-    },
-    {
       "model": "gac-m8-2024",
       "why": "a person is in the frame"
     },
     {
       "model": "alfa-romeo-giulia-2016-2024",
-      "why": "a person is in the frame"
-    },
-    {
-      "model": "subaru-crosstrek-2025-2027",
       "why": "a person is in the frame"
     },
     {
@@ -149,10 +137,6 @@
       "why": "a person is in the frame"
     },
     {
-      "model": "nissan-qashqai-2022-2026",
-      "why": "a person is in the frame"
-    },
-    {
       "model": "changan-cs35-plus-interior-protection-kit-2019-2021",
       "why": "a person is in the frame"
     },
@@ -185,14 +169,6 @@
       "why": "wrong car: an Escalade IQ cabin, not this row"
     },
     {
-      "model": "porsche-cayenne-2024-2025",
-      "why": "not a cabin: a screen and climate panel only"
-    },
-    {
-      "model": "geely-cityray-interior-protection-kit-2025-2027",
-      "why": "readability: the cabin barely reads or the highlights are clipped, so the page does not show the parts the film covers"
-    },
-    {
       "model": "porsche-macan-2021-2026",
       "why": "readability: the cabin barely reads or the highlights are clipped, so the page does not show the parts the film covers"
     },
@@ -205,5 +181,5 @@
       "why": "legible printed material in the frame: printed dealer floor mats reading THANK YOU"
     }
   ],
-  "count": 38
+  "count": 32
 }

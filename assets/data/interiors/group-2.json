@@ -1,6 +1,6 @@
 {
  "note": "group-2 interiors: sourced by brand group (Cadillac, Volkswagen, Haval, Changan, Kia, Geely, Land Rover, BAIC, Chevrolet, Porsche, Skoda, Zeekr, Citroen, GAC, Peugeot, Toyota, Bentley, Deepal). One photo may serve several catalogue rows of the same generation; shares_cabin_with records which. Sources are Wikimedia Commons plus, where marked evidence=official-importer, the Egyptian importer gallery; every photo was inspected by eye.",
- "count": 106,
+ "count": 110,
  "entries": [
   {
    "model": "bentley-bentayga-2021-2024",
@@ -1286,6 +1286,94 @@
    "date": "2026-12-16",
    "supersedes": true,
    "serve_as": "assets/img/interiors/cadillac-ct5-2022-2024.jpg?v=2"
+  },
+  {
+   "model": "porsche-cayenne-2024-2025",
+   "file": "assets/img/interiors/porsche-cayenne-2024-2025.jpg",
+   "title": "Porsche Cayenne 2025 cabin (Autohome gallery, 2025款 Cayenne 3.0T 劲驰版)",
+   "artist": "Autohome",
+   "license": "editorial, © Autohome, not licensed for redistribution, used at the client's direction",
+   "license_class": "editorial",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-172-72783-10-x/0.html",
+   "source_url": "https://www.autohome.com.cn/cars/imgs-172-72783-10-x/0.html",
+   "evidence": "autohome gallery, 2025 Cayenne 3.0T 劲驰版, LHD driver's view; lane note: background beyond the glass is almost featureless and reads like a studio backdrop, car, cabin and reflections consistent with an overcast outdoor shot but the place cannot be named",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-e-class-2024-2027",
+   "file": "assets/img/interiors/mercedes-benz-e-class-2024-2027.jpg",
+   "title": "Mercedes-Benz E-Class W214 2026 E 260 L 皓雅版 (Autohome gallery)",
+   "artist": "Autohome",
+   "license": "editorial, © Autohome, not licensed for redistribution, used at the client's direction",
+   "license_class": "editorial",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-197-79712-10-x/0.html",
+   "source_url": "https://www.autohome.com.cn/cars/imgs-197-79712-10-x/0.html",
+   "evidence": "autohome gallery, 2026 E 260 L 皓雅版, LHD; lane note: a white SUV nose appears behind the glass at the far left edge, a car behind the glass not behind the dash. The card shows the standard W214 layout with a portrait central screen, not the optional Superscreen the lane named",
+   "years_hit": []
+  },
+  {
+   "model": "volvo-xc90-2023-2024",
+   "file": "assets/img/interiors/volvo-xc90-2023-2024.jpg",
+   "title": "Volvo XC90 2023 interior, Volvo Cars press image published by MotorTrend",
+   "artist": "Volvo Cars",
+   "license": "press image, published by MotorTrend",
+   "license_class": "press",
+   "source_page": "https://www.motortrend.com/reviews/2023-volvo-xc90-b6-awd-first-test-review",
+   "source_url": "https://www.motortrend.com/reviews/2023-volvo-xc90-b6-awd-first-test-review",
+   "evidence": "second-generation XC90 as updated in 2019; cabin unchanged across the row's two years, LHD",
+   "years_hit": []
+  },
+  {
+   "model": "nissan-qashqai-2022-2026",
+   "file": "assets/img/interiors/nissan-qashqai-2022-2026.jpg",
+   "title": "Nissan Qashqai J12 interior, heise Autos test photograph",
+   "artist": "heise Autos",
+   "license": "editorial",
+   "license_class": "editorial",
+   "source_page": "https://www.heise.de/tests/Test-Nissan-Qashqai-Hybrid-Bemueht-um-Umauffaelligkeit-7217554.html",
+   "source_url": "https://www.heise.de/tests/Test-Nissan-Qashqai-Hybrid-Bemueht-um-Umauffaelligkeit-7217554.html",
+   "evidence": "launch-spec J12 cabin, LHD; CAVEAT: covers 2022-2024 only, the 2024 facelift changed the central screen and trim so 2025-2026 of the row are not exactly this cabin",
+   "years_hit": [
+    "2022",
+    "2023",
+    "2024"
+   ]
+  },
+  {
+   "model": "subaru-crosstrek-2025-2027",
+   "file": "assets/img/interiors/subaru-crosstrek-2025-2027.jpg",
+   "title": "2025 Subaru Crosstrek Limited interior, The Autopian review photograph",
+   "artist": "The Autopian",
+   "license": "editorial",
+   "license_class": "editorial",
+   "source_page": "https://www.theautopian.com/2025-subaru-crosstrek-limited-review/",
+   "source_url": "https://www.theautopian.com/2025-subaru-crosstrek-limited-review/",
+   "evidence": "third-generation cabin sold from 2024, Limited trim with the portrait screen, LHD; covers the whole row",
+   "years_hit": []
+  },
+  {
+   "model": "geely-cityray-interior-protection-kit-2025-2027",
+   "file": "assets/img/interiors/geely-cityray-interior-protection-kit-2025-2027.jpg",
+   "title": "Geely Cityray (Chinese-market 缤越 Binyue) 2027, 缤越 2027款 1.5L CVT 超能 (Autohome gallery)",
+   "artist": "Autohome",
+   "license": "editorial, © Autohome, not licensed for redistribution, used at the client's direction",
+   "license_class": "editorial",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-4701-79441-10-x/0.html",
+   "source_url": "https://www.autohome.com.cn/cars/imgs-4701-79441-10-x/0.html",
+   "evidence": "autohome gallery, 缤越 2027款 1.5L CVT 超能, LHD; identification rests on 缤越 being the Cityray, confirmed from the badge and model name but not from a Geely document",
+   "years_hit": []
+  },
+  {
+   "model": "chery-omoda-s5-gt-2023",
+   "file": "assets/img/interiors/chery-omoda-s5-gt-2023.jpg",
+   "title": "Chery Omoda S5 GT 2023, 欧萌达 2023款 1.5T CVT新动版 (Autohome gallery)",
+   "artist": "Autohome",
+   "license": "editorial, © Autohome, not licensed for redistribution, used at the client's direction",
+   "license_class": "editorial",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-6227-63715-10-x/0.html",
+   "source_url": "https://www.autohome.com.cn/cars/imgs-6227-63715-10-x/0.html",
+   "evidence": "autohome gallery, 欧萌达 2023款 1.5T CVT新动版, LHD; CAVEAT: the GT is a trim of the Omoda 5 and shares its cabin, but the frame is a standard Omoda 5 rather than a GT",
+   "years_hit": []
   }
  ]
 }
