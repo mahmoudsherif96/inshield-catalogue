@@ -1571,6 +1571,24 @@
     sync();
   }
 
+  /* أول كروت الصفحة والكارت المميز بيتحملوا فوراً، عشان ما يبقاش فيه
+     كارت فاضي لحظة وهو بيتفرج. الباقي بيفضل lazy. */
+  function eagerFirst() {
+    var cards = document.querySelectorAll('#view-app .model-card, #view-app .sp-card, #view-app .fc, #view-app .cat-tile');
+    var n = 0;
+    for (var i = 0; i < cards.length && n < 8; i++) {
+      var img = cards[i].querySelector('img');
+      if (!img || img.getAttribute('loading') !== 'lazy') continue;
+      img.setAttribute('loading', 'eager');
+      img.setAttribute('fetchpriority', 'high');
+      n++;
+    }
+    var feat = document.querySelectorAll('#view-app .is-feat img, #view-app .fc-img img');
+    [].forEach.call(feat, function (img) { img.setAttribute('loading', 'eager'); });
+  }
+  var _eagerT = null;
+  function scheduleEager() { clearTimeout(_eagerT); _eagerT = setTimeout(eagerFirst, 60); }
+
   function renderHome() {
     var modelCount = modelsFlat.length;
     [].forEach.call(document.querySelectorAll('[data-stat="models"]'), function (el) {
@@ -3609,6 +3627,8 @@
         var c = row.querySelector('.kp-check');
         if (!c || e.target === c) return;
         c.checked = !c.checked;
+        /* الطقم الكامل بيولّع ويطفي الكل. القطعة لوحدها بتغيّر نفسها بس،
+           والطقم الكامل بعدها بيعكس حالة القطع، مش بيفرضها. */
         if (c.getAttribute('data-slot') === 'full-set') {
           var on = c.checked;
           realChecks().forEach(function (x) { x.checked = on; });
@@ -3621,6 +3641,7 @@
           var on = t2.checked;
           realChecks().forEach(function (c) { c.checked = on; });
         }
+        /* قطعة لوحدها: الطقم الكامل بيتبع القطع */
         paintSel();
       });
     }
@@ -4411,6 +4432,13 @@
     }
     return pieceArt(p);
   }
+
+  /* كل صفحة بتترسم في #view-app، فالمراقب بيلحق أول كروت أي صفحة */
+  (function () {
+    var host = document.getElementById('view-app');
+    if (!host || !window.MutationObserver) return;
+    new MutationObserver(scheduleEager).observe(host, { childList: true, subtree: true });
+  })();
 
   var PIECES_ALL = PIECES;
 
