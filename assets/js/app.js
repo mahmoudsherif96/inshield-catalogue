@@ -39,6 +39,14 @@
     'hs.cta': ['اختار عربيتك', 'Choose your car'],
     'hs3.cta': ['اختار عربيتك ومكان التوصيل', 'Choose your car and delivery location'],
     'hs4.cta': ['اختار عربيتك وقولنا المكان', 'Choose your car and tell us the place'],
+    'hs5.h': ['قسم خاص بالسيارات الكهربائية', 'A section for electric cars'],
+    'hs5.cta': ['اختار عربيتك', 'Choose your car'],
+    'ev.h': ['قسم السيارات الكهربائية', 'Electric cars'],
+    'ev.ph': ['دور في العربيات الكهربائية بس…', 'Search electric cars only…'],
+    'ev.count': ['عربية كهربائية', 'electric cars'],
+    'ev.none': ['مفيش عربية كهربائية بالاسم ده', 'No electric car matches that'],
+    'ev.all': ['كل الماركات', 'All makes'],
+    'ev.modelAll': ['كل الموديلات', 'All models'],
     'hero.eyebrow': ['', ''],
     'hero.h1': ['', ''],
     'hero.lede': ['', ''],
@@ -2095,6 +2103,115 @@
     });
   }
 
+  /* ================= قسم السيارات الكهربائية =================
+     القايمة نفسها في assets/data/catalogue.json تحت electric.models، بنفس شكل
+     مفاتيح featured («ماركة/موديل»). الصفحة ما بتستنتجش الكهربا من اسم الموديل،
+     فمفيش عربية ببنزين تقدر تطلع هنا. البحث والفرز شغالين جوّه القايمة دي بس. */
+  function electricRows() {
+    var out = [];
+    ((CAT.electric && CAT.electric.models) || []).forEach(function (key) {
+      var parts = String(key).split('/');
+      var b = brandById[parts[0]];
+      if (!b || !parts[1]) return;
+      var m = b.models.filter(function (x) { return x.id === parts[1]; })[0];
+      if (m) out.push({ b: b, m: m });
+    });
+    /* ترتيب الصفحة زي ترتيب شبكة الماركات: ماركاتنا المعلّمة popular الأول
+       (دي اللي بتدخل الورشة فعلاً)، وبعدها بالاسم العربي. جوه الماركة
+       الترتيب زي ما هو في الكتالوج. */
+    var coll = new Intl.Collator('ar', { sensitivity: 'base', numeric: true });
+    var n = {};
+    out.forEach(function (r) { n[r.b.id] = (n[r.b.id] || 0) + 1; });
+    out.sort(function (x, y) {
+      var px = x.b.popular ? 1 : 0, py = y.b.popular ? 1 : 0;
+      if (px !== py) return py - px;
+      if (n[x.b.id] !== n[y.b.id]) return n[y.b.id] - n[x.b.id];
+      return coll.compare(x.b.ar || x.b.name, y.b.ar || y.b.name);
+    });
+    return out;
+  }
+
+  function renderElectric(q, st) {
+    var host = document.getElementById('view-app');
+    st = st || {};
+    var all = electricRows();
+    host.innerHTML = '<div class="wrap page search-page">' +
+      '<h1 class="sp-h">' + esc(t('ev.h')) + '</h1>' +
+      '<form class="hero-search sp-form" id="evForm" role="search">' +
+        '<input id="evInput" type="search" dir="auto" autocomplete="off" value="' + esc(q || '') + '" placeholder="' + esc(t('ev.ph')) + '" aria-label="' + esc(t('ev.ph')) + '">' +
+        '<button type="submit" class="hs-go" aria-label="' + esc(t('ev.ph')) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12Zm0-2a8 8 0 1 0 4.9 14.3l4.4 4.4 1.4-1.4-4.4-4.4A8 8 0 0 0 10 2Z"/></svg></button>' +
+      '</form>' +
+      '<div class="chooser chooser-inline ev-filters">' +
+        '<div class="sel-row">' +
+          '<label class="sel-f"><span class="sel-lbl">' + bi('الماركة', 'Make') + '</span><select id="evBrand" aria-label="' + esc(bi('الماركة', 'Make')) + '"></select></label>' +
+          '<label class="sel-f"><span class="sel-lbl">' + bi('الموديل', 'Model') + '</span><select id="evModel" aria-label="' + esc(bi('الموديل', 'Model')) + '" disabled></select></label>' +
+        '</div>' +
+      '</div>' +
+      '<div class="sp-bar"><span class="sp-count" id="evCount"></span></div>' +
+      '<div class="sp-grid" id="evGrid"></div>' +
+      '<p class="sp-none" id="evNone" hidden>' + esc(t('ev.none')) + '</p>' +
+      '</div>';
+
+    var inp = document.getElementById('evInput');
+    var sb = document.getElementById('evBrand');
+    var sm = document.getElementById('evModel');
+    var grid = document.getElementById('evGrid');
+    var cnt = document.getElementById('evCount');
+    var none = document.getElementById('evNone');
+    var coll = new Intl.Collator(LANG === 'en' ? 'en' : 'ar', { sensitivity: 'base', numeric: true });
+
+    /* ماركات القسم بس، مرة واحدة لكل ماركة، وبالترتيب العربي */
+    var seen = {}, brands = [];
+    all.forEach(function (r) { if (!seen[r.b.id]) { seen[r.b.id] = 1; brands.push(r.b); } });
+    brands.sort(function (x, y) { return coll.compare(brandName(x), brandName(y)); });
+    sb.innerHTML = '<option value="">' + esc(t('ev.all')) + '</option>' + brands.map(function (b) {
+      return '<option value="' + b.id + '">' + esc(brandName(b)) + '</option>';
+    }).join('');
+    sb.value = st.b || '';
+
+    function fillModels() {
+      if (!sb.value) {
+        sm.innerHTML = '<option value="">' + esc(t('ev.modelAll')) + '</option>';
+        sm.value = '';
+        sm.disabled = true;
+        return;
+      }
+      sm.disabled = false;
+      sm.innerHTML = '<option value="">' + esc(t('ev.modelAll')) + '</option>' +
+        all.filter(function (r) { return r.b.id === sb.value; }).map(function (r) {
+          return '<option value="' + r.m.id + '">' + esc(r.m.name) + '</option>';
+        }).join('');
+      sm.value = st.m || '';
+      if (sm.value !== (st.m || '')) sm.value = '';
+    }
+
+    function paint() {
+      var word = norm((inp.value || '').trim());
+      var hits = all.filter(function (r) {
+        if (sb.value && r.b.id !== sb.value) return false;
+        if (sm.value && r.m.id !== sm.value) return false;
+        if (!word) return true;
+        return textHit(norm([brandName(r.b), r.b.name, r.b.ar, r.m.name, r.m.ar].join(' ')), word);
+      });
+      cnt.innerHTML = '<b>' + hits.length + '</b> ' + esc(t('ev.count'));
+      grid.innerHTML = hits.map(function (r) {
+        return '<a class="sp-card" href="#/kit/' + r.b.id + '/' + r.m.id + '">' +
+          twoLine(r.b, r.m, 'sp-name') +
+          '<span class="sp-years" dir="ltr">' + esc(windowLabel(r.m) || yearsLabel(r.m) || '') + '</span></a>';
+      }).join('');
+      grid.hidden = !hits.length;
+      none.hidden = !!hits.length;
+    }
+
+    sb.addEventListener('change', function () { st.m = ''; fillModels(); paint(); });
+    sm.addEventListener('change', paint);
+    inp.addEventListener('input', paint);
+    var f = document.getElementById('evForm');
+    if (f) f.addEventListener('submit', function (e) { e.preventDefault(); paint(); });
+    fillModels();
+    paint();
+  }
+
   function searchResultsHTML(q) {
     var hits = searchModels(q);
     if (!hits.length) return emptyCustomHTML(t('search.none'), q);
@@ -3593,6 +3710,7 @@
       appEl.hidden = false;
       if (parts[0] === 'brand' && parts[1]) renderBrand(decodeURIComponent(parts[1]));
       else if (parts[0] === 'search') { applyDeliveryParam(urlState.delivery); renderSearch(urlState.q || '', urlState); }
+      else if (parts[0] === 'electric') renderElectric(urlState.q || '', urlState);
       else if (parts[0] === 'models') renderModels(parts[1] ? decodeURIComponent(parts[1]) : '');
       else if (parts[0] === 'year' && parts[1]) renderYear(decodeURIComponent(parts[1]));
       else if (parts[0] === 'material') renderMaterial();

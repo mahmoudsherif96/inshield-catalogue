@@ -3583,3 +3583,13 @@ body.has-host-badge .kp-bar { bottom: calc(72px + env(safe-area-inset-bottom)); 
 .group-list.is-three .group-card { background: #fff; border: 2px solid #95CB73; border-radius: 14px; }
 .group-list.is-three .group-card h3 { color: #1f2f1f; }
 .group-list.is-three .group-card .en { color: #448335; }
+
+/* قسم السيارات الكهربائية: مربع بحث خاص + فرز بالماركة والموديل بس،
+   فالصف بيتقسم نصين على كل عرض بدل أربع خانات فاضية */
+.ev-filters { margin: 0 0 10px; }
+.ev-filters .sel-row { display: grid; gap: 8px; grid-template-columns: 1fr 1fr; align-items: end; }
+.ev-filters .sel-f { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.ev-filters .sel-lbl { font-size: 11px; color: var(--muted); padding-inline-start: 2px; }
+.ev-filters .sel-row select { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line-2);
+  background: #fff; color: var(--text); font: inherit; }
+@media (min-width: 620px) { .ev-filters .sel-row { grid-template-columns: 1fr 1fr; max-width: 560px; } }

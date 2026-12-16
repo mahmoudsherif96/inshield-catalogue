@@ -13,12 +13,12 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/plex-ar-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plex-la-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/styles.css?v=168">
+<link rel="stylesheet" href="assets/css/styles.css?v=169">
 <link rel="stylesheet" href="assets/css/kit-wide.css?v=3">
 
 <script src="assets/js/config.js"></script>
 <script src="assets/js/diagram.js" defer></script>
-<script src="assets/js/app.js?v=180" defer></script>
+<script src="assets/js/app.js?v=181" defer></script>
 </head>
 <body>
 
@@ -89,7 +89,7 @@
 
     <section class="hslider is-two" id="hslider" aria-roledescription="carousel" aria-label="InShield">
       <div class="hs-slides" id="hsSlides">
-        <article class="hs-slide is-on" aria-roledescription="slide" aria-label="1 / 3">
+        <article class="hs-slide is-on" aria-roledescription="slide" aria-label="1 / 4">
           <div class="hs-fill" aria-hidden="true" style="background-image:url('assets/img/hero/car-1.jpg')"></div>
           <img class="hs-img" src="assets/img/hero/car-1.jpg" alt="إن شيلد" width="1080" height="1920" fetchpriority="high" decoding="async">
           <div class="hs-body wrap">
@@ -97,7 +97,7 @@
             <a class="btn btn-primary hs-cta" href="#/search?delivery=none" data-clear-delivery data-i18n="hs.cta">اختار عربيتك</a>
           </div>
         </article>
-        <article class="hs-slide is-service is-ship has-photo" aria-roledescription="slide" aria-label="2 / 3" aria-hidden="true">
+        <article class="hs-slide is-service is-ship has-photo" aria-roledescription="slide" aria-label="2 / 4" aria-hidden="true">
           <picture class="hs-photo">
             <source media="(min-width:760px)" srcset="assets/img/hero/ship-d.jpg">
             <img class="hs-img" src="assets/img/hero/ship-m.jpg" alt="" width="780" height="1688" loading="lazy" decoding="async">
@@ -107,7 +107,7 @@
             <a class="btn btn-primary hs-cta" href="#/search?delivery=ship" data-i18n="hs3.cta">اختار عربيتك ومكان التوصيل</a>
           </div>
         </article>
-        <article class="hs-slide is-service is-home has-photo" aria-roledescription="slide" aria-label="3 / 3" aria-hidden="true">
+        <article class="hs-slide is-service is-home has-photo" aria-roledescription="slide" aria-label="3 / 4" aria-hidden="true">
           <picture class="hs-photo">
             <source media="(min-width:760px)" srcset="assets/img/hero/home-d.jpg">
             <img class="hs-img" src="assets/img/hero/home-m.jpg" alt="" width="780" height="1688" loading="lazy" decoding="async">
@@ -117,11 +117,22 @@
             <a class="btn btn-primary hs-cta" href="#/search?delivery=install" data-i18n="hs4.cta">اختار عربيتك وقولنا المكان</a>
           </div>
         </article>
+        <article class="hs-slide is-ev has-photo" aria-roledescription="slide" aria-label="4 / 4" aria-hidden="true">
+          <picture class="hs-photo">
+            <source media="(min-width:760px)" srcset="assets/img/hero/ev-d.jpg">
+            <img class="hs-img" src="assets/img/hero/ev-m.jpg" alt="" width="780" height="1560" loading="lazy" decoding="async">
+          </picture>
+          <div class="hs-body wrap">
+            <h2 class="hs-h" data-i18n="hs5.h">قسم خاص بالسيارات الكهربائية</h2>
+            <a class="btn btn-primary hs-cta" href="#/electric" data-i18n="hs5.cta">اختار عربيتك</a>
+          </div>
+        </article>
       </div>
       <div class="hs-dots" id="hsDots" role="tablist" aria-label="InShield">
         <button class="hs-dot is-on" type="button" role="tab" aria-selected="true" aria-label="1"></button>
         <button class="hs-dot" type="button" role="tab" aria-selected="false" aria-label="2"></button>
         <button class="hs-dot" type="button" role="tab" aria-selected="false" aria-label="3"></button>
+        <button class="hs-dot" type="button" role="tab" aria-selected="false" aria-label="4"></button>
       </div>
     </section>
 
