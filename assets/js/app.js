@@ -1219,7 +1219,7 @@
            المعتمد هنا. اللي مش موجود بيتعرض بالاسم الإنجليزي المطبوع، مش فاضي. */
         var CANON_LIST = [
           ['Display Screen', '\u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629', ['main screen', 'display screen', 'screen']],
-          ['Dashboard', '\u0627\u0644\u0639\u062f\u0627\u062f\u062a', ['dashboard', 'gauges']],
+          ['Dashboard', '\u0627\u0644\u0639\u062f\u0627\u062f\u0627\u062a', ['dashboard', 'gauges']],
           ['Dashboard Trim', '\u0641\u0631\u0634 \u0627\u0644\u062a\u0627\u0628\u0644\u0648\u0647', ['dashboard trim']],
           ['Center Console', '\u0627\u0644\u0643\u0648\u0646\u0633\u0648\u0644 \u0627\u0644\u0648\u0633\u0637\u064a', ['center console', 'centre console']],
           ['Console Arch', '\u0642\u0648\u0633 \u0627\u0644\u0643\u0648\u0646\u0633\u0648\u0644', ['console arch']],
