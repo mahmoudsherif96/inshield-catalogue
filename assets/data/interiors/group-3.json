@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 22,
+ "count": 32,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -77,6 +77,17 @@
    ]
   },
   {
+   "model": "honda-hr-v-type1-2023-2024",
+   "file": "assets/img/interiors/honda-hr-v-type1-2023-2024.jpg",
+   "title": "HONDA HR-V (THIRD GENERATION, CHINA) INTERIOR.jpg",
+   "artist": "Dinkun Chen",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AHONDA_HR-V_%28THIRD_GENERATION%2C_CHINA%29_INTERIOR.jpg",
+   "evidence": "commons-category-title",
+   "years_hit": []
+  },
+  {
    "model": "hyundai-elantra-cn7-2020-2026",
    "file": "assets/img/interiors/hyundai-elantra-cn7-2020-2026.jpg",
    "title": "2021 Hyundai Elantra 1.6 Premium black interior view in Brunei.jpg",
@@ -90,6 +101,17 @@
    ]
   },
   {
+   "model": "jaguar-f-type-2021-2024",
+   "file": "assets/img/interiors/jaguar-f-type-2021-2024.jpg",
+   "title": "Jaguar F-TYPE SVR Coupé (X152) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AJaguar_F-TYPE_SVR_Coup%C3%A9_%28X152%29_interior.jpg",
+   "evidence": "commons-category-title",
+   "years_hit": []
+  },
+  {
    "model": "lexus-es-2019-2024",
    "file": "assets/img/interiors/lexus-es-2019-2024.jpg",
    "title": "LEXUS ES 300h (XZ10) SECOND FACELIFT INTERIOR.jpg",
@@ -99,6 +121,67 @@
    "source_page": "https://commons.wikimedia.org/wiki/File%3ALEXUS_ES_300h_%28XZ10%29_SECOND_FACELIFT_INTERIOR.jpg",
    "evidence": "commons-category-title",
    "years_hit": []
+  },
+  {
+   "model": "lexus-es-2025",
+   "file": "assets/img/interiors/lexus-es-2025.jpg",
+   "title": "LEXUS ES 300h (XZ10) SECOND FACELIFT INTERIOR.jpg",
+   "artist": "Dinkun Chen",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ALEXUS_ES_300h_%28XZ10%29_SECOND_FACELIFT_INTERIOR.jpg",
+   "evidence": "commons-category-title",
+   "years_hit": [],
+   "shares_cabin_with": [
+    "lexus-es-2019-2024"
+   ],
+   "share_reason": "Same XZ10 ES generation; the photo shows the second-facelift cabin that both rows carry."
+  },
+  {
+   "model": "lexus-is-2021-2024",
+   "file": "assets/img/interiors/lexus-is-2021-2024.jpg",
+   "title": "Lexus IS 350 F Sport GSE31 FL3 interior.jpg",
+   "artist": "Ethan Llamas",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ALexus_IS_350_F_Sport_GSE31_FL3_interior.jpg",
+   "evidence": "commons-category-title",
+   "years_hit": []
+  },
+  {
+   "model": "lexus-lc-2024",
+   "file": "assets/img/interiors/lexus-lc-2024.jpg",
+   "title": "Lexus LC500 Convertible interior.jpg",
+   "artist": "TTTNIS",
+   "license": "CC0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ALexus_LC500_Convertible_interior.jpg",
+   "evidence": "commons-category-title",
+   "years_hit": []
+  },
+  {
+   "model": "lexus-lx-2017-2021",
+   "file": "assets/img/interiors/lexus-lx-2017-2021.jpg",
+   "title": "Lexus LX570 (DBA-URJ201W-GNZGK) interior.JPG",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ALexus_LX570_%28DBA-URJ201W-GNZGK%29_interior.JPG",
+   "evidence": "commons-category-title",
+   "years_hit": []
+  },
+  {
+   "model": "lexus-rx-2020-2022",
+   "file": "assets/img/interiors/lexus-rx-2020-2022.jpg",
+   "title": "Lexus RX 2016 interior (AL20).jpg",
+   "artist": "Kārlis Dambrāns",
+   "license": "CC BY 2.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ALexus_RX_2016_interior_%28AL20%29.jpg",
+   "evidence": "commons-category-title",
+   "years_hit": [
+    2016
+   ]
   },
   {
    "model": "maserati-ghibli-2020-2024",
@@ -223,6 +306,17 @@
    "years_hit": []
   },
   {
+   "model": "tesla-model-s-protection-kit-2016-2021",
+   "file": "assets/img/interiors/tesla-model-s-protection-kit-2016-2021.jpg",
+   "title": "Tesla Model S Interior.jpg",
+   "artist": "Peteratkins",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ATesla_Model_S_Interior.jpg",
+   "evidence": "commons-category-title",
+   "years_hit": []
+  },
+  {
    "model": "volvo-ex30-2025-2027",
    "file": "assets/img/interiors/volvo-ex30-2025-2027.jpg",
    "title": "Volvo EX30 Extended Range Cloud Blue interior view.jpg",
@@ -268,6 +362,31 @@
    "evidence": "commons-category-title",
    "years_hit": [
     2023
+   ]
+  },
+  {
+   "model": "volvo-xc40-2019-2024",
+   "file": "assets/img/interiors/volvo-xc40-2019-2024.jpg",
+   "title": "VOLVO XC40 RECHARGE INTERIOR.jpg",
+   "artist": "Dinkun Chen",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AVOLVO_XC40_RECHARGE_INTERIOR.jpg",
+   "evidence": "commons-category-title",
+   "years_hit": []
+  },
+  {
+   "model": "volvo-xc90-2023-2024",
+   "file": "assets/img/interiors/volvo-xc90-2023-2024.jpg",
+   "title": "2024 Volvo XC90 B6 Inscription AWD MHEV dashboard, 06-21-2024.jpg",
+   "artist": "Ethan Llamas",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A2024_Volvo_XC90_B6_Inscription_AWD_MHEV_dashboard%2C_06-21-2024.jpg",
+   "evidence": "commons-category-title",
+   "years_hit": [
+    2024,
+    2024
    ]
   }
  ]
