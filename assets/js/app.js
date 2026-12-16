@@ -1221,7 +1221,7 @@
           ['Rear Console', '\u0627\u0644\u0643\u0648\u0646\u0633\u0648\u0644 \u0627\u0644\u062e\u0644\u0641\u064a', ['rear console', 'back console']],
           ['Rear Screen', '\u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u062e\u0644\u0641\u064a\u0629', ['rear screen', 'back screen']],
           ['Door Trim', '\u0641\u0631\u0634 \u0627\u0644\u0628\u0627\u0628', ['door trim', 'doors']],
-          ['Steering Wheel Trim', '\u0627\u0644\u0637\u0627\u0631\u0629', ['steering wheel trim', 'steering trim']],
+          ['Steering Wheel Trim', '\u062a\u0631\u064a\u0645 \u0627\u0644\u0637\u0627\u0631\u0629', ['steering wheel trim', 'steering trim']],
           ['Gear Shift Trim', '\u0646\u0642\u0644 \u0627\u0644\u062d\u0631\u0643\u0629', ['gear shift trim', 'shift trim']],
           ['Seats Trim', '\u0627\u0644\u0645\u0642\u0627\u0639\u062f', ['seats trim', 'seat trim', 'seat', 'seating']],
           ['Seats Control', '\u0627\u0644\u062a\u062d\u0643\u0645 \u0641\u064a \u0627\u0644\u0645\u0642\u0627\u0639\u062f', ['seats control', 'seat control']],
