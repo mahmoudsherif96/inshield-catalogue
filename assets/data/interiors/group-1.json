@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 71,
+ "count": 96,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -782,50 +782,120 @@
    "years_hit": []
   },
   {
-   "model": "bmw-4-series-2024-2027",
-   "file": "assets/img/interiors/bmw-4-series-2024-2027.jpg",
-   "title": "The new BMW 4 Series Coupé - Interior (01/2024)",
-   "artist": "BMW Group PressClub",
-   "license": "BMW Group press photo (editorial use)",
-   "license_class": "press",
-   "source_page": "https://www.press.bmwgroup.com/global/photo/detail/P90535791",
-   "evidence": "BMW Group press photo, caption names the model and date; P90535791",
-   "years_hit": [
-    2024
-   ]
+   "model": "byd-seal-ev-2025",
+   "file": "assets/img/interiors/byd-seal-ev-2025.jpg"
   },
   {
-   "model": "bmw-i5-2024-2027",
-   "file": "assets/img/interiors/bmw-i5-2024-2027.jpg",
-   "title": "The new BMW i5 eDrive40 - Interior (05/2023)",
-   "artist": "BMW Group PressClub",
-   "license": "BMW Group press photo (editorial use)",
-   "license_class": "press",
-   "source_page": "https://content.presspage.com/uploads/3228/ad7da024-d3a0-4564-b153-c87258674c7a/P90505125_highRes_the-new-bmw-i5-edriv.jpg",
-   "evidence": "BMW Group PressClub photo captioned \"The new BMW i5 eDrive40 - Interior (05/2023)\"; G60 cabin",
-   "years_hit": []
+   "model": "byd-song-pro-interior-protection-kit-2024",
+   "file": "assets/img/interiors/byd-song-pro-2024.jpg"
   },
   {
-   "model": "bmw-ix2-2024",
-   "file": "assets/img/interiors/bmw-ix2-2024.jpg",
-   "title": "The new BMW iX2 xDrive30, Brooklyn Grey - Interior (02/2024)",
-   "artist": "BMW Group PressClub",
-   "license": "BMW Group press photo (editorial use)",
-   "license_class": "press",
-   "source_page": "https://content.presspage.com/uploads/3228/6089bed7-319f-4a7f-8ae5-6ea9c5b3eb5f/P90540010_highRes_the-new-bmw-ix2-xdri.jpg",
-   "evidence": "BMW Group PressClub photo captioned \"The new BMW iX2 xDrive30, Brooklyn Grey - Interior (02/2024)\"; U10 cabin",
-   "years_hit": []
+   "model": "byd-sealion-05-ev-2025",
+   "file": "assets/img/interiors/byd-sealion-05-ev-2025.jpg"
   },
   {
-   "model": "bmw-i4-2022-2025",
-   "file": "assets/img/interiors/bmw-i4-2022-2025.jpg",
-   "title": "The new BMW i4 M50 xDrive - Interior",
-   "artist": "BMW Group PressClub",
-   "license": "BMW Group press photo (editorial use)",
-   "license_class": "press",
-   "source_page": "https://content.presspage.com/uploads/3243/3ee56d3e-6bd4-491e-ab07-f9084f2b7bf9/P90546657_highRes_the-new-bmw-i4-m50-x.jpg",
-   "evidence": "BMW Group PressClub photo captioned \"The new BMW i4 M50 xDrive - Interior\"; G26 cabin",
-   "years_hit": []
+   "model": "byd-atto-8-2025",
+   "file": "assets/img/interiors/byd-atto-8-2025.jpg"
+  },
+  {
+   "model": "byd-destroyer-05-2022",
+   "file": "assets/img/interiors/byd-destroyer-05-2022.jpg"
+  },
+  {
+   "model": "chery-tiggo-8-2022-2023",
+   "file": "assets/img/interiors/chery-tiggo-8-2022-2023.jpg"
+  },
+  {
+   "model": "chery-tiggo-4-2019-2023",
+   "file": "assets/img/interiors/chery-tiggo-4-2019-2023.jpg"
+  },
+  {
+   "model": "chery-arrizo-6-2022-2027",
+   "file": "assets/img/interiors/chery-arrizo-6-2022-2027.jpg"
+  },
+  {
+   "model": "chery-arrizo-5-gt-2023",
+   "file": "assets/img/interiors/chery-arrizo-5-gt-2023.jpg"
+  },
+  {
+   "model": "byd-ti7-2025-2027",
+   "file": "assets/img/interiors/byd-ti7-2025-2027.jpg"
+  },
+  {
+   "model": "byd-yuan-pro-2026-2027",
+   "file": "assets/img/interiors/byd-yuan-pro-2026-2027.jpg"
+  },
+  {
+   "model": "byd-yangwang-u8-2023",
+   "file": "assets/img/interiors/byd-yangwang-u8-2023.jpg"
+  },
+  {
+   "model": "byd-m9-2025",
+   "file": "assets/img/interiors/byd-m9-2025.jpg"
+  },
+  {
+   "model": "byd-han-l-interior-protection-kit-2025",
+   "file": "assets/img/interiors/byd-han-l-2025.jpg"
+  },
+  {
+   "model": "chery-tiggo-7-2024-2027",
+   "file": "assets/img/interiors/chery-tiggo-7-2024-2027.jpg"
+  },
+  {
+   "model": "chery-omoda-5-ev-2023",
+   "file": "assets/img/interiors/chery-omoda-5-ev-2023.jpg"
+  },
+  {
+   "model": "mg-d7-2023",
+   "file": "assets/img/interiors/mg-d7-2023.jpg"
+  },
+  {
+   "model": "byd-seal-06-gt-ev-2024",
+   "file": "assets/img/interiors/byd-seal-06-gt-ev-2024.jpg"
+  },
+  {
+   "model": "byd-seal-06-dm-i-2024",
+   "file": "assets/img/interiors/byd-seal-06-dm-i-2024.jpg"
+  },
+  {
+   "model": "byd-shark-2025",
+   "file": "assets/img/interiors/byd-shark-2025.jpg"
+  },
+  {
+   "model": "byd-frigate-07-2023",
+   "file": "assets/img/interiors/byd-frigate-07-2023.jpg"
+  },
+  {
+   "model": "byd-leopard-8-interior-protection-kit-2024-2025",
+   "file": "assets/img/interiors/byd-leopard-8-2024-2025.jpg"
+  },
+  {
+   "model": "byd-atto-2-2026-2027",
+   "file": "assets/img/interiors/byd-atto-2-2026-2027.jpg"
+  },
+  {
+   "model": "chery-fulwin-t8-2025",
+   "file": "assets/img/interiors/chery-fulwin-t8-2025.jpg"
+  },
+  {
+   "model": "chery-fulwin-a9l-2025",
+   "file": "assets/img/interiors/chery-fulwin-a9l-2025.jpg"
+  },
+  {
+   "model": "chery-ant-2025",
+   "file": "assets/img/interiors/chery-ant-2025.jpg"
+  },
+  {
+   "model": "mg-mgs5-ev-2025-2027",
+   "file": "assets/img/interiors/mg-mgs5-ev-2025-2027.jpg"
+  },
+  {
+   "model": "byd-tang-l-interior-protection-kit-2025",
+   "file": "assets/img/interiors/byd-tang-l-2025.jpg"
+  },
+  {
+   "model": "chery-tiggo-8-pro-2025-2027",
+   "file": "assets/img/interiors/chery-tiggo-8-pro-2025-2027.jpg"
   }
  ]
 }
