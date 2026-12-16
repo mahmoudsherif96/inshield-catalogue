@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 166,
+ "count": 167,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -1366,6 +1366,17 @@
    "license_class": "press",
    "source_page": "https://www.mercedes-benz.com.eg/content/dam/hq/passengercars/cars/cla/cla-c178-pi/overview/spa/12-2025/images/mercedes-benz-cla-c178-spa-interior-design-2400x2400-12-2025.jpg",
    "evidence": "Mercedes-Benz Egypt model page image set, filename names the interior; C178 screen, vents and centre console with front seats",
+   "years_hit": []
+  },
+  {
+   "model": "bmw-m4-2021-2024",
+   "file": "assets/img/interiors/bmw-m4-2021-2024.jpg",
+   "title": "BMW G82 M4 Competition interior, Kyalami Orange Merino leather",
+   "artist": "Wikimedia Commons contributor",
+   "license": "CC BY-SA 4.0",
+   "license_class": "cc",
+   "source_page": "https://commons.wikimedia.org/wiki/File:BMW_G82_M4_Competition_Extended_Merino_Leather_Kyalami_Orange_Black_(14).jpg",
+   "evidence": "Commons file names the G82 M4 Competition; dashboard, centre console and both front seats, BMW roundel on the wheel",
    "years_hit": []
   }
  ]
