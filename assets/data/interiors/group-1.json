@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 43,
+ "count": 49,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -75,6 +75,17 @@
    "years_hit": [
     2018
    ]
+  },
+  {
+   "model": "audi-q7-2020-2026",
+   "file": "assets/img/interiors/audi-q7-2020-2026.jpg",
+   "title": "2019 Audi Q7 facelift Interior.jpg",
+   "artist": "Vauxford",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A2019_Audi_Q7_facelift_Interior.jpg",
+   "evidence": "Commons file names the model/generation (4M facelift)",
+   "years_hit": []
   },
   {
    "model": "audi-q8-2019-2027",
@@ -225,6 +236,17 @@
    "years_hit": []
   },
   {
+   "model": "byd-seal-05-2025",
+   "file": "assets/img/interiors/byd-seal-05-2025.jpg",
+   "title": "BYD Seal 5 DM-i Dynamic - interior view.jpg",
+   "artist": "Ethan Llamas",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ABYD_Seal_5_DM-i_Dynamic_-_interior_view.jpg",
+   "evidence": "Commons file names the model/generation (Seal 5 DM-i)",
+   "years_hit": []
+  },
+  {
    "model": "byd-seal-u-dm-i-2024-2025",
    "file": "assets/img/interiors/byd-seal-u-dm-i-2024-2025.jpg",
    "title": "BYD Seal U DM-i interior (BYD Egypt model page)",
@@ -233,6 +255,17 @@
    "license_class": "unclear",
    "source_page": "https://www.byd-egypt.com/front-assets/img-models/Seal-u-dmi-interior-04-xl.jpg",
    "evidence": "file named for the model on the official BYD Egypt site; page title states the model",
+   "years_hit": []
+  },
+  {
+   "model": "byd-sealion-06-ev-2025-2027",
+   "file": "assets/img/interiors/byd-sealion-06-ev-2025-2027.jpg",
+   "title": "2025 BYD Sealion 06 EV interior.png",
+   "artist": "iMoD Official",
+   "license": "CC BY 3.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A2025_BYD_Sealion_06_EV_interior.png",
+   "evidence": "Commons file names the model/generation (Sealion 06 EV)",
    "years_hit": []
   },
   {
@@ -247,6 +280,17 @@
    "years_hit": [
     2025
    ]
+  },
+  {
+   "model": "byd-tang-ev-interior-protection-kit-2022-2025",
+   "file": "assets/img/interiors/byd-tang-ev-interior-protection-kit-2022-2025.jpg",
+   "title": "BYD Tang EV - interior view.jpg",
+   "artist": "Ethan Llamas",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ABYD_Tang_EV_-_interior_view.jpg",
+   "evidence": "Commons file names the model/generation (Tang EV)",
+   "years_hit": []
   },
   {
    "model": "chery-arrizo-5-2023-2027",
@@ -389,6 +433,17 @@
    "years_hit": []
   },
   {
+   "model": "mercedes-benz-c-class-w205-2018-2021",
+   "file": "assets/img/interiors/mercedes-benz-c-class-w205-2018-2021.jpg",
+   "title": "Mercedes-Benz C180 AVANTGARDE (W205) interior.JPG",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AMercedes-Benz_C180_AVANTGARDE_%28W205%29_interior.JPG",
+   "evidence": "Commons file names the model/generation (W205)",
+   "years_hit": []
+  },
+  {
    "model": "mercedes-benz-c-class-w206-2022-2026",
    "file": "assets/img/interiors/mercedes-benz-c-class-w206-2022-2026.jpg",
    "title": "Mercedes-AMG C63 S E PERFORMANCE (W206) interior.jpg",
@@ -441,6 +496,17 @@
    "license_class": "licensed",
    "source_page": "https://commons.wikimedia.org/wiki/File%3AMercedes-AMG_GLA_35_4MATIC_%28H247%29_interior.jpg",
    "evidence": "Commons file names generation code H247",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-glb-class-2020-2024",
+   "file": "assets/img/interiors/mercedes-benz-glb-class-2020-2024.jpg",
+   "title": "Mercedes-Benz GLB 200d (X247) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AMercedes-Benz_GLB_200d_%28X247%29_interior.jpg",
+   "evidence": "Commons file names the model/generation (X247)",
    "years_hit": []
   },
   {
