@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 163,
+ "count": 165,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -1958,6 +1958,30 @@
    "license": "CC BY-SA 4.0",
    "license_class": "commons",
    "source_page": "https://commons.wikimedia.org/wiki/File:2020_Volkswagen_Tiguan_Life_facelift_Interior.jpg",
+   "evidence": "commons-file",
+   "years_hit": [],
+   "note": "photograph from Wikimedia Commons"
+  },
+  {
+   "model": "aston-martin-vantage-2019-2023",
+   "file": "assets/img/interiors/aston-martin-vantage-2019-2023.jpg",
+   "title": "2019 Aston Martin V8 Vantage Interior 4.0",
+   "artist": "Vauxford",
+   "license": "CC BY-SA 4.0",
+   "license_class": "commons",
+   "source_page": "https://commons.wikimedia.org/wiki/File:2019_Aston_Martin_V8_Vantage_Interior_4.0.jpg",
+   "evidence": "commons-file",
+   "years_hit": [],
+   "note": "photograph from Wikimedia Commons"
+  },
+  {
+   "model": "cadillac-ct6-2023",
+   "file": "assets/img/interiors/cadillac-ct6-2023.jpg",
+   "title": "CADILLAC CT6 SECOND GENERATION CHINA VERSION INTERIOR (2)",
+   "artist": "Dinkun Chen",
+   "license": "CC BY-SA 4.0",
+   "license_class": "commons",
+   "source_page": "https://commons.wikimedia.org/wiki/File:CADILLAC_CT6_SECOND_GENERATION_CHINA_VERSION_INTERIOR_(2).jpg",
    "evidence": "commons-file",
    "years_hit": [],
    "note": "photograph from Wikimedia Commons"
