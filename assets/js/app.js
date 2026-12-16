@@ -1021,21 +1021,25 @@
     var wrap = document.getElementById('reviews');
     if (rating === null && !url) { if (wrap) wrap.style.display = 'none'; return; }
     if (wrap) wrap.style.display = '';
-    var meta;
+    var label = bi('\u0642\u064a\u0651\u0645\u0646\u0627 \u0639\u0644\u0649 \u062c\u0648\u062c\u0644', 'Review us on Google');
+    var icon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f0a92a" d="' + STAR_PATH + '"/></svg>';
+    var btn = url
+      ? '<a class="btn rv-btn" href="' + esc(url) + '" target="_blank" rel="noopener">' + icon + label + '</a>'
+      : '<span class="btn rv-btn is-off" role="link" aria-disabled="true">' + icon + label + '</span>';
+    var score;
     if (rating === null) {
-      meta = bi('\u0643\u0646 \u0623\u0648\u0644 \u0645\u0646 \u064a\u0642\u064a\u0651\u0645', 'Be the first to review');
+      score = '<span class="rv-stars">' + starsHTML(0) + '</span>' +
+        '<span class="rv-meta">' + bi('\u0643\u0646 \u0623\u0648\u0644 \u0645\u0646 \u064a\u0642\u064a\u0651\u0645', 'Be the first to review') + '</span>';
     } else {
       var rt = rating.toFixed(1).replace(/\.0$/, '');
-      var cnt = count === 1 ? '1 review' : count + ' reviews';
-      meta = bi(num(rt) + ' \u0645\u0646 \u0665 \u00b7 ' + num(count) + ' \u062a\u0642\u064a\u064a\u0645',
-        rt + ' out of 5 \u00b7 ' + cnt);
+      var cntAr = count === 1 ? '\u062a\u0642\u064a\u064a\u0645 \u0648\u0627\u062d\u062f' : num(count) + ' \u062a\u0642\u064a\u064a\u0645';
+      var cntEn = count === 1 ? '1 review' : count + ' reviews';
+      score = '<span class="rv-num" dir="ltr">' + rt + '</span>' +
+        '<span class="rv-of">' + bi('\u0645\u0646 \u0665', 'out of 5') + '</span>' +
+        '<span class="rv-stars">' + starsHTML(rating) + '</span>' +
+        '<span class="rv-meta">' + bi(cntAr + ' \u0639\u0644\u0649 \u062c\u0648\u062c\u0644', cntEn + ' on Google') + '</span>';
     }
-    var label = bi('\u0642\u064a\u0651\u0645\u0646\u0627 \u0639\u0644\u0649 \u062c\u0648\u062c\u0644', 'Review us on Google');
-    var btn = url
-      ? '<a class="btn rv-btn" href="' + esc(url) + '" target="_blank" rel="noopener">' + label + '</a>'
-      : '<span class="btn rv-btn is-off" role="link" aria-disabled="true">' + label + '</span>';
-    el.innerHTML = '<div class="rv-line"><span class="rv-stars">' + starsHTML(rating) + '</span>' +
-      '<span class="rv-meta">' + meta + '</span></div>' + btn;
+    el.innerHTML = '<div class="rv-line">' + score + '</div>' + btn;
   }
 
   /* ================= سابقة الأعمال =================

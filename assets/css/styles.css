@@ -1861,24 +1861,30 @@ html[dir="ltr"] .kp-legend .kp-dot { margin: 0 0 0 5px; }
 .ki-act.is-wa svg { fill: #0b6b31; }
 .ki-act.is-off { opacity: .4; pointer-events: none; }
 
-/* ===== آراء العملاء ===== */
-.reviews { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+/* ===== تقييم جوجل تحت الموقع ===== */
+.foot-review { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
 .foot-row { padding: 5px 0 7px; border-bottom: 1px solid rgba(0, 0, 0, .05); }
 .foot-row:last-child { border-bottom: 0; }
 .fr-lab { display: block; font-size: var(--t1); font-weight: 700; color: var(--muted); }
 .foot-col .fr-val { display: block; padding: 1px 0 0; font-size: var(--t2); font-weight: 700; color: #0f3d2a; overflow-wrap: anywhere; }
 .foot-col .fr-val:hover { color: var(--green-soft); }
 .foot-row .fr-val[data-fb] { font-size: var(--t1); font-weight: 700; word-break: break-all; }
-.rv-h { font-size: var(--t3); font-weight: 700; margin: 0; }
-.rv-body { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
-.rv-line { display: flex; align-items: center; gap: 10px; }
+.rv-body { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.rv-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
 .rv-stars { display: inline-flex; gap: 2px; line-height: 0; }
-.rv-star { width: 20px; height: 20px; display: block; }
-.rv-meta { font-size: var(--t2); font-weight: 700; color: var(--muted); }
+.rv-star { width: 19px; height: 19px; display: block; }
+.rv-num { font-size: var(--t6); font-weight: 700; color: #0f3d2a; line-height: 1; }
+.rv-of { font-size: var(--t2); font-weight: 700; color: var(--muted); }
+.rv-meta { font-size: var(--t2); font-weight: 700; color: #55645d; }
 .rv-meta .bi { flex-direction: row; align-items: baseline; gap: 6px; }
 .rv-meta .bi-en { font-size: var(--t2); opacity: .75; }
-.rv-btn { font-size: var(--t2); padding: 9px 14px; border-radius: 11px; border: 1px solid var(--line-2); background: #fff; }
-.rv-btn.is-off { opacity: .45; pointer-events: none; }
+.rv-btn { margin-inline-start: 6px; font-weight: 700; border-color: transparent; background: linear-gradient(180deg, #3ee878, #22c25a); color: #08220f; box-shadow: 0 10px 24px -16px rgba(11, 122, 55, .55), inset 0 1px 0 rgba(255, 255, 255, .55); }
+.rv-btn:hover { transform: translateY(-1px); box-shadow: 0 14px 28px -16px rgba(11, 122, 55, .65); }
+.rv-btn.is-off { opacity: .45; pointer-events: none; box-shadow: none; }
+@media (max-width: 560px) {
+  .foot-review .rv-body { justify-content: center; }
+  .rv-btn { margin-inline-start: 0; width: 100%; }
+}
 
 /* أرقام الرسم على صفحة الكيت: أكبر، لأنها اللينك بين الرسم والقايمة */
 .dg--big .dg-nums circle { r: 32px; }
@@ -2755,7 +2761,6 @@ html[dir="rtl"] .cc-value { text-align: right; }
 @media (min-width: 1100px) { .contact-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 #contact .sec-head { margin-bottom: clamp(16px, 2.4vw, 26px); }
 #contact .contact-grid { margin-bottom: clamp(18px, 3vw, 34px); }
-#contact .reviews { margin-top: 0; }
 
 /* كارت التواصل: نفس الترتتيب في الأربعة — لابل يتقرا فوق، والقيمة تحته */
 .cc-label { font-size: var(--t2); font-weight: 700; color: #55645d; letter-spacing: 0; }

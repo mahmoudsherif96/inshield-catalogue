@@ -1,6 +1,9 @@
 {
-  "rating": null,
-  "count": null,
-  "url": "",
-  "note": "التقييم والعدد واللينك بيتكتبوا هنا بإيد، ومفيش أي اتصال بجوجل: Places API محتاج حساب فوترة، والعميل معندوش كارت. rating رقم من ٠ لـ٥ أو null، count عدد التقييمات أو null، url لينك صفحة التقييم على جوجل أو نص فاضي. طول ما url فاضي الزرار بيظهر مقفول ومش بيودي على حاجة."
+  "rating": 4.9,
+  "count": 27,
+  "url": "https://search.google.com/local/writereview?placeid=ChIJ6WIcIAA9WBQRFRsritom008",
+  "placeId": "ChIJ6WIcIAA9WBQRFRsritom008",
+  "listing": "Inshield protection",
+  "readAt": "2026-12-16",
+  "note": "التقييم وعدد التقييمات اتقروا من صفحة المكان على جوجل مابس (Inshield protection، مدينة نصر) يوم 2026-12-16: 4.9 من 5 و27 تقييم. الموقع مش بيكلم جوجل خالص، مفيش Places API ولا حساب فوترة. التحديث بإيد: افتح اللينك اللي في url، اقرا التقييم وعدد التقييمات، اكتبهم هنا وغيّر readAt. طول ما url فاضي الزرار بيظهر مقفول ومش بيودي على حاجة."
 }
