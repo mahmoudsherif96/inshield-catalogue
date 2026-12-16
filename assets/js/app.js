@@ -1903,10 +1903,21 @@
     /* الترتيب: الماركة الأول، بعدها الموديل، بعدها السنة. العميل بيدوّر على
        الشركة الأول وبعدين العربية؛ والموديل قبل الماركة كان بيخلي أول حاجة
        تفتح قايمة 690 عربية من كل ماركة. */
+    /* الماركة والموديل والسنة بقوا خانات بيكتب فيها، مش قوايم بيتختار منها بس.
+       الـselect نفسه قاعد في الصفحة زي ما هو (مخفي) ولسه هو اللي شايل القيمة،
+       فأي كود بيقرا value أو بيسمع change بيفضل شغال زي ما هو. */
+    function combo(id, label) {
+      return '<span class="sel-lbl">' + label + '</span>' +
+        '<input class="sel-inp" id="' + p + id + 'Inp" type="text" role="combobox" autocomplete="off"' +
+        ' aria-expanded="false" aria-controls="' + p + id + 'List" aria-autocomplete="list"' +
+        ' aria-label="' + esc(label) + '" data-sel="' + p + id + '">' +
+        '<select id="' + p + id + '" aria-label="' + esc(label) + '" tabindex="-1" aria-hidden="true"></select>' +
+        '<ul class="sel-list" id="' + p + id + 'List" role="listbox" aria-label="' + esc(label) + '" hidden></ul>';
+    }
     return '<div class="sel-row">' +
-      '<label class="sel-f"><span class="sel-lbl">' + bi('الماركة', 'Make') + '</span><select id="' + p + 'Brand" aria-label="' + esc(bi('الماركة', 'Make')) + '"></select></label>' +
-      '<label class="sel-f"><span class="sel-lbl">' + bi('الموديل', 'Model') + '</span><select id="' + p + 'Model" aria-label="' + esc(bi('الموديل', 'Model')) + '"></select></label>' +
-      '<label class="sel-f"><span class="sel-lbl">' + bi('السنة', 'Year') + '</span><select id="' + p + 'Year" aria-label="' + esc(bi('السنة', 'Year')) + '"></select></label>' +
+      '<label class="sel-f">' + combo('Brand', bi('الماركة', 'Make')) + '</label>' +
+      '<label class="sel-f">' + combo('Model', bi('الموديل', 'Model')) + '</label>' +
+      '<label class="sel-f">' + combo('Year', bi('السنة', 'Year')) + '</label>' +
       '<button class="btn btn-primary" id="' + p + 'Go" type="button">' + bi('شوف الكيت', 'See the kit') + '</button>' +
       '</div>';
   }
@@ -2012,8 +2023,113 @@
       if (sy.value !== (sel.y || '')) sy.value = '';
     }
     fillModels(); fillYears();
-    sb.addEventListener('change', function () { sel = {}; fillModels(); fillYears(); });
-    sm.addEventListener('change', function () { fillYears(); });
+    sb.addEventListener('change', function () { sel = {}; fillModels(); fillYears(); syncCombos(); });
+    sm.addEventListener('change', function () { fillYears(); syncCombos(); });
+
+    /* ---------- خانة بتكتب فيها بدل قايمة بتختار منها ---------- */
+    function comboFor(selEl) {
+      var inp = document.getElementById(selEl.id + 'Inp');
+      var list = document.getElementById(selEl.id + 'List');
+      if (!inp || !list) return null;
+      return { sel: selEl, inp: inp, list: list, at: -1 };
+    }
+    var combos = [comboFor(sb), comboFor(sm), comboFor(sy)].filter(Boolean);
+    function labelFor(selEl, v) {
+      for (var i = 0; i < selEl.options.length; i++) if (selEl.options[i].value === v) return selEl.options[i].textContent;
+      return '';
+    }
+    function syncCombos() {
+      combos.forEach(function (c) {
+        if (document.activeElement !== c.inp) c.inp.value = labelFor(c.sel, c.sel.value);
+        c.inp.disabled = !!c.sel.disabled;
+        c.inp.placeholder = c.sel.disabled ? labelFor(c.sel, '') : '';
+        closeList(c);
+      });
+    }
+    function closeList(c) {
+      c.list.hidden = true; c.inp.setAttribute('aria-expanded', 'false');
+      c.inp.removeAttribute('aria-activedescendant'); c.at = -1;
+    }
+    function optsOf(c) {
+      var out = [];
+      for (var i = 0; i < c.sel.options.length; i++) {
+        var o = c.sel.options[i];
+        if (o.value) out.push({ v: o.value, t: o.textContent });
+      }
+      return out;
+    }
+    function openList(c, filter) {
+      var nq = norm(filter || '');
+      var opts = optsOf(c).filter(function (o) { return !nq || norm(o.t).indexOf(nq) >= 0 || norm(o.v).indexOf(nq) >= 0; });
+      if (!opts.length) { c.list.innerHTML = '<li class="sel-none">' + esc(t('search.none')) + '</li>'; }
+      else {
+        c.list.innerHTML = opts.slice(0, 200).map(function (o, i) {
+          return '<li role="option" id="' + c.sel.id + 'Opt' + i + '" data-v="' + esc(o.v) + '"' +
+            (o.v === c.sel.value ? ' aria-selected="true" class="is-on"' : '') + '>' + esc(o.t) + '</li>';
+        }).join('');
+      }
+      c.list.hidden = false; c.inp.setAttribute('aria-expanded', 'true'); c.at = -1;
+    }
+    /* الاختيار بيكتب الحالة في العنوان زي ما الزرار بيعمل، فالصفحة بترسم
+       الشبكة والعدد على طول، واللينك بيفضل قابل للمشاركة زي الأول. */
+    function pushSearchHash() {
+      var q = [];
+      if (sb.value) q.push('b=' + sb.value);
+      if (sm.value) q.push('m=' + sm.value);
+      if (sy.value) q.push('y=' + sy.value);
+      var h = '#/search' + (q.length ? '?' + q.join('&') : '');
+      if (location.hash !== h) location.hash = h;
+    }
+    function pick(c, v) {
+      c.sel.value = v;
+      c.sel.dispatchEvent(new Event('change', { bubbles: true }));
+      c.inp.value = labelFor(c.sel, v);
+      closeList(c);
+      c.inp.blur();
+      if (p === 'r') pushSearchHash();
+    }
+    combos.forEach(function (c) {
+      c.inp.addEventListener('focus', function () { if (!c.sel.disabled) openList(c, ''); });
+      c.inp.addEventListener('input', function () {
+        if (c.sel.disabled) return;
+        /* لو النص اتغيّر عن الاختيار الحالي، الاختيار بيتشال لحد ما يختار تاني */
+        if (norm(c.inp.value) !== norm(labelFor(c.sel, c.sel.value))) {
+          c.sel.value = '';
+          c.sel.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        openList(c, c.inp.value);
+      });
+      c.inp.addEventListener('keydown', function (e) {
+        var items = [].slice.call(c.list.querySelectorAll('[role=option]'));
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          if (c.list.hidden) openList(c, c.inp.value);
+          items = [].slice.call(c.list.querySelectorAll('[role=option]'));
+          if (!items.length) return;
+          e.preventDefault();
+          c.at = e.key === 'ArrowDown' ? Math.min(items.length - 1, c.at + 1) : Math.max(0, c.at - 1);
+          items.forEach(function (el, i) { el.classList.toggle('is-on', i === c.at); });
+          c.inp.setAttribute('aria-activedescendant', items[c.at].id);
+          items[c.at].scrollIntoView({ block: 'nearest' });
+        } else if (e.key === 'Enter') {
+          if (!c.list.hidden) {
+            var pickEl = c.at >= 0 ? items[c.at] : items[0];
+            if (pickEl) { e.preventDefault(); pick(c, pickEl.getAttribute('data-v')); }
+          }
+        } else if (e.key === 'Escape') {
+          closeList(c); c.inp.value = labelFor(c.sel, c.sel.value);
+        }
+      });
+      c.list.addEventListener('mousedown', function (e) {
+        var li = e.target.closest('[role=option]');
+        if (!li) return;
+        e.preventDefault();
+        pick(c, li.getAttribute('data-v'));
+      });
+      c.inp.addEventListener('blur', function () {
+        setTimeout(function () { closeList(c); c.inp.value = labelFor(c.sel, c.sel.value); }, 120);
+      });
+    });
+    syncCombos();
     /* السنة اختيارية: من غيرها الزرار بيروح لنتايج الموديل زي ما هي */
     sg.addEventListener('click', function () {
       if (!sb.value && !sm.value) { sb.focus(); return; }

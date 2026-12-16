@@ -4090,3 +4090,29 @@ h1, h2, h3, h4 { font-weight: 600; }
 .model-card .mc-type, .model-card .mc-body { text-align: center; }
 .model-card .mc-type .nm, .model-card .mc-type .mt-foot, .model-card .mc-type .mt-years,
 .model-card .mc-body .nm, .model-card .mc-body .m-years { justify-content: center; margin-inline: auto; }
+
+/* ============================================================
+   الماركة والموديل والسنة: خانة بتكتب فيها، والقايمة القديمة (select)
+   لسه في الصفحة مخفية وهي اللي شايلة القيمة، فمفيش سلوك قديم اتكسر.
+   ============================================================ */
+.sel-f { position: relative; }
+.sel-row .sel-inp {
+  width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line-2);
+  background: #fff; color: inherit; font: inherit; font-size: 14px; min-height: 42px;
+}
+.sel-row .sel-inp:focus { outline: 2px solid rgba(149, 203, 115, .55); outline-offset: 1px; }
+.sel-row .sel-inp:disabled { opacity: .55; }
+.sel-row select {
+  position: absolute !important; width: 1px !important; height: 1px !important;
+  opacity: 0 !important; pointer-events: none !important; margin: 0 !important; padding: 0 !important;
+  border: 0 !important; inset-inline-start: 0; bottom: 0;
+}
+.sel-list {
+  position: absolute; z-index: 60; inset-inline: 0; top: calc(100% - 2px);
+  max-height: 264px; overflow: auto; margin: 0; padding: 4px; list-style: none;
+  background: #fff; border: 1px solid var(--line-2); border-radius: 12px;
+  box-shadow: 0 12px 26px rgba(10, 40, 20, .14);
+}
+.sel-list li { padding: 9px 10px; border-radius: 8px; cursor: pointer; font-size: 14px; }
+.sel-list li.is-on, .sel-list li:hover { background: rgba(149, 203, 115, .18); }
+.sel-list .sel-none { color: var(--muted); cursor: default; }
