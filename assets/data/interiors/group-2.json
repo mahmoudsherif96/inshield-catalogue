@@ -1,6 +1,6 @@
 {
  "note": "group-2 interiors: sourced by brand group (Cadillac, Volkswagen, Haval, Changan, Kia, Geely, Land Rover, BAIC, Chevrolet, Porsche, Skoda, Zeekr, Citroen, GAC, Peugeot, Toyota, Bentley, Deepal). One photo may serve several catalogue rows of the same generation; shares_cabin_with records which. Sources are Wikimedia Commons plus, where marked evidence=official-importer, the Egyptian importer gallery; every photo was inspected by eye.",
- "count": 78,
+ "count": 83,
  "entries": [
   {
    "model": "baic-beijing-bj60-2022-2027",
@@ -125,6 +125,30 @@
     "cadillac-lyriq-2023-2024"
    ],
    "note": "same Lyriq cabin, second view"
+  },
+  {
+   "model": "cadillac-optiq-2025-2027",
+   "file": "assets/img/interiors/cadillac-optiq-2025-2027.jpg",
+   "title": "Cadillac Optiq Auto Zuerich 2025 DSC 3363.jpg",
+   "artist": "Alexander Migl",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Cadillac_Optiq_Auto_Zuerich_2025_DSC_3363.jpg",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Cadillac_Optiq_Auto_Zuerich_2025_DSC_3363.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "evidence": "commons-category",
+   "years_hit": []
+  },
+  {
+   "model": "cadillac-xt5-2017-2026",
+   "file": "assets/img/interiors/cadillac-xt5-2017-2026.jpg",
+   "title": "SLM 14 - Cadillac XT5.jpg",
+   "artist": "Herranderssvensson",
+   "license": "CC BY-SA 3.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:SLM_14_-_Cadillac_XT5.jpg",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/SLM_14_-_Cadillac_XT5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "evidence": "commons-category",
+   "years_hit": []
   },
   {
    "model": "changan-cs75-plus-2023",
@@ -497,6 +521,18 @@
    "years_hit": []
   },
   {
+   "model": "kia-xceed-2021-2025",
+   "file": "assets/img/interiors/kia-xceed-2021-2025.jpg",
+   "title": "Kia XCeed Leonberg 2019 IMG 0086.jpg",
+   "artist": "Alexander Migl",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Kia_XCeed_Leonberg_2019_IMG_0086.jpg",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Kia_XCeed_Leonberg_2019_IMG_0086.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "evidence": "commons-category",
+   "years_hit": []
+  },
+  {
    "model": "land-rover-range-rover-sport-2013-2016",
    "file": "assets/img/interiors/land-rover-range-rover-sport-2013-2016.jpg",
    "title": "Land Rover RANGE ROVER SPORT HSE (L494) interior.jpg",
@@ -864,6 +900,18 @@
    "note": "both rows are the same 2021-2022 Golf GTI cabin; Type 1 and Type 2 are two kit layouts, not two cars"
   },
   {
+   "model": "volkswagen-multivan-2018-2020",
+   "file": "assets/img/interiors/volkswagen-multivan-2018-2020.jpg",
+   "title": "Multivan Innen.jpg",
+   "artist": "Volker Konopka",
+   "license": "Public domain",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Multivan_Innen.jpg",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Multivan_Innen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "evidence": "commons-category",
+   "years_hit": []
+  },
+  {
    "model": "volkswagen-passat-interior-protection-kit-2020-2024",
    "file": "assets/img/interiors/volkswagen-passat-interior-protection-kit-2020-2024.jpg",
    "title": "Volkswagen Passat 2.0TSI R-Line (ABA-3CCHH) interior.jpg",
@@ -930,6 +978,18 @@
    "years_hit": [
     2018
    ]
+  },
+  {
+   "model": "volkswagen-tayron-interior-protection-kit-2025-2027",
+   "file": "assets/img/interiors/volkswagen-tayron-interior-protection-kit-2025-2027.jpg",
+   "title": "Volkswagen Tayron II Rutesheimer Autoschau 2025 DSC 9189.jpg",
+   "artist": "Alexander Migl",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Volkswagen_Tayron_II_Rutesheimer_Autoschau_2025_DSC_9189.jpg",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Volkswagen_Tayron_II_Rutesheimer_Autoschau_2025_DSC_9189.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "evidence": "commons-category",
+   "years_hit": []
   },
   {
    "model": "volkswagen-teramont-interior-protection-kit-2024-2025",
