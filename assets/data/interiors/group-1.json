@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 64,
+ "count": 67,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -746,6 +746,39 @@
    "license_class": "licensed",
    "source_page": "https://commons.wikimedia.org/wiki/File%3AMercedes-Benz_V220d_AVANTGARDE_long_%28W447%29_interior.JPG",
    "evidence": "Commons file title carries generation code W447 | restored after 167px re-check",
+   "years_hit": []
+  },
+  {
+   "model": "bmw-z4-2020-2025",
+   "file": "assets/img/interiors/bmw-z4-2020-2025.jpg",
+   "title": "2019 BMW Z4 M40i Interior.jpg",
+   "artist": "Vauxford",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A2019_BMW_Z4_M40i_Interior.jpg",
+   "evidence": "G29 Z4 cabin; row covers 2020-2025",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-cle-class-2024-2027",
+   "file": "assets/img/interiors/mercedes-benz-cle-class-2024-2027.jpg",
+   "title": "Mercedes-AMG CLE 53 4MATIC+ Coupé (C236) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AMercedes-AMG_CLE_53_4MATIC%2B_Coup%C3%A9_%28C236%29_interior.jpg",
+   "evidence": "C236 generation code in the file title",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-s-class-580-2023-2026",
+   "file": "assets/img/interiors/mercedes-benz-s-class-580-2023-2026.jpg",
+   "title": "Mercedes-AMG S 63 E PERFORMANCE (W223) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AMercedes-AMG_S_63_E_PERFORMANCE_%28W223%29_interior.jpg",
+   "evidence": "W223 generation code in the file title",
    "years_hit": []
   }
  ]
