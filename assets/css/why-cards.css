@@ -1,0 +1,31 @@
+/* ============================================================
+   #why — four cards across from 1000px, the tail of the second row
+   filled by the last card, every row ending on the same line.
+
+   The last card spans the two remaining cells and lays its plate
+   beside its caption instead of above it. The plate is the same 3:2
+   artwork as the other six, at the same size, so the treatment is
+   unchanged; the caption sits next to it instead of under it and the
+   row has no empty cell.
+
+   Below 1000px the card is under 200px wide and the lockup is a
+   smudge, so the compact artwork (no lockup) is served instead.
+   ============================================================ */
+@media (min-width: 1000px) {
+  #why .feat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #why .feat-grid > .feat:last-child {
+    grid-column: span 2;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  #why .feat-grid > .feat:last-child .feat-ico.is-art {
+    flex: 0 0 auto;
+    width: 45%;
+    margin-bottom: 0;
+  }
+  #why .feat-grid > .feat:last-child h3 { flex: 1 1 auto; }
+}
+#why .feat { min-height: 236px; }
+#why .feat .feat-ico.is-art > picture { display: block; }
+#why .feat .feat-ico.is-art img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
