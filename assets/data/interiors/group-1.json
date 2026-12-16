@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 171,
+ "count": 172,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -1421,6 +1421,17 @@
    "license_class": "cc",
    "source_page": "https://commons.wikimedia.org/wiki/File:BMW_G90_M5_First_Edition_Kyalami_Orange_Black_(1).jpg",
    "evidence": "Commons file names the G90 M5; cropped below the windscreen line to drop showroom bystanders, leaving dashboard, console and both front seats, BMW roundel on the wheel",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-gt-class-2024-2025",
+   "file": "assets/img/interiors/mercedes-benz-gt-class-2024-2025.jpg",
+   "title": "Mercedes-AMG GT 63 4MATIC+ Coupe (C192) interior",
+   "artist": "Wikimedia Commons contributor",
+   "license": "CC BY-SA 4.0",
+   "license_class": "cc",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Mercedes-AMG_GT_63_4MATIC%2B_Coup%C3%A9_(C192)_interior.jpg",
+   "evidence": "Commons file names the C192 GT 63; left edge with the photographer credit cropped off, dashboard, console and front seats, Mercedes star on the wheel",
    "years_hit": []
   }
  ]
