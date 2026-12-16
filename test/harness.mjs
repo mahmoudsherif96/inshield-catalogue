@@ -2,6 +2,25 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 
+/* GitHub API stub: the publish path commits through the Git data API. */
+const ghCalls = { blobs: 0, commit: null };
+const realFetch = globalThis.fetch;
+globalThis.fetch = async (input, init) => {
+  const url = typeof input === 'string' ? input : input.url;
+  if (url.startsWith('https://api.github.com')) {
+    const u = new URL(url);
+    const body = init && init.body ? JSON.parse(init.body) : null;
+    if (u.pathname.endsWith('/git/ref/heads/main')) return new Response(JSON.stringify({ object: { sha: 'headsha' } }));
+    if (u.pathname.includes('/git/commits/headsha')) return new Response(JSON.stringify({ sha: 'headsha', tree: { sha: 'basetree' } }));
+    if (u.pathname.endsWith('/git/blobs')) { ghCalls.blobs++; return new Response(JSON.stringify({ sha: 'blob' + ghCalls.blobs })); }
+    if (u.pathname.endsWith('/git/trees')) return new Response(JSON.stringify({ sha: 'newtree' }));
+    if (u.pathname.endsWith('/git/commits')) { ghCalls.commit = body; return new Response(JSON.stringify({ sha: 'newcommit' })); }
+    if (u.pathname.endsWith('/git/refs/heads/main')) return new Response(JSON.stringify({ ok: true }));
+    if (u.pathname.includes('/contents/')) return new Response('Not Found', { status: 404 });
+  }
+  return realFetch(input, init);
+};
+
 const ROOT = path.resolve('.');
 const dist = path.join(ROOT, 'dist');
 
@@ -44,7 +63,7 @@ const ASSETS = {
   }
 };
 
-const env = { ASSETS, CATALOGUE_KV: makeKV(), ADMIN_USER: 'admin', ADMIN_PASS_HASH: process.env.HASH, SESSION_SECRET: process.env.SESS };
+const env = { ASSETS, CATALOGUE_KV: makeKV(), ADMIN_USER: 'admin', ADMIN_PASS_HASH: process.env.HASH, SESSION_SECRET: process.env.SESS, GITHUB_TOKEN: 'fake', GITHUB_REPO: 'o/r' };
 const worker = (await import(path.join(ROOT, 'worker/index.js'))).default;
 
 function req(pathname, opts = {}) {
@@ -61,7 +80,7 @@ function j(headers) { return Object.assign({ 'content-type': 'application/json',
 function withCookie(headers) { return Object.assign({ cookie }, headers || {}); }
 
 const out = [];
-function log(k, v) { out.push(k + ': ' + v); }
+function log(k, v) { console.log(k + ': ' + v); }
 
 // 1. admin page without session -> login form
 let r = await call('/admin');
@@ -107,7 +126,7 @@ r = await call('/api/admin/models', {
   body: JSON.stringify({ brandId: 'bmw', brandName: 'BMW', brandAr: 'بي إم دبليو', name: 'Test Model', ar: 'طقم تجربة BMW Test', yearFrom: 2026, yearTo: 2027, file: up.file })
 });
 let add = await r.json();
-log('add model', r.status + ' handle=' + add.handle);
+log('add model', r.status + ' handle=' + (add.row && add.row.handle));
 
 // 10. catalogue before publish -> no test model
 r = await call('/assets/data/catalogue.json');
