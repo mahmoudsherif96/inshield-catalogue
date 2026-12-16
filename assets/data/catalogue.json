@@ -1,6 +1,6 @@
 {
- "version": 6,
- "updated": "2026-12-16",
+ "version": 5,
+ "updated": "2026-12-15",
  "source": {
   "file": "inshield-site-export-2026-12-15-678075ff.json",
   "generated_from": "inshield-eg-catalogue-2026-12-15.csv (Sphinx365 Egypt)",
@@ -12372,7 +12372,7 @@
         {
          "n": "2",
          "en": "Dashboard",
-         "ar": "العدادات"
+         "ar": "العدادت"
         },
         {
          "n": "3",
@@ -12777,13 +12777,13 @@
         },
         {
          "n": "5",
-         "en": "Streeting Wheel Trim",
-         "ar": ""
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
         },
         {
          "n": "6-9",
          "en": "Door Trim",
-         "ar": ""
+         "ar": "الأبواب"
         }
        ],
        "piecesFrom": "legends-index.json"
@@ -13177,7 +13177,7 @@
         {
          "n": "2",
          "en": "Dashboard",
-         "ar": "العدادات"
+         "ar": "العدادت"
         },
         {
          "n": "3",
@@ -13327,13 +13327,13 @@
         },
         {
          "n": "3-4",
-         "en": "Centre Console",
+         "en": "Center Console",
          "ar": "الكونسول الوسطي"
         },
         {
          "n": "5-9",
-         "en": "Dash Trim",
-         "ar": "التابلوة"
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
         },
         {
          "n": "10",
@@ -13342,17 +13342,17 @@
         },
         {
          "n": "11",
-         "en": "Reading Led",
+         "en": "Reading LED",
          "ar": "اضاءة الصالون"
         },
         {
          "n": "12-19",
          "en": "Door Trim",
-         "ar": "الابواب"
+         "ar": "الأبواب"
         },
         {
          "n": "20",
-         "en": "Rear Ac",
+         "en": "Rear AC",
          "ar": "المكيف الخلفي"
         }
        ],
@@ -27695,7 +27695,7 @@
         {
          "n": "3-4",
          "en": "Dashboard Trim",
-         "ar": ""
+         "ar": "التابلوه"
         },
         {
          "n": "5",
@@ -32760,6 +32760,16 @@
          "n": "1",
          "en": "Display Screen",
          "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2-3",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "4-7",
+         "en": "Door Trim",
+         "ar": "الأبواب"
         }
        ],
        "piecesFrom": "legends-index.json"
@@ -46672,12 +46682,12 @@
         {
          "n": "2",
          "en": "AC Control",
-         "ar": ""
+         "ar": "كنترول المكيف"
         },
         {
          "n": "3",
          "en": "Reading Light",
-         "ar": ""
+         "ar": "نور الصالون"
         },
         {
          "n": "4",
@@ -47699,43 +47709,43 @@
         },
         {
          "n": "2",
-         "en": "Dashboard",
-         "ar": "التابلوه"
+         "en": "Dashboard Screen",
+         "ar": "العدادات"
         },
         {
          "n": "3",
          "en": "AC Control",
-         "ar": ""
+         "ar": "كنترول المكيف"
         },
         {
          "n": "4-5",
-         "en": "Centre console",
-         "ar": "الكونسول"
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
         },
         {
          "n": "6-8",
-         "en": "Dash Trim",
-         "ar": ""
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
         },
         {
          "n": "9-10",
          "en": "Rear Screen",
-         "ar": ""
+         "ar": "الشاشة الخلفية"
         },
         {
          "n": "11",
          "en": "Rear Console",
-         "ar": "الكونسول"
+         "ar": "الكونسول الخلفي"
         },
         {
          "n": "12",
          "en": "Steering Wheel Trim",
-         "ar": "عجلة القيادة"
+         "ar": "الطارة"
         },
         {
          "n": "13",
-         "en": "Reading LED",
-         "ar": ""
+         "en": "LED Reading",
+         "ar": "اضاءة الصالون"
         },
         {
          "n": "14-17",
@@ -47819,7 +47829,7 @@
         {
          "n": "17",
          "en": "Reading LED",
-         "ar": "إضاءة الصالون"
+         "ar": "اضاءة الصالون"
         },
         {
          "n": "18-21",
@@ -49528,37 +49538,17 @@
         {
          "n": "1",
          "en": "Display Screen",
-         "ar": ""
+         "ar": "الشاشة الرئيسية"
         },
         {
          "n": "2",
-         "en": "Centre console",
-         "ar": ""
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
         },
         {
          "n": "3-6",
          "en": "Door Trim",
-         "ar": ""
-        },
-        {
-         "n": "1",
-         "en": "Display Screen",
-         "ar": ""
-        },
-        {
-         "n": "2",
-         "en": "Dashboard",
-         "ar": ""
-        },
-        {
-         "n": "3",
-         "en": "Centre console",
-         "ar": ""
-        },
-        {
-         "n": "4-7",
-         "en": "Door Trim",
-         "ar": ""
+         "ar": "الأبواب"
         }
        ],
        "piecesFrom": "legends-index.json"
@@ -50138,27 +50128,27 @@
         {
          "n": "2",
          "en": "Dashboard",
-         "ar": "التابلوه"
+         "ar": "العدادات"
         },
         {
          "n": "3-5",
-         "en": "Centre console",
-         "ar": "الكونسول"
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
         },
         {
          "n": "6-9",
-         "en": "Dash board Trim",
-         "ar": ""
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
         },
         {
          "n": "10",
          "en": "Rear AC",
-         "ar": ""
+         "ar": "المكيف الخلفي"
         },
         {
          "n": "11",
          "en": "LED Reading",
-         "ar": ""
+         "ar": "اضاءة الصالون"
         },
         {
          "n": "12-15",
