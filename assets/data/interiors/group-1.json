@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 141,
+ "count": 149,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -1190,6 +1190,38 @@
   {
    "model": "mg-yep-2023",
    "file": "assets/img/interiors/mg-yep-2023.jpg"
+  },
+  {
+   "model": "byd-e9-2023",
+   "file": "assets/img/interiors/byd-e9-2023.jpg"
+  },
+  {
+   "model": "byd-qin-l-ev-2025",
+   "file": "assets/img/interiors/byd-qin-l-ev-2025.jpg"
+  },
+  {
+   "model": "byd-seal-2024-2025",
+   "file": "assets/img/interiors/byd-seal-2024-2025.jpg"
+  },
+  {
+   "model": "chery-tiggo-5x-2020",
+   "file": "assets/img/interiors/chery-tiggo-5x-2020.jpg"
+  },
+  {
+   "model": "chery-tiggo-8-pro-max-2022-2024",
+   "file": "assets/img/interiors/chery-tiggo-8-pro-max-2022-2024.jpg"
+  },
+  {
+   "model": "mg-5-mg5-2020-2027",
+   "file": "assets/img/interiors/mg-5-mg5-2020-2027.jpg"
+  },
+  {
+   "model": "mg-cloud-2023-2027",
+   "file": "assets/img/interiors/mg-cloud-2023-2027.jpg"
+  },
+  {
+   "model": "mg-mulan-2023",
+   "file": "assets/img/interiors/mg-mulan-2023.jpg"
   }
  ]
 }
