@@ -38,7 +38,7 @@
    "evidence": "commons-category",
    "years_hit": [],
    "shares_cabin_with": [
-    "baic-bj30-2024"
+    "baic-beijing-bj30-2024"
    ],
    "note": "same BJ30 cabin, duplicate catalogue row"
   },
@@ -415,10 +415,7 @@
    "years_hit": [
     2024
    ],
-   "shares_cabin_with": [
-    "haval-h6-interior-protection-kit-2021"
-   ],
-   "note": "same 3rd-generation H6 cabin"
+   "note": "3rd-generation H6 cabin (2021-on)"
   },
   {
    "model": "haval-h6-interior-protection-kit-2021",
@@ -918,10 +915,7 @@
    "source_url": "https://upload.wikimedia.org/wikipedia/commons/4/48/2021_Toyota_Corolla_Altis_1.8_red_interior_view_in_Brunei.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
    "evidence": "commons-category",
    "years_hit": [],
-   "shares_cabin_with": [
-    "toyota-corolla-2020-2022"
-   ],
-   "note": "same E210 Corolla sedan cabin"
+   "note": "E210 Corolla sedan cabin, 2023-2027 row"
   },
   {
    "model": "toyota-hilux-2020-2022",
