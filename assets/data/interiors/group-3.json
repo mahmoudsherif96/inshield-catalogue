@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 245,
+ "count": 243,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -1255,30 +1255,6 @@
    "note": "photograph from Wikimedia Commons"
   },
   {
-   "model": "porsche-panamera-protection-kit-2018-2023",
-   "file": "assets/img/interiors/porsche-panamera-protection-kit-2018-2023.jpg",
-   "title": "Porsche Panamera, GIMS 2019, Le Grand-Saconnex (GIMS0988)",
-   "artist": "Matti Blume",
-   "license": "CC BY-SA 4.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Porsche_Panamera,_GIMS_2019,_Le_Grand-Saconnex_(GIMS0988).jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
-   "model": "porsche-cayenne-2019-2023",
-   "file": "assets/img/interiors/porsche-cayenne-2019-2023.jpg",
-   "title": "2007 Porsche Cayenne interior",
-   "artist": "Adrià garcía",
-   "license": "CC BY-SA 2.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:2007_Porsche_Cayenne_interior.jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
    "model": "toyota-hilux-2020-2022",
    "file": "assets/img/interiors/toyota-hilux-2020-2022.jpg",
    "title": "2023 Toyota Hilux Champ 2.4 Diesel SWB Attractive Package (Cockpit)",
@@ -1298,18 +1274,6 @@
    "license": "CC BY-SA 4.0",
    "license_class": "commons",
    "source_page": "https://commons.wikimedia.org/wiki/File:2018_Toyota_Camry_Interior.jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
-   "model": "hyundai-tucson-2020-2024",
-   "file": "assets/img/interiors/hyundai-tucson-2020-2024.jpg",
-   "title": "Hyundai Tucson NX4 1.6 GLS HEV - interior view",
-   "artist": "Ethan Llamas",
-   "license": "CC BY-SA 4.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Hyundai_Tucson_NX4_1.6_GLS_HEV_-_interior_view.jpg",
    "evidence": "commons-file",
    "years_hit": [],
    "note": "photograph from Wikimedia Commons"
@@ -2964,6 +2928,21 @@
     2025
    ],
    "note": "J7 cabin down the centre line, 13.2-inch portrait touchscreen, flat-bottom wheel with JAECOO lettering, chunky gear selector, textured door cards; glass shows a hedge and grass verge, lettering only on the factory settings screen and the wheel badge."
+  },
+  {
+   "model": "icar-v23-2025",
+   "file": "assets/img/interiors/icar-v23-2025.jpg",
+   "title": "2025 iCAR V23 interior - dashboard, wheel and centre console",
+   "artist": "Kompas Otomotif",
+   "license": "editorial gallery photo",
+   "license_class": "editorial",
+   "source_page": "https://otomotif.kompas.com/read/2026/03/02/134100715/bedah-interior-icar-v23-serba-fungsional",
+   "source_url": "https://asset.kompas.com/data/photo/2026/03/02/69a4885208b0d.jpeg",
+   "evidence": "editorial-gallery",
+   "years_hit": [
+    2026
+   ],
+   "note": "V23 cabin down the centre line, round-cornered dash with the BORN TO PLAY trim badge, portrait touchscreen showing the surround camera, three rotary dials, wheel with the iCAR badge, two-tone seats; cropped from the 4032x3024 original to drop the top of the windscreen and a no-entry sign outside; background is an empty paved car park; factory marks in frame are the BORN TO PLAY badge, the screen UI and a small glass-compliance label with a QR mark at the lower right of the windscreen."
   }
  ]
 }
