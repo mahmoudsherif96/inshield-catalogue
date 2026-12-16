@@ -1,6 +1,6 @@
 {
  "note": "group-2 interiors: sourced by brand group (Cadillac, Volkswagen, Haval, Changan, Kia, Geely, Land Rover, BAIC, Chevrolet, Porsche, Skoda, Zeekr, Citroen, GAC, Peugeot, Toyota, Bentley, Deepal). One photo may serve several catalogue rows of the same generation; shares_cabin_with records which. Sources are Wikimedia Commons plus, where marked evidence=official-importer, the Egyptian importer gallery; every photo was inspected by eye.",
- "count": 109,
+ "count": 107,
  "entries": [
   {
    "model": "baic-bj30-2024-2027",
@@ -735,19 +735,6 @@
    "note": "KA4 Carnival front row and dash"
   },
   {
-   "model": "haval-h6-2022-2025",
-   "file": "assets/img/interiors/haval-h6-2022-2025.jpg",
-   "title": "2024 Haval H6 HEV Interior in TSM Bandung.jpg",
-   "artist": "MoCars",
-   "license": "CC0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:2024_Haval_H6_HEV_Interior_in_TSM_Bandung.jpg",
-   "source_url": "https://commons.wikimedia.org/wiki/Special:FilePath/2024%20Haval%20H6%20HEV%20Interior%20in%20TSM%20Bandung.jpg",
-   "evidence": "commons-search",
-   "years_hit": [],
-   "note": "Haval H6 third-generation cabin, cropped to drop the showroom behind the glass"
-  },
-  {
    "model": "haval-h6-interior-protection-kit-2021",
    "file": "assets/img/interiors/haval-h6-interior-protection-kit-2021.jpg",
    "title": "Haval H6 2021 interior",
@@ -1009,18 +996,6 @@
   {
    "model": "peugeot-5008-interior-protection-kit-2024",
    "file": "assets/img/interiors/peugeot-5008-interior-protection-kit-2024.jpg",
-   "title": "peugeot-5008-dashboard-view-200748.jpg",
-   "artist": "Sibra (Saudi dealer)",
-   "license": "dealer marketing image, used with the client's decision to put every photo on our own background",
-   "license_class": "official",
-   "source_page": "https://www.sibra.com/sa/en/new-cars/peugeot/5008/images",
-   "evidence": "official-importer",
-   "years_hit": [],
-   "note": "Sibra dealer gallery cabin shot, model named on the page"
-  },
-  {
-   "model": "peugeot-5008-interior-protection-kit-2025-2027",
-   "file": "assets/img/interiors/peugeot-5008-interior-protection-kit-2025-2027.jpg",
    "title": "peugeot-5008-dashboard-view-200748.jpg",
    "artist": "Sibra (Saudi dealer)",
    "license": "dealer marketing image, used with the client's decision to put every photo on our own background",

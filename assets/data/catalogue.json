@@ -6964,7 +6964,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/interiors/byd-e2-2023.jpg"
+     "interior": null
     },
     {
      "id": "byd-dolphin-surf-2025-2027",
@@ -24565,7 +24565,7 @@
      ],
      "pageAlias": "haval-h6-interior-protection-kit-2023",
      "pageAliasNote": "year ranges overlap; recorded so the page is not lost, pending the sheet title-band review",
-     "interior": "assets/img/interiors/haval-h6-2022-2025.jpg"
+     "interior": null
     }
    ]
   },
@@ -35746,7 +35746,7 @@
        "canonical": "LED Reading"
       }
      ],
-     "interior": "assets/img/interiors/peugeot-5008-interior-protection-kit-2025-2027.jpg"
+     "interior": null
     },
     {
      "id": "peugeot-3008-interior-protection-kit-2025-2027",
@@ -40744,7 +40744,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/aston-martin-dbs-2018-2023.jpg"
+     "interior": null
     },
     {
      "id": "aston-martin-db11-2018-2023",

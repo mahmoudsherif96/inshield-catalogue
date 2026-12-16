@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 270,
+ "count": 268,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -919,18 +919,6 @@
    "note": "photograph from Wikimedia Commons"
   },
   {
-   "model": "aston-martin-dbs-2018-2023",
-   "file": "assets/img/interiors/aston-martin-dbs-2018-2023.jpg",
-   "title": "Aston Martin DBS Superleggera, Paris Motor Show 2018, IMG 0294",
-   "artist": "Alexander Migl",
-   "license": "CC BY-SA 4.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Aston_Martin_DBS_Superleggera,_Paris_Motor_Show_2018,_IMG_0294.jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
    "model": "aston-martin-dbx-interior-protection-kit-2022-2024",
    "file": "assets/img/interiors/aston-martin-dbx-interior-protection-kit-2022-2024.jpg",
    "title": "Aston Martin DBX 707 (2023) (52956724429)",
@@ -1334,18 +1322,6 @@
    "license": "CC BY-SA 4.0",
    "license_class": "commons",
    "source_page": "https://commons.wikimedia.org/wiki/File:2021_Peugeot_3008_facelift_Interior.jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
-   "model": "peugeot-5008-interior-protection-kit-2025-2027",
-   "file": "assets/img/interiors/peugeot-5008-interior-protection-kit-2025-2027.jpg",
-   "title": "Osaka Motor Show 2017 (48) - Peugeot 5008 GT BlueHDi (LDA-P87AH01)",
-   "artist": "Tokumeigakarinoaoshima",
-   "license": "CC BY-SA 4.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Osaka_Motor_Show_2017_(48)_-_Peugeot_5008_GT_BlueHDi_(LDA-P87AH01).jpg",
    "evidence": "commons-file",
    "years_hit": [],
    "note": "photograph from Wikimedia Commons"

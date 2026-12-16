@@ -1,6 +1,6 @@
 {
  "note": "Cabins for six rows handed over by a lane without push access (their commit b79d2e4), re-applied on current main | plus two replacement cabins for rows whose served frames failed the right-car audit (wheel close-up on the Polo, dealer tag and visor labels on the Escalade).",
- "count": 7,
+ "count": 6,
  "entries": [
   {
    "model": "infiniti-qx80-2018",
@@ -19,15 +19,6 @@
    "license": "press gallery, credited",
    "license_class": "press-gallery",
    "source_page": "https://www.autohome.com.cn/cars/imgs-7578-x-10-x/0.html"
-  },
-  {
-   "model": "byd-e2-2023",
-   "file": "assets/img/interiors/byd-e2-2023.jpg",
-   "title": "比亚迪e2 interior, Autohome series gallery",
-   "artist": "Autohome (汽车之家)",
-   "license": "press gallery, credited",
-   "license_class": "press-gallery",
-   "source_page": "https://www.autohome.com.cn/cars/imgs-5238-x-10-x/0.html"
   },
   {
    "model": "forthing-s7-2025-2027",
