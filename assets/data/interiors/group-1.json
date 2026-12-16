@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 69,
+ "count": 67,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -656,17 +656,6 @@
    "years_hit": []
   },
   {
-   "model": "mercedes-benz-v-class-2024-2025",
-   "file": "assets/img/interiors/mercedes-benz-v-class-2024-2025.jpg",
-   "title": "Mercedes-Benz V220d AVANTGARDE long (W447) interior.JPG",
-   "artist": "Tokumeigakarinoaoshima",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File%3AMercedes-Benz_V220d_AVANTGARDE_long_%28W447%29_interior.JPG",
-   "evidence": "Commons file title carries generation code W447",
-   "years_hit": []
-  },
-  {
    "model": "mercedes-benz-cla-class-2020-2023",
    "file": "assets/img/interiors/mercedes-benz-cla-class-2020-2023.jpg",
    "title": "Mercedes-Benz CLA250 4MATIC Coupé (C118) interior.jpg",
@@ -752,17 +741,6 @@
    "license_class": "licensed",
    "source_page": "https://commons.wikimedia.org/wiki/File%3ABMW_G70%27s_front_Interior.jpg",
    "evidence": "Commons file names the generation code (G70) | shared cabin: i7 is the electric G70 7 Series; identical cabin generation",
-   "years_hit": []
-  },
-  {
-   "model": "bmw-ix1-2023-2027",
-   "file": "assets/img/interiors/bmw-x1-2023-2027.jpg",
-   "title": "BMW X1 U11 Interior1.jpg",
-   "artist": "Pixelatedfacealex",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File%3ABMW_X1_U11_Interior1.jpg",
-   "evidence": "Commons file names the generation code (U11) | shared cabin: iX1 is the electric U11 X1; identical cabin generation",
    "years_hit": []
   },
   {
