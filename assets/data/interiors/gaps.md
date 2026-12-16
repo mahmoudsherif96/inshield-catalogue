@@ -492,3 +492,13 @@ Gaps after the merge: 97. Mine (lane2-interiors): 32. byd-chery-mg lane: 9. Unas
 | iCar | unassigned | icar-03t-2024 | 03T | 2024-2024 |
 | iCar | unassigned | icar-v23-2025 | V23 | 2025-2025 |
 | iCar | unassigned | icar-v27-2026-2027 | V27 | 2026-2027 |
+
+## Manufacturer material that is CG, not photography (checked 2026-12-16)
+
+Some rows cannot be filled from the brand's own product page or from articles that republish the brand's official set, because that material is rendered, not photographed. A render fails the no-CG rule however clean it looks. How to tell: perfectly even lighting, a flat gradient horizon with no texture, no dust or fingerprints, no reflection of a studio or camera in the gloss, and a centre screen showing a rendered car.
+
+- Zeekr: zeekrlife.com/global/vehicles/001-fr serves 28 datocms images behind opaque filenames. The FR cabin is rectangle-46228985.jpg and it is a render, as is the steering-wheel close-up beside it. zeekr-001-fr-2024 needs real photography (autoshow or press event).
+- Arcfox: the July 2025 official interior set republished by chinaevtimes (seven webp, two of them cabin) is 800px wide and rendered. arcfox-alfa-t1-2025-2027 needs real photography.
+- GAC Empow: the 2025 R-Style cabin photo in autohome's launch article is a real photograph, but the manufacturer has laid marketing graphics over it (pink border, music note on the console). The job there is the same official set without the overlay, not a different car.
+
+Implication: for newer Chinese EVs the product-page route is exhausted by default. Go to autoshow and press-event photography, or to an outlet that shoots the car itself, and judge the glass band for crowds.
