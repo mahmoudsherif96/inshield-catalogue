@@ -42,6 +42,8 @@ def main(files):
                 report.append('MISSING ' + h)
                 continue
             for m in models:
+                if rec.get('sheet') is False:
+                    m['sheetMissing'] = True
                 rows = m.get('kitRows') or []
                 if rows:
                     for r in rows:

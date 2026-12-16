@@ -3274,7 +3274,8 @@
     /* الكيت ليه صفحة مركّبة بس لسه ما وصلتش: صفحة صادقة من غير رسم. */
     if (!pageFor(b, m, null)) {
       /* الصفحة مذكورة في المانيفست وملفها مش موجود: باب «اسألنا» بدل صورة مكسورة. */
-      if (pageMissingFile(m)) { host.innerHTML = askPage(b, m); bindContactLinks(host); return; }
+      /* مفيش شيت للموديل ده أصلاً: باب «اسألنا» وقائمة قطع مفيهاش ولا قطعة مخترعة */
+      if (pageMissingFile(m) || m.sheetMissing) { host.innerHTML = askPage(b, m); bindContactLinks(host); return; }
       host.innerHTML = kitNoSheetHTML(b, m); bindContactLinks(host);
       bindKitPick(host, b, m, kitWaText(b, m)); return; }
     var vId = urlState.v || '';
