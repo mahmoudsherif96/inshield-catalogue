@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 125,
+ "count": 141,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -936,6 +936,184 @@
   {
    "model": "mg-yep-plus-2024",
    "file": "assets/img/interiors/mg-yep-plus-2024.jpg"
+  },
+  {
+   "model": "bmw-4-series-2024-2027",
+   "file": "assets/img/interiors/bmw-4-series-2024-2027.jpg",
+   "title": "The new BMW 4 Series Coupé - Interior (01/2024)",
+   "artist": "BMW Group PressClub",
+   "license": "BMW Group press photo (editorial use)",
+   "license_class": "press",
+   "source_page": "https://www.press.bmwgroup.com/global/photo/detail/P90535791",
+   "evidence": "BMW Group press photo, caption names the model and date; P90535791",
+   "years_hit": [
+    2024
+   ]
+  },
+  {
+   "model": "bmw-i5-2024-2027",
+   "file": "assets/img/interiors/bmw-i5-2024-2027.jpg",
+   "title": "The new BMW i5 eDrive40 - Interior (05/2023)",
+   "artist": "BMW Group PressClub",
+   "license": "BMW Group press photo (editorial use)",
+   "license_class": "press",
+   "source_page": "https://content.presspage.com/uploads/3228/ad7da024-d3a0-4564-b153-c87258674c7a/P90505125_highRes_the-new-bmw-i5-edriv.jpg",
+   "evidence": "BMW Group PressClub photo captioned \"The new BMW i5 eDrive40 - Interior (05/2023)\"; G60 cabin",
+   "years_hit": []
+  },
+  {
+   "model": "bmw-ix2-2024",
+   "file": "assets/img/interiors/bmw-ix2-2024.jpg",
+   "title": "The new BMW iX2 xDrive30, Brooklyn Grey - Interior (02/2024)",
+   "artist": "BMW Group PressClub",
+   "license": "BMW Group press photo (editorial use)",
+   "license_class": "press",
+   "source_page": "https://content.presspage.com/uploads/3228/6089bed7-319f-4a7f-8ae5-6ea9c5b3eb5f/P90540010_highRes_the-new-bmw-ix2-xdri.jpg",
+   "evidence": "BMW Group PressClub photo captioned \"The new BMW iX2 xDrive30, Brooklyn Grey - Interior (02/2024)\"; U10 cabin",
+   "years_hit": []
+  },
+  {
+   "model": "bmw-i4-2022-2025",
+   "file": "assets/img/interiors/bmw-i4-2022-2025.jpg",
+   "title": "The new BMW i4 M50 xDrive - Interior",
+   "artist": "BMW Group PressClub",
+   "license": "BMW Group press photo (editorial use)",
+   "license_class": "press",
+   "source_page": "https://content.presspage.com/uploads/3243/3ee56d3e-6bd4-491e-ab07-f9084f2b7bf9/P90546657_highRes_the-new-bmw-i4-m50-x.jpg",
+   "evidence": "BMW Group PressClub photo captioned \"The new BMW i4 M50 xDrive - Interior\"; G26 cabin",
+   "years_hit": []
+  },
+  {
+   "model": "audi-a5-2025-2027",
+   "file": "assets/img/interiors/audi-a5-2025-2027.jpg",
+   "title": "Audi A5 Sedan - Cockpit",
+   "artist": "Audi AG (audi.com photo database)",
+   "license": "Audi press photo (editorial use)",
+   "license_class": "press",
+   "source_page": "https://www.audi.com/en/images/detail/audi-a5-sedan-126587",
+   "evidence": "audi.com official photo database, alt text names the model and \"Cockpit\"",
+   "years_hit": []
+  },
+  {
+   "model": "audi-q3-2026-2027",
+   "file": "assets/img/interiors/audi-q3-2026-2027.jpg",
+   "title": "Harmony in motion: inside the new Audi Q3 - Audi Q3, in-studio interior view, cockpit",
+   "artist": "Audi AG (audi.com photo database)",
+   "license": "Audi press photo (editorial use)",
+   "license_class": "press",
+   "source_page": "https://www.audi.com/en/images/detail/harmony-in-motion-inside-the-new-audi-q3-128442",
+   "evidence": "audi.com official photo database, alt text names the model and \"Cockpit\"",
+   "years_hit": []
+  },
+  {
+   "model": "audi-s3-2022-2025",
+   "file": "assets/img/interiors/audi-s3-2022-2025.jpg",
+   "title": "Audi S3 Sedan - Studio photo, interior, Audi virtual cockpit",
+   "artist": "Audi AG (audi.com photo database)",
+   "license": "Audi press photo (editorial use)",
+   "license_class": "press",
+   "source_page": "https://www.audi.com/en/images/detail/audi-s3-sedan-132670",
+   "evidence": "audi.com official photo database, alt text names the model and \"Cockpit\"",
+   "years_hit": []
+  },
+  {
+   "model": "audi-s4-2020-2024",
+   "file": "assets/img/interiors/audi-s4-2020-2024.jpg",
+   "title": "Audi S4 Sedan TDI (until 2024) - Cockpit",
+   "artist": "Audi AG (audi.com photo database)",
+   "license": "Audi press photo (editorial use)",
+   "license_class": "press",
+   "source_page": "https://www.audi.com/en/images/detail/audi-s4-sedan-tdi-until-2024-78699",
+   "evidence": "audi.com official photo database, alt text names the model and \"Cockpit\"",
+   "years_hit": []
+  },
+  {
+   "model": "audi-s5-2025-2027",
+   "file": "assets/img/interiors/audi-s5-2025-2027.jpg",
+   "title": "Audi S5 Avant - Cockpit",
+   "artist": "Audi AG (audi.com photo database)",
+   "license": "Audi press photo (editorial use)",
+   "license_class": "press",
+   "source_page": "https://www.audi.com/en/images/detail/audi-s5-avant-126575",
+   "evidence": "audi.com official photo database, alt text names the model and \"Cockpit\"",
+   "years_hit": []
+  },
+  {
+   "model": "audi-s7-2025",
+   "file": "assets/img/interiors/audi-s7-2025.jpg",
+   "title": "Audi S7 Sportback TDI (until 2025) - Cockpit",
+   "artist": "Audi AG (audi.com photo database)",
+   "license": "Audi press photo (editorial use)",
+   "license_class": "press",
+   "source_page": "https://www.audi.com/en/images/detail/audi-s7-sportback-tdi-until-2025-75921",
+   "evidence": "audi.com official photo database, alt text names the model and \"Cockpit\"",
+   "years_hit": []
+  },
+  {
+   "model": "audi-sq5-2025",
+   "file": "assets/img/interiors/audi-sq5-2025.jpg",
+   "title": "Audi SQ5 - Cockpit",
+   "artist": "Audi AG (audi.com photo database)",
+   "license": "Audi press photo (editorial use)",
+   "license_class": "press",
+   "source_page": "https://www.audi.com/en/images/detail/audi-sq5-127286",
+   "evidence": "audi.com official photo database, alt text names the model and \"Cockpit\"",
+   "years_hit": []
+  },
+  {
+   "model": "audi-sq7-2020-2026",
+   "file": "assets/img/interiors/audi-sq7-2020-2026.jpg",
+   "title": "Audi SQ7 TFSI (until 2026) - Cockpit",
+   "artist": "Audi AG (audi.com photo database)",
+   "license": "Audi press photo (editorial use)",
+   "license_class": "press",
+   "source_page": "https://www.audi.com/en/images/detail/audi-sq7-tfsi-until-2026-122704",
+   "evidence": "audi.com official photo database, alt text names the model and \"Cockpit\"",
+   "years_hit": []
+  },
+  {
+   "model": "audi-sq8-2020-2027",
+   "file": "assets/img/interiors/audi-sq8-2020-2027.jpg",
+   "title": "Audi SQ8 TFSI - Cockpit",
+   "artist": "Audi AG (audi.com photo database)",
+   "license": "Audi press photo (editorial use)",
+   "license_class": "press",
+   "source_page": "https://www.audi.com/en/images/detail/audi-sq8-tfsi-120791",
+   "evidence": "audi.com official photo database, alt text names the model and \"Cockpit\"",
+   "years_hit": []
+  },
+  {
+   "model": "audi-rs5-sportback-2025",
+   "file": "assets/img/interiors/audi-rs5-sportback-2025.jpg",
+   "title": "Audi RS 5 Sportback with competition plus package - Cockpit",
+   "artist": "Audi AG (audi.com photo database)",
+   "license": "Audi press photo (editorial use)",
+   "license_class": "press",
+   "source_page": "https://www.audi.com/en/images/detail/audi-rs-5-sportback-with-competition-plus-package-109583",
+   "evidence": "audi.com official photo database, alt text names the model and \"Cockpit\"",
+   "years_hit": []
+  },
+  {
+   "model": "audi-q4-e-tron-2023-2027",
+   "file": "assets/img/interiors/audi-q4-e-tron-2023-2027.jpg",
+   "title": "The Audi Q4 e-tron - interior, cockpit",
+   "artist": "Audi AG (audi.com photo database)",
+   "license": "Audi press photo (editorial use)",
+   "license_class": "press",
+   "source_page": "https://www.audi.com/en/images/detail/the-right-car-for-any-situation-the-audi-q4-e-tron-takes-to-the-streets-132703",
+   "evidence": "audi.com official photo database, alt text names the model and \"Cockpit\"",
+   "years_hit": []
+  },
+  {
+   "model": "audi-q6-e-tron-2025-2025-2027",
+   "file": "assets/img/interiors/audi-q6-e-tron-2025-2025-2027.jpg",
+   "title": "Audi Q6 e-tron - interior, cockpit",
+   "artist": "Audi AG (audi.com photo database)",
+   "license": "Audi press photo (editorial use)",
+   "license_class": "press",
+   "source_page": "https://www.audi.com/en/images/detail/audi-q6-e-tron-lifecycle-experience-133032",
+   "evidence": "audi.com official photo database, alt text names the model and \"Cockpit\"",
+   "years_hit": []
   },
   {
    "model": "byd-seagull-2023-2025",
