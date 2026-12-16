@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 70,
+ "count": 71,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -339,6 +339,18 @@
    "license_class": "official-press",
    "source_page": "https://www.jetourglobal.com/t2",
    "evidence": "manufacturer-model-page",
+   "years_hit": [],
+   "note": "manufacturer render, not a photograph"
+  },
+  {
+   "model": "jetour-x70-plus-2022-2027",
+   "file": "assets/img/interiors/jetour-x70-plus-2022-2027.jpg",
+   "title": "Jetour X70 Plus interior, red leather cabin, manufacturer render",
+   "artist": "Jetour (manufacturer render)",
+   "license": "Manufacturer website asset, attributed",
+   "license_class": "official-press",
+   "source_page": "https://jetourglobal.com/x70Plus",
+   "evidence": "manufacturer-site",
    "years_hit": [],
    "note": "manufacturer render, not a photograph"
   },
