@@ -10,28 +10,6 @@
  "note": "batch 4 lane (Porsche/GAC/Chevrolet/Deepal/Geely/JAC/Hongqi/AION/Lexus/Honda/Rolls-Royce/Jaecoo/Great Wall/Hyundai/Mitsubishi/Ford) staged interiors; this lane only; one row per photo, no shared files",
  "entries": [
   {
-   "model": "porsche-panamera-protection-kit-2018-2023",
-   "file": "assets/img/interiors/porsche-panamera-protection-kit-2018-2023.jpg",
-   "title": "Porsche Panamera Sport Turismo Cockpit.JPG",
-   "artist": "<a href=\"//commons.wikimedia.org/wiki/User:KarleHorn\" title=\"User:KarleHorn\">KarleHorn</a>",
-   "license": "CC BY 3.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File%3APorsche_Panamera_Sport_Turismo_Cockpit.JPG",
-   "evidence": "commons-file, cabin matches the generation on the source page; wheel badge confirms brand",
-   "years_hit": []
-  },
-  {
-   "model": "porsche-cayenne-2019-2023",
-   "file": "assets/img/interiors/porsche-cayenne-2019-2023.jpg",
-   "title": "2018 Porsche Cayenne S Interior.jpg",
-   "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Vauxford\" title=\"User:Vauxford\">Vauxford</a>",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File%3A2018_Porsche_Cayenne_S_Interior.jpg",
-   "evidence": "commons-file, cabin matches the generation on the source page; wheel badge confirms brand",
-   "years_hit": []
-  },
-  {
    "model": "chevrolet-corvette-interior-protection-kit-2025-2026",
    "file": "assets/img/interiors/chevrolet-corvette-interior-protection-kit-2025-2026.jpg",
    "title": "Corvette C8 interior.jpg",
@@ -39,39 +17,6 @@
    "license": "CC BY-SA 4.0",
    "license_class": "licensed",
    "source_page": "https://commons.wikimedia.org/wiki/File%3ACorvette_C8_interior.jpg",
-   "evidence": "commons-file, cabin matches the generation on the source page; wheel badge confirms brand",
-   "years_hit": []
-  },
-  {
-   "model": "hyundai-tucson-2020-2024",
-   "file": "assets/img/interiors/hyundai-tucson-2020-2024.jpg",
-   "title": "Hyundai Tucson Inspiration NX4 Gray Interior (1).jpg",
-   "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Damian_B_Oh\" title=\"User:Damian B Oh\">Damian B Oh</a>",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File%3AHyundai_Tucson_Inspiration_NX4_Gray_Interior_%281%29.jpg",
-   "evidence": "commons-file, cabin matches the generation on the source page; wheel badge confirms brand",
-   "years_hit": []
-  },
-  {
-   "model": "ford-expedition-2022-2024",
-   "file": "assets/img/interiors/ford-expedition-2022-2024.jpg",
-   "title": "2023 Ford Expedition MAX interior.jpg",
-   "artist": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Deathpallie325&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Deathpallie325 (page doe",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File%3A2023_Ford_Expedition_MAX_interior.jpg",
-   "evidence": "commons-file, cabin matches the generation on the source page; wheel badge confirms brand",
-   "years_hit": []
-  },
-  {
-   "model": "hongqi-h5-2018",
-   "file": "assets/img/interiors/hongqi-h5-2018.jpg",
-   "title": "2017 Hongqi H5 interior.jpg",
-   "artist": "<a href=\"//commons.wikimedia.org/wiki/User:User3204\" title=\"User:User3204\"><b><span style=\"padding:3px; color:#0A45AD;border-radius:2px;\">User<span st",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File%3A2017_Hongqi_H5_interior.jpg",
    "evidence": "commons-file, cabin matches the generation on the source page; wheel badge confirms brand",
    "years_hit": []
   },
@@ -87,28 +32,6 @@
    "years_hit": []
   },
   {
-   "model": "gac-empow-2024-2027",
-   "file": "assets/img/interiors/gac-empow-2024-2027.jpg",
-   "title": "影豹  广汽传祺 1/1291张图片大全_汽车内饰图库-汽车之家",
-   "artist": "汽车之家 autohome (third-party photo)",
-   "license": "unclear",
-   "license_class": "unclear",
-   "source_page": "https://www.autohome.com.cn/cars/imgs-5944-x-10-x/0.html",
-   "evidence": "autohome 中控 interior gallery, image 1 of the series gallery; page names the model and the gallery is 2025款; GWM/GAC/Deepal badge on the wheel matches the row",
-   "years_hit": []
-  },
-  {
-   "model": "great-wall-poer-2025-2027",
-   "file": "assets/img/interiors/great-wall-poer-2025-2027.jpg",
-   "title": "炮  长城 1/5730张图片大全_汽车内饰图库-汽车之家",
-   "artist": "汽车之家 autohome (third-party photo)",
-   "license": "unclear",
-   "license_class": "unclear",
-   "source_page": "https://www.autohome.com.cn/cars/imgs-5202-x-10-x/0.html",
-   "evidence": "autohome 中控 interior gallery, image 1 of the series gallery; page names the model and the gallery is 2026款; GWM/GAC/Deepal badge on the wheel matches the row",
-   "years_hit": []
-  },
-  {
    "model": "geely-ex5-2024-2027",
    "file": "assets/img/interiors/geely-ex5-2024-2027.jpg",
    "title": "银河E5 2024款 530km 星舰版 吉利银河 1/168张图片大全_汽车内饰图库-汽车之家",
@@ -120,6 +43,36 @@
    "years_hit": [
     2024
    ]
+  }
+ ],
+ "pulled": [
+  {
+   "model": "porsche-panamera-protection-kit-2018-2023",
+   "why": "people in the glass band and a legible banner"
+  },
+  {
+   "model": "porsche-cayenne-2019-2023",
+   "why": "a person visible through the windscreen"
+  },
+  {
+   "model": "hyundai-tucson-2020-2024",
+   "why": "people and a legible shop sign in the glass band, plus a bottle on the console"
+  },
+  {
+   "model": "ford-expedition-2022-2024",
+   "why": "THANK YOU mats and a printed sheet on the dash, dealer lot outside"
+  },
+  {
+   "model": "hongqi-h5-2018",
+   "why": "showroom with people and signage behind the glass"
+  },
+  {
+   "model": "great-wall-poer-2025-2027",
+   "why": "printed permit sheet hanging on the windscreen and yard signage"
+  },
+  {
+   "model": "gac-empow-2024-2027",
+   "why": "dealer signage and plates in the glass band"
   }
  ]
 }
