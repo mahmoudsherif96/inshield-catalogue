@@ -2754,7 +2754,7 @@
   function pageMediaHTML(pg, extra) {
     /* الكارت وصفحة الكيت بيعرضوا ملف الموديل نفسه. مفيش خلية من شبكة
        مضغوطة، فمفيش كارت بيعرض رسم عربية تانية. */
-    return pageFullImg(pg, extra);
+    return pageFullImg(pg, extra, true);
   }
 
   function kitNoSheetHTML(b, m) {
