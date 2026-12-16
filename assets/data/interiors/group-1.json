@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 170,
+ "count": 171,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -1410,6 +1410,17 @@
    "license_class": "cc",
    "source_page": "https://commons.wikimedia.org/wiki/File:BMW_F44_220i_Gran_Coup%C3%A9_M_Sport_Dakota_Leather_Mocha_(8).jpg",
    "evidence": "Commons file names the F44 2 Series Gran Coupé; dashboard, console and front seats, BMW roundel on the wheel",
+   "years_hit": []
+  },
+  {
+   "model": "bmw-m5-2025",
+   "file": "assets/img/interiors/bmw-m5-2025.jpg",
+   "title": "BMW G90 M5 First Edition interior, Kyalami Orange",
+   "artist": "Wikimedia Commons contributor",
+   "license": "CC BY-SA 4.0",
+   "license_class": "cc",
+   "source_page": "https://commons.wikimedia.org/wiki/File:BMW_G90_M5_First_Edition_Kyalami_Orange_Black_(1).jpg",
+   "evidence": "Commons file names the G90 M5; cropped below the windscreen line to drop showroom bystanders, leaving dashboard, console and both front seats, BMW roundel on the wheel",
    "years_hit": []
   }
  ]
