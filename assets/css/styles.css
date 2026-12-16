@@ -3458,3 +3458,32 @@ body.has-host-badge .mobile-bar { bottom: calc(60px + env(safe-area-inset-bottom
 @media (max-width: 380px) { .kp-bar { inset-inline: 8px; } .kp-bar-go { padding: 11px 12px; font-size: 13px; } }
 /* شارة الاستضافة تحت الشريط: الشريط بيرتفع فوقها بدل ما تتغطى */
 body.has-host-badge .kp-bar { bottom: calc(72px + env(safe-area-inset-bottom)); }
+
+/* طريقة الاستلام: زرارين بنفس لغة القطع، وكل واحد بيتفتح تحته قايمة محافظة */
+.kp-mode { display: flex; flex-direction: column; gap: 12px; align-items: stretch; }
+.kp-mode-item { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.kp-mode .kp-mode-btn { padding: 10px 16px; flex-direction: row; align-items: center;
+  border-radius: 999px; }
+.kp-mode .kp-mode-btn .bi-ar, .kp-mode .kp-mode-btn .bi-en { font-size: var(--t2); font-weight: 700; }
+.kp-mode .kp-mode-btn.is-on { background: rgba(49, 212, 101, .16); border-color: rgba(49, 212, 101, .65); }
+.kp-mode .kp-mode-btn.is-on .bi-ar, .kp-mode .kp-mode-btn.is-on .bi-en { color: #0b6b31; }
+.kp-gov { display: flex; flex-direction: column; gap: 6px; width: 100%; max-width: 320px; }
+.kp-gov[hidden] { display: none; }
+.kp-gov-lab { font-size: var(--t1); color: var(--muted); }
+.kp-gov-sel { position: relative; width: 100%; max-width: 300px; }
+.kp-gov-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 11px 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff;
+  color: var(--muted); font: inherit; font-size: var(--t2); text-align: start; cursor: pointer; }
+.kp-gov-sel.has-val .kp-gov-btn { color: var(--text); font-weight: 600; }
+.kp-gov-arrow { display: inline-flex; width: 18px; height: 18px; color: var(--muted); flex: 0 0 auto; }
+.kp-gov-arrow svg { width: 18px; height: 18px; }
+.kp-gov-list { position: absolute; inset-inline: 0; top: calc(100% + 6px); z-index: 40;
+  margin: 0; padding: 6px; list-style: none; max-height: 248px; overflow-y: auto;
+  background: #fff; border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .12); }
+.kp-gov-list[hidden] { display: none; }
+.kp-gov-opt { padding: 10px 10px; border-radius: 8px; font-size: var(--t2); color: var(--text); cursor: pointer; }
+.kp-gov-opt:hover { background: rgba(0, 0, 0, .05); }
+.kp-gov-opt.is-on { background: rgba(49, 212, 101, .16); color: #0b6b31; font-weight: 700; }
+.kp-mode-warn { margin: 0; font-size: var(--t1); color: #b3261e; }
+.kp-mode-warn[hidden] { display: none; }

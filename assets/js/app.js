@@ -412,6 +412,141 @@
 
   function govList() { return (CAT.shipping && CAT.shipping.governorates) || []; }
 
+  /* طريقة الاستلام: شحن، وتركيب عند البيت. اتنين مستقلين، مش إجباريين،
+     وكل واحد بيتفتح تحته اختيار محافظته. اللي مختار ومحافظته فاضية بنقول له. */
+  function modeBlockHTML() {
+    function one(key, labAr, labEn, govAr, govEn) {
+      var K = key.charAt(0).toUpperCase() + key.slice(1);
+      return '<div class="kp-mode-item">' +
+        '<button type="button" class="kp-chip kp-mode-btn" data-mode="' + key + '" aria-pressed="false">' + bi(labAr, labEn) + '</button>' +
+        '<div class="kp-gov" id="kpGovWrap' + K + '" hidden>' +
+        '<span class="kp-gov-lab">' + bi(govAr, govEn) + '</span>' +
+        '<div class="kp-gov-sel" data-mode-gov="' + key + '">' +
+        '<button type="button" class="kp-gov-btn" aria-haspopup="listbox" aria-expanded="false">' +
+        '<span class="kp-gov-val">' + bi('اختار المحافظة', 'Choose a governorate') + '</span>' +
+        '<span class="kp-gov-arrow" aria-hidden="true">' + ICON.chev + '</span>' +
+        '</button>' +
+        '<ul class="kp-gov-list" role="listbox" hidden></ul>' +
+        '</div></div></div>';
+    }
+    return '<div class="kp-mode">' +
+      one('ship', 'شحن', 'Shipping', 'محافظة الشحن', 'Shipping governorate') +
+      one('install', 'تركيب عند البيت', 'Fitted at your place', 'محافظة التركيب', 'Fitting governorate') +
+      '<p class="kp-mode-warn" id="kpModeWarn" hidden></p>' +
+      '</div>';
+  }
+
+  var modesOutsideBound = false;
+  function bindModes(root, onChange) {
+    var scope = root || document;
+    function changed() { if (onChange) onChange(); }
+    var MODES = {};
+    try { MODES = JSON.parse(sessionStorage.getItem('inshield.modes') || '{}') || {}; } catch (e) { MODES = {}; }
+    var keys = ['ship', 'install'];
+    function cap(k) { return k.charAt(0).toUpperCase() + k.slice(1); }
+    function on(k) { return !!(MODES[k] && MODES[k].on); }
+    function save() { try { sessionStorage.setItem('inshield.modes', JSON.stringify(MODES)); } catch (e) {} }
+    function closeLists(except) {
+      [].forEach.call(scope.querySelectorAll('.kp-gov-list'), function (l) {
+        if (l !== except) {
+          l.hidden = true;
+          var b = l.parentNode.querySelector('.kp-gov-btn');
+          if (b) b.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+    if (!modesOutsideBound) {
+      modesOutsideBound = true;
+      document.addEventListener('click', function (e) {
+        if (e.target.closest && e.target.closest('.kp-gov-sel')) return;
+        [].forEach.call(document.querySelectorAll('.kp-gov-list'), function (l) {
+          l.hidden = true;
+          var b = l.parentNode.querySelector('.kp-gov-btn');
+          if (b) b.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+    keys.forEach(function (k) {
+      var sel = scope.querySelector('.kp-gov-sel[data-mode-gov="' + k + '"]');
+      if (!sel) return;
+      var list = sel.querySelector('.kp-gov-list');
+      govList().forEach(function (g) {
+        var li = document.createElement('li');
+        li.className = 'kp-gov-opt';
+        li.setAttribute('role', 'option');
+        li.setAttribute('data-gov', g.ar);
+        li.textContent = g.ar;
+        list.appendChild(li);
+      });
+      sel.querySelector('.kp-gov-btn').addEventListener('click', function (e) {
+        e.stopPropagation();
+        var open = list.hidden;
+        closeLists(null);
+        list.hidden = !open;
+        this.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      list.addEventListener('click', function (e) {
+        var li = e.target.closest ? e.target.closest('.kp-gov-opt') : null;
+        if (!li) return;
+        e.stopPropagation();
+        MODES[k] = MODES[k] || {};
+        MODES[k].gov = li.getAttribute('data-gov');
+        list.hidden = true;
+        sel.querySelector('.kp-gov-btn').setAttribute('aria-expanded', 'false');
+        save(); paint(); changed();
+      });
+    });
+    var wrap = scope.querySelector('.kp-mode');
+    if (wrap) wrap.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.kp-mode-btn') : null;
+      if (!b) return;
+      e.preventDefault();
+      var k = b.getAttribute('data-mode');
+      MODES[k] = MODES[k] || {};
+      MODES[k].on = !MODES[k].on;
+      if (!MODES[k].on) closeLists(null);
+      save(); paint(); changed();
+    });
+    function paint() {
+      keys.forEach(function (k) {
+        var b = scope.querySelector('.kp-mode-btn[data-mode="' + k + '"]');
+        if (b) { b.classList.toggle('is-on', on(k)); b.setAttribute('aria-pressed', on(k) ? 'true' : 'false'); }
+        var w = scope.querySelector('#kpGovWrap' + cap(k));
+        if (w) w.hidden = !on(k);
+        var sel = scope.querySelector('.kp-gov-sel[data-mode-gov="' + k + '"]');
+        if (!sel) return;
+        var v = (MODES[k] && MODES[k].gov) || '';
+        var lab = sel.querySelector('.kp-gov-val');
+        if (lab) lab.innerHTML = v ? esc(v) : bi('اختار المحافظة', 'Choose a governorate');
+        sel.classList.toggle('has-val', !!v);
+        [].forEach.call(sel.querySelectorAll('.kp-gov-opt'), function (li) {
+          var isOn = li.getAttribute('data-gov') === v;
+          li.classList.toggle('is-on', isOn);
+          li.setAttribute('aria-selected', isOn ? 'true' : 'false');
+        });
+      });
+      var miss = keys.filter(function (k) { return on(k) && !(MODES[k] && MODES[k].gov); });
+      var warn = scope.querySelector('#kpModeWarn');
+      if (warn) {
+        warn.hidden = !miss.length;
+        warn.textContent = miss.length ? (LANG === 'en' ? 'Choose the governorate' : 'اختار المحافظة') : '';
+      }
+    }
+    function lines() {
+      var out = [];
+      keys.forEach(function (k) {
+        if (!on(k)) return;
+        var head = k === 'install' ? 'تركيب عند البيت' : 'شحن';
+        var g = MODES[k].gov;
+        out.push(g ? head + ' · ' + g : head);
+      });
+      return out;
+    }
+    function ready() { return !keys.some(function (k) { return on(k) && !(MODES[k] && MODES[k].gov); }); }
+    paint();
+    return { paint: paint, lines: lines, ready: ready };
+  }
+
   /* رسالة التفصيل: نفس شكل رسالة الكيت، والعنوان بيقول منين الطلب جاي. */
   function customMessage(car, pieces, kind) {
     var lines = ['السلام عليكم، عايز أفصّل كيت لعربيتي'];
@@ -529,8 +664,13 @@
     wa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.1-.3 0-.5l-.7-1.7c-.1-.3-.3-.3-.5-.3h-.5c-.2 0-.5.1-.7.4-.3.3-.9 1-.9 2.3s1 2.7 1.1 2.9c.1.2 1.9 3 4.7 4.1 2.3.9 2.8.8 3.3.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3Z"/></svg>',
     call: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .6 3.6 1 1 0 0 1-.2 1Z"/></svg>',
     fb: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.7c0-.9.2-1.5 1.6-1.5h1.6V4.3A21 21 0 0 0 14.4 4c-2.3 0-3.9 1.4-3.9 4v2.8H7.8V14h2.7v8Z"/></svg>',
-    pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>'
+    pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>',
+    chev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5 12 15l6-5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   };
+
+  /* اسم القطعة الإنجليزي المعتمد من جدول المفاتيح، والليمالوش مفتاح بيفضل بكلام المورد. */
+  var CANON = {};
+  function canonOf(ar) { return CANON[String(ar || '').replace(/\s+/g, ' ').trim()] || ''; }
 
   var brandById = {};
   var modelsFlat = [];
@@ -977,8 +1117,19 @@
     return Promise.all([get('assets/data/pages-manifest.json'), get('assets/data/legends-index.json')])
       .then(function (res) {
         PAGES = (res[0] && (res[0].pages || res[0].entries)) || [];
+        /* جدول المفاتيح: الاسم العربي للقطعة -> اسمها الإنجليزي المعتمد.
+           الليجند هو اللي بيحدد القطع، والجدول بيدّي كل قطعة اسم واحد بس،
+           فمستحيل قطعتين مختلفتين ياخدوا نفس الاسم الإنجليزي. */
+        CANON = {};
         ((res[1] && res[1].entries) || []).forEach(function (e) {
-          if (e.items && e.items.length) LEGENDS[e.handle] = e.items;
+          if (e.items && e.items.length) {
+            LEGENDS[e.handle] = e.items;
+            e.items.forEach(function (it) {
+              var ar = String(it.ar || '').replace(/\s+/g, ' ').trim();
+              var en = String(it.en || '').trim();
+              if (ar && en && !CANON[ar]) CANON[ar] = en;
+            });
+          }
         });
         /* قطع الكيت المسجلة على صف الكيت نفسه (من سجلات ليجند حزمة الرسم)
            بتغلب الملف القديم: ده اللي بيتكتب في catalogue.json */
@@ -987,7 +1138,10 @@
             if (!m.handle) return;
             var out = [];
             (m.kitRows || []).forEach(function (r) {
-              (r.pieces || []).forEach(function (p2) { out.push({ nums: [p2.n], en: p2.en, ar: p2.ar, n: p2.n }); });
+              (r.pieces || []).forEach(function (p2) {
+                var ar = String(p2.ar || '').replace(/\s+/g, ' ').trim();
+                out.push({ nums: [p2.n], en: canonOf(ar) || p2.en, ar: p2.ar, n: p2.n });
+              });
             });
             if (out.length) LEGENDS[m.handle] = out;
           });
@@ -2560,15 +2714,30 @@
       if (n === 2) return '\u0642\u0637\u0639\u062a\u064a\u0646 \u0645\u062e\u062a\u0627\u0631\u062a\u064a\u0646';
       return n + ' \u0642\u0637\u0639 \u0645\u062e\u062a\u0627\u0631\u0629';
     }
+    var modes = bindModes(host, function () { paint(); });
     function paint() {
+      if (!modes) return;
       var lines = pieceLines();
-      var msg = baseText;
-      if (lines.length) msg += '\n\n' + lines.join('\n') + '\n\n' + location.href;
-      if (wa) { wa.setAttribute('data-wa-text', msg); wa.setAttribute('href', waHref(msg)); }
+      var parts = [];
+      var ml = modes.lines();
+      if (ml.length) parts.push(ml.join('\n'));
+      if (lines.length) parts.push(lines.join('\n'));
+      parts.push(location.href);
+      var msg = baseText + '\n\n' + parts.join('\n\n');
+      modes.paint();
+      var ready = lines.length > 0 && modes.ready();
+      if (wa) {
+        wa.setAttribute('data-wa-text', msg);
+        wa.setAttribute('href', ready ? waHref(msg) : '#');
+        wa.classList.toggle('is-off', !ready);
+      }
       if (bar) {
         bar.hidden = !lines.length;
         if (barN) barN.textContent = countLabel(lines.length);
-        if (barGo) barGo.setAttribute('href', waHref(msg));
+        if (barGo) {
+          barGo.setAttribute('href', ready ? waHref(msg) : '#');
+          barGo.classList.toggle('is-off', !ready);
+        }
       }
       if (allBtn) {
         var chips = box ? box.querySelectorAll('.kp-chip') : [];
@@ -2695,6 +2864,7 @@
       '</div>' +
       '<div class="ki-stage">' + (pg ? pageMediaHTML(pg) : kpStageHTML()) + '</div>' +
       kpPickHTML(m) +
+      modeBlockHTML() +
       '<div class="ki-contacts">' +
       '<a class="ki-act is-wa" data-wa data-wa-text="' + esc(waText) + '" href="#" rel="noopener" target="_blank" aria-label="WhatsApp">' + ICON.wa + '</a>' +
       '<a class="ki-act is-tel" data-tel href="#" aria-label="' + esc(t('cta.call')) + '">' + ICON.call + '</a>' +
@@ -2898,12 +3068,7 @@
             : esc(fullSet.ar) + ' \u00b7 <span dir="ltr">' + esc(yearAr) + '</span> \u00b7 ' + esc(trimAr))) +
       '</p>' +
       piecesBlock +
-      '<div class="kp-tools">' +
-      '<button type="button" class="kp-tool' + (DELIVERY ? ' is-on' : '') + '" data-ship-toggle aria-pressed="' +
-        (DELIVERY ? 'true' : 'false') + '">' + bi('شحن', 'Shipping') + '</button>' +
-      '<a class="kp-tool kp-tool-custom" id="kiCustom" href="#" rel="noopener" target="_blank">' + bi('تفصيل كيت', 'Made to order') + '</a>' +
-      '</div>' +
-      (DELIVERY ? '<div class="kp-gov"><span class="kp-gov-lab">' + bi('المحافظة', 'Governorate') + '</span>' + govButtons() + '</div>' : '') +
+      modeBlockHTML() +
       '<div class="ki-contacts">' +
       '<a class="ki-act is-wa" id="kiWa" href="#" rel="noopener" target="_blank" aria-label="' + esc(t('cta.whatsapp')) + '">' + ICON.wa + '</a>' +
       '<a class="ki-act" id="kiTel" href="#" aria-label="' + esc(t('cta.call')) + '">' + ICON.call + '</a>' +
@@ -2923,6 +3088,7 @@
     var waBtn = document.getElementById('kiWa');
     var main = document.getElementById('kmMain');
     var thumbs = document.getElementById('kmThumbs');
+    var modes = bindModes(host, function () { paintCount(); });
 
     function picked() {
       if (!list) return [];
@@ -2935,24 +3101,44 @@
       countEl.innerHTML = bi(n === 1 ? '\u0642\u0637\u0639\u0629 \u0648\u0627\u062d\u062f\u0629 \u0645\u062e\u062a\u0627\u0631\u0629'
         : (n === 0 ? '\u0645\u0641\u064a\u0634 \u0642\u0637\u0639 \u0645\u062e\u062a\u0627\u0631\u0629' : String(n) + ' \u0642\u0637\u0639 \u0645\u062e\u062a\u0627\u0631\u0629'),
         n === 1 ? '1 piece selected' : (n === 0 ? 'No pieces selected' : n + ' pieces selected'));
+      if (modes) modes.paint();
       warnEl.hidden = n > 0;
-      waBtn.classList.toggle('is-off', n === 0);
+      waBtn.classList.toggle('is-off', n === 0 || !(modes && modes.ready()));
     }
     /* رسالة واتساب: سطر لكل حقيقة، من غير عناوين ولا نقطتين ولا أقواس ولا إيموجي.
-       العميل هو اللي بيكتبها، وصاحب المحل بيقراها مرة واحدة. */
+       القطع بأسمائها وأرقامها من القايمة نفسها، واللي اختاره من شحن/تركيب بمحافظته. */
+    function pickedRows() {
+      if (!list) return [];
+      return [].slice.call(list.querySelectorAll('.kp-row')).filter(function (row) {
+        var c = row.querySelector('.kp-check');
+        return !!(c && c.checked);
+      }).map(function (row) {
+        var c = row.querySelector('.kp-check');
+        var ar = ((row.querySelector('.kp-ar') || {}).textContent || '').trim();
+        var nu = ((row.querySelector('.kp-num') || {}).textContent || '').trim();
+        return { id: c.getAttribute('data-slot'), ar: ar, num: nu };
+      });
+    }
     function buildMessage() {
-      var ids = picked();
-      var names = ids.map(function (id) { return slotName(id, 'ar'); });
+      var rows = pickedRows();
+      var total = list ? list.querySelectorAll('.kp-check').length : rows.length;
+      /* الهيدر: العربية والسنين بس. الفئة بتوصل من سطر «كيت فئة»، والكيت الكامل
+         ليه سطره، فمفيش «كل الفئات» فوق قايمة قطع. */
       var lines = [
         'السلام عليكم، عايز كيت حماية داخلية',
-        nameAr + ' ' + m.name + ' · ' + trimAr + ' · ' + yearAr
+        nameAr + ' · ' + yearAr
       ];
-      var pieces = num(ids.length) + ' ' + (ids.length === 1 ? 'قطعة' : 'قطع');
-      if (kitRows && kitRows.length > 1) pieces += ' · كيت فئة ' + trimAr;
-      lines.push(pieces);
-      if (names.length) lines.push(names.join('، '));
-      if (DELIVERY && ORDER_GOV) lines.push(ORDER_GOV.ar);
-      return lines.join('\n');
+      if (kitRows && kitRows.length > 1) lines.push('كيت فئة ' + trimAr);
+      if (rows.length && rows.length === total) lines.push('الكيت كامل');
+      rows.forEach(function (r) {
+        if (!r.num) { lines.push(r.ar); return; }
+        var lab = (r.num.replace(/[^0-9]/g, '').length > 1) ? 'أرقام' : 'رقم';
+        lines.push(r.ar + ' · ' + lab + ' ' + r.num);
+      });
+      modes.lines().forEach(function (l) { lines.push(l); });
+      lines.push(location.href);
+      /* علامات الاتجاه الخفية بتتبعت في واتساب كحروف غريبة، فبتتشال من النص. */
+      return lines.join('\n').replace(/[\u200e\u200f\u2066\u2067\u2068\u2069]/g, '');
     }
     /* ---- الاختيار على الرسم نفسه ----
        كل قطعة على الرسم هدف دوسة: دوسة بتولّعها، دوسة تانية بتطفيها.
@@ -3023,7 +3209,7 @@
     }
 
     waBtn.addEventListener('click', function (e) {
-      if (!picked().length) { e.preventDefault(); return; }
+      if (!picked().length || !modes.ready()) { e.preventDefault(); return; }
       var href = waHref(buildMessage());
       if (href) { waBtn.setAttribute('href', href); } else { e.preventDefault(); }
     });
