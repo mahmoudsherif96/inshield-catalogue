@@ -1248,7 +1248,8 @@
           ['Cup Holder', '\u062d\u0627\u0645\u0644 \u0627\u0644\u0627\u0643\u0648\u0627\u0628', ['cup holder']],
           ['Sunglasses Pocket', '\u0646\u0638\u0627\u0631\u0629', ['sunglasses pocket']],
           ['The Clock', '\u0627\u0644\u0633\u0627\u0639\u0629', ['the clock', 'clock']],
-          ['Left Mirror Control', '\u062a\u062d\u0643\u0645 \u0627\u0644\u0645\u0631\u0627\u0629', ['left mirror control']]
+          ['Left Mirror Control', '\u062a\u062d\u0643\u0645 \u0627\u0644\u0645\u0631\u0627\u0629', ['left mirror control']],
+          ['Rear AC Vent', '\u0641\u062a\u062d\u0629 \u0627\u0644\u062a\u0647\u0648\u064a\u0629 \u0627\u0644\u062e\u0644\u0641\u064a\u0629', ['rear ac vent']]
         ];
         var CANON_BY_AR = {}, CANON_BY_EN = {};
         CANON_LIST.forEach(function (row) {

@@ -52192,7 +52192,7 @@
      "trims": [],
      "handle": "lexus-es-interior-protection-2019-2024",
      "status": "has_diagram",
-     "sheet": "",
+     "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/Lexus_ES_Type_1_2022_-2024_WMAP_02.jpg?v=1721486458",
      "gap": "",
      "kitRows": [
       {
@@ -52202,12 +52202,86 @@
        "draw": [],
        "conf": [],
        "handle": "lexus-es-interior-protection-2019-2024",
-       "pieces": []
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "4-5",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه",
+         "canonical": "Dashboard Trim"
+        },
+        {
+         "n": "6",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون",
+         "canonical": "LED Reading"
+        },
+        {
+         "n": "7-10",
+         "en": "Door Trim",
+         "ar": "الأبواب",
+         "canonical": "Door Trim"
+        }
+       ],
+       "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/Lexus_ES_Type_1_2022_-2024_WMAP_02.jpg?v=1721486458"
       }
      ],
      "added": "2026-12-16 من الصفحة المرسومة lexus-es-interior-protection-2019-2024 - مش في تصدير المتجر",
-     "pieces": [],
-     "sheetMissing": true
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "4-5",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه",
+       "canonical": "Dashboard Trim"
+      },
+      {
+       "n": "6",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون",
+       "canonical": "LED Reading"
+      },
+      {
+       "n": "7-10",
+       "en": "Door Trim",
+       "ar": "الأبواب",
+       "canonical": "Door Trim"
+      }
+     ]
     },
     {
      "id": "lexus-gx-2022-2023",
@@ -52222,7 +52296,7 @@
      "trims": [],
      "handle": "lexus-gx-interior-protection-2022-2023",
      "status": "has_diagram",
-     "sheet": "",
+     "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/Lexus_GX_2022_-2023_WMAP_02.jpg?v=1721488042",
      "gap": "",
      "kitRows": [
       {
@@ -52232,12 +52306,86 @@
        "draw": [],
        "conf": [],
        "handle": "lexus-gx-interior-protection-2022-2023",
-       "pieces": []
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "AC Control",
+         "ar": "كنترول المكيف",
+         "canonical": "AC Control"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "4-5",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه",
+         "canonical": "Dashboard Trim"
+        },
+        {
+         "n": "6",
+         "en": "Rear Console",
+         "ar": "الكونسول الخلفي",
+         "canonical": "Rear Console"
+        },
+        {
+         "n": "7-10",
+         "en": "Door Trim",
+         "ar": "الأبواب",
+         "canonical": "Door Trim"
+        }
+       ],
+       "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/Lexus_GX_2022_-2023_WMAP_02.jpg?v=1721488042"
       }
      ],
      "added": "2026-12-16 من الصفحة المرسومة lexus-gx-interior-protection-2022-2023 - مش في تصدير المتجر",
-     "pieces": [],
-     "sheetMissing": true
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "AC Control",
+       "ar": "كنترول المكيف",
+       "canonical": "AC Control"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "4-5",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه",
+       "canonical": "Dashboard Trim"
+      },
+      {
+       "n": "6",
+       "en": "Rear Console",
+       "ar": "الكونسول الخلفي",
+       "canonical": "Rear Console"
+      },
+      {
+       "n": "7-10",
+       "en": "Door Trim",
+       "ar": "الأبواب",
+       "canonical": "Door Trim"
+      }
+     ]
     },
     {
      "id": "lexus-is-2021-2024",
@@ -52252,7 +52400,7 @@
      "trims": [],
      "handle": "lexus-is-2021-2024-interior-protection-kit-pre-cut-film",
      "status": "has_diagram",
-     "sheet": "",
+     "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/LexusIS2124WMAP02.jpg?v=1785662816",
      "gap": "",
      "kitRows": [
       {
@@ -52262,12 +52410,98 @@
        "draw": [],
        "conf": [],
        "handle": "lexus-is-2021-2024-interior-protection-kit-pre-cut-film",
-       "pieces": []
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "AC Control",
+         "ar": "كنترول المكيف",
+         "canonical": "AC Control"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "4-5",
+         "en": "Frame Console",
+         "ar": "فريم الكونسول",
+         "canonical": "Frame Of Console"
+        },
+        {
+         "n": "6",
+         "en": "Streeing Wheel Trim",
+         "ar": "الطارة",
+         "canonical": "Steering Wheel Trim"
+        },
+        {
+         "n": "7",
+         "en": "Clock",
+         "ar": "ساعة",
+         "canonical": "The Clock"
+        },
+        {
+         "n": "8-11",
+         "en": "Door Trim",
+         "ar": "الأبواب",
+         "canonical": "Door Trim"
+        }
+       ],
+       "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/LexusIS2124WMAP02.jpg?v=1785662816"
       }
      ],
      "added": "2026-12-16 من الصفحة المرسومة lexus-is-2021-2024-interior-protection-kit-pre-cut-film - مش في تصدير المتجر",
-     "pieces": [],
-     "sheetMissing": true
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "AC Control",
+       "ar": "كنترول المكيف",
+       "canonical": "AC Control"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "4-5",
+       "en": "Frame Console",
+       "ar": "فريم الكونسول",
+       "canonical": "Frame Of Console"
+      },
+      {
+       "n": "6",
+       "en": "Streeing Wheel Trim",
+       "ar": "الطارة",
+       "canonical": "Steering Wheel Trim"
+      },
+      {
+       "n": "7",
+       "en": "Clock",
+       "ar": "ساعة",
+       "canonical": "The Clock"
+      },
+      {
+       "n": "8-11",
+       "en": "Door Trim",
+       "ar": "الأبواب",
+       "canonical": "Door Trim"
+      }
+     ]
     },
     {
      "id": "lexus-lc-2024",
@@ -52282,7 +52516,7 @@
      "trims": [],
      "handle": "lexus-lc-2024-interior-protection-kit-pre-cut-film",
      "status": "has_diagram",
-     "sheet": "",
+     "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/LexusLC24WMAP02.jpg?v=1785663378",
      "gap": "",
      "kitRows": [
       {
@@ -52292,12 +52526,50 @@
        "draw": [],
        "conf": [],
        "handle": "lexus-lc-2024-interior-protection-kit-pre-cut-film",
-       "pieces": []
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "AC Control",
+         "ar": "كنترول المكيف",
+         "canonical": "AC Control"
+        },
+        {
+         "n": "3",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون",
+         "canonical": "LED Reading"
+        }
+       ],
+       "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/LexusLC24WMAP02.jpg?v=1785663378"
       }
      ],
      "added": "2026-12-16 من الصفحة المرسومة lexus-lc-2024-interior-protection-kit-pre-cut-film - مش في تصدير المتجر",
-     "pieces": [],
-     "sheetMissing": true
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "AC Control",
+       "ar": "كنترول المكيف",
+       "canonical": "AC Control"
+      },
+      {
+       "n": "3",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون",
+       "canonical": "LED Reading"
+      }
+     ]
     },
     {
      "id": "lexus-ls-2022-2023",
@@ -52312,7 +52584,7 @@
      "trims": [],
      "handle": "lexus-ls-interior-protection-2022-2023",
      "status": "has_diagram",
-     "sheet": "",
+     "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/Lexus_LS_2022_-2023_WMAP.png?v=1721492869",
      "gap": "",
      "kitRows": [
       {
@@ -52322,12 +52594,86 @@
        "draw": [],
        "conf": [],
        "handle": "lexus-ls-interior-protection-2022-2023",
-       "pieces": []
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "AC Control",
+         "ar": "كنترول المكيف",
+         "canonical": "AC Control"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "4",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه",
+         "canonical": "Dashboard Trim"
+        },
+        {
+         "n": "5",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون",
+         "canonical": "LED Reading"
+        },
+        {
+         "n": "6-9",
+         "en": "Door Trim",
+         "ar": "الأبواب",
+         "canonical": "Door Trim"
+        }
+       ],
+       "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/Lexus_LS_2022_-2023_WMAP.png?v=1721492869"
       }
      ],
      "added": "2026-12-16 من الصفحة المرسومة lexus-ls-interior-protection-2022-2023 - مش في تصدير المتجر",
-     "pieces": [],
-     "sheetMissing": true
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "AC Control",
+       "ar": "كنترول المكيف",
+       "canonical": "AC Control"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "4",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه",
+       "canonical": "Dashboard Trim"
+      },
+      {
+       "n": "5",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون",
+       "canonical": "LED Reading"
+      },
+      {
+       "n": "6-9",
+       "en": "Door Trim",
+       "ar": "الأبواب",
+       "canonical": "Door Trim"
+      }
+     ]
     },
     {
      "id": "lexus-lx-2022-2024",
@@ -52342,7 +52688,7 @@
      "trims": [],
      "handle": "lexus-lx-interior-protection-2022-2024",
      "status": "has_diagram",
-     "sheet": "",
+     "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/LexusLX2022-2023WMAP02.jpg?v=1721493129",
      "gap": "",
      "kitRows": [
       {
@@ -52352,12 +52698,134 @@
        "draw": [],
        "conf": [],
        "handle": "lexus-lx-interior-protection-2022-2024",
-       "pieces": []
+       "pieces": [
+        {
+         "n": "1-2",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "3",
+         "en": "AC Control",
+         "ar": "كنترول المكيف",
+         "canonical": "AC Control"
+        },
+        {
+         "n": "4-5",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "6",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة",
+         "canonical": "Steering Wheel Trim"
+        },
+        {
+         "n": "7-8",
+         "en": "AC Vent",
+         "ar": "فتحة التهوية",
+         "canonical": "AC Vent"
+        },
+        {
+         "n": "9",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون",
+         "canonical": "LED Reading"
+        },
+        {
+         "n": "10",
+         "en": "Rear AC Vent",
+         "ar": "فتحة التهوية الخلفية",
+         "canonical": "Rear AC Vent"
+        },
+        {
+         "n": "11",
+         "en": "Rear AC",
+         "ar": "التكييف الخلفي",
+         "canonical": "Rear AC"
+        },
+        {
+         "n": "12",
+         "en": "Rear LED Reading",
+         "ar": "اضاءة الصالون الخلفي",
+         "canonical": "Rear Reading LED"
+        },
+        {
+         "n": "13-16",
+         "en": "Door Trim",
+         "ar": "الأبواب",
+         "canonical": "Door Trim"
+        }
+       ],
+       "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/LexusLX2022-2023WMAP02.jpg?v=1721493129"
       }
      ],
      "added": "2026-12-16 من الصفحة المرسومة lexus-lx-interior-protection-2022-2024 - مش في تصدير المتجر",
-     "pieces": [],
-     "sheetMissing": true
+     "pieces": [
+      {
+       "n": "1-2",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "3",
+       "en": "AC Control",
+       "ar": "كنترول المكيف",
+       "canonical": "AC Control"
+      },
+      {
+       "n": "4-5",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "6",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة",
+       "canonical": "Steering Wheel Trim"
+      },
+      {
+       "n": "7-8",
+       "en": "AC Vent",
+       "ar": "فتحة التهوية",
+       "canonical": "AC Vent"
+      },
+      {
+       "n": "9",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون",
+       "canonical": "LED Reading"
+      },
+      {
+       "n": "10",
+       "en": "Rear AC Vent",
+       "ar": "فتحة التهوية الخلفية",
+       "canonical": "Rear AC Vent"
+      },
+      {
+       "n": "11",
+       "en": "Rear AC",
+       "ar": "التكييف الخلفي",
+       "canonical": "Rear AC"
+      },
+      {
+       "n": "12",
+       "en": "Rear LED Reading",
+       "ar": "اضاءة الصالون الخلفي",
+       "canonical": "Rear Reading LED"
+      },
+      {
+       "n": "13-16",
+       "en": "Door Trim",
+       "ar": "الأبواب",
+       "canonical": "Door Trim"
+      }
+     ]
     },
     {
      "id": "lexus-rx-2020-2022",
@@ -52372,7 +52840,7 @@
      "trims": [],
      "handle": "lexus-rx-interior-protection-2020-2022",
      "status": "has_diagram",
-     "sheet": "",
+     "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/LexusRX2022-2023WMAP02.jpg?v=1721493667",
      "gap": "",
      "kitRows": [
       {
@@ -52382,12 +52850,134 @@
        "draw": [],
        "conf": [],
        "handle": "lexus-rx-interior-protection-2020-2022",
-       "pieces": []
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "AC Control",
+         "ar": "كنترول المكيف",
+         "canonical": "AC Control"
+        },
+        {
+         "n": "3-4",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "5-6",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه",
+         "canonical": "Dashboard Trim"
+        },
+        {
+         "n": "7",
+         "en": "Rear Console",
+         "ar": "الكونسول الخلفي",
+         "canonical": "Rear Console"
+        },
+        {
+         "n": "8",
+         "en": "Clock",
+         "ar": "ساعة",
+         "canonical": "The Clock"
+        },
+        {
+         "n": "9",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة",
+         "canonical": "Steering Wheel Trim"
+        },
+        {
+         "n": "10",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون",
+         "canonical": "LED Reading"
+        },
+        {
+         "n": "11",
+         "en": "Rear LED Reading",
+         "ar": "اضاءة الصالون الخلفي",
+         "canonical": "Rear Reading LED"
+        },
+        {
+         "n": "12-17",
+         "en": "Door Trim",
+         "ar": "الأبواب",
+         "canonical": "Door Trim"
+        }
+       ],
+       "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/LexusRX2022-2023WMAP02.jpg?v=1721493667"
       }
      ],
      "added": "2026-12-16 من الصفحة المرسومة lexus-rx-interior-protection-2020-2022 - مش في تصدير المتجر",
-     "pieces": [],
-     "sheetMissing": true
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "AC Control",
+       "ar": "كنترول المكيف",
+       "canonical": "AC Control"
+      },
+      {
+       "n": "3-4",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "5-6",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه",
+       "canonical": "Dashboard Trim"
+      },
+      {
+       "n": "7",
+       "en": "Rear Console",
+       "ar": "الكونسول الخلفي",
+       "canonical": "Rear Console"
+      },
+      {
+       "n": "8",
+       "en": "Clock",
+       "ar": "ساعة",
+       "canonical": "The Clock"
+      },
+      {
+       "n": "9",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة",
+       "canonical": "Steering Wheel Trim"
+      },
+      {
+       "n": "10",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون",
+       "canonical": "LED Reading"
+      },
+      {
+       "n": "11",
+       "en": "Rear LED Reading",
+       "ar": "اضاءة الصالون الخلفي",
+       "canonical": "Rear Reading LED"
+      },
+      {
+       "n": "12-17",
+       "en": "Door Trim",
+       "ar": "الأبواب",
+       "canonical": "Door Trim"
+      }
+     ]
     },
     {
      "id": "lexus-tx-2024",
@@ -52402,7 +52992,7 @@
      "trims": [],
      "handle": "lexus-tx-2024-interior-protection-kit-pre-cut-film",
      "status": "has_diagram",
-     "sheet": "",
+     "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/LexusTX24WMAP02_jpg.png?v=1785674990",
      "gap": "",
      "kitRows": [
       {
@@ -52412,12 +53002,50 @@
        "draw": [],
        "conf": [],
        "handle": "lexus-tx-2024-interior-protection-kit-pre-cut-film",
-       "pieces": []
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه",
+         "canonical": "Dashboard Trim"
+        },
+        {
+         "n": "3",
+         "en": "Air Ventiltion Trim",
+         "ar": "الهوايات",
+         "canonical": "Air Ventilation Trim"
+        }
+       ],
+       "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/LexusTX24WMAP02_jpg.png?v=1785674990"
       }
      ],
      "added": "2026-12-16 من الصفحة المرسومة lexus-tx-2024-interior-protection-kit-pre-cut-film - مش في تصدير المتجر",
-     "pieces": [],
-     "sheetMissing": true
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه",
+       "canonical": "Dashboard Trim"
+      },
+      {
+       "n": "3",
+       "en": "Air Ventiltion Trim",
+       "ar": "الهوايات",
+       "canonical": "Air Ventilation Trim"
+      }
+     ]
     }
    ]
   },
