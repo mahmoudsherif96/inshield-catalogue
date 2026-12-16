@@ -215,7 +215,11 @@
     {
       "model": "audi-q2-2017-2026",
       "why": "readability: the cabin barely reads or the highlights are clipped, so the page does not show the parts the film covers"
+    },
+    {
+      "model": "opel-insignia-protection-kit-2019-2023",
+      "why": "legible printed material in the frame: printed dealer floor mats reading THANK YOU"
     }
   ],
-  "count": 41
+  "count": 42
 }
