@@ -1,6 +1,6 @@
 {
  "note": "Nine accepted cabins placed after main inspected each at full size against the glass bar: three from cabin lane A (re-sent as 1200x800 house cards after the plain-photo hold), three from cabin lane B, the BJ30 pair (the second row replaces a CG render), and the Cadillac CT5 replacement whose bytes change without changing the row's path, so its ledger entry carries serve_as with a cache-busting query. Ledger titles and notes are main's -final wording.",
- "count": 11,
+ "count": 12,
  "entries": [
   {
    "model": "porsche-cayenne-2019-2023",
@@ -210,6 +210,24 @@
    "bytes": 180619,
    "date": "2026-12-16",
    "source_url": "https://jacen.jac.com.cn/js6/img/p91.jpg"
+  },
+  {
+   "model": "chevrolet-volt-interior-protection-kit-2015",
+   "file": "assets/img/interiors/chevrolet-volt-interior-protection-kit-2015.jpg",
+   "title": "Chevrolet Volt cabin in the studio press photo, published in Autoweek's 2015 Volt gallery",
+   "artist": "General Motors (image published by Autoweek/Hearst)",
+   "license": "Autoweek (Hearst) gallery of manufacturer press images; editorial use with attribution, not licensed for redistribution",
+   "license_class": "editorial",
+   "source_page": "https://www.autoweek.com/news/g1774456/gallery-2015-chevrolet-volt/",
+   "source_url": "https://hips.hearstapps.com/autoweek/assets/s3fs-public/2015-chevrolet-volt-001.jpg",
+   "evidence": "editorial-gallery",
+   "years_hit": [
+    2015
+   ],
+   "note": "LEFT-HAND DRIVE. Studio frame of the Volt cabin from the passenger side: black and grey perforated leather, the bowtie wheel with the digital cluster behind it, the centre screen showing the efficiency ball at 60.0 mpg, and the button-and-knob climate stack below. Behind the glass is a plain studio backdrop, so the windscreen shows only the pale cyc wall and its floor line, no scenery, no people, no other cars, no printed material. Generation is the open question on this row: the gallery is titled 2015 Volt and the exterior frames in it are the first-generation car, but the rotary knob in the centre stack is a layout I cannot place with certainty on the 2011-2015 dash rather than the 2016 car, so treat the model year as unconfirmed until someone checks it against the row's 2015. Delivered file is the house card: 1200x800 canvas of #2C2F36, photograph inset at 984x656 at +108+72, InShield lockup bottom right.",
+   "md5": "dbe5d4d788a1beab7a9e54731e1677f0",
+   "bytes": 145265,
+   "date": "2026-12-16"
   }
  ],
  "pulled": []
