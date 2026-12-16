@@ -30169,7 +30169,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/baic-x55-2023-2027.jpg"
+     "interior": null
     },
     {
      "id": "baic-x7-2023-2027",
@@ -40629,7 +40629,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": null
+     "interior": "assets/img/interiors/aston-martin-dbx-interior-protection-kit-2022-2024.jpg"
     },
     {
      "id": "aston-martin-dbs-2018-2023",
@@ -45019,7 +45019,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/im-ls6-2026-2027.jpg"
+     "interior": null
     },
     {
      "id": "im-l6-2024-2025",
@@ -53680,7 +53680,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/interiors/opel-grandland-2025-2027.jpg"
+     "interior": null
     },
     {
      "id": "opel-insignia-protection-kit-2019-2023",
@@ -53945,7 +53945,7 @@
       }
      ],
      "ownPageOnly": true,
-     "interior": null
+     "interior": "assets/img/interiors/alpine-a110-2018-2024.jpg"
     }
    ]
   },

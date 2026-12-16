@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 243,
+ "count": 242,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -919,18 +919,6 @@
    "note": "photograph from Wikimedia Commons"
   },
   {
-   "model": "baic-x55-2023-2027",
-   "file": "assets/img/interiors/baic-x55-2023-2027.jpg",
-   "title": "Baic X55 Automesse Ludwigsburg 2023 1X7A0077",
-   "artist": "Alexander-93",
-   "license": "CC BY-SA 4.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Baic_X55_Automesse_Ludwigsburg_2023_1X7A0077.jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
    "model": "bentley-mulsanne-interior-protection-kit-2020-2022",
    "file": "assets/img/interiors/bentley-mulsanne-interior-protection-kit-2020-2022.jpg",
    "title": "1985 Bentley Mulsanne Turbo sedan (2015-01-01) 03",
@@ -1063,18 +1051,6 @@
    "note": "photograph from Wikimedia Commons"
   },
   {
-   "model": "im-ls6-2026-2027",
-   "file": "assets/img/interiors/im-ls6-2026-2027.jpg",
-   "title": "Interior of IM LS6-20240523",
-   "artist": "Shwangtianyuan",
-   "license": "CC BY-SA 4.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Interior_of_IM_LS6-20240523.jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
    "model": "im-ls8-2026-2027",
    "file": "assets/img/interiors/im-ls8-2026-2027.jpg",
    "title": "IM LS8 005",
@@ -1130,18 +1106,6 @@
    "license": "CC BY 4.0",
    "license_class": "commons",
    "source_page": "https://commons.wikimedia.org/wiki/File:2026_Lepas_L6_EV_(Thailand)_interior.jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
-   "model": "opel-grandland-2025-2027",
-   "file": "assets/img/interiors/opel-grandland-2025-2027.jpg",
-   "title": "2018 Vauxhall Grandland X Interior",
-   "artist": "Vauxford",
-   "license": "CC BY-SA 4.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:2018_Vauxhall_Grandland_X_Interior.jpg",
    "evidence": "commons-file",
    "years_hit": [],
    "note": "photograph from Wikimedia Commons"
@@ -2925,6 +2889,36 @@
    "source_page": "https://car.autohome.com.cn/pic/series/5103-10.html",
    "evidence": "forwarded-card, band-walked at twice size: blown-out car park behind the glass, nothing legible, AEOLUS wordmark on the wheel is the marque. Provenance checked 2026-12-16: autohome series 5103 is titled Dongfeng Aeolus Yixuan, and the page carries no Yixuan Max reference.",
    "years_hit": []
+  },
+  {
+   "model": "aston-martin-dbx-interior-protection-kit-2022-2024",
+   "file": "assets/img/interiors/aston-martin-dbx-interior-protection-kit-2022-2024.jpg",
+   "title": "2022 Aston Martin DBX707 interior - full dash and centre console",
+   "artist": "Auto Express",
+   "license": "editorial gallery photo",
+   "license_class": "editorial",
+   "source_page": "https://www.autoexpress.co.uk/aston-martin/dbx",
+   "source_url": "https://images.autoexpress.co.uk/autoexpress/2022/07/Aston%20Martin%20DBX707%202022%20UK-9.jpg",
+   "evidence": "editorial-gallery",
+   "years_hit": [
+    2022
+   ],
+   "note": "DBX707 cabin on the UK press launch, full dash, flat-bottom wheel with the Aston wings, carbon console, yellow stitching; the only lettering is a factory glass-compliance label on the passenger window; trim is the 707, the performance version of the same 2022-2024 DBX."
+  },
+  {
+   "model": "alpine-a110-2018-2024",
+   "file": "assets/img/interiors/alpine-a110-2018-2024.jpg",
+   "title": "2022 Alpine A110 S interior - dashboard, wheel and centre console",
+   "artist": "Auto Express",
+   "license": "editorial gallery photo",
+   "license_class": "editorial",
+   "source_page": "https://www.autoexpress.co.uk/alpine/a110",
+   "source_url": "https://images.autoexpress.co.uk/autoexpress/2022/03/Alpine%20A110%20S%202022%20UK-9.jpg",
+   "evidence": "editorial-gallery",
+   "years_hit": [
+    2022
+   ],
+   "note": "A110 S cabin from the passenger door, three-pod binnacle, flat-bottom wheel with the Alpine A badge, R/N/D push-button console, Sabelt seats, orange door trim; lettering limited to the Alpine badge and the Alpine script on the dash."
   }
  ]
 }
