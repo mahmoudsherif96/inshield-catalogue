@@ -45520,7 +45520,8 @@
        "ar": "الأبواب",
        "canonical": "Door Trim"
       }
-     ]
+     ],
+     "interior": "assets/img/interiors/soueast-s08-2026-2027.jpg"
     },
     {
      "id": "soueast-s05-2024-2027",
@@ -45756,7 +45757,8 @@
        "ar": "الكونسول الوسطي",
        "canonical": "Center Console"
       }
-     ]
+     ],
+     "interior": "assets/img/interiors/soueast-s06-2024-2027.jpg"
     },
     {
      "id": "soueast-dx8s-2023-2025",
@@ -45951,7 +45953,8 @@
        "ar": "الأبواب",
        "canonical": "Door Trim"
       }
-     ]
+     ],
+     "interior": "assets/img/interiors/soueast-s07-2024-2027.jpg"
     },
     {
      "id": "soueast-s09-2025-2027",
