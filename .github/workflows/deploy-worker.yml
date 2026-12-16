@@ -21,12 +21,28 @@ jobs:
           set -euo pipefail
           test -f index.html
           test -f assets/js/app.js
-          test -f assets/data/catalogue.json
-          test -f assets/data/pages-manifest.json
-          node -e "JSON.parse(require('fs').readFileSync('assets/data/catalogue.json','utf8'))"
-          node -e "JSON.parse(require('fs').readFileSync('assets/data/pages-manifest.json','utf8'))"
           node -e "const fs=require('fs');const s=fs.readFileSync('assets/js/app.js','utf8');if(!s.includes('\u0627\u0644\u0637\u0642\u0645 \u0627\u0644\u0643\u0627\u0645\u0644')){console.error('app.js marker missing');process.exit(1)}console.log('app.js marker ok')"
           echo preflight-ok
+      - name: Reject conflict markers
+        run: |
+          set -euo pipefail
+          bad=$(grep -rIl -e '^<<<<<<< ' -e '^>>>>>>> ' assets index.html credits.html 2>/dev/null || true)
+          if [ -n "$bad" ]; then
+            echo "::error::conflict markers found, refusing to deploy"
+            echo "$bad"
+            exit 1
+          fi
+          echo no-conflict-markers
+      - name: Validate every JSON file
+        run: |
+          set -euo pipefail
+          find assets -name '*.json' -print0 | while IFS= read -r -d '' f; do
+            if ! node -e "JSON.parse(require('fs').readFileSync(process.argv[1],'utf8'))" "$f"; then
+              echo "::error::invalid JSON: $f"
+              exit 1
+            fi
+          done
+          echo all-json-parses
       - name: Stage site files
         run: |
           set -euo pipefail
