@@ -101,10 +101,6 @@
       "why": "a person is in the frame"
     },
     {
-      "model": "alfa-romeo-giulia-2016-2024",
-      "why": "a person is in the frame"
-    },
-    {
       "model": "mercedes-benz-glc-class-2023-2027",
       "why": "a person is in the frame"
     },
@@ -133,10 +129,6 @@
       "why": "a person is in the frame"
     },
     {
-      "model": "opel-mokka-protection-kit-2022-2026",
-      "why": "a person is in the frame"
-    },
-    {
       "model": "cadillac-vistiq-2026-2027",
       "why": "legible printed material in the frame"
     },
@@ -161,13 +153,9 @@
       "why": "wrong car: an Escalade IQ cabin, not this row"
     },
     {
-      "model": "porsche-macan-2021-2026",
-      "why": "readability: the cabin barely reads or the highlights are clipped, so the page does not show the parts the film covers"
-    },
-    {
       "model": "audi-q2-2017-2026",
       "why": "readability: the cabin barely reads or the highlights are clipped, so the page does not show the parts the film covers"
     }
   ],
-  "count": 29
+  "count": 26
 }

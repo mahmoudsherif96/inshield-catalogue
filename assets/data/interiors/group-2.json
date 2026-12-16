@@ -1,6 +1,6 @@
 {
  "note": "group-2 interiors: sourced by brand group (Cadillac, Volkswagen, Haval, Changan, Kia, Geely, Land Rover, BAIC, Chevrolet, Porsche, Skoda, Zeekr, Citroen, GAC, Peugeot, Toyota, Bentley, Deepal). One photo may serve several catalogue rows of the same generation; shares_cabin_with records which. Sources are Wikimedia Commons plus, where marked evidence=official-importer, the Egyptian importer gallery; every photo was inspected by eye.",
- "count": 113,
+ "count": 116,
  "entries": [
   {
    "model": "bentley-bentayga-2021-2024",
@@ -1414,6 +1414,42 @@
    "source_page": "https://www.motortrend.com/news/2018-rolls-royce-phantom-first-look-review",
    "source_url": "https://www.motortrend.com/news/2018-rolls-royce-phantom-first-look-review",
    "evidence": "Phantom VIII, LHD, covers the whole row; the lit panel across the fascia is the car's own Gallery feature, not an overlay or watermark",
+   "years_hit": []
+  },
+  {
+   "model": "porsche-macan-2021-2026",
+   "file": "assets/img/interiors/porsche-macan-2021-2026.jpg",
+   "title": "Porsche Macan S 2022 facelift interior, Car and Driver gallery",
+   "artist": "Car and Driver",
+   "license": "editorial",
+   "license_class": "editorial",
+   "source_page": "https://www.caranddriver.com/photos/g37446457/2022-porsche-macan-gts-drive-gallery/",
+   "source_url": "https://www.caranddriver.com/photos/g37446457/2022-porsche-macan-gts-drive-gallery/",
+   "evidence": "2022-on facelift cabin with the haptic centre console, all black leather, LHD; redo after a Python Green GTS was rejected on colour",
+   "years_hit": []
+  },
+  {
+   "model": "opel-mokka-protection-kit-2022-2026",
+   "file": "assets/img/interiors/opel-mokka-protection-kit-2022-2026.jpg",
+   "title": "Opel Mokka interior, Opel press image via Car and Driver ES",
+   "artist": "Opel",
+   "license": "press image via Car and Driver ES",
+   "license_class": "press",
+   "source_page": "https://www.caranddriver.com/es/opel/mokka",
+   "source_url": "https://www.caranddriver.com/es/opel/mokka",
+   "evidence": "black cabin with grey quilted seat centres, LHD; the photographed car is the Mokka-e whose cabin is the same as the petrol Mokka, so it stands for the whole row",
+   "years_hit": []
+  },
+  {
+   "model": "alfa-romeo-giulia-2016-2024",
+   "file": "assets/img/interiors/alfa-romeo-giulia-2016-2024.jpg",
+   "title": "Alfa Romeo Giulia 2020 Q4 Ti Sport interior, MotorTrend interior review photograph",
+   "artist": "MotorTrend",
+   "license": "editorial",
+   "license_class": "editorial",
+   "source_page": "https://www.motortrend.com/news/2020-alfa-romeo-giulia-interior-review/",
+   "source_url": "https://www.motortrend.com/news/2020-alfa-romeo-giulia-interior-review/",
+   "evidence": "2020 Q4 Ti Sport, black dash with red leather seats and red door cards, LHD; CAVEAT: the cabin is red, taken knowingly over an empty row because the only neutral alternative was a tan car shot against a graffiti wall; the Giulia cabin is unchanged from 2016 to the 2023 update so the row span is covered",
    "years_hit": []
   }
  ]
