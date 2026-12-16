@@ -1,6 +1,6 @@
 {
  "note": "Nine accepted cabins placed after main inspected each at full size against the glass bar: three from cabin lane A (re-sent as 1200x800 house cards after the plain-photo hold), three from cabin lane B, the BJ30 pair (the second row replaces a CG render), and the Cadillac CT5 replacement whose bytes change without changing the row's path, so its ledger entry carries serve_as with a cache-busting query. Ledger titles and notes are main's -final wording.",
- "count": 15,
+ "count": 16,
  "entries": [
   {
    "model": "porsche-cayenne-2019-2023",
@@ -280,6 +280,24 @@
    "note": "LEFT-HAND DRIVE. Facelift cabin: one continuous curved panel carries the instrument cluster and the centre screen, physical climate knobs below it, and no gear selector in the console. Through the windscreen: a dark glass-walled lobby with rope stanchions and a parasol beyond it, written as it is rather than as a plain background; no people, no other cars, no legible signage. Hyundai EU press kit for the facelift.",
    "md5": "411cbe55f2deecf8628d3027b2f26c81",
    "bytes": 147382,
+   "date": "2026-12-16"
+  },
+  {
+   "model": "honda-pilot-2018-2022",
+   "file": "assets/img/interiors/honda-pilot-2018-2022.jpg",
+   "title": "Honda Pilot (2019 facelift) cabin: three-bar centre stack, button cluster under the screen, console shifter",
+   "artist": "Hearst Autos",
+   "license": "© Hearst Autos, used with attribution",
+   "license_class": "editorial",
+   "source_page": "Autoweek gallery (URL not supplied by the sourcing lane; to be filled)",
+   "evidence": "editorial-gallery",
+   "years_hit": [
+    2019,
+    2022
+   ],
+   "note": "LEFT-HAND DRIVE. The frame is the 2019 facelift cabin, and the row opens at 2018, which is the pre-facelift dash, so this frame covers 2019 onward. Through the windscreen: a dry hillside and mountains under a plain sky, nothing else. Editorial photograph from an Autoweek gallery.",
+   "md5": "a1fd0f40eb59a5092cdfb9ed783d5220",
+   "bytes": 230340,
    "date": "2026-12-16"
   }
  ],
