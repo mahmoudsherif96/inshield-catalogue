@@ -1,6 +1,6 @@
 {
  "note": "group-2 interiors: sourced by brand group (Cadillac, Volkswagen, Haval, Changan, Kia, Geely, Land Rover, BAIC, Chevrolet, Porsche, Skoda, Zeekr, Citroen, GAC, Peugeot, Toyota, Bentley, Deepal). One photo may serve several catalogue rows of the same generation; shares_cabin_with records which. Sources are Wikimedia Commons plus, where marked evidence=official-importer, the Egyptian importer gallery; every photo was inspected by eye.",
- "count": 128,
+ "count": 129,
  "entries": [
   {
    "model": "bentley-bentayga-2021-2024",
@@ -1627,6 +1627,22 @@
     2026
    ],
    "note": "Left-hand drive, X254 generation. Straight-on from between the rear seats: both front seat backs along the bottom of the frame, the whole centre console up the middle, the full dash width from driver's door to passenger's door with both outer air vents in shot. Sienna-brown leather seats and lower dash, black upper dash, dark open-pore wood on the dash and doors with a fine red pinstripe, gloss black console top. Centre portrait screen shows the navigation map with route and search fields; driver's display shows the digital speedo. Through the glass, window by window: windscreen a plain pale concrete wall with vertical seams and no lettering; left front window the same wall plus the driver's door mirror, whose glass reflects bare tree branches against a pale sky; right front window the same wall plus the passenger mirror, also reflecting bare branches and sky. Nothing legible or identifiable in any of the three. No people, no plate, no watermark. This is the X254 launch cabin as shown at the June 2022 world premiere and sold from model year 2023; it represents 2023-2026, and the row's 2027 year is not covered by this photograph."
+  },
+  {
+   "model": "toyota-fortuner-2019-2026",
+   "file": "assets/img/interiors/toyota-fortuner-2019-2026.jpg",
+   "title": "2021 Toyota Fortuner facelift cabin, left-hand drive, straight-on from between the front seats: full-width dash, tan leather seats and knee pads, gloss black centre console with the automatic shifter, 8-inch touchscreen flanked by knobs, twin-dial cluster",
+   "artist": "Toyota press photograph, distributed through the Zigwheels UAE gallery (zigwheels.ae)",
+   "license": "© Zigwheels UAE (zigwheels.ae) for the published page; image is a Toyota press photograph, not licensed for redistribution; used at the client's direction",
+   "license_class": "official",
+   "source_page": "https://www.zigwheels.ae/new-cars/toyota/fortuner",
+   "source_url": "https://imagecdn.zigwheels.ae/large/gallery/interior/40/424/toyota-fortuner-dashboard-view-949275.jpg",
+   "evidence": "official-press",
+   "years_hit": [
+    2021,
+    2026
+   ],
+   "note": "Left-hand drive, 2021-on AN160 facelift. Straight-on from between the front seats: full dash width and the whole centre console in frame, both front seats along the bottom. Black dash top and door uppers, tan leather seats and knee pads, gloss black console with the automatic shifter, 8-inch touchscreen flanked by knobs, twin-dial instrument cluster. Screen: Toyota infotainment menu with a source list, no map. Through the glass, window by window: windscreen a bay of water with a long low bridge running left to the shoreline and a distant tower right of centre, plus a green band across the lower windscreen and along the left A-pillar that reads as a reflection or the windscreen's own tint band and cannot be identified; rear-view mirror a reflected interior with a light headrest and seat tops, nothing more identifiable; driver's window water and sky past the A-pillar; passenger window water and sky plus the door mirror housing. No people, no plate, no signage, no watermark. This is the 2021-on facelift cabin and covers 2021-2026; the 2019-2020 pre-facelift dash is a gap on this row."
   }
  ]
 }

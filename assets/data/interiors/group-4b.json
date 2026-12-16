@@ -82,10 +82,6 @@
       "why": "a person is in the frame"
     },
     {
-      "model": "toyota-fortuner-2019-2026",
-      "why": "a person is in the frame"
-    },
-    {
       "model": "mercedes-benz-eqc-class-2020-2024",
       "why": "a person is in the frame"
     },
@@ -114,5 +110,5 @@
       "why": "legible printed material in the frame"
     }
   ],
-  "count": 16
+  "count": 15
 }
