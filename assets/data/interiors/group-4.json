@@ -1,6 +1,6 @@
 {
  "note": "group 4 (cabin-batch-2): MG rows first; Soueast S06/S07 frames held back pending a photographic (non-studio) frame",
- "count": 9,
+ "count": 10,
  "entries": [
   {
    "model": "mg-rx9-2023-2027",
@@ -99,6 +99,17 @@
    "license_class": "unclear",
    "source_page": "https://www.autohome.com.cn/cars/imgs-5824-x-10-x/0.html",
    "evidence": "autohome interior gallery whose page title is 极狐 阿尔法S ARCFOX极狐; ARCFOX fox emblem on the wheel, wide dash screen, console and front seats in frame, no people",
+   "years_hit": []
+  },
+  {
+   "model": "cupra-ateca-interior-protection-kit-2021-2024",
+   "file": "assets/img/interiors/cupra-ateca-2021-2024.jpg",
+   "title": "Cupra Ateca cabin (autohome interior gallery, series 4707)",
+   "artist": "autohome (汽车之家) gallery",
+   "license": "",
+   "license_class": "unclear",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-4707-x-10-x/0.html",
+   "evidence": "autohome gallery whose page title is Cupra Ateca; copper Cupra badge on the wheel, dash with centre screen and climate panel, centre console with shifter and pedals in frame; motor-show frame cropped on all sides to remove bystanders and the autohome corner watermark",
    "years_hit": []
   }
  ]
