@@ -24361,7 +24361,8 @@
        ],
        "piecesFrom": "drawing.legends.json"
       }
-     ]
+     ],
+     "interior": "assets/img/interiors/haval-xiolmax-interior-protection-kit-2023.jpg"
     },
     {
      "id": "haval-h7-interior-protection-kit-2025-2027",

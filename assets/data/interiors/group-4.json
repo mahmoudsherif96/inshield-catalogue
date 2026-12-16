@@ -1,6 +1,6 @@
 {
  "note": "group 4 (cabin-batch-2): MG rows first; Soueast S06/S07 frames held back pending a photographic (non-studio) frame",
- "count": 20,
+ "count": 21,
  "entries": [
   {
    "model": "mg-rx9-2023-2027",
@@ -229,6 +229,19 @@
    "license_class": "press",
    "source_page": "https://www.autohome.com.cn/cars/imgs-6590-x-10-x/0.html",
    "evidence": "steering-wheel badge reads 北京; BJ60 dash with widescreen and wood-look band; page title names 北京越野BJ60 2023款 2.0T 千里版 五座",
+   "years_hit": [
+    2023
+   ]
+  },
+  {
+   "model": "haval-xiolmax-interior-protection-kit-2023",
+   "file": "assets/img/interiors/haval-xiolmax-interior-protection-kit-2023.jpg",
+   "title": "哈弗枭龙MAX 2023款 1.5L Hi4 105 四驱领航版 interior",
+   "artist": "Great Wall / Haval (manufacturer press image via autohome)",
+   "license": "manufacturer press image",
+   "license_class": "press",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-7150-62438-10-x/0.html",
+   "evidence": "steering-wheel badge reads HAVAL; 枭龙MAX dash with the triple wide screen and rotary console selector; page specname names 2023款 1.5L Hi4 105 四驱领航版",
    "years_hit": [
     2023
    ]
