@@ -3540,3 +3540,14 @@ body.has-host-badge .kp-bar { bottom: calc(72px + env(safe-area-inset-bottom)); 
 
 /* القطعة من غير رقم على الرسم: الشارة الفاضية ما تبانش كدائرة سودا */
 .kp-list .kp-num:empty { visibility: hidden; }
+
+/* الرسم على الكارت بيبان باهت: الخط الليموني رفيع، ولما الصفحة ١٠٧٢px
+   بتتعرض في كارت ٣٠٠px الخط بينزل تحت البكسل. الفلتر بيرفع الإضاءة
+   والتشبع من غير أي إعادة تصدير للصورة. */
+.mc-photo img.km-page.is-full,
+.fc-img img.km-page.is-full,
+.kc-img img.km-page.is-full,
+.ki-stage img.km-page.is-full,
+.km-main img.km-page.is-full {
+  filter: brightness(1.28) contrast(1.22) saturate(1.45);
+}
