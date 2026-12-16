@@ -1247,7 +1247,8 @@
           ['Door Handle Trim', '\u0645\u0642\u0628\u0636 \u0627\u0644\u0628\u0627\u0628', ['door handle trim']],
           ['Cup Holder', '\u062d\u0627\u0645\u0644 \u0627\u0644\u0627\u0643\u0648\u0627\u0628', ['cup holder']],
           ['Sunglasses Pocket', '\u0646\u0638\u0627\u0631\u0629', ['sunglasses pocket']],
-          ['The Clock', '\u0627\u0644\u0633\u0627\u0639\u0629', ['the clock', 'clock']]
+          ['The Clock', '\u0627\u0644\u0633\u0627\u0639\u0629', ['the clock', 'clock']],
+          ['Left Mirror Control', '\u062a\u062d\u0643\u0645 \u0627\u0644\u0645\u0631\u0627\u0629', ['left mirror control']]
         ];
         var CANON_BY_AR = {}, CANON_BY_EN = {};
         CANON_LIST.forEach(function (row) {
@@ -2255,8 +2256,8 @@
     var base = 'assets/img/kit/kit-diagram-' + (ar ? 'ar' : 'en');
     return '<figure class="kit-figure">' +
       '<picture>' +
-        '<source media="(max-width:759px)" srcset="' + base + '-m.svg?v=3">' +
-        '<img src="' + base + '.svg?v=3" alt="' + (ar ? 'قطع الكيت السبعة في مكانها في العربية' : 'The seven kit pieces in place in the car') + '" loading="lazy" decoding="async">' +
+        '<source media="(max-width:759px)" srcset="' + base + '-m.svg?v=4">' +
+        '<img src="' + base + '.svg?v=4" alt="' + (ar ? 'قطع الكيت السبعة في مكانها في العربية' : 'The seven kit pieces in place in the car') + '" loading="lazy" decoding="async">' +
       '</picture>' +
       '</figure>';
   }
