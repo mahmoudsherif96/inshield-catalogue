@@ -4261,3 +4261,8 @@ h1, .hero h1, .page-head h1, .sp-h { font-size: 23px; line-height: 1.28; font-we
 .sp-cats .cat-name, .sp-h { text-shadow: none; filter: none; }
 .cat-art .dg-sil { width: 100%; height: 100%; display: block; }
 .cat-art { display: flex; align-items: center; justify-content: center; }
+
+/* الشريحة الأولى: صورة العميل نفسها، مليانة الشاشة على الموبايل والديسكتوب */
+.hs-slide.is-hero .hs-photo{position:absolute;inset:0;display:block;overflow:hidden}
+.hs-slide.is-hero .hs-img{object-position:50% 45%}
+@media (max-width:759px){ .hs-slide.is-hero .hs-img{object-position:50% 50%} }
