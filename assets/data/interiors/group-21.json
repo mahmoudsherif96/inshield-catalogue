@@ -1,6 +1,6 @@
 {
  "note": "Nine accepted cabins placed after main inspected each at full size against the glass bar: three from cabin lane A (re-sent as 1200x800 house cards after the plain-photo hold), three from cabin lane B, the BJ30 pair (the second row replaces a CG render), and the Cadillac CT5 replacement whose bytes change without changing the row's path, so its ledger entry carries serve_as with a cache-busting query. Ledger titles and notes are main's -final wording.",
- "count": 24,
+ "count": 25,
  "entries": [
   {
    "model": "porsche-cayenne-2019-2023",
@@ -399,7 +399,7 @@
    "license_class": "editorial",
    "source_page": "Autohome gallery (URL not supplied by the sourcing lane; to be filled)",
    "evidence": "editorial-gallery",
-   "note": "LEFT-HAND DRIVE. White studio cyclorama behind the glass, Xpeng mark on the wheel boss, the twin-screen dash and the floating centre console. Two stickers sit on the upper right of the windscreen: a yellow Chinese regulatory sticker and a green disc sticker. They are inside the car and small, so the frame passes the rules, but the screen is not clean and the note says so rather than claiming it is.",
+   "note": "LEFT-HAND DRIVE. White studio cyclorama. Through the windscreen and side glass only the studio backdrop is visible. Inside the top right of the frame a yellow airbag warning label sits on the passenger sun visor and a round olive-green disc sticker is stuck to the glass below it. Both are inside the car and small, so the frame passes the rules, but the screen is not clean and the note says so rather than claiming it is. Xpeng mark on the wheel boss, twin-screen dash, floating centre console.",
    "card": "1200x800",
    "md5": "d1360abd8eb1a5c776f77a0747c1b940",
    "bytes": 131029,
@@ -414,7 +414,7 @@
    "license_class": "editorial",
    "source_page": "Autohome gallery (URL not supplied by the sourcing lane; to be filled)",
    "evidence": "editorial-gallery",
-   "note": "LEFT-HAND DRIVE. Tan cabin of the Avatr 12. This is the 2025 Kim Jones limited edition, so the upholstery and trim materials are specific to that edition; the cabin structure, screens, wheel and console are the standard car's. The standard 2024 gallery was rejected first: every wide frame had a red city bus through the windscreen.",
+   "note": "LHD tan cabin, dark studio reflections through the glass with nothing readable behind it. The upholstery belongs to the 2025 Kim Jones limited edition rather than the standard car, and the standard 2024款 gallery was rejected because a red city bus with legible livery is visible through the windscreen on every wide frame, making the limited edition the only Avatr 12 frame that passed the glass test. The cabin structure, screens, wheel and console are the standard car's.",
    "card": "1200x800",
    "md5": "c8132dec56e2ba34ba6f0d0c64cdd5ef",
    "bytes": 139763,
@@ -434,6 +434,21 @@
    "md5": "3c30cc299c466248e54da8e643675005",
    "bytes": 186590,
    "date": "2026-12-16"
+  },
+  {
+   "model": "kaiyi-x3-2022",
+   "file": "assets/img/interiors/kaiyi-x3-2022.jpg",
+   "title": "Kaiyi X3 cabin, Autohome editorial photograph",
+   "artist": "Autohome",
+   "license": "© Autohome, editorial use with attribution",
+   "license_class": "editorial",
+   "source_page": "Autohome gallery (URL not supplied by the sourcing lane; to be filled)",
+   "evidence": "editorial-gallery",
+   "note": "LEFT-HAND DRIVE. Kaiyi diamond badge on the wheel boss, three round air vents above the freestanding centre screen, factory UI on that screen, red-stitched seats. Behind the glass: plain white overexposure with nothing in it. The frame is the 2021款 car and the row opens at 2022: the cabin is the same, one model-year label apart, which is a deliberate accepted case rather than a slip.",
+   "md5": "24604332ca94922e10ea098755b52696",
+   "bytes": 136518,
+   "date": "2026-12-16",
+   "card": "1200x800"
   }
  ],
  "pulled": []
