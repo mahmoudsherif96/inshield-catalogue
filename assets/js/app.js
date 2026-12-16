@@ -2852,11 +2852,27 @@
     /* صفحة مركّبة من غير سجل قطع: القايمة ما تبقاش فاضية. الخيار الوحيد
        هو الطقم الكامل، والعميل يقدر يبني رسالته ويبعتها بدل ما يقف على
        صفحة مفيش فيها حاجة تتختار. القطع الحقيقية بتيجي بعد كده من الليجند. */
+    /* القطع المشتركة: هي اللي بتتباع في كل عربية تقريباً. بتتعرض من غير
+       أرقام، لأن الرقم اللي مش مقروء من ليجند الصفحة دي بيشاور على حاجة
+       مش موجودة على رسمها. الأرقام بتفضل بس للصفحات اللي ليجلندها مقروء. */
+    var COMMON_PIECES = [
+      { id: 'gen-screen', ar: '\u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629', en: 'Display Screen' },
+      { id: 'gen-dash', ar: '\u0627\u0644\u0639\u062f\u0627\u062f\u0627\u062a', en: 'Dashboard' },
+      { id: 'gen-console', ar: '\u0627\u0644\u0643\u0648\u0646\u0633\u0648\u0644 \u0627\u0644\u0648\u0633\u0637\u064a', en: 'Center Console' },
+      { id: 'gen-doors', ar: '\u0627\u0644\u0623\u0628\u0648\u0627\u0628', en: 'Door Trim' }
+    ];
+    var commonRows = COMMON_PIECES.map(function (p2) {
+      return '<li class="kp-row"><span class="kp-num" dir="ltr"></span>' +
+        '<span class="kp-names"><span class="kp-ar">' + esc(p2.ar) + '</span>' +
+        '<span class="kp-en" dir="ltr">' + esc(p2.en) + '</span></span>' +
+        '<input class="kp-check" type="checkbox" checked data-slot="' + p2.id + '" aria-label="' + esc(p2.ar) + '"></li>';
+    }).join('');
     var wholeKitBlock = '<ul class="kp-list" id="kpList">' +
-      '<li class="kp-row"><span class="kp-num" dir="ltr"></span>' +
+      '<li class="kp-row is-full"><span class="kp-num" dir="ltr"></span>' +
       '<span class="kp-names"><span class="kp-ar">' + esc(fullSet.ar) + '</span>' +
       '<span class="kp-en" dir="ltr">' + esc(fullSet.en) + '</span></span>' +
       '<input class="kp-check" type="checkbox" checked data-slot="full-set" aria-label="' + esc(fullSet.ar) + '"></li>' +
+      commonRows +
       '</ul>' +
       '<p class="kp-count" id="kpCount"></p>' +
       '<p class="kp-warn" id="kpWarn" hidden>' + bi('\u0627\u062e\u062a\u0627\u0631 \u0642\u0637\u0639\u0629 \u0648\u0627\u062d\u062f\u0629 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644.', 'Tick at least one piece.') + '</p>';

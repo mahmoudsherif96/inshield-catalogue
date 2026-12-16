@@ -3537,3 +3537,6 @@ body.has-host-badge .kp-bar { bottom: calc(72px + env(safe-area-inset-bottom)); 
 .work-tile.is-fb .fb-video span iframe { width: 100% !important; }
 .work-tile.is-fb .wt-cap { display: block; padding: 8px 12px 2px; }
 .wt-fblink { display: inline-block; padding: 0 12px 10px; font-size: 12px; color: #6B6F6A; }
+
+/* القطعة من غير رقم على الرسم: الشارة الفاضية ما تبانش كدائرة سودا */
+.kp-list .kp-num:empty { visibility: hidden; }
