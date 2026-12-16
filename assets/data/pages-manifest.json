@@ -1857,7 +1857,7 @@
     0.6792
    ],
    "card": 1,
-   "missingFile": true
+   "missingFile": false
   },
   {
    "handle": "bmw-x3-2027-2026-interior-protection-kit",
@@ -5644,7 +5644,7 @@
     0.6783
    ],
    "card": 1,
-   "missingFile": true
+   "missingFile": false
   },
   {
    "handle": "jaecoo-5-2026-2027-interior-protection-kit-pre-cut-film",
@@ -7830,7 +7830,7 @@
     0.7787
    ],
    "card": 1,
-   "missingFile": true
+   "missingFile": false
   },
   {
    "handle": "mitsubishi-outlander-phev-protection-kit-2022-2024",
