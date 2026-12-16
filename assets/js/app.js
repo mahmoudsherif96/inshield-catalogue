@@ -2720,13 +2720,13 @@
 
   /* صورة الصفحة كاملة على الكارت: ملف الموديل نفسه، من غير أي قص من شبكة.
      الخلية كانت بتعرض عربية تانية باسم عربية تانية - الكارت مش مكانها. */
-  function pageFullImg(pg, extra) {
+  function pageFullImg(pg, extra, forceFull) {
     if (!pg || !pg.png) return '';
     /* كارت مقصوص وقت البناء: ملف منفصل فيه الرسم بس، من غير شريط الليجند
        المطبوع. الليجند بيتبني من صورة الصفحة الكاملة (ab محسوب لكل صفحة). */
     var ent = pg.entry || pg;
     var cardH = ent.handle || String(pg.png).replace(/\.webp$/i, '');
-    if (ent.card && cardH) {
+    if (!forceFull && ent.card && cardH) {
       return '<img class="km-page is-full' + (extra ? ' ' + extra : '') + '" src="assets/img/cards/' + esc(cardH) +
         '.webp" alt="" loading="lazy" decoding="async" onerror="' + "this.style.display='none';var p=this.parentNode;if(p)p.classList.add('is-nofig')" + '">';
     }
@@ -2788,7 +2788,7 @@
       (trimList ? '<p class="ki-meta">' + bi('\u0627\u0644\u0641\u0626\u0627\u062a:\u00a0', 'Trims:\u00a0') +
         '<span dir="ltr">' + trimList + '</span></p>' : '') +
       '</div>' +
-      '<div class="ki-stage">' + (pg ? pageFullImg(pg) : kpStageHTML()) + '</div>' +
+      '<div class="ki-stage">' + (pg ? pageFullImg(pg, '', true) : kpStageHTML()) + '</div>' +
       kpPickHTML(m) +
       modeBlockHTML() +
       '<div class="ki-contacts">' +
