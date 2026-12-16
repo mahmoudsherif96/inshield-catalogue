@@ -4266,3 +4266,14 @@ h1, .hero h1, .page-head h1, .sp-h { font-size: 23px; line-height: 1.28; font-we
 .hs-slide.is-hero .hs-photo{position:absolute;inset:0;display:block;overflow:hidden}
 .hs-slide.is-hero .hs-img{object-position:50% 45%}
 @media (max-width:759px){ .hs-slide.is-hero .hs-img{object-position:50% 50%} }
+
+/* رسمة الكيت: البلاتة الغامقة جوه الرسمة بس، مفيش ظل ولا جلو */
+.kit-figure { margin: 0 0 26px; background: #2c3036; border-radius: 20px; padding: 18px 16px; }
+.kit-figure picture { display: block; }
+.kit-figure img { display: block; width: 100%; height: auto; }
+.cat-art .dg-sil { width: 100%; height: 100%; display: block; }
+.cat-art { display: flex; align-items: center; justify-content: center; }
+.cat-art .dg-piece { fill: #95cb73; stroke: #3f7a2e; stroke-width: 3; filter: none; stroke-linejoin: round; }
+.cat-art .dg-detail { stroke: #3f7a2e; stroke-width: 3; filter: none; }
+.sp-cats .cat-name, .sp-h { text-shadow: none; filter: none; }
+@media (max-width: 759px) { .kit-figure { padding: 10px 8px; border-radius: 16px; } }
