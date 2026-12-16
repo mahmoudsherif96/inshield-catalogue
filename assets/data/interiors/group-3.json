@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 71,
+ "count": 72,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -136,6 +136,18 @@
    "years_hit": [
     2020
    ]
+  },
+  {
+   "model": "exeed-vx-2024-2027",
+   "file": "assets/img/interiors/exeed-vx-2024-2027.jpg",
+   "title": "Exeed Lanyue (VX) front cabin, exeedcars.com model page banner 12",
+   "artist": "Exeed (Chery)",
+   "license": "Manufacturer press asset",
+   "license_class": "official-press",
+   "source_page": "https://www.exeedcars.com/xt/lanyue/",
+   "evidence": "manufacturer-model-page",
+   "years_hit": [],
+   "note": "manufacturer render, not a photograph"
   },
   {
    "model": "fiat-500x-2024-2026",
