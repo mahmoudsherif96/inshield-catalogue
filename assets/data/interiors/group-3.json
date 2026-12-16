@@ -1,0 +1,89 @@
+{
+ "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
+ "count": 7,
+ "entries": [
+  {
+   "model": "volvo-ex30-2025-2027",
+   "file": "assets/img/interiors/volvo-ex30-2025-2027.jpg",
+   "title": "Volvo EX30 Extended Range Cloud Blue interior view.jpg",
+   "artist": "Ethan Llamas",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AVolvo_EX30_Extended_Range_Cloud_Blue_interior_view.jpg",
+   "evidence": "commons-category-title",
+   "years_hit": []
+  },
+  {
+   "model": "volvo-v90-2020-2024",
+   "file": "assets/img/interiors/volvo-v90-2020-2024.jpg",
+   "title": "2023 Volvo V90 Cross Country interior.jpg",
+   "artist": "deathpallie325",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A2023_Volvo_V90_Cross_Country_interior.jpg",
+   "evidence": "commons-category-title",
+   "years_hit": [
+    2023
+   ]
+  },
+  {
+   "model": "volvo-s90-2023-2024",
+   "file": "assets/img/interiors/volvo-s90-2023-2024.jpg",
+   "title": "VOLVO S90 INTERIOR.jpg",
+   "artist": "Dinkun Chen",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AVOLVO_S90_INTERIOR.jpg",
+   "evidence": "commons-category-title",
+   "years_hit": []
+  },
+  {
+   "model": "volvo-v60-2019-2024",
+   "file": "assets/img/interiors/volvo-v60-2019-2024.jpg",
+   "title": "2020 Volvo S60 T8 Twin Engine AWD R-Design (Cockpit).jpg",
+   "artist": "Chanokchon",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A2020_Volvo_S60_T8_Twin_Engine_AWD_R-Design_%28Cockpit%29.jpg",
+   "evidence": "commons-category-title",
+   "years_hit": [
+    2020
+   ]
+  },
+  {
+   "model": "hyundai-elantra-cn7-2020-2026",
+   "file": "assets/img/interiors/hyundai-elantra-cn7-2020-2026.jpg",
+   "title": "2021 Hyundai Elantra 1.6 Premium black interior view in Brunei.jpg",
+   "artist": "AIMHO'S REBELLION 8490s",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A2021_Hyundai_Elantra_1.6_Premium_black_interior_view_in_Brunei.jpg",
+   "evidence": "commons-category-title",
+   "years_hit": [
+    2021
+   ]
+  },
+  {
+   "model": "mazda-cx-5-2019-2026",
+   "file": "assets/img/interiors/mazda-cx-5-2019-2026.jpg",
+   "title": "Mazda CX5 LHD interior.jpg",
+   "artist": "Michał Derela",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AMazda_CX5_LHD_interior.jpg",
+   "evidence": "commons-category-title",
+   "years_hit": []
+  },
+  {
+   "model": "subaru-outback-protection-kit-2020-2024",
+   "file": "assets/img/interiors/subaru-outback-protection-kit-2020-2024.jpg",
+   "title": "Subaru E-Outback Interior Singapore 030526.jpg",
+   "artist": "Leongyy02",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ASubaru_E-Outback_Interior_Singapore_030526.jpg",
+   "evidence": "commons-category-title",
+   "years_hit": []
+  }
+ ]
+}
