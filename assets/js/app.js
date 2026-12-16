@@ -1215,7 +1215,12 @@
         /* قطع الكيت المسجلة على صف الكيت نفسه (من سجلات ليجند حزمة الرسم)
            بتغلب الملف القديم: ده اللي بيتكتب في catalogue.json */
         /* اسم قطعة جديد من طباعة الشيت: بيتسجل هنا لو الليجند مش لاقيه */
-        if (!CANON['\u0646\u0638\u0627\u0631\u0629']) CANON['\u0646\u0638\u0627\u0631\u0629'] = 'Sunglasses Pocket';
+        /* أسماء القطع الجديدة من طباعة الشيت */
+        [['\u0646\u0638\u0627\u0631\u0629', 'Sunglasses Pocket'],
+         ['\u0627\u0644\u0645\u0642\u0627\u0639\u062f', 'Seating'],
+         ['\u0627\u0644\u0645\u0642\u0627\u0639\u062f', 'Seat']].forEach(function (kv) {
+          if (!CANON[kv[0]]) CANON[kv[0]] = kv[1];
+        });
         (CAT.brands || []).forEach(function (b) {
           (b.models || []).forEach(function (m) {
             if (!m.handle) return;

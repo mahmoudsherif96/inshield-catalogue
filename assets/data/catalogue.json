@@ -1658,7 +1658,91 @@
        "yt": 2027,
        "draw": [],
        "conf": [],
-       "handle": "byd-ti7-2027-2025-interior-protection-kit"
+       "handle": "byd-ti7-2027-2025-interior-protection-kit",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3",
+         "en": "AC Control",
+         "ar": "كنترول المكيف"
+        },
+        {
+         "n": "4",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "5",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون"
+        },
+        {
+         "n": "6",
+         "en": "Sunglasses Pocket",
+         "ar": "نظارة"
+        },
+        {
+         "n": "7",
+         "en": "Rear AC Control",
+         "ar": "كنترول التكييف الخلفي"
+        },
+        {
+         "n": "8-15",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3",
+       "en": "AC Control",
+       "ar": "كنترول المكيف"
+      },
+      {
+       "n": "4",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "5",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون"
+      },
+      {
+       "n": "6",
+       "en": "Sunglasses Pocket",
+       "ar": "نظارة"
+      },
+      {
+       "n": "7",
+       "en": "Rear AC Control",
+       "ar": "كنترول التكييف الخلفي"
+      },
+      {
+       "n": "8-15",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -1684,7 +1768,81 @@
        "yt": 2024,
        "draw": [],
        "conf": [],
-       "handle": "byd-yuan-up-2024-interior-protection-kit-pre-cut-film"
+       "handle": "byd-yuan-up-2024-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3-5",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "6",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "7",
+         "en": "Rear AC Control",
+         "ar": "كنترول التكييف الخلفي"
+        },
+        {
+         "n": "8-9",
+         "en": "Seats Trim",
+         "ar": "المقعد"
+        },
+        {
+         "n": "10-13",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3-5",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "6",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "7",
+       "en": "Rear AC Control",
+       "ar": "كنترول التكييف الخلفي"
+      },
+      {
+       "n": "8-9",
+       "en": "Seats Trim",
+       "ar": "المقعد"
+      },
+      {
+       "n": "10-13",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -1761,7 +1919,91 @@
        "yt": 2023,
        "draw": [],
        "conf": [],
-       "handle": "yangwang-u8-2024-2025-interior-protection-kit-pre-cut-film"
+       "handle": "yangwang-u8-2024-2025-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "3-4",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "5",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "6-7",
+         "en": "Rear Console",
+         "ar": "الكونسول الخلفي"
+        },
+        {
+         "n": "8-9",
+         "en": "Rear Screen",
+         "ar": "الشاشة الخلفية"
+        },
+        {
+         "n": "10",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون"
+        },
+        {
+         "n": "11-20",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "3-4",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "5",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "6-7",
+       "en": "Rear Console",
+       "ar": "الكونسول الخلفي"
+      },
+      {
+       "n": "8-9",
+       "en": "Rear Screen",
+       "ar": "الشاشة الخلفية"
+      },
+      {
+       "n": "10",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون"
+      },
+      {
+       "n": "11-20",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -1787,7 +2029,71 @@
        "yt": 2027,
        "draw": [],
        "conf": [],
-       "handle": "byd-ultra-ev-2026-2027-interior-protection-kit-pre-cut-film"
+       "handle": "byd-ultra-ev-2026-2027-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "3-6",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "7",
+         "en": "Rear AC",
+         "ar": "التكييف الخلفي"
+        },
+        {
+         "n": "8",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون"
+        },
+        {
+         "n": "9-16",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "3-6",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "7",
+       "en": "Rear AC",
+       "ar": "التكييف الخلفي"
+      },
+      {
+       "n": "8",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون"
+      },
+      {
+       "n": "9-16",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -1813,7 +2119,101 @@
        "yt": 2025,
        "draw": [],
        "conf": [],
-       "handle": "byd-tang-l-interior-protection-kit-2025"
+       "handle": "byd-tang-l-interior-protection-kit-2025",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3",
+         "en": "AC Control",
+         "ar": "كنترول المكيف"
+        },
+        {
+         "n": "4",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "5-7",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "8",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "9",
+         "en": "Rear Console",
+         "ar": "الكونسول الخلفي"
+        },
+        {
+         "n": "10",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون"
+        },
+        {
+         "n": "11-16",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3",
+       "en": "AC Control",
+       "ar": "كنترول المكيف"
+      },
+      {
+       "n": "4",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "5-7",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "8",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "9",
+       "en": "Rear Console",
+       "ar": "الكونسول الخلفي"
+      },
+      {
+       "n": "10",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون"
+      },
+      {
+       "n": "11-16",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -1839,7 +2239,71 @@
        "yt": 2024,
        "draw": [],
        "conf": [],
-       "handle": "byd-song-pro-interior-protection-kit-2024"
+       "handle": "byd-song-pro-interior-protection-kit-2024",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "3-4",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "5",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "6",
+         "en": "Rear AC Control",
+         "ar": "كنترول التكييف الخلفي"
+        },
+        {
+         "n": "7-14",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "3-4",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "5",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "6",
+       "en": "Rear AC Control",
+       "ar": "كنترول التكييف الخلفي"
+      },
+      {
+       "n": "7-14",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -1904,10 +2368,74 @@
        "yt": 2027,
        "draw": [],
        "conf": [],
-       "handle": "byd-sealion-06-ev-2025-2027-interior-protection-kit-pre-cut-film"
+       "handle": "byd-sealion-06-ev-2025-2027-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2-3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "4-5",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "6",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "7",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون"
+        },
+        {
+         "n": "8-11",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
       }
      ],
-     "interior": "assets/img/interiors/byd-sealion-06-ev-2025-2027.jpg"
+     "interior": "assets/img/interiors/byd-sealion-06-ev-2025-2027.jpg",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2-3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "4-5",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "6",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "7",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون"
+      },
+      {
+       "n": "8-11",
+       "en": "Door Trim",
+       "ar": "الأبواب"
+      }
+     ]
     },
     {
      "id": "byd-sealion-05-ev-2025",
@@ -2191,7 +2719,91 @@
        "yt": 2024,
        "draw": [],
        "conf": [],
-       "handle": "seal-06-dm-i-2024-interior-protection-kit-pre-cut-film"
+       "handle": "seal-06-dm-i-2024-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "4-5",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "6",
+         "en": "Rear Console",
+         "ar": "الكونسول الخلفي"
+        },
+        {
+         "n": "7",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "8-9",
+         "en": "Seats Trim",
+         "ar": "المقعد"
+        },
+        {
+         "n": "10-13",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "4-5",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "6",
+       "en": "Rear Console",
+       "ar": "الكونسول الخلفي"
+      },
+      {
+       "n": "7",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "8-9",
+       "en": "Seats Trim",
+       "ar": "المقعد"
+      },
+      {
+       "n": "10-13",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -2331,7 +2943,61 @@
        "yt": 2025,
        "draw": [],
        "conf": [],
-       "handle": "byd-qin-l-ev-2025-interior-protection-kit-pre-cut-film"
+       "handle": "byd-qin-l-ev-2025-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "AC Control",
+         "ar": "كنترول المكيف"
+        },
+        {
+         "n": "3-4",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "5",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون"
+        },
+        {
+         "n": "6-11",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "AC Control",
+       "ar": "كنترول المكيف"
+      },
+      {
+       "n": "3-4",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "5",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون"
+      },
+      {
+       "n": "6-11",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -2357,10 +3023,74 @@
        "yt": 2027,
        "draw": [],
        "conf": [],
-       "handle": "byd-qin-l-dm-i-2026-2027-interior-protection-kit-pre-cut-film"
+       "handle": "byd-qin-l-dm-i-2026-2027-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "AC Control",
+         "ar": "كنترول المكيف"
+        },
+        {
+         "n": "3-5",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "6-7",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "8",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "9-20",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
       }
      ],
-     "ownPageOnly": true
+     "ownPageOnly": true,
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "AC Control",
+       "ar": "كنترول المكيف"
+      },
+      {
+       "n": "3-5",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "6-7",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "8",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "9-20",
+       "en": "Door Trim",
+       "ar": "الأبواب"
+      }
+     ]
     },
     {
      "id": "byd-qin-l-dm-i-2024",
@@ -2384,7 +3114,71 @@
        "yt": 2024,
        "draw": [],
        "conf": [],
-       "handle": "byd-qin-l-dm-i-2024-interior-protection-kit-pre-cut-film"
+       "handle": "byd-qin-l-dm-i-2024-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "AC Control",
+         "ar": "كنترول المكيف"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "4-5",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "6",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "7-12",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "AC Control",
+       "ar": "كنترول المكيف"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "4-5",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "6",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "7-12",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -2454,7 +3248,81 @@
        "yt": 2025,
        "draw": [],
        "conf": [],
-       "handle": "byd-han-interior-protection-kit-2025"
+       "handle": "byd-han-interior-protection-kit-2025",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "4-5",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "6",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "7-8",
+         "en": "Seats Trim",
+         "ar": "المقعد"
+        },
+        {
+         "n": "9-16",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "4-5",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "6",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "7-8",
+       "en": "Seats Trim",
+       "ar": "المقعد"
+      },
+      {
+       "n": "9-16",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -2480,7 +3348,91 @@
        "yt": 2023,
        "draw": [],
        "conf": [],
-       "handle": "byd-frigate-07-2023-interior-protection-kit-pre-cut-film"
+       "handle": "byd-frigate-07-2023-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "4-6",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "7",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "8",
+         "en": "Rear AC Control",
+         "ar": "كنترول التكييف الخلفي"
+        },
+        {
+         "n": "9",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون"
+        },
+        {
+         "n": "10-20",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "4-6",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "7",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "8",
+       "en": "Rear AC Control",
+       "ar": "كنترول التكييف الخلفي"
+      },
+      {
+       "n": "9",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون"
+      },
+      {
+       "n": "10-20",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -2506,7 +3458,71 @@
        "yt": 2023,
        "draw": [],
        "conf": [],
-       "handle": "byd-e9-2023-interior-protection-kit-pre-cut-film"
+       "handle": "byd-e9-2023-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "4-7",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "8",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "9-16",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "4-7",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "8",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "9-16",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -2825,7 +3841,71 @@
        "yt": 2025,
        "draw": [],
        "conf": [],
-       "handle": "byd-sealion-7-i-2025-2024-interior-protection-kit-pre-cut-film"
+       "handle": "byd-sealion-7-i-2025-2024-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2-3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "4-5",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "6",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "7",
+         "en": "Rear Console",
+         "ar": "الكونسول الخلفي"
+        },
+        {
+         "n": "8-15",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2-3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "4-5",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "6",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "7",
+       "en": "Rear Console",
+       "ar": "الكونسول الخلفي"
+      },
+      {
+       "n": "8-15",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -2893,7 +3973,101 @@
        "yt": 2025,
        "draw": [],
        "conf": [],
-       "handle": "byd-seal-2025-2024-interior-protection-kit-pre-cut-film"
+       "handle": "byd-seal-2025-2024-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "4-6",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "7",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "8-9",
+         "en": "Seating",
+         "ar": "المقاعد"
+        },
+        {
+         "n": "10",
+         "en": "Rear AC",
+         "ar": "التكييف الخلفي"
+        },
+        {
+         "n": "11",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون"
+        },
+        {
+         "n": "12-15",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "4-6",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "7",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "8-9",
+       "en": "Seating",
+       "ar": "المقاعد"
+      },
+      {
+       "n": "10",
+       "en": "Rear AC",
+       "ar": "التكييف الخلفي"
+      },
+      {
+       "n": "11",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون"
+      },
+      {
+       "n": "12-15",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -2919,7 +4093,71 @@
        "yt": 2025,
        "draw": [],
        "conf": [],
-       "handle": "byd-seagull-2025-2023-interior-protection-kit-pre-cut-film"
+       "handle": "byd-seagull-2025-2023-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3-4",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "5",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "6",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون"
+        },
+        {
+         "n": "7-16",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3-4",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "5",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "6",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون"
+      },
+      {
+       "n": "7-16",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -2985,7 +4223,121 @@
        "yt": 2025,
        "draw": [],
        "conf": [],
-       "handle": "byd-song-l-2025-2024-interior-protection-kit-pre-cut-film"
+       "handle": "byd-song-l-2025-2024-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3",
+         "en": "AC Control",
+         "ar": "كنترول المكيف"
+        },
+        {
+         "n": "4",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "5-6",
+         "en": "Frame Of Console",
+         "ar": "فريم الكونسول"
+        },
+        {
+         "n": "7-9",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "10",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "11",
+         "en": "Rear Console",
+         "ar": "الكونسول الخلفي"
+        },
+        {
+         "n": "12-13",
+         "en": "Seats Trim",
+         "ar": "المقعد"
+        },
+        {
+         "n": "14",
+         "en": "Rear AC",
+         "ar": "التكييف الخلفي"
+        },
+        {
+         "n": "15-22",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3",
+       "en": "AC Control",
+       "ar": "كنترول المكيف"
+      },
+      {
+       "n": "4",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "5-6",
+       "en": "Frame Of Console",
+       "ar": "فريم الكونسول"
+      },
+      {
+       "n": "7-9",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "10",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "11",
+       "en": "Rear Console",
+       "ar": "الكونسول الخلفي"
+      },
+      {
+       "n": "12-13",
+       "en": "Seats Trim",
+       "ar": "المقعد"
+      },
+      {
+       "n": "14",
+       "en": "Rear AC",
+       "ar": "التكييف الخلفي"
+      },
+      {
+       "n": "15-22",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -3011,7 +4363,81 @@
        "yt": 2025,
        "draw": [],
        "conf": [],
-       "handle": "byd-song-plus-interior-protection-kit-2023-2025"
+       "handle": "byd-song-plus-interior-protection-kit-2023-2025",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "4-5",
+         "en": "Frame Of Console",
+         "ar": "فريم الكونسول"
+        },
+        {
+         "n": "6-9",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "10",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "11-14",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "4-5",
+       "en": "Frame Of Console",
+       "ar": "فريم الكونسول"
+      },
+      {
+       "n": "6-9",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "10",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "11-14",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -3037,7 +4463,71 @@
        "yt": 2025,
        "draw": [],
        "conf": [],
-       "handle": "byd-leopard-8-interior-protection-kit-2024-2025"
+       "handle": "byd-leopard-8-interior-protection-kit-2024-2025",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2-5",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "6",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "7-8",
+         "en": "Seats Trim",
+         "ar": "المقعد"
+        },
+        {
+         "n": "9",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون"
+        },
+        {
+         "n": "10-16",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2-5",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "6",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "7-8",
+       "en": "Seats Trim",
+       "ar": "المقعد"
+      },
+      {
+       "n": "9",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون"
+      },
+      {
+       "n": "10-16",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -3063,7 +4553,81 @@
        "yt": 2022,
        "draw": [],
        "conf": [],
-       "handle": "byd-song-plus-interior-protection-kit-2020"
+       "handle": "byd-song-plus-interior-protection-kit-2020",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3-6",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "7-9",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "10",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "11",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون"
+        },
+        {
+         "n": "12-15",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3-6",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "7-9",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "10",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "11",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون"
+      },
+      {
+       "n": "12-15",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -3089,10 +4653,94 @@
        "yt": 2025,
        "draw": [],
        "conf": [],
-       "handle": "byd-tang-ev-interior-protection-kit-2022"
+       "handle": "byd-tang-ev-interior-protection-kit-2022",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3-4",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "5-6",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "7",
+         "en": "Rear Console",
+         "ar": "الكونسول الخلفي"
+        },
+        {
+         "n": "8",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "9-12",
+         "en": "Seat",
+         "ar": "المقاعد"
+        },
+        {
+         "n": "13-20",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
       }
      ],
-     "interior": "assets/img/interiors/byd-tang-ev-interior-protection-kit-2022-2025.jpg"
+     "interior": "assets/img/interiors/byd-tang-ev-interior-protection-kit-2022-2025.jpg",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3-4",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "5-6",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "7",
+       "en": "Rear Console",
+       "ar": "الكونسول الخلفي"
+      },
+      {
+       "n": "8",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "9-12",
+       "en": "Seat",
+       "ar": "المقاعد"
+      },
+      {
+       "n": "13-20",
+       "en": "Door Trim",
+       "ar": "الأبواب"
+      }
+     ]
     }
    ]
   },
@@ -3284,7 +4932,71 @@
        "yt": 2023,
        "draw": [],
        "conf": [],
-       "handle": "chery-omoda-s5-interior-protection-kit-2022-2024"
+       "handle": "chery-omoda-s5-interior-protection-kit-2022-2024",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3",
+         "en": "AC Control",
+         "ar": "كنترول المكيف"
+        },
+        {
+         "n": "4-5",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "6-7",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "8",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3",
+       "en": "AC Control",
+       "ar": "كنترول المكيف"
+      },
+      {
+       "n": "4-5",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "6-7",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "8",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
       }
      ]
     },
@@ -3310,7 +5022,91 @@
        "yt": 2023,
        "draw": [],
        "conf": [],
-       "handle": "chery-omoda-s5-gt-2023-interior-protection-kit-pre-cut-film"
+       "handle": "chery-omoda-s5-gt-2023-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "AC Control",
+         "ar": "كنترول المكيف"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "4-5",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "6",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "7",
+         "en": "Rear AC",
+         "ar": "التكييف الخلفي"
+        },
+        {
+         "n": "8",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون"
+        },
+        {
+         "n": "9-12",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "AC Control",
+       "ar": "كنترول المكيف"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "4-5",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "6",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "7",
+       "en": "Rear AC",
+       "ar": "التكييف الخلفي"
+      },
+      {
+       "n": "8",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون"
+      },
+      {
+       "n": "9-12",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -3336,7 +5132,91 @@
        "yt": 2024,
        "draw": [],
        "conf": [],
-       "handle": "chery-tiggo-8l-interior-protection-kit-2024"
+       "handle": "chery-tiggo-8l-interior-protection-kit-2024",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "4-6",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "7",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "8",
+         "en": "Rear Console",
+         "ar": "الكونسول الخلفي"
+        },
+        {
+         "n": "9",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون"
+        },
+        {
+         "n": "10-19",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "4-6",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "7",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "8",
+       "en": "Rear Console",
+       "ar": "الكونسول الخلفي"
+      },
+      {
+       "n": "9",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون"
+      },
+      {
+       "n": "10-19",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -3362,7 +5242,81 @@
        "yt": 2025,
        "draw": [],
        "conf": [],
-       "handle": "chery-tiggo-9-pro-interior-protection-kit-2025"
+       "handle": "chery-tiggo-9-pro-interior-protection-kit-2025",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "3-5",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "6",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "7",
+         "en": "Rear AC",
+         "ar": "التكييف الخلفي"
+        },
+        {
+         "n": "8",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون"
+        },
+        {
+         "n": "9-18",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "3-5",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "6",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "7",
+       "en": "Rear AC",
+       "ar": "التكييف الخلفي"
+      },
+      {
+       "n": "8",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون"
+      },
+      {
+       "n": "9-18",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -3388,7 +5342,101 @@
        "yt": 2027,
        "draw": [],
        "conf": [],
-       "handle": "chery-tiggo-9x-2026-2027-interior-protection-kit-pre-cut-film"
+       "handle": "chery-tiggo-9x-2026-2027-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3-5",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "6-8",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "9",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "10",
+         "en": "Rear AC",
+         "ar": "التكييف الخلفي"
+        },
+        {
+         "n": "11",
+         "en": "Rear Console",
+         "ar": "الكونسول الخلفي"
+        },
+        {
+         "n": "12",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون"
+        },
+        {
+         "n": "13-20",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3-5",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "6-8",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "9",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "10",
+       "en": "Rear AC",
+       "ar": "التكييف الخلفي"
+      },
+      {
+       "n": "11",
+       "en": "Rear Console",
+       "ar": "الكونسول الخلفي"
+      },
+      {
+       "n": "12",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون"
+      },
+      {
+       "n": "13-20",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -3414,7 +5462,71 @@
        "yt": 2025,
        "draw": [],
        "conf": [],
-       "handle": "chery-tiggo-5x-interior-protection-kit-2025"
+       "handle": "chery-tiggo-5x-interior-protection-kit-2025",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "AC Control",
+         "ar": "كنترول المكيف"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "4",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "5",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "6",
+         "en": "Rear AC",
+         "ar": "التكييف الخلفي"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "AC Control",
+       "ar": "كنترول المكيف"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "4",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "5",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "6",
+       "en": "Rear AC",
+       "ar": "التكييف الخلفي"
       }
      ]
     },
@@ -3440,10 +5552,44 @@
        "yt": 2020,
        "draw": [],
        "conf": [],
-       "handle": "chery-tiggo-5x-interior-protection-kit-2019-2020"
+       "handle": "chery-tiggo-5x-interior-protection-kit-2019-2020",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        }
+       ]
       }
      ],
-     "ownPageOnly": true
+     "ownPageOnly": true,
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      }
+     ]
     },
     {
      "id": "chery-omoda-c5-2022-2024",
@@ -3467,7 +5613,71 @@
        "yt": 2024,
        "draw": [],
        "conf": [],
-       "handle": "chery-omoda-c5-interior-protection-kit-2022-2024"
+       "handle": "chery-omoda-c5-interior-protection-kit-2022-2024",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2-3",
+         "en": "AC Control",
+         "ar": "كنترول المكيف"
+        },
+        {
+         "n": "4",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "5-6",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "7-9",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "10-11",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2-3",
+       "en": "AC Control",
+       "ar": "كنترول المكيف"
+      },
+      {
+       "n": "4",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "5-6",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "7-9",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "10-11",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -3493,7 +5703,71 @@
        "yt": 2023,
        "draw": [],
        "conf": [],
-       "handle": "chery-omoda-5-ev-interior-protection-kit-2023"
+       "handle": "chery-omoda-5-ev-interior-protection-kit-2023",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "AC Control",
+         "ar": "كنترول المكيف"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "4-6",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "7",
+         "en": "Rear AC",
+         "ar": "التكييف الخلفي"
+        },
+        {
+         "n": "8-16",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "AC Control",
+       "ar": "كنترول المكيف"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "4-6",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "7",
+       "en": "Rear AC",
+       "ar": "التكييف الخلفي"
+      },
+      {
+       "n": "8-16",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -3519,7 +5793,91 @@
        "yt": 2025,
        "draw": [],
        "conf": [],
-       "handle": "chery-fulwin-t8-interior-protection-kit-2025"
+       "handle": "chery-fulwin-t8-interior-protection-kit-2025",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "4-5",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "6",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "7",
+         "en": "Rear AC",
+         "ar": "التكييف الخلفي"
+        },
+        {
+         "n": "8",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون"
+        },
+        {
+         "n": "9-12",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "4-5",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "6",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "7",
+       "en": "Rear AC",
+       "ar": "التكييف الخلفي"
+      },
+      {
+       "n": "8",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون"
+      },
+      {
+       "n": "9-12",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -3545,7 +5903,71 @@
        "yt": 2024,
        "draw": [],
        "conf": [],
-       "handle": "chery-fulwin-t6-interior-protection-kit-2024"
+       "handle": "chery-fulwin-t6-interior-protection-kit-2024",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "4",
+         "en": "Rear AC",
+         "ar": "التكييف الخلفي"
+        },
+        {
+         "n": "5",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون"
+        },
+        {
+         "n": "6-15",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "4",
+       "en": "Rear AC",
+       "ar": "التكييف الخلفي"
+      },
+      {
+       "n": "5",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون"
+      },
+      {
+       "n": "6-15",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -3571,7 +5993,81 @@
        "yt": 2027,
        "draw": [],
        "conf": [],
-       "handle": "chery-fulwin-t11-2026-2027-interior-protection-kit-pre-cut-film"
+       "handle": "chery-fulwin-t11-2026-2027-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "4",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "5",
+         "en": "Rear AC",
+         "ar": "التكييف الخلفي"
+        },
+        {
+         "n": "6",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون"
+        },
+        {
+         "n": "7-16",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "4",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "5",
+       "en": "Rear AC",
+       "ar": "التكييف الخلفي"
+      },
+      {
+       "n": "6",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون"
+      },
+      {
+       "n": "7-16",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -3597,7 +6093,71 @@
        "yt": 2024,
        "draw": [],
        "conf": [],
-       "handle": "chery-fulwin-t10-interior-protection-kit-2024"
+       "handle": "chery-fulwin-t10-interior-protection-kit-2024",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2-3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "4",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "5",
+         "en": "Rear AC",
+         "ar": "التكييف الخلفي"
+        },
+        {
+         "n": "6",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون"
+        },
+        {
+         "n": "7-14",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2-3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "4",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "5",
+       "en": "Rear AC",
+       "ar": "التكييف الخلفي"
+      },
+      {
+       "n": "6",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون"
+      },
+      {
+       "n": "7-14",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -3623,7 +6183,81 @@
        "yt": 2025,
        "draw": [],
        "conf": [],
-       "handle": "chery-fulwin-a9l-interior-protection-kit-2025"
+       "handle": "chery-fulwin-a9l-interior-protection-kit-2025",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3",
+         "en": "AC Control",
+         "ar": "كنترول المكيف"
+        },
+        {
+         "n": "4-5",
+         "en": "Air Ventilation Trim",
+         "ar": "الهويات"
+        },
+        {
+         "n": "6",
+         "en": "Rear AC",
+         "ar": "التكييف الخلفي"
+        },
+        {
+         "n": "7",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون"
+        },
+        {
+         "n": "8-15",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3",
+       "en": "AC Control",
+       "ar": "كنترول المكيف"
+      },
+      {
+       "n": "4-5",
+       "en": "Air Ventilation Trim",
+       "ar": "الهويات"
+      },
+      {
+       "n": "6",
+       "en": "Rear AC",
+       "ar": "التكييف الخلفي"
+      },
+      {
+       "n": "7",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون"
+      },
+      {
+       "n": "8-15",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -3649,7 +6283,71 @@
        "yt": 2025,
        "draw": [],
        "conf": [],
-       "handle": "chery-fulwin-a8-l-interior-protection-kit-2025"
+       "handle": "chery-fulwin-a8-l-interior-protection-kit-2025",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3-4",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "5",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "6",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "7-8",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3-4",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "5",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "6",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "7-8",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -3675,7 +6373,81 @@
        "yt": 2024,
        "draw": [],
        "conf": [],
-       "handle": "chery-fulwin-a8-interior-protection-kit-2024"
+       "handle": "chery-fulwin-a8-interior-protection-kit-2024",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "AC Control",
+         "ar": "كنترول المكيف"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "4-5",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "6",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "7",
+         "en": "Rear AC",
+         "ar": "التكييف الخلفي"
+        },
+        {
+         "n": "8-16",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "AC Control",
+       "ar": "كنترول المكيف"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "4-5",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "6",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "7",
+       "en": "Rear AC",
+       "ar": "التكييف الخلفي"
+      },
+      {
+       "n": "8-16",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -3701,7 +6473,91 @@
        "yt": 2020,
        "draw": [],
        "conf": [],
-       "handle": "chery-exeed-tx-interior-protection-kit-2020"
+       "handle": "chery-exeed-tx-interior-protection-kit-2020",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3",
+         "en": "AC Control",
+         "ar": "كنترول المكيف"
+        },
+        {
+         "n": "4-6",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "7-9",
+         "en": "Air Ventilation Trim",
+         "ar": "الهويات"
+        },
+        {
+         "n": "10",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "11",
+         "en": "Rear Console",
+         "ar": "الكونسول الخلفي"
+        },
+        {
+         "n": "12-15",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3",
+       "en": "AC Control",
+       "ar": "كنترول المكيف"
+      },
+      {
+       "n": "4-6",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "7-9",
+       "en": "Air Ventilation Trim",
+       "ar": "الهويات"
+      },
+      {
+       "n": "10",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "11",
+       "en": "Rear Console",
+       "ar": "الكونسول الخلفي"
+      },
+      {
+       "n": "12-15",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
@@ -3727,7 +6583,91 @@
        "yt": 2025,
        "draw": [],
        "conf": [],
-       "handle": "chery-fulwin-3x-interior-protection-kit-2025"
+       "handle": "chery-fulwin-3x-interior-protection-kit-2025",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3",
+         "en": "Air Vent Trim",
+         "ar": "الهويات"
+        },
+        {
+         "n": "4",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "5",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه"
+        },
+        {
+         "n": "6",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة"
+        },
+        {
+         "n": "7",
+         "en": "Rear AC",
+         "ar": "التكييف الخلفي"
+        },
+        {
+         "n": "8-11",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3",
+       "en": "Air Vent Trim",
+       "ar": "الهويات"
+      },
+      {
+       "n": "4",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "5",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "6",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة"
+      },
+      {
+       "n": "7",
+       "en": "Rear AC",
+       "ar": "التكييف الخلفي"
+      },
+      {
+       "n": "8-11",
+       "en": "Door Trim",
+       "ar": "الأبواب"
       }
      ]
     },
