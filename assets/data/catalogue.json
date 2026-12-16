@@ -27695,17 +27695,17 @@
         {
          "n": "3-4",
          "en": "Dashboard Trim",
-         "ar": "التابلوه"
+         "ar": "فرش التابلو"
         },
         {
          "n": "5",
          "en": "Steering Wheel Trim",
-         "ar": "تريم الطارة"
+         "ar": "عجلة القيادة"
         },
         {
-         "n": "7-9",
+         "n": "6-9",
          "en": "Door Trim",
-         "ar": "الأبواب"
+         "ar": "فرش الأبواب"
         }
        ],
        "piecesFrom": "drawing.legends.json"
