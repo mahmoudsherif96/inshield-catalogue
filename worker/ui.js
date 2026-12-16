@@ -5,6 +5,7 @@ const BASE_CSS = `
 :root{--ink:#050f0a;--panel:#0a1a11;--panel2:#0d2117;--line:rgba(149,203,115,.20);--line2:rgba(149,203,115,.34);
 --green:#95CB73;--green-deep:#2fb45a;--txt:#e9f3ec;--muted:#93a89b;--bad:#ff8a7a}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{margin:0;padding:0}
 body{background:radial-gradient(120% 90% at 50% -10%,#0d2417 0%,var(--ink) 60%);color:var(--txt);
 font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;min-height:100vh;-webkit-text-size-adjust:100%}
