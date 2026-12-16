@@ -3921,3 +3921,172 @@ h1, h2, h3, h4 { font-weight: 600; }
   padding: 0 !important; color: var(--muted) !important; font-weight: 400 !important;
   font-size: 12.5px !important; align-self: auto !important;
 }
+
+/* ============================================================
+   الكارت بقى حاجة واحدة: حد وزوايا وتعبئة بيجمعوا الرسم والاسم
+   والسنين وسطر التواصل. الفاصل الرقيق قبل التواصل بيخليه تابع
+   للعربية نفسها، مش سطر سايب على الصفحة.
+   ============================================================ */
+.model-card {
+  border: 1px solid rgba(149, 203, 115, .9);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(68, 131, 53, .07);
+  padding: 10px 12px 0;
+  overflow: hidden;
+}
+.model-card .mc-photo { border-radius: 10px; overflow: hidden; }
+.model-card .mc-body { padding-block: 8px 2px; }
+.model-card .mc-contacts {
+  margin-block-start: auto;
+  border-top: 1px solid rgba(149, 203, 115, .55);
+  padding-block: 8px;
+}
+/* الوضع المضغوط (سطر سطر) بيفضل من غير حد: الحد بيقفل الصفوف على بعضها */
+.model-grid.is-list .model-card, #modelGrid.is-list > .model-card,
+#mDocGrid.is-list > .model-card, #mUncGrid.is-list > .model-card {
+  border: 0; border-radius: 0; background: transparent; box-shadow: none; padding: 0;
+}
+.model-grid.is-list .model-card .mc-contacts, #modelGrid.is-list > .model-card .mc-contacts,
+#mDocGrid.is-list > .model-card .mc-contacts, #mUncGrid.is-list > .model-card .mc-contacts {
+  border-top: 0; padding-block: 0;
+}
+
+/* ============================================================
+   الخط أخف وأصغر شوية: المقاس اللي كان بيزعّق بقى أهدى، والوزن
+   نزل من 700 لـ 600 في العناوين والأسماء. الحجم اتقلّل ~10% من
+   التوكنز نفسها عشان يفضل منسجم في كل الصفحات.
+   ============================================================ */
+:root {
+  --t1: 11px;
+  --t2: 13px;
+  --t3: 15px;
+  --t4: 17px;
+  --t5: 19px;
+  --t6: 21px;
+  --t7: 23px;
+  --t8: 27px;
+  --t9: 30px;
+}
+h1, h2, h3, h4 { font-weight: 600; }
+.model-card .m-name, .mc-nm, .mc-nm b, .group-card h3 { font-weight: 600; }
+.btn, .btn-primary, .hs-cta, .kp-chip { font-weight: 600; }
+
+/* ---- إصلاحات الكارت: تعبئة حقيقية، اسم بيلفّ مش بيتقص، والتواصل جوّه الحد ---- */
+.model-card {
+  padding: 10px 12px 10px !important;
+  overflow: hidden;
+}
+.model-card .mc-photo {
+  margin: 0 !important;
+  width: 100%;
+  border-radius: 10px !important;
+  overflow: hidden;
+}
+.model-card .mc-body { padding-block: 10px 0; min-width: 0; }
+.model-card .mc-nm, .model-card .nm, .model-card .nm-ar, .model-card .nm-lat {
+  display: block;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.model-card .nm-ar { direction: rtl; text-align: start; line-height: 1.35; }
+.model-card .nm-lat { text-align: start; }
+.model-card .mc-contacts {
+  margin-block-start: 10px;
+  border-top: 1px solid rgba(149, 203, 115, .55);
+  padding-block: 8px 2px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  min-width: 0;
+  max-width: 100%;
+}
+.model-card .mc-contacts .mc-c { white-space: nowrap; }
+/* سطر الاسم العربي: يلفّ ولا يتقص، والمزيج العربي/اللاتيني يتعامل معاه كـ plaintext */
+.model-card .mc-nm .nm-ar {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  unicode-bidi: plaintext;
+  font-size: var(--t3);
+  line-height: 1.4;
+  display: block;
+  max-width: 100%;
+}
+
+/* ---- الخط أخف وأصغر شوية: العنوان بيفضل مقروء من غير ما يبقى تقيل ---- */
+.model-card .mc-nm .nm-ar {
+  font-size: clamp(13px, 3.4vw, 15px);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+.model-card .mc-nm .nm-ar b, .model-card .mc-nm .nm-ar strong { font-weight: 600; }
+.model-card .nm-lat { font-size: 12px; line-height: 1.4; }
+.model-card .mc-years, .model-card .mc-yr { font-size: 12.5px; }
+.model-card .mc-contacts { font-size: 12px; gap: 4px 10px; justify-content: center; }
+/* الكارت الحقيقي في الشبكة بيستخدم mc-type، مش mc-nm: نفس القواعد عليه */
+.model-card .mc-type .nm-ar {
+  font-size: clamp(13px, 3.4vw, 15px);
+  font-weight: 400;
+  line-height: 1.5;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  display: block;
+  max-width: 100%;
+}
+.model-card .mc-type .nm-lat { font-size: 12px; line-height: 1.4; }
+.model-card .mc-type .mt-years, .model-card .mc-type .mt-foot { font-size: 12.5px; }
+/* سطر التواصل قاعد على أرض الكارت (فوتر)، والفراغ بيبقى فوق الفاصل */
+.model-card .mc-type { flex: 1 1 auto; min-width: 0; }
+.model-card .mc-contacts { margin-block-start: auto; }
+/* سطر الاسم الإنجليزي اتشال: العربي فيه الاسم الإنجليزي أصلاً */
+.model-card .mc-type .nm-lat { display: none; }
+/* كارت «اسألنا»: نص في النص، علامة خفيفة مكان الرسم، من غير سطر إنجليزي مكرر */
+.model-card.is-drawing .mc-body { text-align: center; }
+.model-card.is-drawing .mc-draw { display: flex; align-items: center; justify-content: center; }
+.model-card.is-drawing .mc-draw img { width: 56px; height: auto; opacity: .45; }
+.model-card .mc-body .nm-lat { display: none; }
+.model-card .m-ask { display: block; margin-top: 6px; color: #448335; font-weight: 600; font-size: 12.5px; }
+/* كارت «اسألنا»: مربع الرسم بيفضل موجود (داكن زي باقي الكروت) وعلامة خفيفة جواه */
+.model-card.is-drawing .mc-draw { background: #0b110e; border-radius: 10px; aspect-ratio: 1.45; height: auto; }
+.model-card.is-drawing .mc-draw img { opacity: .30; }
+/* كارت «اسألنا»: المحتوى في نص الكارت رأسياً، ومربع الرسم داكن زي باقي الكروت */
+.model-card .mc-photo { background: #0b110e; }
+.model-card.is-ask .mc-photo, .model-card.is-drawing .mc-draw { aspect-ratio: 1.45; height: auto; }
+.model-card.is-ask .mc-body, .model-card.is-drawing .mc-body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+  min-width: 0;
+}
+/* مربع الرسم في كارت «اسألنا»: مساحة فاضية واضحة، مش فراغ أبيض */
+.model-card.is-ask .mc-photo, .model-card.is-drawing .mc-draw {
+  display: flex; align-items: center; justify-content: center;
+  background: #f7fbf4; border: 1px dashed rgba(149, 203, 115, .75);
+  border-radius: 10px; aspect-ratio: 1.45; height: auto;
+}
+.model-card.is-drawing .mc-draw img { width: 54px; opacity: .35; }
+/* نفس حد الكارت في الحالتين: اللي فيه رسم واللي «اسألنا» - لون واحد */
+.model-card.is-ask, .model-card.is-drawing {
+  border: 1px solid rgba(149, 203, 115, .9) !important;
+  border-radius: 16px !important;
+  background: #fff;
+}
+/* السنين شكل واحد على كل كارت: نص رمادي هادي، مش بيضة خضرا على كارت ونص على كارت تاني */
+.model-card .m-years, .model-card .m-years.is-kit, .model-card .m-years.is-ask,
+.model-card .mt-years, .model-card .mt-foot {
+  background: none !important; border: 0 !important; border-radius: 0 !important;
+  padding: 0 !important; color: var(--muted) !important; font-weight: 400 !important;
+  font-size: 12.5px !important; align-self: auto !important;
+}
+/* كل كارت: الاسم والسنين وحالة «اسألنا» في نص الكارت، نفس المحاذاة في كل الحالات */
+.model-card .mc-type, .model-card .mc-body { text-align: center; }
+.model-card .mc-type .nm, .model-card .mc-type .mt-foot, .model-card .mc-type .mt-years,
+.model-card .mc-body .nm, .model-card .mc-body .m-years { justify-content: center; margin-inline: auto; }
