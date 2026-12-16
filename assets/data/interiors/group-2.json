@@ -1,6 +1,6 @@
 {
  "note": "group-2 interiors: sourced by brand group (Cadillac, Volkswagen, Haval, Changan, Kia, Geely, Land Rover, BAIC, Chevrolet, Porsche, Skoda, Zeekr, Citroen, GAC, Peugeot, Toyota, Bentley, Deepal). One photo may serve several catalogue rows of the same generation; shares_cabin_with records which. Sources are Wikimedia Commons plus, where marked evidence=official-importer, the Egyptian importer gallery; every photo was inspected by eye.",
- "count": 107,
+ "count": 108,
  "entries": [
   {
    "model": "baic-bj30-2024-2027",
@@ -1328,6 +1328,19 @@
    "evidence": "gallery-site",
    "years_hit": [],
    "note": "Flying Spur interior gallery, spec 2024款 Flying Spur V8"
+  },
+  {
+   "model": "peugeot-5008-interior-protection-kit-2025-2027",
+   "file": "assets/img/interiors/peugeot-5008-interior-protection-kit-2025-2027.jpg",
+   "title": "2024 Peugeot 5008 (third generation) interior - panoramic 21-inch i-Cockpit",
+   "artist": "Carwow",
+   "license": "editorial gallery photo",
+   "license_class": "editorial",
+   "source_page": "https://www.carwow.co.uk/peugeot/5008",
+   "source_url": "https://images.prismic.io/carwow/ZzyBBK8jQArT1BqC_2024Peugeot5008interior.jpg",
+   "evidence": "editorial-gallery",
+   "years_hit": [],
+   "note": "new-generation 5008 cabin, 21-inch panoramic curved display, i-Toggles strip, compact wheel with the new shield badge; replaces the previous-generation cabin this row was serving; third-row and seven-seat boot frames from the same shoot confirm the 5008 rather than the 3008"
   }
  ]
 }
