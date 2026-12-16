@@ -7049,7 +7049,7 @@
         {
          "n": "8-9",
          "en": "Air Vent Trim",
-         "ar": "الهويات"
+         "ar": "تريم فتحة التهوية"
         }
        ],
        "piecesFrom": "legends-index.json"
@@ -9892,7 +9892,7 @@
         {
          "n": "4-5",
          "en": "Air Ventilation Trim",
-         "ar": "الهويات",
+         "ar": "تريم فتحة التهوية",
          "canonical": "Air Ventilation Trim"
         },
         {
@@ -10231,7 +10231,7 @@
         {
          "n": "7-9",
          "en": "Air Ventilation Trim",
-         "ar": "الهويات",
+         "ar": "تريم فتحة التهوية",
          "canonical": "Air Ventilation Trim"
         },
         {
@@ -10346,7 +10346,7 @@
         {
          "n": "3",
          "en": "Air Vent Trim",
-         "ar": "الهويات",
+         "ar": "تريم فتحة التهوية",
          "canonical": "Air Vent Trim"
         },
         {
@@ -11896,7 +11896,7 @@
     {
      "id": "chery-tiggo-4-2019-2023",
      "name": "Tiggo 4",
-     "ar": "طقم حماية داخلية Chery Tiggo 4 موديلات 2019-2023",
+     "ar": "طقم حماية داخلية شيري تيجو 4 موديلات 2019-2023",
      "years": [
       [
        2019,
@@ -12199,7 +12199,7 @@
         {
          "n": "2-3",
          "en": "Air Vents",
-         "ar": "الهوايات"
+         "ar": "فتحات التهوية"
         }
        ],
        "piecesFrom": "legends-index.json"
@@ -12249,7 +12249,7 @@
         {
          "n": "4-5",
          "en": "Air Vents",
-         "ar": ""
+         "ar": "فتحات التهوية"
         },
         {
          "n": "6",
@@ -12661,7 +12661,7 @@
         {
          "n": "6-9",
          "en": "Air Ventilation Trim",
-         "ar": "الهويات"
+         "ar": "تريم فتحة التهوية"
         },
         {
          "n": "10",
@@ -17091,7 +17091,7 @@
         {
          "n": "4-5",
          "en": "Air Ventilation Trim",
-         "ar": "الهويات",
+         "ar": "تريم فتحة التهوية",
          "canonical": "Air Ventilation Trim"
         },
         {
@@ -17613,7 +17613,7 @@
         {
          "n": "5",
          "en": "Air Ventilation Trim",
-         "ar": "الهويات",
+         "ar": "تريم فتحة التهوية",
          "canonical": "Air Ventilation Trim"
         },
         {
@@ -18266,7 +18266,7 @@
         {
          "n": "7",
          "en": "Air Ventilation Trim",
-         "ar": "الهويات",
+         "ar": "تريم فتحة التهوية",
          "canonical": "Air Ventilation Trim"
         },
         {
@@ -20539,7 +20539,7 @@
     {
      "id": "cadillac-ct6-2023",
      "name": "CT6",
-     "ar": "طقم حماية داخلية 6Cadillac CT4 موديل 2023",
+     "ar": "طقم حماية داخلية لسيارة كاديلاك CT6 موديل 2023",
      "years": [
       [
        2023,
@@ -23797,7 +23797,7 @@
         {
          "n": "7-8",
          "en": "Air Ventilation Trim",
-         "ar": "الهوايات"
+         "ar": "تريم فتحة التهوية"
         },
         {
          "n": "9",
@@ -24064,7 +24064,7 @@
         {
          "n": "6-7",
          "en": "Air Vent Trim",
-         "ar": ""
+         "ar": "تريم فتحة التهوية"
         },
         {
          "n": "8",
@@ -26233,7 +26233,7 @@
         {
          "n": "5-6",
          "en": "Air Ventilation Trim",
-         "ar": "الهويات",
+         "ar": "تريم فتحة التهوية",
          "canonical": "Air Ventilation Trim"
         },
         {
@@ -26348,7 +26348,7 @@
         {
          "n": "5-6",
          "en": "Air Ventilation Trim",
-         "ar": "الهويات",
+         "ar": "تريم فتحة التهوية",
          "canonical": "Air Ventilation Trim"
         },
         {
@@ -27220,7 +27220,7 @@
         {
          "n": "5",
          "en": "Air Ventilation Trim",
-         "ar": ""
+         "ar": "تريم فتحة التهوية"
         },
         {
          "n": "6",
@@ -29375,7 +29375,7 @@
         {
          "n": "5-6",
          "en": "Air Ventilation Trim",
-         "ar": "الهويات",
+         "ar": "تريم فتحة التهوية",
          "canonical": "Air Ventilation Trim"
         },
         {
@@ -29605,7 +29605,7 @@
         {
          "n": "5-6",
          "en": "Air Ventilation Trim",
-         "ar": "الهويات",
+         "ar": "تريم فتحة التهوية",
          "canonical": "Air Ventilation Trim"
         },
         {
@@ -32525,7 +32525,7 @@
         {
          "n": "3",
          "en": "Dashboard Frame",
-         "ar": ""
+         "ar": "فريم العدادات"
         },
         {
          "n": "4",
@@ -32540,7 +32540,7 @@
         {
          "n": "6",
          "en": "LED Lighting",
-         "ar": ""
+         "ar": "إضاءة LED"
         },
         {
          "n": "7-10",
@@ -39650,7 +39650,7 @@
         {
          "n": "5",
          "en": "Air Ventilation Trim",
-         "ar": ""
+         "ar": "تريم فتحة التهوية"
         },
         {
          "n": "6",
@@ -43183,7 +43183,7 @@
         {
          "n": "2",
          "en": "AC Control Panel",
-         "ar": ""
+         "ar": "لوحة كنترول التكييف"
         },
         {
          "n": "3",
@@ -43203,7 +43203,7 @@
         {
          "n": "6",
          "en": "Control Panel",
-         "ar": ""
+         "ar": "لوحة التحكم"
         },
         {
          "n": "7",
@@ -43268,7 +43268,7 @@
         {
          "n": "6",
          "en": "AC control panel",
-         "ar": ""
+         "ar": "لوحة كنترول التكييف"
         },
         {
          "n": "7-8",
@@ -43448,7 +43448,7 @@
         {
          "n": "11-12",
          "en": "Air Ventilation Trim",
-         "ar": "الهويات"
+         "ar": "تريم فتحة التهوية"
         },
         {
          "n": "13-16",
@@ -43508,7 +43508,7 @@
         {
          "n": "8",
          "en": "Air Ventilation Trim",
-         "ar": ""
+         "ar": "تريم فتحة التهوية"
         },
         {
          "n": "9",
@@ -44631,7 +44631,7 @@
         {
          "n": "4",
          "en": "Frame of Dashboard",
-         "ar": "العدادات",
+         "ar": "فريم العدادات",
          "canonical": "Frame of Dashboard"
         },
         {
@@ -46856,7 +46856,7 @@
         {
          "n": "15-18",
          "en": "Door Sill",
-         "ar": ""
+         "ar": "عتبة الباب"
         }
        ],
        "piecesFrom": "lane-acura-to-bestune.legends.json"
@@ -47294,7 +47294,7 @@
         },
         {
          "n": "4-6",
-         "en": "Dash Trim",
+         "en": "Dashboard Trim",
          "ar": ""
         },
         {
@@ -47352,7 +47352,7 @@
         },
         {
          "n": "3-5",
-         "en": "Dash Trim",
+         "en": "Dashboard Trim",
          "ar": ""
         },
         {
@@ -47801,7 +47801,7 @@
         },
         {
          "n": "6-8",
-         "en": "Dash Trim",
+         "en": "Dashboard Trim",
          "ar": ""
         },
         {
@@ -47871,7 +47871,7 @@
         },
         {
          "n": "3",
-         "en": "Dash Trim",
+         "en": "Dashboard Trim",
          "ar": ""
         },
         {
@@ -47892,7 +47892,7 @@
         {
          "n": "11",
          "en": "Front Seats Trim",
-         "ar": ""
+         "ar": "تريم المقاعد الأمامية"
         },
         {
          "n": "12",
@@ -48811,7 +48811,7 @@
         {
          "n": "4-5",
          "en": "Air Vent Trim",
-         "ar": "الهوايات"
+         "ar": "تريم فتحة التهوية"
         },
         {
          "n": "6-7",
@@ -48930,7 +48930,7 @@
         {
          "n": "3-4",
          "en": "Air Ventilation Trim",
-         "ar": ""
+         "ar": "تريم فتحة التهوية"
         },
         {
          "n": "5",
@@ -48994,7 +48994,7 @@
         },
         {
          "n": "3-4",
-         "en": "Air Ventlition",
+         "en": "Air Ventilation Trim",
          "ar": ""
         },
         {
@@ -49010,7 +49010,7 @@
         {
          "n": "7-8",
          "en": "Key Fob",
-         "ar": ""
+         "ar": "ريموت المفتاح"
         },
         {
          "n": "9-16",
@@ -50470,7 +50470,7 @@
         },
         {
          "n": "5-7",
-         "en": "Dash Trim",
+         "en": "Dashboard Trim",
          "ar": ""
         },
         {
@@ -50530,7 +50530,7 @@
         },
         {
          "n": "5-7",
-         "en": "Dash board Trim",
+         "en": "Dashboard Trim",
          "ar": ""
         },
         {
@@ -50595,7 +50595,7 @@
         },
         {
          "n": "5-6",
-         "en": "Dash Trim",
+         "en": "Dashboard Trim",
          "ar": ""
         },
         {
@@ -50984,7 +50984,7 @@
         {
          "n": "7-8",
          "en": "Air Vents",
-         "ar": "الهوايات",
+         "ar": "فتحات التهوية",
          "canonical": "Air Ventilation Trim"
         },
         {
@@ -51555,7 +51555,7 @@
         {
          "n": "7-8",
          "en": "Air Ventiltion Trim",
-         "ar": "الهوايات",
+         "ar": "تريم فتحة التهوية",
          "canonical": "Air Ventilation Trim"
         },
         {
@@ -52108,7 +52108,7 @@
         },
         {
          "n": "5-6",
-         "en": "Dash Trim",
+         "en": "Dashboard Trim",
          "ar": ""
         },
         {
@@ -53302,7 +53302,7 @@
         {
          "n": "3",
          "en": "Air Ventiltion Trim",
-         "ar": "الهوايات",
+         "ar": "تريم فتحة التهوية",
          "canonical": "Air Ventilation Trim"
         }
        ],
@@ -53969,7 +53969,7 @@
         },
         {
          "n": "9",
-         "en": "LED Reeading",
+         "en": "LED Reading",
          "ar": ""
         },
         {

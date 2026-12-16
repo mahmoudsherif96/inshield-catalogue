@@ -1233,7 +1233,16 @@
           ['Sunglasses Pocket', '\u0646\u0638\u0627\u0631\u0629', ['sunglasses pocket']],
           ['The Clock', '\u0627\u0644\u0633\u0627\u0639\u0629', ['the clock', 'clock']],
           ['Left Mirror Control', '\u062a\u062d\u0643\u0645 \u0627\u0644\u0645\u0631\u0627\u0629', ['left mirror control']],
-          ['Rear AC Vent', '\u0641\u062a\u062d\u0629 \u0627\u0644\u062a\u0647\u0648\u064a\u0629 \u0627\u0644\u062e\u0644\u0641\u064a\u0629', ['rear ac vent']]
+          ['Rear AC Vent', '\u0641\u062a\u062d\u0629 \u0627\u0644\u062a\u0647\u0648\u064a\u0629 \u0627\u0644\u062e\u0644\u0641\u064a\u0629', ['rear ac vent']],
+          ['Dashboard Frame', '\u0641\u0631\u064a\u0645 \u0627\u0644\u0639\u062f\u0627\u062f\u0627\u062a'],
+          ['LED Lighting', '\u0625\u0636\u0627\u0621\u0629 LED'],
+          ['Door Sill', '\u0639\u062a\u0628\u0629 \u0627\u0644\u0628\u0627\u0628'],
+          ['Key Fob', '\u0631\u064a\u0645\u0648\u062a \u0627\u0644\u0645\u0641\u062a\u0627\u062d'],
+          ['Front Seats Trim', '\u062a\u0631\u064a\u0645 \u0627\u0644\u0645\u0642\u0627\u0639\u062f \u0627\u0644\u0623\u0645\u0627\u0645\u064a\u0629'],
+          ['AC Control Panel', '\u0644\u0648\u062d\u0629 \u0643\u0646\u062a\u0631\u0648\u0644 \u0627\u0644\u062a\u0643\u064a\u064a\u0641'],
+          ['Control Panel', '\u0644\u0648\u062d\u0629 \u0627\u0644\u062a\u062d\u0643\u0645'],
+          ['Air Vents', '\u0641\u062a\u062d\u0627\u062a \u0627\u0644\u062a\u0647\u0648\u064a\u0629'],
+          ['Air Ventilation Trim', '\u062a\u0631\u064a\u0645 \u0641\u062a\u062d\u0629 \u0627\u0644\u062a\u0647\u0648\u064a\u0629', ['air vent trim', 'air ventiltion trim', 'air ventilation trim']],
         ];
         var CANON_BY_AR = {}, CANON_BY_EN = {};
         CANON_LIST.forEach(function (row) {
