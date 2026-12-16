@@ -1018,6 +1018,15 @@
     if (!row) return null;
     var type = String(row.type || '').toLowerCase().trim();
     var src = String(row.src || '').trim();
+    /* نوع تالت: فيديو من صفحة المحل على فيسبوك، بيتعرض بمشغّل فيسبوك نفسه.
+       مفيش تحميل ولا رفع: الإطار بيتقري من فيسبوك مباشرة. */
+    if (type === 'fb') {
+      if (!/facebook\.com\//i.test(src)) return null;
+      return { type: 'fb', src: src, poster: '', fit: '',
+        capAr: String(row.capAr || row.caption_ar || '').trim(),
+        capEn: String(row.capEn || row.caption_en || '').trim(),
+        model: '', placeholder: false };
+    }
     if ((type !== 'photo' && type !== 'video') || !src) return null;
     // صف الفيديو لازم يكون معاه صورة غلاف، لأن صورة فيديو الفيس بوك مش بتيجي
     // من غير صلاحيات صفحة. صف فيديو من غير غلاف بيتشال، مش بيتعرض مربع فاضي.
@@ -1187,7 +1196,51 @@
       .catch(function () { GALLERY.items = []; });
   }
 
+  /* مشغّل فيسبوك: الإطار بيتحط فاضي، والسكربت بيتحمّل لما القسم يقرب من
+     الشاشة. الصفحة كلها ما بتدفعش تمن السكربت على الموبايل. */
+  var FB_SDK_SRC = 'https://connect.facebook.net/ar_AR/sdk.js#xfbml=1&version=v27.0';
+  var fbQueue = [], fbLoading = false, fbRootDone = false;
+  function loadFb(cb) {
+    if (window.FB && window.FB.XFBML) { cb(); return; }
+    fbQueue.push(cb);
+    if (fbLoading) return;
+    fbLoading = true;
+    if (!fbRootDone) {
+      fbRootDone = true;
+      var root = document.createElement('div'); root.id = 'fb-root'; document.body.appendChild(root);
+    }
+    var sc = document.createElement('script');
+    sc.async = true; sc.defer = true; sc.crossOrigin = 'anonymous'; sc.src = FB_SDK_SRC;
+    sc.onload = function () {
+      var q = fbQueue; fbQueue = [];
+      q.forEach(function (f) { try { f(); } catch (e) {} });
+    };
+    document.body.appendChild(sc);
+  }
+  function fbParse(el) { loadFb(function () { try { window.FB.XFBML.parse(el); } catch (e) {} }); }
+  function initFbVideos(root) {
+    var boxes = [].slice.call((root || document).querySelectorAll('.fb-video[data-href]'));
+    if (!boxes.length) return;
+    if (!('IntersectionObserver' in window)) { boxes.forEach(fbParse); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target); fbParse(e.target);
+      });
+    }, { rootMargin: '600px 0px' });
+    boxes.forEach(function (b) { io.observe(b); });
+  }
+
   function tileHTML(it, i) {
+    if (it.type === 'fb') {
+      var capFb = bi(it.capAr || it.capEn || '', it.capEn || it.capAr || '');
+      return '<figure class="work-tile is-fb" data-i="' + i + '">' +
+        '<div class="fb-video" data-href="' + esc(it.src) + '" data-width="500" data-show-text="false" ' +
+        'data-lazy="true"></div>' +
+        (capFb ? '<figcaption class="wt-cap">' + capFb + '</figcaption>' : '') +
+        '<a class="wt-fblink" href="' + esc(it.src) + '" target="_blank" rel="noopener">' + t('work.watchFb') + '</a>' +
+        '</figure>';
+    }
     var isVid = it.type === 'video';
     // الفيديو بيبان بصورته الغلاف، والصورة العادية هي بنفسها الصورة
     var shot = isVid ? (it.poster || '') : (it.src || '');
@@ -1268,6 +1321,7 @@
     if (!GALLERY.items.length) { sec.hidden = true; return; }
     sec.hidden = false;
     grid.innerHTML = GALLERY.items.slice(0, stripCount()).map(tileHTML).join('');
+    initFbVideos(grid);
   }
 
   function renderWork() {
@@ -1287,6 +1341,7 @@
         : '<p class="note">' + bi('مفيش شغل منشور لسه.', 'No work published yet.') + '</p>') +
       '</div>';
     bindTiles(document.getElementById('workGrid'));
+    initFbVideos(host);
     window.scrollTo(0, 0);
   }
 
@@ -2794,7 +2849,18 @@
     }
     /* صفحة مركّبة من غير سجل قطع: الرسم شايل ليجنده المطبوع، وقايمة من
        خريطة المواضع هتطلع أسماء وأرقام مش اللي على الرسم. مفيش قايمة أحسن. */
-    var piecesBlock = noPieceRecord ? '' :
+    /* صفحة مركّبة من غير سجل قطع: القايمة ما تبقاش فاضية. الخيار الوحيد
+       هو الطقم الكامل، والعميل يقدر يبني رسالته ويبعتها بدل ما يقف على
+       صفحة مفيش فيها حاجة تتختار. القطع الحقيقية بتيجي بعد كده من الليجند. */
+    var wholeKitBlock = '<ul class="kp-list" id="kpList">' +
+      '<li class="kp-row"><span class="kp-num" dir="ltr"></span>' +
+      '<span class="kp-names"><span class="kp-ar">' + esc(fullSet.ar) + '</span>' +
+      '<span class="kp-en" dir="ltr">' + esc(fullSet.en) + '</span></span>' +
+      '<input class="kp-check" type="checkbox" checked data-slot="full-set" aria-label="' + esc(fullSet.ar) + '"></li>' +
+      '</ul>' +
+      '<p class="kp-count" id="kpCount"></p>' +
+      '<p class="kp-warn" id="kpWarn" hidden>' + bi('\u0627\u062e\u062a\u0627\u0631 \u0642\u0637\u0639\u0629 \u0648\u0627\u062d\u062f\u0629 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644.', 'Tick at least one piece.') + '</p>';
+    var piecesBlock = noPieceRecord ? wholeKitBlock :
       '<ul class="kp-list" id="kpList">' + rows + '</ul>' +
       ((hasUnc || hasVary) ? '<p class="kp-legend">' +
         (hasUnc ? '<span><i class="kp-dot"></i>' + bi('', 'confirmed with you on WhatsApp') + '</span>' : '') +

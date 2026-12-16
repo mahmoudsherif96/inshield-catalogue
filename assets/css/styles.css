@@ -3528,3 +3528,12 @@ body.has-host-badge .kp-bar { bottom: calc(72px + env(safe-area-inset-bottom)); 
 .kp-gov-list { max-height: 220px; scrollbar-width: thin; overscroll-behavior: contain;
   background-image: linear-gradient(to top, rgba(0,0,0,.06), rgba(0,0,0,0)); background-repeat: no-repeat;
   background-position: bottom; background-size: 100% 18px; }
+
+/* فيديو من صفحة المحل على فيسبوك: مشغّل فيسبوك جوّه الكارت، بعرض الكارت */
+.work-tile.is-fb { display: block; background: #0b110e; margin: 0; overflow: hidden; }
+.work-tile.is-fb .fb-video { width: 100%; }
+.work-tile.is-fb .fb-video iframe,
+.work-tile.is-fb .fb-video span,
+.work-tile.is-fb .fb-video span iframe { width: 100% !important; }
+.work-tile.is-fb .wt-cap { display: block; padding: 8px 12px 2px; }
+.wt-fblink { display: inline-block; padding: 0 12px 10px; font-size: 12px; color: #6B6F6A; }
