@@ -1,6 +1,6 @@
 {
  "note": "group 4 (cabin-batch-2): MG rows first; Soueast S06/S07 frames held back pending a photographic (non-studio) frame",
- "count": 10,
+ "count": 12,
  "entries": [
   {
    "model": "mg-rx9-2023-2027",
@@ -110,6 +110,28 @@
    "license_class": "unclear",
    "source_page": "https://www.autohome.com.cn/cars/imgs-4707-x-10-x/0.html",
    "evidence": "autohome gallery whose page title is Cupra Ateca; copper Cupra badge on the wheel, dash with centre screen and climate panel, centre console with shifter and pedals in frame; motor-show frame cropped on all sides to remove bystanders and the autohome corner watermark",
+   "years_hit": []
+  },
+  {
+   "model": "im-l6-2024-2025",
+   "file": "assets/img/interiors/im-l6-2024-2025.jpg",
+   "title": "IM L6 cabin (autohome interior gallery, series 7514)",
+   "artist": "autohome (汽车之家) gallery",
+   "license": "",
+   "license_class": "unclear",
+   "source_page": "https://car.autohome.com.cn/pic/series/7514-10.html",
+   "evidence": "autohome 中控方向盘 gallery for 智己L6; IM emblem on the wheel, full-width screen, dash, console and front seats in frame, studio shot, no people",
+   "years_hit": []
+  },
+  {
+   "model": "li-l6-2024",
+   "file": "assets/img/interiors/li-l6-2024.jpg",
+   "title": "Li L6 cabin (autohome interior gallery, series 6950)",
+   "artist": "autohome (汽车之家) gallery",
+   "license": "",
+   "license_class": "unclear",
+   "source_page": "https://car.autohome.com.cn/pic/series/6950-10.html",
+   "evidence": "autohome 中控方向盘 gallery for 理想L6; Li Auto badge on the wheel, centre screen and dash in frame, beige cabin; top edge cropped to remove a bystander outside the glass",
    "years_hit": []
   }
  ]
