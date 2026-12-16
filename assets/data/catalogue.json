@@ -22803,7 +22803,8 @@
        "piecesFrom": "lane-acura-to-bestune.legends.json"
       }
      ],
-     "ownPageOnly": true
+     "ownPageOnly": true,
+     "interior": "assets/img/interiors/aion-s-max-2024.jpg"
     }
    ]
   },

@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 76,
+ "count": 77,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -51,6 +51,17 @@
    "years_hit": [
     2021
    ]
+  },
+  {
+   "model": "aion-s-max-2024",
+   "file": "assets/img/interiors/aion-s-max-2024.jpg",
+   "title": "Aion S Max interior (user-supplied photo)",
+   "artist": "InShield (user photo)",
+   "license": "User-supplied",
+   "license_class": "own",
+   "source_page": "",
+   "evidence": "Photo supplied by the user for this row; AION badge on the wheel, centre screen, light grey cabin",
+   "years_hit": []
   },
   {
    "model": "alfa-romeo-giulia-2016-2024",
