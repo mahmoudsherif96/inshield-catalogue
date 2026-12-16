@@ -252,6 +252,20 @@ async function readRepoModels(env, request) {
     const cached = env.CATALOGUE_KV ? await env.CATALOGUE_KV.get('repo:admin-models', 'json') : null;
     if (cached && Array.isArray(cached.models)) return cached;
   } catch (e) {}
+  /* last resort: read the file straight from the repo, so a stale asset or an
+     unseeded KV can never hide a row the panel published */
+  try {
+    if (env.GITHUB_TOKEN) {
+      const repo = env.GITHUB_REPO || 'mahmoudsherif96/inshield-catalogue';
+      const r = await fetch('https://api.github.com/repos/' + repo + '/contents/assets/data/admin-models.json', {
+        headers: { authorization: 'Bearer ' + env.GITHUB_TOKEN, accept: 'application/vnd.github.raw', 'user-agent': 'inshield-admin-panel' }
+      });
+      if (r.ok) {
+        const j = await r.json();
+        if (j && Array.isArray(j.models)) return j;
+      }
+    }
+  } catch (e) {}
   return { models: [] };
 }
 
