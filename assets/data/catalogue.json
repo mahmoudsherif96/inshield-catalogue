@@ -1,6 +1,6 @@
 {
- "version": 5,
- "updated": "2026-12-15",
+ "version": 6,
+ "updated": "2026-12-16",
  "source": {
   "file": "inshield-site-export-2026-12-15-678075ff.json",
   "generated_from": "inshield-eg-catalogue-2026-12-15.csv (Sphinx365 Egypt)",
@@ -21,11 +21,11 @@
    "genuine_gaps_total": 22
   },
   "on_site": {
-   "brands": 77,
-   "models": 637,
-   "kits": 637,
-   "has_diagram": 633,
-   "no_diagram": 4,
+   "brands": 80,
+   "models": 687,
+   "kits": 687,
+   "has_diagram": 666,
+   "no_diagram": 21,
    "dropped_not_interior_kit": 14,
    "dropped_excluded": 1
   }
@@ -1262,7 +1262,7 @@
       ]
      ],
      "trims": [],
-     "handle": "bmw-m8-2020-2025-interior-protection-kit",
+     "handle": "bmw-m8-202-2025-interior-protection-kit",
      "status": "has_diagram",
      "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/BMWM82021-2024WMap02.jpg?v=1743735977",
      "gap": "",
@@ -1273,7 +1273,7 @@
        "yt": 2025,
        "draw": [],
        "conf": [],
-       "handle": "bmw-m8-2020-2025-interior-protection-kit",
+       "handle": "bmw-m8-202-2025-interior-protection-kit",
        "pieces": [
         {
          "n": "1",
@@ -12372,7 +12372,7 @@
         {
          "n": "2",
          "en": "Dashboard",
-         "ar": "العدادت"
+         "ar": "العدادات"
         },
         {
          "n": "3",
@@ -13177,7 +13177,7 @@
         {
          "n": "2",
          "en": "Dashboard",
-         "ar": "العدادت"
+         "ar": "العدادات"
         },
         {
          "n": "3",
@@ -15383,8 +15383,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/interiors/audi-rs5-sportback-2025.jpg",
-     "sheetMissing": true
+     "interior": "assets/img/interiors/audi-rs5-sportback-2025.jpg"
     },
     {
      "id": "audi-rs5-interior-protection-kit-2021-2024",
@@ -34350,8 +34349,7 @@
        "ar": "الاضاءة",
        "canonical": "LED Trim"
       }
-     ],
-     "sheetMissing": true
+     ]
     }
    ]
   },
@@ -46939,7 +46937,7 @@
      ],
      "trims": [],
      "handle": "jac-s8-2026-2027-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "has_diagram",
      "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/JACJ824WMAP02_979abc25-803c-4278-bd01-fd3bb0b20b49.jpg?v=1793384204",
      "gap": "",
      "kitRows": [
@@ -47027,8 +47025,7 @@
        "ar": "الأبواب",
        "canonical": "Door Trim"
       }
-     ],
-     "sheetMissing": true
+     ]
     },
     {
      "id": "jac-j7-2020-2025",
@@ -50548,7 +50545,7 @@
      ],
      "trims": [],
      "handle": "mitsubishi-eclipse-cross-interior-protection-2020-2026",
-     "status": "no_diagram",
+     "status": "has_diagram",
      "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/MitEclapce01.MAPwebver01.png?v=1704364040",
      "gap": "",
      "kitRows": [
@@ -50583,8 +50580,7 @@
        ],
        "piecesFrom": "lane-f.legends.json"
       }
-     ],
-     "sheetMissing": true
+     ]
     },
     {
      "id": "mitsubishi-outlander-sport-2025-2026",
