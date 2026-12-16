@@ -15791,7 +15791,7 @@
     },
     {
      "id": "audi-q6-e-tron-2025-2025-2027",
-     "name": "Q6 e-tron 2025",
+     "name": "Q6 e-tron",
      "ar": "طقم حماية المقصورة الداخلية أودي Q6 e-tron ٢٠٢٥–٢٠٢٦",
      "years": [
       [
@@ -18611,7 +18611,7 @@
     },
     {
      "id": "mg-one-mg-1-2022-2027",
-     "name": "ONE / MG 1",
+     "name": "One",
      "ar": "طقم الحماية الداخلية لسيارة MG ONE موديلات 2022-2026",
      "years": [
       [
@@ -18710,7 +18710,10 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/mg-one-mg-1-2022-2027.jpg"
+     "interior": "assets/img/interiors/mg-one-mg-1-2022-2027.jpg",
+     "alias": [
+      "MG 1"
+     ]
     },
     {
      "id": "mg-zs-2022-2027",
@@ -28427,7 +28430,7 @@
     },
     {
      "id": "land-rover-range-rover-discovery-2019-2023-sport-2019-2023",
-     "name": "Range Rover Discovery 2019-2023 Sport",
+     "name": "Discovery Sport",
      "ar": "طقم الحماية الداخلية لاند روفر رينج روفر ديسكفري سبورت موديلات 2019-2023",
      "years": [
       [
@@ -28554,7 +28557,7 @@
     },
     {
      "id": "land-rover-range-rover-discovery-2021-2027",
-     "name": "Range Rover Discovery",
+     "name": "Discovery",
      "ar": "طقم الحماية الداخلية لاند روفر رينج روفر ديسكفري موديلات 2021-2024",
      "years": [
       [
@@ -29078,7 +29081,7 @@
     },
     {
      "id": "land-rover-range-rover-defender-2020-2024",
-     "name": "Range Rover Defender",
+     "name": "Defender",
      "ar": "طقم الحماية الداخلية لاند روفر رينج روفر ديفندر 2020-2024",
      "years": [
       [
@@ -30332,7 +30335,7 @@
    "models": [
     {
      "id": "chevrolet-equinox-plus-interior-protection-kit-2024",
-     "name": "Equinox plus",
+     "name": "Equinox Plus",
      "ar": "طقم الحماية الداخلية لسيارة شيفروليه إكوينوكس بلس 2024",
      "years": [
       [
@@ -31473,7 +31476,7 @@
      ],
      "trims": [],
      "handle": "porsche-macan-protection-kit-2019-2021",
-     "status": "has_diagram",
+     "status": "no_diagram",
      "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/2019-2021_porsche_macan_WMAP.png?v=1721826582",
      "gap": "",
      "kitRows": [
@@ -31551,7 +31554,7 @@
       }
      ],
      "interior": "assets/img/interiors/porsche-macan-protection-kit-2019-2021.jpg",
-     "pageDroppedNote": null
+     "pageDroppedNote": "Drawing audit: no 2019-2021 Macan plate exists in the tree or on the live site; only porsche-macan-protection-kit-2021-2024.webp is present, and it is the 2021-2024 plate, not this row's. The row's own sheet is on file. Plate needs drawing; page falls back rather than rendering a broken image."
     },
     {
      "id": "porsche-panamera-protection-kit-2018-2023",
@@ -41899,7 +41902,7 @@
     },
     {
      "id": "seat-leon-interior-protection-kit-2019-2020",
-     "name": "leon",
+     "name": "Leon",
      "ar": "طقم الحماية الداخلية لسيارة سيات ليون موديلات 2019-2020",
      "years": [
       [
@@ -50743,7 +50746,7 @@
     },
     {
      "id": "mitsubishi-outlander-phev-interior-protection-kit-2022-2024",
-     "name": "Outlander Phev",
+     "name": "Outlander PHEV",
      "ar": "طقم الحماية الداخلية لسيارة ميتسوبيشي Outlander PHEV موديلات 2022-2024",
      "years": [
       [
