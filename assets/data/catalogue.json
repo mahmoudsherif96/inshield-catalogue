@@ -13370,7 +13370,7 @@
         },
         {
          "n": "3",
-         "en": "Centre Console",
+         "en": "Center Console",
          "ar": "الكونسول الوسطي"
         },
         {
@@ -13381,7 +13381,7 @@
         {
          "n": "6",
          "en": "Steering Wheel Trim",
-         "ar": ""
+         "ar": "الطارة"
         },
         {
          "n": "7-9",
@@ -13395,13 +13395,13 @@
         },
         {
          "n": "11-12",
-         "en": "Rear Demo Handle Light",
-         "ar": "إضاءة مقابض الإمساك الخلفية"
+         "en": "Rear Dome Handle Light",
+         "ar": "إضاءة السقف الخلفية"
         },
         {
          "n": "13-20",
          "en": "Door Trim",
-         "ar": ""
+         "ar": "الأبواب"
         }
        ],
        "piecesFrom": "legends-index.json"
