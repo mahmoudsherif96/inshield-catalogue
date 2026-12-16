@@ -1,19 +1,5 @@
 {
   "version": 1,
-  "updated": "2026-12-16T14:36:07.233Z",
-  "models": [
-    {
-      "id": "mmxq8gmxl",
-      "handle": "bmw-zz-token-check-2026-2027-interior-protection-kit",
-      "brandId": "bmw",
-      "brandName": "BMW",
-      "brandAr": "بي إم دبليو",
-      "name": "ZZ Token Check",
-      "ar": "طقم فحص التوكن",
-      "yearFrom": 2026,
-      "yearTo": 2027,
-      "file": "admin-mxq8gmha-7lmwv.webp",
-      "createdAt": "2026-12-16T14:36:00.921Z"
-    }
-  ]
+  "updated": "2026-12-16T14:37:58.815Z",
+  "models": []
 }
