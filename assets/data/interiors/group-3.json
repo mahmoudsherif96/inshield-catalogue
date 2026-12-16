@@ -1,7 +1,81 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 11,
+ "count": 22,
  "entries": [
+  {
+   "model": "acura-integra-2023-2027",
+   "file": "assets/img/interiors/acura-integra-2023-2027.jpg",
+   "title": "2023 Acura Integra interior.jpg",
+   "artist": "deathpallie325",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A2023_Acura_Integra_interior.jpg",
+   "evidence": "commons-category-title",
+   "years_hit": [
+    2023
+   ]
+  },
+  {
+   "model": "acura-nsx-2022-2025",
+   "file": "assets/img/interiors/acura-nsx-2022-2025.jpg",
+   "title": "Acura-NSX-interior.jpg",
+   "artist": "Iamjosemom",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AAcura-NSX-interior.jpg",
+   "evidence": "commons-category-title",
+   "years_hit": []
+  },
+  {
+   "model": "acura-rdx-2019-2024",
+   "file": "assets/img/interiors/acura-rdx-2019-2024.jpg",
+   "title": "2023 Acura RDX interior.jpg",
+   "artist": "deathpallie325",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A2023_Acura_RDX_interior.jpg",
+   "evidence": "commons-category-title",
+   "years_hit": [
+    2023
+   ]
+  },
+  {
+   "model": "acura-tlx-2021-2024",
+   "file": "assets/img/interiors/acura-tlx-2021-2024.jpg",
+   "title": "2021 Acura TLX A-Spec Interior.jpg",
+   "artist": "1779Days",
+   "license": "CC0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A2021_Acura_TLX_A-Spec_Interior.jpg",
+   "evidence": "commons-category-title",
+   "years_hit": [
+    2021
+   ]
+  },
+  {
+   "model": "alfa-romeo-tonale-2023-2024",
+   "file": "assets/img/interiors/alfa-romeo-tonale-2023-2024.jpg",
+   "title": "Alfa Romeo Tonale PLUG-IN HYBRID Q4 VELOCE (3LA-AV113 0001) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AAlfa_Romeo_Tonale_PLUG-IN_HYBRID_Q4_VELOCE_%283LA-AV113_0001%29_interior.jpg",
+   "evidence": "commons-category-title",
+   "years_hit": []
+  },
+  {
+   "model": "aston-martin-dbx-2025-2027",
+   "file": "assets/img/interiors/aston-martin-dbx-2025-2027.jpg",
+   "title": "Interior of Aston Martin DBX707 at Japan Mobility Show Kansai 2025.jpg",
+   "artist": "Aos.1905",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AInterior_of_Aston_Martin_DBX707_at_Japan_Mobility_Show_Kansai_2025.jpg",
+   "evidence": "commons-category-title",
+   "years_hit": [
+    2025
+   ]
+  },
   {
    "model": "hyundai-elantra-cn7-2020-2026",
    "file": "assets/img/interiors/hyundai-elantra-cn7-2020-2026.jpg",
@@ -27,6 +101,19 @@
    "years_hit": []
   },
   {
+   "model": "maserati-ghibli-2020-2024",
+   "file": "assets/img/interiors/maserati-ghibli-2020-2024.jpg",
+   "title": "2018 Maserati Ghibli Diesel GranSport Interior.jpg",
+   "artist": "Vauxford",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A2018_Maserati_Ghibli_Diesel_GranSport_Interior.jpg",
+   "evidence": "commons-category-title",
+   "years_hit": [
+    2018
+   ]
+  },
+  {
    "model": "mazda-cx-5-2019-2026",
    "file": "assets/img/interiors/mazda-cx-5-2019-2026.jpg",
    "title": "Mazda CX5 LHD interior.jpg",
@@ -36,6 +123,60 @@
    "source_page": "https://commons.wikimedia.org/wiki/File%3AMazda_CX5_LHD_interior.jpg",
    "evidence": "commons-category-title",
    "years_hit": []
+  },
+  {
+   "model": "mitsubishi-destinator-2025-2027",
+   "file": "assets/img/interiors/mitsubishi-destinator-2025-2027.jpg",
+   "title": "2025 Mitsubishi Destinator Ultimate prototype spec (Indonesia) interior 01.jpg",
+   "artist": "Andra Febrian",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A2025_Mitsubishi_Destinator_Ultimate_prototype_spec_%28Indonesia%29_interior_01.jpg",
+   "evidence": "commons-category-title",
+   "years_hit": [
+    2025
+   ]
+  },
+  {
+   "model": "mitsubishi-eclipse-cross-2020-2026",
+   "file": "assets/img/interiors/mitsubishi-eclipse-cross-2020-2026.jpg",
+   "title": "2021 Mitsubishi Eclipse Cross 2.0L 2WD Sporty Blue interior view in Brunei.jpg",
+   "artist": "AIMHO'S REBELLION 8490s",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A2021_Mitsubishi_Eclipse_Cross_2.0L_2WD_Sporty_Blue_interior_view_in_Brunei.jpg",
+   "evidence": "commons-category-title",
+   "years_hit": [
+    2021
+   ]
+  },
+  {
+   "model": "renault-austral-2024-2026",
+   "file": "assets/img/interiors/renault-austral-2024-2026.jpg",
+   "title": "2023-02-03 Renault Austral Alpine Interior.jpg",
+   "artist": "Crazy1880",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A2023-02-03_Renault_Austral_Alpine_Interior.jpg",
+   "evidence": "commons-category-title",
+   "years_hit": [
+    2023
+   ]
+  },
+  {
+   "model": "seat-tarraco-interior-protection-kit-2021-2023",
+   "file": "assets/img/interiors/seat-tarraco-interior-protection-kit-2021-2023.jpg",
+   "title": "2024 SEAT Tarraco SE Technology TDI - 1968cc 2.0 (150PS) Diesel - 06-2024, Interior.jpg",
+   "artist": "Harvey Bold",
+   "license": "CC BY 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A2024_SEAT_Tarraco_SE_Technology_TDI_-_1968cc_2.0_%28150PS%29_Diesel_-_06-2024%2C_Interior.jpg",
+   "evidence": "commons-category-title",
+   "years_hit": [
+    2024,
+    1968,
+    2024
+   ]
   },
   {
    "model": "subaru-forester-protection-kit-2022-2024",
