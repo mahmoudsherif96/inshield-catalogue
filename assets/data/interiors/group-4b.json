@@ -59,18 +59,6 @@
    "why": "people and a legible shop sign in the glass band, plus a bottle on the console"
   },
   {
-   "model": "ford-expedition-2022-2024",
-   "why": "THANK YOU mats and a printed sheet on the dash, dealer lot outside"
-  },
-  {
-   "model": "hongqi-h5-2018",
-   "why": "showroom with people and signage behind the glass"
-  },
-  {
-   "model": "great-wall-poer-2025-2027",
-   "why": "printed permit sheet hanging on the windscreen and yard signage"
-  },
-  {
    "model": "gac-empow-2024-2027",
    "why": "dealer signage and plates in the glass band"
   },
@@ -99,24 +87,8 @@
    "why": "a yellow printed new-vehicle form stuck to the windscreen with printed fields, a blue stamp and a barcode, plus a large green shield emblem below it, all legible through the glass"
   },
   {
-   "model": "icar-v23-2025",
-   "why": "the whole windscreen is a shopping mall. A large LED billboard fills the left half showing a woman in a yellow dress, several people stand and walk in a corridor in the middle, and a second advertising panel at the right shows two faces close together with part of a word legible"
-  },
-  {
    "model": "lynk-co-07-2024",
    "why": "a yellow printed new-vehicle form is stuck to the inside of the windscreen at the right, with rows of printed fields, a stamp, a logo at the top right and a barcode block, and a small yellow circular sticker above it. Transport film is still on the dash top"
-  },
-  {
-   "model": "aston-martin-vantage-2025-2027",
-   "why": "a person stands at the left of the car and their legs and shoes fill the top left corner of the glass band, close enough to point at"
-  },
-  {
-   "model": "aston-martin-dbx-interior-protection-kit-2022-2024",
-   "why": "a man in a white shirt stands at the left window, whole torso legible, and a group of people in white, blue and green stands behind the car across the glass"
-  },
-  {
-   "model": "alpine-a110-2018-2024",
-   "why": "the car is inside an Alpine showroom and the dealer sign reading Centre Alpine is legible through the side glass at display size, with a display stand and posters. Confirmed as a fail under the display-size test"
   },
   {
    "model": "avatr-12-2024-2025",
@@ -147,16 +119,8 @@
    "why": "a crowd in a street or market fills the windscreen, a dozen or more figures walking"
   },
   {
-   "model": "cupra-formentor-2021-2027",
-   "why": "a showroom behind the glass with a person in a grey top centre frame and others at the left, in reflection and in view"
-  },
-  {
    "model": "land-rover-range-rover-vogue-2013-2016",
    "why": "a Range Rover parked outside with its yellow plate VE66 WXL legible, and the Range Rover dealer name legible on a sign at the right, beside a red banner"
-  },
-  {
-   "model": "jaecoo-j7-2026-2027",
-   "why": "a printed brochure card stands on the dashboard with a rate figure and words legible on it, in frame over the trim"
   },
   {
    "model": "subaru-impreza-protection-kit-2020-2023",
