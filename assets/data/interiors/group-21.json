@@ -1,6 +1,6 @@
 {
  "note": "Nine accepted cabins placed after main inspected each at full size against the glass bar: three from cabin lane A (re-sent as 1200x800 house cards after the plain-photo hold), three from cabin lane B, the BJ30 pair (the second row replaces a CG render), and the Cadillac CT5 replacement whose bytes change without changing the row's path, so its ledger entry carries serve_as with a cache-busting query. Ledger titles and notes are main's -final wording.",
- "count": 17,
+ "count": 18,
  "entries": [
   {
    "model": "porsche-cayenne-2019-2023",
@@ -301,6 +301,24 @@
    "date": "2026-12-16"
   },
   {
+   "model": "citroen-grand-c4-2022-2027",
+   "file": "assets/img/interiors/citroen-grand-c4-2022-2027.jpg",
+   "title": "Citroën Grand C4 SpaceTourer cabin with the 12-inch panoramic screen, photographed by Caradisiac",
+   "artist": "Caradisiac (photograph of a press fleet Citroën Grand C4 SpaceTourer)",
+   "license": "Caradisiac editorial photograph; editorial use with attribution, not licensed for redistribution",
+   "license_class": "editorial",
+   "source_page": "https://www.caradisiac.com/essai-citroen-grand-c4-space-tourer-bluehdi-160-eat8-la-creme-des-familles-170362.htm",
+   "source_url": "https://images.caradisiac.com/images/0/3/6/2/170362/S0-essai-citroen-grand-c4-space-tourer-bluehdi-160-eat8-561214.jpg",
+   "evidence": "editorial-gallery",
+   "years_hit": [
+    2018
+   ],
+   "note": "LEFT-HAND DRIVE. Wide cabin view of the Grand C4 SpaceTourer facelift, the body the row covers: the 12-inch panoramic instrument screen, the floating centre touch panel with its chrome strip, the leather wheel with the chevron boss, and the automatic selector between the light leather seats. Behind the glass: green foliage on the left and a plain stone wall with a shuttered window on the right, no people, no other cars, no printed material, no rain on the glass. The mirror is clean and holds only sky. This is the 2018 facelift car rather than a 2022 build, and the row's 2022-2027 span runs past the end of European production, so the span itself is a catalogue question rather than a photo question: the cabin is unchanged across the facelift's life. Delivered file is the house card: 1200x800 canvas of #2C2F36, photograph inset at 984x656 at +108+72, InShield lockup bottom right. One more tell of a road-test photograph rather than a press studio: a phone charging cable lies in the footwell at the bottom left of the frame.",
+   "md5": "34fbf34570ee57b25114d9039c202948",
+   "bytes": 213309,
+   "date": "2026-12-16"
+  },
+  {
    "model": "peugeot-peugeot-2008-2021-2026-interior-protection-kit-pre-cut-film-2008-2026",
    "file": "assets/img/interiors/peugeot-peugeot-2008-2021-2026-interior-protection-kit-pre-cut-film-2008-2026.jpg",
    "title": "Peugeot 2008 (second generation, P24) cabin with the 3D i-Cockpit, studio press photo published by L'Argus",
@@ -313,7 +331,7 @@
    "years_hit": [
     2020
    ],
-   "note": "LEFT-HAND DRIVE. Studio frame of the second-generation 2008 cabin, the car launched in 2020 that covers the row's 2021-2026 span: 3D i-Cockpit digital cluster above the small wheel, the freestanding centre touchscreen, the piano-black console with the toggle switches and the automatic selector, and the carbon-look dash insert. Plain white studio behind the glass, no scenery, no people, no other cars, no printed material beyond the car's own screen UI and the PEUGEOT badge on the wheel. Cropped for delivery: the top 96 pixels were removed to take the rear-view mirror out of the frame, because the mirror held the photographer's hand and a studio light stand, and the remainder was then cropped to 1.5:1, giving 1135x757 before the inset. The Chinese-market route was closed first on the frames and only then on the market: Autohome's Dongfeng 2008 series 3234 has 1000 frames across three spec ids and the only wide cabin shots are dealer-yard pictures with white vans and containers behind the glass and airbag warning stickers on both sun visors, so there was no clean frame to compare against the European cabin at all. Delivered file is the house card: 1200x800 canvas of #2C2F36, photograph inset at 984x656 at +108+72, InShield lockup bottom right. The 1135x757 remainder is above the 984x656 inset floor, so nothing was upscaled.",
+   "note": "LEFT-HAND DRIVE. Studio frame of the second-generation 2008 cabin, the car launched in 2020 that covers the row's 2021-2026 span: 3D i-Cockpit digital cluster above the small wheel, the freestanding centre touchscreen, the piano-black console with the toggle switches and the automatic selector, and the carbon-look dash insert. Plain white studio behind the glass, no scenery, no people, no other cars, no printed material beyond the car's own screen UI and the PEUGEOT badge on the wheel. Cropped for delivery: the top 96 pixels were removed to take the rear-view mirror out of the frame, because the mirror held the photographer's hand and a studio light stand, and the remainder was then cropped to 1.5:1, giving 1135x757 before the inset. The Chinese-market route was closed first on the frames and only then on the market: Autohome's Dongfeng 2008 series 3234 has 1000 frames across three spec ids and the only wide cabin shots are dealer-yard pictures with white vans and containers behind the glass and airbag warning stickers on both sun visors, so there was no clean frame to compare against the European cabin at all. Delivered file is the house card: 1200x800 canvas of #2C2F36, photograph inset at 984x656 at +108+72, InShield lockup bottom right. The crop has a cost worth naming: the rear-view mirror is no longer in this frame at all, so a reader comparing this card with the same cabin elsewhere should not read the missing mirror as an accident.",
    "md5": "3f82761537c8b39fab019e1780c05d54",
    "bytes": 219676,
    "date": "2026-12-16"
