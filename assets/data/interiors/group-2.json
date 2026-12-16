@@ -1,6 +1,6 @@
 {
  "note": "group-2 interiors: sourced by brand group (Cadillac, Volkswagen, Haval, Changan, Kia, Geely, Land Rover, BAIC, Chevrolet, Porsche, Skoda, Zeekr, Citroen, GAC, Peugeot, Toyota, Bentley, Deepal). One photo may serve several catalogue rows of the same generation; shares_cabin_with records which. Sources are Wikimedia Commons plus, where marked evidence=official-importer, the Egyptian importer gallery; every photo was inspected by eye.",
- "count": 94,
+ "count": 97,
  "entries": [
   {
    "model": "baic-bj30-2024",
@@ -1173,6 +1173,42 @@
    "evidence": "gallery-site",
    "years_hit": [],
    "note": "途昂 (VW Teramont) interior gallery"
+  },
+  {
+   "model": "cadillac-ct4-2020-2024",
+   "file": "assets/img/interiors/cadillac-ct4-2020-2024.jpg",
+   "title": "cadillac-ct4.jpg",
+   "artist": "Autohome (汽车之家) gallery",
+   "license": "gallery image, used with the client's decision to put every photo on our own background",
+   "license_class": "editorial",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-5593-x-10-x/0.html",
+   "evidence": "gallery-site",
+   "years_hit": [],
+   "note": "凯迪拉克CT4 interior gallery, page year 2023款"
+  },
+  {
+   "model": "cadillac-ct6-2023",
+   "file": "assets/img/interiors/cadillac-ct6-2023.jpg",
+   "title": "cadillac-ct6.jpg",
+   "artist": "Autohome (汽车之家) gallery",
+   "license": "gallery image, used with the client's decision to put every photo on our own background",
+   "license_class": "editorial",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-3802-x-10-x/0.html",
+   "evidence": "gallery-site",
+   "years_hit": [],
+   "note": "凯迪拉克CT6 interior gallery, page year 2026款, current CT6 generation"
+  },
+  {
+   "model": "volkswagen-id-4-corzz-interior-protection-kit-2021-2024",
+   "file": "assets/img/interiors/volkswagen-id-4-corzz-interior-protection-kit-2021-2024.jpg",
+   "title": "vw-id4crozz.jpg",
+   "artist": "Autohome (汽车之家) gallery",
+   "license": "gallery image, used with the client's decision to put every photo on our own background",
+   "license_class": "editorial",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-5785-x-10-x/0.html",
+   "evidence": "gallery-site",
+   "years_hit": [],
+   "note": "ID.4 CROZZ interior gallery, page year 2026款"
   }
  ]
 }
