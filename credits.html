@@ -18,17 +18,27 @@
 <script src="assets/js/config.js"></script>
 <script src="assets/js/diagram.js" defer></script>
 <script src="assets/js/app.js" defer></script>
+<style>
+/* صفحة الحقوق: العربي يمين والإنجليزي شمال، وسطر الترخيص ما يتقسمش على سطرين */
+.credits-page main { padding: 40px 20px; max-width: 760px; margin: 0 auto; text-align: start; }
+.credits-page h1 { font-size: 26px; margin: 0 0 6px; }
+.cred-sub { color: #6B6F6A; font-size: 14px; margin: 0 0 26px; }
+.cred-list { list-style: none; padding: 0; margin: 0; font-size: 14px; line-height: 2; }
+.cred-list li { text-align: start; unicode-bidi: plaintext; }
+.cred-list .lic { white-space: nowrap; }
+.cred-back { margin-top: 26px; }
+</style>
 </head>
 <body class="credits-page">
-<main class="wrap page" style="padding:40px 20px;max-width:760px;margin:0 auto">
-  <h1 style="font-size:26px;margin:0 0 6px">مصادر الصور · Image credits</h1>
-  <p style="color:#6B6F6A;font-size:14px;margin:0 0 26px">الصور اللي جاية من ويكيميديا، بأسماء أصحابها والترخيص بتاعها.</p>
-  <ul style="list-style:none;padding:0;margin:0;font-size:14px;line-height:2">
-    <li dir="ltr" style="text-align:left">2024 Nissan X-Trail X e-4ORCE interior — TTTNIS / Wikimedia Commons, CC0</li>
-    <li dir="ltr" style="text-align:left">Kia Sorento MQ4 FL 1.6 SX Turbo Hybrid AWD interior — Ethan Llamas / Wikimedia Commons, CC BY-SA 4.0</li>
-    <li dir="ltr" style="text-align:left">MG HS Hybrid+ interior — Ethan Llamas / Wikimedia Commons, CC BY-SA 4.0</li>
+<main class="wrap page">
+  <h1>مصادر الصور · Image credits</h1>
+  <p class="cred-sub">الصور اللي جاية من ويكيميديا، بأسماء أصحابها والترخيص بتاعها.</p>
+  <ul class="cred-list">
+    <li dir="ltr">2024 Nissan X-Trail X e-4ORCE interior — TTTNIS / Wikimedia Commons, CC0</li>
+    <li dir="ltr">Kia Sorento MQ4 FL 1.6 SX Turbo Hybrid AWD interior — Ethan Llamas / Wikimedia Commons, <span class="lic">CC BY-SA 4.0</span></li>
+    <li dir="ltr">MG HS Hybrid+ interior — Ethan Llamas / Wikimedia Commons, <span class="lic">CC BY-SA 4.0</span></li>
   </ul>
-  <p style="margin-top:26px"><a href="index.html">→ رجوع للرئيسية · Back to the site</a></p>
+  <p class="cred-back"><a href="index.html">→ رجوع للرئيسية · Back to the site</a></p>
 </main>
 </body>
 </html>

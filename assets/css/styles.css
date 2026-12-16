@@ -3491,3 +3491,40 @@ body.has-host-badge .kp-bar { bottom: calc(72px + env(safe-area-inset-bottom)); 
 /* الكارت بيعرض صفحة الموديل كاملة، مش خلية من شبكة مضغوطة */
 .mc-photo img.km-page.is-full, .fc-img img.km-page.is-full { width: 100%; height: 100%;
   object-fit: contain; object-position: top center; display: block; }
+
+/* ============================================================
+   إصلاحات المراجعة (16 ديسمبر)
+   ============================================================ */
+
+/* قايمة الموديلات في صف واحد على الديسكتوب: الصورة مصغّرة جانبية.
+   قبل كده الصورة كانت بتاخد عرض الصفحة كلها بنسبة 279/185، فالكارت
+   الواحد كان ٧٥٦px والصفحة ٥٣٢ ألف بكسل. */
+@media (min-width: 700px) {
+  #mDocGrid.is-list > .model-card, #mUncGrid.is-list > .model-card,
+  #modelGrid.is-list > .model-card, .model-grid.is-list > .model-card {
+    flex-direction: row; align-items: center; column-gap: 16px; min-height: 0; height: auto;
+  }
+  #mDocGrid.is-list > .model-card .mc-photo, #mUncGrid.is-list > .model-card .mc-photo,
+  #modelGrid.is-list > .model-card .mc-photo, .model-grid.is-list .mc-photo {
+    flex: 0 0 168px; width: 168px; max-width: 168px;
+  }
+  #mDocGrid.is-list > .model-card .mc-type, #mUncGrid.is-list > .model-card .mc-type,
+  #modelGrid.is-list > .model-card .mc-type, .model-grid.is-list .mc-type {
+    flex: 0 1 auto; text-align: start; align-items: flex-start; }
+  #mDocGrid.is-list > .model-card .mt-foot, #mUncGrid.is-list > .model-card .mt-foot,
+  #modelGrid.is-list > .model-card .mt-foot, .model-grid.is-list .mt-foot { padding: 0; }
+  #mDocGrid.is-list > .model-card .mc-contacts, #mUncGrid.is-list > .model-card .mc-contacts,
+  #modelGrid.is-list > .model-card .mc-contacts, .model-grid.is-list .mc-contacts {
+    flex: 0 0 auto; margin-block-start: 0; margin-inline-start: auto; }
+  .model-grid.is-list .mc-draw { display: none; }
+}
+/* الهيدر الإنجليزي: عناوين القايمة ما تتقسمش على سطرين */
+.nav a, .nav-panel-in a { white-space: nowrap; }
+
+/* القطع على صفحة #/search: نفس مربعات الرئيسية، عشان الصفحة ما تبقاش فاضية */
+.sp-cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; margin-top: 18px; }
+
+/* قايمة المحافظات: آخر صف ما يتقصش، واللي تحته بيتقال إن فيه سكرول */
+.kp-gov-list { max-height: 220px; scrollbar-width: thin; overscroll-behavior: contain;
+  background-image: linear-gradient(to top, rgba(0,0,0,.06), rgba(0,0,0,0)); background-repeat: no-repeat;
+  background-position: bottom; background-size: 100% 18px; }

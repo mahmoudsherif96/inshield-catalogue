@@ -29,7 +29,7 @@
     'cta.facebook': ['فيسبوك', 'Facebook'],
     'cta.pickCar': ['اختار ماركة عربيتك', 'Find your car'],
     'cta.allBrands': ['كل الماركات', 'All makes'],
-    'hs1.h': ['', ''],
+    'hs1.h': ['\u062d\u0645\u0627\u064a\u0629 \u0645\u0634 \u0628\u062a\u0628\u0627\u0646. \u0648\u0644\u0645\u0639\u0627\u0646 \u0628\u064a\u0641\u0636\u0644.', 'Invisible protection. Lasting luxury.'],
     'hs1.p': ['', ''],
     'hs2.h': ['', ''],
     'hs2.p': ['', ''],
@@ -1078,7 +1078,7 @@
      'file'   = ملف WebP لكل صفحة بحجمها الكامل (اللانش)
      'remote' = درايف، لما الفولدر يبقى متشارك بلينك
      الصورة اللي ما بتحملش بتتشال، وقايمة القطع بتفضل زي ما هي. */
-  var PAGES_MODE = 'sprite';
+  var PAGES_MODE = 'file';
   function normName(x) { return String(x || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
   function pageFor(b, m, row) {
     var handle = (row && row.handle) || m.handle || b.handle || '';
@@ -1090,6 +1090,12 @@
        ownPageOnly بيمنع الاتنين - الصف ده مالوش صفحة أصلاً. */
     if (!hit && !m.ownPageOnly && m.pageAlias) {
       hit = PAGES.filter(function (p) { return p.handle === m.pageAlias; })[0] || null;
+    }
+    /* الصفحة اللي ملفها مش موجود أصلاً ما تتعدّش صفحة: الكارت بيروح
+       للصورة أو للرسم المسجّل بدل ما يقف على مربع فاضي. */
+    if (hit && hit.missingFile) hit = null;
+    if (!hit && !m.ownPageOnly && m.pageAlias) {
+      hit = PAGES.filter(function (p) { return p.handle === m.pageAlias && !p.missingFile; })[0] || null;
     }
     if (!hit) return null;
     if (hit.legend ? hit.legend !== 'complete' : hit.legend_complete === false) return null;
@@ -1362,7 +1368,7 @@
       /* الاختيار بيفتح صفحة الموديل بالشبكة، مش صفحة كيت واحدة: العميل
          بيشوف كل الكيتات اللي طلعت من اختياره، ولو واحد بس يبقى شبكة بكارت واحد
          ومعاها العدد والفلتر. */
-      location.hash = '#/model/' + r.b.id + '/' + r.m.id + '?' + qs.join('&');
+      location.hash = '#/kit/' + r.b.id + '/' + r.m.id + '?' + qs.join('&');
     });
     sync();
   }
@@ -1465,7 +1471,7 @@
            لما يتحط عليها الماوس أو تتلمس - بس لو الموديل عنده رسم بتاعه.
            موديل من غير صورة = تايل «اسألنا» بيفتح صفحته. مفيش رسم بديل. */
         featGrid.innerHTML = list.map(function (r) {
-          var href = r.m ? ('#/model/' + r.b.id + '/' + r.m.id) : ('#/brand/' + r.b.id);
+          var href = r.m ? ('#/kit/' + r.b.id + '/' + r.m.id) : ('#/brand/' + r.b.id);
           var lab = r.m ? (windowLabel(r.m) || yearsLabel(r.m)) : '';
           var nm = r.m ? arLine(r.b, r.m) : (r.b.ar || '');
           var lat = r.m ? latLine(r.b, r.m) : (r.b.name || '');
@@ -1475,7 +1481,7 @@
             /* مفيش صورة متجر: الكارت بيعرض رسم الكيت نفسه، مش فاضي. */
             var pgF = pageFor(r.b, r.m, null);
             return '<article class="feat-card is-photo">' +
-              '<a class="fc-img" href="' + href + '">' + pageMediaHTML(pgF, null, true) + '</a>' +
+              '<a class="fc-img" href="' + href + '">' + pageFullImg(pgF) + '</a>' +
               '<div class="fc-body">' +
               '<a class="fc-name" href="' + href + '">' + esc(nm) + '</a>' +
               '<span class="fc-ar" dir="ltr">' + esc(lat) + '</span>' +
@@ -1865,7 +1871,7 @@
         if (pick) {
           var qs = [];
           if (sy.value) qs.push('y=' + sy.value);
-          location.hash = '#/model/' + pick.b.id + '/' + pick.m.id + (qs.length ? '?' + qs.join('&') : '');
+          location.hash = '#/kit/' + pick.b.id + '/' + pick.m.id + (qs.length ? '?' + qs.join('&') : '');
           return;
         }
       }
@@ -1886,12 +1892,13 @@
     var hits = picked ? chooserHits(st) : (piece ? chooserRows() : searchAll(q || ''));
     /* النتايج نص لحد ما الرسومات توصل: مفيش مربعات فاضية */
     var tiles = hits.slice(0, 60).map(function (r) {
-      return '<a class="sp-card" href="#/model/' + r.b.id + '/' + r.m.id + '">' +
+      return '<a class="sp-card" href="#/kit/' + r.b.id + '/' + r.m.id + '">' +
         twoLine(r.b, r.m, 'sp-name') +
         '<span class="sp-years" dir="ltr">' + esc(windowLabel(r.m) || yearsLabel(r.m) || '') + '</span></a>';
     }).join('');
     host.innerHTML = '<div class="wrap page search-page">' +
-      '<h1 class="sp-h">' + (piece ? esc(pieceName(piece)) : t('search.h')) + '</h1>' +
+      '<h1 class="sp-h">' + (piece ? esc(pieceName(piece))
+        : ((picked || (q || '').trim()) ? t('search.h') : t('nav.kits'))) + '</h1>' +
       '<div class="chooser chooser-inline" id="spChooser">' + chooserMarkup('r') + '</div>' +
       '<form class="hero-search sp-form" id="spForm" role="search">' +
         '<input id="spInput" type="search" dir="auto" autocomplete="off" value="' + esc(q || '') + '" placeholder="' + esc(t('search.ph')) + '" aria-label="' + esc(t('search.ph')) + '">' +
@@ -1906,7 +1913,13 @@
           (hits.length
             ? '<div class="sp-grid' + (hits.length <= 3 ? ' is-few' : '') + '" id="spGrid">' + tiles + '</div>'
             : '<p class="sp-none">' + esc(t('search.none')) + '</p>')
-        : '') +
+        : '<div class="sp-cats">' + PIECES.map(function (p) {
+            return '<a class="cat-tile" href="#/search?c=' + p.id + '">' +
+              '<span class="cat-art" aria-hidden="true">' + pieceArt(p) + '</span>' +
+              '<span class="cat-name">' + esc(pieceName(p)) + '</span>' +
+              (LANG === 'en' ? '' : '<span class="cat-lat" dir="ltr">' + esc(p.en) + '</span>') +
+              '</a>';
+          }).join('') + '</div>') +
       (hits.length > 60 ? '<div class="sp-more-wrap"><button type="button" class="btn btn-ghost sp-more" id="spMore">' +
         t('cats.more') + '</button></div>' : '') +
       '</div>';
@@ -1917,7 +1930,7 @@
       if (!grid) return;
       var from = grid.children.length;
       grid.insertAdjacentHTML('beforeend', hits.slice(from, from + 60).map(function (r) {
-        return '<a class="sp-card" href="#/model/' + r.b.id + '/' + r.m.id + '">' +
+        return '<a class="sp-card" href="#/kit/' + r.b.id + '/' + r.m.id + '">' +
           twoLine(r.b, r.m, 'sp-name') +
           '<span class="sp-years" dir="ltr">' + esc(windowLabel(r.m) || yearsLabel(r.m) || '') + '</span></a>';
       }).join(''));
@@ -1935,7 +1948,7 @@
     var hits = searchModels(q);
     if (!hits.length) return emptyCustomHTML(t('search.none'), q);
     return hits.map(function (r) {
-      return '<a class="sr-item" href="#/model/' + r.b.id + '/' + r.m.id + '">' +
+      return '<a class="sr-item" href="#/kit/' + r.b.id + '/' + r.m.id + '">' +
         '<span>' + twoLine(r.b, r.m, 'sr-name') + '</span>' +
         '<span class="sr-years">' + esc(windowLabel(r.m) || yearsLabel(r.m) || t('askYear')) + '</span></a>';
     }).join('');
@@ -2043,7 +2056,7 @@
         return;
       }
       box.innerHTML = hits.map(function (r) {
-        return '<a class="sr-item" href="#/model/' + r.b.id + '/' + r.m.id + '">' +
+        return '<a class="sr-item" href="#/kit/' + r.b.id + '/' + r.m.id + '">' +
           '<span>' + twoLine(r.b, r.m, 'sr-name') + '</span>' +
           '<span class="sr-years">' + esc(yearsLabel(r.m) || t('askYear')) + '</span></a>';
       }).join('');
@@ -2145,7 +2158,7 @@
          خليته هو، مش الصفحة كلها. pageMediaHTML بيعمل ده للصورة والخلية. */
       return '<div class="model-card is-kit">' +
         '<a class="mc-hit" href="#/kit/' + r.b.id + '/' + r.m.id + '" aria-label="' + esc(r.b.ar + ' ' + r.m.name) + '"></a>' +
-        '<span class="mc-photo is-pg">' + pageMediaHTML(pg, null, true) + '</span>' +
+        '<span class="mc-photo is-pg">' + pageFullImg(pg) + '</span>' +
         typeBody(r, lab, '', true, noBrand) + contactRow() + '</div>';
     }
     /* photoUnusable بيمنع الصورة بس. الرسم بيفضل لأنه بيوصف كيت مسجل، مش صورة كابينة.
@@ -2163,7 +2176,7 @@
       /* مفيش رسم ومفيش صورة: كارت مقصود، مش سطر في جدول.
          الاسم والسنين وحالة واحدة صريحة: الرسم بيتجهز. */
       return '<div class="model-card is-drawing">' +
-        '<a class="mc-hit" href="#/model/' + r.b.id + '/' + r.m.id + '" aria-label="' + esc(r.b.ar + ' ' + r.m.name) + '"></a>' +
+        '<a class="mc-hit" href="#/kit/' + r.b.id + '/' + r.m.id + '" aria-label="' + esc(r.b.ar + ' ' + r.m.name) + '"></a>' +
         '<span class="mc-draw" aria-hidden="true"><img src="assets/img/hero/mark-96.png" alt=""></span>' +
         '<span class="mc-body">' +
         twoLine(r.b, r.m, 'mc-nm') +
@@ -2172,7 +2185,7 @@
         '</span>' + contactRow() + '</div>';
     }
     return '<div class="model-card is-' + st + '">' +
-      '<a class="mc-hit" href="#/model/' + r.b.id + '/' + r.m.id + '" aria-label="' + esc(r.b.ar + ' ' + r.m.name) + '"></a>' +
+      '<a class="mc-hit" href="#/kit/' + r.b.id + '/' + r.m.id + '" aria-label="' + esc(r.b.ar + ' ' + r.m.name) + '"></a>' +
       '<span class="mc-photo' + (src ? (own ? ' has-swap' : '') : ' mc-kit') + '">' + art + '</span>' +
       '<span class="mc-body">' +
       twoLine(r.b, r.m, 'mc-nm') +
@@ -2239,7 +2252,6 @@
       var next = all ? ordered.slice(shownTiles) : ordered.slice(shownTiles, shownTiles + CHUNK);
       if (!next.length) { if (io) { io.disconnect(); io = null; } return; }
       grid.insertAdjacentHTML('beforeend', next.map(function (m) { return modelTile({ b: b, m: m }, undefined, true); }).join(''));
-      frameArtAll(grid);
       shownTiles += next.length;
       if (shownTiles >= ordered.length && io) { io.disconnect(); io = null; }
     }
@@ -2402,186 +2414,6 @@
   function orderableKits(m) { return kitsFor(m).filter(isOrderable); }
   function orderableKitCount(m) { return orderableKits(m).length; }
 
-  function renderResult(brandId, modelId) {
-    var b = brandById[brandId];
-    var host = document.getElementById('view-app');
-    var m = b && b.models.filter(function (x) { return x.id === modelId; })[0];
-    if (!b || !m) { location.replace('#/models'); return; }
-
-    /* صفحة الموديل هي الشبكة دايماً: كل كيت طالع من الاختيار بيتعرض كارت،
-       والسنة والفئة بيضيّقوا الشبكة مش بيحوّلوها لصفحة واحدة. */
-
-    /* السنة والفئة اختياريين: اللي يتساب فاضي بيوسّع الشبكة مش بيمنعها.
-       الشبكة هي الشكل الأساسي للصفحة، والنتيجة الواحدة هي شبكة بكارت واحد. */
-    var yq = urlState.y ? Number(urlState.y) : null;
-    if (yq && (yq < WINDOW[0] || yq > WINDOW[1])) yq = null;
-    var tq = urlState.t || '';
-    var tqTyped = urlState.tn || '';
-
-    var allKits = orderableKits(m);
-    /* مفيش كيت مسجل وقطعه متأكدة = مفيش صفحة كيت. الباب هو الصفحة. */
-    if (!allKits.length) { host.innerHTML = askPage(b, m); bindContactLinks(host); return; }
-
-    function kitCovers(k, y) { return !!(k.years && k.years.length) && y >= k.years[0] && (k.years[1] == null || y <= k.years[1]); }
-    var kits = allKits.filter(function (k) {
-      if (tq && tq !== 'all' && tq !== 'other' && k.id !== tq) return false;
-      if (yq) return kitCovers(k, yq);
-      return true;
-    });
-    /* سنة اختارها العميل ومفيش كيت مسجل بيغطيها: بنقولها صريح بدل ما نخمن */
-    var yearUnconfirmed = !!yq && !allKits.some(function (k) { return kitCovers(k, yq); });
-
-    var nameAr = (b.ar + ' ' + (m.ar || '')).replace(/\s+/g, ' ').trim();
-    var modelYears = modelYearsOf(m).length ? rangesBi(modelYearsOf(m)) : null;
-
-    function kitTrim(k) { return { ar: k.demoAr || k.ar, en: k.demoEn || k.en }; }
-
-    function kitHasYears(k) { return !!((k.years && k.years.length) || modelYears); }
-    function kitMeta(k) {
-      var y = (k.years && k.years.length) ? rangesBi([k.years]) : modelYears;
-      var tr = kitTrim(k);
-      if (!y) return bi('\u0627\u0644\u0633\u0646\u064a\u0646: \u0627\u0633\u0623\u0644\u0646\u0627 \u00b7 ' + tr.ar, 'Years: ask us \u00b7 ' + tr.en);
-      return bi(y.ar + ' \u00b7 ' + tr.ar, y.en + ' \u00b7 ' + tr.en);
-    }
-
-    /* سطر البانر: السنة والفئة لو اتختاروا، وإلا «كل الكيتات» */
-    var subAr = [], subEn = [];
-    var anyTrim = tq && tq !== 'all' && !(tq === 'other' && !tqTyped);
-    if (yq) { subAr.push(num(yq)); subEn.push(String(yq)); }
-    else if (anyTrim) { subAr.push('\u0643\u0644 \u0627\u0644\u0633\u0646\u064a\u0646'); subEn.push('All years'); }
-    if (yq && !anyTrim) { subAr.push('\u0643\u0644 \u0627\u0644\u0641\u0626\u0627\u062a'); subEn.push('All trims'); }
-    if (tq && tq !== 'all') {
-      if (tq === 'other') {
-        if (tqTyped) { subAr.push(tqTyped); subEn.push(tqTyped); }
-      } else {
-        allKits.forEach(function (k) { if (k.id === tq) { var tr = kitTrim(k); subAr.push(tr.ar); subEn.push(tr.en); } });
-      }
-    }
-    var bannerSub = subAr.length
-      ? bi(subAr.join(' \u00b7 '), subEn.join(' \u00b7 '))
-      : bi('\u0643\u0644 \u0627\u0644\u0643\u064a\u062a\u0627\u062a', 'All kits');
-
-    function acts() {
-      return '<div class="kc-actions">' +
-        '<a class="fc-act" data-wa href="#" rel="noopener" target="_blank" aria-label="' + esc(t('cta.whatsapp')) + '">' + ICON.wa + '</a>' +
-        '<a class="fc-act" data-tel href="#" aria-label="' + esc(t('cta.call')) + '">' + ICON.call + '</a>' +
-        '<a class="fc-act" data-fb href="#" rel="noopener" target="_blank" aria-label="' + esc(t('cta.facebook')) + '">' + ICON.fb + '</a>' +
-        '</div>';
-    }
-
-    /* كارت الكيت: الرسم وبس، واللوجو عليه. مفيش أرقام ولا ليجند على الكارت. */
-    function card(k) {
-      var qs = [];
-      if (k.id && k.id !== 'std' && k.id !== 'demo-2') qs.push('v=' + encodeURIComponent(k.id));
-      if (yq) qs.push('y=' + yq);
-      if (tq) qs.push('t=' + encodeURIComponent(tq));
-      if (tq === 'other' && tqTyped) qs.push('tn=' + encodeURIComponent(tqTyped));
-      var href = '#/kit/' + b.id + '/' + m.id + (qs.length ? '?' + qs.join('&') : '');
-      var my = modelYearsOf(m);
-      var yMax = (k.years && k.years.length) ? (k.years[1] == null ? 9999 : k.years[1]) : (my.length ? my[my.length - 1][1] : 0);
-      /* كارت الكيت بيوري رسم الموديل نفسه (الصفحة المركّبة لما تكون واصلة)،
-         وبعدها صورة الكابينة بتاعته. رسم عام مش بتاع العربية ممنوع هنا،
-         فالكارت اللي مالوش رسم بيقول حالته بدل ما يعرض رسم حد تاني. */
-      var pg = pageFor(b, m, k.row || null);
-      var photo = (pg && pg.png) ? '' : (k.interior || m.interior || '');
-      return '<article class="kit-card" data-kit="' + esc(k.id) + '" data-y="' + yMax + '">' +
-        '<a class="kc-img" href="' + href + '">' +
-        (pg && pg.png
-          ? pageMediaHTML(pg)
-          : (photo
-            ? '<img loading="lazy" decoding="async" src="' + esc(photo) + '" alt="' + esc(nameAr + ' ' + m.name) + '">' +
-              '<span class="ph-mark" aria-hidden="true"><img src="' + MARK_SRC + '" alt=""></span>'
-            : '<span class="kc-art is-ask">' + t('ask.cta') + '</span>')) +
-        '</a>' +
-        '<div class="kc-body">' +
-        '<a class="kc-ar" href="' + href + '">' + esc(nameAr) + '</a>' +
-        '<span class="kc-en" dir="ltr">' + esc(m.name) + '</span>' +
-        '<span class="kc-meta' + (kitHasYears(k) ? '' : ' is-ask') + '">' + kitMeta(k) + '</span>' +
-        acts() +
-        '</div></article>';
-    }
-
-    host.innerHTML =
-      '<div class="wrap page">' +
-      '<nav class="crumb"><a href="#/">' + t('crumb.home') + '</a><span>\u203a</span>' +
-      (t('crumb.brands') ? '<a href="#brands">' + t('crumb.brands') + '</a><span>\u203a</span>' : '') +
-      '<a href="#/brand/' + b.id + '">' + esc(brandName(b)) + '</a><span>\u203a</span>' +
-      '<span dir="ltr">' + esc(m.name) + '</span></nav>' +
-      '<section class="res-hero"><div class="rh-in">' +
-      '<div class="rh-txt">' +
-      '<h1 class="rh-name"><span class="rh-ar">' + esc(nameAr) + '</span>' +
-      '<span class="rh-en" dir="ltr">' + esc(m.name) + '</span></h1>' +
-      '<p class="rh-sub">' + bannerSub + '</p>' +
-      '</div>' +
-      ((kits[0] && kits[0].interior) || m.interior
-        ? '<div class="rh-photo"><img src="' + esc((kits[0] && kits[0].interior) || m.interior) + '" alt="' + esc(nameAr + ' ' + m.name) + '"></div>'
-        : '<div class="rh-photo is-mark"><img src="assets/img/mark-192.png" alt="InShield" width="96" height="96"></div>') +
-      '</div></section>' +
-      '<div class="res-bar">' +
-      '<button class="rb-btn" type="button" id="resFilter" aria-expanded="false">' + bi('\u0641\u0644\u062a\u0631', 'Filter') + '</button>' +
-      '<span class="rb-count">' + bi(num(kits.length) + ' \u0643\u064a\u062a', kits.length + (kits.length === 1 ? ' kit' : ' kits')) + '</span>' +
-      '<button class="rb-btn" type="button" id="resSort">' + bi('\u062a\u0631\u062a\u064a\u0628', 'Sort') + '</button>' +
-      '</div>' +
-      '<div class="rb-menu" id="resFilterMenu" hidden></div>' +
-      (yearUnconfirmed ? '<p class="res-note">' + bi('\u0627\u0644\u0633\u0646\u0629 ' + num(yq) + ' \u0644\u0633\u0647 \u0645\u0634 \u0645\u0648\u062b\u0642\u0629 \u0639\u0646\u062f\u0646\u0627 \u0644\u0644\u0645\u0648\u062f\u064a\u0644 \u062f\u0647 \u2014 \u0628\u0646\u0623\u0643\u062f\u0647\u0627 \u0645\u0639\u0627\u0643 \u0639\u0644\u0649 \u0648\u0627\u062a\u0633\u0627\u0628 \u0642\u0628\u0644 \u0627\u0644\u062a\u0631\u0643\u064a\u0628.', 'Model year ' + yq + ' is not documented for this model yet \u2014 we confirm it with you on WhatsApp before fitting.') + '</p>' : '') +
-      (kits.length
-        ? '<div class="kit-grid" id="kitGrid">' + kits.map(card).join('') + '</div>'
-        : '<div class="res-empty">' + bi('', 'That choice is not in the showcase. Try leaving the year or the trim open, or send us your car and we make it to order.') +
-          '<a class="btn btn-wa" data-wa href="#" rel="noopener" target="_blank">' + bi('\u0643\u0644\u0645\u0646\u0627 \u0639\u0644\u0649 \u0648\u0627\u062a\u0633\u0627\u0628', 'Message us on WhatsApp') + '</a></div>') +
-      '</div>';
-
-    var grid = document.getElementById('kitGrid');
-    var fBtn = document.getElementById('resFilter');
-    var fMenu = document.getElementById('resFilterMenu');
-    if (fBtn && fMenu && grid) {
-      var opts = [{ id: '', ar: '\u0643\u0644 \u0627\u0644\u0641\u0626\u0627\u062a', en: 'All trims' }];
-      if (allKits.length > 1) allKits.forEach(function (k) { var tr = kitTrim(k); opts.push({ id: k.id, ar: tr.ar, en: tr.en }); });
-      fMenu.innerHTML = opts.map(function (o, i) {
-        return '<button class="rb-opt' + (i === 0 ? ' is-on' : '') + '" type="button" data-only="' + esc(o.id) + '">' + bi(o.ar, o.en) + '</button>';
-      }).join('');
-      fBtn.addEventListener('click', function () {
-        var open = fMenu.hidden;
-        fMenu.hidden = !open;
-        fBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
-      fMenu.addEventListener('click', function (e) {
-        var btn = e.target.closest ? e.target.closest('.rb-opt') : null;
-        if (!btn) return;
-        [].forEach.call(fMenu.querySelectorAll('.rb-opt'), function (x) { x.classList.remove('is-on'); });
-        btn.classList.add('is-on');
-        var only = btn.getAttribute('data-only');
-        [].forEach.call(grid.querySelectorAll('.kit-card'), function (c) {
-          c.hidden = !!(only && c.getAttribute('data-kit') !== only);
-        });
-        fMenu.hidden = true;
-        fBtn.setAttribute('aria-expanded', 'false');
-      });
-    }
-    var sBtn = document.getElementById('resSort');
-    if (sBtn && grid) {
-      var asc = false;
-      sBtn.addEventListener('click', function () {
-        asc = !asc;
-        var cards = [].slice.call(grid.querySelectorAll('.kit-card'));
-        cards.sort(function (x, y) {
-          var a = Number(x.getAttribute('data-y')) || 0, c = Number(y.getAttribute('data-y')) || 0;
-          return asc ? a - c : c - a;
-        });
-        cards.forEach(function (c) { grid.appendChild(c); });
-        sBtn.classList.toggle('is-asc', asc);
-        sBtn.innerHTML = bi(asc ? '\u0627\u0644\u0623\u0642\u062f\u0645 \u0623\u0648\u0644' : '\u0627\u0644\u0623\u062d\u062f\u062b \u0623\u0648\u0644', asc ? 'Oldest first' : 'Newest first');
-      });
-    }
-    bindContactLinks(host);
-  }
-
-  /* ================= صفحة الكيت =================
-     صفحة واحدة لكيت واحد: الرسم الكبير بأرقامه، قايمة القطع بتيكات كلها
-     متعلمة، وعدد القطع المختارة بيتحدث مع كل تيك. مفيش سعر ولا سلة:
-     مكانهم التلاتة أزرار التواصل، والواتساب بيتبني من الاختيار لحظة الضغط. */
-  /* صف من المتجر لسه من غير صفحة مركّبة: صفحة صادقة، مش فراغ.
-     الاسم والسنين والطرق اللي بيتكلم بيها، ومكان الرسم بيقول حقيقته بالظبط. */
-  /* جسم القطع: صورة من فيلمه، والقطع التلاتة عليها بأرقامها وكلماته تحتها */
   function kpStageHTML() {
     /* الصورة بديل مؤقت: مفيش دبابيس على عربية مش بتاعت الموديل.
        أسماء القطع بكلماته تحت الصورة، والدبابيس بتيجي مع الرسم الحقيقي. */
@@ -2769,44 +2601,6 @@
     paint();
   }
 
-  /* صورة الصفحة: ملف كامل، أو خلية من شبكة مضغوطة. الاتنين بيسقطوا بأدب. */
-  /* الكارت بيعرض الرسم نفسه مش الصفحة كلها: عنوان الصفحة تحت الصورة أصلاً،
-     واللِيجند مش مقروء في مربع صغير. ab = حدود الرسم جوه الصفحة. */
-  function spriteFrame(pg) {
-    var sp = pg.sprite, e = pg.entry || {}, ab = e.ab;
-    if (!sp || !ab) return null;
-    var C = e.cell || 340;
-    var SW = sp.cols * C, SH = sp.rows * C;
-    var bw = ab[2] * C, bh = ab[3] * C;
-    if (!(bw > 0 && bh > 0) || SW <= bw || SH <= bh) return null;
-    return {
-      sx: sp.cx * C + ab[0] * C,
-      sy: sp.cy * C + ab[1] * C,
-      bw: bw, bh: bh, sw: SW, sh: SH
-    };
-  }
-
-  /* الكادر بيتقاس بعد ما الكارت يترسم: مقاسه معروف ساعتها، فالرسم بيتحط
-     جوّاه كامل بحواف متساوية من غير ما يتقص. */
-  function frameArt(el) {
-    var sw = +el.getAttribute('data-sw'), sh = +el.getAttribute('data-sh');
-    var sx = +el.getAttribute('data-sx'), sy = +el.getAttribute('data-sy');
-    var bw = +el.getAttribute('data-bw'), bh = +el.getAttribute('data-bh');
-    var box = el.parentNode;
-    var Ew = box.clientWidth, Eh = box.clientHeight;
-    if (!(sw && sh && bw && bh && Ew && Eh)) return;
-    var s = Math.min(Ew / bw, Eh / bh);
-    /* الكادر بيبقى بنفس نسبة الرسم بالظبط، فاللي بيتشاف هو الرسم بس:
-       لا شريط عنوان فوقه ولا صفوف لِيجند تحته. */
-    el.style.width = (bw * s).toFixed(1) + 'px';
-    el.style.height = (bh * s).toFixed(1) + 'px';
-    el.style.backgroundSize = (sw * s).toFixed(2) + 'px ' + (sh * s).toFixed(2) + 'px';
-    el.style.backgroundPosition = (-sx * s).toFixed(2) + 'px ' + (-sy * s).toFixed(2) + 'px';
-  }
-  function frameArtAll(root) {
-    [].slice.call((root || document).querySelectorAll('.km-page.is-art')).forEach(frameArt);
-  }
-
   /* صورة الصفحة كاملة على الكارت: ملف الموديل نفسه، من غير أي قص من شبكة.
      الخلية كانت بتعرض عربية تانية باسم عربية تانية - الكارت مش مكانها. */
   function pageFullImg(pg, extra) {
@@ -2816,28 +2610,10 @@
       '" alt="" loading="lazy" decoding="async" onerror="' + dead + '">';
   }
 
-  function pageMediaHTML(pg, extra, frame) {
-    if (!pg) return '';
-    var cls = 'km-page' + (extra ? ' ' + extra : '');
-    var dead = "this.style.display='none';var p=this.parentNode;if(p)p.classList.add('is-nofig')";
-    if (pg.sprite) {
-      var sp = pg.sprite;
-      var fr = frame ? spriteFrame(pg) : null;
-      if (fr) {
-        return '<div class="' + cls + ' is-sprite is-art" role="img" data-sw="' + fr.sw + '" data-sh="' + fr.sh +
-          '" data-sx="' + fr.sx.toFixed(2) + '" data-sy="' + fr.sy.toFixed(2) +
-          '" data-bw="' + fr.bw.toFixed(2) + '" data-bh="' + fr.bh.toFixed(2) +
-          '" style="background-image:url(' + esc(pg.png) + ');background-repeat:no-repeat" ' +
-          'onerror="' + dead + '"></div>';
-      }
-      var bx = sp.cols > 1 ? (sp.cx / (sp.cols - 1)) * 100 : 0;
-      var by = sp.rows > 1 ? (sp.cy / (sp.rows - 1)) * 100 : 0;
-      return '<div class="' + cls + ' is-sprite" role="img" style="background-image:url(' + esc(pg.png) + ');' +
-        'background-size:' + (sp.cols * 100) + '% ' + (sp.rows * 100) + '%;' +
-        'background-position:' + bx.toFixed(4) + '% ' + by.toFixed(4) + '%" ' +
-        'onerror="' + dead + '"></div>';
-    }
-    return '<img class="' + cls + '" src="' + esc(pg.png) + '" alt="" onerror="' + dead + '">';
+  function pageMediaHTML(pg, extra) {
+    /* الكارت وصفحة الكيت بيعرضوا ملف الموديل نفسه. مفيش خلية من شبكة
+       مضغوطة، فمفيش كارت بيعرض رسم عربية تانية. */
+    return pageFullImg(pg, extra);
   }
 
   function kitNoSheetHTML(b, m) {
@@ -2871,7 +2647,7 @@
       (trimList ? '<p class="ki-meta">' + bi('\u0627\u0644\u0641\u0626\u0627\u062a:\u00a0', 'Trims:\u00a0') +
         '<span dir="ltr">' + trimList + '</span></p>' : '') +
       '</div>' +
-      '<div class="ki-stage">' + (pg ? pageMediaHTML(pg) : kpStageHTML()) + '</div>' +
+      '<div class="ki-stage">' + (pg ? pageFullImg(pg) : kpStageHTML()) + '</div>' +
       kpPickHTML(m) +
       modeBlockHTML() +
       '<div class="ki-contacts">' +
@@ -2994,7 +2770,7 @@
       : (window.INSHIELD_DIAGRAM || { render: function () { return ''; } })
         .render(m || {}, { lang: 'ar', active: slots, badges: true, big: true, mark: true });
 
-    if (page && page.png) art = pageMediaHTML(page);
+    if (page && page.png) art = pageFullImg(page);
     var stagePins = false;
     if (!(page && page.png)) {
       var PIN = function (n, x, y) {
@@ -3380,8 +3156,6 @@
       /* الكروت المركّبة بتحتاج تتقاس بعد ما تتحط في الصفحة، وإلا خلية الرسم
          تفضل 0x0 والكارت يطلع مربع أسود. صفحة الماركة بتعمل ده في growTiles،
          وصفحة الموديلات كانت ناسياه. */
-      frameArtAll(dg);
-      frameArtAll(ug);
       var more = document.getElementById('mUncMore');
       more.innerHTML = '';
       if (unc.length > state.shown) {
@@ -3553,7 +3327,12 @@
       else if (parts[0] === 'year' && parts[1]) renderYear(decodeURIComponent(parts[1]));
       else if (parts[0] === 'material') renderMaterial();
       else if (parts[0] === 'work') renderWork();
-      else if (parts[0] === 'model' && parts[1] && parts[2]) renderResult(decodeURIComponent(parts[1]), decodeURIComponent(parts[2]));
+      /* صفحة /model/ كانت نصّها مبني: الكارت وصفحة الكيت هما المكانين.
+         أي لينك قديم لسه شغال، بيحوّل على صفحة الكيت. */
+      else if (parts[0] === 'model' && parts[1] && parts[2]) {
+        location.replace('#/kit/' + parts[1] + '/' + parts[2] + (h.indexOf('?') > -1 ? h.slice(h.indexOf('?')) : ''));
+        return;
+      }
       else if (parts[0] === 'kit' && parts[1] && parts[2]) renderModel(decodeURIComponent(parts[1]), decodeURIComponent(parts[2]));
       else if (!parts.length) { showHome(); }
       /* عنوان مش معروف (موديل اتشال، أو لينك قديم مكتوب بالإيد): العميل
@@ -3699,11 +3478,6 @@
       if (n === stripN) return;
       stripN = n;
       renderWorkStrip();
-    });
-    var frameT = null;
-    window.addEventListener('resize', function () {
-      clearTimeout(frameT);
-      frameT = setTimeout(function () { frameArtAll(document); }, 140);
     });
     watchBi();
     bilingualize(document.body);
