@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 // Fail the deploy when a page promises a drawing it does not have.
+// A manifest png may carry a version query (the same serve_as route the interiors
+// use); the existence test strips it, the browser keeps it.
 // Every catalogue model with status "has_diagram" must name a plate that
 // exists in the built output, and that plate must be listed in the manifest.
 // Usage: node tools/check-plates.mjs dist
@@ -25,7 +27,7 @@ for (const brand of cat.brands || []) {
     const handle = m.handle || m.id;
     const entry = byHandle.get(handle);
     if (!entry) { problems.push(`${handle}: has_diagram but no pages-manifest entry`); continue; }
-    const png = entry.png || `${handle}.webp`;
+    const png = (entry.png || `${handle}.webp`).split('?')[0];
     const rel = path.join('assets/img/pages', png);
     if (!fs.existsSync(path.join(dist, rel))) {
       problems.push(`${handle}: has_diagram but ${rel} is not in the build`);

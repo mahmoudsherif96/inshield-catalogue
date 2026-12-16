@@ -510,10 +510,10 @@
   {
    "handle": "audi-a5-2025-2027-interior-protection-kit-pre-cut-film",
    "pageName": "audi-a5-2025-2027-interior-protection-kit-pre-cut-film",
-   "png": "audi-a5-2025-2027-interior-protection-kit-pre-cut-film.webp",
+   "png": "audi-a5-2025-2027-interior-protection-kit-pre-cut-film.webp?v=3",
    "model": "Audi A5",
    "file_id": "1b57qSkT3Ps76eZQ9xP9DEuH7ROBibDgW",
-   "md5": "e6caf68e704a364306615e95b7897177",
+   "md5": "c7500e227ca215a7cebdd9c87465ddc5",
    "legend": "complete",
    "droppedDuplicate": [
     "1m7-zsVo7uB6sukhyv2zTvz327Rd5jSQS"
@@ -522,7 +522,9 @@
     0.0314,
     0.6783
    ],
-   "card": 1
+   "card": 1,
+   "serve_as": "audi-a5-2025-2027-interior-protection-kit-pre-cut-film.webp?v=3",
+   "supersedes": true
   },
   {
    "handle": "audi-a6-2019-2024-interior-protection-kit-pre-cut-film",
@@ -660,10 +662,10 @@
   {
    "handle": "audi-q6-e-tron-2025-2027-interior-protection-kit-pre-cut-film",
    "pageName": "audi-q6-e-tron-2025-2027-interior-protection-kit-pre-cut-film",
-   "png": "audi-q6-e-tron-2025-2027-interior-protection-kit-pre-cut-film.webp",
+   "png": "audi-q6-e-tron-2025-2027-interior-protection-kit-pre-cut-film.webp?v=3",
    "model": "Audi Q6 e-tron 2025",
    "file_id": "1dowqFUXBYXM9mP_QJV0TwfFlFKbLbir5",
-   "md5": "2c21256cdc341578c603c454d4a041e7",
+   "md5": "fe04f49cf3bf4e16a87463f03f35238d",
    "legend": "complete",
    "droppedDuplicate": [
     "1DvWHrdQsrb_azvx3eY1_RMka86CsH1J6"
@@ -672,7 +674,9 @@
     0.0314,
     0.6783
    ],
-   "card": 1
+   "card": 1,
+   "serve_as": "audi-q6-e-tron-2025-2027-interior-protection-kit-pre-cut-film.webp?v=3",
+   "supersedes": true
   },
   {
    "handle": "audi-q7-type2-interior-protection-360-2020-2025",
@@ -694,10 +698,10 @@
   {
    "handle": "audi-q8-e-tron-interior-protection-kit-2023-2024",
    "pageName": "audi-q8-e-tron-interior-protection-kit-2023-2024",
-   "png": "audi-q8-e-tron-interior-protection-kit-2023-2024.webp",
+   "png": "audi-q8-e-tron-interior-protection-kit-2023-2024.webp?v=3",
    "model": "Audi Q8 e-Tron",
    "file_id": "1m6eNWEkfdgBQsYjeEjSbHdqQy9a_ZDs_",
-   "md5": "6ac52cfd7aed7baf0213a42b54df7cef",
+   "md5": "0767a55fcab8745ca4232a76083897e1",
    "legend": "complete",
    "droppedDuplicate": [
     "1fMtOgvA6zbz4Puj4_JQvT3P-UhPX57P_"
@@ -706,7 +710,9 @@
     0.0314,
     0.6783
    ],
-   "card": 1
+   "card": 1,
+   "serve_as": "audi-q8-e-tron-interior-protection-kit-2023-2024.webp?v=3",
+   "supersedes": true
   },
   {
    "handle": "audi-q8-interior-protection-2019-2027",
@@ -796,10 +802,10 @@
   {
    "handle": "audi-rs6-interior-protection-kit-2020-2024",
    "pageName": "audi-rs6-interior-protection-kit-2020-2024",
-   "png": "audi-rs6-interior-protection-kit-2020-2024.webp",
+   "png": "audi-rs6-interior-protection-kit-2020-2024.webp?v=3",
    "model": "Audi RS6",
    "file_id": "1WJyv358UZXsWTdxIq3e1eCr8a7lefGgK",
-   "md5": "17a5a3c1b5de31bce0054d18cfc36ace",
+   "md5": "fced71de35490192a5f2ef1d0c4edf39",
    "legend": "complete",
    "droppedDuplicate": [
     "1fuujmEfIizKdwRLWm5k81nmBdwfS-bKj"
@@ -808,15 +814,17 @@
     0.0314,
     0.7285
    ],
-   "card": 1
+   "card": 1,
+   "serve_as": "audi-rs6-interior-protection-kit-2020-2024.webp?v=3",
+   "supersedes": true
   },
   {
    "handle": "audi-rs7-interior-protection-kit-2021-2024",
    "pageName": "audi-rs7-interior-protection-kit-2021-2024",
-   "png": "audi-rs7-interior-protection-kit-2021-2024.webp",
+   "png": "audi-rs7-interior-protection-kit-2021-2024.webp?v=3",
    "model": "Audi RS7",
    "file_id": "1Gn4Yh5mweYsNI1sXJOPI58SFnE-NeSRo",
-   "md5": "f3793e6795f370187fe8f06c1dcbf29d",
+   "md5": "090488c74f87379f976fc5c21e1331fa",
    "legend": "complete",
    "droppedDuplicate": [
     "1yXlSPAHSjp-lzOcxYfvgubz0GBywHaPd"
@@ -825,7 +833,9 @@
     0.0314,
     0.7285
    ],
-   "card": 1
+   "card": 1,
+   "serve_as": "audi-rs7-interior-protection-kit-2021-2024.webp?v=3",
+   "supersedes": true
   },
   {
    "handle": "audi-s3-2025-2022-interior-protection-kit-pre-cut-film",
@@ -881,10 +891,10 @@
   {
    "handle": "audi-s6-2025-interior-protection-kit-pre-cut-film",
    "pageName": "audi-s6-2025-interior-protection-kit-pre-cut-film",
-   "png": "audi-s6-2025-interior-protection-kit-pre-cut-film.webp",
+   "png": "audi-s6-2025-interior-protection-kit-pre-cut-film.webp?v=3",
    "model": "Audi S6",
    "file_id": "1LI1ol5Uku3d4AAlTSVh57lZxKrVeQLuM",
-   "md5": "cf4d5c01f672b6eb363c9ce9c64ee71f",
+   "md5": "b9241311288647d724548ef09e6cfd49",
    "legend": "complete",
    "droppedDuplicate": [
     "1htMYGXaR8PYc-WTG-yAWDT05HePs_JDt"
@@ -893,15 +903,17 @@
     0.0314,
     0.7285
    ],
-   "card": 1
+   "card": 1,
+   "serve_as": "audi-s6-2025-interior-protection-kit-pre-cut-film.webp?v=3",
+   "supersedes": true
   },
   {
    "handle": "audi-s6-e-tron-2025-2027-interior-protection-kit-pre-cut-film",
    "pageName": "audi-s6-e-tron-2025-2027-interior-protection-kit-pre-cut-film",
-   "png": "audi-s6-e-tron-2025-2027-interior-protection-kit-pre-cut-film.webp",
+   "png": "audi-s6-e-tron-2025-2027-interior-protection-kit-pre-cut-film.webp?v=3",
    "model": "Audi S6 e-tron",
    "file_id": "18Dvk_bFKxCcKcnLPAEI9SrZyIKxSd-7X",
-   "md5": "a12a3e11601b67c74d0817205b16b0f7",
+   "md5": "681773c5593357cf5b7b519fe83fb952",
    "legend": "complete",
    "droppedDuplicate": [
     "1fZGVK5937fE-K9TlSs1QpWcPQ3YlPZhc"
@@ -910,15 +922,17 @@
     0.0314,
     0.6783
    ],
-   "card": 1
+   "card": 1,
+   "serve_as": "audi-s6-e-tron-2025-2027-interior-protection-kit-pre-cut-film.webp?v=3",
+   "supersedes": true
   },
   {
    "handle": "audi-s7-2025-interior-protection-kit-pre-cut-film",
    "pageName": "audi-s7-2025-interior-protection-kit-pre-cut-film",
-   "png": "audi-s7-2025-interior-protection-kit-pre-cut-film.webp",
+   "png": "audi-s7-2025-interior-protection-kit-pre-cut-film.webp?v=3",
    "model": "Audi S7",
    "file_id": "1zPQNOTs66SWEDpzgieyB1oZ1MuW1jebm",
-   "md5": "25994cc930e21cf9afc23597eb4590ba",
+   "md5": "a7b765704abad845b3f4513ff1356bfd",
    "legend": "complete",
    "droppedDuplicate": [
     "1w9DlHhl2weN_47O2f7-nMlBv_u-z4L3g"
@@ -927,7 +941,9 @@
     0.0314,
     0.7285
    ],
-   "card": 1
+   "card": 1,
+   "serve_as": "audi-s7-2025-interior-protection-kit-pre-cut-film.webp?v=3",
+   "supersedes": true
   },
   {
    "handle": "audi-sq5-2025-interior-protection-kit-pre-cut-film",
@@ -949,10 +965,10 @@
   {
    "handle": "audi-sq5-interior-protection-kit-2021-2024",
    "pageName": "audi-sq5-interior-protection-kit-2021-2024",
-   "png": "audi-sq5-interior-protection-kit-2021-2024.webp",
+   "png": "audi-sq5-interior-protection-kit-2021-2024.webp?v=3",
    "model": "Audi SQ5",
    "file_id": "171D067TeKCZiUAQY--FPahvmEbf219CN",
-   "md5": "68486ba7cf4dbdcf63c26fbb7c940727",
+   "md5": "3be914f082590db047a91f037da0389e",
    "legend": "complete",
    "droppedDuplicate": [
     "1TTK451WtTqaUlDIyNV8uwYL_kznr5S4b"
@@ -961,15 +977,17 @@
     0.0314,
     0.7285
    ],
-   "card": 1
+   "card": 1,
+   "serve_as": "audi-sq5-interior-protection-kit-2021-2024.webp?v=3",
+   "supersedes": true
   },
   {
    "handle": "audi-sq6-e-tron-2025-2027-interior-protection-kit-pre-cut-film",
    "pageName": "audi-sq6-e-tron-2025-2027-interior-protection-kit-pre-cut-film",
-   "png": "audi-sq6-e-tron-2025-2027-interior-protection-kit-pre-cut-film.webp",
+   "png": "audi-sq6-e-tron-2025-2027-interior-protection-kit-pre-cut-film.webp?v=3",
    "model": "Audi SQ6 e-tron",
    "file_id": "1SB87uVDX9AvcJ_wR4fxgVLp6wLcS5CmC",
-   "md5": "41b968bfd33e587f4938d55621b1f273",
+   "md5": "5d6b42e825ac703b9358132227eb4d1e",
    "legend": "complete",
    "droppedDuplicate": [
     "19q-Pz2TsNMZLzWMAqtnhdccjnNl135Hd"
@@ -978,7 +996,9 @@
     0.0314,
     0.6783
    ],
-   "card": 1
+   "card": 1,
+   "serve_as": "audi-sq6-e-tron-2025-2027-interior-protection-kit-pre-cut-film.webp?v=3",
+   "supersedes": true
   },
   {
    "handle": "audi-sq7-2020-2024-interior-protection-kit-pre-cut-film",
@@ -1017,10 +1037,10 @@
   {
    "handle": "audi-sq8-e-tron-2023-2024-interior-protection-kit-pre-cut-film",
    "pageName": "audi-sq8-e-tron-2023-2024-interior-protection-kit-pre-cut-film",
-   "png": "audi-sq8-e-tron-2023-2024-interior-protection-kit-pre-cut-film.webp",
+   "png": "audi-sq8-e-tron-2023-2024-interior-protection-kit-pre-cut-film.webp?v=3",
    "model": "Audi SQ8 E-Tron",
    "file_id": "1MssDJsd6QJ64GLYeVuyi1p3hZJDqfC_o",
-   "md5": "5c0ceaa1312fd0a9cb22c976dbadcc49",
+   "md5": "3dbee2a40b20dd12d8aced235254f3a9",
    "legend": "complete",
    "droppedDuplicate": [
     "134UxceXwhWhzqti-8YtAsOE6JPshGwUL"
@@ -1029,7 +1049,9 @@
     0.0314,
     0.6783
    ],
-   "card": 1
+   "card": 1,
+   "serve_as": "audi-sq8-e-tron-2023-2024-interior-protection-kit-pre-cut-film.webp?v=3",
+   "supersedes": true
   },
   {
    "handle": "avatr-06-2025-2024-interior-protection-kit-pre-cut-film",
@@ -2540,10 +2562,10 @@
   {
    "handle": "cadillac-ct5-2020-2024-interior-protection-kit-pre-cut-film",
    "pageName": "cadillac-ct5-2020-2024-interior-protection-kit-pre-cut-film",
-   "png": "cadillac-ct5-2020-2024-interior-protection-kit-pre-cut-film.webp",
+   "png": "cadillac-ct5-2020-2024-interior-protection-kit-pre-cut-film.webp?v=3",
    "model": "Cadillac CT5",
    "file_id": "1DfRbmt6BmcTD-jnFXxFgmWaJ8Tr2JfDy",
-   "md5": "8f8a71e35d2c9a82fde16a22b600fd9f",
+   "md5": "09503604db45767e20d7102d021a7456",
    "legend": "complete",
    "droppedDuplicate": [
     "1f3SbMRoJlE9hT6NxzbYOW7pEGUEEcJTH"
@@ -2552,7 +2574,9 @@
     0.0314,
     0.7285
    ],
-   "card": 1
+   "card": 1,
+   "serve_as": "cadillac-ct5-2020-2024-interior-protection-kit-pre-cut-film.webp?v=3",
+   "supersedes": true
   },
   {
    "handle": "cadillac-ct5-2025-2027-interior-protection-kit-pre-cut-film",
@@ -2574,10 +2598,10 @@
   {
    "handle": "cadillac-ct5-interior-protection-kit-2022-2024",
    "pageName": "cadillac-ct5-interior-protection-kit-2022-2024",
-   "png": "cadillac-ct5-interior-protection-kit-2022-2024.webp",
+   "png": "cadillac-ct5-interior-protection-kit-2022-2024.webp?v=3",
    "model": "Cadillac CT5",
    "file_id": "1QNuty-DyHXiklvKsvIOtUmleB_fFVFki",
-   "md5": "9b6ddac47f03938c7c4c753706c23081",
+   "md5": "7071a9e2b9de3d408d7865ee6145c2e8",
    "legend": "complete",
    "droppedDuplicate": [
     "1iVukCXaZZBLKOQlbesWW2aVKmmozcb_J"
@@ -2586,15 +2610,17 @@
     0.0314,
     0.7285
    ],
-   "card": 1
+   "card": 1,
+   "serve_as": "cadillac-ct5-interior-protection-kit-2022-2024.webp?v=3",
+   "supersedes": true
   },
   {
    "handle": "cadillac-ct6-interior-protection-kit-2023",
    "pageName": "cadillac-ct6-interior-protection-kit-2023",
-   "png": "cadillac-ct6-interior-protection-kit-2023.webp",
+   "png": "cadillac-ct6-interior-protection-kit-2023.webp?v=3",
    "model": "Cadillac CT6",
    "file_id": "1xn3yb8zlFRmogFSZy206HDRZHkFYZlTD",
-   "md5": "ebe953fc488983568ce20080d3ed8d4e",
+   "md5": "71c6db12ff77afb90e88db0e6105890e",
    "legend": "complete",
    "droppedDuplicate": [
     "1hCFxAhq0QlAF-qU1WEusXJPKlsNeRyih"
@@ -2603,15 +2629,17 @@
     0.0314,
     0.6783
    ],
-   "card": 1
+   "card": 1,
+   "serve_as": "cadillac-ct6-interior-protection-kit-2023.webp?v=3",
+   "supersedes": true
   },
   {
    "handle": "cadillac-escalade-2021-2024-interior-protection-kit-pre-cut-film",
    "pageName": "cadillac-escalade-2021-2024-interior-protection-kit-pre-cut-film",
-   "png": "cadillac-escalade-2021-2024-interior-protection-kit-pre-cut-film.webp",
+   "png": "cadillac-escalade-2021-2024-interior-protection-kit-pre-cut-film.webp?v=3",
    "model": "Cadillac Escalade",
    "file_id": "1hELap2-RoYaz8h9GEQqzCJ25D5r48lu6",
-   "md5": "66905fa15d5216c3b913ae8891413d26",
+   "md5": "f70c160e22fd5b6f303e050481ba35d7",
    "legend": "complete",
    "droppedDuplicate": [
     "1a_v1LaYF9JJYAohQji2dG_2QLSrHky0P"
@@ -2620,7 +2648,9 @@
     0.0305,
     0.6792
    ],
-   "card": 1
+   "card": 1,
+   "serve_as": "cadillac-escalade-2021-2024-interior-protection-kit-pre-cut-film.webp?v=3",
+   "supersedes": true
   },
   {
    "handle": "cadillac-escalade-2025-interior-protection-kit-pre-cut-film",
@@ -2659,10 +2689,10 @@
   {
    "handle": "cadillac-escalade-interior-protection-kit-2021-2023",
    "pageName": "cadillac-escalade-interior-protection-kit-2021-2023",
-   "png": "cadillac-escalade-interior-protection-kit-2021-2023.webp",
+   "png": "cadillac-escalade-interior-protection-kit-2021-2023.webp?v=3",
    "model": "Cadillac Escalade",
    "file_id": "1yE9snt6cKrAV76Fs4hpD8BSzhLhH9DjC",
-   "md5": "e3bdadef61a9c1861219ea1d67a79f98",
+   "md5": "4e70638ba9c25274077f47b7dd87be8e",
    "legend": "complete",
    "droppedDuplicate": [
     "19KepeQeMAwLPwnIBPcpuMkJ28Y_ZKOnj"
@@ -2671,7 +2701,9 @@
     0.0305,
     0.6792
    ],
-   "card": 1
+   "card": 1,
+   "serve_as": "cadillac-escalade-interior-protection-kit-2021-2023.webp?v=3",
+   "supersedes": true
   },
   {
    "handle": "cadillac-escalade-iq-2025-2027-interior-protection-kit-pre-cut-film",
@@ -2710,10 +2742,10 @@
   {
    "handle": "cadillac-escalade-v-interior-protection-kit-2023",
    "pageName": "cadillac-escalade-v-interior-protection-kit-2023",
-   "png": "cadillac-escalade-v-interior-protection-kit-2023.webp",
+   "png": "cadillac-escalade-v-interior-protection-kit-2023.webp?v=3",
    "model": "Cadillac Escalade-V",
    "file_id": "1RQ4y5pMBiYLjSsjAxm9peNVgWQA2LIgD",
-   "md5": "d6bd3dd65a7a748db520146ffddd893e",
+   "md5": "21bfcea933c5ec25ed8754f4ffb60c9d",
    "legend": "complete",
    "droppedDuplicate": [
     "1QYynztmhUJPN1OJca1yypi1OOAS-VwG6"
@@ -2722,7 +2754,9 @@
     0.0305,
     0.6792
    ],
-   "card": 1
+   "card": 1,
+   "serve_as": "cadillac-escalade-v-interior-protection-kit-2023.webp?v=3",
+   "supersedes": true
   },
   {
    "handle": "cadillac-lyriq-2023-2027-interior-protection-kit-pre-cut-film",
@@ -2817,10 +2851,10 @@
   {
    "handle": "cadillac-xt4-interior-protection-kit-2019-2023",
    "pageName": "cadillac-xt4-interior-protection-kit-2019-2023",
-   "png": "cadillac-xt4-interior-protection-kit-2019-2023.webp",
+   "png": "cadillac-xt4-interior-protection-kit-2019-2023.webp?v=3",
    "model": "Cadillac XT4",
    "file_id": "1n8FHoECQekaUCogaUBOqIc5QLSU6ILy4",
-   "md5": "4c2d29ab4f129a63b23e5e3e9e081b70",
+   "md5": "b86fce45721c449451ed31d24bc63eae",
    "legend": "complete",
    "droppedDuplicate": [
     "1mTdQn_DfY5UkZ-t3upLuwnG2nad32y2f"
@@ -2829,15 +2863,17 @@
     0.0314,
     0.6783
    ],
-   "card": 1
+   "card": 1,
+   "serve_as": "cadillac-xt4-interior-protection-kit-2019-2023.webp?v=3",
+   "supersedes": true
   },
   {
    "handle": "cadillac-xt5-interior-protection-kit-2017-2024",
    "pageName": "cadillac-xt5-interior-protection-kit-2017-2024",
-   "png": "cadillac-xt5-interior-protection-kit-2017-2024.webp",
+   "png": "cadillac-xt5-interior-protection-kit-2017-2024.webp?v=3",
    "model": "Cadillac XT5",
    "file_id": "1w87Xy3HJqKvKkqdKmu3xbNW_a0yMk6In",
-   "md5": "db07db7487691171ceb4884151356037",
+   "md5": "def32a50435ed6679a470f18a22ed47f",
    "legend": "complete",
    "droppedDuplicate": [
     "1_LckLGeLmq4NlQrkIcO9O1-oom2EVxXr"
@@ -2846,7 +2882,9 @@
     0.0314,
     0.6783
    ],
-   "card": 1
+   "card": 1,
+   "serve_as": "cadillac-xt5-interior-protection-kit-2017-2024.webp?v=3",
+   "supersedes": true
   },
   {
    "handle": "cadillac-xt6-interior-protection-kit-2020-2024",
