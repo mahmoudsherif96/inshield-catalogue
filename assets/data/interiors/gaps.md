@@ -1,7 +1,8 @@
 # Interior photo gaps
 
-Repo catalogue.json as committed has 94 of 637 models wired; after tools/merge-interiors.mjs at deploy it is 448 of 637, which is what the site serves.
-Gaps after the merge: 189. Mine (lane2-interiors): 129. byd-chery-mg lane: 83. Unassigned: 195.
+Repo catalogue.json as committed has 94 of 637 models wired; after tools/merge-interiors.mjs at deploy it is 540 of 637, which is what the site serves.
+Gaps after the merge: 97. Mine (lane2-interiors): 32. byd-chery-mg lane: 9. Unassigned: 56.
+(The per-brand table below is a snapshot from an earlier run; the counts above are current.)
 
 ## Gaps per brand
 
