@@ -1,93 +1,221 @@
 {
- "group": "group-4b",
- "brands": [
-  "chevrolet",
-  "ford",
-  "hongqi",
-  "hyundai",
-  "porsche"
- ],
- "note": "batch 4 lane (Porsche/GAC/Chevrolet/Deepal/Geely/JAC/Hongqi/AION/Lexus/Honda/Rolls-Royce/Jaecoo/Great Wall/Hyundai/Mitsubishi/Ford) staged interiors; this lane only; one row per photo, no shared files",
- "entries": [
-  {
-   "model": "chevrolet-corvette-interior-protection-kit-2025-2026",
-   "file": "assets/img/interiors/chevrolet-corvette-interior-protection-kit-2025-2026.jpg",
-   "title": "Corvette C8 interior.jpg",
-   "artist": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:MN&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:MN (page does not exist)\">MN</a>",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File%3ACorvette_C8_interior.jpg",
-   "evidence": "commons-file, cabin matches the generation on the source page; wheel badge confirms brand",
-   "years_hit": []
-  },
-  {
-   "model": "deepal-s09-2025",
-   "file": "assets/img/interiors/deepal-s09-2025.jpg",
-   "title": "深蓝S09  深蓝汽车 1/916张图片大全_汽车图库-汽车之家",
-   "artist": "汽车之家 autohome (third-party photo)",
-   "license": "unclear",
-   "license_class": "unclear",
-   "source_page": "https://www.autohome.com.cn/cars/imgs-7979-x-10-x/0.html",
-   "evidence": "autohome 中控 interior gallery, image 1 of the series gallery; page names the model and the gallery is 2025款; GWM/GAC/Deepal badge on the wheel matches the row",
-   "years_hit": []
-  },
-  {
-   "model": "geely-ex5-2024-2027",
-   "file": "assets/img/interiors/geely-ex5-2024-2027.jpg",
-   "title": "银河E5 2024款 530km 星舰版 吉利银河 1/168张图片大全_汽车内饰图库-汽车之家",
-   "artist": "汽车之家 autohome (third-party photo)",
-   "license": "unclear",
-   "license_class": "unclear",
-   "source_page": "https://www.autohome.com.cn/cars/imgs-7650-67423-10-x/0.html",
-   "evidence": "autohome interior gallery for the 银河E5 2024款 spec; page names the model, the year and the trim; Geely Galaxy badge on the wheel, Flyme Sound dash speaker and the floating instrument match the EX5",
-   "years_hit": [
-    2024
-   ]
-  }
- ],
- "pulled": [
-  {
-   "model": "gac-empow-2024-2027",
-   "why": "dealer signage and plates in the glass band"
-  },
-  {
-   "model": "mg-r7-2022",
-   "why": "motor-show stand shot: eight or more people standing around the car in the glass band, a Chinese-language stand sign, IM stand branding and an F3 sign all legible"
-  },
-  {
-   "model": "mg-d7-2023",
-   "why": "CG render, not a photograph: cloudless even sky, flat gradient horizon through the glass, no dust or camera reflection in the gloss, rendered scene on the screen"
-  },
-  {
-   "model": "lynk-co-07-2024",
-   "why": "a yellow printed new-vehicle form is stuck to the inside of the windscreen at the right, with rows of printed fields, a stamp, a logo at the top right and a barcode block, and a small yellow circular sticker above it. Transport film is still on the dash top"
-  },
-  {
-   "model": "haval-h5-interior-protection-kit-2020",
-   "why": "a shopping mall behind the glass with a large red and yellow poster reading TOYS STAR in letters, plus Chinese characters on the same poster"
-  },
-  {
-   "model": "haval-h9-interior-protection-kit-2021-2024",
-   "why": "a mall behind the glass with several people, a woman in a beige top and a man in a white shirt in the foreground and others walking past"
-  },
-  {
-   "model": "honda-stepwgn-2022-2027",
-   "why": "a crowd in a street or market fills the windscreen, a dozen or more figures walking"
-  },
-  {
-   "model": "baic-x55-2023-2027",
-   "file": "assets/img/interiors/baic-x55-2023-2027.jpg",
-   "md5": "f86d7f4159576793680cc5feace27272",
-   "date": "2026-12-16",
-   "why": "PRINTED MATERIAL ON THE GLASS: a printed A4 specification sheet is taped to the inside of the windscreen at the driver side, its heading and rows of text legible in mirror image."
-  },
-  {
-   "model": "im-ls6-2026-2027",
-   "file": "assets/img/interiors/im-ls6-2026-2027.jpg",
-   "md5": "4de507aa35581e9567ccb44fc7b6673e",
-   "date": "2026-12-16",
-   "why": "BACKGROUND DOMINATES: a giant cartoon mascot head fills the upper half of the windscreen and a mall shopfront with characters sits behind it, so the eye lands on the shop rather than the dash."
-  }
- ],
- "count": 3
+  "group": "group-4b",
+  "brands": [
+    "chevrolet",
+    "ford",
+    "hongqi",
+    "hyundai",
+    "porsche"
+  ],
+  "note": "batch 4 lane (Porsche/GAC/Chevrolet/Deepal/Geely/JAC/Hongqi/AION/Lexus/Honda/Rolls-Royce/Jaecoo/Great Wall/Hyundai/Mitsubishi/Ford) staged interiors; this lane only; one row per photo, no shared files",
+  "entries": [
+    {
+      "model": "chevrolet-corvette-interior-protection-kit-2025-2026",
+      "file": "assets/img/interiors/chevrolet-corvette-interior-protection-kit-2025-2026.jpg",
+      "title": "Corvette C8 interior.jpg",
+      "artist": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:MN&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:MN (page does not exist)\">MN</a>",
+      "license": "CC BY-SA 4.0",
+      "license_class": "licensed",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3ACorvette_C8_interior.jpg",
+      "evidence": "commons-file, cabin matches the generation on the source page; wheel badge confirms brand",
+      "years_hit": []
+    },
+    {
+      "model": "deepal-s09-2025",
+      "file": "assets/img/interiors/deepal-s09-2025.jpg",
+      "title": "深蓝S09  深蓝汽车 1/916张图片大全_汽车图库-汽车之家",
+      "artist": "汽车之家 autohome (third-party photo)",
+      "license": "unclear",
+      "license_class": "unclear",
+      "source_page": "https://www.autohome.com.cn/cars/imgs-7979-x-10-x/0.html",
+      "evidence": "autohome 中控 interior gallery, image 1 of the series gallery; page names the model and the gallery is 2025款; GWM/GAC/Deepal badge on the wheel matches the row",
+      "years_hit": []
+    },
+    {
+      "model": "geely-ex5-2024-2027",
+      "file": "assets/img/interiors/geely-ex5-2024-2027.jpg",
+      "title": "银河E5 2024款 530km 星舰版 吉利银河 1/168张图片大全_汽车内饰图库-汽车之家",
+      "artist": "汽车之家 autohome (third-party photo)",
+      "license": "unclear",
+      "license_class": "unclear",
+      "source_page": "https://www.autohome.com.cn/cars/imgs-7650-67423-10-x/0.html",
+      "evidence": "autohome interior gallery for the 银河E5 2024款 spec; page names the model, the year and the trim; Geely Galaxy badge on the wheel, Flyme Sound dash speaker and the floating instrument match the EX5",
+      "years_hit": [
+        2024
+      ]
+    }
+  ],
+  "pulled": [
+    {
+      "model": "gac-empow-2024-2027",
+      "why": "dealer signage and plates in the glass band"
+    },
+    {
+      "model": "mg-r7-2022",
+      "why": "motor-show stand shot: eight or more people standing around the car in the glass band, a Chinese-language stand sign, IM stand branding and an F3 sign all legible"
+    },
+    {
+      "model": "mg-d7-2023",
+      "why": "CG render, not a photograph: cloudless even sky, flat gradient horizon through the glass, no dust or camera reflection in the gloss, rendered scene on the screen"
+    },
+    {
+      "model": "lynk-co-07-2024",
+      "why": "a yellow printed new-vehicle form is stuck to the inside of the windscreen at the right, with rows of printed fields, a stamp, a logo at the top right and a barcode block, and a small yellow circular sticker above it. Transport film is still on the dash top"
+    },
+    {
+      "model": "haval-h5-interior-protection-kit-2020",
+      "why": "a shopping mall behind the glass with a large red and yellow poster reading TOYS STAR in letters, plus Chinese characters on the same poster"
+    },
+    {
+      "model": "haval-h9-interior-protection-kit-2021-2024",
+      "why": "a mall behind the glass with several people, a woman in a beige top and a man in a white shirt in the foreground and others walking past"
+    },
+    {
+      "model": "honda-stepwgn-2022-2027",
+      "why": "a crowd in a street or market fills the windscreen, a dozen or more figures walking"
+    },
+    {
+      "model": "baic-x55-2023-2027",
+      "file": "assets/img/interiors/baic-x55-2023-2027.jpg",
+      "md5": "f86d7f4159576793680cc5feace27272",
+      "date": "2026-12-16",
+      "why": "PRINTED MATERIAL ON THE GLASS: a printed A4 specification sheet is taped to the inside of the windscreen at the driver side, its heading and rows of text legible in mirror image."
+    },
+    {
+      "model": "im-ls6-2026-2027",
+      "file": "assets/img/interiors/im-ls6-2026-2027.jpg",
+      "md5": "4de507aa35581e9567ccb44fc7b6673e",
+      "date": "2026-12-16",
+      "why": "BACKGROUND DOMINATES: a giant cartoon mascot head fills the upper half of the windscreen and a mall shopfront with characters sits behind it, so the eye lands on the shop rather than the dash."
+    },
+    {
+      "model": "audi-a5-2025-2027",
+      "why": "a person is in the frame"
+    },
+    {
+      "model": "volvo-ex30-2025-2027",
+      "why": "a person is in the frame"
+    },
+    {
+      "model": "volvo-xc90-2023-2024",
+      "why": "a person is in the frame"
+    },
+    {
+      "model": "volkswagen-teramont-interior-protection-kit-2024-2025",
+      "why": "a person is in the frame"
+    },
+    {
+      "model": "volkswagen-passat-interior-protection-kit-2025-2027",
+      "why": "a person is in the frame"
+    },
+    {
+      "model": "land-rover-range-rover-sport-2013-2016",
+      "why": "a person is in the frame"
+    },
+    {
+      "model": "mercedes-benz-e-class-2024-2027",
+      "why": "a person is in the frame"
+    },
+    {
+      "model": "gac-m8-2024",
+      "why": "a person is in the frame"
+    },
+    {
+      "model": "alfa-romeo-giulia-2016-2024",
+      "why": "a person is in the frame"
+    },
+    {
+      "model": "subaru-crosstrek-2025-2027",
+      "why": "a person is in the frame"
+    },
+    {
+      "model": "mercedes-benz-glc-class-2023-2027",
+      "why": "a person is in the frame"
+    },
+    {
+      "model": "rolls-royce-phantom-2018-2024",
+      "why": "a person is in the frame"
+    },
+    {
+      "model": "lexus-is-2021-2024",
+      "why": "a person is in the frame"
+    },
+    {
+      "model": "toyota-fortuner-2019-2026",
+      "why": "a person is in the frame"
+    },
+    {
+      "model": "mercedes-benz-g-class-2019-2024",
+      "why": "a person is in the frame"
+    },
+    {
+      "model": "mercedes-benz-eqc-class-2020-2024",
+      "why": "a person is in the frame"
+    },
+    {
+      "model": "seat-ibiza-protection-kit-2020-2024",
+      "why": "a person is in the frame"
+    },
+    {
+      "model": "xpeng-p7-2024-2027",
+      "why": "a person is in the frame"
+    },
+    {
+      "model": "nissan-qashqai-2022-2026",
+      "why": "a person is in the frame"
+    },
+    {
+      "model": "changan-cs35-plus-interior-protection-kit-2019-2021",
+      "why": "a person is in the frame"
+    },
+    {
+      "model": "opel-mokka-protection-kit-2022-2026",
+      "why": "a person is in the frame"
+    },
+    {
+      "model": "cadillac-vistiq-2026-2027",
+      "why": "legible printed material in the frame"
+    },
+    {
+      "model": "kia-sorento-interior-protection-kit-2021-2023",
+      "why": "legible printed material in the frame"
+    },
+    {
+      "model": "kia-soul-2020-2022",
+      "why": "legible printed material in the frame"
+    },
+    {
+      "model": "chevrolet-tahoe-interior-protection-kit-2014",
+      "why": "legible printed material in the frame"
+    },
+    {
+      "model": "cadillac-escalade-2021-2023",
+      "why": "legible printed material in the frame"
+    },
+    {
+      "model": "cadillac-escalade-2021-2024",
+      "why": "wrong car: an Escalade IQ cabin, not this row"
+    },
+    {
+      "model": "porsche-cayenne-2024-2025",
+      "why": "not a cabin: a screen and climate panel only"
+    },
+    {
+      "model": "peugeot-5008-interior-protection-kit-2025-2027",
+      "why": "wrong car: the previous-generation cabin"
+    },
+    {
+      "model": "geely-cityray-interior-protection-kit-2025-2027",
+      "why": "readability: the cabin barely reads or the highlights are clipped, so the page does not show the parts the film covers"
+    },
+    {
+      "model": "porsche-macan-2021-2026",
+      "why": "readability: the cabin barely reads or the highlights are clipped, so the page does not show the parts the film covers"
+    },
+    {
+      "model": "audi-q2-2017-2026",
+      "why": "readability: the cabin barely reads or the highlights are clipped, so the page does not show the parts the film covers"
+    }
+  ],
+  "count": 41
 }
