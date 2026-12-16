@@ -44,7 +44,7 @@ const ASSETS = {
   }
 };
 
-const env = { ASSETS, KV: makeKV(), ADMIN_USER: 'admin', ADMIN_PASS_HASH: process.env.HASH, SESSION_SECRET: process.env.SESS };
+const env = { ASSETS, CATALOGUE_KV: makeKV(), ADMIN_USER: 'admin', ADMIN_PASS_HASH: process.env.HASH, SESSION_SECRET: process.env.SESS };
 const worker = (await import(path.join(ROOT, 'worker/index.js'))).default;
 
 function req(pathname, opts = {}) {

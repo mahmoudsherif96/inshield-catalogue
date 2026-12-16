@@ -117,22 +117,26 @@ function yearsOf(row) {
 }
 
 async function readLive(env) {
-  const live = await env.KV.get('live:v1', 'json');
+  if (!env.CATALOGUE_KV) return { models: [], publishedAt: null };
+  const live = await env.CATALOGUE_KV.get('live:v1', 'json');
   return live && Array.isArray(live.models) ? live : { models: [], publishedAt: null };
 }
 async function readDraft(env) {
-  const draft = await env.KV.get('draft:v1', 'json');
+  if (!env.CATALOGUE_KV) return { models: [], updatedAt: null };
+  const draft = await env.CATALOGUE_KV.get('draft:v1', 'json');
   return draft && Array.isArray(draft.models) ? draft : { models: [], updatedAt: null };
 }
 
 async function mergedCatalogue(env, request) {
   const data = await assetJson(env, request, '/assets/data/catalogue.json');
   if (!data) return env.ASSETS.fetch(request);
-  const live = await readLive(env);
+  let live = { models: [], publishedAt: null };
+  try { live = await readLive(env); } catch (e) { live = { models: [], publishedAt: null }; }
   if (!live.models.length) {
     data.adminOverlay = { count: 0, publishedAt: live.publishedAt || null };
     return jsonResp(data);
   }
+  try {
   for (const row of live.models) {
     let brand = (data.brands || []).find((b) => b.id === row.brandId);
     if (!brand) {
@@ -155,28 +159,35 @@ async function mergedCatalogue(env, request) {
     }
   }
   data.adminOverlay = { count: live.models.length, publishedAt: live.publishedAt || null };
+  } catch (e) {
+    /* never let the overlay break the catalogue: fall back to the static file */
+  }
   return jsonResp(data);
 }
 
 async function mergedPages(env, request) {
   const data = await assetJson(env, request, '/assets/data/pages-manifest.json');
   if (!data) return env.ASSETS.fetch(request);
-  const live = await readLive(env);
-  if (live.models.length) {
-    if (!Array.isArray(data.pages)) data.pages = [];
-    for (const row of live.models) {
-      if (!row.file) continue;
-      if (!data.pages.some((p) => p.handle === row.handle)) {
-        data.pages.push({ handle: row.handle, pageName: row.handle, png: row.file, model: row.name, legend: 'complete', addedBy: 'panel' });
+  try {
+    const live = await readLive(env);
+    if (live.models.length) {
+      if (!Array.isArray(data.pages)) data.pages = [];
+      for (const row of live.models) {
+        if (!row.file) continue;
+        if (!data.pages.some((p) => p.handle === row.handle)) {
+          data.pages.push({ handle: row.handle, pageName: row.handle, png: row.file, model: row.name, legend: 'complete', addedBy: 'panel' });
+        }
       }
     }
+  } catch (e) {
+    /* same guard as the catalogue */
   }
   return jsonResp(data);
 }
 
 async function serveKit(env, request, path) {
   const file = path.slice('/assets/img/pages/'.length);
-  const hit = await env.KV.get('img:' + file, 'arrayBuffer');
+  const hit = await env.CATALOGUE_KV.get('img:' + file, 'arrayBuffer');
   if (!hit) return new Response('Not found', { status: 404, headers: { 'content-type': 'text/plain' } });
   const ext = (file.split('.').pop() || '').toLowerCase();
   const type = ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : ext === 'svg' ? 'image/svg+xml' : ext === 'jpg' || ext === 'jpeg' ? 'image/jpeg' : 'application/octet-stream';
@@ -283,7 +294,7 @@ async function api(request, env, url) {
     if (!name || !ar || !brandName) return jsonResp({ ok: false, error: 'لازم اسم الموديل والماركة والعنوان' }, 400);
     if (!yearFrom || !yearTo || yearTo < yearFrom || yearFrom < 1990 || yearTo > 2100) return jsonResp({ ok: false, error: 'السنين مش مظبوطة' }, 400);
     if (!/^admin-[a-z0-9-]+\.(webp|png|jpg|jpeg|svg)$/.test(file)) return jsonResp({ ok: false, error: 'لازم ترفع صورة الرسم الأول' }, 400);
-    const stored = await env.KV.get('img:' + file, 'arrayBuffer');
+    const stored = await env.CATALOGUE_KV.get('img:' + file, 'arrayBuffer');
     if (!stored) return jsonResp({ ok: false, error: 'الصورة مش موجودة، ارفعها تاني' }, 400);
     const brandId = String(body.brandId || '').trim() || slug(brandName);
     const draft = await readDraft(env);
@@ -296,7 +307,7 @@ async function api(request, env, url) {
     };
     draft.models.push(row);
     draft.updatedAt = new Date().toISOString();
-    await env.KV.put('draft:v1', JSON.stringify(draft));
+    await env.CATALOGUE_KV.put('draft:v1', JSON.stringify(draft));
     return jsonResp({ ok: true, row: { id: row.id, handle, name, ar, url: '/assets/img/pages/' + file } });
   }
 
@@ -310,10 +321,10 @@ async function api(request, env, url) {
     draft.models = draft.models.filter((r) => r.id !== id);
     if (draft.models.length === before) return jsonResp({ ok: false, error: 'الموديل مش موجود في المسودة' }, 404);
     draft.updatedAt = new Date().toISOString();
-    await env.KV.put('draft:v1', JSON.stringify(draft));
+    await env.CATALOGUE_KV.put('draft:v1', JSON.stringify(draft));
     if (gone && gone.file) {
       const live = await readLive(env);
-      if (!live.models.some((r) => r.file === gone.file)) await env.KV.delete('img:' + gone.file);
+      if (!live.models.some((r) => r.file === gone.file)) await env.CATALOGUE_KV.delete('img:' + gone.file);
     }
     return jsonResp({ ok: true });
   }
@@ -332,7 +343,7 @@ async function api(request, env, url) {
     const okSvg = String.fromCharCode(...head.slice(0, 5)).toLowerCase().includes('<svg') || String.fromCharCode(...head.slice(0, 5)).includes('<?xml');
     if (!(okPng || okJpg || okWebp || okSvg)) return jsonResp({ ok: false, error: 'الملف مش صورة صالحة' }, 415);
     const file = 'admin-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7) + '.' + ext;
-    await env.KV.put('img:' + file, buf);
+    await env.CATALOGUE_KV.put('img:' + file, buf);
     return jsonResp({ ok: true, file, url: '/assets/img/pages/' + file, bytes: buf.byteLength });
   }
 
@@ -346,10 +357,10 @@ async function api(request, env, url) {
     live.models = live.models.filter((r) => r.handle !== handle);
     live.publishedAt = new Date().toISOString();
     live.version = (live.version || 0) + 1;
-    await env.KV.put('live:v1', JSON.stringify(live));
+    await env.CATALOGUE_KV.put('live:v1', JSON.stringify(live));
     if (gone.file) {
       const draft = await readDraft(env);
-      if (!draft.models.some((r) => r.file === gone.file)) await env.KV.delete('img:' + gone.file);
+      if (!draft.models.some((r) => r.file === gone.file)) await env.CATALOGUE_KV.delete('img:' + gone.file);
     }
     return jsonResp({ ok: true, count: live.models.length, handle });
   }
@@ -359,7 +370,7 @@ async function api(request, env, url) {
     if (!draft.models.length) return jsonResp({ ok: false, error: 'مفيش حاجة في المسودة' }, 400);
     for (const r of draft.models) {
       if (!r.handle || !r.name || !r.ar || !r.brandName || !r.file) return jsonResp({ ok: false, error: 'فيه موديل ناقص بيانات' }, 400);
-      if (!(await env.KV.get('img:' + r.file))) return jsonResp({ ok: false, error: 'صورة ' + r.name + ' مش موجودة' }, 400);
+      if (!(await env.CATALOGUE_KV.get('img:' + r.file))) return jsonResp({ ok: false, error: 'صورة ' + r.name + ' مش موجودة' }, 400);
     }
     const live = await readLive(env);
     for (const r of draft.models) {
@@ -367,8 +378,8 @@ async function api(request, env, url) {
     }
     live.publishedAt = new Date().toISOString();
     live.version = (live.version || 0) + 1;
-    await env.KV.put('live:v1', JSON.stringify(live));
-    await env.KV.put('draft:v1', JSON.stringify({ models: [], updatedAt: live.publishedAt }));
+    await env.CATALOGUE_KV.put('live:v1', JSON.stringify(live));
+    await env.CATALOGUE_KV.put('draft:v1', JSON.stringify({ models: [], updatedAt: live.publishedAt }));
     return jsonResp({
       ok: true,
       publishedAt: live.publishedAt,
