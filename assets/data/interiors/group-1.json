@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 63,
+ "count": 64,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -735,6 +735,17 @@
    "license_class": "licensed",
    "source_page": "https://commons.wikimedia.org/wiki/File%3A2024_Mercedes-Benz_X167_GLS_450_4MATIC_dashboard%2C_06-26-2024.jpg",
    "evidence": "X167 facelift cabin, dated 2024 in the file name",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-v-class-2024-2025",
+   "file": "assets/img/interiors/mercedes-benz-v-class-2024-2025.jpg",
+   "title": "Mercedes-Benz V220d AVANTGARDE long (W447) interior.JPG",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AMercedes-Benz_V220d_AVANTGARDE_long_%28W447%29_interior.JPG",
+   "evidence": "Commons file title carries generation code W447 | restored after 167px re-check",
    "years_hit": []
   }
  ]
