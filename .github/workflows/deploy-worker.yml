@@ -16,6 +16,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      # Order matters: interiors merge runs BEFORE any catalogue seed (KV or
+      # otherwise), so the wired `interior` fields are what gets seeded and
+      # deployed. Keep this step directly after setup-node.
+      - name: Merge staged interior photos into the catalogue
+        run: |
+          set -euo pipefail
+          node tools/merge-interiors.mjs
       - name: Preflight checks
         run: |
           set -euo pipefail
