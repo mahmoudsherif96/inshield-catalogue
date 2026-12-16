@@ -197,9 +197,9 @@
    "file": "assets/img/interiors/jac-js6-2020-2026.jpg",
    "title": "JAC JS6 cabin in red leather, wide view from between the rear seats with the panoramic roof and sunset through the windscreen",
    "artist": "JAC Motors",
-   "license": "© JAC Motors, manufacturer press image, used with attribution, not licensed for redistribution",
+   "license": "© JAC Motors, official JS6 gallery, used with attribution, not licensed for redistribution",
    "license_class": "official-press",
-   "source_page": "JAC official JS6 picture page (URL not supplied by the sourcing lane; to be filled)",
+   "source_page": "https://jacen.jac.com.cn/js6/Pictures.html",
    "evidence": "manufacturer-model-page",
    "years_hit": [
     2021,
@@ -208,7 +208,8 @@
    "note": "LEFT-HAND DRIVE. Wide cabin view from between the rear seats: red leather seats and door cards, panoramic roof open to a clouded sunset sky, the centre screen and console ahead. Through the glass: open desert plain, a low fence line, distant mountains, sunset sky; no people, no other cars, nothing legible. A small dark airbag label sits on the right sun visor, not legible at card size. Years: the row opens at 2020 but the JS6 went on sale in 2021, so the first year of the span has no frame of its own; this cabin is launch-and-later. Original 1920x1280, cropped to the house card, no upscaling.",
    "md5": "f5cd0d9bb23e6e1f5c600306623696d9",
    "bytes": 180619,
-   "date": "2026-12-16"
+   "date": "2026-12-16",
+   "source_url": "https://jacen.jac.com.cn/js6/img/p91.jpg"
   }
  ],
  "pulled": []

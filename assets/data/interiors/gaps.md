@@ -516,3 +516,12 @@ A wrong-brand badge fails when the car is not that brand. A home-market badge on
 The search results grid keeps the previous render's cards in the DOM under the new count for a moment while a new query settles, so a screenshot taken within a second of typing can show the old cards beside the new number. Waiting about two seconds gives a stable, correct render every time.
 
 This is for the audit lane's brief: it is a known rendering behaviour, not a bug. Do not file it as a defect, and do not screenshot mid-settle.
+
+## Replacing a photo without changing the row's path: serve_as and version queries
+
+`/assets/img/interiors/*` is served with `cache-control: public, max-age=604800` (seven days). So when a row's file is replaced in place, the row keeps the same path and browsers keep the old bytes. The fix is a version query on the row, not a new filename.
+
+- In the ledger entry add `"serve_as": "assets/img/interiors/<id>.jpg?v=<N>"` and `"supersedes": true`. The entry's `file` stays the plain path.
+- `tools/merge-interiors.mjs` checks the file exists and runs the guard against the plain path, and writes `serve_as` into the catalogue. Rows without `serve_as` behave exactly as before.
+- Numbering: `v=2` means the second frame on that path, `v=3` the third, and so on. Never restart at `v=1` for a later replacement; the number has to say which frame a reader is looking at.
+- Precedent: cadillac-ct5-2022-2024 and volkswagen-touareg-2019-2026 both serve at `?v=2` today.
