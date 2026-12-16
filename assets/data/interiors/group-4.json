@@ -1,6 +1,6 @@
 {
  "note": "group 4 (cabin-batch-2): MG rows first; Soueast S06/S07 frames held back pending a photographic (non-studio) frame",
- "count": 5,
+ "count": 9,
  "entries": [
   {
    "model": "mg-rx9-2023-2027",
@@ -55,6 +55,50 @@
    "license_class": "unclear",
    "source_page": "https://www.sibra.com/sa/en/new-cars/soueast/s08-dm/images",
    "evidence": "dealer gallery keyed to the S08 DM model page; dash, screen, console and front seats, and the infotainment shows the S08; official studio image of the real cabin",
+   "years_hit": []
+  },
+  {
+   "model": "cupra-terramar-protection-kit-2025-2027",
+   "file": "assets/img/interiors/cupra-terramar-protection-kit-2025-2027.jpg",
+   "title": "Cupra Terramar interior (cupra.com Terramar design page, central console and infotainment frame)",
+   "artist": "Cupra official site",
+   "license": "",
+   "license_class": "official",
+   "source_page": "https://www.cupra.com/en/cars/terramar/design",
+   "evidence": "manufacturer page for the Terramar; Cupra copper badge on the wheel, 12.9-inch screen, dash and centre console in frame, photographic cabin",
+   "years_hit": []
+  },
+  {
+   "model": "aston-martin-db12-interior-protection-kit-2024-2025",
+   "file": "assets/img/interiors/aston-martin-db12-interior-protection-kit-2024-2025.jpg",
+   "title": "Aston Martin DB12 interior (media.astonmartin.com DB12 launch pack)",
+   "artist": "Aston Martin media site",
+   "license": "",
+   "license_class": "official",
+   "source_page": "https://media.astonmartin.com/introducing-the-aston-martin-db12the-worlds-first-super-tourer/?lang=eng",
+   "evidence": "manufacturer press pack for the DB12; winged Aston Martin badge on the wheel, dash, screen and console in frame, no people",
+   "years_hit": []
+  },
+  {
+   "model": "arcfox-alfa-t-2024",
+   "file": "assets/img/interiors/arcfox-alfa-t-2024.jpg",
+   "title": "ARCFOX Alpha T cabin (autohome interior gallery, series 5590)",
+   "artist": "autohome (汽车之家) user/press gallery",
+   "license": "",
+   "license_class": "unclear",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-5590-x-10-x/0.html",
+   "evidence": "autohome interior gallery whose page title is 极狐 阿尔法T ARCFOX极狐; ARCFOX fox emblem on the wheel, dash, screens, console and front seats in frame, no people",
+   "years_hit": []
+  },
+  {
+   "model": "arcfox-alfa-s-2021-2027",
+   "file": "assets/img/interiors/arcfox-alfa-s-2021-2027.jpg",
+   "title": "ARCFOX Alpha S cabin (autohome interior gallery, series 5824)",
+   "artist": "autohome (汽车之家) gallery",
+   "license": "",
+   "license_class": "unclear",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-5824-x-10-x/0.html",
+   "evidence": "autohome interior gallery whose page title is 极狐 阿尔法S ARCFOX极狐; ARCFOX fox emblem on the wheel, wide dash screen, console and front seats in frame, no people",
    "years_hit": []
   }
  ]

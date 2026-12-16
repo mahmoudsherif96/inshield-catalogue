@@ -49528,7 +49528,8 @@
        ],
        "piecesFrom": "lane-acura-to-bestune.legends.json"
       }
-     ]
+     ],
+     "interior": "assets/img/interiors/cupra-terramar-protection-kit-2025-2027.jpg"
     },
     {
      "id": "cupra-ateca-interior-protection-kit-2021-2024",
