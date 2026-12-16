@@ -53893,7 +53893,8 @@
        ],
        "piecesFrom": "lane-acura-to-bestune.legends.json"
       }
-     ]
+     ],
+     "interior": "assets/img/interiors/alpine-abarth-600e-2024-2027.jpg"
     },
     {
      "id": "alpine-a110-2018-2024",
