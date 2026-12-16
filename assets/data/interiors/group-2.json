@@ -1,6 +1,6 @@
 {
  "note": "group-2 interiors: sourced by brand group (Cadillac, Volkswagen, Haval, Changan, Kia, Geely, Land Rover, BAIC, Chevrolet, Porsche, Skoda, Zeekr, Citroen, GAC, Peugeot, Toyota, Bentley, Deepal). One photo may serve several catalogue rows of the same generation; shares_cabin_with records which. Sources are Wikimedia Commons plus, where marked evidence=official-importer, the Egyptian importer gallery; every photo was inspected by eye.",
- "count": 48,
+ "count": 52,
  "entries": [
   {
    "model": "baic-bj30-2024",
@@ -43,6 +43,18 @@
    "years_hit": []
   },
   {
+   "model": "cadillac-ct5-2025-2027",
+   "file": "assets/img/interiors/cadillac-ct5-2025-2027.jpg",
+   "title": "2025-vehicle-ct5-feature-block-interior-screen-desktop.jpg",
+   "artist": "Cadillac Middle East (General Motors)",
+   "license": "manufacturer marketing image, used with the client's decision to put every photo on our own background",
+   "license_class": "official",
+   "source_page": "https://www.cadillacarabia.com/ae-en/sedans/ct5",
+   "evidence": "official-importer",
+   "years_hit": [],
+   "note": "Cadillac Arabia (UAE, official) CT5 interior"
+  },
+  {
    "model": "cadillac-escalade-iq-2025-2027",
    "file": "assets/img/interiors/cadillac-escalade-iq-2025-2027.jpg",
    "title": "2025 Cadillac Escalade IQ Interior.jpg",
@@ -73,6 +85,42 @@
     "cadillac-escalade-iq-2025-2027"
    ],
    "note": "IQL is the long-wheelbase Escalade IQ; front cabin identical"
+  },
+  {
+   "model": "cadillac-lyriq-2023-2024",
+   "file": "assets/img/interiors/cadillac-lyriq-2023-2024.jpg",
+   "title": "2025-vehicle-lyriq-in-page-gallery-interior-seats.jpg",
+   "artist": "Cadillac Middle East (General Motors)",
+   "license": "manufacturer marketing image, used with the client's decision to put every photo on our own background",
+   "license_class": "official",
+   "source_page": "https://www.cadillacarabia.com/ae-en/electric/lyriq",
+   "evidence": "official-importer",
+   "years_hit": [],
+   "note": "Cadillac Arabia (UAE, official) Lyriq interior"
+  },
+  {
+   "model": "cadillac-lyriq-2023-2027",
+   "file": "assets/img/interiors/cadillac-lyriq-2023-2027.jpg",
+   "title": "2025-vehicle-lyriq-in-page-gallery-interior-seats.jpg",
+   "artist": "Cadillac Middle East (General Motors)",
+   "license": "manufacturer marketing image, used with the client's decision to put every photo on our own background",
+   "license_class": "official",
+   "source_page": "https://www.cadillacarabia.com/ae-en/electric/lyriq",
+   "evidence": "official-importer",
+   "years_hit": [],
+   "note": "Cadillac Arabia (UAE, official) Lyriq interior"
+  },
+  {
+   "model": "cadillac-lyriq-v-2026-2027",
+   "file": "assets/img/interiors/cadillac-lyriq-v-2026-2027.jpg",
+   "title": "2025-vehicle-lyriq-in-page-gallery-interior-seats.jpg",
+   "artist": "Cadillac Middle East (General Motors)",
+   "license": "manufacturer marketing image, used with the client's decision to put every photo on our own background",
+   "license_class": "official",
+   "source_page": "https://www.cadillacarabia.com/ae-en/electric/lyriq-v",
+   "evidence": "official-importer",
+   "years_hit": [],
+   "note": "Cadillac Arabia (UAE, official) Lyriq-V interior"
   },
   {
    "model": "cadillac-optiq-2025-2027",
