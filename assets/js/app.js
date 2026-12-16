@@ -2042,7 +2042,10 @@
       combos.forEach(function (c) {
         if (document.activeElement !== c.inp) c.inp.value = labelFor(c.sel, c.sel.value);
         c.inp.disabled = !!c.sel.disabled;
-        c.inp.placeholder = c.sel.disabled ? labelFor(c.sel, '') : '';
+        /* السنة اختيارية: الخانة فاضية معناها «كل السنين»، والتلميح بيقول كده
+           بنفس النص اللي التطبيق مستخدمه أصلاً، مش نص جديد. */
+        c.inp.placeholder = c.sel.disabled ? labelFor(c.sel, '')
+          : (/Year$/.test(c.sel.id) ? t('pick.anyYear') : '');
         closeList(c);
       });
     }
