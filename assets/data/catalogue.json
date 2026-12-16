@@ -4802,7 +4802,7 @@
        ]
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/bmw-x1-2019-2022.jpg",
      "ownPageOnly": true,
      "pieces": [
       {
@@ -13031,7 +13031,8 @@
        ],
        "piecesFrom": "mercedes.legends.json"
       }
-     ]
+     ],
+     "interior": "assets/img/interiors/mercedes-benz-cla-class-2024-2025.jpg"
     },
     {
      "id": "mercedes-benz-a-class-2024-2027",
@@ -14460,7 +14461,8 @@
        ],
        "piecesFrom": "legends-index.json"
       }
-     ]
+     ],
+     "interior": "assets/img/interiors/mercedes-benz-a-class-2019-2022.jpg"
     },
     {
      "id": "mercedes-benz-s-class-2021-2026",

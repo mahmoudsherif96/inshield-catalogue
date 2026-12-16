@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 184,
+ "count": 187,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -1537,6 +1537,27 @@
    "years": "2025",
    "file": "assets/img/interiors/bmw-m4-2025.jpg",
    "source": "Carscoops review gallery"
+  },
+  {
+   "model": "bmw-x1-2019-2022",
+   "name": "BMW X1 (F48 LCI)",
+   "years": "2019-2022",
+   "file": "assets/img/interiors/bmw-x1-2019-2022.jpg",
+   "source": "Parkers gallery"
+  },
+  {
+   "model": "mercedes-benz-a-class-2019-2022",
+   "name": "Mercedes-Benz A-Class (W177)",
+   "years": "2019-2022",
+   "file": "assets/img/interiors/mercedes-benz-a-class-2019-2022.jpg",
+   "source": "autoevolution gallery"
+  },
+  {
+   "model": "mercedes-benz-cla-class-2024-2025",
+   "name": "Mercedes-Benz CLA (C118)",
+   "years": "2024-2025",
+   "file": "assets/img/interiors/mercedes-benz-cla-class-2024-2025.jpg",
+   "source": "cars.com OEM photo"
   }
  ]
 }
