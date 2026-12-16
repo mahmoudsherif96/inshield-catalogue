@@ -5,6 +5,7 @@
   "chevrolet",
   "land-rover",
   "lexus",
+  "porsche",
   "volkswagen"
  ],
  "note": "hard-brand browser lane: Chinese-market rows whose manufacturer sites render by JS; autohome series galleries pulled directly with curl, one frame per row, no shared files",
@@ -73,6 +74,17 @@
    "license_class": "unclear",
    "source_page": "https://car.autohome.com.cn/pic/series/305-10.html",
    "evidence": "autohome 中控方向盘 gallery for 宾利欧陆 (Continental GT), page title names the series; frame is the 2024款 4.0T GT V8 cabin, the third-generation GT the 2020-2024 row covers (rotating display, horizontal dash vents, B badge on the wheel); a different frame from the one on the Type 2 row; no people, no watermark",
+   "years_hit": []
+  },
+  {
+   "model": "porsche-cayenne-type1-protection-kit-2018",
+   "file": "assets/img/interiors/porsche-cayenne-type1-protection-kit-2018.jpg",
+   "title": "Porsche Cayenne interior, third generation (2018)",
+   "artist": "Porsche Newsroom (newsroom.porsche.com)",
+   "license": "press use",
+   "license_class": "press",
+   "source_page": "https://newsroom.porsche.com/en/products/porsche-cayenne-2017-interior-advanced-cockpit-pcm-connectivity-third-generation-suv-14079.html",
+   "evidence": "Porsche Newsroom press release on the third-generation Cayenne interior (2018 model year, E3). Generation confirmed from the release itself, which announces the new Cayenne Advanced Cockpit for the third-generation SUV, and from the frame: the E3 integrated 12.3-inch centre screen and wide touch-sensitive console, not the 2011-2017 E2 and not the 2024 facelift. Porsche crest on the wheel, press studio photography, no people, no watermark",
    "years_hit": []
   }
  ]
