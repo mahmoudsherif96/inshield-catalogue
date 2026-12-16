@@ -1,6 +1,6 @@
 {
  "note": "Nine accepted cabins placed after main inspected each at full size against the glass bar: three from cabin lane A (re-sent as 1200x800 house cards after the plain-photo hold), three from cabin lane B, the BJ30 pair (the second row replaces a CG render), and the Cadillac CT5 replacement whose bytes change without changing the row's path, so its ledger entry carries serve_as with a cache-busting query. Ledger titles and notes are main's -final wording.",
- "count": 18,
+ "count": 21,
  "entries": [
   {
    "model": "porsche-cayenne-2019-2023",
@@ -334,6 +334,60 @@
    "note": "LEFT-HAND DRIVE. Studio frame of the second-generation 2008 cabin, the car launched in 2020 that covers the row's 2021-2026 span: 3D i-Cockpit digital cluster above the small wheel, the freestanding centre touchscreen, the piano-black console with the toggle switches and the automatic selector, and the carbon-look dash insert. Plain white studio behind the glass, no scenery, no people, no other cars, no printed material beyond the car's own screen UI and the PEUGEOT badge on the wheel. Cropped for delivery: the top 96 pixels were removed to take the rear-view mirror out of the frame, because the mirror held the photographer's hand and a studio light stand, and the remainder was then cropped to 1.5:1, giving 1135x757 before the inset. The Chinese-market route was closed first on the frames and only then on the market: Autohome's Dongfeng 2008 series 3234 has 1000 frames across three spec ids and the only wide cabin shots are dealer-yard pictures with white vans and containers behind the glass and airbag warning stickers on both sun visors, so there was no clean frame to compare against the European cabin at all. Delivered file is the house card: 1200x800 canvas of #2C2F36, photograph inset at 984x656 at +108+72, InShield lockup bottom right. The crop has a cost worth naming: the rear-view mirror is no longer in this frame at all, so a reader comparing this card with the same cabin elsewhere should not read the missing mirror as an accident.",
    "md5": "3f82761537c8b39fab019e1780c05d54",
    "bytes": 219676,
+   "date": "2026-12-16"
+  },
+  {
+   "model": "porsche-panamera-type-2-protection-kit-2017-2023",
+   "file": "assets/img/interiors/porsche-panamera-type-2-protection-kit-2017-2023.jpg",
+   "title": "Porsche Panamera Turbo (971) cabin with the 12.3-inch centre screen, photographed by L'Argus",
+   "artist": "L'Argus / Julien Sarboraria (photograph of a Porsche press Panamera Turbo at the Lausitzring launch drive, 2016)",
+   "license": "L'Argus editorial photograph; editorial use with attribution, not licensed for redistribution",
+   "license_class": "editorial",
+   "source_page": "https://www.largus.fr/actualite-automobile/essai-porsche-panamera-2016-8039384-miniphotos.html",
+   "source_url": "https://images.largus.fr/images/images/porsche-panamera-2016-turbo-crayon-essai-17.jpg",
+   "evidence": "editorial-gallery",
+   "years_hit": [
+    2017
+   ],
+   "note": "LEFT-HAND DRIVE. Porsche Panamera Turbo (971, the generation launched in 2016 that both catalogue rows cover): the three-spoke Sport wheel with the Porsche crest, the analogue centre tachometer flanked by the two seven-inch screens, the 12.3-inch centre display showing the navigation map, the Sport Chrono clock on the dash top, and the gloss black centre console with its selector and the cupholders in the cream leather armrest. Trim is the Turbo with the two-tone cream and black leather interior, which is the trim the 2016 press cars were photographed in; the rows are protection-film kits, so the trim is context rather than a match requirement. This card uses the whole 1280x853 frame, so nothing was cropped away. Behind the glass: the pit-lane barriers, the concrete pit building and the distant treeline of the test circuit where Porsche ran the launch drive, with plain overcast sky. No people anywhere in frame, no other cars, no printed text on the image, no rain on the glass. The rear-view mirror is clean and holds only sky. The same photograph also fills the 2018-2023 row, as a tighter crop, because the two rows are the same 971 car and only one frame in the route set met the rules. Delivered file is the house card: 1200x800 canvas of #2C2F36, photograph inset at 984x656 at +108+72, InShield lockup bottom right.",
+   "md5": "645f10b0205261be56971bc762db621b",
+   "bytes": 175798,
+   "date": "2026-12-16"
+  },
+  {
+   "model": "porsche-panamera-protection-kit-2018-2023",
+   "file": "assets/img/interiors/porsche-panamera-protection-kit-2018-2023.jpg",
+   "title": "Porsche Panamera Turbo (971) cabin, dash and centre console, photographed by L'Argus",
+   "artist": "L'Argus / Julien Sarboraria (photograph of a Porsche press Panamera Turbo at the Lausitzring launch drive, 2016)",
+   "license": "L'Argus editorial photograph; editorial use with attribution, not licensed for redistribution",
+   "license_class": "editorial",
+   "source_page": "https://www.largus.fr/actualite-automobile/essai-porsche-panamera-2016-8039384-miniphotos.html",
+   "source_url": "https://images.largus.fr/images/images/porsche-panamera-2016-turbo-crayon-essai-17.jpg",
+   "evidence": "editorial-gallery",
+   "years_hit": [
+    2018
+   ],
+   "note": "LEFT-HAND DRIVE. Porsche Panamera Turbo (971, the generation launched in 2016 that both catalogue rows cover): the three-spoke Sport wheel with the Porsche crest, the analogue centre tachometer flanked by the two seven-inch screens, the 12.3-inch centre display showing the navigation map, the Sport Chrono clock on the dash top, and the gloss black centre console with its selector and the cupholders in the cream leather armrest. Trim is the Turbo with the two-tone cream and black leather interior, which is the trim the 2016 press cars were photographed in; the rows are protection-film kits, so the trim is context rather than a match requirement. This is a tighter crop of the same frame that fills the 2017-2023 row, taken from 1100x733 of the 1280x853 original to keep the wheel, dash and console as the subject and to give the two rows different pictures. Crop cost: the rear quarter of the cabin and the passenger-side rear window are no longer in frame, so the left-hand-drive check now rests on the wheel sitting left of the centre console rather than on the full cabin width. Behind the glass: the pit-lane barriers, the concrete pit building and the distant treeline of the test circuit where Porsche ran the launch drive, with plain overcast sky. No people anywhere in frame, no other cars, no printed text on the image, no rain on the glass. The rear-view mirror is clean and holds only sky. Delivered file is the house card: 1200x800 canvas of #2C2F36, photograph inset at 984x656 at +108+72, InShield lockup bottom right.",
+   "md5": "46c44771191175d0f6cad0014706cdd4",
+   "bytes": 183479,
+   "date": "2026-12-16"
+  },
+  {
+   "model": "land-rover-range-rover-vogue-2013-2016",
+   "file": "assets/img/interiors/land-rover-range-rover-vogue-2013-2016.jpg",
+   "title": "Range Rover (L405) cabin with the wood-and-leather wheel and rotary selector, photographed by Caradisiac",
+   "artist": "Caradisiac / Alexandre Bataille (photograph of a Land Rover press Range Rover V8 Supercharged Autobiography, 2013)",
+   "license": "Caradisiac editorial photograph; editorial use with attribution, not licensed for redistribution",
+   "license_class": "editorial",
+   "source_page": "https://www.caradisiac.com/Essai-Land-Rover-Range-Rover-V8-Supercharged-Faste-and-Furious-86138.htm",
+   "source_url": "https://images.caradisiac.com/images/6/1/3/8/86138/S0-Essai-Land-Rover-Range-Rover-V8-Supercharged-Faste-and-Furious-292012.jpg",
+   "evidence": "editorial-gallery",
+   "years_hit": [
+    2013
+   ],
+   "note": "LEFT-HAND DRIVE. Fourth-generation Range Rover (L405) cabin, the body the row covers, shot straight down the car from the rear bench: the two-spoke wheel with the wood rim and the RANGE ROVER bar on the airbag cover, the digital instrument pack behind it, the centre screen, the climate panel with its three dials, the wood veneer across the console, the rotary gear selector and the terrain-response dial, and the black perforated leather seats. The trim in the frame is the Autobiography press car rather than the Vogue the row names; the dash, wheel, console and selector are the same parts across the L405 range and the difference is materials, not cabin shape. The car is a 2013 model year L405 and the essai was published in April 2013, so the frame sits inside the row's span. Behind the glass: a pine forest, plain sky and low sun, no people, no other cars, no printed text, no rain on the glass. Crop cost, stated so nobody reads it as an accident: the frame was cut from 2592x1728 down to 2151x1434 with the right side and the top removed, which drops the rear-view mirror out of frame entirely (so there is no mirror reflection to worry about) and also removes a small roadside card that was visible through the passenger-side window on the right edge. Nothing was upscaled: the crop is 2151x1434 before the resize to 984x656. Delivered file is the house card: 1200x800 canvas of #2C2F36, photograph inset at 984x656 at +108+72, InShield lockup bottom right.",
+   "md5": "9898280f3d61bc8a143ead9e74872bad",
+   "bytes": 144277,
    "date": "2026-12-16"
   }
  ],

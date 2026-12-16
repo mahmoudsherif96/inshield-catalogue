@@ -47,10 +47,6 @@
  ],
  "pulled": [
   {
-   "model": "porsche-panamera-protection-kit-2018-2023",
-   "why": "people in the glass band and a legible banner"
-  },
-  {
    "model": "gac-empow-2024-2027",
    "why": "dealer signage and plates in the glass band"
   },
@@ -91,10 +87,6 @@
    "why": "a crowd in a street or market fills the windscreen, a dozen or more figures walking"
   },
   {
-   "model": "land-rover-range-rover-vogue-2013-2016",
-   "why": "a Range Rover parked outside with its yellow plate VE66 WXL legible, and the Range Rover dealer name legible on a sign at the right, beside a red banner"
-  },
-  {
    "model": "tesla-model-y-protection-kit-2020-2024",
    "file": "assets/img/interiors/tesla-model-y-protection-kit-2020-2024.jpg",
    "md5": "8c9e6a1503955a224b1ecfad4f37f2e4",
@@ -121,13 +113,6 @@
    "md5": "4ce3595273189a93f4e4f3b844d31cd4",
    "date": "2026-12-16",
    "why": "PRINTED MATERIAL ON THE GLASS: a green and white ticket with characters and a code is stuck to the inside of the windscreen at the driver side."
-  },
-  {
-   "model": "porsche-panamera-type-2-protection-kit-2017-2023",
-   "file": "assets/img/interiors/porsche-panamera-type-2-protection-kit-2017-2023.jpg",
-   "md5": "25a52858332ed3ac4df1169ebe91ff1d",
-   "date": "2026-12-16",
-   "why": "LEGIBLE BRAND TEXT: a white stand sign reading PORSCHE Tequipment stands in the glass band with a Panamera plate legible on the red car beside it."
   },
   {
    "model": "baic-x55-2023-2027",
