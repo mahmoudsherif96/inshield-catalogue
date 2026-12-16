@@ -3243,23 +3243,23 @@
   {
    "model": "jac-j7-2020-2025",
    "file": "assets/img/interiors/jac-j7-2020-2025.jpg",
-   "title": "JAC J7 cabin",
-   "artist": "supplied by the interior lane",
-   "license": "source page not supplied with the card",
-   "license_class": "unverified",
-   "source_page": "",
-   "evidence": "forwarded-card: park and pale sky through the glass, no people, no legible text, clean at twice size",
+   "title": "JAC J7 (Jiayue A5) cabin",
+   "artist": "interior lane card; gallery 汽车之家 autohome",
+   "license": "press gallery, source page cited",
+   "license_class": "press",
+   "source_page": "https://car.autohome.com.cn/pic/series/5347-10.html",
+   "evidence": "forwarded-card, band-walked at twice size: park and pale sky through the glass, no people, no legible text. Provenance checked 2026-12-16: autohome series 5347 is titled JAC Group Jiayue A5, the car exported as the J7.",
    "years_hit": []
   },
   {
    "model": "dongfeng-shine-2025-2027",
    "file": "assets/img/interiors/dongfeng-shine-2025-2027.jpg",
    "title": "Dongfeng Shine (Aeolus Yixuan sedan) cabin",
-   "artist": "supplied by the interior lane",
-   "license": "source page not supplied with the card",
-   "license_class": "unverified",
-   "source_page": "",
-   "evidence": "forwarded-card: blown-out car park behind the glass, cars allowed, nothing legible; AEOLUS wordmark on the wheel is the marque",
+   "artist": "interior lane card; gallery 汽车之家 autohome",
+   "license": "press gallery, source page cited",
+   "license_class": "press",
+   "source_page": "https://car.autohome.com.cn/pic/series/5103-10.html",
+   "evidence": "forwarded-card, band-walked at twice size: blown-out car park behind the glass, nothing legible, AEOLUS wordmark on the wheel is the marque. Provenance checked 2026-12-16: autohome series 5103 is titled Dongfeng Aeolus Yixuan, and the page carries no Yixuan Max reference.",
    "years_hit": []
   }
  ]
