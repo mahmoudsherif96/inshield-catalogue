@@ -1,3 +1,4 @@
+/* =====================================================   ============================================================ */
 /* ============================================================
    InShield — styles
    ألوان اللوجو: أسود عميق، أخضر، فضي.
@@ -4289,3 +4290,20 @@ h1, .hero h1, .page-head h1, .sp-h { font-size: 23px; line-height: 1.28; font-we
 @media (min-width: 760px) {
   .feat-ico.is-art .why-badge { width: 82px; }
 }
+/* ============================================================
+   خلفية الصفحات: صورة العميل نفسها ورا كل حاجة، طبقة ثابتة
+   (مش background-attachment: fixed عشان iOS ما يعلقش)، وفوقيها
+   ستارة فاتحة تخلي الكلام يقرا من غير ما يتغير أي لون خط.
+   ============================================================ */
+body.has-pagebg { background: transparent; }
+.page-bg {
+  position: fixed; inset: 0; z-index: -1; overflow: hidden;
+  pointer-events: none; background: #FAFAF8;
+}
+.page-bg picture { position: absolute; inset: 0; display: block; }
+.page-bg-photo {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 45%; display: block;
+  filter: blur(30px); transform: scale(1.12);
+}
+.page-bg::after { content: ""; position: absolute; inset: 0; background: rgba(250,250,248,.82); }
