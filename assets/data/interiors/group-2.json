@@ -1,6 +1,6 @@
 {
  "note": "group-2 interiors: sourced by brand group (Cadillac, Volkswagen, Haval, Changan, Kia, Geely, Land Rover, BAIC, Chevrolet, Porsche, Skoda, Zeekr, Citroen, GAC, Peugeot, Toyota, Bentley, Deepal). One photo may serve several catalogue rows of the same generation; shares_cabin_with records which. Sources are Wikimedia Commons plus, where marked evidence=official-importer, the Egyptian importer gallery; every photo was inspected by eye.",
- "count": 71,
+ "count": 75,
  "entries": [
   {
    "model": "baic-bj30-2024",
@@ -899,6 +899,54 @@
    "evidence": "official-importer",
    "years_hit": [],
    "note": "Sibra (Saudi Haval dealer) V7 dashboard gallery"
+  },
+  {
+   "model": "changan-cs35-plus-interior-protection-kit-2019-2021",
+   "file": "assets/img/interiors/changan-cs35-plus-interior-protection-kit-2019-2021.jpg",
+   "title": "changan-cs35-plus-dashboard-view-657292.png",
+   "artist": "Sibra (Saudi dealer)",
+   "license": "dealer marketing image, used with the client's decision to put every photo on our own background",
+   "license_class": "official",
+   "source_page": "https://www.sibra.com/sa/en/new-cars/changan/cs35-plus/images",
+   "evidence": "official-importer",
+   "years_hit": [],
+   "note": "Sibra Changan CS35 Plus dashboard"
+  },
+  {
+   "model": "changan-uni-t-interior-protection-kit-2023-2025",
+   "file": "assets/img/interiors/changan-uni-t-interior-protection-kit-2023-2025.jpg",
+   "title": "changan-uni-t-front-seats-259542.png",
+   "artist": "Sibra (Saudi dealer)",
+   "license": "dealer marketing image, used with the client's decision to put every photo on our own background",
+   "license_class": "official",
+   "source_page": "https://www.sibra.com/sa/en/new-cars/changan/uni-t/images",
+   "evidence": "official-importer",
+   "years_hit": [],
+   "note": "Sibra Changan UNI-T front seats"
+  },
+  {
+   "model": "geely-monjaro-2022-2027",
+   "file": "assets/img/interiors/geely-monjaro-2022-2027.jpg",
+   "title": "geely-monjaro-dashboard-view-732286.jpg",
+   "artist": "Sibra (Saudi dealer)",
+   "license": "dealer marketing image, used with the client's decision to put every photo on our own background",
+   "license_class": "official",
+   "source_page": "https://www.sibra.com/sa/en/new-cars/geely/monjaro/images",
+   "evidence": "official-importer",
+   "years_hit": [],
+   "note": "Sibra Geely Monjaro dashboard"
+  },
+  {
+   "model": "kia-sportage-2026-2027",
+   "file": "assets/img/interiors/kia-sportage-2026-2027.jpg",
+   "title": "kia-sportage-dashboard-view-732368.jpg",
+   "artist": "Sibra (Saudi dealer)",
+   "license": "dealer marketing image, used with the client's decision to put every photo on our own background",
+   "license_class": "official",
+   "source_page": "https://www.sibra.com/sa/en/new-cars/kia/sportage/images",
+   "evidence": "official-importer",
+   "years_hit": [],
+   "note": "Sibra Kia Sportage dashboard"
   }
  ]
 }
