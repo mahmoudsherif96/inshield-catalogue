@@ -132,6 +132,13 @@ Two further notes that are not about years: porsche-cayenne-2024-2025 sits again
 
 The only large interior frames the interiors lane can find for this row are the manufacturer's official press images, and they are renders, not camera exposures. The rule stands as written: what decides is whether the image is a photograph, not who published it. So the row stays on its kit drawing until a photograph of a physical car turns up. Recorded here rather than treated as a one-row exception, because relaxing it for first-party press renders would apply to every row in the same position at once.
 
+## Cabin card framing and glass description (2026-12-17, from the cabin lane's close-out)
+
+Two rules that are not rejection gates but description and framing requirements. Both cost a card tonight and both will cost the next lane the same if they are not written down.
+
+1. **A cabin card must be a centred, full-dash view.** An off-axis three-quarter shot reads as a magazine photograph next to a set of centred ones, and it cannot show the console or the passenger-side dash, which are the pieces the card exists to illustrate. This sank the first Kia Soul frame after it had already passed every pixel test.
+2. **The glass note must describe each window separately** - the windscreen, both side windows and the mirror - and must say when a reflection cannot be identified. "Nothing behind the glass" has been wrong three times in one night: the Sorento, the Range Rover Sport and the E-Class, each of which had a vehicle the note did not mention.
+
 ## Legend-Arabic plate fill: the numbers (2026-12-17)
 
 Recorded so the figures travel with the repo rather than with a thread.
