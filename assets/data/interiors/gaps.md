@@ -117,11 +117,11 @@ Hard-won tonight, and they save tomorrow's searching. Each one is a route that w
 
 Each of these rows now serves a real photograph, but the photo is not an exact match for the whole row. The caveat lives in the group-2 ledger entry and is repeated here so it travels with the row. Row id, what the photo actually is, and which years of the row it does not exactly cover.
 
-- nissan-qashqai-2022-2026 — launch-spec J12 cabin, pre-facelift — does not cover 2025-2026: the 2024 facelift changed the central screen and trim. Covers 2022-2024.
+- nissan-qashqai-2022-2026 — launch-spec J12 cabin, pre-facelift — does not cover 2025-2026: the 2024 facelift changed the central screen and trim, and the 2025 refresh changed the trim and added Google built-in. Covers 2022-2024.
 - seat-ibiza-protection-kit-2020-2024 — facelifted dash with the free-standing screen — does not cover 2020: those cars had the earlier dash with the screen set into the fascia. Covers 2021-2024.
 - porsche-macan-2021-2026 — 2022-on facelift cabin with the haptic centre console — does not cover 2021: that year had the pre-facelift console. Covers 2022-2026.
 - chery-omoda-s5-gt-2023 — a standard Omoda 5 frame, whose cabin the GT shares — no year gap; the caveat is the car, not the years.
-- alfa-romeo-giulia-2016-2024 — 2020 Q4 Ti Sport cabin in red leather — no year gap, the Giulia cabin is unchanged from 2016 to the 2023 update; the caveat is the colour.
+- alfa-romeo-giulia-2016-2024 — 2020 Q4 Ti Sport cabin in red leather, with analogue instrument dials — covers 2016-2022 only; the February 2023 update replaced the dials with a digital panel. Caveats are the colour and the year gap.
 - geely-cityray-interior-protection-kit-2025-2027 — Chinese-market 缤越 2027款, identified as the Cityray from the badge and model name — no year gap known; the caveat is the identification, which rests on no Geely document.
 - opel-mokka-protection-kit-2022-2026 — a Mokka-e cabin, which is the petrol Mokka's cabin — no year gap; the caveat is the variant.
 - mercedes-benz-e-class-2024-2027 — a Chinese-market W214 cabin, standard layout with the portrait central screen — no year gap; two things a customer could notice, neither a defect: the screen UI is in Chinese, which marks it as a Chinese-market car, and another parked car is visible through the driver's window. Stays live; replace only if a clean studio frame for the W214 turns up.
