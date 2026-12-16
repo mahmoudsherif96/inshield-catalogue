@@ -4238,3 +4238,26 @@ h1, .hero h1, .page-head h1, .sp-h { font-size: 23px; line-height: 1.28; font-we
 @media (min-width: 760px) {
   .work-grid .work-tile.is-vert { aspect-ratio: 9 / 16; }
 }
+
+/* القطع: الشكل نفسه بمساحة خضرا كاملة وحد غامق نضيف، من غير جلو ولا ظل.
+   نفس وزن الحد ونفس نصف القطر على كل كارت عشان الصف يتقري كطقم واحد. */
+.cat-art .dg-piece, .kp-piece-art .dg-piece {
+  fill: #95cb73;
+  stroke: #3f7a2e;
+  stroke-width: 3;
+  filter: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.cat-art .dg-detail, .kp-piece-art .dg-detail {
+  fill: none;
+  stroke: #2c3036;
+  stroke-width: 3;
+  opacity: .85;
+  filter: none;
+}
+.cat-art .dg-hole, .kp-piece-art .dg-hole { fill: #2c3036; }
+.cat-art .dg-slot, .kp-piece-art .dg-slot { filter: none; }
+.sp-cats .cat-name, .sp-h { text-shadow: none; filter: none; }
+.cat-art .dg-sil { width: 100%; height: 100%; display: block; }
+.cat-art { display: flex; align-items: center; justify-content: center; }

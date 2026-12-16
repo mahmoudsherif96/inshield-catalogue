@@ -4294,7 +4294,29 @@
   function pieceName(p) { return LANG === 'en' ? p.en : p.ar; }
 
   /* صورة القسم: نفس رسمة الكيت، مقصوصة على القطعة نفسها */
+  /* رسمة القطعة نفسها: كل قطعة بشكلها هي، مش مربع.
+     من لغة رسمة العميل: مساحة خضرا كاملة، حد غامق واحد، والفتحات فتحات
+     في الشكل نفسه (evenodd) فبتبان بلون البلاتة الغامق. */
+  var PIECE_SIL = {
+    /* الشاشات: بلاك الشاشة — شبه منحرف عريض والفتحة بتاعة الشاشة جواه */
+    screens: 'M10,24 L190,24 L172,100 L28,100 Z M30,36 L170,36 L156,88 L44,88 Z',
+    /* العدادت: كابوني العدادات — قبة بقوس فوق العدسات */
+    cluster: 'M16,98 C16,46 42,24 100,24 C158,24 184,46 184,98 Z ' +
+             'M38,92 C38,56 56,42 100,42 C144,42 162,56 162,92 Z',
+    /* البيانو بلاك: بلاتة الكونسول بالفتحة بتاعة الفتيس وزرارين */
+    piano: 'M80,10 L120,10 L140,28 L140,112 L60,112 L60,28 Z ' +
+           'M88,42 L112,42 L112,96 L88,96 Z ' +
+           'M70,18 L84,18 L84,28 L70,28 Z M116,18 L130,18 L130,28 L116,28 Z'
+  };
+  function pieceSilhouette(id) {
+    var d = PIECE_SIL[id];
+    if (!d) return '';
+    return '<svg class="dg-sil" viewBox="0 0 200 124" preserveAspectRatio="xMidYMid meet" focusable="false" aria-hidden="true">' +
+      '<path class="dg-piece" fill-rule="evenodd" d="' + d + '"></path></svg>';
+  }
+
   function pieceArt(p) {
+    if (p && PIECE_SIL[p.id]) return pieceSilhouette(p.id);
     var dg = window.INSHIELD_DIAGRAM;
     if (!dg || !dg.render) return '';
     /* الرسمة كاملة، مقصوصة على القطعة: القطعة في النص واللي حواليها بيبان،
