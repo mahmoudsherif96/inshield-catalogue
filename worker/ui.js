@@ -224,7 +224,7 @@ function renderLive(rows){
   }).join('');
   [].forEach.call(d.querySelectorAll('[data-unpub]'),function(b){
     b.addEventListener('click',async function(){
-      if(!confirm('تشيل الموديل ده من الموقع؟'))return;
+      if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='متأكد؟';setTimeout(function(){if(b.isConnected){b.dataset.armed='0';b.textContent='شيله';}},4000);return;}
       b.disabled=true;
       var j=await api('unpublish',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({handle:b.getAttribute('data-unpub')})});
       if(j.ok){toast('اتشال من الموقع');S.models=[];load();loadModels();}else{toast(j.error||'مش عارف أشيله');b.disabled=false;}
