@@ -4294,21 +4294,20 @@ body.has-pagebg { background: transparent; }
   object-fit: cover; object-position: 50% 50%; display: block;
 }
 /* ستارة خفيفة بس: العربية تبان، والكلام الغامق يفضل مقروء */
-.page-bg::after { content: ""; position: absolute; inset: 0; background: rgba(250,250,248,.30); }
 
 /* ============================================================
    نص فوق صورة الخلفية: الستارة على طبقة الخلفية نفسها، مش على النص.
    مفيش صندوق ومفيش حد: بتغطي أعلى الصفحة كلها وتخلص قبل مربع البحث.
    ============================================================ */
-.page-bg::before {
+.page-bg::after {
   content: "";
   position: absolute;
   inset-inline: 0;
   top: 0;
   height: 430px;
   background: linear-gradient(to bottom,
-    rgba(250, 250, 248, .97) 0%,
-    rgba(250, 250, 248, .93) 45%,
+    rgba(250, 250, 248, .98) 0%,
+    rgba(250, 250, 248, .94) 45%,
     rgba(250, 250, 248, .55) 78%,
     rgba(250, 250, 248, 0) 100%);
   pointer-events: none;
