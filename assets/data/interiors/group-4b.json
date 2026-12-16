@@ -157,6 +157,83 @@
   {
    "model": "jaecoo-j7-2026-2027",
    "why": "a printed brochure card stands on the dashboard with a rate figure and words legible on it, in frame over the trim"
+  },
+  {
+   "model": "subaru-impreza-protection-kit-2020-2023",
+   "file": "assets/img/interiors/subaru-impreza-protection-kit-2020-2023.jpg",
+   "md5": "92c37fbbcfcb53ad2dfe7d384468afdd",
+   "date": "2026-12-16",
+   "why": "PEOPLE: four showroom visitors stand beyond the windscreen, legs and torsos in frame over the dash."
+  },
+  {
+   "model": "tesla-model-y-protection-kit-2020-2024",
+   "file": "assets/img/interiors/tesla-model-y-protection-kit-2020-2024.jpg",
+   "md5": "8c9e6a1503955a224b1ecfad4f37f2e4",
+   "date": "2026-12-16",
+   "why": "LEGIBLE TEXT: a printed placard reading DO NOT LEAVE CHILDREN stands on the dash in front of the windscreen."
+  },
+  {
+   "model": "volkswagen-touareg-2019-2026",
+   "file": "assets/img/interiors/volkswagen-touareg-2019-2026.jpg",
+   "md5": "a982b9872cf50dc4da849d5f3c85beea",
+   "date": "2026-12-16",
+   "why": "PRINTED MATERIAL: a dealer spec card with rows of printed text stands on the passenger side of the dashboard."
+  },
+  {
+   "model": "kia-xceed-2021-2025",
+   "file": "assets/img/interiors/kia-xceed-2021-2025.jpg",
+   "md5": "47bafa44754ad5225be8e85f55f14dd9",
+   "date": "2026-12-16",
+   "why": "PEOPLE: showroom visitors stand beyond the windscreen, with a large blue display panel behind the glass."
+  },
+  {
+   "model": "chevrolet-volt-interior-protection-kit-2015",
+   "file": "assets/img/interiors/chevrolet-volt-interior-protection-kit-2015.jpg",
+   "md5": "a7920d2a046c5daeb833e312c24e4c00",
+   "date": "2026-12-16",
+   "why": "PEOPLE: a crowd of showroom visitors fills the glass behind the car, faces readable, wall displays carrying text."
+  },
+  {
+   "model": "peugeot-peugeot-2008-2021-2026-interior-protection-kit-pre-cut-film-2008-2026",
+   "file": "assets/img/interiors/peugeot-peugeot-2008-2021-2026-interior-protection-kit-pre-cut-film-2008-2026.jpg",
+   "md5": "a9b8d74ce9e83867b32ab87a8b6ecf72",
+   "date": "2026-12-16",
+   "why": "WRONG CAR: the frame is a 1970s Peugeot 504 cabin, wood dash strip, chrome bezels, manual window winder and a floor-mounted choke, not a 2008."
+  },
+  {
+   "model": "jaguar-xj-2016",
+   "file": "assets/img/interiors/jaguar-xj-2016.jpg",
+   "md5": "b063dbda934e207d49af725a19b1b890",
+   "date": "2026-12-16",
+   "why": "LEGIBLE TEXT: a white printed card with red lettering lies on the seat beside the console, words readable."
+  },
+  {
+   "model": "seat-arona-2019-2022",
+   "file": "assets/img/interiors/seat-arona-2019-2022.jpg",
+   "md5": "271a7850b4e341ac35b83fcdd2a7d45a",
+   "date": "2026-12-16",
+   "why": "LEGIBLE DEALER NAME: the show stand behind the glass carries amag in white on blue and Q3 Sport in large letters, both readable at display size."
+  },
+  {
+   "model": "xpeng-g9-2023-2025",
+   "file": "assets/img/interiors/xpeng-g9-2023-2025.jpg",
+   "md5": "4ce3595273189a93f4e4f3b844d31cd4",
+   "date": "2026-12-16",
+   "why": "PRINTED MATERIAL ON THE GLASS: a green and white ticket with characters and a code is stuck to the inside of the windscreen at the driver side."
+  },
+  {
+   "model": "porsche-panamera-type-2-protection-kit-2017-2023",
+   "file": "assets/img/interiors/porsche-panamera-type-2-protection-kit-2017-2023.jpg",
+   "md5": "25a52858332ed3ac4df1169ebe91ff1d",
+   "date": "2026-12-16",
+   "why": "LEGIBLE BRAND TEXT: a white stand sign reading PORSCHE Tequipment stands in the glass band with a Panamera plate legible on the red car beside it."
+  },
+  {
+   "model": "hyundai-tucson-2025-2027",
+   "file": "assets/img/interiors/hyundai-tucson-2025-2027.jpg",
+   "md5": "c9c1c8142170716586567504547b63e9",
+   "date": "2026-12-16",
+   "why": "PEOPLE IN FRAME: shoppers walk past behind the windscreen, one carrying a red bag and another with a camera, in frame over the dash."
   }
  ],
  "count": 3

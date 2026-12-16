@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 253,
+ "count": 243,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -276,18 +276,6 @@
    "license": "CC BY-SA 4.0",
    "license_class": "free-license",
    "source_page": "https://commons.wikimedia.org/wiki/File:Hyundai_Staria_US4_2.2_CRDi_Premium%2B_HTRAC_9S_Brown_2-tone_embroidered_leather.jpg",
-   "evidence": "commons-category-tree",
-   "years_hit": [],
-   "note": ""
-  },
-  {
-   "model": "hyundai-tucson-2025-2027",
-   "file": "assets/img/interiors/hyundai-tucson-2025-2027.jpg",
-   "title": "Hyundai Tucson NX4 PE 1.6T GLS HEV Black - interior",
-   "artist": "Ethan Llamas",
-   "license": "CC BY-SA 4.0",
-   "license_class": "free-license",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Hyundai_Tucson_NX4_PE_1.6T_GLS_HEV_Black.jpg",
    "evidence": "commons-category-tree",
    "years_hit": [],
    "note": ""
@@ -1243,30 +1231,6 @@
    "note": "photograph from Wikimedia Commons"
   },
   {
-   "model": "subaru-impreza-protection-kit-2020-2023",
-   "file": "assets/img/interiors/subaru-impreza-protection-kit-2020-2023.jpg",
-   "title": "Subaru IMPREZA SPORT (5th generation prototype) interior",
-   "artist": "Tokumeigakarinoaoshima",
-   "license": "CC BY-SA 4.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Subaru_IMPREZA_SPORT_(5th_generation_prototype)_interior.jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
-   "model": "tesla-model-y-protection-kit-2020-2024",
-   "file": "assets/img/interiors/tesla-model-y-protection-kit-2020-2024.jpg",
-   "title": "Tesla Model Y 2025 interior",
-   "artist": "Ethan Llamas",
-   "license": "CC BY-SA 4.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Tesla_Model_Y_2025_interior.jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
    "model": "volkswagen-id-4-corzz-interior-protection-kit-2021-2024",
    "file": "assets/img/interiors/volkswagen-id-4-corzz-interior-protection-kit-2021-2024.jpg",
    "title": "VOLKSWAGEN ID.4 CROZZ INTERIOR (2)",
@@ -1291,18 +1255,6 @@
    "note": "photograph from Wikimedia Commons"
   },
   {
-   "model": "volkswagen-touareg-2019-2026",
-   "file": "assets/img/interiors/volkswagen-touareg-2019-2026.jpg",
-   "title": "2018 Volkswagen Touareg Interior",
-   "artist": "Vauxford",
-   "license": "CC BY-SA 4.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:2018_Volkswagen_Touareg_Interior.jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
    "model": "kia-ceed-2019-2021",
    "file": "assets/img/interiors/kia-ceed-2019-2021.jpg",
    "title": "Kia ProCeed Armaturenbrett",
@@ -1315,18 +1267,6 @@
    "note": "photograph from Wikimedia Commons"
   },
   {
-   "model": "kia-xceed-2021-2025",
-   "file": "assets/img/interiors/kia-xceed-2021-2025.jpg",
-   "title": "Kia XCeed Leonberg 2019 IMG 0086",
-   "artist": "Alexander Migl",
-   "license": "CC BY-SA 4.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Kia_XCeed_Leonberg_2019_IMG_0086.jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
    "model": "land-rover-range-rover-evoque-2024-2026",
    "file": "assets/img/interiors/land-rover-range-rover-evoque-2024-2026.jpg",
    "title": "Evoque Victoria Beckham Edition Interieur",
@@ -1334,18 +1274,6 @@
    "license": "CC BY-SA 3.0",
    "license_class": "commons",
    "source_page": "https://commons.wikimedia.org/wiki/File:Evoque_Victoria_Beckham_Edition_Interieur.JPG",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
-   "model": "chevrolet-volt-interior-protection-kit-2015",
-   "file": "assets/img/interiors/chevrolet-volt-interior-protection-kit-2015.jpg",
-   "title": "Chevrolet Volt Dashboard (12494152803)",
-   "artist": "artistmac",
-   "license": "CC BY-SA 2.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Chevrolet_Volt_Dashboard_(12494152803).jpg",
    "evidence": "commons-file",
    "years_hit": [],
    "note": "photograph from Wikimedia Commons"
@@ -1387,18 +1315,6 @@
    "note": "photograph from Wikimedia Commons"
   },
   {
-   "model": "peugeot-peugeot-2008-2021-2026-interior-protection-kit-pre-cut-film-2008-2026",
-   "file": "assets/img/interiors/peugeot-peugeot-2008-2021-2026-interior-protection-kit-pre-cut-film-2008-2026.jpg",
-   "title": "Peugeot 304 Cabrio dashboard 20080621",
-   "artist": "Rudolf Stricker",
-   "license": "Attribution",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Peugeot_304_Cabrio_dashboard_20080621.jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
    "model": "toyota-hilux-2020-2022",
    "file": "assets/img/interiors/toyota-hilux-2020-2022.jpg",
    "title": "2023 Toyota Hilux Champ 2.4 Diesel SWB Attractive Package (Cockpit)",
@@ -1418,18 +1334,6 @@
    "license": "CC BY-SA 4.0",
    "license_class": "commons",
    "source_page": "https://commons.wikimedia.org/wiki/File:2018_Toyota_Camry_Interior.jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
-   "model": "seat-arona-2019-2022",
-   "file": "assets/img/interiors/seat-arona-2019-2022.jpg",
-   "title": "2026 SEAT Arona Auto Zuerich 2025 DSC 3586",
-   "artist": "Alexander Migl",
-   "license": "CC BY-SA 4.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:2026_SEAT_Arona_Auto_Zuerich_2025_DSC_3586.jpg",
    "evidence": "commons-file",
    "years_hit": [],
    "note": "photograph from Wikimedia Commons"
@@ -1466,30 +1370,6 @@
    "license": "CC BY-SA 4.0",
    "license_class": "commons",
    "source_page": "https://commons.wikimedia.org/wiki/File:Nissan_JUKE_15RX_V_SELECTION_PERSONALIZATION_(DBA-YF15)_interior.jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
-   "model": "xpeng-g9-2023-2025",
-   "file": "assets/img/interiors/xpeng-g9-2023-2025.jpg",
-   "title": "XPeng G9 IAA 2023 1X7A0192",
-   "artist": "Alexander-93",
-   "license": "CC BY-SA 4.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:XPeng_G9_IAA_2023_1X7A0192.jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
-   "model": "jaguar-xj-2016",
-   "file": "assets/img/interiors/jaguar-xj-2016.jpg",
-   "title": "1985 Jaguar XJ-SC 5.3 V12 in Morges 2012 - Interior",
-   "artist": "Akela NDE (talk)",
-   "license": "CC BY-SA 2.0 fr",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:1985_Jaguar_XJ-SC_5.3_V12_in_Morges_2012_-_Interior.jpg",
    "evidence": "commons-file",
    "years_hit": [],
    "note": "photograph from Wikimedia Commons"

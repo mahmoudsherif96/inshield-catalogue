@@ -22374,7 +22374,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/volkswagen-touareg-2019-2026.jpg"
+     "interior": null
     },
     {
      "id": "volkswagen-teramont-atlas-2018-2023",
@@ -26987,7 +26987,7 @@
        ]
       }
      ],
-     "interior": "assets/img/interiors/kia-xceed-2021-2025.jpg",
+     "interior": null,
      "pieces": [
       {
        "n": "1",
@@ -31212,7 +31212,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/chevrolet-volt-interior-protection-kit-2015.jpg"
+     "interior": null
     }
    ]
   },
@@ -31335,7 +31335,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/porsche-panamera-type-2-protection-kit-2017-2023.jpg"
+     "interior": null
     },
     {
      "id": "porsche-cayenne-2024-2025",
@@ -36146,7 +36146,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/peugeot-peugeot-2008-2021-2026-interior-protection-kit-pre-cut-film-2008-2026.jpg"
+     "interior": null
     }
    ]
   },
@@ -41730,7 +41730,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/seat-arona-2019-2022.jpg"
+     "interior": null
     },
     {
      "id": "seat-ibiza-2026-2027",
@@ -44278,7 +44278,7 @@
        ]
       }
      ],
-     "interior": "assets/img/interiors/hyundai-tucson-2025-2027.jpg",
+     "interior": null,
      "pieces": [
       {
        "n": "1",
@@ -46473,7 +46473,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/xpeng-g9-2023-2025.jpg"
+     "interior": null
     },
     {
      "id": "xpeng-g6-2025",
@@ -48404,7 +48404,7 @@
        "piecesFrom": "lane-f.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/subaru-impreza-protection-kit-2020-2023.jpg"
+     "interior": null
     }
    ]
   },
@@ -48627,7 +48627,7 @@
        "piecesFrom": "lane-f.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/tesla-model-y-protection-kit-2020-2024.jpg"
+     "interior": null
     },
     {
      "id": "tesla-model-x-protection-kit-2020-2024",
@@ -50474,7 +50474,7 @@
        "piecesFrom": "lane-acura-to-bestune.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/jaguar-xj-2016.jpg"
+     "interior": null
     },
     {
      "id": "jaguar-i-pace-2021-2024",
