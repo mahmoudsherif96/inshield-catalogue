@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 46,
+ "count": 48,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -305,6 +305,30 @@
    "years_hit": [
     2016
    ]
+  },
+  {
+   "model": "lynk-co-03-2023-2027",
+   "file": "assets/img/interiors/lynk-co-03-2023-2027.jpg",
+   "title": "Lynk & Co 03 front cabin (lynkco.com/lynkco03, gallery 5-1)",
+   "artist": "Lynk & Co",
+   "license": "Manufacturer press asset",
+   "license_class": "official-press",
+   "source_page": "https://www.lynkco.com/lynkco03",
+   "evidence": "manufacturer-model-page",
+   "years_hit": [],
+   "note": "manufacturer render, not a photograph"
+  },
+  {
+   "model": "lynk-co-06-2024",
+   "file": "assets/img/interiors/lynk-co-06-2024.jpg",
+   "title": "Lynk & Co 06 front cabin with panoramic roof (lynkco.com/lynkco06, interior-pc02)",
+   "artist": "Lynk & Co",
+   "license": "Manufacturer press asset",
+   "license_class": "official-press",
+   "source_page": "https://www.lynkco.com/lynkco06",
+   "evidence": "manufacturer-model-page",
+   "years_hit": [],
+   "note": "manufacturer render, not a photograph"
   },
   {
    "model": "lynk-co-08-2024-2027",
