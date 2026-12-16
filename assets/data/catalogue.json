@@ -32106,7 +32106,7 @@
         {
          "n": "11",
          "en": "Rear AC",
-         "ar": "التكييف الخلفي",
+         "ar": "المكيف الخلفي",
          "canonical": "Rear AC"
         },
         {
@@ -32125,7 +32125,7 @@
          "n": "17",
          "en": "Rear LED Reading",
          "ar": "اضاءة الصالون الخلفي",
-         "canonical": "LED Reading"
+         "canonical": "Rear Reading LED"
         },
         {
          "n": "18-21",
@@ -32188,7 +32188,7 @@
       {
        "n": "11",
        "en": "Rear AC",
-       "ar": "التكييف الخلفي",
+       "ar": "المكيف الخلفي",
        "canonical": "Rear AC"
       },
       {
@@ -32207,7 +32207,7 @@
        "n": "17",
        "en": "Rear LED Reading",
        "ar": "اضاءة الصالون الخلفي",
-       "canonical": "LED Reading"
+       "canonical": "Rear Reading LED"
       },
       {
        "n": "18-21",
@@ -32478,7 +32478,7 @@
         {
          "n": "6",
          "en": "Rear AC",
-         "ar": "التكييف الخلفي",
+         "ar": "المكيف الخلفي",
          "canonical": "Rear AC"
         },
         {
@@ -32542,7 +32542,7 @@
       {
        "n": "6",
        "en": "Rear AC",
-       "ar": "التكييف الخلفي",
+       "ar": "المكيف الخلفي",
        "canonical": "Rear AC"
       },
       {
@@ -32630,7 +32630,7 @@
         {
          "n": "5",
          "en": "Rear AC",
-         "ar": "التكييف الخلفي",
+         "ar": "المكيف الخلفي",
          "canonical": "Rear AC"
         },
         {
@@ -32670,7 +32670,7 @@
       {
        "n": "5",
        "en": "Rear AC",
-       "ar": "التكييف الخلفي",
+       "ar": "المكيف الخلفي",
        "canonical": "Rear AC"
       },
       {
@@ -33170,7 +33170,7 @@
         {
          "n": "5",
          "en": "Rear AC",
-         "ar": "التكييف الخلفي",
+         "ar": "المكيف الخلفي",
          "canonical": "Rear AC"
         },
         {
@@ -33204,7 +33204,7 @@
       {
        "n": "5",
        "en": "Rear AC",
-       "ar": "التكييف الخلفي",
+       "ar": "المكيف الخلفي",
        "canonical": "Rear AC"
       },
       {
@@ -35449,7 +35449,35 @@
        "yt": 2027,
        "draw": [],
        "conf": [],
-       "handle": "honda-stepwgn-2022-2027-interior-protection-kit"
+       "handle": "honda-stepwgn-2022-2027-interior-protection-kit",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2-3",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة",
+         "canonical": "Steering Wheel Trim"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2-3",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة",
+       "canonical": "Steering Wheel Trim"
       }
      ]
     },
@@ -35475,7 +35503,35 @@
        "yt": 2024,
        "draw": [],
        "conf": [],
-       "handle": "honda-hr-v-interior-protection-kit-2023-2024"
+       "handle": "honda-hr-v-interior-protection-kit-2023-2024",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2-3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2-3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
       }
      ]
     },
@@ -35501,10 +35557,86 @@
        "yt": 2022,
        "draw": [],
        "conf": [],
-       "handle": "honda-pilot-interior-protection-kit-2018-2022"
+       "handle": "honda-pilot-interior-protection-kit-2018-2022",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        },
+        {
+         "n": "3-4",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "5-6",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه",
+         "canonical": "Dashboard Trim"
+        },
+        {
+         "n": "7",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة",
+         "canonical": "Steering Wheel Trim"
+        },
+        {
+         "n": "8-9",
+         "en": "Door Trim",
+         "ar": "الأبواب",
+         "canonical": "Door Trim"
+        }
+       ]
       }
      ],
-     "ownPageOnly": true
+     "ownPageOnly": true,
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
+      },
+      {
+       "n": "3-4",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "5-6",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه",
+       "canonical": "Dashboard Trim"
+      },
+      {
+       "n": "7",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة",
+       "canonical": "Steering Wheel Trim"
+      },
+      {
+       "n": "8-9",
+       "en": "Door Trim",
+       "ar": "الأبواب",
+       "canonical": "Door Trim"
+      }
+     ]
     },
     {
      "id": "honda-e-np1-2022-2024",
@@ -35528,7 +35660,71 @@
        "yt": 2024,
        "draw": [],
        "conf": [],
-       "handle": "honda-e-np1-interior-protection-kit-2023-2024"
+       "handle": "honda-e-np1-interior-protection-kit-2023-2024",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "4",
+         "en": "Streeing Wheel Trim",
+         "ar": "الطارة",
+         "canonical": "Steering Wheel Trim"
+        },
+        {
+         "n": "5-8",
+         "en": "Door Trim",
+         "ar": "الأبواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "4",
+       "en": "Streeing Wheel Trim",
+       "ar": "الطارة",
+       "canonical": "Steering Wheel Trim"
+      },
+      {
+       "n": "5-8",
+       "en": "Door Trim",
+       "ar": "الأبواب",
+       "canonical": "Door Trim"
       }
      ]
     },
@@ -35554,7 +35750,71 @@
        "yt": 2024,
        "draw": [],
        "conf": [],
-       "handle": "honda-e-ns1-interior-protection-kit-2023-2024"
+       "handle": "honda-e-ns1-interior-protection-kit-2023-2024",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "4",
+         "en": "Streeing Wheel Trim",
+         "ar": "الطارة",
+         "canonical": "Steering Wheel Trim"
+        },
+        {
+         "n": "5-8",
+         "en": "Door Trim",
+         "ar": "الأبواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "4",
+       "en": "Streeing Wheel Trim",
+       "ar": "الطارة",
+       "canonical": "Steering Wheel Trim"
+      },
+      {
+       "n": "5-8",
+       "en": "Door Trim",
+       "ar": "الأبواب",
+       "canonical": "Door Trim"
       }
      ]
     }
@@ -35596,7 +35856,59 @@
        "yt": 2026,
        "draw": [],
        "conf": [],
-       "handle": "renault-austral-2026-2024-interior-protection-kit-pre-cut-film"
+       "handle": "renault-austral-2026-2024-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        },
+        {
+         "n": "3",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة",
+         "canonical": "Steering Wheel Trim"
+        },
+        {
+         "n": "4",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون",
+         "canonical": "LED Reading"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
+      },
+      {
+       "n": "3",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة",
+       "canonical": "Steering Wheel Trim"
+      },
+      {
+       "n": "4",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون",
+       "canonical": "LED Reading"
       }
      ]
     },
@@ -35622,7 +35934,107 @@
        "yt": 2027,
        "draw": [],
        "conf": [],
-       "handle": "renault-koleos-2026-2027-interior-protection-kit"
+       "handle": "renault-koleos-2026-2027-interior-protection-kit",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "4-6",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه",
+         "canonical": "Dashboard Trim"
+        },
+        {
+         "n": "7",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة",
+         "canonical": "Steering Wheel Trim"
+        },
+        {
+         "n": "8",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون",
+         "canonical": "LED Reading"
+        },
+        {
+         "n": "9",
+         "en": "Rear AC Control",
+         "ar": "المكيف الخلفي",
+         "canonical": "Rear AC"
+        },
+        {
+         "n": "10-17",
+         "en": "Door Trim",
+         "ar": "الأبواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "4-6",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه",
+       "canonical": "Dashboard Trim"
+      },
+      {
+       "n": "7",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة",
+       "canonical": "Steering Wheel Trim"
+      },
+      {
+       "n": "8",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون",
+       "canonical": "LED Reading"
+      },
+      {
+       "n": "9",
+       "en": "Rear AC Control",
+       "ar": "المكيف الخلفي",
+       "canonical": "Rear AC"
+      },
+      {
+       "n": "10-17",
+       "en": "Door Trim",
+       "ar": "الأبواب",
+       "canonical": "Door Trim"
       }
      ]
     },
@@ -35648,7 +36060,107 @@
        "yt": 2024,
        "draw": [],
        "conf": [],
-       "handle": "renault-koleos-protection-kit-2020-2024"
+       "handle": "renault-koleos-protection-kit-2020-2024",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Frame of Screen",
+         "ar": "فريم الشاشة",
+         "canonical": "Frame Screen"
+        },
+        {
+         "n": "3",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        },
+        {
+         "n": "4",
+         "en": "AC Control",
+         "ar": "كنترول المكيف",
+         "canonical": "AC Control"
+        },
+        {
+         "n": "5-9",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "10",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه",
+         "canonical": "Dashboard Trim"
+        },
+        {
+         "n": "11",
+         "en": "Steering Wheel",
+         "ar": "عجلة القيادة",
+         "canonical": "Steering Wheel Trim"
+        },
+        {
+         "n": "12-15",
+         "en": "Door Trim",
+         "ar": "الأبواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Frame of Screen",
+       "ar": "فريم الشاشة",
+       "canonical": "Frame Screen"
+      },
+      {
+       "n": "3",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
+      },
+      {
+       "n": "4",
+       "en": "AC Control",
+       "ar": "كنترول المكيف",
+       "canonical": "AC Control"
+      },
+      {
+       "n": "5-9",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "10",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه",
+       "canonical": "Dashboard Trim"
+      },
+      {
+       "n": "11",
+       "en": "Steering Wheel",
+       "ar": "عجلة القيادة",
+       "canonical": "Steering Wheel Trim"
+      },
+      {
+       "n": "12-15",
+       "en": "Door Trim",
+       "ar": "الأبواب",
+       "canonical": "Door Trim"
       }
      ]
     }
@@ -35984,7 +36496,95 @@
        "yt": 2027,
        "draw": [],
        "conf": [],
-       "handle": "volvo-ex30-2025-2027-interior-protection-kit-pre-cut-film"
+       "handle": "volvo-ex30-2025-2027-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "4",
+         "en": "Streeing Wheel Trim",
+         "ar": "الطارة",
+         "canonical": "Steering Wheel Trim"
+        },
+        {
+         "n": "5",
+         "en": "Rear Console",
+         "ar": "الكونسول الخلفي",
+         "canonical": "Rear Console"
+        },
+        {
+         "n": "6",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون",
+         "canonical": "LED Reading"
+        },
+        {
+         "n": "7-10",
+         "en": "Door Trim",
+         "ar": "الأبواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "4",
+       "en": "Streeing Wheel Trim",
+       "ar": "الطارة",
+       "canonical": "Steering Wheel Trim"
+      },
+      {
+       "n": "5",
+       "en": "Rear Console",
+       "ar": "الكونسول الخلفي",
+       "canonical": "Rear Console"
+      },
+      {
+       "n": "6",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون",
+       "canonical": "LED Reading"
+      },
+      {
+       "n": "7-10",
+       "en": "Door Trim",
+       "ar": "الأبواب",
+       "canonical": "Door Trim"
       }
      ]
     },
@@ -36012,7 +36612,131 @@
        "yt": 2024,
        "draw": [],
        "conf": [],
-       "handle": "volvo-xc90-interior-protection-kit-2020-2024"
+       "handle": "volvo-xc90-interior-protection-kit-2020-2024",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Frame of Display Screen",
+         "ar": "فريم الشاشة الرئيسية",
+         "canonical": "Frame Screen"
+        },
+        {
+         "n": "3",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        },
+        {
+         "n": "4",
+         "en": "AC Control",
+         "ar": "كنترول المكيف",
+         "canonical": "AC Control"
+        },
+        {
+         "n": "5",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "6-8",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه",
+         "canonical": "Dashboard Trim"
+        },
+        {
+         "n": "9-10",
+         "en": "Rear Screen",
+         "ar": "الشاشة الخلفية",
+         "canonical": "Rear Screen"
+        },
+        {
+         "n": "11",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة",
+         "canonical": "Steering Wheel Trim"
+        },
+        {
+         "n": "12",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون",
+         "canonical": "LED Reading"
+        },
+        {
+         "n": "13-16",
+         "en": "Door Trim",
+         "ar": "الأبواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Frame of Display Screen",
+       "ar": "فريم الشاشة الرئيسية",
+       "canonical": "Frame Screen"
+      },
+      {
+       "n": "3",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
+      },
+      {
+       "n": "4",
+       "en": "AC Control",
+       "ar": "كنترول المكيف",
+       "canonical": "AC Control"
+      },
+      {
+       "n": "5",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "6-8",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه",
+       "canonical": "Dashboard Trim"
+      },
+      {
+       "n": "9-10",
+       "en": "Rear Screen",
+       "ar": "الشاشة الخلفية",
+       "canonical": "Rear Screen"
+      },
+      {
+       "n": "11",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة",
+       "canonical": "Steering Wheel Trim"
+      },
+      {
+       "n": "12",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون",
+       "canonical": "LED Reading"
+      },
+      {
+       "n": "13-16",
+       "en": "Door Trim",
+       "ar": "الأبواب",
+       "canonical": "Door Trim"
       }
      ]
     },
@@ -36042,10 +36766,98 @@
        "yt": 2024,
        "draw": [],
        "conf": [],
-       "handle": "volvo-xc60-interior-protection-kit-2019-2024"
+       "handle": "volvo-xc60-interior-protection-kit-2019-2024",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Frame of Display Screen",
+         "ar": "فريم الشاشة الرئيسية",
+         "canonical": "Frame Screen"
+        },
+        {
+         "n": "3",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        },
+        {
+         "n": "4",
+         "en": "AC Control",
+         "ar": "كنترول المكيف",
+         "canonical": "AC Control"
+        },
+        {
+         "n": "5",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "6",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة",
+         "canonical": "Steering Wheel Trim"
+        },
+        {
+         "n": "7",
+         "en": "LED Reading Light",
+         "ar": "اضاءة الصالون",
+         "canonical": "LED Reading"
+        }
+       ]
       }
      ],
-     "interior": "assets/img/interiors/volvo-xc60-2023-2024.jpg"
+     "interior": "assets/img/interiors/volvo-xc60-2023-2024.jpg",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Frame of Display Screen",
+       "ar": "فريم الشاشة الرئيسية",
+       "canonical": "Frame Screen"
+      },
+      {
+       "n": "3",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
+      },
+      {
+       "n": "4",
+       "en": "AC Control",
+       "ar": "كنترول المكيف",
+       "canonical": "AC Control"
+      },
+      {
+       "n": "5",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "6",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة",
+       "canonical": "Steering Wheel Trim"
+      },
+      {
+       "n": "7",
+       "en": "LED Reading Light",
+       "ar": "اضاءة الصالون",
+       "canonical": "LED Reading"
+      }
+     ]
     },
     {
      "id": "volvo-xc40-2019-2024",
@@ -36074,7 +36886,95 @@
        "yt": 2024,
        "draw": [],
        "conf": [],
-       "handle": "volvo-xc40-interior-protection-kit-2019-2024"
+       "handle": "volvo-xc40-interior-protection-kit-2019-2024",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Frame of Display Screen",
+         "ar": "فريم الشاشة الرئيسية",
+         "canonical": "Frame Screen"
+        },
+        {
+         "n": "3",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        },
+        {
+         "n": "4",
+         "en": "AC Control",
+         "ar": "كنترول المكيف",
+         "canonical": "AC Control"
+        },
+        {
+         "n": "5",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "6-9",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه",
+         "canonical": "Dashboard Trim"
+        },
+        {
+         "n": "10-13",
+         "en": "Door Trim",
+         "ar": "الأبواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Frame of Display Screen",
+       "ar": "فريم الشاشة الرئيسية",
+       "canonical": "Frame Screen"
+      },
+      {
+       "n": "3",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
+      },
+      {
+       "n": "4",
+       "en": "AC Control",
+       "ar": "كنترول المكيف",
+       "canonical": "AC Control"
+      },
+      {
+       "n": "5",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "6-9",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه",
+       "canonical": "Dashboard Trim"
+      },
+      {
+       "n": "10-13",
+       "en": "Door Trim",
+       "ar": "الأبواب",
+       "canonical": "Door Trim"
       }
      ]
     },
@@ -36100,7 +37000,107 @@
        "yt": 2024,
        "draw": [],
        "conf": [],
-       "handle": "volvo-v90-interior-protection-kit-2020-2024"
+       "handle": "volvo-v90-interior-protection-kit-2020-2024",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Frame of Display Screen",
+         "ar": "فريم الشاشة الرئيسية",
+         "canonical": "Frame Screen"
+        },
+        {
+         "n": "3",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        },
+        {
+         "n": "4",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "5",
+         "en": "AC Control",
+         "ar": "كنترول المكيف",
+         "canonical": "AC Control"
+        },
+        {
+         "n": "6-7",
+         "en": "Left Air Ventilation Trim",
+         "ar": "فتحة التهوية الشمال",
+         "canonical": "Left Air Ventilation Trim"
+        },
+        {
+         "n": "8",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة",
+         "canonical": "Steering Wheel Trim"
+        },
+        {
+         "n": "9",
+         "en": "LED Reading Light",
+         "ar": "اضاءة الصالون",
+         "canonical": "LED Reading"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Frame of Display Screen",
+       "ar": "فريم الشاشة الرئيسية",
+       "canonical": "Frame Screen"
+      },
+      {
+       "n": "3",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
+      },
+      {
+       "n": "4",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "5",
+       "en": "AC Control",
+       "ar": "كنترول المكيف",
+       "canonical": "AC Control"
+      },
+      {
+       "n": "6-7",
+       "en": "Left Air Ventilation Trim",
+       "ar": "فتحة التهوية الشمال",
+       "canonical": "Left Air Ventilation Trim"
+      },
+      {
+       "n": "8",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة",
+       "canonical": "Steering Wheel Trim"
+      },
+      {
+       "n": "9",
+       "en": "LED Reading Light",
+       "ar": "اضاءة الصالون",
+       "canonical": "LED Reading"
       }
      ]
     },
@@ -36126,7 +37126,119 @@
        "yt": 2024,
        "draw": [],
        "conf": [],
-       "handle": "volvo-v60-interior-protection-kit-2019-2024"
+       "handle": "volvo-v60-interior-protection-kit-2019-2024",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Frame of Display Screen",
+         "ar": "فريم الشاشة الرئيسية",
+         "canonical": "Frame Screen"
+        },
+        {
+         "n": "3",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        },
+        {
+         "n": "4",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "5",
+         "en": "AC Control",
+         "ar": "كنترول المكيف",
+         "canonical": "AC Control"
+        },
+        {
+         "n": "6-10",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه",
+         "canonical": "Dashboard Trim"
+        },
+        {
+         "n": "11",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة",
+         "canonical": "Steering Wheel Trim"
+        },
+        {
+         "n": "12",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون",
+         "canonical": "LED Reading"
+        },
+        {
+         "n": "13-16",
+         "en": "Door Trim",
+         "ar": "الأبواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Frame of Display Screen",
+       "ar": "فريم الشاشة الرئيسية",
+       "canonical": "Frame Screen"
+      },
+      {
+       "n": "3",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
+      },
+      {
+       "n": "4",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "5",
+       "en": "AC Control",
+       "ar": "كنترول المكيف",
+       "canonical": "AC Control"
+      },
+      {
+       "n": "6-10",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه",
+       "canonical": "Dashboard Trim"
+      },
+      {
+       "n": "11",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة",
+       "canonical": "Steering Wheel Trim"
+      },
+      {
+       "n": "12",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون",
+       "canonical": "LED Reading"
+      },
+      {
+       "n": "13-16",
+       "en": "Door Trim",
+       "ar": "الأبواب",
+       "canonical": "Door Trim"
       }
      ]
     },
@@ -36152,7 +37264,107 @@
        "yt": 2024,
        "draw": [],
        "conf": [],
-       "handle": "volvo-s90-interior-protection-kit-2020-2024"
+       "handle": "volvo-s90-interior-protection-kit-2020-2024",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Frame of Display Screen",
+         "ar": "فريم الشاشة الرئيسية",
+         "canonical": "Frame Screen"
+        },
+        {
+         "n": "3",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        },
+        {
+         "n": "4",
+         "en": "AC Control",
+         "ar": "كنترول المكيف",
+         "canonical": "AC Control"
+        },
+        {
+         "n": "5",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "6",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة",
+         "canonical": "Steering Wheel Trim"
+        },
+        {
+         "n": "7",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون",
+         "canonical": "LED Reading"
+        },
+        {
+         "n": "8-11",
+         "en": "Door Trim",
+         "ar": "الأبواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Frame of Display Screen",
+       "ar": "فريم الشاشة الرئيسية",
+       "canonical": "Frame Screen"
+      },
+      {
+       "n": "3",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
+      },
+      {
+       "n": "4",
+       "en": "AC Control",
+       "ar": "كنترول المكيف",
+       "canonical": "AC Control"
+      },
+      {
+       "n": "5",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "6",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة",
+       "canonical": "Steering Wheel Trim"
+      },
+      {
+       "n": "7",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون",
+       "canonical": "LED Reading"
+      },
+      {
+       "n": "8-11",
+       "en": "Door Trim",
+       "ar": "الأبواب",
+       "canonical": "Door Trim"
       }
      ]
     }
@@ -36874,7 +38086,107 @@
        "yt": 2027,
        "draw": [],
        "conf": [],
-       "handle": "dongfeng-700-e007-2024-2027-interior-protection-kit-pre-cut-film"
+       "handle": "dongfeng-700-e007-2024-2027-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        },
+        {
+         "n": "3",
+         "en": "AC Control",
+         "ar": "كنترول المكيف",
+         "canonical": "AC Control"
+        },
+        {
+         "n": "4-5",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "6-7",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه",
+         "canonical": "Dashboard Trim"
+        },
+        {
+         "n": "8",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة",
+         "canonical": "Steering Wheel Trim"
+        },
+        {
+         "n": "9",
+         "en": "Rear AC Display",
+         "ar": "المكيف الخلفي",
+         "canonical": "Rear AC Display"
+        },
+        {
+         "n": "10",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون",
+         "canonical": "LED Reading"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
+      },
+      {
+       "n": "3",
+       "en": "AC Control",
+       "ar": "كنترول المكيف",
+       "canonical": "AC Control"
+      },
+      {
+       "n": "4-5",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "6-7",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه",
+       "canonical": "Dashboard Trim"
+      },
+      {
+       "n": "8",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة",
+       "canonical": "Steering Wheel Trim"
+      },
+      {
+       "n": "9",
+       "en": "Rear AC Display",
+       "ar": "المكيف الخلفي",
+       "canonical": "Rear AC Display"
+      },
+      {
+       "n": "10",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون",
+       "canonical": "LED Reading"
       }
      ]
     },
@@ -36900,7 +38212,119 @@
        "yt": 2027,
        "draw": [],
        "conf": [],
-       "handle": "dongfeng-e008-2024-2027-interior-protection-kit-pre-cut-film"
+       "handle": "dongfeng-e008-2024-2027-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "4-5",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه",
+         "canonical": "Dashboard Trim"
+        },
+        {
+         "n": "6",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة",
+         "canonical": "Steering Wheel Trim"
+        },
+        {
+         "n": "7",
+         "en": "Rear Screen",
+         "ar": "الشاشة الخلفية",
+         "canonical": "Rear Screen"
+        },
+        {
+         "n": "8",
+         "en": "Rear AC",
+         "ar": "المكيف الخلفي",
+         "canonical": "Rear AC"
+        },
+        {
+         "n": "9",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون",
+         "canonical": "LED Reading"
+        },
+        {
+         "n": "10-15",
+         "en": "Door Trim",
+         "ar": "الأبواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "4-5",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه",
+       "canonical": "Dashboard Trim"
+      },
+      {
+       "n": "6",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة",
+       "canonical": "Steering Wheel Trim"
+      },
+      {
+       "n": "7",
+       "en": "Rear Screen",
+       "ar": "الشاشة الخلفية",
+       "canonical": "Rear Screen"
+      },
+      {
+       "n": "8",
+       "en": "Rear AC",
+       "ar": "المكيف الخلفي",
+       "canonical": "Rear AC"
+      },
+      {
+       "n": "9",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون",
+       "canonical": "LED Reading"
+      },
+      {
+       "n": "10-15",
+       "en": "Door Trim",
+       "ar": "الأبواب",
+       "canonical": "Door Trim"
       }
      ]
     },
@@ -36929,7 +38353,47 @@
        "yt": 2027,
        "draw": [],
        "conf": [],
-       "handle": "dongfeng-shine-2025-2027-interior-protection-kit"
+       "handle": "dongfeng-shine-2025-2027-interior-protection-kit",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
       }
      ]
     },
@@ -36955,7 +38419,59 @@
        "yt": 2027,
        "draw": [],
        "conf": [],
-       "handle": "dongfeng-nammi-2024-2027-interior-protection-kit"
+       "handle": "dongfeng-nammi-2024-2027-interior-protection-kit",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "4",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة",
+         "canonical": "Steering Wheel Trim"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "4",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة",
+       "canonical": "Steering Wheel Trim"
       }
      ]
     },
@@ -36984,7 +38500,59 @@
        "yt": 2027,
        "draw": [],
        "conf": [],
-       "handle": "dongfeng-box-2025-2027-interior-protection-kit"
+       "handle": "dongfeng-box-2025-2027-interior-protection-kit",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "4",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة",
+         "canonical": "Steering Wheel Trim"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "4",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة",
+       "canonical": "Steering Wheel Trim"
       }
      ]
     },
@@ -37013,10 +38581,74 @@
        "yt": 2027,
        "draw": [],
        "conf": [],
-       "handle": "dongfeng-mage-2025-2027-interior-protection-kit-pre-cut-film"
+       "handle": "dongfeng-mage-2025-2027-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        },
+        {
+         "n": "3-4",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "5",
+         "en": "Streeing Wheel Trim",
+         "ar": "الطارة",
+         "canonical": "Steering Wheel Trim"
+        },
+        {
+         "n": "6",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون",
+         "canonical": "LED Reading"
+        }
+       ]
       }
      ],
-     "ownPageOnly": true
+     "ownPageOnly": true,
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
+      },
+      {
+       "n": "3-4",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "5",
+       "en": "Streeing Wheel Trim",
+       "ar": "الطارة",
+       "canonical": "Steering Wheel Trim"
+      },
+      {
+       "n": "6",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون",
+       "canonical": "LED Reading"
+      }
+     ]
     }
    ]
   },
@@ -37059,10 +38691,86 @@
        "yt": 2027,
        "draw": [],
        "conf": [],
-       "handle": "hyundai-tucson-interior-protection-kit-2025-2027"
+       "handle": "hyundai-tucson-interior-protection-kit-2025-2027",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "AC Control",
+         "ar": "كنترول المكيف",
+         "canonical": "AC Control"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "4",
+         "en": "Streeing Wheel Trim",
+         "ar": "الطارة",
+         "canonical": "Steering Wheel Trim"
+        },
+        {
+         "n": "5",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون",
+         "canonical": "LED Reading"
+        },
+        {
+         "n": "6-13",
+         "en": "Door Trim",
+         "ar": "الأبواب",
+         "canonical": "Door Trim"
+        }
+       ]
       }
      ],
-     "interior": ""
+     "interior": "",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "AC Control",
+       "ar": "كنترول المكيف",
+       "canonical": "AC Control"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "4",
+       "en": "Streeing Wheel Trim",
+       "ar": "الطارة",
+       "canonical": "Steering Wheel Trim"
+      },
+      {
+       "n": "5",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون",
+       "canonical": "LED Reading"
+      },
+      {
+       "n": "6-13",
+       "en": "Door Trim",
+       "ar": "الأبواب",
+       "canonical": "Door Trim"
+      }
+     ]
     },
     {
      "id": "hyundai-tucson-2020-2024",
@@ -37097,10 +38805,62 @@
        "yt": 2024,
        "draw": [],
        "conf": [],
-       "handle": "hyundai-tucson-interior-protection-kit-2020-2024"
+       "handle": "hyundai-tucson-interior-protection-kit-2020-2024",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Main Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        },
+        {
+         "n": "3-4",
+         "en": "Gearbox Trim",
+         "ar": "منطقة الفتيس",
+         "canonical": "Gearbox Trim"
+        },
+        {
+         "n": "5-8",
+         "en": "Door Trim",
+         "ar": "الأبواب",
+         "canonical": "Door Trim"
+        }
+       ]
       }
      ],
-     "interior": ""
+     "interior": "",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Main Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
+      },
+      {
+       "n": "3-4",
+       "en": "Gearbox Trim",
+       "ar": "منطقة الفتيس",
+       "canonical": "Gearbox Trim"
+      },
+      {
+       "n": "5-8",
+       "en": "Door Trim",
+       "ar": "الأبواب",
+       "canonical": "Door Trim"
+      }
+     ]
     },
     {
      "id": "hyundai-staria-2021",
@@ -37126,11 +38886,87 @@
        "yt": 2021,
        "draw": [],
        "conf": [],
-       "handle": "hyundai-solaris-accent-interior-protection-kit-2020-2022"
+       "handle": "hyundai-solaris-accent-interior-protection-kit-2020-2022",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        },
+        {
+         "n": "3",
+         "en": "AC Control",
+         "ar": "كنترول المكيف",
+         "canonical": "AC Control"
+        },
+        {
+         "n": "4",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "5-6",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه",
+         "canonical": "Dashboard Trim"
+        },
+        {
+         "n": "7",
+         "en": "Streeing Wheel Trim",
+         "ar": "الطارة",
+         "canonical": "Steering Wheel Trim"
+        }
+       ]
       }
      ],
      "interior": "assets/img/interiors/hyundai-staria-2021.jpg",
-     "ownPageOnly": true
+     "ownPageOnly": true,
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
+      },
+      {
+       "n": "3",
+       "en": "AC Control",
+       "ar": "كنترول المكيف",
+       "canonical": "AC Control"
+      },
+      {
+       "n": "4",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "5-6",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه",
+       "canonical": "Dashboard Trim"
+      },
+      {
+       "n": "7",
+       "en": "Streeing Wheel Trim",
+       "ar": "الطارة",
+       "canonical": "Steering Wheel Trim"
+      }
+     ]
     },
     {
      "id": "hyundai-santa-fe-2024-2025",
@@ -37157,7 +38993,35 @@
        "yt": 2025,
        "draw": [],
        "conf": [],
-       "handle": "hyundai-santa-fe-interior-protection-kit-2021-2023"
+       "handle": "hyundai-santa-fe-interior-protection-kit-2021-2023",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "AC Control",
+         "ar": "كنترول المكيف",
+         "canonical": "AC Control"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "AC Control",
+       "ar": "كنترول المكيف",
+       "canonical": "AC Control"
       }
      ]
     },
@@ -37183,10 +39047,50 @@
        "yt": 2024,
        "draw": [],
        "conf": [],
-       "handle": "hyundai-palisade-interior-protection-kit-2020-2024"
+       "handle": "hyundai-palisade-interior-protection-kit-2020-2024",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Frame of Screen",
+         "ar": "فريم الشاشة",
+         "canonical": "Frame Screen"
+        },
+        {
+         "n": "3",
+         "en": "Center console",
+         "ar": "الكونسول الوسيط",
+         "canonical": "Center console"
+        }
+       ]
       }
      ],
-     "interior": "assets/img/interiors/hyundai-palisade-2023-2024.jpg"
+     "interior": "assets/img/interiors/hyundai-palisade-2023-2024.jpg",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Frame of Screen",
+       "ar": "فريم الشاشة",
+       "canonical": "Frame Screen"
+      },
+      {
+       "n": "3",
+       "en": "Center console",
+       "ar": "الكونسول الوسيط",
+       "canonical": "Center console"
+      }
+     ]
     },
     {
      "id": "hyundai-elantra-cn7-2020-2026",
@@ -37215,7 +39119,107 @@
        "yt": 2026,
        "draw": [],
        "conf": [],
-       "handle": "hyundai-elantra-cn7-interior-protection-kit-2020-2026"
+       "handle": "hyundai-elantra-cn7-interior-protection-kit-2020-2026",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Frame of Display Screen",
+         "ar": "فريم الشاشة الرئيسية",
+         "canonical": "Frame Screen"
+        },
+        {
+         "n": "3",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        },
+        {
+         "n": "4",
+         "en": "Frame of Dashboard",
+         "ar": "العدادات",
+         "canonical": "Frame of Dashboard"
+        },
+        {
+         "n": "5",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه",
+         "canonical": "Dashboard Trim"
+        },
+        {
+         "n": "6",
+         "en": "AC Control",
+         "ar": "كنترول المكيف",
+         "canonical": "AC Control"
+        },
+        {
+         "n": "7-8",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "9",
+         "en": "Frame Of Console",
+         "ar": "فريم الكونسول",
+         "canonical": "Frame Of Console"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Frame of Display Screen",
+       "ar": "فريم الشاشة الرئيسية",
+       "canonical": "Frame Screen"
+      },
+      {
+       "n": "3",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
+      },
+      {
+       "n": "4",
+       "en": "Frame of Dashboard",
+       "ar": "العدادات",
+       "canonical": "Frame of Dashboard"
+      },
+      {
+       "n": "5",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه",
+       "canonical": "Dashboard Trim"
+      },
+      {
+       "n": "6",
+       "en": "AC Control",
+       "ar": "كنترول المكيف",
+       "canonical": "AC Control"
+      },
+      {
+       "n": "7-8",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "9",
+       "en": "Frame Of Console",
+       "ar": "فريم الكونسول",
+       "canonical": "Frame Of Console"
       }
      ]
     }
@@ -37249,7 +39253,107 @@
        "yt": 2027,
        "draw": [],
        "conf": [],
-       "handle": "im-ls8-2026-2027-interior-protection-kit-pre-cut-film"
+       "handle": "im-ls8-2026-2027-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Passenger Display",
+         "ar": "شاشة الراكب",
+         "canonical": "Passenger Display"
+        },
+        {
+         "n": "3",
+         "en": "AC Control",
+         "ar": "كنترول المكيف",
+         "canonical": "AC Control"
+        },
+        {
+         "n": "4",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة",
+         "canonical": "Steering Wheel Trim"
+        },
+        {
+         "n": "5",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون",
+         "canonical": "LED Reading"
+        },
+        {
+         "n": "6",
+         "en": "Rear AC",
+         "ar": "المكيف الخلفي",
+         "canonical": "Rear AC"
+        },
+        {
+         "n": "7",
+         "en": "Rear Screen",
+         "ar": "الشاشة الخلفية",
+         "canonical": "Rear Screen"
+        },
+        {
+         "n": "8-11",
+         "en": "Door Trim",
+         "ar": "الأبواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Passenger Display",
+       "ar": "شاشة الراكب",
+       "canonical": "Passenger Display"
+      },
+      {
+       "n": "3",
+       "en": "AC Control",
+       "ar": "كنترول المكيف",
+       "canonical": "AC Control"
+      },
+      {
+       "n": "4",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة",
+       "canonical": "Steering Wheel Trim"
+      },
+      {
+       "n": "5",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون",
+       "canonical": "LED Reading"
+      },
+      {
+       "n": "6",
+       "en": "Rear AC",
+       "ar": "المكيف الخلفي",
+       "canonical": "Rear AC"
+      },
+      {
+       "n": "7",
+       "en": "Rear Screen",
+       "ar": "الشاشة الخلفية",
+       "canonical": "Rear Screen"
+      },
+      {
+       "n": "8-11",
+       "en": "Door Trim",
+       "ar": "الأبواب",
+       "canonical": "Door Trim"
       }
      ]
     },
@@ -37275,7 +39379,95 @@
        "yt": 2027,
        "draw": [],
        "conf": [],
-       "handle": "im-ls6-2026-2027-interior-protection-kit-pre-cut-film"
+       "handle": "im-ls6-2026-2027-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Passenger Display",
+         "ar": "شاشة الراكب",
+         "canonical": "Passenger Display"
+        },
+        {
+         "n": "3",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه",
+         "canonical": "Dashboard Trim"
+        },
+        {
+         "n": "4",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة",
+         "canonical": "Steering Wheel Trim"
+        },
+        {
+         "n": "5",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون",
+         "canonical": "LED Reading"
+        },
+        {
+         "n": "6",
+         "en": "Rear AC",
+         "ar": "المكيف الخلفي",
+         "canonical": "Rear AC"
+        },
+        {
+         "n": "7-10",
+         "en": "Door Trim",
+         "ar": "الأبواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Passenger Display",
+       "ar": "شاشة الراكب",
+       "canonical": "Passenger Display"
+      },
+      {
+       "n": "3",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه",
+       "canonical": "Dashboard Trim"
+      },
+      {
+       "n": "4",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة",
+       "canonical": "Steering Wheel Trim"
+      },
+      {
+       "n": "5",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون",
+       "canonical": "LED Reading"
+      },
+      {
+       "n": "6",
+       "en": "Rear AC",
+       "ar": "المكيف الخلفي",
+       "canonical": "Rear AC"
+      },
+      {
+       "n": "7-10",
+       "en": "Door Trim",
+       "ar": "الأبواب",
+       "canonical": "Door Trim"
       }
      ]
     },
@@ -37301,7 +39493,59 @@
        "yt": 2025,
        "draw": [],
        "conf": [],
-       "handle": "im-l6-2024-interior-protection-kit-pre-cut-film"
+       "handle": "im-l6-2024-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Console Screen",
+         "ar": "شاشة الكونسول",
+         "canonical": "Center Console Screen"
+        },
+        {
+         "n": "3",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون",
+         "canonical": "LED Reading"
+        },
+        {
+         "n": "4-5",
+         "en": "Door Trim",
+         "ar": "الأبواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Console Screen",
+       "ar": "شاشة الكونسول",
+       "canonical": "Center Console Screen"
+      },
+      {
+       "n": "3",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون",
+       "canonical": "LED Reading"
+      },
+      {
+       "n": "4-5",
+       "en": "Door Trim",
+       "ar": "الأبواب",
+       "canonical": "Door Trim"
       }
      ]
     },
@@ -37327,7 +39571,47 @@
        "yt": 2025,
        "draw": [],
        "conf": [],
-       "handle": "im-5-2025-interior-protection-kit-pre-cut-film"
+       "handle": "im-5-2025-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Console Screen",
+         "ar": "شاشة الكونسول",
+         "canonical": "Center Console Screen"
+        },
+        {
+         "n": "3",
+         "en": "Rear AC",
+         "ar": "المكيف الخلفي",
+         "canonical": "Rear AC"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Console Screen",
+       "ar": "شاشة الكونسول",
+       "canonical": "Center Console Screen"
+      },
+      {
+       "n": "3",
+       "en": "Rear AC",
+       "ar": "المكيف الخلفي",
+       "canonical": "Rear AC"
       }
      ]
     },
@@ -37353,7 +39637,59 @@
        "yt": 2027,
        "draw": [],
        "conf": [],
-       "handle": "im-ls7-2023-2027-interior-protection-kit-pre-cut-film"
+       "handle": "im-ls7-2023-2027-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2-3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "4-5",
+         "en": "Rear Console",
+         "ar": "الكونسول الخلفي",
+         "canonical": "Rear Console"
+        },
+        {
+         "n": "6-9",
+         "en": "Door Trim",
+         "ar": "الأبواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2-3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "4-5",
+       "en": "Rear Console",
+       "ar": "الكونسول الخلفي",
+       "canonical": "Rear Console"
+      },
+      {
+       "n": "6-9",
+       "en": "Door Trim",
+       "ar": "الأبواب",
+       "canonical": "Door Trim"
       }
      ]
     }
@@ -37447,7 +39783,59 @@
        "yt": 2027,
        "draw": [],
        "conf": [],
-       "handle": "nissan-n7-2025-2027-interior-protection-kit-pre-cut-film"
+       "handle": "nissan-n7-2025-2027-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        },
+        {
+         "n": "3",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون",
+         "canonical": "LED Reading"
+        },
+        {
+         "n": "4-11",
+         "en": "Door Trim",
+         "ar": "الأبواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
+      },
+      {
+       "n": "3",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون",
+       "canonical": "LED Reading"
+      },
+      {
+       "n": "4-11",
+       "en": "Door Trim",
+       "ar": "الأبواب",
+       "canonical": "Door Trim"
       }
      ]
     },
@@ -37473,7 +39861,71 @@
        "yt": 2020,
        "draw": [],
        "conf": [],
-       "handle": "nissan-qashqai-type2-protection-kit-2019-2021"
+       "handle": "nissan-qashqai-type2-protection-kit-2019-2021",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        },
+        {
+         "n": "3",
+         "en": "AC Control",
+         "ar": "كنترول المكيف",
+         "canonical": "AC Control"
+        },
+        {
+         "n": "4",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "5-8",
+         "en": "Door Trim",
+         "ar": "الأبواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
+      },
+      {
+       "n": "3",
+       "en": "AC Control",
+       "ar": "كنترول المكيف",
+       "canonical": "AC Control"
+      },
+      {
+       "n": "4",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "5-8",
+       "en": "Door Trim",
+       "ar": "الأبواب",
+       "canonical": "Door Trim"
       }
      ]
     },
@@ -37499,7 +39951,71 @@
        "yt": 2020,
        "draw": [],
        "conf": [],
-       "handle": "nissan-qashqai-type1-protection-kit-2019-2021"
+       "handle": "nissan-qashqai-type1-protection-kit-2019-2021",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        },
+        {
+         "n": "3",
+         "en": "AC Control",
+         "ar": "كنترول المكيف",
+         "canonical": "AC Control"
+        },
+        {
+         "n": "4",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "5-8",
+         "en": "Door Trim",
+         "ar": "الأبواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
+      },
+      {
+       "n": "3",
+       "en": "AC Control",
+       "ar": "كنترول المكيف",
+       "canonical": "AC Control"
+      },
+      {
+       "n": "4",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "5-8",
+       "en": "Door Trim",
+       "ar": "الأبواب",
+       "canonical": "Door Trim"
       }
      ]
     },
@@ -37532,10 +40048,38 @@
        "yt": 2026,
        "draw": [],
        "conf": [],
-       "handle": "nissan-qashqai-protection-kit-2027-2022"
+       "handle": "nissan-qashqai-protection-kit-2027-2022",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Main Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        }
+       ]
       }
      ],
-     "interior": ""
+     "interior": "",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Main Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
+      }
+     ]
     },
     {
      "id": "nissan-juke-2021-2026",
@@ -37564,7 +40108,35 @@
        "yt": 2026,
        "draw": [],
        "conf": [],
-       "handle": "nissan-juke-interior-protection-2020-2026"
+       "handle": "nissan-juke-interior-protection-2020-2026",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
       }
      ]
     }
@@ -37598,7 +40170,95 @@
        "yt": 2027,
        "draw": [],
        "conf": [],
-       "handle": "soueast-s08-2026-2027-interior-protection-kit"
+       "handle": "soueast-s08-2026-2027-interior-protection-kit",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "4",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة",
+         "canonical": "Steering Wheel Trim"
+        },
+        {
+         "n": "5",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون",
+         "canonical": "LED Reading"
+        },
+        {
+         "n": "6",
+         "en": "Rear AC",
+         "ar": "المكيف الخلفي",
+         "canonical": "Rear AC"
+        },
+        {
+         "n": "7-10",
+         "en": "Door Trim",
+         "ar": "الأبواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "4",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة",
+       "canonical": "Steering Wheel Trim"
+      },
+      {
+       "n": "5",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون",
+       "canonical": "LED Reading"
+      },
+      {
+       "n": "6",
+       "en": "Rear AC",
+       "ar": "المكيف الخلفي",
+       "canonical": "Rear AC"
+      },
+      {
+       "n": "7-10",
+       "en": "Door Trim",
+       "ar": "الأبواب",
+       "canonical": "Door Trim"
       }
      ]
     },
@@ -37626,7 +40286,83 @@
        "yt": 2027,
        "draw": [],
        "conf": [],
-       "handle": "soueast-s05-2027-2024-interior-protection-kit"
+       "handle": "soueast-s05-2027-2024-interior-protection-kit",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "AC Control",
+         "ar": "كنترول المكيف",
+         "canonical": "AC Control"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "4-6",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه",
+         "canonical": "Dashboard Trim"
+        },
+        {
+         "n": "7",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة",
+         "canonical": "Steering Wheel Trim"
+        },
+        {
+         "n": "8-11",
+         "en": "Door Trim",
+         "ar": "الأبواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "AC Control",
+       "ar": "كنترول المكيف",
+       "canonical": "AC Control"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "4-6",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه",
+       "canonical": "Dashboard Trim"
+      },
+      {
+       "n": "7",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة",
+       "canonical": "Steering Wheel Trim"
+      },
+      {
+       "n": "8-11",
+       "en": "Door Trim",
+       "ar": "الأبواب",
+       "canonical": "Door Trim"
       }
      ]
     },
@@ -37658,7 +40394,107 @@
        "yt": 2027,
        "draw": [],
        "conf": [],
-       "handle": "soueast-s06-2027-2024-interior-protection-kit"
+       "handle": "soueast-s06-2027-2024-interior-protection-kit",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        },
+        {
+         "n": "3",
+         "en": "Cup Holder Trim",
+         "ar": "حامل الاكواب",
+         "canonical": "Cup Holder"
+        },
+        {
+         "n": "4",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة",
+         "canonical": "Steering Wheel Trim"
+        },
+        {
+         "n": "5-7",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه",
+         "canonical": "Dashboard Trim"
+        },
+        {
+         "n": "8-11",
+         "en": "Door Trim",
+         "ar": "الأبواب",
+         "canonical": "Door Trim"
+        },
+        {
+         "n": "12",
+         "en": "Rear AC Trim",
+         "ar": "الكنترول الخلفي",
+         "canonical": "Rear AC"
+        },
+        {
+         "n": "13",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
+      },
+      {
+       "n": "3",
+       "en": "Cup Holder Trim",
+       "ar": "حامل الاكواب",
+       "canonical": "Cup Holder"
+      },
+      {
+       "n": "4",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة",
+       "canonical": "Steering Wheel Trim"
+      },
+      {
+       "n": "5-7",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه",
+       "canonical": "Dashboard Trim"
+      },
+      {
+       "n": "8-11",
+       "en": "Door Trim",
+       "ar": "الأبواب",
+       "canonical": "Door Trim"
+      },
+      {
+       "n": "12",
+       "en": "Rear AC Trim",
+       "ar": "الكنترول الخلفي",
+       "canonical": "Rear AC"
+      },
+      {
+       "n": "13",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
       }
      ]
     },
