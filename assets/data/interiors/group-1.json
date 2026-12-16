@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 196,
+ "count": 201,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -1624,6 +1624,41 @@
    "years": "2020-2025",
    "file": "assets/img/interiors/audi-rs6-interior-protection-kit-2020-2025.jpg",
    "source": "carwow RS6 Avant interior dash, Audi rings verified"
+  },
+  {
+   "model": "mercedes-benz-g-class-2025-2027",
+   "name": "Mercedes-Benz G-Class (W463 facelift)",
+   "years": "2025-2027",
+   "file": "assets/img/interiors/mercedes-benz-g-class-2025-2027.jpg",
+   "source": "cars.com OEM 2025 G-Class interior, Mercedes star verified"
+  },
+  {
+   "model": "mercedes-benz-marco-polo-2024-2025",
+   "name": "Mercedes-Benz Marco Polo (V-Class based)",
+   "years": "2024-2025",
+   "file": "assets/img/interiors/mercedes-benz-marco-polo-2024-2025.jpg",
+   "source": "bauersecure Marco Polo steering wheel/dash, Mercedes star verified"
+  },
+  {
+   "model": "audi-rs3-interior-protection-kit-2022-2024",
+   "name": "Audi RS3 (8Y)",
+   "years": "2022-2024",
+   "file": "assets/img/interiors/audi-rs3-interior-protection-kit-2022-2024.jpg",
+   "source": "topcarrating 2023 RS3 Sportback interior, Audi rings verified"
+  },
+  {
+   "model": "audi-rs5-interior-protection-kit-2021-2024",
+   "name": "Audi RS5 (B9)",
+   "years": "2021-2024",
+   "file": "assets/img/interiors/audi-rs5-interior-protection-kit-2021-2024.jpg",
+   "source": "Top Gear Audi UK RS5 interior, Audi rings and RS badge verified"
+  },
+  {
+   "model": "audi-sq5-interior-protection-kit-2021-2024",
+   "name": "Audi SQ5 (B9)",
+   "years": "2021-2024",
+   "file": "assets/img/interiors/audi-sq5-interior-protection-kit-2021-2024.jpg",
+   "source": "cars.com 2021 SQ5 cockpit shot, Audi rings verified"
   }
  ]
 }
