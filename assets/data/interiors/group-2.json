@@ -1,6 +1,6 @@
 {
  "note": "group-2 interiors: sourced by brand group (Cadillac, Volkswagen, Haval, Changan, Kia, Geely, Land Rover, BAIC, Chevrolet, Porsche, Skoda, Zeekr, Citroen, GAC, Peugeot, Toyota, Bentley, Deepal). One photo may serve several catalogue rows of the same generation; shares_cabin_with records which. Sources are Wikimedia Commons plus, where marked evidence=official-importer, the Egyptian importer gallery; every photo was inspected by eye.",
- "count": 129,
+ "count": 130,
  "entries": [
   {
    "model": "bentley-bentayga-2021-2024",
@@ -1643,6 +1643,22 @@
     2026
    ],
    "note": "Left-hand drive, 2021-on AN160 facelift. Straight-on from between the front seats: full dash width and the whole centre console in frame, both front seats along the bottom. Black dash top and door uppers, tan leather seats and knee pads, gloss black console with the automatic shifter, 8-inch touchscreen flanked by knobs, twin-dial instrument cluster. Screen: Toyota infotainment menu with a source list, no map. Through the glass, window by window: windscreen a bay of water with a long low bridge running left to the shoreline and a distant tower right of centre, plus a green band across the lower windscreen and along the left A-pillar that reads as a reflection or the windscreen's own tint band and cannot be identified; rear-view mirror a reflected interior with a light headrest and seat tops, nothing more identifiable; driver's window water and sky past the A-pillar; passenger window water and sky plus the door mirror housing. No people, no plate, no signage, no watermark. This is the 2021-on facelift cabin and covers 2021-2026; the 2019-2020 pre-facelift dash is a gap on this row."
+  },
+  {
+   "model": "cadillac-escalade-2021-2023",
+   "file": "assets/img/interiors/cadillac-escalade-2021-2023.jpg",
+   "title": "2021 Cadillac Escalade cabin, left-hand drive, from the second row: full-width curved OLED dash, grey leather wheel with the Cadillac crest, wood-inlaid centre console and both front seats in pale greige leather",
+   "artist": "Cadillac press photograph, published by Paul Tan's Automotive News (paultan.org)",
+   "license": "© Paul Tan's Automotive News (paultan.org) for the published page; image is a Cadillac press photograph, not licensed for redistribution; used at the client's direction",
+   "license_class": "official",
+   "source_page": "https://paultan.org/2020/02/05/2021-cadillac-escalade-6-2l-petrol-v8-3-0l-diesel-super-cruise-adas-38-inch-curved-oled-display/",
+   "source_url": "https://paultan.org/image/2020/02/2021-Cadillac-Escalade-068.jpg",
+   "evidence": "official-press",
+   "years_hit": [
+    2021,
+    2023
+   ],
+   "note": "Left-hand drive, Cadillac crest on the wheel. Frame 068 of the launch set. Camera between the second-row seats, full dash width, both front seats and the whole console in shot. Pale greige leather seats, door cards and console sides, dark grey dash top, open-pore wood inlay across the dash and the console lid. Screens: centre display on the app grid, driver's display showing the trip readout over the car's camera view of the ground ahead, no map open. Through the glass, window by window: windscreen shows a desert hillside, boulders and a corner of a glass-fronted building at the right, nothing legible; left door window shows a white Escalade from the same press fleet parked outside, no plate and no people; left mirror shows that car's flank and desert; right door window shows desert and Joshua trees; right mirror shows the car's own flank and desert. No people anywhere, no signage, no plate, no watermark."
   }
  ]
 }
