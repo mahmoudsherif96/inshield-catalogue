@@ -3221,8 +3221,10 @@
         [].forEach.call(thumbs.querySelectorAll('.km-thumb'), function (x) { x.classList.remove('is-on'); });
         btn.classList.add('is-on');
         if (btn.getAttribute('data-view') === 'photo') {
+          main.classList.add('is-photo');
           main.innerHTML = '<img src="' + esc(photo) + '" alt="' + esc(nameAr + ' ' + m.name) + '">';
         } else {
+          main.classList.remove('is-photo');
           main.innerHTML = artHTML;
           bindArt();
         }
