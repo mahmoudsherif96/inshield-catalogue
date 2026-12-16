@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 190,
+ "count": 193,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -1582,6 +1582,27 @@
    "years": "2018",
    "file": "assets/img/interiors/mercedes-benz-x-2018.jpg",
    "source": "web image search, X-Class dash, Mercedes star verified"
+  },
+  {
+   "model": "mercedes-benz-gle-class-2027",
+   "name": "Mercedes-Benz GLE (V167 facelift)",
+   "years": "2026-2027",
+   "file": "assets/img/interiors/mercedes-benz-gle-class-2027.jpg",
+   "source": "thrustzone 2026 GLE gallery, Mercedes star verified"
+  },
+  {
+   "model": "mercedes-benz-eqe-class-2023-2027",
+   "name": "Mercedes-Benz EQE",
+   "years": "2023-2027",
+   "file": "assets/img/interiors/mercedes-benz-eqe-class-2023-2027.jpg",
+   "source": "Top Gear EQE interior dash, Mercedes star verified"
+  },
+  {
+   "model": "mercedes-benz-eqs-class-2024-2026",
+   "name": "Mercedes-Benz EQS",
+   "years": "2024-2026",
+   "file": "assets/img/interiors/mercedes-benz-eqs-class-2024-2026.jpg",
+   "source": "Motor1 2022 EQS 450 interior dashboard, Mercedes star verified"
   }
  ]
 }
