@@ -1174,9 +1174,9 @@
    "card": 1
   },
   {
-   "handle": "beijing-212-2024-interior-protection-kit",
-   "pageName": "beijing-212-2024-interior-protection-kit",
-   "png": "beijing-212-2024-interior-protection-kit.webp",
+   "handle": "beijing-bj30-2024-interior-protection-kit",
+   "pageName": "beijing-bj30-2024-interior-protection-kit",
+   "png": "beijing-bj30-2024-interior-protection-kit.webp",
    "model": "BAIC Beijing BJ30",
    "file_id": "1zDm3znWlH0oBPlbFjjhCdD5b5jb2e1Ov",
    "md5": "d4ce26ae44c6fc81f3f3b9b59f653637",
@@ -1188,9 +1188,9 @@
    "card": 1
   },
   {
-   "handle": "beijing-212-2024-interior-protection-kit-copy-copy",
-   "pageName": "beijing-212-2024-interior-protection-kit-copy-copy",
-   "png": "beijing-212-2024-interior-protection-kit-copy-copy.webp",
+   "handle": "beijing-bj40-2024-interior-protection-kit",
+   "pageName": "beijing-bj40-2024-interior-protection-kit",
+   "png": "beijing-bj40-2024-interior-protection-kit.webp",
    "model": "BAIC Beijing BJ40",
    "file_id": "1mbpys58jY0LPHG9GPZczB_qY2CaUqyKI",
    "md5": "50b3b998803c91906b3d14fb7042d758",
@@ -2814,7 +2814,9 @@
     0.0314,
     0.7285
    ],
-   "card": 1
+   "card": 1,
+   "missingFile": true,
+   "droppedNote": "drawing audit: sheet is the XT4 sheet, page titled XT6"
   },
   {
    "handle": "cadillac-xt4-interior-protection-kit-2019-2023",

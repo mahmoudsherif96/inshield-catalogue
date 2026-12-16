@@ -1344,7 +1344,7 @@
          "canonical": "LED Reading"
         },
         {
-         "n": "12-15",
+         "n": "12-13",
          "en": "Door Trim",
          "ar": "الأبواب",
          "canonical": "Door Trim"
@@ -1403,7 +1403,7 @@
        "canonical": "LED Reading"
       },
       {
-       "n": "12-15",
+       "n": "12-13",
        "en": "Door Trim",
        "ar": "الأبواب",
        "canonical": "Door Trim"
@@ -3411,7 +3411,7 @@
         },
         {
          "n": "2",
-         "en": "AC-Control",
+         "en": "AC Control",
          "ar": "كنترول المكيف",
          "canonical": "AC Control"
         },
@@ -3464,7 +3464,7 @@
       },
       {
        "n": "2",
-       "en": "AC-Control",
+       "en": "AC Control",
        "ar": "كنترول المكيف",
        "canonical": "AC Control"
       },
@@ -3975,7 +3975,7 @@
         },
         {
          "n": "2",
-         "en": "AC-Control",
+         "en": "AC Control",
          "ar": "كنترول المكيف",
          "canonical": "AC Control"
         },
@@ -4010,7 +4010,7 @@
       },
       {
        "n": "2",
-       "en": "AC-Control",
+       "en": "AC Control",
        "ar": "كنترول المكيف",
        "canonical": "AC Control"
       },
@@ -19923,7 +19923,7 @@
      ],
      "trims": [],
      "handle": "cadillac-xt4-2019-2023-interior-protection-kit-pre-cut-film",
-     "status": "has_diagram",
+     "status": "no_diagram",
      "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/CadillacXT42020-2023WMAP02.jpg",
      "gap": "",
      "kitRows": [
@@ -20011,7 +20011,8 @@
        "ar": "الأبواب"
       }
      ],
-     "interior": "assets/img/interiors/cadillac-xt6-2020-2025.jpg"
+     "interior": "assets/img/interiors/cadillac-xt6-2020-2025.jpg",
+     "pageDroppedNote": "Drawing audit: this page carried a Cadillac XT4 sheet under an XT6 title. The real XT4 has its own page. Page set to ask until an XT6 2020-2025 sheet exists."
     },
     {
      "id": "cadillac-vistiq-2026-2027",
@@ -29168,7 +29169,7 @@
       ]
      ],
      "trims": [],
-     "handle": "beijing-212-2024-interior-protection-kit",
+     "handle": "beijing-bj30-2024-interior-protection-kit",
      "status": "has_diagram",
      "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/BeijingBJ302024interiorprotectionprecutfilmWMap.png?v=1783338752",
      "gap": "",
@@ -29179,7 +29180,7 @@
        "yt": 2024,
        "draw": [],
        "conf": [],
-       "handle": "beijing-212-2024-interior-protection-kit",
+       "handle": "beijing-bj30-2024-interior-protection-kit",
        "pieces": [
         {
          "n": "1",
@@ -29270,7 +29271,7 @@
       ]
      ],
      "trims": [],
-     "handle": "beijing-212-2024-interior-protection-kit-copy-copy",
+     "handle": "beijing-bj40-2024-interior-protection-kit",
      "status": "has_diagram",
      "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/BeijingBJ402024interiorprotectionprecutfilmWMap02.png?v=1783339417",
      "gap": "",
@@ -29281,7 +29282,7 @@
        "yt": 2024,
        "draw": [],
        "conf": [],
-       "handle": "beijing-212-2024-interior-protection-kit-copy-copy",
+       "handle": "beijing-bj40-2024-interior-protection-kit",
        "pieces": [
         {
          "n": "1",
@@ -54898,7 +54899,7 @@
         },
         {
          "n": "2-3",
-         "en": "AC-Control",
+         "en": "AC Control",
          "ar": "كنترول المكيف",
          "canonical": "AC Control"
         },
@@ -54939,7 +54940,7 @@
       },
       {
        "n": "2-3",
-       "en": "AC-Control",
+       "en": "AC Control",
        "ar": "كنترول المكيف",
        "canonical": "AC Control"
       },
