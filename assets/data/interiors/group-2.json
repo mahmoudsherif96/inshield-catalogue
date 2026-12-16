@@ -1,6 +1,6 @@
 {
  "note": "group-2 interiors: sourced by brand group (Cadillac, Volkswagen, Haval, Changan, Kia, Geely, Land Rover, BAIC, Chevrolet, Porsche, Skoda, Zeekr, Citroen, GAC, Peugeot, Toyota, Bentley, Deepal). One photo may serve several catalogue rows of the same generation; shares_cabin_with records which. Sources are Wikimedia Commons plus, where marked evidence=official-importer, the Egyptian importer gallery; every photo was inspected by eye.",
- "count": 87,
+ "count": 86,
  "entries": [
   {
    "model": "baic-bj30-2024",
@@ -673,18 +673,6 @@
    "note": "Cadillac Arabia (UAE, official) 2025 Escalade cabin, rear-seat view"
   },
   {
-   "model": "cadillac-escalade-esv-2025",
-   "file": "assets/img/interiors/cadillac-escalade-esv-2025.jpg",
-   "title": "2025-vehicle-escalade-feature-story-vip-room-spacious-interior.jpg",
-   "artist": "Cadillac Middle East (General Motors)",
-   "license": "manufacturer marketing image, used with the client's decision to put every photo on our own background",
-   "license_class": "official",
-   "source_page": "https://www.cadillacarabia.com/ae-en/crossovers-suvs/2025-escalade",
-   "evidence": "official-importer",
-   "years_hit": [],
-   "note": "Same 2025 Escalade cabin as the Escalade row; the ESV differs in wheelbase, not interior"
-  },
-  {
    "model": "geely-coolray-2023-2026",
    "file": "assets/img/interiors/geely-coolray-2023-2026.jpg",
    "title": "Interior_Section_1.webp",
@@ -1009,18 +997,6 @@
    "note": "Sibra dealer gallery cabin shot"
   },
   {
-   "model": "changan-eado-2024-2027",
-   "file": "assets/img/interiors/changan-eado-2024-2027.jpg",
-   "title": "changan-eado-plus-steering-wheel-154670.jpg",
-   "artist": "Sibra (Saudi dealer)",
-   "license": "dealer marketing image, used with the client's decision to put every photo on our own background",
-   "license_class": "official",
-   "source_page": "https://www.sibra.com/sa/en/new-cars/changan/eado-plus/images",
-   "evidence": "official-importer",
-   "years_hit": [],
-   "note": "Sibra Changan Eado Plus cabin"
-  },
-  {
    "model": "peugeot-3008-interior-protection-kit-2024",
    "file": "assets/img/interiors/peugeot-3008-interior-protection-kit-2024.jpg",
    "title": "peugeot-3008-dashboard-view-686813.jpg",
@@ -1091,6 +1067,18 @@
    "evidence": "official-importer",
    "years_hit": [],
    "note": "Sibra dealer gallery cabin shot, model named on the page"
+  },
+  {
+   "model": "changan-eado-plus-2024-2027",
+   "file": "assets/img/interiors/changan-eado-plus-2024-2027.jpg",
+   "title": "changan-eado-plus-steering-wheel-154670.jpg",
+   "artist": "Sibra (Saudi dealer)",
+   "license": "dealer marketing image, used with the client's decision to put every photo on our own background",
+   "license_class": "official",
+   "source_page": "https://www.sibra.com/sa/en/new-cars/changan/eado-plus/images",
+   "evidence": "official-importer",
+   "years_hit": [],
+   "note": "Sibra Changan Eado Plus cabin, moved to the Eado Plus row"
   }
  ]
 }
