@@ -2911,7 +2911,7 @@
       : (window.INSHIELD_DIAGRAM || { render: function () { return ''; } })
         .render(m || {}, { lang: 'ar', active: slots, badges: true, big: true, mark: true });
 
-    if (page && page.png) art = pageFullImg(page);
+    if (page && page.png) art = pageFullImg(page, '', true);
     var stagePins = false;
     if (!(page && page.png)) {
       var PIN = function (n, x, y) {
