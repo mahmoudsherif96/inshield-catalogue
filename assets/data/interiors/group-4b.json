@@ -100,7 +100,11 @@
     {
       "model": "cadillac-escalade-2021-2024",
       "why": "wrong car: an Escalade IQ cabin, not this row"
+    },
+    {
+      "model": "im-5-2025",
+      "why": "the provenance names an IM L6 2026, and the row is IM 5 single year 2025: different model and different year, so the photograph was refused rather than caveated"
     }
   ],
-  "count": 13
+  "count": 14
 }

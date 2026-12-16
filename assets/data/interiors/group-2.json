@@ -1,6 +1,6 @@
 {
  "note": "group-2 interiors: sourced by brand group (Cadillac, Volkswagen, Haval, Changan, Kia, Geely, Land Rover, BAIC, Chevrolet, Porsche, Skoda, Zeekr, Citroen, GAC, Peugeot, Toyota, Bentley, Deepal). One photo may serve several catalogue rows of the same generation; shares_cabin_with records which. Sources are Wikimedia Commons plus, where marked evidence=official-importer, the Egyptian importer gallery; every photo was inspected by eye.",
- "count": 131,
+ "count": 130,
  "entries": [
   {
    "model": "bentley-bentayga-2021-2024",
@@ -1582,18 +1582,6 @@
    "source_page": "https://www.autohome.com.cn/cars/imgs-5576-68030-10-x/0.html",
    "source_url": "https://car3.autoimg.cn/cardfs/product/g31/M02/1F/09/1400x0_1_q95_autohomecar__ChxoHWY_VC2AHlE1AClSgyi7vgc377.jpg",
    "evidence": "editorial; Lynk and Co badge on the wheel, 07 cabin with the portrait screen, LHD; centred full-dash view, pale leather; plain bright glass",
-   "years_hit": []
-  },
-  {
-   "model": "im-5-2025",
-   "file": "assets/img/interiors/im-5-2025.jpg",
-   "title": "",
-   "artist": "Autohome (汽车之家)",
-   "license": "© Autohome (汽车之家); editorial gallery image, no redistribution licence; used at the client's direction",
-   "license_class": "editorial",
-   "source_page": "https://www.autohome.com.cn/cars/imgs-7514-77244-10-x/0.html",
-   "source_url": "https://car2.autoimg.cn/cardfs/product/g33/M07/AB/FB/1400x0_1_q95_autohomecar__Chxo52qXswOAWnr8ADTp8J4S8Q337.jpg",
-   "evidence": "editorial; IM badge on the wheel, IM 5 cabin with the full-width screen, LHD; centred full-dash view, pale leather; plain bright glass",
    "years_hit": []
   },
   {
