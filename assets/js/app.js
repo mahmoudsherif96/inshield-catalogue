@@ -2708,8 +2708,23 @@
   function pageFullImg(pg, extra) {
     if (!pg || !pg.png) return '';
     var dead = "this.style.display='none';var p=this.parentNode;if(p)p.classList.add('is-nofig')";
+    /* الكارت بيوري الرسم بس: حدود الرسم محسوبة لكل صفحة (ab = من فوق،
+       ارتفاع)، فشريط الليجند المطبوع بيتقص والرسم بيكبر في نفس المربع.
+       من غير أي إعادة تصدير: نفس الملف، والصورة بتتزحزح جوه الكادر. */
+    var ab = pg.entry && pg.entry.ab;
+    var st = '';
+    if (ab && ab.length === 2 && ab[1] > 0.3) {
+      var y0 = ab[0], h = ab[1];
+      /* object-position بالنسبة المئوية: 0% = أعلى الصورة، 100% = أسفلها.
+         عشان نبدأ من y0 ونعرض ارتفاع h، النسبة = y0 / (1 - h). */
+      /* الكادر نسبة ثابتة (1.45 = بيعرض 69% من ارتفاع الصورة)، فبنزحزح
+         الصورة جوه الكادر لأول الرسم: النسبة = y0 / (1 - 0.69). */
+      var band = 1 / 1.45;
+      var posY = Math.max(0, Math.min(100, (y0 / (1 - band)) * 100));
+      st = ' style="object-position:center ' + posY.toFixed(1) + '%"';
+    }
     return '<img class="km-page is-full' + (extra ? ' ' + extra : '') + '" src="' + esc(pg.png) +
-      '" alt="" loading="lazy" decoding="async" onerror="' + dead + '">';
+      '" alt="" loading="lazy" decoding="async"' + st + ' onerror="' + dead + '">';
   }
 
   function pageMediaHTML(pg, extra) {

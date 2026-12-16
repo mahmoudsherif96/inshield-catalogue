@@ -9,7 +9,11 @@
    "model": "Acura ADX",
    "file_id": "1vQoPQZD1Nov9cxRlVxYfBOPgwPZtpPQ1",
    "md5": "305a21d25757cb6c0b1dc287687a60d9",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.8352
+   ]
   },
   {
    "handle": "acura-integra-2023-2027-interior-protection-kit",
@@ -21,6 +25,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1bWoW4pnZAeYRSTBPcul9Gv6hkUrVN1e6"
+   ],
+   "ab": [
+    0.0317,
+    0.7851
    ]
   },
   {
@@ -30,7 +38,11 @@
    "model": "Acura MDX",
    "file_id": "1DZ4B7XBl-hEsvBSNtBe7BS3jaIecVTBX",
    "md5": "0e6e9b16b733a10fe1aee948af10d94d",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.6847
+   ]
   },
   {
    "handle": "acura-nsx-interior-protection-kit-2022-2023",
@@ -39,7 +51,11 @@
    "model": "Acura NSX",
    "file_id": "1_ba7wbq1R_He9T5DMNPxQS41uyQDxm-U",
    "md5": "2b7f511141c4f39671efb695194704e5",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.8352
+   ]
   },
   {
    "handle": "acura-rdx-interior-protection-kit-2019-2024",
@@ -48,7 +64,11 @@
    "model": "Acura RDX",
    "file_id": "15i3UjQqis8iBTyVOooAfJSWhRX6A0wqc",
    "md5": "a728fd696ef19df5121ee1e2a7a6e71b",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.7349
+   ]
   },
   {
    "handle": "acura-tlx-interior-protection-kit-2021-2024",
@@ -57,7 +77,11 @@
    "model": "Acura TLX",
    "file_id": "1_RUUH1srRMz5duFp4zeaoXMHzZapLLsT",
    "md5": "9962497f1ada96439b72a28f4edf910c",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.4311
+   ]
   },
   {
    "handle": "aion-i60-2027-2026-interior-protection-kit",
@@ -66,7 +90,11 @@
    "model": "AION i60",
    "file_id": "1Ox-JYTOsx1-SI-rUSvCnSfZuUDQbbPft",
    "md5": "e24b86b6b195f996b62208b9f7ce7441",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6103
+   ]
   },
   {
    "handle": "equation-leopard-8-2024-interior-protection-kit-pre-cut-film-1",
@@ -75,7 +103,11 @@
    "model": "AION S Max",
    "file_id": "1e4JAMQCx4o7CxSNfIsL18RmcQLwU9WB8",
    "md5": "7380978c974f85856983ffbcf18f5065",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "aion-ut-2025-interior-protection-kit-pre-cut-film",
@@ -84,7 +116,11 @@
    "model": "AION UT",
    "file_id": "1yOKmYYTmAqGyNBYFtME8FuIGkpGfdZ-9",
    "md5": "b37df58b544fdc90fd38921bce2ac071",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "aion-v-2024-interior-protection-kit-pre-cut-film",
@@ -93,7 +129,11 @@
    "model": "AION V",
    "file_id": "1b8Mac7FnnvIMQmZ3S_RvHoSe4tJQvAg0",
    "md5": "1a9a3d812c2fb454572eb62eb2dee952",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "aito-m5-2022-interior-protection-kit-pre-cut-film",
@@ -102,7 +142,11 @@
    "model": "AITO M5",
    "file_id": "1Mf4nZv2gA0VupRct8j1GMGnafUDNhzS7",
    "md5": "313c9850c1d19bf82f3322537ec0c065",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.7349
+   ]
   },
   {
    "handle": "aito-m7-2024-interior-protection-kit-pre-cut-film",
@@ -111,7 +155,11 @@
    "model": "AITO M7",
    "file_id": "1IG9jE5zj41YUjgId3bsOKjzW0y7YQcX0",
    "md5": "869ca75b2253bf8027a14cfca7a475aa",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.6847
+   ]
   },
   {
    "handle": "aito-m8-2025-interior-protection-kit-pre-cut-film",
@@ -120,7 +168,11 @@
    "model": "AITO M8",
    "file_id": "1ItJcH_Mdn-uuPYEK8Ky1BVAMHz8j8TBE",
    "md5": "347ce19bbbc88f8ba059dabeb272f232",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.6847
+   ]
   },
   {
    "handle": "aito-m9-2024-interior-protection-kit-pre-cut-film",
@@ -129,7 +181,11 @@
    "model": "AITO M9",
    "file_id": "1VLLDqgzvvvXVu3l37YB2JesOKNbSZWqb",
    "md5": "4a35b898cc4191025de72b4866db28f1",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.5171
+   ]
   },
   {
    "handle": "alfa-romeo-giulia-navigation-screen-protector-2016-2024",
@@ -138,7 +194,11 @@
    "model": "Alfa Romeo Giulia",
    "file_id": "1HrWs42cpayxfj1yOepSF1cuB7QEf17pM",
    "md5": "082f8bd6d5f74e7b9b491fe993d9e075",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.9006
+   ]
   },
   {
    "handle": "alfa-romeo-tonale-interior-protection-kit-2023-2024",
@@ -147,7 +207,11 @@
    "model": "Alfa Romeo Tonale",
    "file_id": "1e-U5YtMgLpvVAxvMNPa_9FPCNpLrmitr",
    "md5": "b6048ad6e4ee8c7f6b4e7d923b671df5",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.9006
+   ]
   },
   {
    "handle": "alpine-abarth-600e-2024-2027-interior-protection-kit",
@@ -156,7 +220,11 @@
    "model": "Alpine Abarth 600e",
    "file_id": "1PoGw6VUuhBFuT_nXSai9leq3TTaps4Uo",
    "md5": "64fa8298025af87daa17610e6bc4979f",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.8361
+   ]
   },
   {
    "handle": "alpine-eur-a110-interior-protection-kit-pre-cut-film",
@@ -165,7 +233,11 @@
    "model": "Alpine A110",
    "file_id": "1WSrKn3bLzHUojsMVry8sIyJDf47oJWf4",
    "md5": "80c4f0997c3e7e316765846ca7a3a478",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.415
+   ]
   },
   {
    "handle": "arcfox-alfa-s-2021-2027-interior-protection-kit-pre-cut-film",
@@ -174,7 +246,11 @@
    "model": "Arcfox Alfa S",
    "file_id": "1syyDGB3-PJxMkI8bwYV8VkIZQQC8yumj",
    "md5": "a0c7c2047cc13ac7edf0012b28576566",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "arcfox-alfa-s5-2024-2027-interior-protection-kit-pre-cut-film",
@@ -186,6 +262,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1B5LbyJkRKuNyOY_6dLsIb6-Ukj5fvgcj"
+   ],
+   "ab": [
+    0.0308,
+    0.6856
    ]
   },
   {
@@ -198,6 +278,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1N8o_VxSzdediQ3iUEPxdPwNJ7bSniC_u"
+   ],
+   "ab": [
+    0.0308,
+    0.6363
    ]
   },
   {
@@ -207,7 +291,11 @@
    "model": "Arcfox Alfa T1",
    "file_id": "1YCZ_gSBgTY7SGLftNEFrbECsGSIma4wS",
    "md5": "4ca30b3b91fea7ff15535e91453f66a9",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.415
+   ]
   },
   {
    "handle": "arcfox-alfa-t5-2023-2027-interior-protection-kit-pre-cut-film",
@@ -219,6 +307,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1nSOao-OOqhrl5V_3Ske_e7A_bKil_SUt"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -228,7 +320,11 @@
    "model": "Arcfox Kaola",
    "file_id": "1hPQmXrJDVjIi0ej_isnLbcvD0dhEhPCJ",
    "md5": "aeb830cb9862ba60bbd7a9fad49aa7c8",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6363
+   ]
   },
   {
    "handle": "aston-martin-db11-interior-protection-kit-2022-2024",
@@ -240,6 +336,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "11Db4paXiTx6QDpTlt9uZkvqC-xzU2B_g"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -253,6 +353,10 @@
    "droppedDuplicate": [
     "1xB6hO0wbllibPiJDclYN1uE_n46OUVx9",
     "1j2ltOYwL3JOx0Og-9WWMQlBFWiDvUXC5"
+   ],
+   "ab": [
+    0.0308,
+    0.7859
    ]
   },
   {
@@ -266,6 +370,10 @@
    "droppedDuplicate": [
     "1X2rG9VO9wPb809XP3v6aS5iJsKx-JKfs",
     "1bSmxwouwPPGdO_QHXHB1aqGAFq6UymbH"
+   ],
+   "ab": [
+    0.0308,
+    0.4266
    ]
   },
   {
@@ -279,6 +387,10 @@
    "droppedDuplicate": [
     "1RHMsOJS9OggPuKmpb3pQM653J1hM6B97",
     "1esKX7ZKSzYI0K588vfU9w9_v9zAn7t9Z"
+   ],
+   "ab": [
+    0.0308,
+    0.8361
    ]
   },
   {
@@ -292,6 +404,10 @@
    "droppedDuplicate": [
     "1Y1j2OFvOlr1nsRby-JQLDrZKMOwV1RWo",
     "1upSheWZL28EX1oGbcW2tZihjQLK2mtpf"
+   ],
+   "ab": [
+    0.0308,
+    0.415
    ]
   },
   {
@@ -304,6 +420,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1VNNovDyMLppTfLbueyzMsnEk42qMfq1u"
+   ],
+   "ab": [
+    0.0308,
+    0.4741
    ]
   },
   {
@@ -316,6 +436,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1PG8zz4Y_UuJxoJEvv7vhoTfPSdAxNE7Z"
+   ],
+   "ab": [
+    0.0308,
+    0.7859
    ]
   },
   {
@@ -328,6 +452,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1pVTSTmE9NL-JB7RjkFOxQNO35cYjKuZt"
+   ],
+   "ab": [
+    0.0317,
+    0.6847
    ]
   },
   {
@@ -340,6 +468,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1YLZSDS2EQ4VpTjcX5KjSxMt0WmiMzQOV"
+   ],
+   "ab": [
+    0.0317,
+    0.6354
    ]
   },
   {
@@ -352,6 +484,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1m7-zsVo7uB6sukhyv2zTvz327Rd5jSQS"
+   ],
+   "ab": [
+    0.0317,
+    0.6847
    ]
   },
   {
@@ -364,6 +500,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1qqJb3od0ikN6ZYJRcFYhVnFLJHgJGggP"
+   ],
+   "ab": [
+    0.0317,
+    0.6847
    ]
   },
   {
@@ -376,6 +516,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1bA1-B4F2HharbinYkzLEQ05nqAoE3ruD"
+   ],
+   "ab": [
+    0.0317,
+    0.5351
    ]
   },
   {
@@ -388,6 +532,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1ibRfbFhAYN4-iR9cyg1H-Q78tXlxtYcP"
+   ],
+   "ab": [
+    0.0317,
+    0.4141
    ]
   },
   {
@@ -397,7 +545,11 @@
    "model": "Audi Q2",
    "file_id": "10q7ekRjdfecty86hnAlWnk894eZnCn9D",
    "md5": "a92d958ab3faa12cec5e89310c93b779",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.8352
+   ]
   },
   {
    "handle": "audi-q3-2026-2027-interior-protection-kit-pre-cut-film",
@@ -409,6 +561,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1nNl2CNDy6iZqC9aLxZtx9cLXG26xA9Fi"
+   ],
+   "ab": [
+    0.0317,
+    0.5073
    ]
   },
   {
@@ -421,6 +577,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "169M5SSbrntxE73h5b_yfaqZbro6ZAjbP"
+   ],
+   "ab": [
+    0.0317,
+    0.7349
    ]
   },
   {
@@ -433,6 +593,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1aNbwsab0qjnMfmogM1204p7M4CmE-yMx"
+   ],
+   "ab": [
+    0.0317,
+    0.7349
    ]
   },
   {
@@ -445,6 +609,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1JrNA3Qp0qiBAjmLqO6GoyPHiyO7LwcTx"
+   ],
+   "ab": [
+    0.0317,
+    0.5028
    ]
   },
   {
@@ -457,6 +625,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1DvWHrdQsrb_azvx3eY1_RMka86CsH1J6"
+   ],
+   "ab": [
+    0.0317,
+    0.4168
    ]
   },
   {
@@ -469,6 +641,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1FMfX2peaeKwzsMD6oPp5_6WqB4EPUvYG"
+   ],
+   "ab": [
+    0.0317,
+    0.6847
    ]
   },
   {
@@ -481,6 +657,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1fMtOgvA6zbz4Puj4_JQvT3P-UhPX57P_"
+   ],
+   "ab": [
+    0.0317,
+    0.6847
    ]
   },
   {
@@ -493,6 +673,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1xmT9fcBCMiim-O3BGIK9mx6yUpvUQhh9"
+   ],
+   "ab": [
+    0.0317,
+    0.6847
    ]
   },
   {
@@ -505,6 +689,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1t0dwLvQiPBq2lMpveCNrdRy3xhiL3b3v"
+   ],
+   "ab": [
+    0.0317,
+    0.4598
    ]
   },
   {
@@ -517,6 +705,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1L8DZycW6ak0GKr7znPVEjnqu03vPWOeo"
+   ],
+   "ab": [
+    0.0317,
+    0.7851
    ]
   },
   {
@@ -529,6 +721,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "12zMrYfd11JMx31DWVpgofVtp7asrPppQ"
+   ],
+   "ab": [
+    0.0317,
+    0.7851
    ]
   },
   {
@@ -541,6 +737,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1bggH43Y20AhnTb5KYRQ5Ir0WgY_x4NYh"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -553,6 +753,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1fuujmEfIizKdwRLWm5k81nmBdwfS-bKj"
+   ],
+   "ab": [
+    0.0317,
+    0.7349
    ]
   },
   {
@@ -565,6 +769,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1yXlSPAHSjp-lzOcxYfvgubz0GBywHaPd"
+   ],
+   "ab": [
+    0.0317,
+    0.7349
    ]
   },
   {
@@ -577,6 +785,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1cmq_hgJV2pPoeVFrdq5L1_tXSLLa4qmk"
+   ],
+   "ab": [
+    0.0317,
+    0.7349
    ]
   },
   {
@@ -589,6 +801,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "160QbGaghaLiKQSXe0YVqxwHDlbCzkzfw"
+   ],
+   "ab": [
+    0.0317,
+    0.7851
    ]
   },
   {
@@ -601,6 +817,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1H8ENoDOqaDsB5mPout711y_mVKr7_un6"
+   ],
+   "ab": [
+    0.0317,
+    0.8352
    ]
   },
   {
@@ -613,6 +833,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1htMYGXaR8PYc-WTG-yAWDT05HePs_JDt"
+   ],
+   "ab": [
+    0.0317,
+    0.7349
    ]
   },
   {
@@ -625,6 +849,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1fZGVK5937fE-K9TlSs1QpWcPQ3YlPZhc"
+   ],
+   "ab": [
+    0.0317,
+    0.6847
    ]
   },
   {
@@ -637,6 +865,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1w9DlHhl2weN_47O2f7-nMlBv_u-z4L3g"
+   ],
+   "ab": [
+    0.0317,
+    0.7349
    ]
   },
   {
@@ -649,6 +881,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1XPCH2oX-86jw6HkRBZOEk3e_4QyY_ulR"
+   ],
+   "ab": [
+    0.0317,
+    0.5028
    ]
   },
   {
@@ -661,6 +897,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1TTK451WtTqaUlDIyNV8uwYL_kznr5S4b"
+   ],
+   "ab": [
+    0.0317,
+    0.7349
    ]
   },
   {
@@ -673,6 +913,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "19q-Pz2TsNMZLzWMAqtnhdccjnNl135Hd"
+   ],
+   "ab": [
+    0.0317,
+    0.6847
    ]
   },
   {
@@ -685,6 +929,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "15ufpCWimU0z5ViwXo05ituGvdeHvereL"
+   ],
+   "ab": [
+    0.0317,
+    0.4553
    ]
   },
   {
@@ -697,6 +945,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1-W_j_b4c7cl_VT9-pS906mDZdfPL14Vl"
+   ],
+   "ab": [
+    0.0317,
+    0.5225
    ]
   },
   {
@@ -709,6 +961,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "134UxceXwhWhzqti-8YtAsOE6JPshGwUL"
+   ],
+   "ab": [
+    0.0317,
+    0.6847
    ]
   },
   {
@@ -718,7 +974,11 @@
    "model": "AVATR 06",
    "file_id": "1_YpK39bYWyRd4ICoHZiiPsoTEWYGpBLh",
    "md5": "7550b05c0960fda376e584d2ac5384ef",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.7349
+   ]
   },
   {
    "handle": "avatr-07-2025-2027-interior-protection-kit-pre-cut-film",
@@ -727,7 +987,11 @@
    "model": "AVATR 07",
    "file_id": "19Aep13M3mzgDX8Lp3EUAUMgqq8kG1LbG",
    "md5": "473679399a831da5df436479b86ec7b5",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.6847
+   ]
   },
   {
    "handle": "avatr-11-2023-2025-interior-protection-kit-pre-cut-film",
@@ -736,7 +1000,11 @@
    "model": "AVATR 11",
    "file_id": "1wVB5_jXE8QfStBPcDRETHt38xLz2yd0S",
    "md5": "07008bcab10a711646a179be271487ed",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.4696
+   ]
   },
   {
    "handle": "avatr-12-2024-2025-interior-protection-kit-pre-cut-film",
@@ -745,7 +1013,11 @@
    "model": "AVATR 12",
    "file_id": "1yTF2v4jUuR2Qh1LHnWTAtSUzt1ZDPJIt",
    "md5": "a0cd3393a2f632d86097b92ad7e58be8",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.7349
+   ]
   },
   {
    "handle": "baic-bj30-2024-2027-interior-protection-kit-pre-cut-film",
@@ -754,7 +1026,11 @@
    "model": "BAIC BJ30",
    "file_id": "1T7lRsFjPZIRnMH2J_BKKv1Wq50cXO2W1",
    "md5": "7e95eda89a0ee5f1dbd0464c36378f07",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.6847
+   ]
   },
   {
    "handle": "baic-bj40-2024-interior-protection-kit",
@@ -763,7 +1039,11 @@
    "model": "BAIC BJ40",
    "file_id": "1wKVpdF9icHI5Av56Z4_FOXtZzPbnMo07",
    "md5": "54ced83b04922e81f1c4f80755618235",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.6847
+   ]
   },
   {
    "handle": "baic-bj40c-2024-2025-interior-protection-kit-copy",
@@ -772,7 +1052,11 @@
    "model": "BAIC BJ40c",
    "file_id": "1DmC_rClfrS8YDX0UFD6uu58lRq4B-eh8",
    "md5": "39838d443eef754ba1d5d35e6a84f70c",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.7349
+   ]
   },
   {
    "handle": "baic-u5-plus-2023-2027-interior-protection-kit",
@@ -781,7 +1065,11 @@
    "model": "BAIC U5 Plus",
    "file_id": "1fpDkXYh6pjO8ccMrOGn0EbLvCPPcnMJ1",
    "md5": "6e38cc22d5568998b1f89c419e1f1813",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "baic-x55-2023-2027-interior-protection-kit",
@@ -790,7 +1078,11 @@
    "model": "BAIC X55",
    "file_id": "1LV1Nt0j6bTYB8f4K1iVTqleElgTjCgN4",
    "md5": "ed2c06a5267e6a3def1e9462fdc565fe",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.5288
+   ]
   },
   {
    "handle": "baic-x7-2023-2027-interior-protection-kit",
@@ -799,7 +1091,11 @@
    "model": "BAIC X7",
    "file_id": "1Tb4jSIV0jGSzfvD_st2YKTnkDf8SaiQC",
    "md5": "7fb9d3e4d7cc274cd94c7387a0d46a9b",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.4419
+   ]
   },
   {
    "handle": "beijing-212-2024-interior-protection-kit",
@@ -808,7 +1104,11 @@
    "model": "BAIC Beijing BJ30",
    "file_id": "1zDm3znWlH0oBPlbFjjhCdD5b5jb2e1Ov",
    "md5": "d4ce26ae44c6fc81f3f3b9b59f653637",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "beijing-212-2024-interior-protection-kit-copy-copy",
@@ -817,7 +1117,11 @@
    "model": "BAIC Beijing BJ40",
    "file_id": "1mbpys58jY0LPHG9GPZczB_qY2CaUqyKI",
    "md5": "50b3b998803c91906b3d14fb7042d758",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "beijing-212-2024-tpu-interior-protection-kit-egypt",
@@ -829,6 +1133,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1ooSlsSiGNFYtax-o0ZUmJ025bixCojkC"
+   ],
+   "ab": [
+    0.0308,
+    0.6856
    ]
   },
   {
@@ -841,6 +1149,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "13Amc6-k7CqJf0d8eQVmfgQeChmsFxVYa"
+   ],
+   "ab": [
+    0.0308,
+    0.6856
    ]
   },
   {
@@ -853,6 +1165,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1OlytqyvCtWTKveaDM5FSId3Br7ThN0O4"
+   ],
+   "ab": [
+    0.0308,
+    0.6856
    ]
   },
   {
@@ -862,7 +1178,11 @@
    "model": "Bentley Bentayga EWB",
    "file_id": "1ThzdYuhyYJLtW9bLBq7oyivdBwq465fQ",
    "md5": "23e262a722adc9227089001da1fef39a",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6363
+   ]
   },
   {
    "handle": "bentley-bentayga-interior-protection-2021-2024",
@@ -871,7 +1191,11 @@
    "model": "Bentley Bentayga",
    "file_id": "12T9SX-OpNseyku42INs9PBu857H-jWM2",
    "md5": "ddcd0c4ca0c865a00f271b4618621aef",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.5861
+   ]
   },
   {
    "handle": "bentley-continental-gt-interior-protection-kit-2020-2024",
@@ -880,7 +1204,11 @@
    "model": "Bentley Continental GT Type 1",
    "file_id": "10FmpV-FV9JtKKo5kfKnR9VgpzpBInIP5",
    "md5": "5847b0dddb198390fbd972949fbaa9f6",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "bentley-continental-gt-type2-interior-protection-kit-2020-2027",
@@ -889,7 +1217,11 @@
    "model": "Bentley Continental GT Type 2",
    "file_id": "1nIL2iDLJBmYOIEeaY892Rq3ZBRkmI_S6",
    "md5": "d4d7385da6c221940d32fb813d02811e",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "bentley-flying-spur-interior-protection-kit-2020-2024",
@@ -898,7 +1230,11 @@
    "model": "Bentley Flying Spur Type 1",
    "file_id": "1jYbDKmrsUo8mPm1RASytznBHFhApeEGa",
    "md5": "62e454c7b3b2e5f75fff1320a9878973",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "bentley-flying-spur-type2-interior-protection-kit-2020-2024",
@@ -907,7 +1243,11 @@
    "model": "Bentley Flying Spur Type 2",
    "file_id": "1JrBhjOWRsBAXphnkBGcj2wBrzDuqc1yN",
    "md5": "dd8a39d3e2918c1639a5b672ed285785",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "bentley-mulsanne-interior-protection-kit-2020-2022",
@@ -916,7 +1256,11 @@
    "model": "Bentley Mulsanne",
    "file_id": "1-8iMmP-_k1CyrlOrM_e3v23fnDiHaTPd",
    "md5": "6f9a1283860b7b409408a945e9b6190f",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.5359
+   ]
   },
   {
    "handle": "bestune-t77-2025-2023-interior-protection-kit-pre-cut-film",
@@ -925,7 +1269,11 @@
    "model": "Bestune T77",
    "file_id": "1krb8lBdymNTeegqxpKjqZwXj8GbL9q3x",
    "md5": "45715488e7dad4a5353864705d85ab8a",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.7349
+   ]
   },
   {
    "handle": "bestune-t99-2025-2022-interior-protection-kit-pre-cut-film",
@@ -934,7 +1282,11 @@
    "model": "Bestune T99",
    "file_id": "1tfids5zl4QLb5YkMLbyG8BK7KTtxR9DW",
    "md5": "6d3a95e3d37db8cd332ae6593c6c69b1",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.6354
+   ]
   },
   {
    "handle": "bmw-1-series-2020-2024-interior-protection-kit",
@@ -947,6 +1299,10 @@
    "droppedDuplicate": [
     "1KwPeJOvyKPpD41ty1Q-EftKPGeY1KKHc",
     "16uIzJH1o7NRH9QjbSh8Xhkfk8-Ujcjw6"
+   ],
+   "ab": [
+    0.0308,
+    0.7859
    ]
   },
   {
@@ -960,6 +1316,10 @@
    "droppedDuplicate": [
     "1nLCltSZj_5-IxJtEv6ncQRuHXfPATacp",
     "19ackrGffdbYyGnNn-AVKISCQ71ZUKLJb"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -973,6 +1333,10 @@
    "droppedDuplicate": [
     "1EWXPnxc557UfSc1X-ZA9DG7lJd2X6M0u",
     "10_H9xUJLJRITnYGpecnDXNk53GqpNzxv"
+   ],
+   "ab": [
+    0.0308,
+    0.6856
    ]
   },
   {
@@ -986,6 +1350,10 @@
    "droppedDuplicate": [
     "1LLiOq84A9Vj5oYPNcfhv_fI717V4-FwG",
     "1V1hEqrtC6gRzYwJH5Yj_gFAiqFcPTE2f"
+   ],
+   "ab": [
+    0.0308,
+    0.6856
    ]
   },
   {
@@ -999,6 +1367,10 @@
    "droppedDuplicate": [
     "16HyBNNh6pQ36FBfp9HOQb85I60BnzWWj",
     "17EMo9bX4bjAkdv73i5Qxi7I0o2c5qjoX"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -1012,6 +1384,10 @@
    "droppedDuplicate": [
     "1-1d0nG2IYxOgZefmu1t01pPR3UP7bZFA",
     "1T-VYROH_gU0Be3jNIQ9tJU03do7x5Ctg"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -1024,6 +1400,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1I4a0DpKENf2OPq_AyFi2-oK8bY3F-ypa"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -1037,6 +1417,10 @@
    "droppedDuplicate": [
     "1UZJlX04Satd4U9GnUGQWxfMqRhjmMvTq",
     "1EHXHKEjn4cds3L-Lj6qeJCR9pLP6vp-2"
+   ],
+   "ab": [
+    0.0308,
+    0.6363
    ]
   },
   {
@@ -1046,7 +1430,11 @@
    "model": "BMW iX",
    "file_id": "1ZpBYfz2JfPIJIot0NZGozsVgHmYS9ICq",
    "md5": "999b95091af2f18ccdb13627c3492320",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6363
+   ]
   },
   {
    "handle": "bmw-7-series-interior-protection-kit-2023-2024",
@@ -1055,7 +1443,11 @@
    "model": "BMW 7 Series",
    "file_id": "1qnRx3v0q-Xyaf_6l3JhVOmgnwNnBhwUi",
    "md5": "ec595a1b4d2b9c5be71f79a53724f1cd",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.5861
+   ]
   },
   {
    "handle": "bmw-i3-2023-2025-interior-protection-kit",
@@ -1067,6 +1459,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "15_FrfQkK7VzaPyvIZ-Vg7ZUo4xvZ_x7W"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -1079,6 +1475,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1OKM8IpvN5yU_OuEcPPn47RJBxUOJuKRG"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -1091,6 +1491,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1cAvRkCKm2aqyc3aBtqMJKHBx2xM3GYrC"
+   ],
+   "ab": [
+    0.0308,
+    0.7859
    ]
   },
   {
@@ -1100,7 +1504,11 @@
    "model": "BMW i7",
    "file_id": "118fl7k9Rg_YfVWh1Va2iV2k79-FQb4CL",
    "md5": "ebb00d5032077df642e62d4c36e5b38e",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "bmw-ix1-interior-protection-kit-2023-2027",
@@ -1109,7 +1517,11 @@
    "model": "BMW iX1",
    "file_id": "1HJJMyOGrJ2KGS-O-ItXz0NbogHpP_yMB",
    "md5": "f23d4d8580d1631d788e6ae39a83a811",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.4822
+   ]
   },
   {
    "handle": "bmw-ix2-2024-interior-protection-kit",
@@ -1118,7 +1530,11 @@
    "model": "BMW iX2",
    "file_id": "1jev7JriyPv_xbojF-B03tVCgAFmKfGtj",
    "md5": "a712e40011d928503276547effb15561",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.9006
+   ]
   },
   {
    "handle": "bmw-m2-2023-2025-interior-protection-kit",
@@ -1127,7 +1543,11 @@
    "model": "BMW M2",
    "file_id": "1kcadq8kSc1hnJu7TRR_qZW2WLPHKbZVd",
    "md5": "d16b46c53784a7ab9c7901806a478a53",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "bmw-m3-cs-2023-2024-interior-protection-kit",
@@ -1139,6 +1559,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1pjiX_VV6aw6Ux7f15JvRUFYXJcVRQTiN"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -1151,6 +1575,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1LC4G11nmQKH8lynkOUNTXfob2XHGIM2z"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -1163,6 +1591,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1xfG9OaFMY7avwj0wevZv5gokdEhUc1gp"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -1175,6 +1607,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1bWAuV-HXalC5_TBpWd9j6p1iQxMMZhu0"
+   ],
+   "ab": [
+    0.0308,
+    0.7859
    ]
   },
   {
@@ -1187,6 +1623,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1pIpoaSn2lJWtFn_-6pUuEou4ZT1etBTd"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -1199,6 +1639,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1Y64GK8HrOmq6tcyIbN98lg3BYbSGnHKM"
+   ],
+   "ab": [
+    0.0308,
+    0.6363
    ]
   },
   {
@@ -1208,7 +1652,11 @@
    "model": "BMW M8",
    "file_id": "1LhE2BBJ2AOi0jaLdrhtbl2j9B1oJputI",
    "md5": "56ce2da6e9d86adf2964036adbedb512",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.9006
+   ]
   },
   {
    "handle": "bmw-x1-interior-protection-2019-2022",
@@ -1220,6 +1668,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1vh-2cswQUJb91HRF-yrYgjkwPJyAT21i"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -1232,6 +1684,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1_CvaGc9g8KMR50IsCxrxdV1gIZlmvMli"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -1244,6 +1700,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1l1zkLteQHad1v2zh2Tg9Hg0rH3mGaXzz"
+   ],
+   "ab": [
+    0.0308,
+    0.6856
    ]
   },
   {
@@ -1256,6 +1716,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1Ile2goOLtyhLMYKFlRPRLasx8CgmMlrn"
+   ],
+   "ab": [
+    0.0308,
+    0.6856
    ]
   },
   {
@@ -1268,6 +1732,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1Aj8Wy6lSl6abfa8ZkcDQDuns2FayRaAR"
+   ],
+   "ab": [
+    0.0308,
+    0.6856
    ]
   },
   {
@@ -1280,6 +1748,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1gTNUJRQgvwxK1NgVrfOypMTxH9Z9C8QU"
+   ],
+   "ab": [
+    0.0308,
+    0.6856
    ]
   },
   {
@@ -1292,6 +1764,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1uK4tXTLvktTL9lvFMCJEtDU5fkCvY0pH"
+   ],
+   "ab": [
+    0.0308,
+    0.6856
    ]
   },
   {
@@ -1304,6 +1780,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1kDJGiiaqWvg3WWOetL5DvPAKUMqqw1a9"
+   ],
+   "ab": [
+    0.0308,
+    0.6856
    ]
   },
   {
@@ -1316,6 +1796,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1aOqWosGIhzOAIZ7ljTX0LOc-0_W0lTaI"
+   ],
+   "ab": [
+    0.0308,
+    0.6856
    ]
   },
   {
@@ -1328,6 +1812,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1OeRMeDdazE8ZKwINqH6TJCnHRC_kNpd0"
+   ],
+   "ab": [
+    0.0308,
+    0.6856
    ]
   },
   {
@@ -1340,6 +1828,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1S3oyMLn93PbIPLDjMSRCtjgyb5KFO6Oi"
+   ],
+   "ab": [
+    0.0308,
+    0.6363
    ]
   },
   {
@@ -1349,7 +1841,11 @@
    "model": "BMW X5",
    "file_id": "1-XSFcgv59_zdBv4Bk-EJT6Qij1Wdpd-2",
    "md5": "a1d021ba2059ae8c7423fab58c2abb3f",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6363
+   ]
   },
   {
    "handle": "bmw-x6-interior-protection-2020-2023",
@@ -1361,6 +1857,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "12SAmyQ3LRM78kMm4_yMyjyc_0nedMhCl"
+   ],
+   "ab": [
+    0.0308,
+    0.6363
    ]
   },
   {
@@ -1370,7 +1870,11 @@
    "model": "BMW X6",
    "file_id": "1ZZWiMCZRaom8DDKbxa5HAt1b4wfnxOoB",
    "md5": "1a9b8d37fd4379735d94a6d392701d0d",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6363
+   ]
   },
   {
    "handle": "bmw-xm-interior-protection-kit-2023-2027",
@@ -1382,6 +1886,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1jTEntqHIzVND_cbf8iGpEfTnVIBR7KFL"
+   ],
+   "ab": [
+    0.0308,
+    0.6856
    ]
   },
   {
@@ -1394,6 +1902,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1FAJ_AbKf9TeP2BLZ04WJB8f59HakweTF"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -1403,7 +1915,11 @@
    "model": "Bugatti Chiron",
    "file_id": "16Gyv4-TjABYY9H4XVeMWp8_aMTQmjq6Q",
    "md5": "c31cd65e7021620f2b7229ad39694cbc",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.9006
+   ]
   },
   {
    "handle": "buick-envision-interior-protection-kit-2021-2023",
@@ -1412,7 +1928,11 @@
    "model": "Buick Envision",
    "file_id": "1DqylE-cTnTWd_GQHlISN-aRFURa2lazj",
    "md5": "4f435a333cdb8b8be1a0df8c51046148",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "byd-atto-2-2026-2027-interior-protection-kit-pre-cut-film",
@@ -1421,7 +1941,11 @@
    "model": "BYD Atto 2",
    "file_id": "1jv5NhPPcKfj0UNHstbtwi01J1tfnxBU9",
    "md5": "27afe8fd529186b4098859e66a4c4c9d",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0326,
+    0.8988
+   ]
   },
   {
    "handle": "byd-atto-8-2025-interior-protection-kit-pre-cut-film",
@@ -1430,7 +1954,11 @@
    "model": "BYD Atto 8",
    "file_id": "1llk5CnviZBlu2tBR8eC2u2mXfnDpKbhf",
    "md5": "83050252420b20efdcc45fec2a79a022",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.6354
+   ]
   },
   {
    "handle": "byd-destroyer-05-2022-interior-protection-kit-pre-cut-film",
@@ -1442,6 +1970,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1Xtgoo4voaPyvwx1yUiLmLktwKal-Cp6K"
+   ],
+   "ab": [
+    0.0326,
+    0.415
    ]
   },
   {
@@ -1454,6 +1986,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1c4j2ZQQPx7Cu-Q-7qONmLct3gTAoOqlS"
+   ],
+   "ab": [
+    0.0319,
+    0.8341
    ]
   },
   {
@@ -1466,6 +2002,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1JanQFh6p3KQ9WzYfkG2LpS34BwxNs2_o"
+   ],
+   "ab": [
+    0.0331,
+    0.8329
    ]
   },
   {
@@ -1478,6 +2018,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1dMjuK5xH3lxCP9QRRAuAssgtobOEyY0G"
+   ],
+   "ab": [
+    0.0294,
+    0.7866
    ]
   },
   {
@@ -1490,6 +2034,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1oHyuX3CVXbPU87qAWZygLTRhev2-usiK"
+   ],
+   "ab": [
+    0.0294,
+    0.7366
    ]
   },
   {
@@ -1502,6 +2050,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1I2p98wbFzKqfKf9w7v36ZwL-PBdjWltm"
+   ],
+   "ab": [
+    0.0319,
+    0.6841
    ]
   },
   {
@@ -1511,7 +2063,11 @@
    "model": "BYD Han L",
    "file_id": "1EYVLQFkWXC6sUUoeId5MDZzlUyJzRNuH",
    "md5": "a1cfb67ab70cb16411225021fca51930",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6363
+   ]
   },
   {
    "handle": "byd-leopard-8-interior-protection-kit-2024-2025",
@@ -1523,6 +2079,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "13iQy2993L0V9R-5c66PXmLTfpyC1Ufet"
+   ],
+   "ab": [
+    0.0308,
+    0.4472
    ]
   },
   {
@@ -1532,7 +2092,11 @@
    "model": "BYD M9",
    "file_id": "1wdPJXPSJPzt3WazkFJSQ2yq8cmcM_ua9",
    "md5": "f3203431f7b09dcd395ac6827ef87247",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0306,
+    0.8354
+   ]
   },
   {
    "handle": "byd-qin-l-dm-i-2024-interior-protection-kit-pre-cut-film",
@@ -1541,7 +2105,11 @@
    "model": "BYD QIN L DM-i",
    "file_id": "1FO47SzyzJZKR0BpXkI2LarW3QzDPuo0a",
    "md5": "b8640206069b9bc8c5e2adc97e09c2ad",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.6847
+   ]
   },
   {
    "handle": "byd-qin-l-dm-i-2026-2027-interior-protection-kit-pre-cut-film",
@@ -1550,7 +2118,11 @@
    "model": "BYD QIN L DM-i",
    "file_id": "1v1tNNO7EzDTJY65r2GgC_1EvHTTJp5QE",
    "md5": "52cf1cb8483bd667f746495a8badaf51",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0335,
+    0.6829
+   ]
   },
   {
    "handle": "byd-qin-l-ev-2025-interior-protection-kit-pre-cut-film",
@@ -1559,7 +2131,11 @@
    "model": "BYD QIN L EV",
    "file_id": "1EzMxNKQRcC5XP2Jbm4Q49vqN5qctcOq6",
    "md5": "9f7ae2efa86d3026fd66045f1e963eed",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.6847
+   ]
   },
   {
    "handle": "byd-sea-lion-05-dm-i-interior-protection-kit-pre-cut-film",
@@ -1568,7 +2144,11 @@
    "model": "BYD Sea Lion 05 DM-i",
    "file_id": "1MtbbYa9FU55OOKIw44CuKS8JbMbECm-G",
    "md5": "b79fe5b37969e1af478899d8819a6b32",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0338,
+    0.7323
+   ]
   },
   {
    "handle": "byd-seagull-2025-2023-interior-protection-kit-pre-cut-film",
@@ -1577,7 +2157,11 @@
    "model": "BYD Seagull",
    "file_id": "11wirLZGR26tHNayyOQj8A9d6knwGakTN",
    "md5": "53b9058fd1c731f65f98cc82a88b41d7",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0326,
+    0.6838
+   ]
   },
   {
    "handle": "byd-seal-05-2025-interior-protection-kit-pre-cut-film",
@@ -1586,7 +2170,11 @@
    "model": "BYD Seal 05",
    "file_id": "1tF_yfoanzMH0h4EIlPxD6f6o8tz_iJ-2",
    "md5": "dc910e5d995473439227ec69c2ea204a",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.7349
+   ]
   },
   {
    "handle": "byd-seal-2025-2024-interior-protection-kit-pre-cut-film",
@@ -1595,7 +2183,11 @@
    "model": "BYD Seal",
    "file_id": "1-mG20Iq0l4kkC24X25a4E_RxaKsYBENK",
    "md5": "506af6b19f60f4422f1eafcfa55ebfc5",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.6354
+   ]
   },
   {
    "handle": "byd-seal-u-dm-i-2025-2024-interior-protection-kit-pre-cut-film",
@@ -1604,7 +2196,11 @@
    "model": "BYD Seal U DM-i",
    "file_id": "16z_y2hpn0qe__tRtGic_Dr5dEe0Y7ekX",
    "md5": "678895dad1066eab2f5e328699c288f5",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0331,
+    0.8329
+   ]
   },
   {
    "handle": "byd-sealion-06-ev-2025-2027-interior-protection-kit-pre-cut-film",
@@ -1613,7 +2209,11 @@
    "model": "BYD SeaLion 06 EV",
    "file_id": "1nYsopQt5E4_JI3kgfN_o7bpMGwyvRr75",
    "md5": "16d4b62f12ab3426c448bd3385dc3322",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0344,
+    0.7322
+   ]
   },
   {
    "handle": "byd-sealion-7-i-2025-2024-interior-protection-kit-pre-cut-film",
@@ -1622,7 +2222,11 @@
    "model": "BYD Sealion 7 I",
    "file_id": "1j3_xTkGFpava4miaXLPveTqGqeghYbEz",
    "md5": "cc62be4a03d117eba69e129d71cf191c",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0335,
+    0.6829
+   ]
   },
   {
    "handle": "byd-shark-2025-interior-protection-kit-pre-cut-film",
@@ -1631,7 +2235,11 @@
    "model": "BYD Shark",
    "file_id": "1meKdys9nw3EyDomM9vzsZObPqjxUcjXt",
    "md5": "755b0c74d1c1ed69d82ba78c81d9a622",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.8352
+   ]
   },
   {
    "handle": "byd-song-l-2025-2024-interior-protection-kit-pre-cut-film",
@@ -1640,7 +2248,11 @@
    "model": "BYD Song L",
    "file_id": "1bRiT0vf8VZxBuucQl8ptigjfhNFXLGN6",
    "md5": "a5c3e4f79700385ca69aacf69e474dd5",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0326,
+    0.5843
+   ]
   },
   {
    "handle": "byd-song-plus-interior-protection-kit-2020",
@@ -1649,7 +2261,11 @@
    "model": "BYD Song Plus",
    "file_id": "1OVXsXgVuHW2e3lVOVoqZFR9ossBVhIXk",
    "md5": "64ae70aff88f779769ea2815195d9c21",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "byd-song-plus-interior-protection-kit-2023-2025",
@@ -1661,6 +2277,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "16EntgPQXXme9HvjL-RFdN7idvzxm-tjc"
+   ],
+   "ab": [
+    0.0317,
+    0.6847
    ]
   },
   {
@@ -1670,7 +2290,11 @@
    "model": "BYD Song Pro",
    "file_id": "1TM8hT8HSruZb_v6djs2tGxszfJaNbbJ8",
    "md5": "e601f7605e7f56da00e909ee3092e55f",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "byd-tang-ev-interior-protection-kit-2022",
@@ -1679,7 +2303,11 @@
    "model": "BYD Tang EV",
    "file_id": "1ToVDnVZadpWCSqXA20_EuStNDPoLVfwX",
    "md5": "f66f793f5be9f9729e0efd5f5161036c",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6363
+   ]
   },
   {
    "handle": "byd-tang-l-interior-protection-kit-2025",
@@ -1688,7 +2316,11 @@
    "model": "BYD Tang L",
    "file_id": "1WxS1oP3nk3CodBdwWD3EqlowWvgkiec2",
    "md5": "8b1869894a7167ef0b06e42d10f187c1",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.5861
+   ]
   },
   {
    "handle": "byd-ti7-2027-2025-interior-protection-kit",
@@ -1697,7 +2329,11 @@
    "model": "BYD Ti7",
    "file_id": "14lP2i0A7pct4g7sm8aY7Gyjn6gKPP1jp",
    "md5": "c87c890754015e03c8b736fad9b15b5c",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6363
+   ]
   },
   {
    "handle": "byd-ultra-ev-2026-2027-interior-protection-kit-pre-cut-film",
@@ -1706,7 +2342,11 @@
    "model": "BYD Ultra EV",
    "file_id": "1oW0ouNEqYjMS7vmxvGdzsypi_hBdtQVg",
    "md5": "01556cbeec0d702af220aee75555b4e3",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0326,
+    0.6838
+   ]
   },
   {
    "handle": "byd-yuan-pro-2026-2027-interior-protection-kit-pre-cut-film",
@@ -1715,7 +2355,11 @@
    "model": "BYD Yuan Pro",
    "file_id": "1-dR8MvqR_EtdwgH6QKVoFOH8--pWF861",
    "md5": "c3d7cf25f0ebc1236bdc3db7122bcbc0",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0326,
+    0.8343
+   ]
   },
   {
    "handle": "byd-yuan-up-2024-interior-protection-kit-pre-cut-film",
@@ -1724,7 +2368,11 @@
    "model": "BYD Yuan UP",
    "file_id": "10ZWCoVFXlW0qAaloWlufyalLGNeIPMAz",
    "md5": "191a2b39591e739dadcd036a53d7aac3",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.6847
+   ]
   },
   {
    "handle": "cadillac-ct4-interior-protection-kit-2020-2024",
@@ -1733,7 +2381,11 @@
    "model": "Cadillac CT4",
    "file_id": "1_wcdyl0vL_ENU68TyqGRsKLo49jEgqCJ",
    "md5": "b50935df518c0d0c28e0e0213f639e32",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.7851
+   ]
   },
   {
    "handle": "cadillac-ct5-2020-2024-interior-protection-kit-pre-cut-film",
@@ -1745,6 +2397,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1f3SbMRoJlE9hT6NxzbYOW7pEGUEEcJTH"
+   ],
+   "ab": [
+    0.0317,
+    0.7349
    ]
   },
   {
@@ -1757,6 +2413,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1ZpTEGXPsUmYNa8DHO3FbEo-Ay7LHuLnK"
+   ],
+   "ab": [
+    0.0317,
+    0.7349
    ]
   },
   {
@@ -1769,6 +2429,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1iVukCXaZZBLKOQlbesWW2aVKmmozcb_J"
+   ],
+   "ab": [
+    0.0317,
+    0.7349
    ]
   },
   {
@@ -1781,6 +2445,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1hCFxAhq0QlAF-qU1WEusXJPKlsNeRyih"
+   ],
+   "ab": [
+    0.0317,
+    0.6847
    ]
   },
   {
@@ -1793,6 +2461,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1a_v1LaYF9JJYAohQji2dG_2QLSrHky0P"
+   ],
+   "ab": [
+    0.0308,
+    0.4929
    ]
   },
   {
@@ -1805,6 +2477,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1BQ2xoWc2RUnw2DAmLyn_O67UchW7WYOE"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -1817,6 +2493,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "17Z0bUOzbM1mPeLuqo31b397rO-7DJHNr"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -1829,6 +2509,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "19KepeQeMAwLPwnIBPcpuMkJ28Y_ZKOnj"
+   ],
+   "ab": [
+    0.0308,
+    0.4929
    ]
   },
   {
@@ -1841,6 +2525,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "15mmVQaaE3MCjnbIS62MFgMtK4gFGZwAH"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -1853,6 +2541,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1W84wokec0v0OfiedcWyag3A4QlJ87VFM"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -1865,6 +2557,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1QYynztmhUJPN1OJca1yypi1OOAS-VwG6"
+   ],
+   "ab": [
+    0.0308,
+    0.4929
    ]
   },
   {
@@ -1874,7 +2570,11 @@
    "model": "Cadillac Lyriq",
    "file_id": "1a4cg7Fvd4OwHXFyKu8ke7XDF4ZMRx04y",
    "md5": "790a7b837d1872f4bce15021aa2cbe7e",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.8361
+   ]
   },
   {
    "handle": "cadillac-lyriq-interior-protection-kit-2023-2024",
@@ -1883,7 +2583,11 @@
    "model": "Cadillac Lyriq",
    "file_id": "1R8LKOVKJ1XySIJZI5fkMtOKGtTZX4WO7",
    "md5": "beabea16bda6d67a59118ca27ad43d6d",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.8361
+   ]
   },
   {
    "handle": "cadillac-lyriq-v-2026-2027-interior-protection-kit-pre-cut-film",
@@ -1892,7 +2596,11 @@
    "model": "Cadillac Lyriq-V",
    "file_id": "1vZbDRLpFwVjPQBuPsuNYNch4u7Z_GueI",
    "md5": "04ca757deb804c5a8b7c1458152550d7",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.8361
+   ]
   },
   {
    "handle": "cadillac-optiq-2025-2027-interior-protection-kit-pre-cut-film",
@@ -1901,7 +2609,11 @@
    "model": "Cadillac Optiq",
    "file_id": "1zV_PsB1O4zlzhfMGJl4CE_qx2XRA8Jm8",
    "md5": "c5e27e187e80567793ada00e83afe201",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.8361
+   ]
   },
   {
    "handle": "cadillac-vistiq-2026-2027-interior-protection-kit-pre-cut-film",
@@ -1913,6 +2625,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1SsaLLyKTyd2XbtoJF4L1UX4Ot6THqOvM"
+   ],
+   "ab": [
+    0.0317,
+    0.7851
    ]
   },
   {
@@ -1925,6 +2641,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1LuOArdlK9HBBmPKMnuM4A2c42Axz5r0M"
+   ],
+   "ab": [
+    0.0317,
+    0.7349
    ]
   },
   {
@@ -1937,6 +2657,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1mTdQn_DfY5UkZ-t3upLuwnG2nad32y2f"
+   ],
+   "ab": [
+    0.0317,
+    0.6847
    ]
   },
   {
@@ -1949,6 +2673,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1_LckLGeLmq4NlQrkIcO9O1-oom2EVxXr"
+   ],
+   "ab": [
+    0.0317,
+    0.6847
    ]
   },
   {
@@ -1961,6 +2689,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "15qm6u_skPZxUJU87rzNGigV3vyycl8IL"
+   ],
+   "ab": [
+    0.0317,
+    0.7349
    ]
   },
   {
@@ -1970,7 +2702,11 @@
    "model": "Changan CS75",
    "file_id": "10mlTlcs6EdrhuCSKvD53xHWiQ113pTce",
    "md5": "e424be2a5b9a1cbb7f8a2aa3f60a28d3",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "cangan-cs75-plus-2023-interior-protection-kit-pre-cut-film",
@@ -1982,6 +2718,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "16Szvw8lMqOIfwqw5oo7ivsLh5vu1NHm7"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -1994,6 +2734,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1OVxcGQ9mqOf_vgisuKhBVKuJLM6NK0LF"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -2006,6 +2750,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1yArHSWi2sgutgV-XdrH3F4gcpF6AfrAG"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -2018,6 +2766,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1fcw2k_O-pNLKpl7_wtMQNUIP84kN4gLt"
+   ],
+   "ab": [
+    0.0308,
+    0.6856
    ]
   },
   {
@@ -2031,6 +2783,10 @@
    "droppedDuplicate": [
     "1EGMu6cP6RQUP6zvBzejHo23Im96Xb2B0",
     "1GXB5veISe-Q-z_d7jtrDpSQImJTfoU32"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -2043,6 +2799,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1KxzOME-2Q6y-6q2shTyTukxuUtGBXbNi"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -2055,6 +2815,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1fJPCPxiaw2qxjb_IU_n6COj7iwS4jWBf"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -2067,6 +2831,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1QgBEpkU7qvlj8rf0vqUWGPi0CmSfYteq"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -2079,6 +2847,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1ttK7IMLV5DuReuNRPPjBWnj_SuYhsJrN"
+   ],
+   "ab": [
+    0.0308,
+    0.6856
    ]
   },
   {
@@ -2091,6 +2863,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1sUOPV02dWl_2dWlNfq_k6ssS3txeckQL"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -2103,6 +2879,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1n1r0M0FePPJ5oQ85XjXgJXAARy6juWFt"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -2115,6 +2895,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "152hHTkKD28sOSPWHBAtMnLRKeTXouDO1"
+   ],
+   "ab": [
+    0.0308,
+    0.4929
    ]
   },
   {
@@ -2127,6 +2911,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1hY-3edcpcfNlskiISvSzsbQ9syUBRBhj"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -2139,6 +2927,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1AxyRsO7MBwXfZM9-MrKd0Og2git3Ahy2"
+   ],
+   "ab": [
+    0.0308,
+    0.7859
    ]
   },
   {
@@ -2151,6 +2943,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1tQXjbOXLl3FnhrGzpuXQacQNpAtOKZCy"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -2163,6 +2959,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1VFU_O3oICBzwKj5fNfDj2oTfjUs47YXm"
+   ],
+   "ab": [
+    0.0308,
+    0.6856
    ]
   },
   {
@@ -2175,6 +2975,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1edPHLTwV_kQbJ0y4bgEUZ_8T6QXENehX"
+   ],
+   "ab": [
+    0.0317,
+    0.7349
    ]
   },
   {
@@ -2184,7 +2988,11 @@
    "model": "Chery Ant",
    "file_id": "1YG4ls54i7xZsB0bTGlE2RpReMC3J6K_7",
    "md5": "249033d509a4807e5aad5b74a42fab8d",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "chery-arrizo-5-gt-interior-protection-kit-2023",
@@ -2193,7 +3001,11 @@
    "model": "Chery Arrizo 5 GT",
    "file_id": "1Fa8yiupdQ2ukKzsKzndGqPh89h4Hnn7e",
    "md5": "290a05f23c54fb945a9de9900ca1cca3",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "chery-arrizo-5-interior-protection-kit-2023-2027",
@@ -2205,6 +3017,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1tAWgUkmmSaebPrFPIGb_TC3oEsJtlZTX"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -2214,7 +3030,11 @@
    "model": "Chery Arrizo 6 GT",
    "file_id": "1Gvdng070MIMozM90NPoWm_Mc5htizhYc",
    "md5": "346cf3832d1d682db3354556cba1527e",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "chery-arrizo-6-interior-protection-kit-2027-2022",
@@ -2226,6 +3046,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1lcKXwX6xD9RbWQNTxQYq6-OwkiSkJ3_J"
+   ],
+   "ab": [
+    0.0308,
+    0.7859
    ]
   },
   {
@@ -2235,7 +3059,11 @@
    "model": "Chery Arrizo 8",
    "file_id": "15m0JLFvnlaSggAIWqisqwLPX6DUaYjSe",
    "md5": "d52e9d2db893dec3c615b00bd3af5095",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "chery-arrizo-8-pro-interior-protection-kit-2025",
@@ -2247,6 +3075,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1j2e4RN3TGpueti4h-qE5EagGIEr87tri"
+   ],
+   "ab": [
+    0.0308,
+    0.5413
    ]
   },
   {
@@ -2256,7 +3088,11 @@
    "model": "Chery Exeed TX",
    "file_id": "1WdZSQd0DY1TIILmYjSC2LeDFbvsuYlcf",
    "md5": "3c9a6a73a7e53510ba238438e2d3c1b7",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "chery-fulwin-3x-interior-protection-kit-2025",
@@ -2265,7 +3101,11 @@
    "model": "Chery Fulwin 3X",
    "file_id": "15DcW8Pz9du-VA3TD338I2UnALnv79lxA",
    "md5": "859d953828ab6f7533ce7118a4f4b701",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "chery-fulwin-a8-interior-protection-kit-2024",
@@ -2274,7 +3114,11 @@
    "model": "Chery Fulwin A8",
    "file_id": "1sL0BigD5aIzb9tF3KnoneeYrr4qDqbho",
    "md5": "868999179ac75047667eade193ef49df",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6363
+   ]
   },
   {
    "handle": "chery-fulwin-a8-l-interior-protection-kit-2025",
@@ -2286,6 +3130,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1DCcZG6RIXI7xWdnveAj_yl33su7BSvOP"
+   ],
+   "ab": [
+    0.0308,
+    0.5897
    ]
   },
   {
@@ -2295,7 +3143,11 @@
    "model": "Chery Fulwin A9L",
    "file_id": "1u4i4xchKSspkeBduEah_JYYQVHF1ZAMW",
    "md5": "619a3839b1852c06021dbd5c60463c3c",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6363
+   ]
   },
   {
    "handle": "chery-fulwin-t10-interior-protection-kit-2024",
@@ -2304,7 +3156,11 @@
    "model": "Chery Fulwin T10",
    "file_id": "1j1JyE_-Pd9JYxIKemvSqeRtEPL_mfYf6",
    "md5": "0a6463b4a6af9d7068865f91764ebf25",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "chery-fulwin-t11-2026-2027-interior-protection-kit-pre-cut-film",
@@ -2316,6 +3172,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "12fDL3ObvYkthG38pGz0A5Nd0j0nWTROb"
+   ],
+   "ab": [
+    0.0308,
+    0.6856
    ]
   },
   {
@@ -2325,7 +3185,11 @@
    "model": "Chery Fulwin T6",
    "file_id": "1JDnb1JRk6MbRKKtIFJPmDWvHbsmay7nE",
    "md5": "fd919bd7e71681d99fef7a754c02d05a",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "chery-fulwin-t8-interior-protection-kit-2025",
@@ -2334,7 +3198,11 @@
    "model": "Chery Fulwin T8",
    "file_id": "1M-5w4M3d29uxNOL-1bhD1bxqHn8doRJK",
    "md5": "5b5c14eeaf9159f719f91f1d1b99d33b",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "chery-icar-03-2024-interior-protection-kit-pre-cut-film",
@@ -2343,7 +3211,11 @@
    "model": "iCar 03",
    "file_id": "1bJnYV270f1FHLnHd9DH6Ty2r2cg9yg5V",
    "md5": "2cfa6db3c9abd97f1455ea00a7b6f716",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.4589
+   ]
   },
   {
    "handle": "chery-icar-v23-interior-protection-kit-2025",
@@ -2352,7 +3224,11 @@
    "model": "iCar V23",
    "file_id": "1FyOUtSQ8UsydVunqmoj_E2evGtr_Rnos",
    "md5": "e31664a9c3b8ecd32fa034e83cbf5f62",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "chery-omoda-5-ev-interior-protection-kit-2023",
@@ -2361,7 +3237,11 @@
    "model": "Chery Omoda 5 EV",
    "file_id": "1_b3a6_xYdTNVMm-5ydAP9WiCTCPI8kHc",
    "md5": "cdda057637c5c79e1a107b40652dab3a",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "chery-omoda-c5-interior-protection-kit-2022-2024",
@@ -2370,7 +3250,11 @@
    "model": "Chery Omoda C5",
    "file_id": "1Zbl2uRYeSuVg-AkH2fvuQQBYPtLK5onL",
    "md5": "df9b79c1a6102346dc631d27e1167831",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.4302
+   ]
   },
   {
    "handle": "chery-omoda-s5-gt-2023-interior-protection-kit-pre-cut-film",
@@ -2379,7 +3263,11 @@
    "model": "Chery Omoda S5 GT",
    "file_id": "1LbhUgnHHYP1Q_c5-eCnDr-l_oZ5BWBUm",
    "md5": "d3661ae10112b825bfb79365fbef72e6",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "chery-omoda-s5-interior-protection-kit-2022-2024",
@@ -2388,7 +3276,11 @@
    "model": "Chery Omoda S5",
    "file_id": "1J16twIUbU62UFHzGo8KmptF1FV0GY1QF",
    "md5": "5d7c746f43d34c9dc9775621acb3dcfe",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "chery-tiggo-4-interior-protection-kit-2019-2023",
@@ -2400,6 +3292,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1Fyf981w8jtSNWLB-wEcI8d9YkGThBTTI"
+   ],
+   "ab": [
+    0.0308,
+    0.7859
    ]
   },
   {
@@ -2409,7 +3305,11 @@
    "model": "Chery Tiggo 4 Pro",
    "file_id": "1FlZND4nJ1d9LxQJgugBsGIA1C-IrxYq5",
    "md5": "154755927e9ee68e018508c4d3a816b7",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "chery-tiggo-5x-interior-protection-kit-2019-2020",
@@ -2418,7 +3318,11 @@
    "model": "Chery Tiggo 5x",
    "file_id": "1Pft0lOP1TZu0MckNecHY_9VKS0MHv-Dr",
    "md5": "f0c4c83183ed8a1ca370f0d698eb8cb9",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7859
+   ]
   },
   {
    "handle": "chery-tiggo-5x-interior-protection-kit-2025",
@@ -2430,6 +3334,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1PrQxKPfx8_fM5AjwbGyMBtNxCbPklESj"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -2439,7 +3347,11 @@
    "model": "Chery Tiggo 7",
    "file_id": "1R2l4cmPlnAyfDy-Q4XRQbOFW31RirWci",
    "md5": "2cbba0ddc4c32daf2480dd2931ff91d8",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.9006
+   ]
   },
   {
    "handle": "chery-tiggo-7-pro-2027-interior-protection-kit-pre-cut-film",
@@ -2448,7 +3360,11 @@
    "model": "Chery Tiggo 7 Pro",
    "file_id": "1oy0m_rMqfC3ndmiektFC8Xm3H_sIUrql",
    "md5": "6f19b746bc9944ea5315e8658af5f641",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7859
+   ]
   },
   {
    "handle": "chery-tiggo-7-pro-interior-protection-kit-2026-2022",
@@ -2457,7 +3373,11 @@
    "model": "Chery Tiggo 7 Pro",
    "file_id": "1xhjl3QOowPCquJ0hPnJTugjMGVnqCdqv",
    "md5": "73fc408ebb0dc210547cfa004c12b50c",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "chery-tiggo-7-pro-max-2027-2025-interior-protection-kit-pre-cut-film",
@@ -2466,7 +3386,11 @@
    "model": "Chery Tiggo 7 Pro Max",
    "file_id": "1eYftFLLwI2dZCm3jUVK5QSY5zXcoEgZn",
    "md5": "d4cd3509ce5fa3c02712d4b28c9386c7",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "chery-tiggo-8-interior-protection-kit-2024-2027",
@@ -2478,6 +3402,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "12wHzOclQwFDkH2LBA68zOh-oYnbQSXvc"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -2490,6 +3418,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1P-_TMbebiFcvyX6dM2X5LKJdDKloSN2u"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -2499,7 +3431,11 @@
    "model": "Chery Tiggo 8 Pro",
    "file_id": "1wH3WEufAtMwrUrui1fx54dvUKuXFVI9I",
    "md5": "f18ce9af05f8d927843c59ef62ca5240",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "chery-tiggo-8-pro-interior-protection-kit-2025-2026",
@@ -2508,7 +3444,11 @@
    "model": "Chery Tiggo 8 Pro",
    "file_id": "1Hw6jNZ_ivp2kusy52QXbx23qEG-XbaN7",
    "md5": "4555bbd12f1f61ee2caa20a2705b7241",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6363
+   ]
   },
   {
    "handle": "chery-tiggo-8-pro-max-2025-2027-interior-protection-kit-pre-cut-film",
@@ -2517,7 +3457,11 @@
    "model": "Chery Tiggo 8 Pro Max",
    "file_id": "1d0jQZahr5yjiHq6sSPE7WHk8375yEE1w",
    "md5": "632b252b84ed421cef3dcad09e090383",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "chery-tiggo-8-pro-max-interior-protection-kit-2022-2024",
@@ -2526,7 +3470,11 @@
    "model": "Chery Tiggo 8 Pro Max",
    "file_id": "1OYwT1_jUQbOXLX0P7XozBz8AoxOVAn5u",
    "md5": "69ed02e9779ae04d3224ec01d6f35cf5",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7859
+   ]
   },
   {
    "handle": "chery-tiggo-8l-interior-protection-kit-2024",
@@ -2535,7 +3483,11 @@
    "model": "Chery Tiggo 8L",
    "file_id": "1T1ROgOVbSviQ09BwEZZwUCr7YLK2hAnA",
    "md5": "8ca4b2773f583b824b5745627d483f22",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6363
+   ]
   },
   {
    "handle": "chery-tiggo-9-2024-2027-interior-protection-kit-pre-cut-film",
@@ -2544,7 +3496,11 @@
    "model": "Chery Tiggo 9",
    "file_id": "1lDQCBMKYN73L2nbxWz9tIWt6FTqL17WF",
    "md5": "d2217f0f531c89086c4dc42dbbf205d7",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6363
+   ]
   },
   {
    "handle": "chery-tiggo-9-pro-interior-protection-kit-2025",
@@ -2553,7 +3509,11 @@
    "model": "Chery Tiggo 9 Pro",
    "file_id": "1vjLk3_xeMgXZGiPSHHSCM9qro-p9ES20",
    "md5": "5eeb3b8b898ca7b2ef2455c6240b9137",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6363
+   ]
   },
   {
    "handle": "chery-tiggo-9x-2026-2027-interior-protection-kit-pre-cut-film",
@@ -2562,7 +3522,11 @@
    "model": "Chery Tiggo 9x",
    "file_id": "1ggS-1Hq3bgpwi2EWqyHVDjpSdEGyShHz",
    "md5": "446ce0be6032bcd8bb14fbf5a349db0f",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.5861
+   ]
   },
   {
    "handle": "chevrolet-blazer-ev-2024-interior-protection-kit-pre-cut-film",
@@ -2571,7 +3535,11 @@
    "model": "Chevrolet Blazer EV",
    "file_id": "1jBCGtXceu2ggDiPZiFUpn_QcfMLrcist",
    "md5": "0c5f5726b8010fa961d6e661ae08d9ed",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.5637
+   ]
   },
   {
    "handle": "chevrolet-blazer-interior-protection-kit-2023-2024",
@@ -2580,7 +3548,11 @@
    "model": "Chevrolet Blazer",
    "file_id": "1mwnqXK-gaatWpSDGDWTyJTyWZZ47l5nC",
    "md5": "90b4c7a5ebbb7c32bad5a88f1e7c85c5",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.9006
+   ]
   },
   {
    "handle": "chevrolet-camaro-interior-protection-kit-2023-2024",
@@ -2589,7 +3561,11 @@
    "model": "Chevrolet Camaro",
    "file_id": "19q3mJK6jmtXJxmvxqD997aajxfCKVqOH",
    "md5": "635a91513b81312df95df2cc218442cd",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.8361
+   ]
   },
   {
    "handle": "chevrolet-colorado-interior-protection-kit-2023-2024",
@@ -2598,7 +3574,11 @@
    "model": "Chevrolet Colorado",
    "file_id": "1ZeD1OsjmzXEdZg3FvS96vOVLjsdsfGNw",
    "md5": "d845f09df3e8b532554c7f00e54fc574",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7859
+   ]
   },
   {
    "handle": "chevrolet-corvette-interior-protection-kit-2023-2024",
@@ -2607,7 +3587,11 @@
    "model": "Chevrolet Corvette",
    "file_id": "1EUcp3Xno119_GpqWpFX9bbi-Sb-L64gj",
    "md5": "fe196c969a64d3ceaf41c1f4138547da",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.441
+   ]
   },
   {
    "handle": "chevrolet-corvette-interior-protection-kit-2025-2026",
@@ -2616,7 +3600,11 @@
    "model": "Chevrolet Corvette",
    "file_id": "1F4SGGHA_WzpZdvbLylKIEeuTUQ_L8-Np",
    "md5": "029faefe4988fe2e279cb049d30ab516",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "chevrolet-corvette-interior-protection-kit-2026",
@@ -2625,7 +3613,11 @@
    "model": "Chevrolet Corvette",
    "file_id": "1sLjVXYR6dD5f-gFnyf6urkccTR-pQ2-8",
    "md5": "19aefc72aed4fb560ee3e5319c285225",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.4239
+   ]
   },
   {
    "handle": "chevrolet-equinox-ev-interior-protection-kit-2024",
@@ -2634,7 +3626,11 @@
    "model": "Chevrolet Equinox EV",
    "file_id": "1YXrd8f1aP4Xy3upquhoH844iuQfZcz5y",
    "md5": "3e9bf07241c40449179f81eb30db2db8",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.8361
+   ]
   },
   {
    "handle": "chevrolet-equinox-plus-interior-protection-kit-2024",
@@ -2643,7 +3639,11 @@
    "model": "Chevrolet Equinox plus",
    "file_id": "1hoSdeHChzljwUrFZ1oueVHjgv06wj9eY",
    "md5": "b08f3de6e5c734df6712dfbdf809b563",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.4947
+   ]
   },
   {
    "handle": "chevrolet-tahoe-interior-protection-kit-2014",
@@ -2652,7 +3652,11 @@
    "model": "Chevrolet Tahoe",
    "file_id": "1tWqjWGI67pjmYxlaP_ToKqgRTulSyOY2",
    "md5": "b988adac14384349b877d47e9ae400da",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6363
+   ]
   },
   {
    "handle": "chevrolet-volt-interior-protection-kit-2015",
@@ -2661,7 +3665,11 @@
    "model": "Chevrolet Volt",
    "file_id": "1E45sAwh3-yW4HUMrO3ycN-AQ-zqlUfNL",
    "md5": "00cc26dd3b72d8098015b793adab4ba0",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "citroen-berlingo-interior-protection-kit-2024-2025",
@@ -2670,7 +3678,11 @@
    "model": "Citroen Berlingo",
    "file_id": "1nFUsSzblgnPchtLyGDby8-CrqrVoNkbD",
    "md5": "78ae075370645b76aa448a1e83ba234c",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.613
+   ]
   },
   {
    "handle": "citroen-c3-2027-interior-protection-kit-pre-cut-film",
@@ -2679,7 +3691,11 @@
    "model": "Citroen C3",
    "file_id": "1doCxb61ud3xbZg47-kmbRdx4is1lhzhH",
    "md5": "946cf25c40c3b180686b73a60f3cf3b0",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.8361
+   ]
   },
   {
    "handle": "citroen-c3-interior-protection-kit-2020-2024",
@@ -2688,7 +3704,11 @@
    "model": "Citroen C3",
    "file_id": "1bDHLsADgcs6fvml9WBbP1fErkKYCcS8M",
    "md5": "3d341728e97f2ebb86ebbd944309cec2",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.8361
+   ]
   },
   {
    "handle": "citroen-c4-max-2027-2025-interior-protection-kit-pre-cut-film",
@@ -2700,6 +3720,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1VcOWL-6PjZHxiCq4ucQpUbzKEyKlFSGk"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -2709,7 +3733,11 @@
    "model": "Citroen Grand C4",
    "file_id": "19DvBeSa4no0YUR54juJHLE7L8CdSiWN6",
    "md5": "c8106e3a2de4edfc81e36352bb1bc164",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "citroen-c5-aircross-2027",
@@ -2721,6 +3749,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1tykweXY381qn8F77aMkq-OoBMr2Oomjd"
+   ],
+   "ab": [
+    0.0308,
+    0.4768
    ]
   },
   {
@@ -2730,7 +3762,11 @@
    "model": "Citroen C5",
    "file_id": "1mtiZteXwHdKiU69xhwUKAuc0boDQb2kP",
    "md5": "965bc69be64f4ae3312032a63fccc68e",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.5825
+   ]
   },
   {
    "handle": "geely-cityray-interior-protection-kit-2025-2027",
@@ -2739,7 +3775,11 @@
    "model": "Geely Cityray",
    "file_id": "14Zpq4v29MZzI_f66UYup2uZcD0feoi30",
    "md5": "ad57c1c57ad1870a23dd7f735ae1cf98",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.4374
+   ]
   },
   {
    "handle": "copy-of-kia-sorento-interior-protection-kit-2021-2023",
@@ -2748,7 +3788,11 @@
    "model": "Kia Sorento",
    "file_id": "1fp9VIvyNGEcvpWiooKe7Nv89L13H_h4M",
    "md5": "e9c457b842e927307601887e0fe8cdb5",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "cupra-ateca-interior-protection-kit-2021-2024",
@@ -2757,7 +3801,11 @@
    "model": "Cupra Ateca",
    "file_id": "12HjHKxm6orvLxe4rRco3pCHJD66bIkfU",
    "md5": "128242fbd12f56c50c87efd3bd82da3f",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.7349
+   ]
   },
   {
    "handle": "cupra-formentor-protection-kit-2021-2027",
@@ -2766,7 +3814,11 @@
    "model": "Cupra Formentor",
    "file_id": "144znIXlWwT82WB47W-wV9tkjqQhb_3kz",
    "md5": "b26ccb34961a15525ee69d34d013bd6e",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.6847
+   ]
   },
   {
    "handle": "cupra-leon-protection-kit-2021-2027",
@@ -2775,7 +3827,11 @@
    "model": "Cupra Leon",
    "file_id": "1KU1m4FteU2AtIIHtaZLGYaj5yv2JWzb6",
    "md5": "95c168bd6a016be324965a544f512a80",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.6847
+   ]
   },
   {
    "handle": "cupra-terramar-protection-kit-2025-2027",
@@ -2784,7 +3840,11 @@
    "model": "Cupra Terramar",
    "file_id": "1q0Wu5bX4swII5e39zhW2_2O67wZBOFLG",
    "md5": "f7519a817936dccc9590ab135f310851",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.7349
+   ]
   },
   {
    "handle": "deepal-g318-2024-2027-interior-protection-kit-pre-cut-film",
@@ -2793,7 +3853,11 @@
    "model": "Deepal G318",
    "file_id": "1-m-HZpit0BBumF5oUWRcL7Fql4-L0pfj",
    "md5": "5973d749b9b62b23eb8c9a026d5d6a5a",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "deepal-l06-2026-2027-interior-protection-kit-pre-cut-film",
@@ -2802,7 +3866,11 @@
    "model": "Deepal L06",
    "file_id": "1DiA6dlUDos-JV1d6BPlHEP6y-YZw9WJQ",
    "md5": "73a45ccb090e017b4a21dd9351d47024",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "deepal-l07-2024-interior-protection-kit-pre-cut-film",
@@ -2811,7 +3879,11 @@
    "model": "Deepal L07",
    "file_id": "1n79HMFikrXr6PzA8N_9Ud0wVh8ivVeKA",
    "md5": "a6506594fb98be0e11f1bbc95be26008",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "deepal-s05-2024-2027-interior-protection-kit-pre-cut-film",
@@ -2820,7 +3892,11 @@
    "model": "Deepal S05",
    "file_id": "1151Nnwr1gqxTIq774xe4o5iV-SD6_AWG",
    "md5": "4cb43e541dc52ffbd7cb25ae75e6b59a",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "deepal-s07-2024-interior-protection-kit-pre-cut-film",
@@ -2829,7 +3905,11 @@
    "model": "Deepal S07",
    "file_id": "1TR0AKhEPMeOIIK4JBLB4XZUOgbXEvjGM",
    "md5": "32ebe8b4e7817f7de6c23e70170403e5",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "deepal-s07-2026-2027-interior-protection-kit-pre-cut-film",
@@ -2838,7 +3918,11 @@
    "model": "Deepal S07",
    "file_id": "1RbHRDgeTffpKlIIRthQkB47s_yjb7McT",
    "md5": "f3c871342f52586bcb94d57bf04f7f01",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6363
+   ]
   },
   {
    "handle": "deepal-s09-2026-interior-protection-kit-pre-cut-film",
@@ -2847,7 +3931,11 @@
    "model": "Deepal S09",
    "file_id": "13tbxQ8gYOLGdR9pPCjIDRenKPF9dyREN",
    "md5": "fadd6bc982b3387e3ab58120e3ca348c",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6363
+   ]
   },
   {
    "handle": "deepal-sl03-2022-interior-protection-kit-pre-cut-film",
@@ -2856,7 +3944,11 @@
    "model": "Deepal SL03",
    "file_id": "1O657Hyyc7Shzyk_KvPfmJdD1h3y_5cV6",
    "md5": "50174768fcc6ad78004f74e79c3ace8b",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "dfsk-e5-2026-2027-interior-protection-kit",
@@ -2865,7 +3957,11 @@
    "model": "DFSK E5",
    "file_id": "1ZfYZAX8P0fOuAifb5G5bbiorLgIiQa5E",
    "md5": "43114a86b1169c528119e035aba56c1c",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.7851
+   ]
   },
   {
    "handle": "dfsk-e5-plus-2025-2027-interior-protection-kit",
@@ -2874,7 +3970,11 @@
    "model": "DFSK E5 Plus",
    "file_id": "1pypjH_neFr9NSQN0ropE4sWq-eik9Zjf",
    "md5": "4057a9c00a1082690df37913d3e0b237",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.8361
+   ]
   },
   {
    "handle": "dongfeng-700-e007-2024-2027-interior-protection-kit-pre-cut-film",
@@ -2883,7 +3983,11 @@
    "model": "Dongfeng 700/E007",
    "file_id": "1hL9be1HM92CeFWKXhK742rAzco6dLZZH",
    "md5": "20cd92129c26ef8a5dd93cc5192de237",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "dongfeng-box-2025-2027-interior-protection-kit",
@@ -2892,7 +3996,11 @@
    "model": "Dongfeng BOX",
    "file_id": "1Vf2u6cyhmkzpZt6EpA3GsGIi7nBzmWVX",
    "md5": "041dbc735f7daa6f238e871646df4a1b",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7859
+   ]
   },
   {
    "handle": "dongfeng-e008-2024-2027-interior-protection-kit-pre-cut-film",
@@ -2901,7 +4009,11 @@
    "model": "Dongfeng 008/E008",
    "file_id": "1mSav40z3VpMZzdwWpMiara7aYuMKQeml",
    "md5": "c02c6672fb4b6c75f23cb369d8597931",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.5861
+   ]
   },
   {
    "handle": "dongfeng-mage-2025-2027-interior-protection-kit-pre-cut-film",
@@ -2910,7 +4022,11 @@
    "model": "Dongfeng Mage",
    "file_id": "1QSaZXoGXi7eZcYYuzh3OK7RoKzaXzjac",
    "md5": "acd2bf4e3e78e6c84ed2e9afc50d4f31",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "dongfeng-nammi-2024-2027-interior-protection-kit",
@@ -2919,7 +4035,11 @@
    "model": "Dongfeng Nammi",
    "file_id": "1j-Pvia1R-BL_3Fe5Fo1mupT53k47XrRt",
    "md5": "a090b8926c0120925f6fbf2da3b7ea6f",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7859
+   ]
   },
   {
    "handle": "dongfeng-shine-2025-2027-interior-protection-kit",
@@ -2928,7 +4048,11 @@
    "model": "Dongfeng Shine",
    "file_id": "1KDQCWHEZjR5jMJrAwuTQ6HKn6Szu-4gL",
    "md5": "1d2efb10f3d25df868f868acbe38d747",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7859
+   ]
   },
   {
    "handle": "ds7-interior-protection-kit-2019-2025",
@@ -2937,7 +4061,11 @@
    "model": "DS 7",
    "file_id": "1nOlGqxeUCciZ0VtXKIva2M1xw3nJHASW",
    "md5": "debeb28d2ab26e3fb8dc53d12c06ba9f",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.7851
+   ]
   },
   {
    "handle": "geely-ex5-2024-2027-interior-protection-kit",
@@ -2946,7 +4074,11 @@
    "model": "Geely EX5",
    "file_id": "1p7Sxz8C3pc48mwOsW3bmscCyHALfioqh",
    "md5": "6bfbfe225e7b8842871188419eac6918",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "exeed-et-2027-2026-interior-protection-kit",
@@ -2955,7 +4087,11 @@
    "model": "Exeed ET",
    "file_id": "1e8_3rDbSmg3WwL5lXlIOvsp6b9g2Mwh8",
    "md5": "775278eb9319b7a503ac60caca659a86",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6363
+   ]
   },
   {
    "handle": "exeed-lx-2022-2023-interior-protection-kit-pre-cut-film",
@@ -2964,7 +4100,11 @@
    "model": "Exeed LX",
    "file_id": "1BBBH8xt6pO01EclAvd6eb1Pvivj3SJZe",
    "md5": "2d04c5da54303925f23233b01bd506f9",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "exeed-lx-2024-2027-interior-protection-kit-pre-cut-film",
@@ -2976,6 +4116,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1kqeBebUYNsqsDMy3ftO8jRpskUkIqFDr"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -2985,7 +4129,11 @@
    "model": "Exeed VX",
    "file_id": "1lNPi8MWEEqjltyx4IrQlH88jgvIdsMZW",
    "md5": "d61bdcd7f2dfefb7cf125cbaa70fa3d4",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.6847
+   ]
   },
   {
    "handle": "ferrari-roma-coupe-interior-protection-kit-2020-2023",
@@ -2994,7 +4142,11 @@
    "model": "Ferrari Roma",
    "file_id": "1zW4A1H0ty5YR8MjppH5OJCgv5lfUR-s3",
    "md5": "2bfd48e20e283cbe5962f81e773865bd",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "fiat-500x-2024-2026-interior-protection-kit",
@@ -3003,7 +4155,11 @@
    "model": "Fiat 500X",
    "file_id": "1QymIWAt_ARc54ec5Tva5CmKyp7eMMUpX",
    "md5": "b4387c67bddeb9afcee4a544ab988a32",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.9006
+   ]
   },
   {
    "handle": "ford-expedition-2022-2024-interior-protection-kit-pre-cut-film",
@@ -3012,7 +4168,11 @@
    "model": "Ford Expedition",
    "file_id": "1_eYBKsXVvwlGQBP93oFB7Yp-jppnZV1N",
    "md5": "5931cb1bcd39d02d2c4149527ea2f8e8",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.8361
+   ]
   },
   {
    "handle": "forthing-friday-interior-protection-kit-2023-2025",
@@ -3021,7 +4181,11 @@
    "model": "Forthing Friday",
    "file_id": "1o3Vn6NisBfjFvd2MQPD9todW8Dd-gXfQ",
    "md5": "8314a85be56e1977ec44a4cddfb8d495",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.5315
+   ]
   },
   {
    "handle": "forthing-m4-interior-protection-kit-2023-2024",
@@ -3030,7 +4194,11 @@
    "model": "Forthing M4",
    "file_id": "17SMBEs_HfEosBsSK9CqjfuoMMVTeDPRj",
    "md5": "400bbc556cc680b36b517d38f6547757",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.5315
+   ]
   },
   {
    "handle": "forthing-s7-2025-2027-interior-protection-kit-pre-cut-film-copy",
@@ -3039,7 +4207,11 @@
    "model": "Forthing S7",
    "file_id": "1VFc9f-mucwCa64Fi7oeQwFQLRKcDVLz_",
    "md5": "a81a63ffbfcf9f3c285fd5719496e60d",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.8361
+   ]
   },
   {
    "handle": "forthing-t5-interior-protection-kit-2022-2026",
@@ -3048,7 +4220,11 @@
    "model": "Forthing T5",
    "file_id": "11RdTfAyj-oZhxrxk2FVPT3-REmB2RLqG",
    "md5": "53d82525cb928b2b7d4e0f9b008d628f",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.5315
+   ]
   },
   {
    "handle": "gac-empow-interior-protection-kit-2024-2027",
@@ -3057,7 +4233,11 @@
    "model": "GAC Empow",
    "file_id": "1_asVkuPPdP6t9Mu3aQgff90canpl7QAp",
    "md5": "9750cdff3f7ded554ab2ee3b7d8a3b65",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.4141
+   ]
   },
   {
    "handle": "gac-emzoom-2023-2027-interior-protection-kit",
@@ -3066,7 +4246,11 @@
    "model": "GAC Emzoom GS3",
    "file_id": "1c61cksFgio8WOWBMJyybWdxKG3gzzseK",
    "md5": "c69269fd7ddd97fb6a1a2a10164e0c4e",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.7349
+   ]
   },
   {
    "handle": "gac-es9-2025-2024-interior-protection-kit-pre-cut-film",
@@ -3075,7 +4259,11 @@
    "model": "GAC ES9",
    "file_id": "1EfGiw-FoSI9m6uOS5mEsYJkX2d7eY6l-",
    "md5": "01015e5fcbf852c9fe062d76de2e98ba",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.5852
+   ]
   },
   {
    "handle": "gac-gn8-2022-interior-protection-kit-pre-cut-film",
@@ -3084,7 +4272,11 @@
    "model": "GAC GN8",
    "file_id": "1SvQ1-wmLow_cdNTKxl1mKdSLUSawwCjk",
    "md5": "2498a289773a1dd83dfbadca2bc60d1d",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.6354
+   ]
   },
   {
    "handle": "gac-gs4-max-2024-2027-interior-protection-kit",
@@ -3093,7 +4285,11 @@
    "model": "GAC GS4 Max",
    "file_id": "1eMnTBFrBp2UNwrx1qiLzWypZBuThaQ9o",
    "md5": "ad82c7c5803da9a630074b1fd8808288",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.6847
+   ]
   },
   {
    "handle": "gac-gs55-2018-interior-protection-kit-pre-cut-film",
@@ -3102,7 +4298,11 @@
    "model": "GAC GS5",
    "file_id": "1tncMYJQZCcYpO_uDMbJPNHn6r8WfFkSJ",
    "md5": "50fec0cb804d8a4fd1e569f33fc0f782",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.6847
+   ]
   },
   {
    "handle": "gac-gs8-2023-interior-protection-kit-pre-cut-film",
@@ -3111,7 +4311,11 @@
    "model": "GAC GS8",
    "file_id": "1_sRx98OAJz9gPFhNLGNbeKolL7KQtqg0",
    "md5": "aea426ab8bd170f0268d3509a92f05a5",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.6354
+   ]
   },
   {
    "handle": "gac-m8-2024-interior-protection-kit-pre-cut-film",
@@ -3120,7 +4324,11 @@
    "model": "GAC M8",
    "file_id": "17-RkSzdbeEtC9iA4DFFj_0QqhVx9TfMa",
    "md5": "32554987b1984431bbd003ae4366852a",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.6354
+   ]
   },
   {
    "handle": "gac-s9-2026-2027-interior-protection-kit-pre-cut-film",
@@ -3129,7 +4337,11 @@
    "model": "GAC S9",
    "file_id": "19fBJhJPUFInZ-RRRQUDS-J7ef6cCOldj",
    "md5": "5eea313faada646ce2b3ec635dcff6d0",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.7349
+   ]
   },
   {
    "handle": "geely-coolray-2027-interior-protection-kit",
@@ -3141,6 +4353,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1wU2DaGcODVeHEz0hdLlkoCWFIXkMAuIP"
+   ],
+   "ab": [
+    0.0308,
+    0.6856
    ]
   },
   {
@@ -3153,6 +4369,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "10cqWHNKpkW4ObM2C9yIk65Ogqlsz_XY9"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -3165,6 +4385,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1yAv5bn5ROc7AKNuDxOBruGGLim1CbcuZ"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -3178,6 +4402,10 @@
    "droppedDuplicate": [
     "1iIZ3BJm8fDTnF6G-BDewCg9H1T9o1Lof",
     "1q90_LsQtOzvfZeVZwqPFxmUjk9tPxmlO"
+   ],
+   "ab": [
+    0.0308,
+    0.4204
    ]
   },
   {
@@ -3187,7 +4415,11 @@
    "model": "Geely EX2",
    "file_id": "1EhgAPJtpqbeywLG-hadgOsYgMg4m8fJM",
    "md5": "f0f4366bcb2a261dc75c4fbf6ee08fb8",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "geely-ex5-em-i-interior-protection-kit-2025-2027",
@@ -3200,6 +4432,10 @@
    "droppedDuplicate": [
     "1Y1Vp4gI9PzQCaeu_1MWjbHVjO9sVDarT",
     "1TNnbcO4DarwWz0Nah63knGEYIk4lZLJ3"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -3212,6 +4448,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1PzsjF_nhF0wBckcofPKOh10o1O8tq1yS"
+   ],
+   "ab": [
+    0.0308,
+    0.6363
    ]
   },
   {
@@ -3225,6 +4465,10 @@
    "droppedDuplicate": [
     "18crUeNbAfcQwvKEYTLe8647G-qsUtCPq",
     "16kfVTBzDYfswQ2aMWKDTWe_TDtb-790g"
+   ],
+   "ab": [
+    0.0308,
+    0.7859
    ]
   },
   {
@@ -3237,6 +4481,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "11J83H5x_LPziZG0N8lPS_0hK_hEMAaOE"
+   ],
+   "ab": [
+    0.0308,
+    0.7859
    ]
   },
   {
@@ -3249,6 +4497,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1uV-nfo2CF6r0qXkJODUom2xaf4ol5Jps"
+   ],
+   "ab": [
+    0.0308,
+    0.6856
    ]
   },
   {
@@ -3258,7 +4510,11 @@
    "model": "Great Wall Poer",
    "file_id": "1E6tCV5BoI9tFIswJh9QpPlMdEPK1qf1T",
    "md5": "5432a91bf54b8dc0a3cb58a8d74ea74b",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "great-wall-poer-2025-2027-interior-protection-kit",
@@ -3267,7 +4523,11 @@
    "model": "Great Wall Poer",
    "file_id": "15enls_kyzBvSyKkOmFUOn7762EC89z-P",
    "md5": "d4289c2d99ae236346fea618f0570529",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.8361
+   ]
   },
   {
    "handle": "haval-chitu-interior-protection-kit-2021",
@@ -3279,6 +4539,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1gQTt2fBbyfjdePWAFPVBSJ0brv2S0fxb"
+   ],
+   "ab": [
+    0.0308,
+    0.4786
    ]
   },
   {
@@ -3292,6 +4556,10 @@
    "droppedDuplicate": [
     "18ZpG6Qddx6ZzTo8jK2Cd7yxhUIbbYAhO",
     "17x-bxY6IGM_K6GGkwmNYnjKFmqFsHIkO"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -3305,6 +4573,10 @@
    "droppedDuplicate": [
     "1Pxgy9tVLtSEfsCahcIbrqNTUUgbo-IWJ",
     "16TaKP0v-F8bGiMSMtRouIe4IYnUuYAGG"
+   ],
+   "ab": [
+    0.0308,
+    0.7859
    ]
   },
   {
@@ -3314,7 +4586,11 @@
    "model": "Haval F7",
    "file_id": "1T2UATJyaBmEyWBN2xogM2N12R1aLwTvJ",
    "md5": "66a2ef8cc2226c89da44e40fc92ea46b",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.8361
+   ]
   },
   {
    "handle": "haval-f7x-interior-protection-kit-2022",
@@ -3327,6 +4603,10 @@
    "droppedDuplicate": [
     "1Bq4wT9RBny01vs13Y-K-nuxldqhaIDxg",
     "1bK78fAnJDsjqtjoY6J78ZhoOWCKxX2s-"
+   ],
+   "ab": [
+    0.0308,
+    0.7859
    ]
   },
   {
@@ -3339,6 +4619,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1dKNfmmqRhzK_Ru1aCh6b2HhJSnOEZzG9"
+   ],
+   "ab": [
+    0.0308,
+    0.6856
    ]
   },
   {
@@ -3352,6 +4636,10 @@
    "droppedDuplicate": [
     "1rgiT4uYWXCMVA0d-9p9wcfbkLslxZQv2",
     "16yc5sxr13xbJcCbrfj9dKURDm_yfW7M9"
+   ],
+   "ab": [
+    0.0308,
+    0.6856
    ]
   },
   {
@@ -3364,6 +4652,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1dYaiQuHNn6GBUxLDMYwR3NBDG0IotSb5"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -3377,6 +4669,10 @@
    "droppedDuplicate": [
     "1tw8RVGT6Xuku-23iVXs3fmfdBCySBwWA",
     "1NnT2qFnbSCjZXU7bggxbha3W5mwmZ5W2"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -3389,6 +4685,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1lOMa3aMOS6lpBGeN_Gc3pK0dKRe64Tb1"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -3401,6 +4701,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1FYE6ChqvtmF-a9Di_r0_cIm6WBVeoQbr"
+   ],
+   "ab": [
+    0.0308,
+    0.4329
    ]
   },
   {
@@ -3413,6 +4717,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1GosCOosSV6cu0J7Zk-mjuqi_51ZWecYI"
+   ],
+   "ab": [
+    0.0308,
+    0.6363
    ]
   },
   {
@@ -3425,6 +4733,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1WMlG3UkPCJbE3gEG8aqDyuq48pwijHq-"
+   ],
+   "ab": [
+    0.0308,
+    0.6856
    ]
   },
   {
@@ -3437,6 +4749,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1r7oBqDo7n4aOffjZFWrMt3IUWTKuPtRs"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -3449,6 +4765,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1FAm2V1GtvOTcodS-5L0RRZ8BmUqC1WEc"
+   ],
+   "ab": [
+    0.0308,
+    0.6856
    ]
   },
   {
@@ -3461,6 +4781,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1AaCmsmpke5weIwrA7Q6xRTfwq9Gy9XL-"
+   ],
+   "ab": [
+    0.0308,
+    0.5637
    ]
   },
   {
@@ -3473,6 +4797,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1mYhPjdix7aB1PExR4AEm6YOlw5Oh65zz"
+   ],
+   "ab": [
+    0.0308,
+    0.544
    ]
   },
   {
@@ -3485,6 +4813,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1rkErTxv1i5MmeHqU9n5otCHtOLaPcPsY"
+   ],
+   "ab": [
+    0.0308,
+    0.587
    ]
   },
   {
@@ -3497,6 +4829,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1Lme4K6XJu8DxbKeG476MRkaJwKP0EoT1"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -3509,6 +4845,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1_KqC1_3LPguM7wPII5DW3PRrYgxMnAEy"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -3521,6 +4861,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1-Dml8uZwyjWqyPVM1emUT-u6JULS9HK7"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -3533,6 +4877,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1Ha14nQITQehzAQlipFbvRNJR5rDy3qcT"
+   ],
+   "ab": [
+    0.0308,
+    0.8361
    ]
   },
   {
@@ -3545,6 +4893,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1lFq0aEsN_NjOsojFzcG8-t3A-pOLlI3I"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -3557,6 +4909,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1MLCynJRNN6slwh2mHzIHzTC9ZfgPI0O8"
+   ],
+   "ab": [
+    0.0308,
+    0.8361
    ]
   },
   {
@@ -3566,7 +4922,11 @@
    "model": "Hongqi EH7",
    "file_id": "1-QQBtQGhZhvq9KzpMQQmdGnWcwtn1pxH",
    "md5": "07028be5f3f38651cba71eb6b6165d7a",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6363
+   ]
   },
   {
    "handle": "hongqi-h5-2018-interior-protection-kit",
@@ -3575,7 +4935,11 @@
    "model": "Hongqi H5",
    "file_id": "1O8tuuB7LrlRhMiJAqJqUDRXZMUUCPtpb",
    "md5": "64f535e58d7532dc3f5f88ca394fb776",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "hongqi-h5-2023-interior-protection-kit",
@@ -3584,7 +4948,11 @@
    "model": "Hongqi H5",
    "file_id": "1beb6iffpl_td7aECWULTm4MjZJyKz5qK",
    "md5": "89ab92516c5cf5178b09bf7c5a4ca82f",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.4652
+   ]
   },
   {
    "handle": "hongqi-h9-2021-interior-protection-kit",
@@ -3593,7 +4961,11 @@
    "model": "Hongqi H9",
    "file_id": "1xPq2i09GCjbXqciq8j6WOfD4dwQRlYAI",
    "md5": "da27a038665c33510af4343e6a1d5489",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6363
+   ]
   },
   {
    "handle": "hongqi-hq9-2022-interior-protection-kit-pre-cut-film",
@@ -3602,7 +4974,11 @@
    "model": "Hongqi HQ9",
    "file_id": "1Cz072nX2RtcfCQTs6-IJqS8jtqO8XvPT",
    "md5": "45a66a743a83daf0812be7bc80ac16d8",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6363
+   ]
   },
   {
    "handle": "hongqi-hs3-2027-2024-interior-protection-kit-pre-cut-film",
@@ -3611,7 +4987,11 @@
    "model": "Hongqi HS3",
    "file_id": "1ynJILprbzDzh7-tphJ6Pq_9oDwEgcD5i",
    "md5": "65cf00a28fe475a032c871d1c688d25e",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "hongqi-hs5-2020-interior-protection-kit",
@@ -3620,7 +5000,11 @@
    "model": "Hongqi HS5",
    "file_id": "13eeYaCmr4g6wShsEo1dWByBfSs9DATbD",
    "md5": "0feeada2bf3e8340d7360f4a6c85d726",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7859
+   ]
   },
   {
    "handle": "hyundai-elantra-cn7-interior-protection-kit-2020-2026",
@@ -3629,7 +5013,11 @@
    "model": "Hyundai Elantra CN7",
    "file_id": "1B4ykoWGk7STRODmHA94Z6BQNF5OoPV23",
    "md5": "221d97e1384b430d424c241257d51b50",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "hyundai-palisade-interior-protection-kit-2020-2024",
@@ -3638,7 +5026,11 @@
    "model": "Hyundai Palisade",
    "file_id": "1ZtQvolyUmOFtRYXiY8XUI6ERPsgAhbmi",
    "md5": "7349c407248e0318a6ec6b002bf13140",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7859
+   ]
   },
   {
    "handle": "hyundai-santa-fe-interior-protection-kit-2021-2023",
@@ -3647,7 +5039,11 @@
    "model": "Hyundai Santa Fe",
    "file_id": "1_iT4hRVCO6nCt2PvX9lSxl_XryHbhL2s",
    "md5": "c9aaf2e4671f5471219fe35439f942c4",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.8361
+   ]
   },
   {
    "handle": "hyundai-solaris-accent-interior-protection-kit-2020-2022",
@@ -3656,7 +5052,11 @@
    "model": "Hyundai Staria",
    "file_id": "1r_XbPT4AvIO4a8XzNHeKqZQH2Ry8i4B7",
    "md5": "a0e7a98d8f5f79a92c98b930afb97e35",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "hyundai-tucson-interior-protection-kit-2020-2024",
@@ -3665,7 +5065,11 @@
    "model": "Hyundai Tucson",
    "file_id": "1s6arnOUTRdO9jS67Dlx6nFQtqNavmErM",
    "md5": "91e8d7ecc4c746de610e5b7f12096ffc",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7859
+   ]
   },
   {
    "handle": "hyundai-tucson-interior-protection-kit-2025-2027",
@@ -3674,7 +5078,11 @@
    "model": "Hyundai Tucson",
    "file_id": "1GskC15U2NVLtOtizB_T4X_WGmyQuNw3Z",
    "md5": "6d979610f357c8ed0d941fdc71e47318",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "icar-03t-2024-interior-protection-kit-pre-cut-film-copy",
@@ -3683,7 +5091,11 @@
    "model": "iCar 03T",
    "file_id": "1mtu2PzTCQxT7gIpDkzoIi49uYfGyloRs",
    "md5": "22947148141ecd21a103f8044fdb468d",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "icar-v27-2026-2027-interior-protection-kit-pre-cut-film",
@@ -3692,7 +5104,11 @@
    "model": "iCar V27",
    "file_id": "1qYYTczN_Mp9mts0o9NwnACKqiR5nzM-b",
    "md5": "54feb46b9e45fb0ef60df2f1a2fbf3ec",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6363
+   ]
   },
   {
    "handle": "im-5-2025-interior-protection-kit-pre-cut-film",
@@ -3701,7 +5117,11 @@
    "model": "IM 5",
    "file_id": "1Q-Fl94TU5yGKMfKyI4GqfRt41CigMVjz",
    "md5": "da620f4ab2e8d7bb98b14e9d544eb08d",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.7851
+   ]
   },
   {
    "handle": "im-l6-2024-interior-protection-kit-pre-cut-film",
@@ -3710,7 +5130,11 @@
    "model": "IM L6",
    "file_id": "1Nq114HXBibl3KHUjp78VSicmiKHlGX3s",
    "md5": "a94efe4c24af6db6d7d0a637f2667c63",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.5485
+   ]
   },
   {
    "handle": "im-ls6-2026-2027-interior-protection-kit-pre-cut-film",
@@ -3719,7 +5143,11 @@
    "model": "IM LS6",
    "file_id": "1rrDmWHVcmL97JSa3adi_TDuBjf9FVBFu",
    "md5": "afa68a59f02e8d10db4a3df9e5f3802d",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.6847
+   ]
   },
   {
    "handle": "im-ls7-2023-2027-interior-protection-kit-pre-cut-film",
@@ -3728,7 +5156,11 @@
    "model": "IM LS7",
    "file_id": "1cHUtnfi9Gd7CcNS38o114IcpB6MGeG7-",
    "md5": "e4d72d1a3f4f8d093eba4f73a3acbe42",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.7851
+   ]
   },
   {
    "handle": "im-ls8-2026-2027-interior-protection-kit-pre-cut-film",
@@ -3737,7 +5169,11 @@
    "model": "IM LS8",
    "file_id": "1XrDF3OL9NTfKvavylHftAQU5qSK25hiH",
    "md5": "9ecf49d2e069026a2f7f5b27fab90a0e",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.6847
+   ]
   },
   {
    "handle": "infiniti-qx50-interior-protection-kit-2018-2024",
@@ -3749,6 +5185,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1_x__8SXhKRfqzNbotWVrWO-OqvTuUlLL"
+   ],
+   "ab": [
+    0.0317,
+    0.7349
    ]
   },
   {
@@ -3761,6 +5201,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1CwmzfJjdAJQON49NCEPnENfeQymFBYxL"
+   ],
+   "ab": [
+    0.0317,
+    0.6847
    ]
   },
   {
@@ -3773,6 +5217,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1FNDUum5_p-w5uymPu93VxPoazS_Zjxge"
+   ],
+   "ab": [
+    0.0317,
+    0.6847
    ]
   },
   {
@@ -3785,6 +5233,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1vfq5qYnnu3e_ODBRN06Q4uZAyLEe7PMg"
+   ],
+   "ab": [
+    0.0317,
+    0.6354
    ]
   },
   {
@@ -3794,7 +5246,11 @@
    "model": "JAC J7",
    "file_id": "1P7Pe-NbREmA57F51UCbh-ENkzupeAuys",
    "md5": "2dda6a2cafa8de67d3b6e81a2ed9654d",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.7349
+   ]
   },
   {
    "handle": "jac-js6-interior-protection-kit-2020-2024",
@@ -3803,7 +5259,11 @@
    "model": "JAC JS6",
    "file_id": "1DxVvMBDrmLAzmtvkypukIb8HdVOlGYPz",
    "md5": "0bbbd5da57e60839ef8030538447b648",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.7349
+   ]
   },
   {
    "handle": "jac-js7-2027-2025-interior-protection-kit-pre-cut-film",
@@ -3812,7 +5272,11 @@
    "model": "JAC JS7",
    "file_id": "1VQtnrJZW4axWAsAxGTe7NXlTfq2VEqbP",
    "md5": "647243a40ef09946316a42b7cd7a7aeb",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.7349
+   ]
   },
   {
    "handle": "jac-s8-2026-2027-interior-protection-kit-pre-cut-film",
@@ -3821,7 +5285,11 @@
    "model": "JAC S8",
    "file_id": "1oXxy5-QD11mAP1aJvnU4SyGK_vLVu8Ej",
    "md5": "c380cafe10f80880bbf66feddc460432",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.6847
+   ]
   },
   {
    "handle": "jaecoo-5-2026-2027-interior-protection-kit-pre-cut-film",
@@ -3830,7 +5298,11 @@
    "model": "Jaecoo 5",
    "file_id": "1EpcFOKjmghktVBS-t_1J6nqxU9N6kp3D",
    "md5": "51353be1c0e635e504dd255aa053c9e3",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.8352
+   ]
   },
   {
    "handle": "jaecoo-j7-interior-protection-kit-2027-2026",
@@ -3839,7 +5311,11 @@
    "model": "Jaecoo J7",
    "file_id": "1Tz-FJJOO_F1hEXpq7QwzFcE7-uYwfJs4",
    "md5": "08f812737beecfb7d558f5a3126f7ec4",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.6354
+   ]
   },
   {
    "handle": "jaecoo-j8-2025-2027-interior-protection-kit-pre-cut-film",
@@ -3848,7 +5324,11 @@
    "model": "Jaecoo J8",
    "file_id": "1dz397npdgmiGoMbcv5UD3CKOUFIPVXSa",
    "md5": "153da076d144b2216f116113dc0bdbfa",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.7349
+   ]
   },
   {
    "handle": "jaguar-f-pace-interior-protection-kit-2020-2024",
@@ -3857,7 +5337,11 @@
    "model": "Jaguar F-Pace",
    "file_id": "12BIq90sbEyKdCDNB85L4dE-3Jk0t4nKl",
    "md5": "e6ecc82eecf8c423585421723e6538de",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.6354
+   ]
   },
   {
    "handle": "jaguar-f-type-interior-protection-kit-2021-2024",
@@ -3866,7 +5350,11 @@
    "model": "Jaguar F-Type",
    "file_id": "1bVAD6pz9UE-SWw1JSgPCgmuaKLwXch-z",
    "md5": "2aa85f5a24a72633104912bf756dcaf9",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.6847
+   ]
   },
   {
    "handle": "jaguar-i-pace-interior-protection-kit-2021-2024",
@@ -3875,7 +5363,11 @@
    "model": "Jaguar I-Pace",
    "file_id": "1bQUPwbb9ahFLM16CNqPyKRu_wfPYl6Pq",
    "md5": "eaec929dd36c6a7435eff6f19a3db231",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.7349
+   ]
   },
   {
    "handle": "jaguar-xj-interior-protection-kit-2016",
@@ -3884,7 +5376,11 @@
    "model": "Jaguar XJ",
    "file_id": "1i1GU89FJDTG4u2WXcpv97Z5MULOjm9Q7",
    "md5": "ea32f4080f20d811c3611c910eca8c63",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.6847
+   ]
   },
   {
    "handle": "jeep-grand-cherokee-4xe-2022-2024-interior-protection-kit-pre-cut-film",
@@ -3896,6 +5392,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1-AYxgw17r6sKocyr6BrcJQCKdzDWCFmS"
+   ],
+   "ab": [
+    0.0308,
+    0.6363
    ]
   },
   {
@@ -3908,6 +5408,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1HadJgDLs02umIPdefrilAS-eX5eTZeQG"
+   ],
+   "ab": [
+    0.0308,
+    0.6363
    ]
   },
   {
@@ -3917,7 +5421,11 @@
    "model": "Jetour Dashing",
    "file_id": "1Xf7kV--pT3Bo1sDHOWXVCboTpY0iZD_J",
    "md5": "095e5b08c96118a976393ebcd31aac60",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6363
+   ]
   },
   {
    "handle": "jetour-t1-interior-protection-kit-2025-2026",
@@ -3929,6 +5437,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1PVoPRyY8RmvmDuYX7yp8aJam-6-wKen_"
+   ],
+   "ab": [
+    0.0317,
+    0.7349
    ]
   },
   {
@@ -3941,6 +5453,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1MgiD6e4Uq7J_kAhchSyh4c4B0ZpbytDM"
+   ],
+   "ab": [
+    0.0317,
+    0.7851
    ]
   },
   {
@@ -3953,6 +5469,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1g9GKdZDzIC9vYLes6R6WGj1dHUZ6C-PY"
+   ],
+   "ab": [
+    0.0317,
+    0.7349
    ]
   },
   {
@@ -3965,6 +5485,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1LLp03SxvaXM9m4BOKLZvUKniZyZ6PpGR"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -3978,6 +5502,10 @@
    "droppedDuplicate": [
     "1RWwLVhCk1HYMejtQaOmKqrPZfBro3cpA",
     "1FT8S0gXfz8jbMOZfu8pkQYUi4adVOVVX"
+   ],
+   "ab": [
+    0.0317,
+    0.6847
    ]
   },
   {
@@ -3990,6 +5518,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1itlR4OazxGNxuj92bSHJR4DNXHhnqXOy"
+   ],
+   "ab": [
+    0.0308,
+    0.7859
    ]
   },
   {
@@ -3999,7 +5531,11 @@
    "model": "Jetour X95",
    "file_id": "1dBXckLDylpqJE8PVWtWfj9nYF2_FxTzp",
    "md5": "1a1a2f3a551e4daf15a7abb19dfd71bc",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.6847
+   ]
   },
   {
    "handle": "kaiyi-x3-2022-interior-protection-kit-pre-cut-film",
@@ -4008,7 +5544,11 @@
    "model": "Kaiyi X3",
    "file_id": "1HEy_ohkrbxSCS6t9N0mWR2-LSTaIIZGc",
    "md5": "fefc432c3946204514dd5376f92b3e67",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "kaiyi-x3-pro-2023-2027-interior-protection-kit-pre-cut-film",
@@ -4017,7 +5557,11 @@
    "model": "Kaiyi X3 Pro",
    "file_id": "1CmF_Sl__al5rwt0ryNBf6kgjx_SRucBc",
    "md5": "b97e907875baafb32527564b875f7e0d",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "kaiyi-x7-2025-2027-interior-protection-kit-pre-cut-film",
@@ -4026,7 +5570,11 @@
    "model": "Kaiyi X7",
    "file_id": "1h3JU2GfSjtafc9_w0FsT2qNZ9UgiDxVY",
    "md5": "09e3e9f7a3aba4f5d3b0fb5fe793f590",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7859
+   ]
   },
   {
    "handle": "keep-your-opel-grandland-2027-2025-protection-kit",
@@ -4035,7 +5583,11 @@
    "model": "Opel Grandland",
    "file_id": "17hTsaL6FXIoj92eaqlhHWP5Q-CVyWLDm",
    "md5": "c57342b2c5b595faf082c0177c467985",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7859
+   ]
   },
   {
    "handle": "kgm-actyon-2027-2024-interior-protection-kit",
@@ -4044,7 +5596,11 @@
    "model": "KGM Actyon",
    "file_id": "1_VCh2P7uhNb69gd0eG_mOwcKwlXqccPO",
    "md5": "e59c3c9adcead13bbae3728e5e2aaf91",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.7851
+   ]
   },
   {
    "handle": "kia-carnival-interior-protection-kit-2021-2024",
@@ -4053,7 +5609,11 @@
    "model": "Kia Carnival",
    "file_id": "1RZUwk4Kkjwlk11dZ6A874JCryj5B2q7G",
    "md5": "e0dba2d2b48487f39d87e3d030043360",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "kia-ceed-interior-protection-kit-2019",
@@ -4062,7 +5622,11 @@
    "model": "Kia Ceed",
    "file_id": "1ps5Bjfh7r6FmCbi9hQkp2a_MNN_rlDw1",
    "md5": "e3d3225a28e5284b5a40ef6774005301",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "kia-ceed-interior-protection-kit-2020-2023",
@@ -4071,7 +5635,11 @@
    "model": "Kia Ceed",
    "file_id": "1L7hp5Xu6MZvQDVCbWT6MA9YRFw9Mw3Y4",
    "md5": "4f8b2b2ffaa8ce1569b842a826f87526",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "kia-k4-2026-2027-interior-protection-kit-pre-cut-film",
@@ -4080,7 +5648,11 @@
    "model": "Kia K4",
    "file_id": "1R2jYa8kRH_PclcHcqQrnsXB6o6XBXkuZ",
    "md5": "94480089b8650c4cbde602a51ffce9e2",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.5252
+   ]
   },
   {
    "handle": "kia-seltos-interior-protection-kit-2024-2026",
@@ -4089,7 +5661,11 @@
    "model": "Kia Seltos",
    "file_id": "1W_LOvklIHHHMoF7M0w4243G4_K1sgFeB",
    "md5": "e1c9d9c508be3cb43b9b0c7698d70c4b",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "kia-sorento-interior-protection-kit-2018-2021",
@@ -4098,7 +5674,11 @@
    "model": "Kia Sorento Prime",
    "file_id": "1SPGxz6ItBY5ReDhIn83Xy3PeT6u-8vJg",
    "md5": "c20c558312afa1ca0a4fc1030b265f0a",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "kia-sorento-interior-protection-kit-2024-2027",
@@ -4107,7 +5687,11 @@
    "model": "Kia Sorento",
    "file_id": "1yM4NxiZIgEk9nE2O3SU5tocR-D7u4V2Q",
    "md5": "7d2fe136c324035e12e8a527d1676b9d",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "kia-soul-interior-protection-kit-2020-2022",
@@ -4116,7 +5700,11 @@
    "model": "Kia Soul",
    "file_id": "15iGUA5W-YnpTdNyA_8kMa-mkl-KyJXVI",
    "md5": "141fd64fcee5598b7eab74dca0053be5",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.8361
+   ]
   },
   {
    "handle": "kia-sportage-2026-2027-interior-protection-kit-pre-cut-film",
@@ -4125,7 +5713,11 @@
    "model": "Kia Sportage",
    "file_id": "1N0UMA1V87bWZSL6HGuRveZTqAps9Ldfm",
    "md5": "cbdb6eddf8d632a6ebc9ace7a2217f96",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7859
+   ]
   },
   {
    "handle": "kia-sportage-interior-protection-kit-2019-2021",
@@ -4134,7 +5726,11 @@
    "model": "Kia Sportage",
    "file_id": "1VwXknvSFj3fxmsYxPjiu2ACxK2nix6Y-",
    "md5": "caf47667a39cf9a11bef91a3178b5145",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.8361
+   ]
   },
   {
    "handle": "kia-stinger-interior-protection-kit-2019-2020",
@@ -4143,7 +5739,11 @@
    "model": "Kia Stinger GT",
    "file_id": "16bgUcofzdBytzPqDiaU6G962ADW6O2nA",
    "md5": "18ef979e5af4bab580a1dd61bd61887d",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "kia-stinger-interior-protection-kit-2021-2023",
@@ -4152,7 +5752,11 @@
    "model": "Kia Stinger GT",
    "file_id": "1xx3_Hp-7MpxAdd3ilOk2Hvj4mirAWB_m",
    "md5": "d49828bbfc5cb1073f235c6a3bdf7455",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "kia-xceed-interior-protection-kit-2021-2024",
@@ -4161,7 +5765,11 @@
    "model": "Kia Xceed",
    "file_id": "1WWgZcVvMaD_MOGGOliELY_T50fqifgWX",
    "md5": "6d87d6bc212637b63f35464961d16ee6",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "lamborghini-aventador-interior-protection-kit-2019-2023",
@@ -4170,7 +5778,11 @@
    "model": "Lamborghini Aventador",
    "file_id": "1ivafwu4ShZE_DbR9nYov-iyL7_L1Xb5s",
    "md5": "f41fbe361f2f99a196c9baf6fc0d5fbf",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "land-rover-defender-interior-protection-2020-2024",
@@ -4179,7 +5791,11 @@
    "model": "Land Rover Range Rover Defender",
    "file_id": "17tP1eKJ1nTnkqQJmJLbUNKR7LmY6zf0b",
    "md5": "c979efcaadcd7d949e970dbfc4312a52",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7859
+   ]
   },
   {
    "handle": "land-rover-evoque-interior-protection-2020-2023",
@@ -4188,7 +5804,11 @@
    "model": "Land Rover Range Rover Evoque",
    "file_id": "1t5zlkVwCwWYgkMoGt5CBNiga7MWixzNZ",
    "md5": "b4499c0fbab23d2cc9ab7a5a4bb04d61",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "land-rover-range-rover-discovery-interior-protection-kit-2021-2027",
@@ -4197,7 +5817,11 @@
    "model": "Land Rover Range Rover Discovery",
    "file_id": "1C9_45DtNZiJdC0zVVasdocLdBmpjyvVS",
    "md5": "bfa8969aa7feae6d67f636e98abc3ab8",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6363
+   ]
   },
   {
    "handle": "land-rover-range-rover-discovery-sport-interior-protection-kit-2019-2023",
@@ -4206,7 +5830,11 @@
    "model": "Land Rover Range Rover Discovery 2019-2023 Sport",
    "file_id": "1dKgZMeKPp4Hmwq4fWzvN1gOSj9rd6d61",
    "md5": "43a6652df0716647ffec23d58d4f7bdf",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "land-rover-range-rover-evoque-2026-2024-interior-protection-kit-pre-cut-film",
@@ -4215,7 +5843,11 @@
    "model": "Land Rover Range Rover Evoque",
    "file_id": "11UYuhNSp6GsZjsr6yb5n7IGOddevcuOi",
    "md5": "901f0479d3f5545420fffd566ae7626c",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "land-rover-range-rover-interior-protection-kit-2023-2024",
@@ -4224,7 +5856,11 @@
    "model": "Land Rover Range Rover",
    "file_id": "1yPKbj91PQHC8QGae_-zz-hCJfW65kC91",
    "md5": "8d51a51afea4432104fd742754d2bd5e",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.5359
+   ]
   },
   {
    "handle": "land-rover-range-rover-sport-interior-protection-kit-2018-2022",
@@ -4233,7 +5869,11 @@
    "model": "Land Rover Range Rover Sport",
    "file_id": "1tyTJs87_-WKgnLxLksZOB7rz_g0DfHTA",
    "md5": "b831289a5f23e85b091842f4803efbbd",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "land-rover-range-rover-sport-interior-protection-kit-2023-2027",
@@ -4242,7 +5882,11 @@
    "model": "Land Rover Range Rover Sport",
    "file_id": "1dHY2u6gRLyVnFlvRMR7OX789_6ttpmK4",
    "md5": "51b1a1adcce9b994dee04994c96e80fe",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.5861
+   ]
   },
   {
    "handle": "land-rover-range-rover-vogue-interior-protection-kit-2013-2016",
@@ -4251,7 +5895,11 @@
    "model": "Land Rover Range Rover Vogue",
    "file_id": "1x6sax3lLk-5Xj2K6lYuU_KCF69pjh7Fx",
    "md5": "e4aab7d826e1150073293e7a308115e2",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6363
+   ]
   },
   {
    "handle": "land-rover-sport-interior-protection-2018-2022",
@@ -4260,7 +5908,11 @@
    "model": "Land Rover Range Rover Sport",
    "file_id": "1yg7QLD_VPTSw6mVxcV3biXrlkbuIckhb",
    "md5": "fac750c1eed3074434e84e50ed04cd6e",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.415
+   ]
   },
   {
    "handle": "land-rover-velar-interior-protection-2019-2023",
@@ -4269,7 +5921,11 @@
    "model": "Land Rover Range Rover Velar",
    "file_id": "1VeLTnmLVJ1z6C5Nz3QMQi7GYOKGlB-N_",
    "md5": "8dd4acd1696ad453b2d17a3c97b2d568",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "lexus-es-2025-interior-protection-kit-pre-cut-film",
@@ -4281,6 +5937,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1DtXTF04lsITNt6k_v4sU5q1WD2P_q4mx"
+   ],
+   "ab": [
+    0.0308,
+    0.6856
    ]
   },
   {
@@ -4293,6 +5953,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1rESbcYv030jOY8mV4k4h_ZfarWyauYqw"
+   ],
+   "ab": [
+    0.0308,
+    0.415
    ]
   },
   {
@@ -4305,6 +5969,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1st3YtL7652V5Fc6A-vTT-1pBbXRejsvS"
+   ],
+   "ab": [
+    0.0308,
+    0.5342
    ]
   },
   {
@@ -4317,6 +5985,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1eUeuPKKpQ5N5QKGlGluF4lVd9xTSTLo4"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -4329,6 +6001,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1o0AdRDsTCitE8EBGAs17p5Fkognpm7uI"
+   ],
+   "ab": [
+    0.0308,
+    0.6856
    ]
   },
   {
@@ -4341,6 +6017,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1_-1mfYfYQ4iJS-Pnsb27yg6IwaD1NnNC"
+   ],
+   "ab": [
+    0.0308,
+    0.7859
    ]
   },
   {
@@ -4353,6 +6033,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1OosxJrTt6tSAUhKSZaoqlosrZMy_nhET"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -4365,6 +6049,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1Gmf_IV-uHw66pytmYctvuYTtIDycoqme"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -4377,6 +6065,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1fGXBCj_7UmbLSJqXkUOwYKYTa39uzv28"
+   ],
+   "ab": [
+    0.0308,
+    0.6363
    ]
   },
   {
@@ -4389,6 +6081,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1otqPcZEmoe-YYFJmPo7aa7np-TsvRg1H"
+   ],
+   "ab": [
+    0.0308,
+    0.6363
    ]
   },
   {
@@ -4401,6 +6097,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1JIJJGKqDD6MPhLVXn9qmVMBckRq3DHdl"
+   ],
+   "ab": [
+    0.0308,
+    0.7859
    ]
   },
   {
@@ -4413,6 +6113,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1pLI0XehInZLw6xgouyRNhdvMmz2GeY1X"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -4425,6 +6129,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "12MbJae2CK3p0i_D6P9N-RGfowTyvBUvC"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -4434,7 +6142,11 @@
    "model": "Lynk & Co 03",
    "file_id": "1AyMOSyUB8EAah2UXkGyGQHd2rF2jtqY3",
    "md5": "0829d9eabd4181be80ad820b77393ef1",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "lynk-co-06-2024-interior-protection-kit-pre-cut-film",
@@ -4443,7 +6155,11 @@
    "model": "Lynk & Co 06",
    "file_id": "1PHe0lYiSEeJ1UWDv-ZfTYpKLqL5w7eO1",
    "md5": "e579f3911d238bfe7bf0a5bc493c6aad",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "lynk-co-07-2024-interior-protection-kit-pre-cut-film",
@@ -4452,7 +6168,11 @@
    "model": "Lynk & Co 07",
    "file_id": "1v8mg3XqfDQqX_JKhtj6ajWhTKh7k2voO",
    "md5": "399efacd87ef380be6acf196fe6fb735",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "lynk-co-08-2024-2027-interior-protection-kit-pre-cut-film",
@@ -4464,6 +6184,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1bZKKlFnOxtUcrBmi2hm6FK2fsaLX_6N4"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -4476,6 +6200,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "16MmX2rNnJ-dYqNd48qu8PFvnPGlMH3T9"
+   ],
+   "ab": [
+    0.0308,
+    0.6856
    ]
   },
   {
@@ -4485,7 +6213,11 @@
    "model": "Lynk & Co Z20",
    "file_id": "1A__E_VYpDCnVaBwSL4Xotau_MTA25XTN",
    "md5": "fa012b0e7fae7373d3ca183eaaf2e46d",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "maserati-ghibli-interior-protection-kit-2020-2024",
@@ -4494,7 +6226,11 @@
    "model": "Maserati Ghibli",
    "file_id": "1xRLG6j46mwilBWOWYZAShIEt1bnLyuQf",
    "md5": "985e0b7f06e0af15022d2610c83cbf08",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.4929
+   ]
   },
   {
    "handle": "maserati-levante-interior-protection-2019-2024",
@@ -4503,7 +6239,11 @@
    "model": "Maserati Levante",
    "file_id": "1_-vPGkeYogH4GGgZw2RpZfi_jNCIJRrH",
    "md5": "9cbac037ed00299f28cdb75eb0ab0f4f",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "maserati-quattroporte-interior-protection-kit-2022-2023",
@@ -4512,7 +6252,11 @@
    "model": "Maserati Quattroporte",
    "file_id": "1zvH7XwknFBF7Dnhv2WKPCsjnwarbrjpC",
    "md5": "2adf796d6a1cbbdf60f9f8e34aa03e22",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.4911
+   ]
   },
   {
    "handle": "mazda-3-interior-protection-2020-2024",
@@ -4524,6 +6268,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1h4HJAJWP7DjkNRKG8IE8B7QckCsSE86Z"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -4536,6 +6284,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1H8KQugVa4LfwHGCy4whBV3CshswCdtGQ"
+   ],
+   "ab": [
+    0.0308,
+    0.6856
    ]
   },
   {
@@ -4548,6 +6300,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1io_2AZ_cfNJueJLepsWOF_jFbvgMLIkj"
+   ],
+   "ab": [
+    0.0308,
+    0.5673
    ]
   },
   {
@@ -4560,6 +6316,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "10OFDXHFs0SZ0PbYaWPrkzFK3qWXKeg7I"
+   ],
+   "ab": [
+    0.0308,
+    0.6856
    ]
   },
   {
@@ -4572,6 +6332,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1nfVQ3H3TZpefoOgpOpkLDMEk5ABfeY_l"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -4581,7 +6345,11 @@
    "model": "Mercedes-Benz A-Class",
    "file_id": "1Ib6FjF_8-oAgKiJXa7rkOSwIISDXoaJl",
    "md5": "fa90b5cabf06ef545857d7987ce72546",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.415
+   ]
   },
   {
    "handle": "mercedes-benz-a-class-2024-2027-interior-protection-kit",
@@ -4590,7 +6358,11 @@
    "model": "Mercedes-Benz A-Class",
    "file_id": "1SMrt4omHs4lgHkVS1-_X7hcNcriFQYSR",
    "md5": "bdda1044a739ef062ae0055216c3a620",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.441
+   ]
   },
   {
    "handle": "mercedes-benz-amg-gt-2027-2024-interior-protection-kit-pre-cut-film",
@@ -4599,7 +6371,11 @@
    "model": "Mercedes-Benz AMG GT",
    "file_id": "1zYesF4mcRYRkdSu59wgmszx20WrEDJhm",
    "md5": "ca4f52bb854c681ee48b069fe433b237",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.5368
+   ]
   },
   {
    "handle": "mercedes-benz-cla-class-2027-2026-interior-protection-kit",
@@ -4608,7 +6384,11 @@
    "model": "Mercedes-Benz CLA-Class",
    "file_id": "1SrJoHQW6Dg7tsLitloJMScJ4Mr-YUsGo",
    "md5": "ba840a9dce204c7113656cc7af612d31",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.5861
+   ]
   },
   {
    "handle": "mercedes-benz-cla-class-interior-protection-kit-2024",
@@ -4617,7 +6397,11 @@
    "model": "Mercedes-Benz CLA-Class",
    "file_id": "1NK-14wCkJ2kRVWFF5VYcVlSGT-m05xlw",
    "md5": "0156d04c39bff9bb2e06abed0ae0a416",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.441
+   ]
   },
   {
    "handle": "mercedes-benz-cle-class-interior-protection-kit-2024-2027",
@@ -4626,7 +6410,11 @@
    "model": "Mercedes-Benz CLE-Class",
    "file_id": "1khPcqweIUE4prFRSPZAD_lhtnuHGkpS5",
    "md5": "5a21afa5061cff408963c82d41b23f10",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "mercedes-benz-e-class-interior-protection-kit-2024-2027",
@@ -4635,7 +6423,11 @@
    "model": "Mercedes-Benz E-Class",
    "file_id": "17kZMKgZmvBK5HIYZIKogOkn3XoqJ8eTs",
    "md5": "414b11803aa5a302afec922bf20a51ed",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.5861
+   ]
   },
   {
    "handle": "mercedes-benz-eqa-class-2021-2026-interior-protection-kit-pre-cut-film",
@@ -4644,7 +6436,11 @@
    "model": "Mercedes-Benz EQA-Class",
    "file_id": "1HO3GVexIlLUvCkeVangoVY8yyFZJis1d",
    "md5": "a73a8192c643df16ad47892ab160158f",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "mercedes-benz-eqe-class-interior-protection-kit-2023-2027",
@@ -4656,6 +6452,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1HCnRV15VttenUAlsA_qT1KnJR3JGmxNh"
+   ],
+   "ab": [
+    0.0308,
+    0.5234
    ]
   },
   {
@@ -4665,7 +6465,11 @@
    "model": "Mercedes-Benz EQS-Class",
    "file_id": "1_dJrxcaFhyKxItVDhri0jjR2zSMaYQ9T",
    "md5": "64b9247dd641c2e67773383d974b1907",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "mercedes-benz-g-class-interior-protection-kit-2025-2027",
@@ -4674,7 +6478,11 @@
    "model": "Mercedes-Benz G-Class",
    "file_id": "1hgF8UmgCxkKitDDRWFWMeXDaNX6Hrxov",
    "md5": "1e82e4c4313c85d90e750df97000e631",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.4356
+   ]
   },
   {
    "handle": "mercedes-benz-glc-class-electric-ev-hyperscreen-2027-interior-protection-kit",
@@ -4686,6 +6494,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1NUWHh61Ji4thVSy9IXozoUGMbMpFgxcl"
+   ],
+   "ab": [
+    0.0326,
+    0.6345
    ]
   },
   {
@@ -4695,7 +6507,11 @@
    "model": "Mercedes-Benz GLC-Class",
    "file_id": "1dmzBPruL-B9gY0VYRoiNdnB7W1B_BuhI",
    "md5": "5bf82f69398af2d2f32859447276fdf5",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.5861
+   ]
   },
   {
    "handle": "mercedes-benz-gle-class-2027-interior-protection-kit-pre-cut-film",
@@ -4707,6 +6523,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1UOJwBqoae4HanxqrX1Q5ICMGQ7U0-37i"
+   ],
+   "ab": [
+    0.0308,
+    0.4517
    ]
   },
   {
@@ -4719,6 +6539,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1XaxpimZMIjog2gC5LVLmyjZoRSug_eOl"
+   ],
+   "ab": [
+    0.0308,
+    0.6363
    ]
   },
   {
@@ -4731,6 +6555,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1AX2pkvk7aKe7ToUXcxTzEnK3j_kSB50i"
+   ],
+   "ab": [
+    0.0308,
+    0.7859
    ]
   },
   {
@@ -4743,6 +6571,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1mPQD6X7RM3qfBtmbjue9jIchRxaRM877"
+   ],
+   "ab": [
+    0.0308,
+    0.4159
    ]
   },
   {
@@ -4752,7 +6584,11 @@
    "model": "Mercedes-Benz Marco Polo",
    "file_id": "1z94I7J2ymyDXz7aB8ypJvj9IIzueZwZv",
    "md5": "b58aa4ad67e206f21fab6ce3da2e9899",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.9006
+   ]
   },
   {
    "handle": "mercedes-benz-s-class-580-interior-protection-kit-2023-2026",
@@ -4764,6 +6600,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1P2mnGV1dWLSX53vTKcHSlZP28JMH-oQp"
+   ],
+   "ab": [
+    0.0308,
+    0.6363
    ]
   },
   {
@@ -4776,6 +6616,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "18jtdBHTUnwaoDZRR7lypaMCotLNN3Y57"
+   ],
+   "ab": [
+    0.0308,
+    0.4177
    ]
   },
   {
@@ -4788,6 +6632,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1c_9U5SVxkiPHHOQO4QV3t5C0lUk7a8HQ"
+   ],
+   "ab": [
+    0.0308,
+    0.5073
    ]
   },
   {
@@ -4800,6 +6648,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1L_ukfGM1pfjlxauXUrGoJNLg1hmNgdYL"
+   ],
+   "ab": [
+    0.0308,
+    0.4598
    ]
   },
   {
@@ -4809,7 +6661,11 @@
    "model": "Mercedes-Benz Vito",
    "file_id": "1vVp7dTo0K62DsGxtJsYwoMdWyItkVW1A",
    "md5": "2e512dd0fe1a75fc933e9c5424770279",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6058
+   ]
   },
   {
    "handle": "mercedes-benz-x-2018-interior-protection-kit-pre-cut-film",
@@ -4818,7 +6674,11 @@
    "model": "Mercedes-Benz X",
    "file_id": "1ZdYCNUXhFRoj6_Toipto3nruBVkacRUp",
    "md5": "a916c1697020d787cde5112f099c8ed9",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "mercedes-c-class-interior-protection-2018-2021",
@@ -4827,7 +6687,11 @@
    "model": "Mercedes-Benz C-Class W205",
    "file_id": "1MS7Njw1dfqqt4V2gEFAVFcZJWs8Iztwr",
    "md5": "934201aeef0c44a6d3d8bec12b16bb3b",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "mercedes-c-class-interior-protection-2022-2026",
@@ -4836,7 +6700,11 @@
    "model": "Mercedes-Benz C-Class W206",
    "file_id": "1c6PrF47oUmm54fN52qe_1l4QzNOmsrLg",
    "md5": "227d4bca733d6312af4ef6b8844fc858",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.5861
+   ]
   },
   {
    "handle": "mercedes-cla-class-interior-protection-2020-2023",
@@ -4845,7 +6713,11 @@
    "model": "Mercedes-Benz CLA-Class",
    "file_id": "1wst2DbkQk_WSuTeR-cpQJebfUCKApEjD",
    "md5": "3562b8fd117fb7ab56262850271da21a",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.415
+   ]
   },
   {
    "handle": "mercedes-cls-class-interior-protection-2019-2024",
@@ -4854,7 +6726,11 @@
    "model": "Mercedes-Benz CLS-Class",
    "file_id": "1_tbBU3e8LwY95Sd2kiD534eOq4YGMFdj",
    "md5": "484f35148f782767d8397881e3977737",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "mercedes-e-class-interior-protection-2020-2023",
@@ -4863,7 +6739,11 @@
    "model": "Mercedes-Benz E-Class W213",
    "file_id": "1XyuF2dGsY6hfFnuCi3sxGJ02OZowJ9zG",
    "md5": "9856a277cc33ef8b4fe0f958361dcc39",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.5503
+   ]
   },
   {
    "handle": "mercedes-eqc-class-interior-protection-2020-2024",
@@ -4875,6 +6755,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "12Kr1858rOhqsIZOkzWHExfXBdtC8L-Sy"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -4884,7 +6768,11 @@
    "model": "Mercedes-Benz G-Class",
    "file_id": "1N9pLQ-v6-EAETvaCzwofpOAKIdzHIE6J",
    "md5": "ea8b87c76f3ce3f5871a7cd8fd1dd25c",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.5861
+   ]
   },
   {
    "handle": "mercedes-gla-class-interior-protection-2020-2024",
@@ -4896,6 +6784,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1WE-zrmTmKXskeBlz2g7WBpwhV0ZrXYbm"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -4905,7 +6797,11 @@
    "model": "Mercedes-Benz GLB-Class",
    "file_id": "1-kF9eTK82qXx5FZJkEXnAH6G233RyiAR",
    "md5": "8e484ea2ba78a53930954e90e0c5be15",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "mercedes-glc-class-interior-protection-2019-2022",
@@ -4917,6 +6813,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1geCof2vkCRhVptnpnyEpT7s49hyS3RiL"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -4929,6 +6829,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1c5e3q491LMgRFrxKlCCe4f0-uKG47SaB"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -4941,6 +6845,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1aIjGBjY_5UDmGt5a2Q4N_OjbToLwGJ9S"
+   ],
+   "ab": [
+    0.0308,
+    0.4876
    ]
   },
   {
@@ -4953,6 +6861,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1cyoaVC7wO7OKOHHfd6zgCp3-6EbjwJhz"
+   ],
+   "ab": [
+    0.0308,
+    0.6856
    ]
   },
   {
@@ -4965,6 +6877,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1204iuSs2Ex-HGQVF7Et4hBZHdBlFyHdC"
+   ],
+   "ab": [
+    0.0308,
+    0.6363
    ]
   },
   {
@@ -4974,7 +6890,11 @@
    "model": "MG 3",
    "file_id": "1p87ul9vrP2XPGPmwKSYnN-Mf4TUEZBUD",
    "md5": "ddeb23a889c765b32c863bb77df3ee40",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.8352
+   ]
   },
   {
    "handle": "mg-7-interior-interior-protection-kit-2023-2027",
@@ -4986,6 +6906,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1HmtVpaYYGdGGFhNsKGgOj4I-TN39F2A5"
+   ],
+   "ab": [
+    0.0317,
+    0.6847
    ]
   },
   {
@@ -4998,6 +6922,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1hc4qBAMQXLffBpYDr-hX7NSPjRuUQ7Tz"
+   ],
+   "ab": [
+    0.0308,
+    0.6856
    ]
   },
   {
@@ -5010,6 +6938,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "15H_waJew-uJ9bLFc6MpSULhTy_n1NkuP"
+   ],
+   "ab": [
+    0.0308,
+    0.4204
    ]
   },
   {
@@ -5022,6 +6954,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1obDO-C7SI-4EItuNLoy60hGdUsmfwhbo"
+   ],
+   "ab": [
+    0.0317,
+    0.6847
    ]
   },
   {
@@ -5034,6 +6970,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1lqq25TV-QP2J_3Afl0-gl-y6Pkbjn_V7"
+   ],
+   "ab": [
+    0.0317,
+    0.4284
    ]
   },
   {
@@ -5046,6 +6986,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1O-L5uipex787SP-gc7MAoPpuM8rgtnIe"
+   ],
+   "ab": [
+    0.0317,
+    0.6847
    ]
   },
   {
@@ -5058,6 +7002,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1q5cYRC8Bla-VNIwo_ktzxymmqeHB4ogZ"
+   ],
+   "ab": [
+    0.0317,
+    0.7349
    ]
   },
   {
@@ -5070,6 +7018,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1LDDhX2cb7LaA5xyXOU_3K2l_91B6l9G4"
+   ],
+   "ab": [
+    0.0317,
+    0.7851
    ]
   },
   {
@@ -5082,6 +7034,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "175dCRLqEcH8hkbTsdTvWDxKDaY-p7jk1"
+   ],
+   "ab": [
+    0.0317,
+    0.7851
    ]
   },
   {
@@ -5094,6 +7050,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1rQ-SilyfYFG6ZWrpjvcoNqNAVIBbVB-E"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -5103,7 +7063,11 @@
    "model": "MG MGS5 EV",
    "file_id": "1eN76HgTXB-GV2t2vDEwAuKnD0ozZGpfP",
    "md5": "e6952e8a416ea1b2f2b6dc2781625e4c",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.8352
+   ]
   },
   {
    "handle": "mg-mulan-2023-interior-protection-kit-pre-cut-film",
@@ -5115,6 +7079,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1FGGuaue1uH1svWoffusWUo8WFSMI6oMf"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -5124,7 +7092,11 @@
    "model": "MG ONE / MG 1",
    "file_id": "14-xbYQ9d6EhKO6vk73XxQdTscP4I5DXG",
    "md5": "3967825ec776523492e4294ec4d32f25",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.527
+   ]
   },
   {
    "handle": "mg-pilot-2021-interior-protection-kit-pre-cut-film",
@@ -5136,6 +7108,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1wOnuHb8WRTNvWI0rUqy974cPpsyJjVsf"
+   ],
+   "ab": [
+    0.0308,
+    0.7859
    ]
   },
   {
@@ -5148,6 +7124,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1oXaSNAIew3qSne0EXnk0AtuBSsDTT2X4"
+   ],
+   "ab": [
+    0.0317,
+    0.6847
    ]
   },
   {
@@ -5160,6 +7140,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "106IHwMz0IeIlYsxy8J_MXU0vOlEp04xA"
+   ],
+   "ab": [
+    0.0317,
+    0.7349
    ]
   },
   {
@@ -5172,6 +7156,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1zcTEFkesVT5husrigIrHL0dLlfqJPFa9"
+   ],
+   "ab": [
+    0.0317,
+    0.5153
    ]
   },
   {
@@ -5184,6 +7172,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1deVq4qbEsQc69MTA1uinkMpJ3YIX719H"
+   ],
+   "ab": [
+    0.0317,
+    0.6847
    ]
   },
   {
@@ -5196,6 +7188,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1w7ZlM9FkK62nZSSytkZTHg19rMXnUTKi"
+   ],
+   "ab": [
+    0.0308,
+    0.6856
    ]
   },
   {
@@ -5205,7 +7201,11 @@
    "model": "MG Xiangjing",
    "file_id": "13HcryyU9XR1n0kzMWazHRC5LqSqFYiQW",
    "md5": "a4fb7f30ce9b0b7a9b098bf8092575fc",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "mg-yep-2023-interior-protection-kit-pre-cut-film",
@@ -5217,6 +7217,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1PBpoDaEPk_uLEwgyr7q-ynFcufoMFjkH"
+   ],
+   "ab": [
+    0.0317,
+    0.4956
    ]
   },
   {
@@ -5229,6 +7233,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1TESfe3yZzCk4bv9dbv2W-i-fvdjBygFx"
+   ],
+   "ab": [
+    0.0308,
+    0.7859
    ]
   },
   {
@@ -5241,6 +7249,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1tHCNgvQew1XjIz1rNLPZvtuD43ViHMW4"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -5253,6 +7265,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1qIz2EdqDxHpJIHELfLn9LAZDR57ePlLP"
+   ],
+   "ab": [
+    0.0317,
+    0.7851
    ]
   },
   {
@@ -5265,6 +7281,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1DuLKUh4YcJb515FhPNGAcp_mC6_y0fZt"
+   ],
+   "ab": [
+    0.0317,
+    0.8352
    ]
   },
   {
@@ -5277,6 +7297,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1_OMSXuceH-WpiUtjqtoiCR97jAXp1sRw"
+   ],
+   "ab": [
+    0.0317,
+    0.7851
    ]
   },
   {
@@ -5289,6 +7313,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1YLaPThWSXZggm_1EDzbg7so9V2lQ_3nX"
+   ],
+   "ab": [
+    0.0317,
+    0.7349
    ]
   },
   {
@@ -5301,6 +7329,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1erLrrhlgjxIVObxgj4hC6v9W_E76vRXB"
+   ],
+   "ab": [
+    0.0317,
+    0.5458
    ]
   },
   {
@@ -5313,6 +7345,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1GQ-y254RZUBgmn0KK0it2LbN9lTdCcKZ"
+   ],
+   "ab": [
+    0.0326,
+    0.734
    ]
   },
   {
@@ -5325,6 +7361,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "13Z14wHulIgskVARDcKWR3TdIl8iTiyej"
+   ],
+   "ab": [
+    0.0317,
+    0.7349
    ]
   },
   {
@@ -5337,6 +7377,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1rQXuU-tDvvsWk9D5Qh4Yojum1V_TDob9"
+   ],
+   "ab": [
+    0.0326,
+    0.6345
    ]
   },
   {
@@ -5349,6 +7393,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "149fTLhhwmBuSNza_Q1CRYc8IJ1asnEQn"
+   ],
+   "ab": [
+    0.0308,
+    0.8361
    ]
   },
   {
@@ -5361,6 +7409,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1ksDj5An1M4TwizUtfws31BiXwTPhK6R2"
+   ],
+   "ab": [
+    0.0317,
+    0.5736
    ]
   },
   {
@@ -5373,6 +7425,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1XAwRLJL0TjpSl-xRp3KikKPN4hMI5Vun"
+   ],
+   "ab": [
+    0.0308,
+    0.7859
    ]
   },
   {
@@ -5385,6 +7441,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1mWw-_lrfzL2Rf1Xw1JNExOzlB9TS_jIT"
+   ],
+   "ab": [
+    0.0308,
+    0.8361
    ]
   },
   {
@@ -5394,7 +7454,11 @@
    "model": "Nissan Qashqai Type 1",
    "file_id": "1MFY0nGbcvUlT_hNlyl5zpre1_YPk8JN8",
    "md5": "3f9c900cf033224899fb8176d3222a50",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.5118
+   ]
   },
   {
    "handle": "nissan-qashqai-type2-protection-kit-2019-2021",
@@ -5406,6 +7470,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1hh3PmZYBvSQTawzp_X88sioVX_HIGIxg"
+   ],
+   "ab": [
+    0.0308,
+    0.4759
    ]
   },
   {
@@ -5415,7 +7483,11 @@
    "model": "Opel Insignia",
    "file_id": "1AwxpKlb8nZTAhIsr_zq1AxBJ8-MH1xpl",
    "md5": "c33757e0830843ff8b30b7795ecfc2e2",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.8361
+   ]
   },
   {
    "handle": "opel-mokka-protection-kit-2022-2026",
@@ -5424,7 +7496,11 @@
    "model": "Opel Mokka",
    "file_id": "1xel_NvHzGDfXrBL8u2YLwDsvDFUoMBy1",
    "md5": "0619fc4e600e91a3a48619eb31e9cd20",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7859
+   ]
   },
   {
    "handle": "peugeot-2008-protection-kit-2020-2026",
@@ -5436,6 +7512,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1G3TFs9Hdsv88mxMbjhAE3OYvC_Hyw6IR"
+   ],
+   "ab": [
+    0.0317,
+    0.7349
    ]
   },
   {
@@ -5448,6 +7528,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1Apb3sGk7iqNjz5vSSvfW_chxgK7k76Hr"
+   ],
+   "ab": [
+    0.0317,
+    0.6847
    ]
   },
   {
@@ -5460,6 +7544,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1vz1q3FhfjimcHAhCdJ03f1X8BpaJXb12"
+   ],
+   "ab": [
+    0.0317,
+    0.7349
    ]
   },
   {
@@ -5472,6 +7560,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1J-96vup3bLYgShBpvagFDVGWVRIkbkgf"
+   ],
+   "ab": [
+    0.0317,
+    0.7851
    ]
   },
   {
@@ -5484,6 +7576,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1s9ADHKXBwqOLvBWO0K_w9CCz6bS8u-6P"
+   ],
+   "ab": [
+    0.0317,
+    0.7349
    ]
   },
   {
@@ -5496,6 +7592,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1wgkvKJHK76UsKn_X-DX3GTWzMoRm5j33"
+   ],
+   "ab": [
+    0.0317,
+    0.6847
    ]
   },
   {
@@ -5509,6 +7609,10 @@
    "droppedDuplicate": [
     "1Gau_ZJzCCQtwKM1yJoMqXH3WjeVAuJjz",
     "1e4TFiKEO54R84rAG_MRwYBmXagemA507"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -5522,6 +7626,10 @@
    "droppedDuplicate": [
     "1c9dtvG2Q49rZdWqAL5DvcKj-i9r5rHHv",
     "11mtmR-TynanTNh_14j-soCfyfMEW7iU0"
+   ],
+   "ab": [
+    0.0308,
+    0.415
    ]
   },
   {
@@ -5531,7 +7639,11 @@
    "model": "Porsche Cayenne",
    "file_id": "1fm_0aVCmpMPfEpRWg005wwhDUOcBtGEI",
    "md5": "5b8a0360d3710841bd58c6f48a770f9c",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "porsche-cayenne-protection-kit-2019-2023",
@@ -5543,6 +7655,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1CZ8nbCVqNSJM3UQyB50jbWRg9yy-XtRe"
+   ],
+   "ab": [
+    0.0308,
+    0.5503
    ]
   },
   {
@@ -5555,6 +7671,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1vexP8T4BUM7T3wXowwr6TRuSr5Q5Aw9i"
+   ],
+   "ab": [
+    0.0308,
+    0.6856
    ]
   },
   {
@@ -5567,6 +7687,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "15oHOnCXH4vsTc59KT4NSULIP5zvrlj_z"
+   ],
+   "ab": [
+    0.0308,
+    0.6856
    ]
   },
   {
@@ -5589,6 +7713,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1AMvYpf1KqjxSqiQClE7jxjeojTScnhsO"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -5598,7 +7726,11 @@
    "model": "Porsche Panamera Type 1",
    "file_id": "1bB0sWR5EFxTjQ5s-zGtCN6NU9rFAHGBf",
    "md5": "b662d5236551bb391014cbe3e3327e85",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.6847
+   ]
   },
   {
    "handle": "porsche-panamera-protection-kit-2018-2023",
@@ -5607,7 +7739,11 @@
    "model": "Porsche Panamera",
    "file_id": "1llofOJd4VQr92xEQKkWRLmGb-jr6iVU4",
    "md5": "910726f60406fc3dcade14e856e77d5c",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6363
+   ]
   },
   {
    "handle": "porsche-panamera-type-2-protection-kit-2017-2023",
@@ -5619,6 +7755,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1LoFKllq2ubs8bPQniQ4CjGYff6kCclay"
+   ],
+   "ab": [
+    0.0317,
+    0.6847
    ]
   },
   {
@@ -5628,7 +7768,11 @@
    "model": "Porsche Taycan",
    "file_id": "1Sw0DcBD5vo1cvkYEj_4VtLYMW0ZtW2TD",
    "md5": "9f0dba11d6f97f35abae3f8f0a2e7caf",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "protection-kit-2020-2024",
@@ -5637,7 +7781,11 @@
    "model": "Skoda Kodiaq",
    "file_id": "1lR5DF_PooGaBC8gbHZeNEnzgadsxzGx-",
    "md5": "b9d29f9c5a6d13b512c6df53ac0d54d5",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.4983
+   ]
   },
   {
    "handle": "renault-austral-2026-2024-interior-protection-kit-pre-cut-film",
@@ -5649,6 +7797,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1kiI4zvjZzTO8Yo5sG937hztOJu67QyV-"
+   ],
+   "ab": [
+    0.0308,
+    0.7859
    ]
   },
   {
@@ -5661,6 +7813,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1HFJaRgexeGHXeMFI3ebK-4dz-O9JXtwl"
+   ],
+   "ab": [
+    0.0308,
+    0.6856
    ]
   },
   {
@@ -5673,6 +7829,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1LttAKx2tpXsX7Jxx7DTbPEitkc9sfhbm"
+   ],
+   "ab": [
+    0.0308,
+    0.6856
    ]
   },
   {
@@ -5682,7 +7842,11 @@
    "model": "Rolls-Royce Cullinan",
    "file_id": "1b0ENanW5-awkKkYX2EFTOQ17NDenbXok",
    "md5": "19b03f0def7fff7588b54aeadf8f92b2",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.5861
+   ]
   },
   {
    "handle": "rolls-royce-ghost-protection-kit-2018",
@@ -5694,6 +7858,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1gHT57UgqTBIZoLAdmb2TBOxjJ5sewVgY"
+   ],
+   "ab": [
+    0.0308,
+    0.6363
    ]
   },
   {
@@ -5703,7 +7871,11 @@
    "model": "Rolls-Royce Phantom",
    "file_id": "1-svuCq9b7eurUgOBf-yNf79U8_xlBuV4",
    "md5": "4afed34c0d1b156ffabbd27b49a09485",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6363
+   ]
   },
   {
    "handle": "rolls-royce-spectre-2024-2027-interior-protection-kit-pre-cut-film",
@@ -5712,7 +7884,11 @@
    "model": "Rolls-Royce Spectre",
    "file_id": "1kvUvplZ8U4attRUHPpdQDBDF5_IKLWMk",
    "md5": "039f719af18a712da6f944ab6c68f436",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "rolls-royce-wraith-protection-kit-2014-2024",
@@ -5721,7 +7897,11 @@
    "model": "Rolls-Royce Wraith",
    "file_id": "1_vNYd6rfBdX5m4a6NGEpsKN35HMQG4y5",
    "md5": "2995d0248f126e60a32ef6a0c81a7f59",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6363
+   ]
   },
   {
    "handle": "rox-01-2024-2027-interior-protection-kit-pre-cut-film",
@@ -5730,7 +7910,11 @@
    "model": "ROX 01",
    "file_id": "17rPBFG8rIHgFLhaTWtKzuQSTGEu4nony",
    "md5": "cf677ddc04fef48d56f43c192406477b",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.6847
+   ]
   },
   {
    "handle": "rox-adamas-2024-2027-interior-protection-kit-pre-cut-film",
@@ -5739,7 +7923,11 @@
    "model": "ROX Adamas",
    "file_id": "1uHsbwGCBk0t6rA0xtwx_l5bGLEeY10LL",
    "md5": "f54899ca22c0f2db7748c458bff6c094",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "seal-06-dm-i-2024-interior-protection-kit-pre-cut-film",
@@ -5748,7 +7936,11 @@
    "model": "BYD Seal 06 DM-i",
    "file_id": "1wG-OJnhyP0QmXtYfZC70kpmcHu3TWKq9",
    "md5": "0620e53b18ee2466792576f16ea28736",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0326,
+    0.6838
+   ]
   },
   {
    "handle": "seal-06-gt-ev-2024-interior-protection-kit-pre-cut-film",
@@ -5757,7 +7949,11 @@
    "model": "BYD SeaL 06 GT EV",
    "file_id": "1qGIqCZt1pIB3xvfOi-yKrdgQNYynA8Om",
    "md5": "a1acf6b4df458bc1c41f5e4cb774bc8b",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0325,
+    0.7335
+   ]
   },
   {
    "handle": "seal-ev-2025-interior-protection-kit-pre-cut-film",
@@ -5766,7 +7962,11 @@
    "model": "BYD Seal EV",
    "file_id": "1NhjSQgOhGEWncN8lElalEHq2tBRHK63I",
    "md5": "6e5c78276b549c62d0cd04e47b75b1a1",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.5557
+   ]
   },
   {
    "handle": "sealion-05-ev-2025-interior-protection-kit-pre-cut-film",
@@ -5775,7 +7975,11 @@
    "model": "BYD SeaLion 05 EV",
    "file_id": "1RBJizNWN3lleYpyGLS-lFjZB6KKeFN3n",
    "md5": "fafddd39b71378323595b724ab4557e8",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0326,
+    0.5368
+   ]
   },
   {
    "handle": "seat-arona-2019-2022-interior-protection-kit-pre-cut-film",
@@ -5787,6 +7991,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1TeGAMECPbsKRzdv0IY9h_UbiUXblFNtY"
+   ],
+   "ab": [
+    0.0317,
+    0.8352
    ]
   },
   {
@@ -5799,6 +8007,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1afiNO0BYRVxWT_utk-LYgnSIRiN9j6Iu"
+   ],
+   "ab": [
+    0.0308,
+    0.8361
    ]
   },
   {
@@ -5811,6 +8023,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "19PzUV3JzUqkT4Va77EbvQ7eYFIkRoJG_"
+   ],
+   "ab": [
+    0.0308,
+    0.8361
    ]
   },
   {
@@ -5823,6 +8039,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1nVZ0lhVwQwPwbapRfcHmIKrh1GuOYY4u"
+   ],
+   "ab": [
+    0.0317,
+    0.7851
    ]
   },
   {
@@ -5835,6 +8055,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1JHxx7s9JzjLgXMipXLCN8B8WafCrzOF6"
+   ],
+   "ab": [
+    0.0317,
+    0.6847
    ]
   },
   {
@@ -5847,6 +8071,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1iqCq-rdB6nSmCod85RfB9NSrNF66g5MF"
+   ],
+   "ab": [
+    0.0317,
+    0.4894
    ]
   },
   {
@@ -5856,7 +8084,11 @@
    "model": "Skoda Enyaq iV",
    "file_id": "1cV5O5copMoVIhJInJeieKBsyFGQ2xnCQ",
    "md5": "0bb9a6e49a1240219f3e51e498c0bf89",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.4517
+   ]
   },
   {
    "handle": "skoda-fabia-interior-protection-kit-2015-2023",
@@ -5865,7 +8097,11 @@
    "model": "Skoda Fabia",
    "file_id": "1HkH57eKo7LEEP-JdytRBzLq6Ad0OOtKM",
    "md5": "8eb9316c14f3a3c20393fcc8d66b605f",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.415
+   ]
   },
   {
    "handle": "skoda-kamiq-protection-kit-2020-2024",
@@ -5874,7 +8110,11 @@
    "model": "Skoda Kamiq",
    "file_id": "11wAsmLaN672fae6X-aWwB6i19kgQviIA",
    "md5": "4795e6829ab69d26f63bf31581032e92",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.5028
+   ]
   },
   {
    "handle": "skoda-karoq-protection-kit-2018-2026",
@@ -5883,7 +8123,11 @@
    "model": "Skoda Karoq",
    "file_id": "182d3jRRVtAFw2av80Bp3WOwAcq2L8kjQ",
    "md5": "56c6da43d512d232de52973eec027d49",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "skoda-kodiaq-interior-protection-kit-2025-2027",
@@ -5892,7 +8136,11 @@
    "model": "Skoda Kodiaq",
    "file_id": "1ALdM55olRCYv3E1keiVcRoW8684wKRST",
    "md5": "2d0923bf17fa249296fe459e6171a95c",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "skoda-octavia-a7-interior-protection-kit-2016-2020",
@@ -5901,7 +8149,11 @@
    "model": "Skoda Octavia A7",
    "file_id": "1sSBJ33lqSbgUFkukQ44K364Kfx-LZpdD",
    "md5": "942e060ca14165944e67f96a005ddbf4",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "skoda-rapid-interior-protection-kit-2020",
@@ -5910,7 +8162,11 @@
    "model": "Skoda Rapid",
    "file_id": "1VCcjXeKC5U0rs7-EuaoQMPHlp6vh7DOo",
    "md5": "4056d0fb33dd1713caa4a17a3fc6612c",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "skoda-scala-protection-kit-2019-2027",
@@ -5919,7 +8175,11 @@
    "model": "Skoda Scala",
    "file_id": "1LoFS6Kc_IimbKAlC2BmJ95ycLCsLrrpZ",
    "md5": "17a66ebcc9c58089a9f06f5a01ba14cc",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "skoda-superb-2025-2027-interior-protection-kit-pre-cut-film",
@@ -5928,7 +8188,11 @@
    "model": "Skoda Superb",
    "file_id": "1aKNdMhMgwE7CbffJuK5CH3rMr63e6k3l",
    "md5": "912355df256a8fb526696a899b0d1b77",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7859
+   ]
   },
   {
    "handle": "skoda-superb-interior-protection-kit-2016-2024",
@@ -5937,7 +8201,11 @@
    "model": "Skoda Superb",
    "file_id": "1U-oQLSerkG6p3tFfzin-YPI7rHXz0cXZ",
    "md5": "d0c1b6fee62f0e68e8f06e6ac09d03da",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "soueast-dx8s-2025-2023-interior-protection-kit",
@@ -5946,7 +8214,11 @@
    "model": "Soueast DX8S",
    "file_id": "1lwZsKLaQuB9TBln-or4pizWfsZIQK1gL",
    "md5": "6cbb800cfb09ccb94e9679655dcb8de3",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.7851
+   ]
   },
   {
    "handle": "soueast-s05-2027-2024-interior-protection-kit",
@@ -5958,6 +8230,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "13WE6F32M9W5b1VxQRyd3WOFdlwf5J5p0"
+   ],
+   "ab": [
+    0.0317,
+    0.7349
    ]
   },
   {
@@ -5970,6 +8246,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1bmaqJE1PEE0IJ1SjvogdT4x6c70oLgay"
+   ],
+   "ab": [
+    0.0317,
+    0.527
    ]
   },
   {
@@ -5982,6 +8262,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1um945O88fjWUecvaPxhYoprU22kAK_1n"
+   ],
+   "ab": [
+    0.0317,
+    0.6847
    ]
   },
   {
@@ -5994,6 +8278,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "13PVtFNFB5PGERRKPVQo7raJBLCSLLM0x"
+   ],
+   "ab": [
+    0.0317,
+    0.6847
    ]
   },
   {
@@ -6006,6 +8294,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1QhOZYfJtWduhaFUqc-F0eJSw7UHTrRtp"
+   ],
+   "ab": [
+    0.0317,
+    0.6847
    ]
   },
   {
@@ -6019,6 +8311,10 @@
    "droppedDuplicate": [
     "17V_Bvzc3Sp8u1hZePGwEHa-yHR9Jfp4u",
     "1ok7a9dXXhsgn-HQSf7pMhwJCJSIg3sVW"
+   ],
+   "ab": [
+    0.0317,
+    0.4141
    ]
   },
   {
@@ -6031,6 +8327,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1qaDZaxSRkCgPCRj_QCFdp9f3XNkS4D77"
+   ],
+   "ab": [
+    0.0308,
+    0.8361
    ]
   },
   {
@@ -6043,6 +8343,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1cE-lzCtsla1JN_isBNY13Jm0wJKeNHnk"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -6055,6 +8359,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "165oNKHRX06YYn7XQzM-tayrQK81LKJgA"
+   ],
+   "ab": [
+    0.0308,
+    0.415
    ]
   },
   {
@@ -6067,6 +8375,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1EZwJ4QiRzAuBqJZ5neRfNWs1eH590eoZ"
+   ],
+   "ab": [
+    0.0308,
+    0.5028
    ]
   },
   {
@@ -6079,6 +8391,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1YFyJ1goEdxW7gha_Tb2bINL4mKLBM7Fw"
+   ],
+   "ab": [
+    0.0308,
+    0.415
    ]
   },
   {
@@ -6091,6 +8407,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1Qztk5Yp3Kur5GQmIXzGOrJcU_hfzO9tx"
+   ],
+   "ab": [
+    0.0308,
+    0.415
    ]
   },
   {
@@ -6103,6 +8423,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1VkkY20OE3ZsE6lH4JAyoqchk2ewNWvVp"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -6115,6 +8439,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1pWhhOdVNITS-LQk7O11B5r1Y9iEVWBiJ"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -6127,6 +8455,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1B6ZbBKPbmkZxkBxlO7RLL5GlZIYGeilj"
+   ],
+   "ab": [
+    0.0308,
+    0.4876
    ]
   },
   {
@@ -6139,6 +8471,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1OrAxX8DqgDWwTpX64zSgFkqvA59hXGcM"
+   ],
+   "ab": [
+    0.0308,
+    0.7859
    ]
   },
   {
@@ -6151,6 +8487,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1aixKzSVIXM6EpbraRmLISwRXPZfAa3rn"
+   ],
+   "ab": [
+    0.0317,
+    0.6847
    ]
   },
   {
@@ -6163,6 +8503,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1UezGqNeajgKxGNUjfo_l1-X64kgEjm0f"
+   ],
+   "ab": [
+    0.0317,
+    0.6847
    ]
   },
   {
@@ -6175,6 +8519,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1bYPvMfc-EDA9eYX7XFZSj59wbqsKwaZa"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -6187,6 +8535,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "10SE3nqsfTQItJPgv0jf3ZsUdKKPtBmMx"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -6199,6 +8551,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1wOTCqPQXM2hjb5dBauJc9d9tZh0yYvzx"
+   ],
+   "ab": [
+    0.0317,
+    0.4885
    ]
   },
   {
@@ -6211,6 +8567,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1VyhJqNQNsnodK5_0R1uIwjOBNg79sQGJ"
+   ],
+   "ab": [
+    0.0308,
+    0.5351
    ]
   },
   {
@@ -6223,6 +8583,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1bqXf_R8th2s25DsHKZudJr_-Gp-FHSIA"
+   ],
+   "ab": [
+    0.0308,
+    0.6856
    ]
   },
   {
@@ -6245,6 +8609,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1SLHJgu0855li4aeh_GVdRXImmSQOvx6V"
+   ],
+   "ab": [
+    0.0317,
+    0.7349
    ]
   },
   {
@@ -6254,7 +8622,11 @@
    "model": "Volkswagen Arteon",
    "file_id": "1SkaF10wM7H5ObcEu6dRy5sxOJFOueCvB",
    "md5": "e3c27eaac3e1060542beb7e04a7d2bbb",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "volkswagen-golf-gti-interior-protection-kit-2020-2023",
@@ -6263,7 +8635,11 @@
    "model": "Volkswagen Golf GTI Type 1",
    "file_id": "1b_sc_k5lbQ8NiWy7cmxM-PEIbyjVASTj",
    "md5": "258c628f6f010fb2e134b1ba1d28fbbf",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "volkswagen-golf-gti-type2-interior-protection-kit-2020-2023",
@@ -6272,7 +8648,11 @@
    "model": "Volkswagen Golf GTI Type 2",
    "file_id": "1R1mrD165V0aK142RC0_DeTUL2UxblWOn",
    "md5": "34b4261f0fcf783b8c33d52dffb5de08",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.4634
+   ]
   },
   {
    "handle": "volkswagen-id-4corzz-interior-protection-kit-2023-2024",
@@ -6281,7 +8661,11 @@
    "model": "Volkswagen ID.4 CROZZ",
    "file_id": "1CS-2WBP0MKZdlKIxFmX0HRRxMw1dgy5X",
    "md5": "cbebcba8a9616d7936c4e257938d97ef",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.5861
+   ]
   },
   {
    "handle": "volkswagen-id-4x-interior-protection-kit-2023-2024",
@@ -6290,7 +8674,11 @@
    "model": "Volkswagen ID.4x",
    "file_id": "1kRXrQ1vDVDOBflwVrryLPOYpATJ3_6r8",
    "md5": "5a886a9180611ec69e129a7d1e76a65f",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6363
+   ]
   },
   {
    "handle": "volkswagen-id6-interior-protection-kit-2021",
@@ -6299,7 +8687,11 @@
    "model": "Volkswagen ID6",
    "file_id": "1tkdc2_yaxPaA40BWGR0s7xEuyBf31M1B",
    "md5": "a8ca944054a52d267b8c2c5916146690",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6363
+   ]
   },
   {
    "handle": "volkswagen-jetta-interior-protection-kit-2020-2024",
@@ -6308,7 +8700,11 @@
    "model": "Volkswagen Jetta",
    "file_id": "1_XNep3tlBLG5lrc_1PzQr9m_tZccY4vB",
    "md5": "ca8e8789959a662d49aa21b4ee1360c4",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "volkswagen-multivan-interior-protection-kit-2018-2021",
@@ -6317,7 +8713,11 @@
    "model": "Volkswagen Multivan",
    "file_id": "1A3YLpsCPMCMteRTJOi-WC42LKe5oHbJA",
    "md5": "8bc6ff4270b07f90ee41130cb5c2ff23",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "volkswagen-passat-interior-protection-kit-2019-2024",
@@ -6326,7 +8726,11 @@
    "model": "Volkswagen Passat",
    "file_id": "1MVnJwY1hKExcisYUdalI7TaFc1b65FCM",
    "md5": "c89cbee8691af10cc81a4b2c032867ef",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "volkswagen-passat-interior-protection-kit-2025-2027",
@@ -6335,7 +8739,11 @@
    "model": "Volkswagen Passat",
    "file_id": "1ZIGzxiQnSeIvPwizMsL19EgowzqFNyCp",
    "md5": "d1d74cf414d64c85c92aace17167bc1e",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.5861
+   ]
   },
   {
    "handle": "volkswagen-polo-interior-protection-kit-2018",
@@ -6344,7 +8752,11 @@
    "model": "Volkswagen Polo",
    "file_id": "1s_Rc-sPe-rrv46cRrg0cX0lfvtW0zEyx",
    "md5": "5022b2c530f3011fc45263d8246fc8a5",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.5709
+   ]
   },
   {
    "handle": "volkswagen-polo-type2-interior-protection-kit",
@@ -6353,7 +8765,11 @@
    "model": "Volkswagen Polo Type 2",
    "file_id": "1kD-cnCnIrDe8uqax1YRc-BmYtS7BmalL",
    "md5": "06b487e79911cdcc6c7d51b70b6fc055",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "volkswagen-t-roc-interior-protection-kit-2018-2023",
@@ -6362,7 +8778,11 @@
    "model": "Volkswagen T-Roc",
    "file_id": "1djY74rCXvmknpAApcFEVnPkriF3mECqb",
    "md5": "eed760cc473901051210525ab5a1feb7",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "volkswagen-t6-interior-protection-kit-2018-2024",
@@ -6371,7 +8791,11 @@
    "model": "Volkswagen T6",
    "file_id": "1S1hvsG8lH4RtUtqz0kELgGbI-NdWAPDr",
    "md5": "30e5c6396452eb664635d5f7099a0368",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.4517
+   ]
   },
   {
    "handle": "volkswagen-taos-interior-protection-kit-2020-2023",
@@ -6380,7 +8804,11 @@
    "model": "Volkswagen Taos",
    "file_id": "1oJrzekiIM0vuPz1qCfzMcFOH5XdG1Apf",
    "md5": "518fdc923536371e27a7fe5b21231aed",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "volkswagen-tayron-interior-protection-kit-2025-2027",
@@ -6389,7 +8817,11 @@
    "model": "Volkswagen Tayron",
    "file_id": "1D7Y83rdb-oqkt-s0JqULdqu1svBK_M3G",
    "md5": "92f730c48080c528f48b8e11538788f7",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6363
+   ]
   },
   {
    "handle": "volkswagen-teramont-atlas-interior-protection-kit-2018-2023",
@@ -6398,7 +8830,11 @@
    "model": "Volkswagen Teramont Atlas",
    "file_id": "1C3LwIXVPjXu4p69N8i2Zmd74p85OkTcB",
    "md5": "c89899208a1658034400f5c3660e3e00",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "volkswagen-teramont-interior-protection-kit-2024-2025",
@@ -6407,7 +8843,11 @@
    "model": "Volkswagen Teramont",
    "file_id": "1_NsivwMUJJwelL_3539TMjfG1ph4N9YT",
    "md5": "97275f1debc0eaa19de196d3d5b8b3ea",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "volkswagen-tiguan-interior-protection-kit-2017",
@@ -6416,7 +8856,11 @@
    "model": "Volkswagen Tiguan",
    "file_id": "1VdV3s3y_Ny11zNzmAMxkN8SNbHT4JxBY",
    "md5": "5f8fe3065202711c092b6c026b16ec09",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "volkswagen-tiguan-interior-protection-kit-2027-2024",
@@ -6425,7 +8869,11 @@
    "model": "Volkswagen Tiguan",
    "file_id": "1sfwSzcNuiALjsWoLQ1vJdQYImR0sWyid",
    "md5": "38099b2a3d3d08bb866f2e25be9dac6b",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "volkswagen-touareg-interior-protection-kit-2019-2026",
@@ -6434,7 +8882,11 @@
    "model": "Volkswagen Touareg",
    "file_id": "1N1RTWmuWrcTM4Oj67JwsmZLGwrpvRDvz",
    "md5": "a2e29f534ef32472481c53a90699b33a",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "volvo-ex30-2025-2027-interior-protection-kit-pre-cut-film",
@@ -6443,7 +8895,11 @@
    "model": "Volvo EX30",
    "file_id": "1oW9pRw4n8NGb6j621LVPexqkXEoUIYtU",
    "md5": "32c1f2adfa29e16b8c74235ce1e55ae9",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.544
+   ]
   },
   {
    "handle": "volvo-s90-interior-protection-kit-2020-2024",
@@ -6452,7 +8908,11 @@
    "model": "Volvo S90",
    "file_id": "13zygdnPyKYd-uwKUlUWUz692tzifvlzm",
    "md5": "211e049576e5b9a1121572141a6f3dcb",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "volvo-v60-interior-protection-kit-2019-2024",
@@ -6461,7 +8921,11 @@
    "model": "Volvo V60",
    "file_id": "1xVozJDEUmI7UWCjkLuc1ntPJoB0f6jET",
    "md5": "f0c9e69ef795396d39fbfd8d0c9cbc0b",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.5861
+   ]
   },
   {
    "handle": "volvo-v90-interior-protection-kit-2020-2024",
@@ -6470,7 +8934,11 @@
    "model": "Volvo V90",
    "file_id": "1a95U9xtqiBF1Dozfl0PGC0R2aXvjEPIr",
    "md5": "7da98eedf9602dda0b65f76dcce8a872",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "volvo-xc40-interior-protection-kit-2019-2024",
@@ -6479,7 +8947,11 @@
    "model": "Volvo XC40",
    "file_id": "1TcgAnlqINf2t_wFIx2pttcHhki4T2U_9",
    "md5": "4d314cf0b92ef35790f3c1120cdd7a6e",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.5359
+   ]
   },
   {
    "handle": "volvo-xc60-interior-protection-kit-2019-2024",
@@ -6488,7 +8960,11 @@
    "model": "Volvo XC60",
    "file_id": "1bvnpiXtslkGnwl3bIxZZ-RYdWVeGfpKa",
    "md5": "f4e7a7a1feb18f3dcac7912c7de7f805",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "volvo-xc90-interior-protection-kit-2020-2024",
@@ -6497,7 +8973,11 @@
    "model": "Volvo XC90",
    "file_id": "154pyj3JrNH9epcM5Vh4_Xs476gL3SP6H",
    "md5": "9472fe54c3756b097ee3bd3ab38e7d80",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6363
+   ]
   },
   {
    "handle": "vwt-interior-protection-kit-2020-2023",
@@ -6506,7 +8986,11 @@
    "model": "Volkswagen Tiguan",
    "file_id": "1cvKyNdNCm2ddW6BV4fw2-gMkndkMwKZH",
    "md5": "ec1ed80a319a4fab4cf77d3dda363353",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "xpeng-g6-2025-interior-protection-kit",
@@ -6515,7 +8999,11 @@
    "model": "Xpeng G6",
    "file_id": "1oGeLwbL3I9j7op4GdbyJQPfSpCPeFAJs",
    "md5": "2f6a49e87ad29da0bbef4d57494eaf82",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.9006
+   ]
   },
   {
    "handle": "xpeng-g7-2027-2025-interior-protection-kit",
@@ -6524,7 +9012,11 @@
    "model": "Xpeng G7",
    "file_id": "1q3uJGQGH_QCxJmmD61yYsjwicTKMCVfX",
    "md5": "c2d9b1f3665b6dca43f280c4d26c996d",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.6856
+   ]
   },
   {
    "handle": "xpeng-g9-2023-2025-interior-protection-kit",
@@ -6533,7 +9025,11 @@
    "model": "Xpeng G9",
    "file_id": "1vxM5rqPJ5smaao7f5h0zy2gT-vMTIa62",
    "md5": "534835c632236a482c469b62bf3e0560",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.7358
+   ]
   },
   {
    "handle": "xpeng-mona-mo3-2024-2025-interior-protection-kit",
@@ -6542,7 +9038,11 @@
    "model": "Xpeng Mona MO3",
    "file_id": "1XzZkFcgb_8UWAVD7yba36Pl_uAbxOrZe",
    "md5": "2d02d528c56858f54af2111605df6069",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.7349
+   ]
   },
   {
    "handle": "xpeng-p7-plus-2024-2027-interior-protection-kit",
@@ -6554,6 +9054,10 @@
    "legend": "complete",
    "droppedDuplicate": [
     "1LY4Relg4Duw6PlC9qvtuY56ksuAJuCND"
+   ],
+   "ab": [
+    0.0308,
+    0.7358
    ]
   },
   {
@@ -6563,7 +9067,11 @@
    "model": "BYD Yangwang U8",
    "file_id": "1rIz3nrg6hA7BY-76tXqVdm0s-JqoTcOT",
    "md5": "6b9b3a3349a8cb3517d4f6e6756f973b",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0326,
+    0.6345
+   ]
   },
   {
    "handle": "zeekr-001-2022-2024-interior-protection-kit-pre-cut-film",
@@ -6572,7 +9080,11 @@
    "model": "Zeekr 001",
    "file_id": "1P4Gud5qoNS1D-Zozt8EtO0ryUQzb0TGC",
    "md5": "9725b93972df41b14ee58aef430b9246",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.6847
+   ]
   },
   {
    "handle": "zeekr-001-fr-2024-interior-protection-kit-pre-cut-film",
@@ -6581,7 +9093,11 @@
    "model": "Zeekr 001 FR",
    "file_id": "1XyK88Py7k4CFFMaHNjKuO6g9dplvH5Rn",
    "md5": "f9b72e40e9fbb54e4e33aaf71d8ce97e",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.6847
+   ]
   },
   {
    "handle": "zeekr-007-2024-interior-protection-kit-pre-cut-film",
@@ -6590,7 +9106,11 @@
    "model": "Zeekr 007",
    "file_id": "1TBQd69ZaEpNg--p1lh4afl1KA2R2fCt5",
    "md5": "c8af854ec9499db3a6d19dc7feb8287f",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.6847
+   ]
   },
   {
    "handle": "zeekr-009-grand-2024-interior-protection-kit-pre-cut-film",
@@ -6599,7 +9119,11 @@
    "model": "Zeekr 009 Grand",
    "file_id": "1Ym8zUfp8resqDzQNnRB0JeuSCFOHU2Br",
    "md5": "b2547ffb88eee6c0e7ddac68a2e36e4d",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0326,
+    0.6345
+   ]
   },
   {
    "handle": "zeekr-7x-2024-2027-interior-protection-kit-pre-cut-film",
@@ -6608,7 +9132,11 @@
    "model": "Zeekr 7X",
    "file_id": "1Sf6DvdgloMhVOZ79mUM1XxF5N6qLNYae",
    "md5": "46debfd210896a30bfe452e4ed40de51",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0317,
+    0.6354
+   ]
   },
   {
    "handle": "zeekr-8x-2026-2027-interior-protection-kit",
@@ -6617,7 +9145,11 @@
    "model": "Zeekr 8X",
    "file_id": "16gXbJDo7tYNmwSg7cFLH7Xpow3HrwjXG",
    "md5": "f0dd7055be7a01a550d7bee13a06c155",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.4329
+   ]
   },
   {
    "handle": "zeekr-9x-2025-2027-interior-protection-kit",
@@ -6626,7 +9158,11 @@
    "model": "Zeekr 9X",
    "file_id": "1BzDzSi3L_UJBTv8asPONfyxIl1vZcBJP",
    "md5": "1a2e922520aa61c4421947d7825df9f4",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0308,
+    0.5861
+   ]
   },
   {
    "handle": "zeekr-x-2023-2027-interior-protection-kit-pre-cut-film",
@@ -6635,7 +9171,11 @@
    "model": "Zeekr X",
    "file_id": "1wKANyv481fO_quntSDrmsFeWsepZamXU",
    "md5": "7ac6693e9f7a79d95272654249d60c4e",
-   "legend": "complete"
+   "legend": "complete",
+   "ab": [
+    0.0319,
+    0.7841
+   ]
   }
  ],
  "sprite_note": "each page also carries a cell in a sprite sheet: sprite, cx, cy, cols, rows, cell. The preview host caps a deploy at ~100 files, so it ships sprites; the launch host ships the full-size png."

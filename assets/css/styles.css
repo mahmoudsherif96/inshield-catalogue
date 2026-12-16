@@ -3541,18 +3541,31 @@ body.has-host-badge .kp-bar { bottom: calc(72px + env(safe-area-inset-bottom)); 
 /* القطعة من غير رقم على الرسم: الشارة الفاضية ما تبانش كدائرة سودا */
 .kp-list .kp-num:empty { visibility: hidden; }
 
-/* الرسم على الكارت بيبان باهت: الخط الليموني رفيع، ولما الصفحة ١٠٧٢px
-   بتتعرض في كارت ٣٠٠px الخط بينزل تحت البكسل. الفلتر بيرفع الإضاءة
-   والتشبع من غير أي إعادة تصدير للصورة. */
-.mc-photo img.km-page.is-full,
-.fc-img img.km-page.is-full,
-.kc-img img.km-page.is-full,
-.ki-stage img.km-page.is-full,
-.km-main img.km-page.is-full {
-  filter: brightness(1.28) contrast(1.22) saturate(1.45);
-}
+
 
 /* حجز معاد: يوم ووقت تحت التوجل، بنفس لغة الشيبس */
 .kp-appt { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .kp-appt-in { font: inherit; font-size: 14px; padding: 7px 9px; border: 1px solid var(--line);
   border-radius: 10px; background: #fff; color: var(--text); min-width: 130px; }
+
+
+/* الرسم على الكارت: بنقصّ شريط الليجند المطبوع تحت، لأن الأرقام على الرسم
+   نفسه. الكادر بقى بنسبة 1.28، والصورة بتتغطى من فوق، فالرسم بيكبر في نفس
+   المربع والليجند بيخرج. الفلتر خفيف: يكفي الخط يبان وما يخلّيش البرتقالي
+   يزهر. الصفحة الكاملة بتيجي كاملة في صفحة الكيت. */
+.mc-photo { aspect-ratio: 1.45; }
+.mc-photo img.km-page.is-full,
+.fc-img img.km-page.is-full,
+.kc-img img.km-page.is-full {
+  width: 100%; height: 100%; object-fit: cover; object-position: center top;
+  filter: brightness(1.06) contrast(1.06) saturate(1.08);
+}
+.fc-img { aspect-ratio: 1.45; }
+.ki-stage img.km-page.is-full,
+.km-main img.km-page.is-full {
+  filter: brightness(1.1) contrast(1.06) saturate(1.12);
+}
+
+/* الكادر نسبة ثابتة، والصورة بتتزحزح جوه الكادر على أول الرسم (من ab) */
+.mc-photo.is-pg, .fc-img { aspect-ratio: 1.45; }
+.mc-photo.is-pg img.km-page.is-full, .fc-img img.km-page.is-full { width: 100%; height: 100%; object-fit: cover; }
