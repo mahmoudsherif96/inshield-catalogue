@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 49,
+ "count": 58,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -587,6 +587,105 @@
    "license_class": "unclear",
    "source_page": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/all-new-zs-menu-interior.webp",
    "evidence": "importer media library, file named for the model; page dated 2026-11/2026-12 upload folder",
+   "years_hit": []
+  },
+  {
+   "model": "bmw-x5-2020-2023",
+   "file": "assets/img/interiors/bmw-x5-2020-2023.jpg",
+   "title": "2020 BMW X5 (G05) interior.jpg",
+   "artist": "User3204",
+   "license": "CC0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A2020_BMW_X5_%28G05%29_interior.jpg",
+   "evidence": "Commons file title carries generation code G05",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-e-class-2024-2027",
+   "file": "assets/img/interiors/mercedes-benz-e-class-2024-2027.jpg",
+   "title": "Mercedes-Benz W214 E350e Exclusive Premium Plus interior.jpg",
+   "artist": "Ethan Llamas",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AMercedes-Benz_W214_E350e_Exclusive_Premium_Plus_interior.jpg",
+   "evidence": "Commons file title carries generation code W214",
+   "years_hit": []
+  },
+  {
+   "model": "audi-q5-2025-2027",
+   "file": "assets/img/interiors/audi-q5-2025-2027.jpg",
+   "title": "AUDI Q5L (GU) INTERIOR.jpg",
+   "artist": "Dinkun Chen",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AAUDI_Q5L_%28GU%29_INTERIOR.jpg",
+   "evidence": "Commons file title carries generation code GU",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-cls-class-2019-2024",
+   "file": "assets/img/interiors/mercedes-benz-cls-class-2019-2024.jpg",
+   "title": "Mercedes-Benz CLS 220 d Sports (C257) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AMercedes-Benz_CLS_220_d_Sports_%28C257%29_interior.jpg",
+   "evidence": "Commons file title carries generation code C257",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-sl-class-2022-2025",
+   "file": "assets/img/interiors/mercedes-benz-sl-class-2022-2025.jpg",
+   "title": "Mercedes-AMG SL43 (R232) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AMercedes-AMG_SL43_%28R232%29_interior.jpg",
+   "evidence": "Commons file title carries generation code R232",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-amg-gt-2024-2027",
+   "file": "assets/img/interiors/mercedes-benz-amg-gt-2024-2027.jpg",
+   "title": "Mercedes-AMG GT 63 4MATIC+ Coupé (C192) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AMercedes-AMG_GT_63_4MATIC%2B_Coup%C3%A9_%28C192%29_interior.jpg",
+   "evidence": "Commons file title carries generation code C192",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-v-class-2024-2025",
+   "file": "assets/img/interiors/mercedes-benz-v-class-2024-2025.jpg",
+   "title": "Mercedes-Benz V220d AVANTGARDE long (W447) interior.JPG",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AMercedes-Benz_V220d_AVANTGARDE_long_%28W447%29_interior.JPG",
+   "evidence": "Commons file title carries generation code W447",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-cla-class-2020-2023",
+   "file": "assets/img/interiors/mercedes-benz-cla-class-2020-2023.jpg",
+   "title": "Mercedes-Benz CLA250 4MATIC Coupé (C118) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AMercedes-Benz_CLA250_4MATIC_Coup%C3%A9_%28C118%29_interior.jpg",
+   "evidence": "Commons file title carries generation code C118",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-eqa-class-2021-2026",
+   "file": "assets/img/interiors/mercedes-benz-eqa-class-2021-2026.jpg",
+   "title": "Mercedes-Benz EQA250 (H243) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AMercedes-Benz_EQA250_%28H243%29_interior.jpg",
+   "evidence": "Commons file title carries generation code H243",
    "years_hit": []
   }
  ]
