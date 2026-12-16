@@ -1229,14 +1229,14 @@
   {
    "model": "im-l6-2024-2025",
    "file": "assets/img/interiors/im-l6-2024-2025.jpg",
-   "title": "2026 Lepas L6 EV (Thailand) interior",
-   "artist": "Andra Febrian",
-   "license": "CC BY 4.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:2026_Lepas_L6_EV_(Thailand)_interior.jpg",
-   "evidence": "commons-file",
+   "title": "IM Motors L6 interior",
+   "artist": "Fordream Auto",
+   "license": "dealer gallery image",
+   "license_class": "official",
+   "source_page": "https://fordreamauto.com/",
+   "evidence": "dealer-gallery",
    "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
+   "note": "IM L6 cabin, IM badge on the wheel"
   },
   {
    "model": "im-ls6-2026-2027",
@@ -1337,14 +1337,14 @@
   {
    "model": "li-l6-2024",
    "file": "assets/img/interiors/li-l6-2024.jpg",
-   "title": "2026 Lepas L6 EV (Thailand) interior",
-   "artist": "Andra Febrian",
-   "license": "CC BY 4.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:2026_Lepas_L6_EV_(Thailand)_interior.jpg",
-   "evidence": "commons-file",
+   "title": "Li Auto L6 interior",
+   "artist": "Autohome via Yandex images",
+   "license": "editorial gallery photo",
+   "license_class": "editorial",
+   "source_page": "https://www.lixiang.com/",
+   "evidence": "editorial-gallery",
    "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
+   "note": "Li Auto L6 cabin, Li badge on the wheel"
   },
   {
    "model": "opel-grandland-2025-2027",
@@ -1409,14 +1409,14 @@
   {
    "model": "rolls-royce-wraith-protection-kit-2014-2024",
    "file": "assets/img/interiors/rolls-royce-wraith-protection-kit-2014-2024.jpg",
-   "title": "1948 Rolls-Royce Silver Wraith James Young drophead intR (5012706704)",
-   "artist": "Rex Gray",
-   "license": "CC BY 2.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:1948_Rolls-Royce_Silver_Wraith_James_Young_drophead_intR_(5012706704).jpg",
-   "evidence": "commons-file",
+   "title": "New 2020 Rolls-Royce Wraith interior",
+   "artist": "Aston Martin of Greenwich (Rolls-Royce dealer)",
+   "license": "dealer listing photo",
+   "license_class": "official",
+   "source_page": "https://www.astonmartinofgreenwich.com/",
+   "evidence": "dealer-listing",
    "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
+   "note": "2020 Wraith cabin, Rolls-Royce dealer listing"
   },
   {
    "model": "seat-ibiza-protection-kit-2020-2024",

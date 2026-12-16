@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 203,
+ "count": 205,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -1685,6 +1685,33 @@
    "years": "2023-2024",
    "file": "assets/img/interiors/audi-q8-e-tron-interior-protection-kit-2023-2024.jpg",
    "source": "bauersecure Q8 e-tron interior, Audi rings verified"
+  },
+  {
+   "model": "volkswagen-polo-2018",
+   "file": "assets/img/interiors/volkswagen-polo-2018.jpg",
+   "title": "2018 Volkswagen Polo (AW) interior",
+   "artist": "Bauersecure press image library",
+   "license": "manufacturer press image",
+   "license_class": "official",
+   "source_page": "https://car-images.bauersecure.com/wp-images/2178/vw-polo-2018-05.jpg",
+   "source_url": "https://car-images.bauersecure.com/wp-images/2178/vw-polo-2018-05.jpg",
+   "evidence": "official-press",
+   "years_hit": [
+    2018
+   ],
+   "note": "Polo VI (AW) cabin, plaid seats, separate frame from the Polo Type 2 row"
+  },
+  {
+   "model": "cadillac-escalade-esv-2025",
+   "file": "assets/img/interiors/cadillac-escalade-esv-2025.jpg",
+   "title": "2025 Cadillac Escalade Sport Platinum cockpit (press photo)",
+   "artist": "GM Authority (GM press photo)",
+   "license": "manufacturer press image",
+   "license_class": "official",
+   "source_page": "https://gmauthority.com/blog/2024/07/",
+   "evidence": "official-press",
+   "years_hit": [],
+   "note": "2025 Escalade cockpit press frame; ESV row keeps its own file so the two rows never share an image"
   }
  ]
 }

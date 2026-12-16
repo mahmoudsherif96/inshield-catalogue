@@ -209,14 +209,14 @@
   {
    "model": "deepal-s07-2024",
    "file": "assets/img/interiors/deepal-s07-2024.jpg",
-   "title": "1-black-interior-front-view-large-jpeg",
-   "artist": "Deepal",
-   "license": "official distributor marketing image",
+   "title": "Deepal S07 dashboard view",
+   "artist": "Sayarat Bay (UAE dealer gallery)",
+   "license": "dealer gallery image",
    "license_class": "official",
-   "source_page": "https://www.altayermotors.com/deepal/new-models/s07/",
-   "evidence": "official-importer",
+   "source_page": "https://www.sayaratbay.com/",
+   "evidence": "dealer-gallery",
    "years_hit": [],
-   "note": "Deepal UAE (Al Tayer Motors) S07 interior gallery"
+   "note": "Deepal S07 cabin, dealer gallery dashboard frame"
   },
   {
    "model": "gac-gn8-interior-protection-kit-2022",
@@ -291,26 +291,27 @@
   {
    "model": "haval-h7-interior-protection-kit-2025-2027",
    "file": "assets/img/interiors/haval-h7-interior-protection-kit-2025-2027.jpg",
-   "title": "Haval Egypt importer interior gallery image",
-   "artist": "GB Auto / Haval Egypt",
-   "license": "official importer marketing image",
-   "license_class": "official",
-   "source_page": "https://www.greatwall.eg/en/model/h7-hev/",
-   "evidence": "official-importer",
+   "title": "2025 Haval H7 interior",
+   "artist": "CarsGuide",
+   "license": "editorial gallery photo",
+   "license_class": "editorial",
+   "source_page": "https://www.carsguide.com.au/haval/h7",
+   "evidence": "editorial-gallery",
    "years_hit": [],
-   "note": "Haval Egypt (GB Auto) H7 HEV black edition interior gallery"
+   "note": "2025 H7 (second generation) cabin"
   },
   {
    "model": "haval-shenshou-interior-protection-kit-2022",
    "file": "assets/img/interiors/haval-shenshou-interior-protection-kit-2022.jpg",
-   "title": "Haval Shenshou interior.jpg",
-   "artist": "GWM loves to copy",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Haval_Shenshou_interior.jpg",
+   "title": "Haval Shenshou interior",
+   "artist": "GT-News",
+   "license": "editorial gallery photo",
+   "license_class": "editorial",
+   "source_page": "https://gt-news.ru/2022/05/",
    "source_url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Haval_Shenshou_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": []
+   "evidence": "editorial-gallery",
+   "years_hit": [],
+   "note": "Haval Shenshou (2022) front cabin from the driver's door"
   },
   {
    "model": "kia-k4-2026-2027",
@@ -511,28 +512,30 @@
   {
    "model": "skoda-scala-protection-kit-2019-2027",
    "file": "assets/img/interiors/skoda-scala-protection-kit-2019-2027.jpg",
-   "title": "2019 Skoda Scala SE TSi 1.0 Interior.jpg",
-   "artist": "Vauxford",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:2019_Skoda_Scala_SE_TSi_1.0_Interior.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/5/57/2019_Skoda_Scala_SE_TSi_1.0_Interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
+   "title": "Skoda Scala dashboard",
+   "artist": "Skoda Auto (storyboard press site)",
+   "license": "manufacturer press image",
+   "license_class": "official",
+   "source_page": "https://cdn.skoda-storyboard.com/2023/07/Scala_dashboard_20a9cffc-2560x1708.jpg",
+   "source_url": "https://cdn.skoda-storyboard.com/2023/07/Scala_dashboard_20a9cffc-2560x1708.jpg",
+   "evidence": "official-press",
    "years_hit": [
     2019
-   ]
+   ],
+   "note": "Skoda press dashboard frame of the Scala"
   },
   {
    "model": "toyota-corolla-2020-2022",
    "file": "assets/img/interiors/toyota-corolla-2020-2022.jpg",
-   "title": "2019 Toyota Corolla Hybrid Saloon Interior.jpg",
-   "artist": "Vauxford",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:2019_Toyota_Corolla_Hybrid_Saloon_Interior.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/2019_Toyota_Corolla_Hybrid_Saloon_Interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": []
+   "title": "2020 Toyota Corolla sedan cockpit",
+   "artist": "Cars.com",
+   "license": "editorial gallery photo",
+   "license_class": "editorial",
+   "source_page": "https://www.cars.com/research/toyota-corolla-2020/",
+   "source_url": "https://images.cars.com/cldstatic/wp-content/uploads/09-toyota-corolla-2020-cockpit-shot--interior.jpg",
+   "evidence": "editorial-gallery",
+   "years_hit": [],
+   "note": "2020 Corolla sedan (E210) front cabin, US-market cars.com gallery frame"
   },
   {
    "model": "volkswagen-arteon-2018-2020",
@@ -573,14 +576,15 @@
   {
    "model": "volkswagen-passat-interior-protection-kit-2020-2024",
    "file": "assets/img/interiors/volkswagen-passat-interior-protection-kit-2020-2024.jpg",
-   "title": "Volkswagen Passat 2.0TSI R-Line (ABA-3CCHH) interior.jpg",
-   "artist": "Tokumeigakarinoaoshima",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Volkswagen_Passat_2.0TSI_R-Line_%28ABA-3CCHH%29_interior.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Volkswagen_Passat_2.0TSI_R-Line_%28ABA-3CCHH%29_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": []
+   "title": "2019 Volkswagen Passat B8 facelift interior (launch photo)",
+   "artist": "Paul Tan's Automotive News",
+   "license": "editorial gallery photo",
+   "license_class": "editorial",
+   "source_page": "https://paultan.org/2019/02/",
+   "source_url": "https://paultan.org/image/2019/02/2019-B8-Volkswagen-Passat-facelift-7-BM.jpg",
+   "evidence": "editorial-gallery",
+   "years_hit": [],
+   "note": "B8 facelift (2020-2024) cabin, launch photography"
   },
   {
    "model": "volkswagen-passat-interior-protection-kit-2025-2027",
@@ -605,9 +609,6 @@
    "source_url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Volkswagen_Polo_TSI_Highline_%28ABA-AWCHZ%29_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
    "evidence": "commons-category",
    "years_hit": [],
-   "shares_cabin_with": [
-    "volkswagen-polo-2018"
-   ],
    "note": "both rows are the Polo VI cabin"
   },
   {
@@ -663,14 +664,14 @@
   {
    "model": "cadillac-escalade-2025",
    "file": "assets/img/interiors/cadillac-escalade-2025.jpg",
-   "title": "2025-vehicle-escalade-feature-story-vip-room-spacious-interior.jpg",
-   "artist": "Cadillac Middle East (General Motors)",
-   "license": "manufacturer marketing image, used with the client's decision to put every photo on our own background",
+   "title": "2025 Cadillac Escalade dashboard view",
+   "artist": "Sayarat Bay (UAE dealer gallery)",
+   "license": "dealer gallery image",
    "license_class": "official",
-   "source_page": "https://www.cadillacarabia.com/ae-en/crossovers-suvs/2025-escalade",
-   "evidence": "official-importer",
+   "source_page": "https://www.sayaratbay.com/",
+   "evidence": "dealer-gallery",
    "years_hit": [],
-   "note": "Cadillac Arabia (UAE, official) 2025 Escalade cabin, rear-seat view"
+   "note": "2025 Escalade 55-inch display cockpit"
   },
   {
    "model": "geely-coolray-2023-2026",
@@ -738,15 +739,15 @@
   {
    "model": "kia-carnival-2022-2024",
    "file": "assets/img/interiors/kia-carnival-2022-2024.jpg",
-   "title": "Kia Carnival Prestige KA4 PE Taupe (19).jpg",
-   "artist": "Damian B Oh",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Kia_Carnival_Prestige_KA4_PE_Taupe_(19).jpg",
-   "source_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kia%20Carnival%20Prestige%20KA4%20PE%20Taupe%20(19).jpg",
-   "evidence": "commons-search",
+   "title": "2022 Kia Carnival SX Prestige front row",
+   "artist": "Cars.com",
+   "license": "editorial gallery photo",
+   "license_class": "editorial",
+   "source_page": "https://www.cars.com/research/kia-carnival-2022/",
+   "source_url": "https://images.cars.com/cldstatic/wp-content/uploads/kia-carnival-sx-prestige-2022--18-front-row--interior.jpg",
+   "evidence": "editorial-gallery",
    "years_hit": [],
-   "note": "Kia Carnival KA4 cabin, second-row view"
+   "note": "KA4 Carnival front row and dash"
   },
   {
    "model": "haval-h6-2022-2025",
@@ -891,14 +892,14 @@
   {
    "model": "changan-uni-t-interior-protection-kit-2023-2025",
    "file": "assets/img/interiors/changan-uni-t-interior-protection-kit-2023-2025.jpg",
-   "title": "changan-uni-t-front-seats-259542.png",
-   "artist": "Sibra (Saudi dealer)",
-   "license": "dealer marketing image, used with the client's decision to put every photo on our own background",
-   "license_class": "official",
-   "source_page": "https://www.sibra.com/sa/en/new-cars/changan/uni-t/images",
-   "evidence": "official-importer",
+   "title": "Changan UNI-T interior",
+   "artist": "Carsbooster",
+   "license": "editorial gallery photo",
+   "license_class": "editorial",
+   "source_page": "https://carsbooster.com/",
+   "evidence": "editorial-gallery",
    "years_hit": [],
-   "note": "Sibra Changan UNI-T front seats"
+   "note": "Changan UNI-T front cabin, red leather"
   },
   {
    "model": "geely-monjaro-2022-2027",
@@ -927,26 +928,26 @@
   {
    "model": "geely-okavango-interior-protection-kit-2020-2023",
    "file": "assets/img/interiors/geely-okavango-interior-protection-kit-2020-2023.jpg",
-   "title": "geely-okavango-front-and-rear-seats-together-899843.jpg",
-   "artist": "Sibra (Saudi dealer)",
-   "license": "dealer marketing image, used with the client's decision to put every photo on our own background",
-   "license_class": "official",
-   "source_page": "https://www.sibra.com/sa/en/new-cars/geely/okavango/images",
-   "evidence": "official-importer",
+   "title": "Geely Hao Yue (Okavango) interior",
+   "artist": "Chinamobil",
+   "license": "editorial gallery photo",
+   "license_class": "editorial",
+   "source_page": "https://www.chinamobil.ru/photo/GeHaoYue/",
+   "evidence": "editorial-gallery",
    "years_hit": [],
-   "note": "Sibra dealer gallery cabin shot"
+   "note": "Pre-facelift Okavango/Hao Yue cabin"
   },
   {
    "model": "geely-okavango-interior-protection-kit-2024-2025",
    "file": "assets/img/interiors/geely-okavango-interior-protection-kit-2024-2025.jpg",
-   "title": "geely-okavango-front-and-rear-seats-together-899843.jpg",
-   "artist": "Sibra (Saudi dealer)",
-   "license": "dealer marketing image, used with the client's decision to put every photo on our own background",
-   "license_class": "official",
-   "source_page": "https://www.sibra.com/sa/en/new-cars/geely/okavango/images",
-   "evidence": "official-importer",
+   "title": "Geely Okavango 2024 interior",
+   "artist": "ChinaCarDrive",
+   "license": "editorial gallery photo",
+   "license_class": "editorial",
+   "source_page": "https://chinacardrive.ru/",
+   "evidence": "editorial-gallery",
    "years_hit": [],
-   "note": "Sibra dealer gallery cabin shot"
+   "note": "2024 Okavango facelift cabin, wide landscape screen"
   },
   {
    "model": "geely-cityray-interior-protection-kit-2025-2027",
