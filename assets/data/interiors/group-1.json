@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 187,
+ "count": 190,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -746,7 +746,10 @@
    "license_class": "licensed",
    "source_page": "https://commons.wikimedia.org/wiki/File%3AMercedes-Benz_V220d_AVANTGARDE_long_%28W447%29_interior.JPG",
    "evidence": "Commons file title carries generation code W447 | restored after 167px re-check",
-   "years_hit": []
+   "years_hit": [],
+   "source": "drivespark gallery, V-Class facelift dash, Mercedes star verified",
+   "name": "Mercedes-Benz V-Class (W447 facelift)",
+   "years": "2024-2025"
   },
   {
    "model": "bmw-z4-2020-2025",
@@ -1558,6 +1561,27 @@
    "years": "2024-2025",
    "file": "assets/img/interiors/mercedes-benz-cla-class-2024-2025.jpg",
    "source": "cars.com OEM photo"
+  },
+  {
+   "model": "mercedes-benz-sprinter-2022-2024",
+   "name": "Mercedes-Benz Sprinter (VS30)",
+   "years": "2022-2024",
+   "file": "assets/img/interiors/mercedes-benz-sprinter-2022-2024.jpg",
+   "source": "web image search, VS30 dash, Mercedes star verified"
+  },
+  {
+   "model": "mercedes-benz-vito-2024-2025",
+   "name": "Mercedes-Benz Vito (W447 facelift)",
+   "years": "2024-2025",
+   "file": "assets/img/interiors/mercedes-benz-vito-2024-2025.jpg",
+   "source": "Parkers gallery, W447 facelift dash, Mercedes star verified"
+  },
+  {
+   "model": "mercedes-benz-x-2018",
+   "name": "Mercedes-Benz X-Class (W470)",
+   "years": "2018",
+   "file": "assets/img/interiors/mercedes-benz-x-2018.jpg",
+   "source": "web image search, X-Class dash, Mercedes star verified"
   }
  ]
 }
