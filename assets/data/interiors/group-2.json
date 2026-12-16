@@ -1,7 +1,47 @@
 {
  "note": "group-2 interiors: sourced by brand group (Cadillac, Volkswagen, Haval, Changan, Kia, Geely, Land Rover, BAIC, Chevrolet, Porsche, Skoda, Zeekr, Citroen, GAC, Peugeot, Toyota, Bentley, Deepal). One photo may serve several catalogue rows of the same generation; shares_cabin_with records which. Source is Wikimedia Commons in this file; every photo was inspected by eye.",
- "count": 55,
+ "count": 74,
  "entries": [
+  {
+   "model": "baic-beijing-bj60-2022-2027",
+   "file": "assets/img/interiors/baic-beijing-bj60-2022-2027.jpg",
+   "title": "Beijing BJ60 interior view.jpg",
+   "artist": "Sophiasmith52982",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Beijing_BJ60_interior_view.jpg",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Beijing_BJ60_interior_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "evidence": "commons-category",
+   "years_hit": []
+  },
+  {
+   "model": "baic-bj30-2024",
+   "file": "assets/img/interiors/baic-bj30-2024.jpg",
+   "title": "Beijing BJ30, interior 1.jpg",
+   "artist": "Nortoncc1",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Beijing_BJ30%2C_interior_1.jpg",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Beijing_BJ30%2C_interior_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "evidence": "commons-category",
+   "years_hit": []
+  },
+  {
+   "model": "baic-bj30-2024-2027",
+   "file": "assets/img/interiors/baic-bj30-2024-2027.jpg",
+   "title": "Beijing BJ30, interior 1.jpg",
+   "artist": "Nortoncc1",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Beijing_BJ30%2C_interior_1.jpg",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Beijing_BJ30%2C_interior_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "evidence": "commons-category",
+   "years_hit": [],
+   "shares_cabin_with": [
+    "baic-bj30-2024"
+   ],
+   "note": "same BJ30 cabin, duplicate catalogue row"
+  },
   {
    "model": "bentley-bentayga-2021-2024",
    "file": "assets/img/interiors/bentley-bentayga-2021-2024.jpg",
@@ -155,6 +195,18 @@
    "years_hit": []
   },
   {
+   "model": "citroen-c3-2020-2024",
+   "file": "assets/img/interiors/citroen-c3-2020-2024.jpg",
+   "title": "Citro\u00ebn C3 SHINE (ABA-B6HN01) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Citro%C3%ABn_C3_SHINE_%28ABA-B6HN01%29_interior.jpg",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Citro%C3%ABn_C3_SHINE_%28ABA-B6HN01%29_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "evidence": "commons-category",
+   "years_hit": []
+  },
+  {
    "model": "citroen-c5-2023-2026",
    "file": "assets/img/interiors/citroen-c5-2023-2026.jpg",
    "title": "CITROEN C5 X CHINA VERSION INTERIOR.jpg",
@@ -163,6 +215,18 @@
    "license_class": "licensed",
    "source_page": "https://commons.wikimedia.org/wiki/File:CITROEN_C5_X_CHINA_VERSION_INTERIOR.jpg",
    "source_url": "https://upload.wikimedia.org/wikipedia/commons/6/69/CITROEN_C5_X_CHINA_VERSION_INTERIOR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "evidence": "commons-category",
+   "years_hit": []
+  },
+  {
+   "model": "citroen-grand-c4-2022-2027",
+   "file": "assets/img/interiors/citroen-grand-c4-2022-2027.jpg",
+   "title": "Citro\u00ebn GRAND C4 SPACETOURER SHINE BlueHDi (LDA-V787AH01) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Citro%C3%ABn_GRAND_C4_SPACETOURER_SHINE_BlueHDi_%28LDA-V787AH01%29_interior.jpg",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/8/80/Citro%C3%ABn_GRAND_C4_SPACETOURER_SHINE_BlueHDi_%28LDA-V787AH01%29_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
    "evidence": "commons-category",
    "years_hit": []
   },
@@ -387,6 +451,18 @@
    "years_hit": []
   },
   {
+   "model": "land-rover-range-rover-sport-2013-2016",
+   "file": "assets/img/interiors/land-rover-range-rover-sport-2013-2016.jpg",
+   "title": "Land Rover RANGE ROVER SPORT HSE (L494) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Land_Rover_RANGE_ROVER_SPORT_HSE_%28L494%29_interior.jpg",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Land_Rover_RANGE_ROVER_SPORT_HSE_%28L494%29_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "evidence": "commons-category",
+   "years_hit": []
+  },
+  {
    "model": "land-rover-range-rover-velar-2019-2023",
    "file": "assets/img/interiors/land-rover-range-rover-velar-2019-2023.jpg",
    "title": "Range-Rover Velar R-Dynamic interior.jpg",
@@ -395,6 +471,30 @@
    "license_class": "licensed",
    "source_page": "https://commons.wikimedia.org/wiki/File:Range-Rover_Velar_R-Dynamic_interior.jpg",
    "source_url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Range-Rover_Velar_R-Dynamic_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "evidence": "commons-category",
+   "years_hit": []
+  },
+  {
+   "model": "land-rover-range-rover-vogue-2013-2016",
+   "file": "assets/img/interiors/land-rover-range-rover-vogue-2013-2016.jpg",
+   "title": "Land Rover RANGE ROVER VOGUE (ABA-LG3SB) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Land_Rover_RANGE_ROVER_VOGUE_%28ABA-LG3SB%29_interior.jpg",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Land_Rover_RANGE_ROVER_VOGUE_%28ABA-LG3SB%29_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "evidence": "commons-category",
+   "years_hit": []
+  },
+  {
+   "model": "peugeot-3008-interior-protection-kit-2024",
+   "file": "assets/img/interiors/peugeot-3008-interior-protection-kit-2024.jpg",
+   "title": "Peugeot 3008 GT Line (3BA-P845G06) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Peugeot_3008_GT_Line_%283BA-P845G06%29_interior.jpg",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Peugeot_3008_GT_Line_%283BA-P845G06%29_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
    "evidence": "commons-category",
    "years_hit": []
   },
@@ -411,6 +511,18 @@
    "years_hit": [
     2023
    ]
+  },
+  {
+   "model": "peugeot-5008-interior-protection-kit-2024",
+   "file": "assets/img/interiors/peugeot-5008-interior-protection-kit-2024.jpg",
+   "title": "Peugeot 5008 GT BlueHDi (LDA-P87AH01) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Peugeot_5008_GT_BlueHDi_%28LDA-P87AH01%29_interior.jpg",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Peugeot_5008_GT_BlueHDi_%28LDA-P87AH01%29_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "evidence": "commons-category",
+   "years_hit": []
   },
   {
    "model": "porsche-718-protection-kit-2017-2024",
@@ -473,6 +585,22 @@
     "porsche-cayenne-2019-2023"
    ],
    "note": "same E3 Cayenne cabin"
+  },
+  {
+   "model": "porsche-macan-2021-2026",
+   "file": "assets/img/interiors/porsche-macan-2021-2026.jpg",
+   "title": "Porsche Macan S (3BA-J1K30) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Porsche_Macan_S_%283BA-J1K30%29_interior.jpg",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Porsche_Macan_S_%283BA-J1K30%29_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "evidence": "commons-category",
+   "years_hit": [],
+   "shares_cabin_with": [
+    "porsche-macan-protection-kit-2019-2021"
+   ],
+   "note": "same Macan 95B cabin"
   },
   {
    "model": "porsche-macan-protection-kit-2019-2021",
@@ -555,6 +683,20 @@
    ]
   },
   {
+   "model": "skoda-rapid-interior-protection-kit-2020",
+   "file": "assets/img/interiors/skoda-rapid-interior-protection-kit-2020.jpg",
+   "title": "\u0160koda Rapid (2020 facelift, Russia) interior.png",
+   "artist": "\u0414\u043c\u0438\u0442\u0440\u0438\u0439 \u041c\u0430\u0448\u043a\u043e\u0432",
+   "license": "CC BY 3.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:%C5%A0koda_Rapid_%282020_facelift%2C_Russia%29_interior.png",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/4/49/%C5%A0koda_Rapid_%282020_facelift%2C_Russia%29_interior.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "evidence": "commons-category",
+   "years_hit": [
+    2020
+   ]
+  },
+  {
    "model": "skoda-scala-protection-kit-2019-2027",
    "file": "assets/img/interiors/skoda-scala-protection-kit-2019-2027.jpg",
    "title": "2019 Skoda Scala SE TSi 1.0 Interior.jpg",
@@ -612,6 +754,30 @@
    "note": "same E210 Corolla sedan cabin"
   },
   {
+   "model": "toyota-hilux-2020-2022",
+   "file": "assets/img/interiors/toyota-hilux-2020-2022.jpg",
+   "title": "Toyota HILUX Z (QDF-GUN125-DTTHH) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Toyota_HILUX_Z_%28QDF-GUN125-DTTHH%29_interior.jpg",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Toyota_HILUX_Z_%28QDF-GUN125-DTTHH%29_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "evidence": "commons-category",
+   "years_hit": []
+  },
+  {
+   "model": "toyota-land-cruiser-prado-2021-2023",
+   "file": "assets/img/interiors/toyota-land-cruiser-prado-2021-2023.jpg",
+   "title": "Toyota Land Cruiser Prado 150 interior.jpg",
+   "artist": "TTTNIS",
+   "license": "Public domain",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Toyota_Land_Cruiser_Prado_150_interior.jpg",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Toyota_Land_Cruiser_Prado_150_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "evidence": "commons-category",
+   "years_hit": []
+  },
+  {
    "model": "volkswagen-arteon-2018-2020",
    "file": "assets/img/interiors/volkswagen-arteon-2018-2020.jpg",
    "title": "2017 Volkswagen Arteon Interior.jpg",
@@ -636,6 +802,46 @@
    "years_hit": []
   },
   {
+   "model": "volkswagen-golf-gti-type2-interior-protection-kit-2021-2022",
+   "file": "assets/img/interiors/volkswagen-golf-gti-type2-interior-protection-kit-2021-2022.jpg",
+   "title": "2023 Volkswagen Golf GTI interior.jpg",
+   "artist": "deathpallie325",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:2023_Volkswagen_Golf_GTI_interior.jpg",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/2/20/2023_Volkswagen_Golf_GTI_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "evidence": "commons-category",
+   "years_hit": [],
+   "shares_cabin_with": [
+    "volkswagen-golf-gti-type1-2021-2022"
+   ],
+   "note": "both rows are the same 2021-2022 Golf GTI cabin; Type 1 and Type 2 are two kit layouts, not two cars"
+  },
+  {
+   "model": "volkswagen-passat-interior-protection-kit-2020-2024",
+   "file": "assets/img/interiors/volkswagen-passat-interior-protection-kit-2020-2024.jpg",
+   "title": "Volkswagen Passat 2.0TSI R-Line (ABA-3CCHH) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Volkswagen_Passat_2.0TSI_R-Line_%28ABA-3CCHH%29_interior.jpg",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Volkswagen_Passat_2.0TSI_R-Line_%28ABA-3CCHH%29_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "evidence": "commons-category",
+   "years_hit": []
+  },
+  {
+   "model": "volkswagen-passat-interior-protection-kit-2025-2027",
+   "file": "assets/img/interiors/volkswagen-passat-interior-protection-kit-2025-2027.jpg",
+   "title": "Volkswagen PASSAT eHybrid R-Line (3LA-CJ15V) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Volkswagen_PASSAT_eHybrid_R-Line_%283LA-CJ15V%29_interior.jpg",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Volkswagen_PASSAT_eHybrid_R-Line_%283LA-CJ15V%29_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "evidence": "commons-category",
+   "years_hit": []
+  },
+  {
    "model": "volkswagen-polo-2018",
    "file": "assets/img/interiors/volkswagen-polo-2018.jpg",
    "title": "2018 Volkswagen Polo SE TSi BlueMotion 1.0 Interior.jpg",
@@ -648,6 +854,22 @@
    "years_hit": [
     2018
    ]
+  },
+  {
+   "model": "volkswagen-polo-type2-2020",
+   "file": "assets/img/interiors/volkswagen-polo-type2-2020.jpg",
+   "title": "Volkswagen Polo TSI Highline (ABA-AWCHZ) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Volkswagen_Polo_TSI_Highline_%28ABA-AWCHZ%29_interior.jpg",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Volkswagen_Polo_TSI_Highline_%28ABA-AWCHZ%29_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "evidence": "commons-category",
+   "years_hit": [],
+   "shares_cabin_with": [
+    "volkswagen-polo-2018"
+   ],
+   "note": "both rows are the Polo VI cabin"
   },
   {
    "model": "volkswagen-t-roc-interior-protection-kit-2018-2024",
@@ -688,6 +910,30 @@
    "years_hit": [
     2020
    ]
+  },
+  {
+   "model": "volkswagen-tiguan-interior-protection-kit-2017",
+   "file": "assets/img/interiors/volkswagen-tiguan-interior-protection-kit-2017.jpg",
+   "title": "Volkswagen TIGUAN TDI 4MOTION R-Line (LDA-5NDFGF) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Volkswagen_TIGUAN_TDI_4MOTION_R-Line_%28LDA-5NDFGF%29_interior.jpg",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Volkswagen_TIGUAN_TDI_4MOTION_R-Line_%28LDA-5NDFGF%29_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "evidence": "commons-category",
+   "years_hit": []
+  },
+  {
+   "model": "volkswagen-tiguan-interior-protection-kit-2024-2027",
+   "file": "assets/img/interiors/volkswagen-tiguan-interior-protection-kit-2024-2027.jpg",
+   "title": "Volkswagen TIGUAN eTSI R-Line (3AA-CT15) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Volkswagen_TIGUAN_eTSI_R-Line_%283AA-CT15%29_interior.jpg",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Volkswagen_TIGUAN_eTSI_R-Line_%283AA-CT15%29_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "evidence": "commons-category",
+   "years_hit": []
   },
   {
    "model": "volkswagen-touareg-2019-2026",
