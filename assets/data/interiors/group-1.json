@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 65,
+ "count": 69,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -763,6 +763,50 @@
    "license_class": "licensed",
    "source_page": "https://commons.wikimedia.org/wiki/File%3ABMW_X1_U11_Interior1.jpg",
    "evidence": "Commons file names the generation code (U11) | shared cabin: iX1 is the electric U11 X1; identical cabin generation",
+   "years_hit": []
+  },
+  {
+   "model": "bmw-3-series-2019-2022",
+   "file": "assets/img/interiors/bmw-3-series-2019-2022.jpg",
+   "title": "2019 BMW 320d xDrive M Sport 2.0 Interior.jpg",
+   "artist": "Vauxford",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A2019_BMW_320d_xDrive_M_Sport_2.0_Interior.jpg",
+   "evidence": "G20 pre-LCI (2019-2022) cabin, matches the row",
+   "years_hit": []
+  },
+  {
+   "model": "bmw-x3-2020-2024",
+   "file": "assets/img/interiors/bmw-x3-2020-2024.jpg",
+   "title": "2018 BMW X3 xDrive 20d M Sport (Cockpit).jpg",
+   "artist": "Chanokchon",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A2018_BMW_X3_xDrive_20d_M_Sport_%28Cockpit%29.jpg",
+   "evidence": "G01 pre-LCI cabin; the row starts at 2020, before the LCI dash",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-gle-class-2021-2026",
+   "file": "assets/img/interiors/mercedes-benz-gle-class-2021-2026.jpg",
+   "title": "Mercedes-Benz GLE300d 4MATIC (W167) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AMercedes-Benz_GLE300d_4MATIC_%28W167%29_interior.jpg",
+   "evidence": "W167 cabin (pre-facelift); same generation across the row",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-gls-class-2020-2025",
+   "file": "assets/img/interiors/mercedes-benz-gls-class-2020-2025.jpg",
+   "title": "2024 Mercedes-Benz X167 GLS 450 4MATIC dashboard, 06-26-2024.jpg",
+   "artist": "Ethan Llamas",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A2024_Mercedes-Benz_X167_GLS_450_4MATIC_dashboard%2C_06-26-2024.jpg",
+   "evidence": "X167 facelift cabin, dated 2024 in the file name",
    "years_hit": []
   }
  ]
