@@ -1,6 +1,6 @@
 {
  "note": "Nine accepted cabins placed after main inspected each at full size against the glass bar: three from cabin lane A (re-sent as 1200x800 house cards after the plain-photo hold), three from cabin lane B, the BJ30 pair (the second row replaces a CG render), and the Cadillac CT5 replacement whose bytes change without changing the row's path, so its ledger entry carries serve_as with a cache-busting query. Ledger titles and notes are main's -final wording.",
- "count": 8,
+ "count": 9,
  "entries": [
   {
    "model": "porsche-cayenne-2019-2023",
@@ -153,6 +153,24 @@
    "bytes": 104747,
    "date": "2026-12-16",
    "supersedes": true
+  },
+  {
+   "model": "volkswagen-touareg-2019-2026",
+   "file": "assets/img/interiors/volkswagen-touareg-2019-2026.jpg",
+   "title": "2023 Volkswagen Touareg cabin, driver's three-quarter: full dashboard, centre screen, steering wheel and centre console, windscreen onto an empty hillside",
+   "artist": "Carwow (editorial gallery)",
+   "license": "© Carwow, not licensed for redistribution; gallery image used at the client's direction",
+   "license_class": "editorial",
+   "source_page": "https://www.carwow.co.uk/volkswagen/touareg",
+   "source_url": "https://images.prismic.io/carwow/e5505d0b-3d95-4b77-9d65-39a7ca3ce843_2023+Volkswagen+Touareg+interior.jpg",
+   "evidence": "gallery-site",
+   "years_hit": [
+    2023
+   ],
+   "note": "CR-generation Touareg cabin, full-size 1920x1079 cropped to 1618x1079. Replaces a pulled frame whose glass showed a car lot. Nothing behind the glass but hillside and overcast sky: no people, no legible text, no sticker, no tag. Left-hand drive. Caveat recorded rather than hidden: this is the pre-facelift CR dashboard with the physical-button wheel, so it represents 2019-2023 of a row that runs to 2026; the facelift dash differs and this row should be split if a facelift frame is ever sourced.",
+   "md5": "fd781ce1380eb67f24ccdac8faaef32e",
+   "bytes": 103690,
+   "date": "2026-12-16"
   }
  ],
  "pulled": []
