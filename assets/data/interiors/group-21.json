@@ -1,6 +1,6 @@
 {
  "note": "Nine accepted cabins placed after main inspected each at full size against the glass bar: three from cabin lane A (re-sent as 1200x800 house cards after the plain-photo hold), three from cabin lane B, the BJ30 pair (the second row replaces a CG render), and the Cadillac CT5 replacement whose bytes change without changing the row's path, so its ledger entry carries serve_as with a cache-busting query. Ledger titles and notes are main's -final wording.",
- "count": 25,
+ "count": 27,
  "entries": [
   {
    "model": "porsche-cayenne-2019-2023",
@@ -447,6 +447,38 @@
    "note": "LEFT-HAND DRIVE. Kaiyi diamond badge on the wheel boss, three round air vents above the freestanding centre screen, factory UI on that screen, red-stitched seats. Behind the glass: plain white overexposure with nothing in it. The frame is the 2021款 car and the row opens at 2022: the cabin is the same, one model-year label apart, which is a deliberate accepted case rather than a slip.",
    "md5": "24604332ca94922e10ea098755b52696",
    "bytes": 136518,
+   "date": "2026-12-16",
+   "card": "1200x800"
+  },
+  {
+   "model": "seat-arona-2019-2022",
+   "file": "assets/img/interiors/seat-arona-2019-2022.jpg",
+   "title": "SEAT Arona facelift cabin, SEAT press image published by motor.es",
+   "artist": "SEAT",
+   "license": "© SEAT, press image, editorial use with attribution",
+   "license_class": "official-press",
+   "source_page": "SEAT / motor.es press image, editorial use. https://www.motor.es/noticias/seat-arona-2021-202177146.html",
+   "source_url": "https://cdn-images.motor.es/image/m/1920w/fotos-noticias/2021/04/seat-arona-2021-202177146-1618477986_14.jpg",
+   "evidence": "manufacturer-press",
+   "note": "Facelift cabin; the row spans 2019-2022 and the 2019-2020 cars carry the pre-facelift dashboard with a different screen and wheel, so this frame shows the 2021-2022 half. LEFT-HAND DRIVE. Behind the glass: an empty concrete apron and sea horizon, nothing else.",
+   "md5": "def9f2a92a9f5a88f37171492158895e",
+   "bytes": 166635,
+   "date": "2026-12-16",
+   "card": "1200x800"
+  },
+  {
+   "model": "kia-xceed-2021-2025",
+   "file": "assets/img/interiors/kia-xceed-2021-2025.jpg",
+   "title": "Kia XCeed 2022 facelift cabin, Kia press image published by automobilesreview",
+   "artist": "Kia",
+   "license": "© Kia, press image, editorial use with attribution",
+   "license_class": "official-press",
+   "source_page": "Kia press image, editorial use. https://www.automobilesreview.com/pictures/kia/2022-xceed/",
+   "source_url": "https://www.automobilesreview.com/img/2022-kia-xceed/2022-kia-xceed-21.jpg",
+   "evidence": "manufacturer-press",
+   "note": "From Kia's 2022 facelift press set; the dashboard layout is unchanged from the 2021 cars so it reads across the row. LEFT-HAND DRIVE. The frame is cropped from the left 65% to cut an eco sticker on the windscreen, so the passenger door edge is trimmed.",
+   "md5": "bbd84a5e1686d17222998d52e298e7a6",
+   "bytes": 170973,
    "date": "2026-12-16",
    "card": "1200x800"
   }
