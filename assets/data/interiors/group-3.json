@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 63,
+ "count": 68,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -488,6 +488,30 @@
    ]
   },
   {
+   "model": "maserati-quattroporte-2022-2023",
+   "file": "assets/img/interiors/maserati-quattroporte-2022-2023.jpg",
+   "title": "Maserati Quattroporte VI interior.jpg",
+   "artist": "RpM Tartar",
+   "license": "CC BY-SA 4.0",
+   "license_class": "free-license",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AMaserati_Quattroporte_VI_interior.jpg",
+   "evidence": "commons-category-tree",
+   "years_hit": [],
+   "note": ""
+  },
+  {
+   "model": "mazda-3-2020-2024",
+   "file": "assets/img/interiors/mazda-3-2020-2024.jpg",
+   "title": "MAZDA3 FASTBACK XD L Package SIGNATURE STYLE (3DA-BP8P) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "free-license",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AMAZDA3_FASTBACK_XD_L_Package_SIGNATURE_STYLE_%283DA-BP8P%29_interior.jpg",
+   "evidence": "commons-category-tree",
+   "years_hit": [],
+   "note": ""
+  },
+  {
    "model": "mazda-cx-5-2019-2026",
    "file": "assets/img/interiors/mazda-cx-5-2019-2026.jpg",
    "title": "Mazda CX5 LHD interior.jpg",
@@ -497,6 +521,18 @@
    "source_page": "https://commons.wikimedia.org/wiki/File%3AMazda_CX5_LHD_interior.jpg",
    "evidence": "commons-category-title",
    "years_hit": []
+  },
+  {
+   "model": "mazda-cx-9-2016-2021",
+   "file": "assets/img/interiors/mazda-cx-9-2016-2021.jpg",
+   "title": "Mazda CX-9 Interior P4250877.jpg",
+   "artist": "Alexander Migl",
+   "license": "CC BY-SA 4.0",
+   "license_class": "free-license",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AMazda_CX-9_Interior_P4250877.jpg",
+   "evidence": "commons-category-tree",
+   "years_hit": [],
+   "note": ""
   },
   {
    "model": "mitsubishi-destinator-2025-2027",
@@ -523,6 +559,18 @@
    "years_hit": [
     2021
    ]
+  },
+  {
+   "model": "mitsubishi-outlander-phev-interior-protection-kit-2022-2024",
+   "file": "assets/img/interiors/mitsubishi-outlander-phev-interior-protection-kit-2022-2024.jpg",
+   "title": "Mitsubishi OUTLANDER PHEV S Edition (5LA-GG3W-XDPHZ) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "free-license",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AMitsubishi_OUTLANDER_PHEV_S_Edition_%285LA-GG3W-XDPHZ%29_interior.jpg",
+   "evidence": "commons-category-tree",
+   "years_hit": [],
+   "note": ""
   },
   {
    "model": "renault-austral-2024-2026",
@@ -621,6 +669,18 @@
    "source_page": "https://commons.wikimedia.org/wiki/File%3ASubaru_Forester_2.0i-S_%27EyeSight_GT_Edition%27_interior.jpg",
    "evidence": "commons-category-title",
    "years_hit": []
+  },
+  {
+   "model": "subaru-impreza-protection-kit-2020-2023",
+   "file": "assets/img/interiors/subaru-impreza-protection-kit-2020-2023.jpg",
+   "title": "Subaru IMPREZA G4 1.6i-L EyeSight (DBA-GK3) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "free-license",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ASubaru_IMPREZA_G4_1.6i-L_EyeSight_%28DBA-GK3%29_interior.jpg",
+   "evidence": "commons-category-tree",
+   "years_hit": [],
+   "note": ""
   },
   {
    "model": "subaru-outback-protection-kit-2020-2024",
