@@ -4188,19 +4188,21 @@ h1, h2, h3, h4 { font-weight: 600; }
   .cat-photo img { height: 168px; border-radius: 9px; }
 }
 
-/* ============================================================
-   العناوين: درجة أصغر ووزن أخف. النص العادي زي ما هو (15px/400) عشان
-   يفضل مقروء على الموبايل، والترتيب لسه واضح: h1 أكبر من h2 أكبر من h3.
-   ============================================================ */
-h1, h2, h3, h4 { font-weight: 600; }
-h1, .hero h1, .page-head h1, .sp-h { font-size: 23px; line-height: 1.28; font-weight: 600; }
-.sec-head h2 { font-size: 19px; font-weight: 600; }
-.feat h3 { font-size: 14px; font-weight: 500; }
-.stats dd { font-size: 16px; font-weight: 600; }
-.pick-title { font-weight: 600; }
-.cat-name, .kp-piece-n, .kp-break-h { font-weight: 600; }
-.lede-sm { font-weight: 500; }
-@media (min-width: 760px) {
-  h1, .hero h1, .page-head h1, .sp-h { font-size: 30px; }
-  .sec-head h2 { font-size: 22px; }
+/* ---------- #why: one photo plate per card ---------- */
+.feat-ico.is-art {
+  width: 100%;
+  height: auto;
+  display: block;
+  padding: 0;
+  margin-bottom: 14px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+}
+.feat-ico.is-art > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
 }
