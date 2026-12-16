@@ -1,6 +1,6 @@
 {
  "note": "group-2 interiors: sourced by brand group (Cadillac, Volkswagen, Haval, Changan, Kia, Geely, Land Rover, BAIC, Chevrolet, Porsche, Skoda, Zeekr, Citroen, GAC, Peugeot, Toyota, Bentley, Deepal). One photo may serve several catalogue rows of the same generation; shares_cabin_with records which. Sources are Wikimedia Commons plus, where marked evidence=official-importer, the Egyptian importer gallery; every photo was inspected by eye.",
- "count": 81,
+ "count": 87,
  "entries": [
   {
    "model": "baic-bj30-2024",
@@ -1019,6 +1019,78 @@
    "evidence": "official-importer",
    "years_hit": [],
    "note": "Sibra Changan Eado Plus cabin"
+  },
+  {
+   "model": "peugeot-3008-interior-protection-kit-2024",
+   "file": "assets/img/interiors/peugeot-3008-interior-protection-kit-2024.jpg",
+   "title": "peugeot-3008-dashboard-view-686813.jpg",
+   "artist": "Sibra (Saudi dealer)",
+   "license": "dealer marketing image, used with the client's decision to put every photo on our own background",
+   "license_class": "official",
+   "source_page": "https://www.sibra.com/sa/en/new-cars/peugeot/3008/images",
+   "evidence": "official-importer",
+   "years_hit": [],
+   "note": "Sibra dealer gallery cabin shot, model named on the page"
+  },
+  {
+   "model": "peugeot-3008-interior-protection-kit-2025-2027",
+   "file": "assets/img/interiors/peugeot-3008-interior-protection-kit-2025-2027.jpg",
+   "title": "peugeot-3008-dashboard-view-686813.jpg",
+   "artist": "Sibra (Saudi dealer)",
+   "license": "dealer marketing image, used with the client's decision to put every photo on our own background",
+   "license_class": "official",
+   "source_page": "https://www.sibra.com/sa/en/new-cars/peugeot/3008/images",
+   "evidence": "official-importer",
+   "years_hit": [],
+   "note": "Sibra dealer gallery cabin shot, model named on the page"
+  },
+  {
+   "model": "peugeot-5008-interior-protection-kit-2024",
+   "file": "assets/img/interiors/peugeot-5008-interior-protection-kit-2024.jpg",
+   "title": "peugeot-5008-dashboard-view-200748.jpg",
+   "artist": "Sibra (Saudi dealer)",
+   "license": "dealer marketing image, used with the client's decision to put every photo on our own background",
+   "license_class": "official",
+   "source_page": "https://www.sibra.com/sa/en/new-cars/peugeot/5008/images",
+   "evidence": "official-importer",
+   "years_hit": [],
+   "note": "Sibra dealer gallery cabin shot, model named on the page"
+  },
+  {
+   "model": "peugeot-5008-interior-protection-kit-2025-2027",
+   "file": "assets/img/interiors/peugeot-5008-interior-protection-kit-2025-2027.jpg",
+   "title": "peugeot-5008-dashboard-view-200748.jpg",
+   "artist": "Sibra (Saudi dealer)",
+   "license": "dealer marketing image, used with the client's decision to put every photo on our own background",
+   "license_class": "official",
+   "source_page": "https://www.sibra.com/sa/en/new-cars/peugeot/5008/images",
+   "evidence": "official-importer",
+   "years_hit": [],
+   "note": "Sibra dealer gallery cabin shot, model named on the page"
+  },
+  {
+   "model": "toyota-corolla-2023-2027",
+   "file": "assets/img/interiors/toyota-corolla-2023-2027.jpg",
+   "title": "toyota-corolla-dashboard-view-785610.png",
+   "artist": "Sibra (Saudi dealer)",
+   "license": "dealer marketing image, used with the client's decision to put every photo on our own background",
+   "license_class": "official",
+   "source_page": "https://www.sibra.com/sa/en/new-cars/toyota/corolla/images",
+   "evidence": "official-importer",
+   "years_hit": [],
+   "note": "Sibra dealer gallery cabin shot, model named on the page"
+  },
+  {
+   "model": "toyota-hilux-2020-2022",
+   "file": "assets/img/interiors/toyota-hilux-2020-2022.jpg",
+   "title": "toyota-hilux-dashboard-view-916897.png",
+   "artist": "Sibra (Saudi dealer)",
+   "license": "dealer marketing image, used with the client's decision to put every photo on our own background",
+   "license_class": "official",
+   "source_page": "https://www.sibra.com/sa/en/new-cars/toyota/hilux/images",
+   "evidence": "official-importer",
+   "years_hit": [],
+   "note": "Sibra dealer gallery cabin shot, model named on the page"
   }
  ]
 }
