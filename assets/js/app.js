@@ -1214,33 +1214,49 @@
         });
         /* قطع الكيت المسجلة على صف الكيت نفسه (من سجلات ليجند حزمة الرسم)
            بتغلب الملف القديم: ده اللي بيتكتب في catalogue.json */
-        /* اسم قطعة جديد من طباعة الشيت: بيتسجل هنا لو الليجند مش لاقيه */
-        /* أسماء القطع الجديدة من طباعة الشيت */
-        [['\u0646\u0638\u0627\u0631\u0629', 'Sunglasses Pocket'],
-         ['\u0627\u0644\u0645\u0642\u0627\u0639\u062f', 'Seating'],
-         ['\u0627\u0644\u0645\u0642\u0627\u0639\u062f', 'Seat'],
-         ['\u0627\u0644\u062a\u0643\u064a\u064a\u0641 \u0627\u0644\u062e\u0644\u0641\u064a', 'Rear AC Trim'],
-         ['\u0634\u0627\u0634\u0629 \u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0627\u0644\u062e\u0644\u0641\u064a\u0629', 'Back Screen'],
-         ['\u0641\u0631\u064a\u0645 \u0627\u0644\u0634\u0627\u0634\u0629', 'Frame Screen'],
-         ['\u062d\u0627\u0645\u0644 \u0627\u0644\u0627\u0643\u0648\u0627\u0628', 'Cup Holder'],
-         ['\u0634\u0627\u0634\u0629 \u0627\u0644\u0643\u0648\u0646\u0633\u0648\u0644', 'Center Console Screen'],
-         ['\u0641\u062a\u062d\u0629 \u0627\u0644\u062a\u0647\u0648\u064a\u0629', 'AC Vent'],
-         ['\u0632\u0631 \u062a\u062d\u0643\u0645 \u0627\u0644\u062a\u0643\u064a\u064a\u0641', 'AC button'],
-         ['\u0646\u0627\u0642\u0644 \u0627\u0644\u062d\u0631\u0643\u0629', 'Shift Trim'],
-         ['\u0631\u064a\u0645\u0648\u062a \u0627\u0644\u0633\u064a\u0627\u0631\u0629', 'Key Trim'],
-         ['\u0627\u0636\u0627\u0621\u0629 \u0627\u0644\u0645\u0642\u0635\u0648\u0631\u0629', 'Front LED'],
-         ['\u0641\u0631\u064a\u0645 \u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629', 'Frame Of Display Screen'],
-         ['\u0627\u0644\u0647\u0648\u064a\u0627\u062a', 'Air Ventilation Trim'],
-         ['\u0645\u0642\u0628\u0636 \u0627\u0644\u0628\u0627\u0628', 'Door Handle Trim'],
-         ['\u0634\u0627\u0634\u0629 \u0627\u0644\u0645\u0643\u064a\u0641', 'AC Screen'],
-         ['\u0627\u0644\u0645\u0643\u064a\u0641 \u0627\u0644\u062e\u0644\u0641\u064a', 'Rear AC Control'],
-         /* إضاءة الصالون: الشيتات بتسميها أربع تسميات لنفس القطعة،
-            فبتتعرض باسم واحد لحد ما تيجي القايمة المعتمدة. */
-         ['\u0646\u0648\u0631 \u0627\u0644\u0635\u0627\u0644\u0648\u0646', 'LED Reading'],
-         ['\u0627\u0636\u0627\u0621\u0629 \u0627\u0644\u0635\u0627\u0644\u0648\u0646', 'LED Reading'],
-         ['\u0627\u0636\u0627\u0621\u0629 \u0627\u0644\u0635\u0627\u0644\u0648\u0646 \u0627\u0644\u062e\u0644\u0641\u064a', 'LED Reading']].forEach(function (kv) {
-          if (!CANON[kv[0]]) CANON[kv[0]] = kv[1];
+        /* القاموس المعتمد لأسماء القطع: أي اسم مطبوع على الشيت بيتحول للاسم
+           المعتمد هنا. اللي مش موجود بيتعرض بالاسم الإنجليزي المطبوع، مش فاضي. */
+        var CANON_LIST = [
+          ['Display Screen', '\u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629', ['main screen', 'display screen', 'screen']],
+          ['Dashboard', '\u0627\u0644\u0639\u062f\u0627\u062f\u062a', ['dashboard', 'gauges']],
+          ['Dashboard Trim', '\u0641\u0631\u0634 \u0627\u0644\u062a\u0627\u0628\u0644\u0648\u0647', ['dashboard trim']],
+          ['Center Console', '\u0627\u0644\u0643\u0648\u0646\u0633\u0648\u0644 \u0627\u0644\u0648\u0633\u0637\u064a', ['center console', 'centre console']],
+          ['Console Arch', '\u0642\u0648\u0633 \u0627\u0644\u0643\u0648\u0646\u0633\u0648\u0644', ['console arch']],
+          ['Frame Of Console', '\u0641\u0631\u064a\u0645 \u0627\u0644\u0643\u0648\u0646\u0633\u0648\u0644', ['frame of console']],
+          ['Frame Screen', '\u0641\u0631\u064a\u0645 \u0627\u0644\u0634\u0627\u0634\u0629', ['frame screen', 'frame of display screen']],
+          ['AC Control', '\u0627\u0644\u062a\u0643\u064a\u064a\u0641', ['ac control', 'ac control display', 'ac button']],
+          ['AC Screen', '\u0634\u0627\u0634\u0629 \u0627\u0644\u0645\u0643\u064a\u0641', ['ac screen']],
+          ['Rear AC', '\u0627\u0644\u0645\u0643\u064a\u0641 \u0627\u0644\u062e\u0644\u0641\u064a', ['rear ac', 'rear ac trim', 'rear ac control']],
+          ['Rear AC Screen', '\u0634\u0627\u0634\u0629 \u0627\u0644\u062a\u0643\u064a\u064a\u0641 \u0627\u0644\u062e\u0644\u0641\u064a', ['rear ac screen']],
+          ['Rear Console', '\u0627\u0644\u0643\u0648\u0646\u0633\u0648\u0644 \u0627\u0644\u062e\u0644\u0641\u064a', ['rear console', 'back console']],
+          ['Rear Screen', '\u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u062e\u0644\u0641\u064a\u0629', ['rear screen', 'back screen']],
+          ['Door Trim', '\u0641\u0631\u0634 \u0627\u0644\u0628\u0627\u0628', ['door trim', 'doors']],
+          ['Steering Wheel Trim', '\u0627\u0644\u0637\u0627\u0631\u0629', ['steering wheel trim', 'steering trim']],
+          ['Gear Shift Trim', '\u0646\u0642\u0644 \u0627\u0644\u062d\u0631\u0643\u0629', ['gear shift trim', 'shift trim']],
+          ['Seats Trim', '\u0627\u0644\u0645\u0642\u0627\u0639\u062f', ['seats trim', 'seat trim', 'seat', 'seating']],
+          ['Seats Control', '\u0627\u0644\u062a\u062d\u0643\u0645 \u0641\u064a \u0627\u0644\u0645\u0642\u0627\u0639\u062f', ['seats control', 'seat control']],
+          ['LED Reading', '\u0627\u0636\u0627\u0621\u0629 \u0627\u0644\u0635\u0627\u0644\u0648\u0646', ['led reading', 'reading led', 'reading light', 'lead reading', 'front led', 'reading led trim']],
+          ['Rear Reading LED', '\u0627\u0636\u0627\u0621\u0629 \u0627\u0644\u0635\u0627\u0644\u0648\u0646 \u0627\u0644\u062e\u0644\u0641\u064a', ['rear reading led', 'rear led reading', 'back reading led']],
+          ['LED Trim', '\u0627\u0644\u0627\u0636\u0627\u0621\u0629', ['led trim']],
+          ['Door Handle Trim', '\u0645\u0642\u0628\u0636 \u0627\u0644\u0628\u0627\u0628', ['door handle trim']],
+          ['Cup Holder', '\u062d\u0627\u0645\u0644 \u0627\u0644\u0627\u0643\u0648\u0627\u0628', ['cup holder']],
+          ['Sunglasses Pocket', '\u0646\u0638\u0627\u0631\u0629', ['sunglasses pocket']],
+          ['The Clock', '\u0627\u0644\u0633\u0627\u0639\u0629', ['the clock', 'clock']]
+        ];
+        var CANON_BY_AR = {}, CANON_BY_EN = {};
+        CANON_LIST.forEach(function (row) {
+          CANON_BY_AR[row[1]] = { ar: row[1], en: row[0] };
+          CANON_BY_EN[row[0].toLowerCase()] = { ar: row[1], en: row[0] };
+          (row[2] || []).forEach(function (v) { CANON_BY_EN[v] = { ar: row[1], en: row[0] }; });
         });
+        window.INSHIELD_CANON_PIECE = function (p) {
+          if (!p) return { ar: '', en: '' };
+          var ar = String(p.ar || '').replace(/\s+/g, ' ').trim();
+          var en = String(p.en || '').replace(/\s+/g, ' ').trim();
+          var hit = CANON_BY_AR[ar] || CANON_BY_EN[en.toLowerCase()] || null;
+          if (hit) return { ar: hit.ar, en: hit.en };
+          return { ar: ar || en, en: en || ar };
+        };
         (CAT.brands || []).forEach(function (b) {
           (b.models || []).forEach(function (m) {
             if (!m.handle) return;
@@ -1248,7 +1264,8 @@
             (m.kitRows || []).forEach(function (r) {
               (r.pieces || []).forEach(function (p2) {
                 var ar = String(p2.ar || '').replace(/\s+/g, ' ').trim();
-                out.push({ nums: [p2.n], en: canonOf(ar) || p2.en, ar: p2.ar, n: p2.n });
+                var cp = (window.INSHIELD_CANON_PIECE ? window.INSHIELD_CANON_PIECE(p2) : { ar: p2.ar, en: canonOf(ar) || p2.en });
+                out.push({ nums: [p2.n], en: cp.en, ar: cp.ar, n: p2.n });
               });
             });
             if (out.length) LEGENDS[m.handle] = out;
