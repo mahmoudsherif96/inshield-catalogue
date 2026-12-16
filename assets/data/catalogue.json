@@ -49567,7 +49567,8 @@
        ],
        "piecesFrom": "lane-acura-to-bestune.legends.json"
       }
-     ]
+     ],
+     "interior": "assets/img/interiors/cupra-ateca-2021-2024.jpg"
     },
     {
      "id": "cupra-leon-protection-kit-2021-2027",
