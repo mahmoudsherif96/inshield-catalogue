@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 67,
+ "count": 69,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -258,6 +258,18 @@
    "note": ""
   },
   {
+   "model": "infiniti-qx60-2017",
+   "file": "assets/img/interiors/infiniti-qx60-2017.jpg",
+   "title": "2016 Infiniti QX60 Interior.jpg",
+   "artist": "Amoore100",
+   "license": "CC BY-SA 4.0",
+   "license_class": "free-license",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A2016_Infiniti_QX60_Interior.jpg",
+   "evidence": "commons-file-search",
+   "years_hit": [],
+   "note": ""
+  },
+  {
    "model": "jaguar-f-type-2021-2024",
    "file": "assets/img/interiors/jaguar-f-type-2021-2024.jpg",
    "title": "Jaguar F-TYPE SVR Coupé (X152) interior.jpg",
@@ -462,6 +474,18 @@
    "years_hit": [
     2018
    ]
+  },
+  {
+   "model": "maserati-levante-2019-2024",
+   "file": "assets/img/interiors/maserati-levante-2019-2024.jpg",
+   "title": "2019 Maserati Levante Trofeo V8 Interior.jpg",
+   "artist": "GinaCostanza76",
+   "license": "CC BY-SA 4.0",
+   "license_class": "free-license",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A2019_Maserati_Levante_Trofeo_V8_Interior.jpg",
+   "evidence": "commons-file-search",
+   "years_hit": [],
+   "note": ""
   },
   {
    "model": "mazda-3-2020-2024",
