@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 68,
+ "count": 71,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -793,6 +793,39 @@
    "years_hit": [
     2024
    ]
+  },
+  {
+   "model": "bmw-i5-2024-2027",
+   "file": "assets/img/interiors/bmw-i5-2024-2027.jpg",
+   "title": "The new BMW i5 eDrive40 - Interior (05/2023)",
+   "artist": "BMW Group PressClub",
+   "license": "BMW Group press photo (editorial use)",
+   "license_class": "press",
+   "source_page": "https://content.presspage.com/uploads/3228/ad7da024-d3a0-4564-b153-c87258674c7a/P90505125_highRes_the-new-bmw-i5-edriv.jpg",
+   "evidence": "BMW Group PressClub photo captioned \"The new BMW i5 eDrive40 - Interior (05/2023)\"; G60 cabin",
+   "years_hit": []
+  },
+  {
+   "model": "bmw-ix2-2024",
+   "file": "assets/img/interiors/bmw-ix2-2024.jpg",
+   "title": "The new BMW iX2 xDrive30, Brooklyn Grey - Interior (02/2024)",
+   "artist": "BMW Group PressClub",
+   "license": "BMW Group press photo (editorial use)",
+   "license_class": "press",
+   "source_page": "https://content.presspage.com/uploads/3228/6089bed7-319f-4a7f-8ae5-6ea9c5b3eb5f/P90540010_highRes_the-new-bmw-ix2-xdri.jpg",
+   "evidence": "BMW Group PressClub photo captioned \"The new BMW iX2 xDrive30, Brooklyn Grey - Interior (02/2024)\"; U10 cabin",
+   "years_hit": []
+  },
+  {
+   "model": "bmw-i4-2022-2025",
+   "file": "assets/img/interiors/bmw-i4-2022-2025.jpg",
+   "title": "The new BMW i4 M50 xDrive - Interior",
+   "artist": "BMW Group PressClub",
+   "license": "BMW Group press photo (editorial use)",
+   "license_class": "press",
+   "source_page": "https://content.presspage.com/uploads/3243/3ee56d3e-6bd4-491e-ab07-f9084f2b7bf9/P90546657_highRes_the-new-bmw-i4-m50-x.jpg",
+   "evidence": "BMW Group PressClub photo captioned \"The new BMW i4 M50 xDrive - Interior\"; G26 cabin",
+   "years_hit": []
   }
  ]
 }
