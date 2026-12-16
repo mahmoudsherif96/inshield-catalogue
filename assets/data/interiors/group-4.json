@@ -1,6 +1,6 @@
 {
  "note": "group 4 (cabin-batch-2): MG rows first; Soueast S06/S07 frames held back pending a photographic (non-studio) frame",
- "count": 22,
+ "count": 21,
  "entries": [
   {
    "model": "mg-rx9-2023-2027",
@@ -177,20 +177,6 @@
    "source_page": "https://car.autohome.com.cn/pic/series/6335-10.html",
    "evidence": "autohome 中控方向盘 gallery for 长安UNI-V, a different frame from the same gallery than the other UNI-V rows; Changan V badge on the wheel, both screens and console in frame, no people",
    "years_hit": []
-  },
-  {
-   "model": "baic-beijing-bj30-2024",
-   "file": "assets/img/interiors/baic-beijing-bj30-2024.jpg",
-   "title": "BJ30 2024 cabin, driver side (BAIC importer press gallery)",
-   "artist": "BAIC (BAICLONG Argentina importer)",
-   "license": "BAIC importer press gallery",
-   "license_class": "press",
-   "source_page": "https://baiclong.com.ar/bj30-hybrid-4x2/bj30-hybrid-4x2-galeria/",
-   "source_image": "https://baiclong.com.ar/wp-content/uploads/BJ30_BAICLONG-13.webp",
-   "evidence": "steering-wheel badge reads BAIC; new-gen BJ30 dash (portrait screen + horizontal vent bar); dealer page is the BJ30 Hybrid 4x2 gallery",
-   "years_hit": [
-    2024
-   ]
   },
   {
    "model": "baic-bj30-2024-2027",

@@ -1,6 +1,6 @@
 {
  "note": "group-2 interiors: sourced by brand group (Cadillac, Volkswagen, Haval, Changan, Kia, Geely, Land Rover, BAIC, Chevrolet, Porsche, Skoda, Zeekr, Citroen, GAC, Peugeot, Toyota, Bentley, Deepal). One photo may serve several catalogue rows of the same generation; shares_cabin_with records which. Sources are Wikimedia Commons plus, where marked evidence=official-importer, the Egyptian importer gallery; every photo was inspected by eye.",
- "count": 108,
+ "count": 107,
  "entries": [
   {
    "model": "baic-bj30-2024-2027",
@@ -13,9 +13,6 @@
    "source_url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Beijing_BJ30%2C_interior_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
    "evidence": "commons-category",
    "years_hit": [],
-   "shares_cabin_with": [
-    "baic-beijing-bj30-2024"
-   ],
    "note": "same BJ30 cabin, duplicate catalogue row"
   },
   {
@@ -1052,18 +1049,6 @@
    "evidence": "gallery-site",
    "years_hit": [],
    "note": "凯迪拉克CT5 (Cadillac CT5) interior gallery"
-  },
-  {
-   "model": "cadillac-ct5-2022-2024",
-   "file": "assets/img/interiors/cadillac-ct5-2022-2024.jpg",
-   "title": "cadillac-ct5.jpg",
-   "artist": "Autohome (汽车之家) user/press gallery",
-   "license": "gallery image, used with the client's decision to put every photo on our own background",
-   "license_class": "editorial",
-   "source_page": "https://www.autohome.com.cn/cars/imgs-5349-x-10-x/0.html",
-   "evidence": "gallery-site",
-   "years_hit": [],
-   "note": "Same CT5 cabin as the 2020-2024 row"
   },
   {
    "model": "haval-f7-interior-protection-kit-2019-2021",

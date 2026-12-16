@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 243,
+ "count": 241,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -402,17 +402,6 @@
    "note": "NQ5 facelift (PE)"
   },
   {
-   "model": "lexus-es-2019-2024",
-   "file": "assets/img/interiors/lexus-es-2019-2024.jpg",
-   "title": "LEXUS ES 300h (XZ10) SECOND FACELIFT INTERIOR.jpg",
-   "artist": "Dinkun Chen",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File%3ALEXUS_ES_300h_%28XZ10%29_SECOND_FACELIFT_INTERIOR.jpg",
-   "evidence": "commons-category-title",
-   "years_hit": []
-  },
-  {
    "model": "lexus-es-2025",
    "file": "assets/img/interiors/lexus-es-2025.jpg",
    "title": "LEXUS ES 300h (XZ10) SECOND FACELIFT INTERIOR.jpg",
@@ -422,9 +411,6 @@
    "source_page": "https://commons.wikimedia.org/wiki/File%3ALEXUS_ES_300h_%28XZ10%29_SECOND_FACELIFT_INTERIOR.jpg",
    "evidence": "commons-category-title",
    "years_hit": [],
-   "shares_cabin_with": [
-    "lexus-es-2019-2024"
-   ],
    "share_reason": "Same XZ10 ES generation; the photo shows the second-facelift cabin that both rows carry."
   },
   {
@@ -1605,18 +1591,6 @@
    "note": "photograph from Wikimedia Commons"
   },
   {
-   "model": "volkswagen-tiguan-2020-2023",
-   "file": "assets/img/interiors/volkswagen-tiguan-2020-2023.jpg",
-   "title": "2020 Volkswagen Tiguan Life facelift Interior",
-   "artist": "Vauxford",
-   "license": "CC BY-SA 4.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:2020_Volkswagen_Tiguan_Life_facelift_Interior.jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
    "model": "aston-martin-vantage-2019-2023",
    "file": "assets/img/interiors/aston-martin-vantage-2019-2023.jpg",
    "title": "2019 Aston Martin V8 Vantage Interior 4.0",
@@ -1771,9 +1745,6 @@
    "evidence": "manufacturer-press-gallery",
    "years_hit": [],
    "note": "manufacturer official interior photograph, via autohome.com.cn",
-   "shares_cabin_with": [
-    "cadillac-ct5-2022-2024"
-   ],
    "share_reason": "same CT5 cabin, catalogue splits the model into two year rows"
   },
   {
@@ -2943,6 +2914,15 @@
     2026
    ],
    "note": "V23 cabin down the centre line, round-cornered dash with the BORN TO PLAY trim badge, portrait touchscreen showing the surround camera, three rotary dials, wheel with the iCAR badge, two-tone seats; cropped from the 4032x3024 original to drop the top of the windscreen and a no-entry sign outside; background is an empty paved car park; factory marks in frame are the BORN TO PLAY badge, the screen UI and a small glass-compliance label with a QR mark at the lower right of the windscreen."
+  }
+ ],
+ "pulled": [
+  {
+   "model": "volkswagen-tiguan-2020-2023",
+   "file": "assets/img/interiors/volkswagen-tiguan-2020-2023.jpg",
+   "md5": "d57b79fcac34afed98c91bf688b0aa45",
+   "date": "2026-12-16",
+   "why": "windscreen band filled by a showroom ID.3 with Volkswagen and ID.3 livery across the tailgate, a legible registration plate, and dealer posters on the wall behind; cropping the band would leave a cabin shot with no glass, so the row needs a new photograph"
   }
  ]
 }
