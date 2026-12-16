@@ -51,19 +51,6 @@
    ]
   },
   {
-   "model": "audi-q2-2017-2026",
-   "file": "assets/img/interiors/audi-q2-2017-2026.jpg",
-   "title": "2018 Audi Q2 TFSi 1.4 Interior.jpg",
-   "artist": "Vauxford",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File%3A2018_Audi_Q2_TFSi_1.4_Interior.jpg",
-   "evidence": "title-year",
-   "years_hit": [
-    2018
-   ]
-  },
-  {
    "model": "audi-q7-2020-2026",
    "file": "assets/img/interiors/audi-q7-2020-2026.jpg",
    "title": "2019 Audi Q7 facelift Interior.jpg",
@@ -419,28 +406,6 @@
    "years_hit": []
   },
   {
-   "model": "mercedes-benz-eqc-class-2020-2024",
-   "file": "assets/img/interiors/mercedes-benz-eqc-class-2020-2024.jpg",
-   "title": "Mercedes-Benz EQC400 4MATIC (N293) interior.jpg",
-   "artist": "Tokumeigakarinoaoshima",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File%3AMercedes-Benz_EQC400_4MATIC_%28N293%29_interior.jpg",
-   "evidence": "Commons file names generation code N293",
-   "years_hit": []
-  },
-  {
-   "model": "mercedes-benz-g-class-2019-2024",
-   "file": "assets/img/interiors/mercedes-benz-g-class-2019-2024.jpg",
-   "title": "Mercedes-Benz G 400 d (W463) interior.jpg",
-   "artist": "Tokumeigakarinoaoshima",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File%3AMercedes-Benz_G_400_d_%28W463%29_interior.jpg",
-   "evidence": "Commons file names generation W463 and the model",
-   "years_hit": []
-  },
-  {
    "model": "mercedes-benz-gla-class-2020-2025",
    "file": "assets/img/interiors/mercedes-benz-gla-class-2020-2025.jpg",
    "title": "Mercedes-AMG GLA 35 4MATIC (H247) interior.jpg",
@@ -471,17 +436,6 @@
    "license_class": "licensed",
    "source_page": "https://commons.wikimedia.org/wiki/File%3AMercedes-Benz_GLC_220d_4MATIC_%28X253%29_interior.jpg",
    "evidence": "Commons file names generation X253 and the model",
-   "years_hit": []
-  },
-  {
-   "model": "mercedes-benz-glc-class-2023-2027",
-   "file": "assets/img/interiors/mercedes-benz-glc-class-2023-2027.jpg",
-   "title": "Mercedes-Benz GLC 220d 4MATIC (X254) interior.jpg",
-   "artist": "Tokumeigakarinoaoshima",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File%3AMercedes-Benz_GLC_220d_4MATIC_%28X254%29_interior.jpg",
-   "evidence": "Commons file names generation X254 and the model",
    "years_hit": []
   },
   {
@@ -551,17 +505,6 @@
    "license_class": "licensed",
    "source_page": "https://commons.wikimedia.org/wiki/File%3A2020_BMW_X5_%28G05%29_interior.jpg",
    "evidence": "Commons file title carries generation code G05",
-   "years_hit": []
-  },
-  {
-   "model": "mercedes-benz-e-class-2024-2027",
-   "file": "assets/img/interiors/mercedes-benz-e-class-2024-2027.jpg",
-   "title": "Mercedes-Benz W214 E350e Exclusive Premium Plus interior.jpg",
-   "artist": "Ethan Llamas",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File%3AMercedes-Benz_W214_E350e_Exclusive_Premium_Plus_interior.jpg",
-   "evidence": "Commons file title carries generation code W214",
    "years_hit": []
   },
   {

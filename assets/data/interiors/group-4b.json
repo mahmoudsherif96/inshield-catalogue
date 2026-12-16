@@ -89,23 +89,11 @@
       "why": "BACKGROUND DOMINATES: a giant cartoon mascot head fills the upper half of the windscreen and a mall shopfront with characters sits behind it, so the eye lands on the shop rather than the dash."
     },
     {
-      "model": "audi-a5-2025-2027",
-      "why": "a person is in the frame"
-    },
-    {
-      "model": "volvo-ex30-2025-2027",
-      "why": "a person is in the frame"
-    },
-    {
       "model": "volvo-xc90-2023-2024",
       "why": "a person is in the frame"
     },
     {
       "model": "volkswagen-teramont-interior-protection-kit-2024-2025",
-      "why": "a person is in the frame"
-    },
-    {
-      "model": "volkswagen-passat-interior-protection-kit-2025-2027",
       "why": "a person is in the frame"
     },
     {
@@ -201,10 +189,6 @@
       "why": "not a cabin: a screen and climate panel only"
     },
     {
-      "model": "peugeot-5008-interior-protection-kit-2025-2027",
-      "why": "wrong car: the previous-generation cabin"
-    },
-    {
       "model": "geely-cityray-interior-protection-kit-2025-2027",
       "why": "readability: the cabin barely reads or the highlights are clipped, so the page does not show the parts the film covers"
     },
@@ -221,5 +205,5 @@
       "why": "legible printed material in the frame: printed dealer floor mats reading THANK YOU"
     }
   ],
-  "count": 42
+  "count": 38
 }

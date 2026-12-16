@@ -64,18 +64,6 @@
    "years_hit": []
   },
   {
-   "model": "alfa-romeo-giulia-2016-2024",
-   "file": "assets/img/interiors/alfa-romeo-giulia-2016-2024.jpg",
-   "title": "Alfa Romeo GIULIA 2.0 TURBO VELOCE (3BA-95220 0016) interior.jpg",
-   "artist": "Tokumeigakarinoaoshima",
-   "license": "CC BY-SA 4.0",
-   "license_class": "free-license",
-   "source_page": "https://commons.wikimedia.org/wiki/File%3AAlfa_Romeo_GIULIA_2.0_TURBO_VELOCE_%283BA-95220_0016%29_interior.jpg",
-   "evidence": "commons-category-tree",
-   "years_hit": [],
-   "note": ""
-  },
-  {
    "model": "alfa-romeo-tonale-2023-2024",
    "file": "assets/img/interiors/alfa-romeo-tonale-2023-2024.jpg",
    "title": "Alfa Romeo Tonale PLUG-IN HYBRID Q4 VELOCE (3LA-AV113 0001) interior.jpg",
@@ -414,17 +402,6 @@
    "share_reason": "Same XZ10 ES generation; the photo shows the second-facelift cabin that both rows carry."
   },
   {
-   "model": "lexus-is-2021-2024",
-   "file": "assets/img/interiors/lexus-is-2021-2024.jpg",
-   "title": "Lexus IS 350 F Sport GSE31 FL3 interior.jpg",
-   "artist": "Ethan Llamas",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File%3ALexus_IS_350_F_Sport_GSE31_FL3_interior.jpg",
-   "evidence": "commons-category-title",
-   "years_hit": []
-  },
-  {
    "model": "lexus-lc-2024",
    "file": "assets/img/interiors/lexus-lc-2024.jpg",
    "title": "Lexus LC500 Convertible interior.jpg",
@@ -643,18 +620,6 @@
    ]
   },
   {
-   "model": "rolls-royce-phantom-2018-2024",
-   "file": "assets/img/interiors/rolls-royce-phantom-2018-2024.jpg",
-   "title": "Rolls-Royce Phantom VIII Series II Scivaro Grey Peony Pink Iceland Moss (5).jpg",
-   "artist": "Damian B Oh",
-   "license": "CC BY-SA 4.0",
-   "license_class": "free-license",
-   "source_page": "https://commons.wikimedia.org/wiki/File%3ARolls-Royce_Phantom_VIII_Series_II_Scivaro_Grey_Peony_Pink_Iceland_Moss_%285%29.jpg",
-   "evidence": "commons-category-tree",
-   "years_hit": [],
-   "note": ""
-  },
-  {
    "model": "seat-ibiza-2026-2027",
    "file": "assets/img/interiors/seat-ibiza-2026-2027.jpg",
    "title": "2026 SEAT Ibiza FR 6F Auto Zuerich 2025 DSC 3588.jpg",
@@ -703,18 +668,6 @@
    "source_page": "https://commons.wikimedia.org/wiki/File%3ASsangYong_Torres_J100_Brown_Interior_%281%29.jpg",
    "evidence": "commons-category-title",
    "years_hit": []
-  },
-  {
-   "model": "subaru-crosstrek-2025-2027",
-   "file": "assets/img/interiors/subaru-crosstrek-2025-2027.jpg",
-   "title": "Subaru CROSSTREK Limited (5AA-GUE) interior.jpg",
-   "artist": "Tokumeigakarinoaoshima",
-   "license": "CC BY-SA 4.0",
-   "license_class": "free-license",
-   "source_page": "https://commons.wikimedia.org/wiki/File%3ASubaru_CROSSTREK_Limited_%285AA-GUE%29_interior.jpg",
-   "evidence": "commons-category-tree",
-   "years_hit": [],
-   "note": ""
   },
   {
    "model": "subaru-forester-protection-kit-2022-2024",
@@ -855,20 +808,6 @@
    "note": ""
   },
   {
-   "model": "volvo-xc90-2023-2024",
-   "file": "assets/img/interiors/volvo-xc90-2023-2024.jpg",
-   "title": "2024 Volvo XC90 B6 Inscription AWD MHEV dashboard, 06-21-2024.jpg",
-   "artist": "Ethan Llamas",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File%3A2024_Volvo_XC90_B6_Inscription_AWD_MHEV_dashboard%2C_06-21-2024.jpg",
-   "evidence": "commons-category-title",
-   "years_hit": [
-    2024,
-    2024
-   ]
-  },
-  {
    "model": "xpeng-g6-2025",
    "file": "assets/img/interiors/xpeng-g6-2025.jpg",
    "title": "XPENG G6 dashboard in Dark Gray (xpeng.com/g6)",
@@ -912,18 +851,6 @@
    "license": "Public domain",
    "license_class": "commons",
    "source_page": "https://commons.wikimedia.org/wiki/File:1985_Bentley_Mulsanne_Turbo_sedan_(2015-01-01)_03.jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
-   "model": "cadillac-escalade-2021-2024",
-   "file": "assets/img/interiors/cadillac-escalade-2021-2024.jpg",
-   "title": "2025 Cadillac Escalade IQ Interior",
-   "artist": "Wlb5V",
-   "license": "CC BY-SA 4.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:2025_Cadillac_Escalade_IQ_Interior.jpg",
    "evidence": "commons-file",
    "years_hit": [],
    "note": "photograph from Wikimedia Commons"
@@ -984,18 +911,6 @@
    "license": "CC BY-SA 4.0",
    "license_class": "commons",
    "source_page": "https://commons.wikimedia.org/wiki/File:Ferrari_Roma_Dual_Cockpit_Design.jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
-   "model": "gac-m8-2024",
-   "file": "assets/img/interiors/gac-m8-2024.jpg",
-   "title": "GAC M8 2.0 GX Master 2024 interior",
-   "artist": "Ethan Llamas",
-   "license": "CC BY-SA 4.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:GAC_M8_2.0_GX_Master_2024_interior.jpg",
    "evidence": "commons-file",
    "years_hit": [],
    "note": "photograph from Wikimedia Commons"
@@ -1097,18 +1012,6 @@
    "note": "photograph from Wikimedia Commons"
   },
   {
-   "model": "opel-insignia-protection-kit-2019-2023",
-   "file": "assets/img/interiors/opel-insignia-protection-kit-2019-2023.jpg",
-   "title": "2018 Vauxhall Insignia SRi Interior",
-   "artist": "Vauxford",
-   "license": "CC BY-SA 4.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:2018_Vauxhall_Insignia_SRi_Interior.jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
    "model": "peugeot-3008-interior-protection-kit-2024",
    "file": "assets/img/interiors/peugeot-3008-interior-protection-kit-2024.jpg",
    "title": "2021 Peugeot 3008 facelift Interior",
@@ -1140,18 +1043,6 @@
    "license": "CC BY 2.0",
    "license_class": "commons",
    "source_page": "https://commons.wikimedia.org/wiki/File:1948_Rolls-Royce_Silver_Wraith_James_Young_drophead_intR_(5012706704).jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
-   "model": "seat-ibiza-protection-kit-2020-2024",
-   "file": "assets/img/interiors/seat-ibiza-protection-kit-2020-2024.jpg",
-   "title": "Interior del SEAT Ibiza IV Restyling",
-   "artist": "Joseluismalaga",
-   "license": "CC BY-SA 3.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Interior_del_SEAT_Ibiza_IV_Restyling.JPG",
    "evidence": "commons-file",
    "years_hit": [],
    "note": "photograph from Wikimedia Commons"
@@ -1193,18 +1084,6 @@
    "note": "photograph from Wikimedia Commons"
   },
   {
-   "model": "volkswagen-teramont-interior-protection-kit-2024-2025",
-   "file": "assets/img/interiors/volkswagen-teramont-interior-protection-kit-2024-2025.jpg",
-   "title": "VOLKSWAGEN TERAMONT PRO INTERIOR",
-   "artist": "Dinkun Chen",
-   "license": "CC BY-SA 4.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:VOLKSWAGEN_TERAMONT_PRO_INTERIOR.jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
    "model": "kia-ceed-2019-2021",
    "file": "assets/img/interiors/kia-ceed-2019-2021.jpg",
    "title": "Kia ProCeed Armaturenbrett",
@@ -1229,18 +1108,6 @@
    "note": "photograph from Wikimedia Commons"
   },
   {
-   "model": "porsche-cayenne-2024-2025",
-   "file": "assets/img/interiors/porsche-cayenne-2024-2025.jpg",
-   "title": "2007 Porsche Cayenne Turbo - Flickr - The Car Spy (4)",
-   "artist": "The Car Spy",
-   "license": "CC BY 2.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:2007_Porsche_Cayenne_Turbo_-_Flickr_-_The_Car_Spy_(4).jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
    "model": "toyota-hilux-2020-2022",
    "file": "assets/img/interiors/toyota-hilux-2020-2022.jpg",
    "title": "2023 Toyota Hilux Champ 2.4 Diesel SWB Attractive Package (Cockpit)",
@@ -1260,18 +1127,6 @@
    "license": "CC BY-SA 4.0",
    "license_class": "commons",
    "source_page": "https://commons.wikimedia.org/wiki/File:2018_Toyota_Camry_Interior.jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
-   "model": "nissan-qashqai-2022-2026",
-   "file": "assets/img/interiors/nissan-qashqai-2022-2026.jpg",
-   "title": "NISSAN QASHQAI GLORY (NISSAN QASHQAI (J11)) INTERIOR",
-   "artist": "Dinkun Chen",
-   "license": "CC BY-SA 4.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:NISSAN_QASHQAI_GLORY_(NISSAN_QASHQAI_(J11))_INTERIOR.jpg",
    "evidence": "commons-file",
    "years_hit": [],
    "note": "photograph from Wikimedia Commons"
@@ -1610,18 +1465,6 @@
    "license": "CC BY-SA 4.0",
    "license_class": "commons",
    "source_page": "https://commons.wikimedia.org/wiki/File:CADILLAC_CT6_SECOND_GENERATION_CHINA_VERSION_INTERIOR_(2).jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
-   "model": "cadillac-escalade-2021-2023",
-   "file": "assets/img/interiors/cadillac-escalade-2021-2023.jpg",
-   "title": "Cadillac Escalade Premium Luxury Platinum GMTT1UL FL Jet Black (1)",
-   "artist": "Damian B Oh",
-   "license": "CC BY-SA 4.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Cadillac_Escalade_Premium_Luxury_Platinum_GMTT1UL_FL_Jet_Black_(1).jpg",
    "evidence": "commons-file",
    "years_hit": [],
    "note": "photograph from Wikimedia Commons"
@@ -2048,18 +1891,6 @@
    "note": "manufacturer official interior photograph, via autohome.com.cn"
   },
   {
-   "model": "opel-mokka-protection-kit-2022-2026",
-   "file": "assets/img/interiors/opel-mokka-protection-kit-2022-2026.jpg",
-   "title": "欧宝Mokka interior (autohome official gallery)",
-   "artist": "Manufacturer",
-   "license": "Manufacturer press image",
-   "license_class": "official-press",
-   "source_page": "https://www.autohome.com.cn/cars/imgs-2645-x-10-x/0.html",
-   "evidence": "manufacturer-press-gallery",
-   "years_hit": [],
-   "note": "manufacturer official interior photograph, via autohome.com.cn"
-  },
-  {
    "model": "porsche-911-interior-protection-kit-2023-2027",
    "file": "assets/img/interiors/porsche-911-interior-protection-kit-2023-2027.jpg",
    "title": "保时捷911 interior (autohome official gallery)",
@@ -2108,18 +1939,6 @@
    "note": "manufacturer official interior photograph, via autohome.com.cn"
   },
   {
-   "model": "xpeng-p7-2024-2027",
-   "file": "assets/img/interiors/xpeng-p7-2024-2027.jpg",
-   "title": "小鹏P7 interior (autohome official gallery)",
-   "artist": "Manufacturer",
-   "license": "Manufacturer press image",
-   "license_class": "official-press",
-   "source_page": "https://www.autohome.com.cn/cars/imgs-5213-x-10-x/0.html",
-   "evidence": "manufacturer-press-gallery",
-   "years_hit": [],
-   "note": "manufacturer official interior photograph, via autohome.com.cn"
-  },
-  {
    "model": "zeekr-007-2024",
    "file": "assets/img/interiors/zeekr-007-2024.jpg",
    "title": "极氪007 interior (autohome official gallery)",
@@ -2163,18 +1982,6 @@
    "license": "Manufacturer press image",
    "license_class": "official-press",
    "source_page": "https://www.autohome.com.cn/cars/imgs-7513-x-10-x/0.html",
-   "evidence": "manufacturer-press-gallery",
-   "years_hit": [],
-   "note": "manufacturer official interior photograph, via autohome.com.cn"
-  },
-  {
-   "model": "changan-cs35-plus-interior-protection-kit-2019-2021",
-   "file": "assets/img/interiors/changan-cs35-plus-interior-protection-kit-2019-2021.jpg",
-   "title": "长安CS35PLUS interior (autohome official gallery)",
-   "artist": "Manufacturer",
-   "license": "Manufacturer press image",
-   "license_class": "official-press",
-   "source_page": "https://www.autohome.com.cn/cars/imgs-4976-x-10-x/0.html",
    "evidence": "manufacturer-press-gallery",
    "years_hit": [],
    "note": "manufacturer official interior photograph, via autohome.com.cn"
@@ -2439,18 +2246,6 @@
    "license": "Manufacturer press image",
    "license_class": "official-press",
    "source_page": "https://www.autohome.com.cn/cars/imgs-7393-x-10-x/0.html",
-   "evidence": "manufacturer-press-gallery",
-   "years_hit": [],
-   "note": "manufacturer official interior photograph, via autohome.com.cn"
-  },
-  {
-   "model": "chevrolet-tahoe-interior-protection-kit-2014",
-   "file": "assets/img/interiors/chevrolet-tahoe-interior-protection-kit-2014.jpg",
-   "title": "TAHOE太浩 interior (autohome official gallery)",
-   "artist": "Manufacturer",
-   "license": "Manufacturer press image",
-   "license_class": "official-press",
-   "source_page": "https://www.autohome.com.cn/cars/imgs-2854-x-10-x/0.html",
    "evidence": "manufacturer-press-gallery",
    "years_hit": [],
    "note": "manufacturer official interior photograph, via autohome.com.cn"

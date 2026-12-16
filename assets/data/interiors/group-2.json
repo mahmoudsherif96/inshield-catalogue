@@ -295,18 +295,6 @@
    "years_hit": []
   },
   {
-   "model": "kia-sorento-interior-protection-kit-2021-2023",
-   "file": "assets/img/interiors/kia-sorento-interior-protection-kit-2021-2023.jpg",
-   "title": "Kia Sorento MQ4 Saddle Brown Interior (1).jpg",
-   "artist": "Damian B Oh",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Kia_Sorento_MQ4_Saddle_Brown_Interior_%281%29.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Kia_Sorento_MQ4_Saddle_Brown_Interior_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": []
-  },
-  {
    "model": "kia-sorento-interior-protection-kit-2024-2027",
    "file": "assets/img/interiors/kia-sorento-interior-protection-kit-2024-2027.jpg",
    "title": "2024 Kia Sorento interior.jpg",
@@ -329,18 +317,6 @@
    "license_class": "licensed",
    "source_page": "https://commons.wikimedia.org/wiki/File:Kia_Sportage_%28QL%29_interior.jpg",
    "source_url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Kia_Sportage_%28QL%29_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": []
-  },
-  {
-   "model": "land-rover-range-rover-sport-2013-2016",
-   "file": "assets/img/interiors/land-rover-range-rover-sport-2013-2016.jpg",
-   "title": "Land Rover RANGE ROVER SPORT HSE (L494) interior.jpg",
-   "artist": "Tokumeigakarinoaoshima",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Land_Rover_RANGE_ROVER_SPORT_HSE_%28L494%29_interior.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Land_Rover_RANGE_ROVER_SPORT_HSE_%28L494%29_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
    "evidence": "commons-category",
    "years_hit": []
   },
@@ -733,19 +709,6 @@
    "note": "H6 2021 row: own file, distinct from the H6 2022-2025 row"
   },
   {
-   "model": "porsche-macan-2021-2026",
-   "file": "assets/img/interiors/porsche-macan-2021-2026.jpg",
-   "title": "Porsche Macan S (3BA-J1K30) interior.jpg",
-   "artist": "Tokumeigakarinoaoshima",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Porsche_Macan_S_(3BA-J1K30)_interior.jpg",
-   "source_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Porsche%20Macan%20S%20(3BA-J1K30)%20interior.jpg",
-   "evidence": "commons-search",
-   "years_hit": [],
-   "note": "Macan facelift (type J1K30) cabin, cropped to drop the showroom behind the glass"
-  },
-  {
    "model": "skoda-kodiaq-2025-2027",
    "file": "assets/img/interiors/skoda-kodiaq-2025-2027.jpg",
    "title": "Kodiaq interior (Skoda Egypt highlights module)",
@@ -892,18 +855,6 @@
    "evidence": "editorial-gallery",
    "years_hit": [],
    "note": "2024 Okavango facelift cabin, wide landscape screen"
-  },
-  {
-   "model": "geely-cityray-interior-protection-kit-2025-2027",
-   "file": "assets/img/interiors/geely-cityray-interior-protection-kit-2025-2027.jpg",
-   "title": "geely-cityray-passenger-cabin-view-867806.jpg",
-   "artist": "Sibra (Saudi dealer)",
-   "license": "dealer marketing image, used with the client's decision to put every photo on our own background",
-   "license_class": "official",
-   "source_page": "https://www.sibra.com/sa/en/new-cars/geely/cityray/images",
-   "evidence": "official-importer",
-   "years_hit": [],
-   "note": "Sibra dealer gallery cabin shot"
   },
   {
    "model": "changan-uni-v-2022-2026",
