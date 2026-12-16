@@ -86,6 +86,7 @@
     'search.ph': ['دور على ماركة أو موديل…', 'Search a make or model…'],
     'search.cancel': ['إلغاء', 'Cancel'],
     'brands.browse': ['أو اختار من القايمة', 'Or browse the catalogue'],
+    'search.approx': ['نتائج تقريبية', 'Approximate matches'],
     'search.none': ['\u0645\u0641\u064a\u0634 \u0646\u062a\u0627\u0626\u062c', 'No results'],
     'search.h': ['نتايج البحث', 'Search results'],
     'search.count': ['نتيجة', 'results'],
@@ -946,7 +947,9 @@
       (v.years || []).forEach(function (r) { if (Array.isArray(r)) ranges.push(r); });
     });
     ranges.forEach(function (r) {
-      for (var y = r[0]; y <= r[1]; y++) if (out.indexOf(y) === -1) out.push(y);
+      var a = Array.isArray(r) ? Number(r[0]) : Number(r);
+      var b = Array.isArray(r) && r[1] ? Number(r[1]) : a;
+      for (var y = a; y <= b; y++) if (out.indexOf(y) === -1) out.push(y);
     });
     out.sort(function (a, b) { return a - b; });
     return out;
@@ -968,13 +971,14 @@
     return t;
   }
   function norm(s) {
-    return spellFix(String(s || '')
+    return spellFix(foldDigits(s || '')
+      .normalize('NFKC')
       .toLowerCase()
-      .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
-      .replace(/[أإآٱ]/g, 'ا')
+      .replace(/[أإآٱءؤئ]/g, 'ا')
+      .replace(/\p{M}|\u0640/gu, '')
       .replace(/ى/g, 'ي')
       .replace(/ة/g, 'ه')
-      .replace(/[^a-z0-9\u0600-\u06FF ]/g, ' ')
+      .replace(/[^a-z0-9\u0621-\u063a\u0641-\u064a ]/g, ' ')
       .replace(/\s+/g, ' ')
       .trim());
   }
@@ -1880,94 +1884,96 @@
       .replace(/(.)\1+/g, '$1');
   }
 
-  function lcs(a, b) {
-    var m = a.length, n = b.length;
-    if (!m || !n) return 0;
-    var prev = new Array(n + 1), cur = new Array(n + 1), i, j;
-    for (j = 0; j <= n; j++) prev[j] = 0;
-    for (i = 1; i <= m; i++) {
-      cur[0] = 0;
-      for (j = 1; j <= n; j++) {
-        cur[j] = a[i - 1] === b[j - 1] ? prev[j - 1] + 1 : (prev[j] > cur[j - 1] ? prev[j] : cur[j - 1]);
-      }
-      for (j = 0; j <= n; j++) prev[j] = cur[j];
-    }
-    return prev[n];
+  function searchText(value) {
+    return norm(value)
+      .replace(/(^| )اكس ?(?=[0-9]{1,3}(?: |$))/g, '$1x')
+      .replace(/(^| )([a-z]{1,3}) ([0-9]{1,3})(?= |$)/g, '$1$2$3');
   }
 
-  /* 1 لو الكلمة هي نفس الهيكل، وإلا نسبة الحروف المشتركة بترتيبها */
-  function skelScore(q, w) {
-    if (!q || !w) return 0;
-    if (q === w) return 1;
-    if (w.length < q.length || w.length > q.length * 2 + 2) return 0;
-    return lcs(q, w) / q.length;
-  }
-
-  /* السنين جزء من البحث: الناس بتكتب «باترول 2026»، والسنة مش في اسم الموديل */
-  function yearsHay(m) {
-    var out = [];
-    (modelYearsOf(m) || []).forEach(function (v) {
-      if (v && v.length === 2) {
-        var a = parseInt(v[0], 10), b = parseInt(v[1], 10);
-        if (!isNaN(a)) { out.push(a); if (!isNaN(b)) { out.push(b); for (var y = a; y <= b && y - a < 40; y++) out.push(y); } }
-      } else if (!isNaN(parseInt(v, 10))) out.push(parseInt(v, 10));
-    });
-    return out.join(' ');
-  }
-  function searchAll(q) {
-    var nq = norm(q);
-    if (!nq) return [];
-    var words = nq.split(' ').filter(Boolean);
-    var hits = [];
-    modelsFlat.forEach(function (row) {
-      var hay = norm([row.b.name, row.b.ar, row.m.name, row.m.kw || '', yearsHay(row.m)].join(' '));
-      var ok = textHit(hay, q);
-      if (ok) hits.push(row);
-    });
-    if (hits.length) return hits;
-
-    var qs = words.map(function (w) { return skelWord(w.replace(/^\u0627\u0644/, '')); }).filter(function (s) { return s.length >= 2; });
-    if (!qs.length || qs.length !== words.length) return [];
-    var scored = [];
-    modelsFlat.forEach(function (row) {
-      var mWords = row.m.name.split(/[\s\-\/]+/).filter(Boolean);
-      var bWords = row.b.name.split(/[\s\-\/]+/).filter(Boolean);
-      var aliasWords = (row.m.alias || []).join(' ').split(/[\s\-\/]+/).filter(Boolean);
-      var best = null;
-      var allHit = true;
-      qs.forEach(function (qq) {
-        var wordBest = null;
-        function take(w, fromModel) {
-          var sk = skelWord(w);
-          if (!sk) return;
-          var s = skelScore(qq, sk);
-          /* لازم تطابق شبه كامل: الكلمة لازم تشيل كل حروف الاستعلام بترتيبها.
-             والاستعلام القصير (حرفين) لازم يطابق الكلمة بالظبط، عشان «ماتي» تجيب Miata ومش تجيب أي حاجة فيها م وت. */
-          if (s < 0.99) return;
-          if (qq.length <= 2 && sk !== qq) return;
-          var cand = { s: s, exact: sk === qq ? 1 : 0, fromModel: fromModel ? 1 : 0, wlen: sk.length };
-          if (!wordBest || cand.s > wordBest.s ||
-              (cand.s === wordBest.s && (cand.exact > wordBest.exact ||
-              (cand.exact === wordBest.exact && (cand.fromModel > wordBest.fromModel ||
-              (cand.fromModel === wordBest.fromModel && cand.wlen < wordBest.wlen)))))) {
-            wordBest = cand;
-          }
-        }
-        mWords.forEach(function (w) { take(w, true); });
-        aliasWords.forEach(function (w) { take(w, true); });
-        bWords.forEach(function (w) { take(w, false); });
-        if (!wordBest) { allHit = false; return; }
-        if (!best || wordBest.s > best.s) best = wordBest;
+  var searchIndex = new WeakMap();
+  function searchTerms(row) {
+    var m = row.m;
+    var cached = searchIndex.get(m);
+    if (cached) return cached;
+    var names = new Set();
+    var pieces = new Set();
+    function add(target, value, isPiece) {
+      var phrase = searchText(value);
+      if (!phrase) return;
+      phrase.split(' ').forEach(function (w) {
+        target.add(w);
+        if (isPiece && /^ال[\u0621-\u064a]{2,}$/.test(w)) target.add(w.slice(2));
       });
-      if (allHit && best) scored.push({ r: row, k: best });
+    }
+    var brands = [searchText(row.b.name), searchText(row.b.ar)];
+    var title = searchText(m.ar);
+    [row.b.name, row.b.ar, m.name].concat(m.alias || []).forEach(function (v) { add(names, v); });
+    /* Titles can be whole sales sentences, and may contain stale years. Only the
+       Arabic model words are useful here; actual coverage comes from allYears. */
+    var ignored = /^(?:طقم|حمايه|الحمايه|داخليه|الداخليه|سياره|السياره|لسياره|موديل|موديلات|من|الي|سنه|سنوات)$/;
+    title.split(' ').forEach(function (w) {
+      if (/^[\u0621-\u064a]+$/.test(w) && !ignored.test(w)) names.add(w);
     });
-    scored.sort(function (x, y) {
-      var a = x.k, b = y.k;
-      return (b.s - a.s) || (b.exact - a.exact) || (b.fromModel - a.fromModel) ||
-        (a.wlen - b.wlen) || (x.r.m.name.length - y.r.m.name.length);
+    searchText(m.kw).split(' ').forEach(function (w) {
+      if (w && !/^\d{4}$/.test(w)) names.add(w);
     });
-    var top = scored.length ? scored[0].k.s : 0;
-    return scored.filter(function (x) { return x.k.s >= top - 0.001; }).map(function (x) { return x.r; });
+    var years = new Set(allYears(m).map(String));
+    var records = (kitPieceItems(m) || []).concat(m.pieces || []);
+    records.forEach(function (piece) {
+      [piece.ar, piece.en, piece.canonical].forEach(function (v) { add(pieces, v, true); });
+    });
+    if (pieces.has('شاشه') || pieces.has('screen')) {
+      ['شاشه', 'الشاشه', 'شاشات', 'الشاشات', 'screen', 'screens'].forEach(function (w) { pieces.add(w); });
+    }
+    cached = { brands: brands, names: names, pieces: pieces, years: years, title: title };
+    searchIndex.set(m, cached);
+    return cached;
+  }
+
+  /* Exact results always win. Approximation is limited to word prefixes or
+     equal phonetic keys, never shared subsequences or partial year/model codes. */
+  function searchAll(q, rows, allowEmpty) {
+    rows = rows || modelsFlat;
+    var nq = searchText(q);
+    if (!nq) return { rows: allowEmpty ? rows : [], approximate: false };
+    var words = nq.split(' ');
+    var isBrand = CAT.brands.some(function (b) { return searchText(b.name) === nq || searchText(b.ar) === nq; });
+    function exact(terms, w) {
+      if (terms.names.has(w) || terms.years.has(w) || terms.pieces.has(w)) return true;
+      return /^ال[\u0621-\u064a]{2,}$/.test(w) && terms.pieces.has(w.slice(2));
+    }
+    var hits = rows.filter(function (r) {
+      var terms = searchTerms(r);
+      if (isBrand) return terms.brands.indexOf(nq) !== -1;
+      return terms.title === nq || words.every(function (w) { return exact(terms, w); });
+    });
+    if (hits.length || isBrand) return { rows: hits, approximate: false };
+
+    var specs = words.map(function (w) {
+      return { word: w, key: skelWord(w.replace(/^ال/, '')) };
+    });
+    var best = Infinity;
+    var approximate = [];
+    rows.forEach(function (r) {
+      var terms = searchTerms(r);
+      var rank = 0;
+      for (var i = 0; i < specs.length; i++) {
+        var w = specs[i].word, key = specs[i].key;
+        if (exact(terms, w)) continue;
+        if (w.length < 3 || /[0-9]/.test(w)) return;
+        var score = Infinity;
+        terms.names.forEach(function (name) {
+          if (/[0-9]/.test(name)) return;
+          if (name.indexOf(w) === 0) score = 1;
+          else if (score > 1 && key.length >= 2 && key === skelWord(name.replace(/^ال/, ''))) score = 2;
+        });
+        if (!isFinite(score)) return;
+        rank += score;
+      }
+      if (rank < best) { best = rank; approximate = []; }
+      if (rank === best) approximate.push(r);
+    });
+    return { rows: approximate, approximate: approximate.length > 0 };
   }
 
 
@@ -2001,57 +2007,29 @@
       '</div>';
   }
 
-  function chooserRows() {
-    var rows = [];
-    (CAT.brands || []).forEach(function (b) {
-      (b.models || []).forEach(function (m) { rows.push({ b: b, m: m }); });
-    });
-    return rows;
-  }
-
-  /* سنين الموديل مسجلة مدى [من، لِ]، فالسنة بتتقارن بالمدى مش بالمساواة */
-  function yearInModel(m, y) {
-    var ys = modelYearsOf(m) || [];
-    for (var i = 0; i < ys.length; i++) {
-      var r = ys[i];
-      if (Object.prototype.toString.call(r) === '[object Array]') {
-        if (y >= r[0] && y <= (r[1] || r[0])) return true;
-      } else if (Number(r) === y) return true;
-    }
-    return false;
-  }
-
-  function modelYearList(m) {
-    var ys = modelYearsOf(m) || [], out = [], seen = {};
-    ys.forEach(function (r) {
-      var a = Object.prototype.toString.call(r) === '[object Array]' ? r[0] : Number(r);
-      var b = Object.prototype.toString.call(r) === '[object Array]' ? (r[1] || r[0]) : Number(r);
-      for (var y = a; y <= b; y++) if (!seen[y]) { seen[y] = 1; out.push(y); }
-    });
-    return out;
-  }
-
-  /* النتايج من الاختيار: موديل بالسنة، أو فئة بالسنة، أو الاتنين فاضيين = مفيش اختيار */
   function chooserHits(st) {
-    st = st || {};
-    var rows = chooserRows(), out = [];
-    rows.forEach(function (r) {
-      if (st.m && r.m.id !== st.m) return;
-      if (st.b && r.b.id !== st.b) return;
-      if (st.y && !yearInModel(r.m, Number(st.y))) return;
-      out.push(r);
+    return modelsFlat.filter(function (r) {
+      return (!st.m || r.m.id === st.m) && (!st.b || r.b.id === st.b) &&
+        (!st.y || coversYear(r.m, Number(st.y)));
     });
-    return out;
   }
 
-  function initChooser(p, sel) {
+  function searchHash(st) {
+    var keys = ['b', 'm', 'y', 'c', 'q', 'delivery'];
+    var params = keys.filter(function (key) { return st[key]; }).map(function (key) {
+      return key + '=' + encodeURIComponent(st[key]);
+    });
+    return '#/search' + (params.length ? '?' + params.join('&') : '');
+  }
+
+  function initChooser(p, sel, searchContext) {
     sel = sel || {};
     var sb = document.getElementById(p + 'Brand');
     var sm = document.getElementById(p + 'Model');
     var sy = document.getElementById(p + 'Year');
     var sg = document.getElementById(p + 'Go');
     if (!sb || !sm || !sy || !sg) return;
-    var rows = chooserRows();
+    var rows = modelsFlat;
     /* الماركات أبجدي بترتيب عربي: الترتيب الافتراضي بيرتّب بكود الحرف،
        والعربي بيطلع بيه ترتيب يبان عشوائي للقارئ. */
     var coll = new Intl.Collator('ar', { sensitivity: 'base', numeric: true });
@@ -2085,17 +2063,17 @@
       if (sm.value !== (sel.m || '')) sm.value = '';
     }
     function fillYears() {
-      var r = sm.value ? rows.filter(function (x) { return x.m.id === sm.value; })[0] : null;
-      var ys;
-      if (r) ys = modelYearList(r.m);
-      else {
-        var set = {};
-        rowsNow().forEach(function (x) { modelYearList(x.m).forEach(function (y) { set[y] = 1; }); });
-        ys = Object.keys(set).map(Number);
-      }
-      var html = '<option value=""></option>';
-      ys.slice().sort(function (x, y) { return y - x; }).forEach(function (y) {
-        html += '<option value="' + y + '">' + y + '</option>';
+      var yearRows = rowsNow().filter(function (r) { return !sm.value || r.m.id === sm.value; });
+      var counts = new Map();
+      if (searchContext) yearRows = searchAll(searchContext.query(), yearRows, true).rows;
+      yearRows.forEach(function (r) {
+        allYears(r.m).forEach(function (y) { counts.set(y, (counts.get(y) || 0) + 1); });
+      });
+      var html = '<option value="">' + (searchContext ? esc(t('models.allYears')) : '') + '</option>';
+      /* Keep an active year selectable even when the typed query makes its count zero. */
+      if (sel.y && !counts.has(Number(sel.y))) counts.set(Number(sel.y), 0);
+      Array.from(counts.keys()).sort(function (x, y) { return y - x; }).forEach(function (y) {
+        html += '<option value="' + y + '"' + (searchContext && !CATALOGUE_STALE ? ' data-count="' + counts.get(y) + '"' : '') + '>' + y + '</option>';
       });
       sy.innerHTML = html;
       sy.value = sel.y || '';
@@ -2103,7 +2081,8 @@
     }
     fillModels(); fillYears();
     sb.addEventListener('change', function () { sel = {}; fillModels(); fillYears(); syncCombos(); });
-    sm.addEventListener('change', function () { fillYears(); syncCombos(); });
+    sm.addEventListener('change', function () { sel.y = ''; fillYears(); syncCombos(); });
+    sy.addEventListener('change', function () { sel.y = sy.value; });
 
     /* ---------- خانة بتكتب فيها بدل قايمة بتختار منها ---------- */
     function comboFor(selEl) {
@@ -2114,7 +2093,7 @@
     }
     var combos = [comboFor(sb), comboFor(sm), comboFor(sy)].filter(Boolean);
     function labelFor(selEl, v) {
-      for (var i = 0; i < selEl.options.length; i++) if (selEl.options[i].value === v) return selEl.options[i].textContent;
+      for (var i = 0; i < selEl.options.length; i++) if (selEl.options[i].value === v) return (searchContext && selEl === sy && !v) ? '' : selEl.options[i].textContent;
       return '';
     }
     function syncCombos() {
@@ -2124,7 +2103,7 @@
         /* السنة اختيارية: الخانة فاضية معناها «كل السنين»، والتلميح بيقول كده
            بنفس النص اللي التطبيق مستخدمه أصلاً، مش نص جديد. */
         c.inp.placeholder = c.sel.disabled ? labelFor(c.sel, '')
-          : (/Year$/.test(c.sel.id) ? t('pick.anyYear') : '');
+          : (/Year$/.test(c.sel.id) ? t(searchContext ? 'models.allYears' : 'pick.anyYear') : '');
         closeList(c);
       });
     }
@@ -2136,7 +2115,7 @@
       var out = [];
       for (var i = 0; i < c.sel.options.length; i++) {
         var o = c.sel.options[i];
-        if (o.value) out.push({ v: o.value, t: o.textContent });
+        if (o.value || (searchContext && c.sel === sy)) out.push({ v: o.value, t: o.textContent, count: o.getAttribute('data-count') });
       }
       return out;
     }
@@ -2147,7 +2126,7 @@
       else {
         c.list.innerHTML = opts.slice(0, 200).map(function (o, i) {
           return '<li role="option" id="' + c.sel.id + 'Opt' + i + '" data-v="' + esc(o.v) + '"' +
-            (o.v === c.sel.value ? ' aria-selected="true" class="is-on"' : '') + '>' + esc(o.t) + '</li>';
+            (o.v === c.sel.value ? ' aria-selected="true" class="is-on"' : '') + '>' + esc(o.t) + (o.count === null ? '' : ' <span class="chip-n">' + o.count + '</span>') + '</li>';
         }).join('');
       }
       c.list.hidden = false; c.inp.setAttribute('aria-expanded', 'true'); c.at = -1;
@@ -2155,11 +2134,8 @@
     /* الاختيار بيكتب الحالة في العنوان زي ما الزرار بيعمل، فالصفحة بترسم
        الشبكة والعدد على طول، واللينك بيفضل قابل للمشاركة زي الأول. */
     function pushSearchHash() {
-      var q = [];
-      if (sb.value) q.push('b=' + sb.value);
-      if (sm.value) q.push('m=' + sm.value);
-      if (sy.value) q.push('y=' + sy.value);
-      var h = '#/search' + (q.length ? '?' + q.join('&') : '');
+      var h = searchHash({ b: sb.value, m: sm.value, y: sy.value,
+        q: searchContext.query(), c: searchContext.piece, delivery: searchContext.delivery });
       if (location.hash !== h) location.hash = h;
     }
     function pick(c, v) {
@@ -2168,16 +2144,19 @@
       c.inp.value = labelFor(c.sel, v);
       closeList(c);
       c.inp.blur();
-      if (p === 'r') pushSearchHash();
+      if (searchContext) pushSearchHash();
     }
     combos.forEach(function (c) {
+      var cleared = false;
       c.inp.addEventListener('focus', function () { if (!c.sel.disabled) openList(c, ''); });
       c.inp.addEventListener('input', function () {
         if (c.sel.disabled) return;
         /* لو النص اتغيّر عن الاختيار الحالي، الاختيار بيتشال لحد ما يختار تاني */
-        if (norm(c.inp.value) !== norm(labelFor(c.sel, c.sel.value))) {
+        if (c.sel.value && norm(c.inp.value) !== norm(labelFor(c.sel, c.sel.value))) {
+          cleared = true;
           c.sel.value = '';
           c.sel.dispatchEvent(new Event('change', { bubbles: true }));
+          if (searchContext) searchContext.refresh();
         }
         openList(c, c.inp.value);
       });
@@ -2208,12 +2187,15 @@
         pick(c, li.getAttribute('data-v'));
       });
       c.inp.addEventListener('blur', function () {
+        if (searchContext && cleared) pushSearchHash();
+        cleared = false;
         setTimeout(function () { closeList(c); c.inp.value = labelFor(c.sel, c.sel.value); }, 120);
       });
     });
     syncCombos();
     /* السنة اختيارية: من غيرها الزرار بيروح لنتايج الموديل زي ما هي */
     sg.addEventListener('click', function () {
+      if (searchContext && !sm.value && (sb.value || sy.value)) { pushSearchHash(); return; }
       if (!sb.value && !sm.value) { sb.focus(); return; }
       /* موديل متختار: الزرار بيفتح صفحة الموديل بالشبكة على طول.
          قبل كده كان بيروح لصفحة نتايج فيها كارت واحد للموديل، والعميل
@@ -2232,9 +2214,13 @@
       if (sy.value) q.push('y=' + sy.value);
       location.hash = '#/search' + (q.length ? '?' + q.join('&') : '');
     });
+    return fillYears;
   }
 
-  function searchModels(q) { return searchAll(q).slice(0, 40); }
+  function searchModels(q) {
+    var result = searchAll(q);
+    return { rows: result.rows.slice(0, 40), approximate: result.approximate };
+  }
 
   /* طريقة الاستلام اللي جاية من لينك السلايدر: بنثبتها في حالة الجلسة
      قبل ما صفحة البحث تترسم، فصفحة الكيت بتفتح والاختيار مطبوع عليه.
@@ -2264,127 +2250,94 @@
   function renderSearch(q, st) {
     var host = document.getElementById('view-app');
     st = st || {};
-    var picked = !!(st.b || st.m || st.y);
     var piece = st.c ? pieceById(st.c) : null;
-    var hits = picked ? chooserHits(st) : (piece ? chooserRows() : searchAll(q || ''));
-    /* النتايج نص لحد ما الرسومات توصل: مفيش مربعات فاضية */
-    var tiles = hits.slice(0, 60).map(function (r) {
-      return '<a class="sp-card" href="#/kit/' + r.b.id + '/' + r.m.id + '">' +
-        twoLine(r.b, r.m, 'sp-name') +
-        '<span class="sp-years" dir="ltr">' + esc(windowLabel(r.m) || yearsLabel(r.m) || '') + '</span></a>';
-    }).join('');
     host.innerHTML = '<div class="wrap page search-page">' +
-      '<h1 class="sp-h">' + (piece ? esc(pieceName(piece))
-        : ((picked || (q || '').trim()) ? t('search.h') : t('nav.kits'))) + '</h1>' +
+      '<h1 class="sp-h"></h1>' +
       '<div class="chooser chooser-inline" id="spChooser">' + chooserMarkup('r') + '</div>' +
       '<form class="hero-search sp-form" id="spForm" role="search">' +
         '<input id="spInput" type="search" dir="auto" autocomplete="off" value="' + esc(q || '') + '" placeholder="' + esc(t('search.ph')) + '" aria-label="' + esc(t('search.ph')) + '">' +
         '<button type="submit" class="hs-go" aria-label="' + esc(t('search.ph')) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12Zm0-2a8 8 0 1 0 4.9 14.3l4.4 4.4 1.4-1.4-4.4-4.4A8 8 0 0 0 10 2Z"/></svg></button>' +
-      '</form>' +
-      /* صفحة فاضية من غير اختيار ولا كلمة بحث: مفيش عدّاد ومفيش «مفيش نتائج».
-         العدّاد صفر هنا كان بيقول للعميل إن الكتالوج فاضي وهو لسه ما سألش حاجة. */
-      '<div id="spResults">' +
-      (picked || (q || '').trim() || piece
-        ? '<div class="sp-bar">' +
-            '<span class="sp-count"><b>' + hits.length + '</b> ' + (LANG === 'en' && hits.length === 1 ? 'result' : t('search.count')) + '</span>' +
-          '</div>' +
-          (hits.length
-            ? '<div class="sp-grid' + (hits.length <= 3 ? ' is-few' : '') + '" id="spGrid">' + tiles + '</div>'
-            : '<p class="sp-none">' + esc(t('search.none')) + '</p>')
-        : kitFigure() + '<div class="sp-cats">' + PIECES.map(function (p) {
-            return '<a class="cat-tile" href="#/search?c=' + p.id + '">' +
-              '<span class="cat-art" aria-hidden="true">' + catArt(p) + '</span>' +
-              '<span class="cat-name">' + esc(pieceName(p)) + '</span>' +
-              (LANG === 'en' ? '' : '<span class="cat-lat" dir="ltr">' + esc(p.en) + '</span>') +
-              '</a>';
-          }).join('') + '</div>') +
-      '</div>' +
-      (hits.length > 60 ? '<div class="sp-more-wrap"><button type="button" class="btn btn-ghost sp-more" id="spMore">' +
-        t('cats.more') + '</button></div>' : '') +
-      '</div>';
-    initChooser('r', { b: st.b || '', m: st.m || '', y: st.y || '' });
-    var moreBtn = document.getElementById('spMore');
-    if (moreBtn) moreBtn.addEventListener('click', function () {
-      var grid = document.getElementById('spGrid');
-      if (!grid) return;
-      var from = grid.children.length;
-      grid.insertAdjacentHTML('beforeend', hits.slice(from, from + 60).map(function (r) {
-        return '<a class="sp-card" href="#/kit/' + r.b.id + '/' + r.m.id + '">' +
-          twoLine(r.b, r.m, 'sp-name') +
-          '<span class="sp-years" dir="ltr">' + esc(windowLabel(r.m) || yearsLabel(r.m) || '') + '</span></a>';
-      }).join(''));
-      if (grid.children.length >= hits.length) moreBtn.parentNode.removeChild(moreBtn);
-    });
-    var f = document.getElementById('spForm');
-    if (f) f.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var v = (document.getElementById('spInput').value || '').trim();
-      location.hash = '#/search?q=' + encodeURIComponent(v);
+      '</form><div id="spResults"></div></div>';
+    var spInput = document.getElementById('spInput');
+    var brand = document.getElementById('rBrand');
+    var model = document.getElementById('rModel');
+    var year = document.getElementById('rYear');
+    var box = document.getElementById('spResults');
+    var title = host.querySelector('.sp-h');
+    function state() {
+      return { b: brand.value, m: model.value, y: year.value, c: st.c,
+        q: spInput.value.trim(), delivery: st.delivery };
+    }
+    var refreshYears = initChooser('r', { b: st.b || '', m: st.m || '', y: st.y || '' }, {
+      query: function () { return spInput.value.trim(); },
+      refresh: paintResults,
+      piece: st.c,
+      delivery: st.delivery
     });
 
-    /* ---------- الكتابة بترشّح على طول ----------
-       الخانة كانت بتختار من قايمة وبس. دلوقتي أي حرف بيفلتر الشبكة فوراً،
-       عربي أو لاتيني، اسم موديل أو ماركة أو سنين، والمسح بيرجّع الشبكة كلها. */
-    var spInput = document.getElementById('spInput');
-    function liveBase() {
-      if (picked) return chooserHits(st);
-      if (piece) return chooserRows();
-      return modelsFlat;
-    }
-    function liveHits(val) {
-      var nq = norm(val);
-      if (!nq) return liveBase();
-      if (!picked && !piece) return searchAll(val);
-      return liveBase().filter(function (r) {
-        var hay = norm([r.b.name, r.b.ar, r.m.name, r.m.kw || '', yearsHay(r.m)].join(' '));
-        return hay.indexOf(nq) >= 0;
-      });
-    }
     function spTile(r) {
       return '<a class="sp-card" href="#/kit/' + r.b.id + '/' + r.m.id + '">' +
         twoLine(r.b, r.m, 'sp-name') +
         '<span class="sp-years" dir="ltr">' + esc(windowLabel(r.m) || yearsLabel(r.m) || '') + '</span></a>';
     }
-    function paintResults(list) {
-      var box = document.getElementById('spResults');
-      if (!box) return;
-      box.innerHTML = '<div class="sp-bar"><span class="sp-count"><b>' + list.length + '</b> ' +
-          (LANG === 'en' && list.length === 1 ? 'result' : t('search.count')) + '</span></div>' +
+    function paintResults() {
+      var filters = state();
+      var picked = !!(filters.b || filters.m || filters.y);
+      var active = picked || !!filters.q || !!piece;
+      title.textContent = piece ? pieceName(piece) : t(active ? 'search.h' : 'nav.kits');
+      if (!active) {
+        box.innerHTML = kitFigure() + '<div class="sp-cats">' + PIECES.map(function (p) {
+          return '<a class="cat-tile" href="#/search?c=' + p.id + '">' +
+            '<span class="cat-art" aria-hidden="true">' + catArt(p) + '</span>' +
+            '<span class="cat-name">' + esc(pieceName(p)) + '</span>' +
+            (LANG === 'en' ? '' : '<span class="cat-lat" dir="ltr">' + esc(p.en) + '</span>') +
+            '</a>';
+        }).join('') + '</div>';
+        return;
+      }
+      var base = chooserHits({ b: filters.b, m: filters.m });
+      var result = searchAll(filters.q, base, true);
+      var list = filters.y ? result.rows.filter(function (r) { return coversYear(r.m, Number(filters.y)); }) : result.rows;
+      var pickedBrand = brandById[filters.b];
+      var activeFilters = [pickedBrand ? brandName(pickedBrand) : '', filters.y].filter(Boolean);
+      box.innerHTML = '<div class="sp-bar"><span class="sp-count" role="status"><b>' + list.length + '</b> ' +
+          (LANG === 'en' && list.length === 1 ? 'result' : t('search.count')) +
+          (activeFilters.length ? ' · ' + esc(activeFilters.join(' · ')) : '') +
+          (list.length && result.approximate ? ' · ' + esc(t('search.approx')) : '') + '</span></div>' +
         (list.length
           ? '<div class="sp-grid' + (list.length <= 3 ? ' is-few' : '') + '" id="spGrid">' +
             list.slice(0, 60).map(spTile).join('') + '</div>'
-          : '<p class="sp-none">' + esc(t('search.none')) + '</p>');
-      var old = document.getElementById('spMore');
-      if (old && old.parentNode) old.parentNode.removeChild(old);
-      if (list.length > 60) {
-        var wrap = document.createElement('div');
-        wrap.className = 'sp-more-wrap';
-        wrap.innerHTML = '<button type="button" class="btn btn-ghost sp-more" id="spMore">' + t('cats.more') + '</button>';
-        box.parentNode.insertBefore(wrap, box.nextSibling);
-        wrap.firstChild.addEventListener('click', function () {
-          var grid = document.getElementById('spGrid');
-          if (!grid) return;
-          var from = grid.children.length;
-          grid.insertAdjacentHTML('beforeend', list.slice(from, from + 60).map(spTile).join(''));
-          if (grid.children.length >= list.length) wrap.parentNode.removeChild(wrap);
-        });
-      }
-    }
-    if (spInput) {
-      var liveTimer = null;
-      spInput.addEventListener('input', function () {
-        clearTimeout(liveTimer);
-        var val = spInput.value;
-        liveTimer = setTimeout(function () {
-          paintResults(liveHits(val.trim()));
-          var h = document.querySelector('.sp-h');
-          if (h) h.textContent = val.trim() ? t('search.h') : (piece ? pieceName(piece) : t('nav.kits'));
-        }, 90);
-      });
-      spInput.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') { spInput.value = ''; paintResults(liveHits('')); }
+          : '<p class="sp-none">' + esc(t('search.none')) + '</p>') +
+        (list.length > 60 ? '<div class="sp-more-wrap"><button type="button" class="btn btn-ghost sp-more" id="spMore">' +
+          t('cats.more') + '</button></div>' : '');
+      var more = document.getElementById('spMore');
+      if (more) more.addEventListener('click', function () {
+        var grid = document.getElementById('spGrid');
+        var from = grid.children.length;
+        grid.insertAdjacentHTML('beforeend', list.slice(from, from + 60).map(spTile).join(''));
+        if (grid.children.length >= list.length) more.parentNode.remove();
       });
     }
+    paintResults();
+    var liveTimer;
+    function refresh() {
+      refreshYears();
+      paintResults();
+    }
+    spInput.addEventListener('input', function () {
+      clearTimeout(liveTimer);
+      liveTimer = setTimeout(refresh, 90);
+    });
+    spInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { clearTimeout(liveTimer); spInput.value = ''; refresh(); }
+    });
+    document.getElementById('spForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      clearTimeout(liveTimer);
+      var h = searchHash(state());
+      if (location.hash !== h) location.hash = h;
+      else refresh();
+    });
   }
 
   /* ================= قسم السيارات الكهربائية =================
@@ -2497,9 +2450,9 @@
   }
 
   function searchResultsHTML(q) {
-    var hits = searchModels(q);
-    if (!hits.length) return emptyCustomHTML(t('search.none'), q);
-    return hits.map(function (r) {
+    var result = searchModels(q);
+    if (!result.rows.length) return emptyCustomHTML(t('search.none'), q);
+    return (result.approximate ? '<p class="sr-empty" role="status">' + esc(t('search.approx')) + '</p>' : '') + result.rows.map(function (r) {
       return '<a class="sr-item" href="#/kit/' + r.b.id + '/' + r.m.id + '">' +
         '<span>' + twoLine(r.b, r.m, 'sr-name') + '</span>' +
         '<span class="sr-years">' + esc(windowLabel(r.m) || yearsLabel(r.m) || t('askYear')) + '</span></a>';
@@ -2544,19 +2497,15 @@
     wire(input, box);
     wire(sInput, sRes);
 
-    if (btn && sheet) {
-      /* زرار البحث في الهيدر: على الرئيسية بيروح لخانة البحث اللي تحت السلايدر،
-         وعلى أي صفحة تانية بيفتح صفحة النتايج بالكلمة اللي مكتوبة */
-      btn.addEventListener('click', function () {
-        var hero = document.getElementById('heroSearch');
-        if (hero && !document.body.classList.contains('is-page')) {
-          location.hash = '#brands';
-          setTimeout(function () { hero.focus(); }, 120);
-          return;
-        }
-        location.hash = '#/search?q=' + encodeURIComponent((input && input.value || '').trim());
-      });
-    }
+    if (btn) btn.addEventListener('click', function () {
+      /* The home brands section is hidden. The icon must reach the real form. */
+      var h = searchHash({ q: (input && input.value || '').trim() });
+      if (location.hash !== h) location.hash = h;
+      else {
+        var field = document.getElementById('spInput');
+        if (field) field.focus();
+      }
+    });
     [].slice.call(document.querySelectorAll('.js-pick')).forEach(function (p) {
       p.addEventListener('click', function (e) { e.preventDefault(); location.hash = '#brands'; });
     });
@@ -2599,18 +2548,9 @@
         grid.hidden = false;
         return;
       }
-      var hits = searchModels(q);
       grid.hidden = true;
       box.hidden = false;
-      if (!hits.length) {
-        box.innerHTML = emptyCustomHTML(t('noResults'), q);
-        return;
-      }
-      box.innerHTML = hits.map(function (r) {
-        return '<a class="sr-item" href="#/kit/' + r.b.id + '/' + r.m.id + '">' +
-          '<span>' + twoLine(r.b, r.m, 'sr-name') + '</span>' +
-          '<span class="sr-years">' + esc(yearsLabel(r.m) || t('askYear')) + '</span></a>';
-      }).join('');
+      box.innerHTML = searchResultsHTML(q);
     });
   }
 
@@ -2831,34 +2771,43 @@
     }
 
     var yf = document.getElementById('brandYearFilter');
-    if (yf) {
-      yf.addEventListener('click', function (e) {
-        var btn = e.target.closest('.chip');
-        if (!btn) return;
-        growTiles(true);
-        [].forEach.call(yf.querySelectorAll('.chip'), function (c) { c.classList.remove('is-on'); });
-        btn.classList.add('is-on');
-        var y = btn.getAttribute('data-year');
-        [].forEach.call(document.querySelectorAll('#modelGrid .model-card'), function (card) {
-          if (y === 'all') { card.style.display = ''; return; }
-          card.style.display = card.getAttribute('data-years').split(' ').indexOf(y) !== -1 ? '' : 'none';
-        });
-      });
-    }
-
     var ms = document.getElementById('modelSearch');
-    if (ms) {
-      /* بنجهز الجريد كله أول ما الخانة تاخد فوكس، عشان الفلتر ما يستناش */
-      ms.addEventListener('focus', function () { growTiles(true); });
-      ms.addEventListener('input', function () {
-        growTiles(true);
-        var q = norm(ms.value);
-        [].forEach.call(document.querySelectorAll('#modelGrid .model-card'), function (card) {
-          var hay = norm(card.getAttribute('data-name') + ' ' + card.textContent);
-          card.style.display = !q || textHit(hay, q) ? '' : 'none';
-        });
+    var activeYear = 0;
+    var status = host.querySelector('.page-head .sub');
+    status.setAttribute('role', 'status');
+    var brandRows = ordered.map(function (m) { return { b: b, m: m }; });
+    function paintBrand() {
+      growTiles(true);
+      var result = searchAll(ms.value, brandRows, true);
+      var matching = new Set(result.rows.map(function (r) { return r.m; }));
+      var counts = new Map();
+      result.rows.forEach(function (r) {
+        windowYears(r.m).forEach(function (y) { counts.set(y, (counts.get(y) || 0) + 1); });
       });
+      if (yf) [].forEach.call(yf.querySelectorAll('.chip'), function (chip) {
+        var y = Number(chip.getAttribute('data-year')) || 0;
+        chip.classList.toggle('is-on', activeYear === y);
+        var count = chip.querySelector('.chip-n');
+        if (count) count.textContent = counts.get(y) || 0;
+      });
+      var n = 0;
+      [].forEach.call(host.querySelectorAll('#modelGrid .model-card'), function (card, i) {
+        var m = ordered[i];
+        var visible = matching.has(m) && (!activeYear || coversYear(m, activeYear));
+        card.style.display = visible ? '' : 'none';
+        if (visible) n++;
+      });
+      status.textContent = CATALOGUE_STALE ? sub : (activeYear || ms.value.trim() ?
+        n + ' ' + (LANG === 'en' && n === 1 ? 'result' : t('search.count')) : sub);
+      if (n && result.approximate) status.textContent += ' · ' + t('search.approx');
     }
+    if (yf) yf.addEventListener('click', function (e) {
+      var btn = e.target.closest('.chip');
+      if (!btn) return;
+      activeYear = Number(btn.getAttribute('data-year')) || 0;
+      paintBrand();
+    });
+    ms.addEventListener('input', paintBrand);
   }
 
   /* ---------------- model page ---------------- */
@@ -3779,16 +3728,9 @@
 
     /* عدّاد كل سنة بيتحسب من اللي فلترته دلوقتي (الماركة والبحث)، مش من
        الكتالوج كله: الرقم اللي على الشريحة لازم يطابق اللي هتلاقيه لما تدوسها. */
-    function paintYearCounts() {
+    function paintYearCounts(base) {
       var box = document.getElementById('mYears');
       if (!box || CATALOGUE_STALE) return;
-      var q = norm(state.q);
-      var base = modelsFlat.filter(function (r) {
-        if (state.brand && r.b.id !== state.brand) return false;
-        if (!q) return true;
-        var hay = norm([r.b.name, r.b.ar, r.m.name, r.m.kw || ''].join(' '));
-        return textHit(hay, q);
-      });
       [].forEach.call(box.querySelectorAll('.chip[data-year]'), function (c) {
         var y = c.getAttribute('data-year');
         if (!y) return;
@@ -3803,14 +3745,9 @@
 
     function paint() {
       syncEscape();
-      paintYearCounts();
-      var q = norm(state.q);
-      var base = modelsFlat.filter(function (r) {
-        if (state.brand && r.b.id !== state.brand) return false;
-        if (!q) return true;
-        var hay = norm([r.b.name, r.b.ar, r.m.name, r.m.kw || ''].join(' '));
-        return textHit(hay, q);
-      });
+      var result = searchAll(state.q, chooserHits({ b: state.brand }), true);
+      var base = result.rows;
+      paintYearCounts(base);
       if (state.year) base = base.filter(function (r) { return coversYear(r.m, Number(state.year)); });
       var doc = base.filter(function (r) { return hasKit(r.m); });
       var unc = base.filter(function (r) { return !hasKit(r.m); });
@@ -3823,6 +3760,7 @@
       /* رقم واحد على الصفحة: اللي معروض دلوقتي، بيتغيّر مع الفلتر */
       if (cnt) cnt.innerHTML = bi((doc.length + unc.length) + ' \u0645\u0648\u062f\u064a\u0644',
         (doc.length + unc.length) + (doc.length + unc.length === 1 ? ' model' : ' models'));
+      if (cnt && base.length && result.approximate) cnt.append(' · ' + t('search.approx'));
       document.getElementById('mUncSec').hidden = !unc.length;
       document.getElementById('mDocSec').hidden = !doc.length && !unc.length;
       document.getElementById('mDocNote').hidden = !doc.length && !state.year;
@@ -4322,13 +4260,14 @@
       inp.addEventListener('input', function () {
         var q = inp.value.trim();
         if (!q) { hits.hidden = true; hits.innerHTML = ''; return; }
-        var found = searchModels(q);
+        var result = searchModels(q);
+        var found = result.rows;
         if (!found.length) {
           hits.innerHTML = '<div class="sr-empty">' + esc(t('search.none')) + '</div>';
           hits.hidden = false;
           return;
         }
-        hits.innerHTML = found.slice(0, 6).map(function (r) {
+        hits.innerHTML = (result.approximate ? '<p class="sr-empty" role="status">' + esc(t('search.approx')) + '</p>' : '') + found.slice(0, 6).map(function (r) {
           return '<a class="sr-item" data-i="' + stageRows().indexOf(r) + '" href="#">' +
             '<span><span class="sr-name">' + esc(r.b.ar || r.b.name) + ' ' + esc(r.m.name) + '</span>' +
             '<span class="sr-brand">' + esc(r.b.name) + '</span></span>' +
@@ -4346,7 +4285,7 @@
       inp.addEventListener('keydown', function (e) {
         if (e.key !== 'Enter') return;
         var q = inp.value.trim();
-        var found = q ? searchModels(q) : [];
+        var found = q ? searchModels(q).rows : [];
         if (found.length) { stagePick(found[0]); hits.hidden = true; inp.value = ''; }
       });
     }
