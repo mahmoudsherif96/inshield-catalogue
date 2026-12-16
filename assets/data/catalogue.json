@@ -43944,7 +43944,8 @@
        "ar": "الكونسول الوسطي",
        "canonical": "Center Console"
       }
-     ]
+     ],
+     "interior": "assets/img/interiors/dongfeng-shine-2025-2027.jpg"
     },
     {
      "id": "dongfeng-nammi-2024-2027",
@@ -47370,7 +47371,8 @@
        ],
        "piecesFrom": "lane-acura-to-bestune.legends.json"
       }
-     ]
+     ],
+     "interior": "assets/img/interiors/jac-j7-2020-2025.jpg"
     },
     {
      "id": "jac-js6-2020-2026",

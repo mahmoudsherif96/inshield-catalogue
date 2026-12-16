@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 269,
+ "count": 271,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -3239,6 +3239,28 @@
    "evidence": "manufacturer-press-gallery",
    "years_hit": [],
    "note": "manufacturer official interior photograph, via autohome.com.cn"
+  },
+  {
+   "model": "jac-j7-2020-2025",
+   "file": "assets/img/interiors/jac-j7-2020-2025.jpg",
+   "title": "JAC J7 cabin",
+   "artist": "supplied by the interior lane",
+   "license": "source page not supplied with the card",
+   "license_class": "unverified",
+   "source_page": "",
+   "evidence": "forwarded-card: park and pale sky through the glass, no people, no legible text, clean at twice size",
+   "years_hit": []
+  },
+  {
+   "model": "dongfeng-shine-2025-2027",
+   "file": "assets/img/interiors/dongfeng-shine-2025-2027.jpg",
+   "title": "Dongfeng Shine (Aeolus Yixuan sedan) cabin",
+   "artist": "supplied by the interior lane",
+   "license": "source page not supplied with the card",
+   "license_class": "unverified",
+   "source_page": "",
+   "evidence": "forwarded-card: blown-out car park behind the glass, cars allowed, nothing legible; AEOLUS wordmark on the wheel is the marque",
+   "years_hit": []
   }
  ]
 }
