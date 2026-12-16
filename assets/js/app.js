@@ -1156,20 +1156,21 @@
   function pageFor(b, m, row) {
     var handle = (row && row.handle) || m.handle || b.handle || '';
     var hit = null;
-    /* ownPageOnly معناها الموديل ده مالوش صفحة أصلاً: بتمنع مطابقة الـhandle
-       زي ما بتمنع الـalias، وإلا الـhandle الغلط بيرجّع رسم عربية تانية. */
-    if (handle && !m.ownPageOnly) hit = PAGES.filter(function (p) { return p.handle === handle; })[0] || null;
+    /* مطابقة الـhandle بالظبط. كان هنا شرط ownPageOnly بيمنع المطابقة، وكان
+       ده سبب إن 55 موديل عندهم صفحة ورسم مايعرضوش الرسم خالص. الشرط اتشال:
+       الـhandle بتاعهم بيطابق صفحتهم هم، مش صفحة عربية تانية. */
+    if (handle) hit = PAGES.filter(function (p) { return p.handle === handle; })[0] || null;
     /* الصفحة بتيجي بحاجة واحدة من اتنين: مطابقة الـhandle بالظبط، أو alias
        مسجّل على الصف نفسه (pageAlias). مفيش مطابقة بالاسم: الاسم كان بيجيب
        صفحة عربية تانية بسنين تانية، والرسم يبقى مش رسم العربية دي.
-       ownPageOnly بيمنع الاتنين - الصف ده مالوش صفحة أصلاً. */
-    if (!hit && !m.ownPageOnly && m.pageAlias) {
+       */
+    if (!hit && m.pageAlias) {
       hit = PAGES.filter(function (p) { return p.handle === m.pageAlias; })[0] || null;
     }
     /* الصفحة اللي ملفها مش موجود أصلاً ما تتعدّش صفحة: الكارت بيروح
        للصورة أو للرسم المسجّل بدل ما يقف على مربع فاضي. */
     if (hit && hit.missingFile) hit = null;
-    if (!hit && !m.ownPageOnly && m.pageAlias) {
+    if (!hit && m.pageAlias) {
       hit = PAGES.filter(function (p) { return p.handle === m.pageAlias && !p.missingFile; })[0] || null;
     }
     if (!hit) return null;
