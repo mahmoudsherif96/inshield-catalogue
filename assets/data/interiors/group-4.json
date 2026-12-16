@@ -1,6 +1,6 @@
 {
  "note": "group 4 (cabin-batch-2): MG rows first; Soueast S06/S07 frames held back pending a photographic (non-studio) frame",
- "count": 21,
+ "count": 22,
  "entries": [
   {
    "model": "mg-rx9-2023-2027",
@@ -244,6 +244,19 @@
    "evidence": "steering-wheel badge reads HAVAL; 枭龙MAX dash with the triple wide screen and rotary console selector; page specname names 2023款 1.5L Hi4 105 四驱领航版",
    "years_hit": [
     2023
+   ]
+  },
+  {
+   "model": "jetour-x50-2024",
+   "file": "assets/img/interiors/jetour-x50-2024.jpg",
+   "title": "Jetour X50 (2024) interior",
+   "artist": "Jetour (manufacturer press image, published by kolesa.ru)",
+   "license": "manufacturer press image",
+   "license_class": "press",
+   "source_page": "https://www.kolesa.ru/news/krossover-jetour-x50-dlia-rossii-komplektacii-i-foto-salona",
+   "evidence": "JETOUR lettering on the steering-wheel boss; X50 twin-screen dash with the red accent band and the console shifter; press studio frame of the 2024 launch car",
+   "years_hit": [
+    2024
    ]
   }
  ]

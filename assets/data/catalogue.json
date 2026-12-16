@@ -39415,7 +39415,8 @@
        ],
        "piecesFrom": "drawing.legends.json"
       }
-     ]
+     ],
+     "interior": "assets/img/interiors/jetour-x50-2024.jpg"
     },
     {
      "id": "jetour-x70-plus-2022-2027",
