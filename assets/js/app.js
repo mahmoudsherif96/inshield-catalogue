@@ -3539,6 +3539,13 @@
       document.getElementById('mUncSec').hidden = !unc.length;
       document.getElementById('mDocSec').hidden = !doc.length && !unc.length;
       document.getElementById('mDocNote').hidden = !doc.length && !state.year;
+      /* عنوان ونوتة القسم فاضيين في القايمة الحالية: ما ياخدوش مساحة فوق الكروت */
+      (function () {
+        var head = document.querySelector('#mDocSec .m-head');
+        if (head) head.hidden = !head.textContent.replace(/\s+/g, '');
+        var note = document.getElementById('mDocNote');
+        if (note && !note.textContent.replace(/\s+/g, '')) note.hidden = true;
+      })();
       /* نتيجة فاضية: صندوق "ابعتلنا عربيتك" اللي فوق بيتشال، لأن صندوق آخر الصفحة بيقول نفس الكلام */
       var eb = document.getElementById('mEscapeBox');
       if (eb) eb.hidden = !(doc.length + unc.length);
