@@ -7,7 +7,7 @@
   "hyundai",
   "porsche"
  ],
- "note": "batch 4 lane (Porsche/GAC/Chevrolet/Deepal/Geely/JAC/Hongqi/AION/Lexus/Honda/Rolls-Royce/Jaecoo/Great Wall/Hyundai/Mitsubishi/Ford) staged interiors; this lane only",
+ "note": "batch 4 lane (Porsche/GAC/Chevrolet/Deepal/Geely/JAC/Hongqi/AION/Lexus/Honda/Rolls-Royce/Jaecoo/Great Wall/Hyundai/Mitsubishi/Ford) staged interiors; this lane only; one row per photo, no shared files",
  "entries": [
   {
    "model": "porsche-panamera-protection-kit-2018-2023",
@@ -18,11 +18,7 @@
    "license_class": "licensed",
    "source_page": "https://commons.wikimedia.org/wiki/File%3APorsche_Panamera_Sport_Turismo_Cockpit.JPG",
    "evidence": "commons-file, cabin matches the generation on the source page; wheel badge confirms brand",
-   "years_hit": [],
-   "shares_cabin_with": [
-    "porsche-panamera-type-1-protection-kit-2017-2023",
-    "porsche-panamera-type-2-protection-kit-2017-2023"
-   ]
+   "years_hit": []
   },
   {
    "model": "porsche-cayenne-2019-2023",
@@ -33,11 +29,7 @@
    "license_class": "licensed",
    "source_page": "https://commons.wikimedia.org/wiki/File%3A2018_Porsche_Cayenne_S_Interior.jpg",
    "evidence": "commons-file, cabin matches the generation on the source page; wheel badge confirms brand",
-   "years_hit": [],
-   "shares_cabin_with": [
-    "porsche-cayenne-type1-protection-kit-2018",
-    "porsche-cayenne-type2-protection-kit-2018"
-   ]
+   "years_hit": []
   },
   {
    "model": "chevrolet-corvette-interior-protection-kit-2025-2026",
