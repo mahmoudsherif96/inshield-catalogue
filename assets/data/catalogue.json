@@ -15312,8 +15312,7 @@
      ],
      "trims": [],
      "handle": "audi-rs5-sportback-2025-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
-     "pageDroppedNote": "Drawing audit: the sheet on this page is titled 'Audi RS6 - Interior Protection Kit', not RS5 Sportback. Drawing removed until the correct RS5 sheet is loaded.",
+     "status": "has_diagram",
      "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/RS5WMAP02.jpg",
      "gap": "",
      "kitRows": [
@@ -19925,8 +19924,8 @@
      ],
      "trims": [],
      "handle": "cadillac-xt4-2019-2023-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
-     "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/CadillacXT42020-2023WMAP02.jpg",
+     "status": "has_diagram",
+     "sheet": "https://cdn.shopify.com/s/files/1/0813/6782/6710/files/CadillacXT6interiorprotectionkit01.jpg",
      "gap": "",
      "kitRows": [
       {
@@ -19945,7 +19944,7 @@
         {
          "n": "2",
          "en": "AC Control",
-         "ar": "كنترول التكييف"
+         "ar": "كنترول المكيف"
         },
         {
          "n": "3",
@@ -19953,22 +19952,17 @@
          "ar": "الكونسول الوسطي"
         },
         {
-         "n": "4-5",
+         "n": "4-6",
          "en": "Dashboard Trim",
          "ar": "التابلوه"
         },
         {
-         "n": "6-7",
-         "en": "AC Vent",
-         "ar": "فتحة التهويه"
+         "n": "7",
+         "en": "Rear Console",
+         "ar": "الكونسول الخلفي"
         },
         {
-         "n": "8",
-         "en": "LED Reading",
-         "ar": "إضاءة الصالون"
-        },
-        {
-         "n": "9-14",
+         "n": "8-11",
          "en": "Door Trim",
          "ar": "الأبواب"
         }
@@ -19985,7 +19979,7 @@
       {
        "n": "2",
        "en": "AC Control",
-       "ar": "كنترول التكييف"
+       "ar": "كنترول المكيف"
       },
       {
        "n": "3",
@@ -19993,28 +19987,22 @@
        "ar": "الكونسول الوسطي"
       },
       {
-       "n": "4-5",
+       "n": "4-6",
        "en": "Dashboard Trim",
        "ar": "التابلوه"
       },
       {
-       "n": "6-7",
-       "en": "AC Vent",
-       "ar": "فتحة التهويه"
+       "n": "7",
+       "en": "Rear Console",
+       "ar": "الكونسول الخلفي"
       },
       {
-       "n": "8",
-       "en": "LED Reading",
-       "ar": "إضاءة الصالون"
-      },
-      {
-       "n": "9-14",
+       "n": "8-11",
        "en": "Door Trim",
        "ar": "الأبواب"
       }
      ],
-     "interior": "assets/img/interiors/cadillac-xt6-2020-2025.jpg",
-     "pageDroppedNote": "Drawing audit: this page carried a Cadillac XT4 sheet under an XT6 title. The real XT4 has its own page. Page set to ask until an XT6 2020-2025 sheet exists."
+     "interior": "assets/img/interiors/cadillac-xt6-2020-2025.jpg"
     },
     {
      "id": "cadillac-vistiq-2026-2027",
@@ -34438,8 +34426,7 @@
      ],
      "trims": [],
      "handle": "citroen-c4-new-protection-kit-2022-2027",
-     "status": "no_diagram",
-     "pageDroppedNote": "Drawing audit: the sheet on this page is titled 'Citroen C4 - Interior Protection Kit' but the page sells the Grand C4. Drawing removed until the correct Grand C4 sheet is loaded.",
+     "status": "has_diagram",
      "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/CitroenC42224WMap02_99d3ece9-bd63-49f4-bac9-41dbda6b48e0.jpg?v=1736534833",
      "gap": "",
      "kitRows": [

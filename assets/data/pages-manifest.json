@@ -780,11 +780,9 @@
    "handle": "audi-rs5-sportback-2025-interior-protection-kit-pre-cut-film",
    "pageName": "audi-rs5-sportback-2025-interior-protection-kit-pre-cut-film",
    "png": "audi-rs5-sportback-2025-interior-protection-kit-pre-cut-film.webp",
-   "missingFile": true,
-   "droppedNote": "drawing audit: sheet names a different car",
    "model": "Audi RS5 Sportback",
    "file_id": "1yTSwPxEdEwb3Ms2VRMe_D3uVNiA3p8b_",
-   "md5": "327ecefd3bcea2b0d34b419aad55a5b9",
+   "md5": "79f92c32174253056cc6d0f16b910d99",
    "legend": "complete",
    "droppedDuplicate": [
     "1bggH43Y20AhnTb5KYRQ5Ir0WgY_x4NYh"
@@ -2805,7 +2803,7 @@
    "png": "cadillac-xt4-2019-2023-interior-protection-kit-pre-cut-film.webp",
    "model": "Cadillac XT6",
    "file_id": "10XZUvVwcsyx5Z1c19fJ2DQQvO_THuJRv",
-   "md5": "3e2e4cef48deb92caa1fe6e0c866f403",
+   "md5": "9ecd2db307c0692c05ae52ea4c99577b",
    "legend": "complete",
    "droppedDuplicate": [
     "1LuOArdlK9HBBmPKMnuM4A2c42Axz5r0M"
@@ -2814,9 +2812,7 @@
     0.0314,
     0.7285
    ],
-   "card": 1,
-   "missingFile": true,
-   "droppedNote": "drawing audit: sheet is the XT4 sheet, page titled XT6"
+   "card": 1
   },
   {
    "handle": "cadillac-xt4-interior-protection-kit-2019-2023",
@@ -3977,11 +3973,9 @@
    "handle": "citroen-c4-new-protection-kit-2022-2027",
    "pageName": "citroen-c4-new-protection-kit-2022-2027",
    "png": "citroen-c4-new-protection-kit-2022-2027.webp",
-   "missingFile": true,
-   "droppedNote": "drawing audit: sheet names a different car",
    "model": "Citroen Grand C4",
    "file_id": "19DvBeSa4no0YUR54juJHLE7L8CdSiWN6",
-   "md5": "c8106e3a2de4edfc81e36352bb1bc164",
+   "md5": "25c623afe9a45fc2e42cfd0d696de08c",
    "legend": "complete",
    "ab": [
     0.0305,
