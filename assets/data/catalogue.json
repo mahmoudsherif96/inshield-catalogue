@@ -686,7 +686,7 @@
        ]
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/bmw-m8-2020-2025.jpg",
      "ownPageOnly": true,
      "pieces": [
       {
@@ -961,7 +961,7 @@
        "handle": "bmw-x3-interior-protection-kit-2022-2024"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/bmw-ix3-2022-2024.jpg",
      "ownPageOnly": true
     },
     {
@@ -1051,7 +1051,7 @@
        "handle": "bmw-m3-interior-protection-kit-2023-2024"
       }
      ],
-     "interior": ""
+     "interior": "assets/img/interiors/bmw-m3-2023-2024.jpg"
     },
     {
      "id": "bmw-x6-2024-2027",
@@ -1472,7 +1472,7 @@
        "handle": "bmw-x6-interior-protection-2020-2023"
       }
      ],
-     "interior": ""
+     "interior": "assets/img/interiors/bmw-x6-2020-2023.jpg"
     },
     {
      "id": "bmw-x5-2020-2023",

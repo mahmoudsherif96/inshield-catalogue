@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 172,
+ "count": 177,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -1432,6 +1432,61 @@
    "license_class": "cc",
    "source_page": "https://commons.wikimedia.org/wiki/File:Mercedes-AMG_GT_63_4MATIC%2B_Coup%C3%A9_(C192)_interior.jpg",
    "evidence": "Commons file names the C192 GT 63; left edge with the photographer credit cropped off, dashboard, console and front seats, Mercedes star on the wheel",
+   "years_hit": []
+  },
+  {
+   "model": "aion-s-max-2024",
+   "file": "assets/img/interiors/aion-s-max-2024.jpg",
+   "title": "Aion S Max interior (user-supplied photo)",
+   "artist": "InShield (user photo)",
+   "license": "User-supplied",
+   "license_class": "own",
+   "source_page": "",
+   "evidence": "Photo supplied by the user for this row; AION badge on the wheel, centre screen, light grey cabin",
+   "years_hit": []
+  },
+  {
+   "model": "bmw-m3-2023-2024",
+   "file": "assets/img/interiors/bmw-m3-2023-2024.jpg",
+   "title": "BMW M3 Sedan (G80 LCI) interior, BMW Group PressClub P90551017",
+   "artist": "BMW Group PressClub",
+   "license": "BMW Group press image",
+   "license_class": "press",
+   "source_page": "https://www.press.bmwgroup.com/global/photo/compilation/T0442275EN",
+   "evidence": "Pack is the M3 sedan LCI; BMW roundel on the wheel, full dash and console",
+   "years_hit": []
+  },
+  {
+   "model": "bmw-m8-2020-2025",
+   "file": "assets/img/interiors/bmw-m8-2020-2025.jpg",
+   "title": "BMW M8 Competition Coupé interior, BMW Group PressClub P90448613",
+   "artist": "BMW Group PressClub",
+   "license": "BMW Group press image",
+   "license_class": "press",
+   "source_page": "https://www.press.bmwgroup.com/global/photo/compilation/T0364657EN",
+   "evidence": "Pack is the M8 Competition Coupé; BMW roundel on the wheel, dash, screen and console in frame",
+   "years_hit": []
+  },
+  {
+   "model": "bmw-ix3-2022-2024",
+   "file": "assets/img/interiors/bmw-ix3-2022-2024.jpg",
+   "title": "BMW iX3 (G08) interior, BMW Group PressClub P90432183",
+   "artist": "BMW Group PressClub",
+   "license": "BMW Group press image",
+   "license_class": "press",
+   "source_page": "https://www.press.bmwgroup.com/global/photo/compilation/T0338848EN",
+   "evidence": "Pack is the BMW iX3; full dash, wheel and console in frame",
+   "years_hit": []
+  },
+  {
+   "model": "bmw-x6-2020-2023",
+   "file": "assets/img/interiors/bmw-x6-2020-2023.jpg",
+   "title": "2019 BMW X6 M50d interior (G06)",
+   "artist": "Wikimedia Commons contributor",
+   "license": "CC BY-SA 4.0",
+   "license_class": "cc",
+   "source_page": "https://commons.wikimedia.org/wiki/File:2019_BMW_X6_M50d_Interior.jpg",
+   "evidence": "Commons file names the G06 X6 M50d; windscreen band cropped off (showroom people), BMW roundel on the wheel",
    "years_hit": []
   }
  ]
