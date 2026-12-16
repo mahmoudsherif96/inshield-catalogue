@@ -2733,7 +2733,7 @@
        الكارت بيقول حالته بدل ما يعرض رسم عام مش بتاعه. */
     var own = hasOwnDrawing(r.m);
     var art = cardSrc
-      ? '<img ' + (eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"') + ' decoding="async" src="' + esc(cardSrc) + '" alt="' + esc(r.b.ar + ' ' + r.m.name) + '">' +
+      ? '<img ' + (eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"') + ' decoding="async" src="' + esc(cardSrc) + '" data-full="' + esc(src) + '" onerror="if(this.dataset.full&amp;&amp;this.src.indexOf(\'/interiors/s/\')&gt;-1){this.src=this.dataset.full;}else{this.style.visibility=\'hidden\';}" alt="' + esc(r.b.ar + ' ' + r.m.name) + '">' +
         (own ? '<span class="mc-draw" aria-hidden="true">' + kitTileArt(r.m) + '</span>' : '') +
         '<span class="ph-mark" aria-hidden="true"><img src="' + MARK_SRC + '" alt=""></span>'
       : (noBrand || !own ? '' : kitTileArt(r.m));
