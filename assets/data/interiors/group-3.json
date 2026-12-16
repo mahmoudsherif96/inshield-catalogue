@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 165,
+ "count": 168,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -1982,6 +1982,42 @@
    "license": "CC BY-SA 4.0",
    "license_class": "commons",
    "source_page": "https://commons.wikimedia.org/wiki/File:CADILLAC_CT6_SECOND_GENERATION_CHINA_VERSION_INTERIOR_(2).jpg",
+   "evidence": "commons-file",
+   "years_hit": [],
+   "note": "photograph from Wikimedia Commons"
+  },
+  {
+   "model": "cadillac-escalade-2021-2023",
+   "file": "assets/img/interiors/cadillac-escalade-2021-2023.jpg",
+   "title": "Cadillac Escalade Premium Luxury Platinum GMTT1UL FL Jet Black (1)",
+   "artist": "Damian B Oh",
+   "license": "CC BY-SA 4.0",
+   "license_class": "commons",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Cadillac_Escalade_Premium_Luxury_Platinum_GMTT1UL_FL_Jet_Black_(1).jpg",
+   "evidence": "commons-file",
+   "years_hit": [],
+   "note": "photograph from Wikimedia Commons"
+  },
+  {
+   "model": "kia-seltos-2024-2026",
+   "file": "assets/img/interiors/kia-seltos-2024-2026.jpg",
+   "title": "Kia Seltos Gravity SP2 PE Midnight Green (3)",
+   "artist": "Damian B Oh",
+   "license": "CC BY-SA 4.0",
+   "license_class": "commons",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Kia_Seltos_Gravity_SP2_PE_Midnight_Green_(3).jpg",
+   "evidence": "commons-file",
+   "years_hit": [],
+   "note": "photograph from Wikimedia Commons"
+  },
+  {
+   "model": "volkswagen-tiguan-interior-protection-kit-2024-2027",
+   "file": "assets/img/interiors/volkswagen-tiguan-interior-protection-kit-2024-2027.jpg",
+   "title": "Volkswagen TIGUAN eTSI R-Line (3AA-CT15) interior",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC0",
+   "license_class": "commons",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Volkswagen_TIGUAN_eTSI_R-Line_(3AA-CT15)_interior.jpg",
    "evidence": "commons-file",
    "years_hit": [],
    "note": "photograph from Wikimedia Commons"
