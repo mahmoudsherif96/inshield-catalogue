@@ -1,6 +1,6 @@
 {
  "note": "group-2 interiors: sourced by brand group (Cadillac, Volkswagen, Haval, Changan, Kia, Geely, Land Rover, BAIC, Chevrolet, Porsche, Skoda, Zeekr, Citroen, GAC, Peugeot, Toyota, Bentley, Deepal). One photo may serve several catalogue rows of the same generation; shares_cabin_with records which. Sources are Wikimedia Commons plus, where marked evidence=official-importer, the Egyptian importer gallery; every photo was inspected by eye.",
- "count": 91,
+ "count": 53,
  "entries": [
   {
    "model": "baic-beijing-bj60-2022-2027",
@@ -55,18 +55,6 @@
    "years_hit": []
   },
   {
-   "model": "cadillac-ct6-2023",
-   "file": "assets/img/interiors/cadillac-ct6-2023.jpg",
-   "title": "CADILLAC CT6 SECOND GENERATION CHINA VERSION INTERIOR.jpg",
-   "artist": "Dinkun Chen",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:CADILLAC_CT6_SECOND_GENERATION_CHINA_VERSION_INTERIOR.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/1/13/CADILLAC_CT6_SECOND_GENERATION_CHINA_VERSION_INTERIOR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": []
-  },
-  {
    "model": "cadillac-escalade-iq-2025-2027",
    "file": "assets/img/interiors/cadillac-escalade-iq-2025-2027.jpg",
    "title": "2025 Cadillac Escalade IQ Interior.jpg",
@@ -97,34 +85,6 @@
     "cadillac-escalade-iq-2025-2027"
    ],
    "note": "IQL is the long-wheelbase Escalade IQ; front cabin identical"
-  },
-  {
-   "model": "cadillac-lyriq-2023-2024",
-   "file": "assets/img/interiors/cadillac-lyriq-2023-2024.jpg",
-   "title": "CADILLAC LYRIQ CHINA VERSION INTERIOR.jpg",
-   "artist": "Dinkun Chen",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:CADILLAC_LYRIQ_CHINA_VERSION_INTERIOR.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/5/55/CADILLAC_LYRIQ_CHINA_VERSION_INTERIOR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": []
-  },
-  {
-   "model": "cadillac-lyriq-2023-2027",
-   "file": "assets/img/interiors/cadillac-lyriq-2023-2027.jpg",
-   "title": "CADILLAC LYRIQ CHINA VERSION INTERIOR (2).jpg",
-   "artist": "Dinkun Chen",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:CADILLAC_LYRIQ_CHINA_VERSION_INTERIOR_%282%29.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/8/82/CADILLAC_LYRIQ_CHINA_VERSION_INTERIOR_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": [],
-   "shares_cabin_with": [
-    "cadillac-lyriq-2023-2024"
-   ],
-   "note": "same Lyriq cabin, second view"
   },
   {
    "model": "cadillac-optiq-2025-2027",
@@ -187,50 +147,6 @@
    "note": "Changan Saudi Arabia (official distributor) UNI-K gallery"
   },
   {
-   "model": "chevrolet-corvette-interior-protection-kit-2025-2026",
-   "file": "assets/img/interiors/chevrolet-corvette-interior-protection-kit-2025-2026.jpg",
-   "title": "MIAS 2024 - 2024 Chevrolet Corvette C8 6.2 LT2 V8 interior.jpg",
-   "artist": "Ethan Llamas",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:MIAS_2024_-_2024_Chevrolet_Corvette_C8_6.2_LT2_V8_interior.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/MIAS_2024_-_2024_Chevrolet_Corvette_C8_6.2_LT2_V8_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": [],
-   "shares_cabin_with": [
-    "chevrolet-corvette-interior-protection-kit-2023-2024"
-   ],
-   "note": "C8 cabin shared across the 2023-2026 Corvette rows"
-  },
-  {
-   "model": "chevrolet-corvette-interior-protection-kit-2026",
-   "file": "assets/img/interiors/chevrolet-corvette-interior-protection-kit-2026.jpg",
-   "title": "MIAS 2024 - 2024 Chevrolet Corvette C8 6.2 LT2 V8 interior.jpg",
-   "artist": "Ethan Llamas",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:MIAS_2024_-_2024_Chevrolet_Corvette_C8_6.2_LT2_V8_interior.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/MIAS_2024_-_2024_Chevrolet_Corvette_C8_6.2_LT2_V8_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": [],
-   "shares_cabin_with": [
-    "chevrolet-corvette-interior-protection-kit-2023-2024"
-   ],
-   "note": "C8 cabin shared across the 2023-2026 Corvette rows"
-  },
-  {
-   "model": "chevrolet-volt-interior-protection-kit-2015",
-   "file": "assets/img/interiors/chevrolet-volt-interior-protection-kit-2015.jpg",
-   "title": "2012 Chevrolet Volt Interior (6879460561).jpg",
-   "artist": "qJake",
-   "license": "CC BY-SA 2.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:2012_Chevrolet_Volt_Interior_%286879460561%29.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/2012_Chevrolet_Volt_Interior_%286879460561%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": []
-  },
-  {
    "model": "citroen-berlingo-2024-2025",
    "file": "assets/img/interiors/citroen-berlingo-2024-2025.jpg",
    "title": "Citro\u00ebn BERLINGO SHINE BlueHDi XTR PACK (3DA-K9CYH01) interior.jpg",
@@ -251,30 +167,6 @@
    "license_class": "licensed",
    "source_page": "https://commons.wikimedia.org/wiki/File:Citro%C3%ABn_C3_SHINE_%28ABA-B6HN01%29_interior.jpg",
    "source_url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Citro%C3%ABn_C3_SHINE_%28ABA-B6HN01%29_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": []
-  },
-  {
-   "model": "citroen-c5-2023-2026",
-   "file": "assets/img/interiors/citroen-c5-2023-2026.jpg",
-   "title": "CITROEN C5 X CHINA VERSION INTERIOR.jpg",
-   "artist": "Dinkun Chen",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:CITROEN_C5_X_CHINA_VERSION_INTERIOR.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/6/69/CITROEN_C5_X_CHINA_VERSION_INTERIOR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": []
-  },
-  {
-   "model": "citroen-grand-c4-2022-2027",
-   "file": "assets/img/interiors/citroen-grand-c4-2022-2027.jpg",
-   "title": "Citro\u00ebn GRAND C4 SPACETOURER SHINE BlueHDi (LDA-V787AH01) interior.jpg",
-   "artist": "Tokumeigakarinoaoshima",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Citro%C3%ABn_GRAND_C4_SPACETOURER_SHINE_BlueHDi_%28LDA-V787AH01%29_interior.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/8/80/Citro%C3%ABn_GRAND_C4_SPACETOURER_SHINE_BlueHDi_%28LDA-V787AH01%29_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
    "evidence": "commons-category",
    "years_hit": []
   },
@@ -303,32 +195,6 @@
    "years_hit": []
   },
   {
-   "model": "gac-m8-2024",
-   "file": "assets/img/interiors/gac-m8-2024.jpg",
-   "title": "GAC M8 2.0 GX Master 2024 interior.jpg",
-   "artist": "Ethan Llamas",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:GAC_M8_2.0_GX_Master_2024_interior.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/3/38/GAC_M8_2.0_GX_Master_2024_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": [
-    2024
-   ]
-  },
-  {
-   "model": "geely-coolray-interior-protection-kit-2020-2022",
-   "file": "assets/img/interiors/geely-coolray-interior-protection-kit-2020-2022.jpg",
-   "title": "2019 Geely Coolray - Interior.jpg",
-   "artist": "Areaseven",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:2019_Geely_Coolray_-_Interior.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/7/76/2019_Geely_Coolray_-_Interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": []
-  },
-  {
    "model": "geely-emgrand-interior-protection-kit-2021-2027",
    "file": "assets/img/interiors/geely-emgrand-interior-protection-kit-2021-2027.jpg",
    "title": "Geely Egypt importer interior gallery image",
@@ -338,34 +204,6 @@
    "source_page": "https://www.geely.com.eg/models/emgrand",
    "evidence": "official-importer",
    "years_hit": []
-  },
-  {
-   "model": "geely-ex5-2024-2027",
-   "file": "assets/img/interiors/geely-ex5-2024-2027.jpg",
-   "title": "Geely EX5 EM-i Max interior.jpg",
-   "artist": "Ethan Llamas",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Geely_EX5_EM-i_Max_interior.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Geely_EX5_EM-i_Max_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": []
-  },
-  {
-   "model": "geely-ex5-em-i-interior-protection-kit-2025-2027",
-   "file": "assets/img/interiors/geely-ex5-em-i-interior-protection-kit-2025-2027.jpg",
-   "title": "Geely EX5 EM-i Max interior.jpg",
-   "artist": "Ethan Llamas",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Geely_EX5_EM-i_Max_interior.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Geely_EX5_EM-i_Max_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": [],
-   "shares_cabin_with": [
-    "geely-ex5-2024-2027"
-   ],
-   "note": "EM-i is the PHEV version of the same EX5 cabin"
   },
   {
    "model": "geely-starray-interior-protection-kit-2023-2025",
@@ -403,33 +241,6 @@
    "years_hit": []
   },
   {
-   "model": "haval-h6-2022-2025",
-   "file": "assets/img/interiors/haval-h6-2022-2025.jpg",
-   "title": "2024 Haval H6 HEV Interior in TSM Bandung.jpg",
-   "artist": "MoCars",
-   "license": "CC0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:2024_Haval_H6_HEV_Interior_in_TSM_Bandung.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/1/16/2024_Haval_H6_HEV_Interior_in_TSM_Bandung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": [
-    2024
-   ],
-   "note": "3rd-generation H6 cabin (2021-on)"
-  },
-  {
-   "model": "haval-h6-interior-protection-kit-2021",
-   "file": "assets/img/interiors/haval-h6-interior-protection-kit-2021.jpg",
-   "title": "2024 Haval H6 HEV Interior in TSM Bandung.jpg",
-   "artist": "MoCars",
-   "license": "CC0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:2024_Haval_H6_HEV_Interior_in_TSM_Bandung.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/1/16/2024_Haval_H6_HEV_Interior_in_TSM_Bandung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": []
-  },
-  {
    "model": "haval-h6-interior-protection-kit-2026-2027",
    "file": "assets/img/interiors/haval-h6-interior-protection-kit-2026-2027.jpg",
    "title": "Haval Egypt importer interior gallery image",
@@ -454,18 +265,6 @@
    "note": "Haval Egypt (GB Auto) H7 HEV black edition interior gallery"
   },
   {
-   "model": "haval-h9-interior-protection-kit-2024",
-   "file": "assets/img/interiors/haval-h9-interior-protection-kit-2024.jpg",
-   "title": "GWM Haval H9 2.4 LUX 4x4 interior.jpg",
-   "artist": "Ethan Llamas",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:GWM_Haval_H9_2.4_LUX_4x4_interior.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/9/92/GWM_Haval_H9_2.4_LUX_4x4_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": []
-  },
-  {
    "model": "haval-shenshou-interior-protection-kit-2022",
    "file": "assets/img/interiors/haval-shenshou-interior-protection-kit-2022.jpg",
    "title": "Haval Shenshou interior.jpg",
@@ -478,20 +277,6 @@
    "years_hit": []
   },
   {
-   "model": "kia-carnival-2022-2024",
-   "file": "assets/img/interiors/kia-carnival-2022-2024.jpg",
-   "title": "Kia Carnival 2.2 SX 2023 (interior).jpg",
-   "artist": "Ethan Llamas",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Kia_Carnival_2.2_SX_2023_%28interior%29.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Kia_Carnival_2.2_SX_2023_%28interior%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": [
-    2023
-   ]
-  },
-  {
    "model": "kia-k4-2026-2027",
    "file": "assets/img/interiors/kia-k4-2026-2027.jpg",
    "title": "2025 Kia K4 4DR GT Line (United States) interior.png",
@@ -500,18 +285,6 @@
    "license_class": "licensed",
    "source_page": "https://commons.wikimedia.org/wiki/File:2025_Kia_K4_4DR_GT_Line_%28United_States%29_interior.png",
    "source_url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/2025_Kia_K4_4DR_GT_Line_%28United_States%29_interior.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": []
-  },
-  {
-   "model": "kia-seltos-2024-2026",
-   "file": "assets/img/interiors/kia-seltos-2024-2026.jpg",
-   "title": "KIA SELTOS (SP2) CHINA VERSION INTERIOR.jpg",
-   "artist": "Dinkun Chen",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:KIA_SELTOS_%28SP2%29_CHINA_VERSION_INTERIOR.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/KIA_SELTOS_%28SP2%29_CHINA_VERSION_INTERIOR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
    "evidence": "commons-category",
    "years_hit": []
   },
@@ -554,70 +327,6 @@
    "years_hit": []
   },
   {
-   "model": "kia-sportage-2026-2027",
-   "file": "assets/img/interiors/kia-sportage-2026-2027.jpg",
-   "title": "Kia Sportage NQ5 PE 1.6T SX HEV interior.jpg",
-   "artist": "Ethan Llamas",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Kia_Sportage_NQ5_PE_1.6T_SX_HEV_interior.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Kia_Sportage_NQ5_PE_1.6T_SX_HEV_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": []
-  },
-  {
-   "model": "kia-stinger-gt-interior-protection-kit-2018-2020",
-   "file": "assets/img/interiors/kia-stinger-gt-interior-protection-kit-2018-2020.jpg",
-   "title": "KIA Stinger - wn\u0119trze (MSP17).jpg",
-   "artist": "Jakub \"flyz1\" Maciejewski",
-   "license": "CC BY-SA 3.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:KIA_Stinger_-_wn%C4%99trze_%28MSP17%29.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/KIA_Stinger_-_wn%C4%99trze_%28MSP17%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": []
-  },
-  {
-   "model": "kia-stinger-gt-interior-protection-kit-2021-2023",
-   "file": "assets/img/interiors/kia-stinger-gt-interior-protection-kit-2021-2023.jpg",
-   "title": "Kia Stinger interior.jpg",
-   "artist": "MichalPL",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Kia_Stinger_interior.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Kia_Stinger_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": [],
-   "shares_cabin_with": [
-    "kia-stinger-gt-interior-protection-kit-2018-2020"
-   ],
-   "note": "both rows are the one Stinger generation; second view of the same cabin"
-  },
-  {
-   "model": "kia-xceed-2021-2025",
-   "file": "assets/img/interiors/kia-xceed-2021-2025.jpg",
-   "title": "Kia XCeed Leonberg 2019 IMG 0086.jpg",
-   "artist": "Alexander Migl",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Kia_XCeed_Leonberg_2019_IMG_0086.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Kia_XCeed_Leonberg_2019_IMG_0086.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": []
-  },
-  {
-   "model": "land-rover-range-rover-defender-2020-2024",
-   "file": "assets/img/interiors/land-rover-range-rover-defender-2020-2024.jpg",
-   "title": "Land Rover DEFENDER 110 SE EXPLORER PACK (L663) interior.jpg",
-   "artist": "Tokumeigakarinoaoshima",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Land_Rover_DEFENDER_110_SE_EXPLORER_PACK_%28L663%29_interior.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Land_Rover_DEFENDER_110_SE_EXPLORER_PACK_%28L663%29_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": []
-  },
-  {
    "model": "land-rover-range-rover-sport-2013-2016",
    "file": "assets/img/interiors/land-rover-range-rover-sport-2013-2016.jpg",
    "title": "Land Rover RANGE ROVER SPORT HSE (L494) interior.jpg",
@@ -642,30 +351,6 @@
    "years_hit": []
   },
   {
-   "model": "land-rover-range-rover-vogue-2013-2016",
-   "file": "assets/img/interiors/land-rover-range-rover-vogue-2013-2016.jpg",
-   "title": "Land Rover RANGE ROVER VOGUE (ABA-LG3SB) interior.jpg",
-   "artist": "Tokumeigakarinoaoshima",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Land_Rover_RANGE_ROVER_VOGUE_%28ABA-LG3SB%29_interior.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Land_Rover_RANGE_ROVER_VOGUE_%28ABA-LG3SB%29_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": []
-  },
-  {
-   "model": "peugeot-3008-interior-protection-kit-2024",
-   "file": "assets/img/interiors/peugeot-3008-interior-protection-kit-2024.jpg",
-   "title": "Peugeot 3008 GT Line (3BA-P845G06) interior.jpg",
-   "artist": "Tokumeigakarinoaoshima",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Peugeot_3008_GT_Line_%283BA-P845G06%29_interior.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Peugeot_3008_GT_Line_%283BA-P845G06%29_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": []
-  },
-  {
    "model": "peugeot-408-interior-protection-kit-2023-2027",
    "file": "assets/img/interiors/peugeot-408-interior-protection-kit-2023-2027.jpg",
    "title": "2023 Peugeot 408 GT PureTech e-Hybrid (Interior).jpg",
@@ -680,18 +365,6 @@
    ]
   },
   {
-   "model": "peugeot-5008-interior-protection-kit-2024",
-   "file": "assets/img/interiors/peugeot-5008-interior-protection-kit-2024.jpg",
-   "title": "Peugeot 5008 GT BlueHDi (LDA-P87AH01) interior.jpg",
-   "artist": "Tokumeigakarinoaoshima",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Peugeot_5008_GT_BlueHDi_%28LDA-P87AH01%29_interior.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Peugeot_5008_GT_BlueHDi_%28LDA-P87AH01%29_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": []
-  },
-  {
    "model": "porsche-718-protection-kit-2017-2024",
    "file": "assets/img/interiors/porsche-718-protection-kit-2017-2024.jpg",
    "title": "2018 Porsche 718 Boxster S Interior.jpg",
@@ -704,70 +377,6 @@
    "years_hit": [
     2018
    ]
-  },
-  {
-   "model": "porsche-cayenne-2019-2023",
-   "file": "assets/img/interiors/porsche-cayenne-2019-2023.jpg",
-   "title": "2018 Porsche Cayenne S Interior.jpg",
-   "artist": "Vauxford",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:2018_Porsche_Cayenne_S_Interior.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/2018_Porsche_Cayenne_S_Interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": []
-  },
-  {
-   "model": "porsche-cayenne-type1-protection-kit-2018",
-   "file": "assets/img/interiors/porsche-cayenne-type1-protection-kit-2018.jpg",
-   "title": "2018 Porsche Cayenne S Interior.jpg",
-   "artist": "Vauxford",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:2018_Porsche_Cayenne_S_Interior.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/2018_Porsche_Cayenne_S_Interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": [
-    2018
-   ],
-   "shares_cabin_with": [
-    "porsche-cayenne-2019-2023"
-   ],
-   "note": "same E3 Cayenne cabin"
-  },
-  {
-   "model": "porsche-cayenne-type2-protection-kit-2018",
-   "file": "assets/img/interiors/porsche-cayenne-type2-protection-kit-2018.jpg",
-   "title": "2018 Porsche Cayenne S Interior.jpg",
-   "artist": "Vauxford",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:2018_Porsche_Cayenne_S_Interior.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/2018_Porsche_Cayenne_S_Interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": [
-    2018
-   ],
-   "shares_cabin_with": [
-    "porsche-cayenne-2019-2023"
-   ],
-   "note": "same E3 Cayenne cabin"
-  },
-  {
-   "model": "porsche-macan-2021-2026",
-   "file": "assets/img/interiors/porsche-macan-2021-2026.jpg",
-   "title": "Porsche Macan S (3BA-J1K30) interior.jpg",
-   "artist": "Tokumeigakarinoaoshima",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Porsche_Macan_S_%283BA-J1K30%29_interior.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Porsche_Macan_S_%283BA-J1K30%29_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": [],
-   "shares_cabin_with": [
-    "porsche-macan-protection-kit-2019-2021"
-   ],
-   "note": "same Macan 95B cabin"
   },
   {
    "model": "porsche-macan-protection-kit-2019-2021",
@@ -878,21 +487,6 @@
    ]
   },
   {
-   "model": "toyota-camry-2021-2024",
-   "file": "assets/img/interiors/toyota-camry-2021-2024.jpg",
-   "title": "2021 Toyota Camry 2.5 Hybrid AXVH71R interior (20211117).jpg",
-   "artist": "\u30aa\u30fc\u30d0\u30fc\u30c9\u30e9\u30a4\u30d683",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:2021_Toyota_Camry_2.5_Hybrid_AXVH71R_interior_%2820211117%29.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/2021_Toyota_Camry_2.5_Hybrid_AXVH71R_interior_%2820211117%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": [
-    2021,
-    2021
-   ]
-  },
-  {
    "model": "toyota-corolla-2020-2022",
    "file": "assets/img/interiors/toyota-corolla-2020-2022.jpg",
    "title": "2019 Toyota Corolla Hybrid Saloon Interior.jpg",
@@ -901,43 +495,6 @@
    "license_class": "licensed",
    "source_page": "https://commons.wikimedia.org/wiki/File:2019_Toyota_Corolla_Hybrid_Saloon_Interior.jpg",
    "source_url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/2019_Toyota_Corolla_Hybrid_Saloon_Interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": []
-  },
-  {
-   "model": "toyota-corolla-2023-2027",
-   "file": "assets/img/interiors/toyota-corolla-2023-2027.jpg",
-   "title": "2021 Toyota Corolla Altis 1.8 red interior view in Brunei.jpg",
-   "artist": "AIMHO'S REBELLION 8490s",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:2021_Toyota_Corolla_Altis_1.8_red_interior_view_in_Brunei.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/4/48/2021_Toyota_Corolla_Altis_1.8_red_interior_view_in_Brunei.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": [],
-   "note": "E210 Corolla sedan cabin, 2023-2027 row"
-  },
-  {
-   "model": "toyota-hilux-2020-2022",
-   "file": "assets/img/interiors/toyota-hilux-2020-2022.jpg",
-   "title": "Toyota HILUX Z (QDF-GUN125-DTTHH) interior.jpg",
-   "artist": "Tokumeigakarinoaoshima",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Toyota_HILUX_Z_%28QDF-GUN125-DTTHH%29_interior.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Toyota_HILUX_Z_%28QDF-GUN125-DTTHH%29_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": []
-  },
-  {
-   "model": "toyota-land-cruiser-prado-2021-2023",
-   "file": "assets/img/interiors/toyota-land-cruiser-prado-2021-2023.jpg",
-   "title": "Toyota Land Cruiser Prado 150 interior.jpg",
-   "artist": "TTTNIS",
-   "license": "Public domain",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Toyota_Land_Cruiser_Prado_150_interior.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Toyota_Land_Cruiser_Prado_150_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
    "evidence": "commons-category",
    "years_hit": []
   },
@@ -952,34 +509,6 @@
    "source_url": "https://upload.wikimedia.org/wikipedia/commons/0/09/2017_Volkswagen_Arteon_Interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
    "evidence": "commons-category",
    "years_hit": []
-  },
-  {
-   "model": "volkswagen-golf-gti-type1-2021-2022",
-   "file": "assets/img/interiors/volkswagen-golf-gti-type1-2021-2022.jpg",
-   "title": "2023 Volkswagen Golf GTI interior.jpg",
-   "artist": "deathpallie325",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:2023_Volkswagen_Golf_GTI_interior.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/2/20/2023_Volkswagen_Golf_GTI_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": []
-  },
-  {
-   "model": "volkswagen-golf-gti-type2-interior-protection-kit-2021-2022",
-   "file": "assets/img/interiors/volkswagen-golf-gti-type2-interior-protection-kit-2021-2022.jpg",
-   "title": "2023 Volkswagen Golf GTI interior.jpg",
-   "artist": "deathpallie325",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:2023_Volkswagen_Golf_GTI_interior.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/2/20/2023_Volkswagen_Golf_GTI_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": [],
-   "shares_cabin_with": [
-    "volkswagen-golf-gti-type1-2021-2022"
-   ],
-   "note": "both rows are the same 2021-2022 Golf GTI cabin; Type 1 and Type 2 are two kit layouts, not two cars"
   },
   {
    "model": "volkswagen-id-4x-interior-protection-kit-2021-2024",
@@ -1086,18 +615,6 @@
    "years_hit": []
   },
   {
-   "model": "volkswagen-teramont-interior-protection-kit-2024-2025",
-   "file": "assets/img/interiors/volkswagen-teramont-interior-protection-kit-2024-2025.jpg",
-   "title": "VOLKSWAGEN TERAMONT PRO INTERIOR.jpg",
-   "artist": "Dinkun Chen",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:VOLKSWAGEN_TERAMONT_PRO_INTERIOR.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/VOLKSWAGEN_TERAMONT_PRO_INTERIOR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": []
-  },
-  {
    "model": "volkswagen-tiguan-2020-2023",
    "file": "assets/img/interiors/volkswagen-tiguan-2020-2023.jpg",
    "title": "2020 Volkswagen Tiguan Life facelift Interior.jpg",
@@ -1120,18 +637,6 @@
    "license_class": "licensed",
    "source_page": "https://commons.wikimedia.org/wiki/File:Volkswagen_TIGUAN_TDI_4MOTION_R-Line_%28LDA-5NDFGF%29_interior.jpg",
    "source_url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Volkswagen_TIGUAN_TDI_4MOTION_R-Line_%28LDA-5NDFGF%29_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": []
-  },
-  {
-   "model": "volkswagen-tiguan-interior-protection-kit-2024-2027",
-   "file": "assets/img/interiors/volkswagen-tiguan-interior-protection-kit-2024-2027.jpg",
-   "title": "Volkswagen TIGUAN eTSI R-Line (3AA-CT15) interior.jpg",
-   "artist": "Tokumeigakarinoaoshima",
-   "license": "CC0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Volkswagen_TIGUAN_eTSI_R-Line_%283AA-CT15%29_interior.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Volkswagen_TIGUAN_eTSI_R-Line_%283AA-CT15%29_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
    "evidence": "commons-category",
    "years_hit": []
   },
@@ -1168,20 +673,6 @@
    "license_class": "licensed",
    "source_page": "https://commons.wikimedia.org/wiki/File:2025_Zeekr_9X_interior.png",
    "source_url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/2025_Zeekr_9X_interior.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": [
-    2025
-   ]
-  },
-  {
-   "model": "zeekr-x-2023-2027",
-   "file": "assets/img/interiors/zeekr-x-2023-2027.jpg",
-   "title": "2025 Zeekr X interior.jpg",
-   "artist": "Ethan Llamas",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:2025_Zeekr_X_interior.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/2/23/2025_Zeekr_X_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
    "evidence": "commons-category",
    "years_hit": [
     2025
