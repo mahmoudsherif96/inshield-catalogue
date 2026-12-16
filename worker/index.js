@@ -11,12 +11,13 @@ import { loginPage, panelPage } from './ui.js';
 
 const COOKIE = 'inshield_admin';
 const SESSION_SECONDS = 30 * 24 * 60 * 60;
-const FAIL_LIMIT = 8;
+const FAIL_LIMIT = 5;
 const FAIL_WINDOW_MS = 15 * 60 * 1000;
 const MAX_UPLOAD = 6 * 1024 * 1024;
 
 const enc = new TextEncoder();
 const fails = new Map();
+let globalFails = { n: 0, at: 0, lockedUntil: 0 };
 
 function jsonResp(obj, status = 200, headers = {}) {
   return new Response(JSON.stringify(obj), {
@@ -141,6 +142,19 @@ function tooManyFails(ip) {
   if (!rec) return false;
   if (now - rec.at > FAIL_WINDOW_MS) { fails.delete(ip); return false; }
   return rec.n >= FAIL_LIMIT;
+}
+function globalLocked() {
+  const now = Date.now();
+  if (globalFails.lockedUntil && now < globalFails.lockedUntil) return true;
+  if (globalFails.lockedUntil && now >= globalFails.lockedUntil) globalFails = { n: 0, at: 0, lockedUntil: 0 };
+  if (globalFails.at && now - globalFails.at > 60 * 60 * 1000) globalFails = { n: 0, at: 0, lockedUntil: 0 };
+  return false;
+}
+function noteGlobalFail() {
+  const now = Date.now();
+  if (!globalFails.at || now - globalFails.at > 60 * 60 * 1000) globalFails = { n: 1, at: now, lockedUntil: 0 };
+  else globalFails.n += 1;
+  if (globalFails.n >= 25) globalFails.lockedUntil = now + 60 * 60 * 1000;
 }
 function noteFail(ip) {
   const now = Date.now();
@@ -336,6 +350,7 @@ async function api(request, env, url) {
 
   if (path === 'login' && method === 'POST') {
     const ip = clientIp(request);
+    if (globalLocked()) return jsonResp({ ok: false, error: 'الدخول مقفول مؤقتاً بعد محاولات كتير. جرّب بعد ساعة.' }, 429);
     if (tooManyFails(ip)) return jsonResp({ ok: false, error: 'محاولات كتير. استنى ربع ساعة.' }, 429);
     let body = {};
     try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات غير مقروءة' }, 400); }
@@ -348,10 +363,12 @@ async function api(request, env, url) {
     const passOk = await verifyPassword(pass, await effectiveHash(env));
     if (!userOk || !passOk) {
       noteFail(ip);
+      noteGlobalFail();
       await new Promise((r) => setTimeout(r, 350));
       return jsonResp({ ok: false, error: 'الاسم أو كلمة المرور غلط' }, 401);
     }
     fails.delete(ip);
+    globalFails = { n: 0, at: 0, lockedUntil: 0 };
     return issueSession(env, { ok: true, user: String(env.ADMIN_USER) });
   }
 
