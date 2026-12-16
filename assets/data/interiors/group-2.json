@@ -1,6 +1,6 @@
 {
  "note": "group-2 interiors: sourced by brand group (Cadillac, Volkswagen, Haval, Changan, Kia, Geely, Land Rover, BAIC, Chevrolet, Porsche, Skoda, Zeekr, Citroen, GAC, Peugeot, Toyota, Bentley, Deepal). One photo may serve several catalogue rows of the same generation; shares_cabin_with records which. Sources are Wikimedia Commons plus, where marked evidence=official-importer, the Egyptian importer gallery; every photo was inspected by eye.",
- "count": 110,
+ "count": 113,
  "entries": [
   {
    "model": "bentley-bentayga-2021-2024",
@@ -1373,6 +1373,47 @@
    "source_page": "https://www.autohome.com.cn/cars/imgs-6227-63715-10-x/0.html",
    "source_url": "https://www.autohome.com.cn/cars/imgs-6227-63715-10-x/0.html",
    "evidence": "autohome gallery, 欧萌达 2023款 1.5T CVT新动版, LHD; CAVEAT: the GT is a trim of the Omoda 5 and shares its cabin, but the frame is a standard Omoda 5 rather than a GT",
+   "years_hit": []
+  },
+  {
+   "model": "opel-insignia-protection-kit-2019-2023",
+   "file": "assets/img/interiors/opel-insignia-protection-kit-2019-2023.jpg",
+   "title": "Opel Insignia B facelift interior, Auto Bild used-car test photograph",
+   "artist": "Auto Bild",
+   "license": "editorial",
+   "license_class": "editorial",
+   "source_page": "https://www.autobild.de/artikel/opel-insignia-b-gebrauchtwagen-test-28527217.html",
+   "source_url": "https://www.autobild.de/artikel/opel-insignia-b-gebrauchtwagen-test-28527217.html",
+   "evidence": "Opel Insignia B as facelifted in 2019, 2022 build, LHD; cabin unchanged for the rest of the row; no printed mats in frame",
+   "years_hit": []
+  },
+  {
+   "model": "seat-ibiza-protection-kit-2020-2024",
+   "file": "assets/img/interiors/seat-ibiza-protection-kit-2020-2024.jpg",
+   "title": "SEAT Ibiza facelifted interior, Auto Bild test photograph",
+   "artist": "Auto Bild",
+   "license": "editorial",
+   "license_class": "editorial",
+   "source_page": "https://www.autobild.de/artikel/seat-ibiza-1.5-tsi-fr-test-28090683.html",
+   "source_url": "https://www.autobild.de/artikel/seat-ibiza-1.5-tsi-fr-test-28090683.html",
+   "evidence": "facelifted cabin with the free-standing screen, LHD; CAVEAT: covers 2021-2024 of the row, 2020 cars had the earlier dash with the screen set into the fascia",
+   "years_hit": [
+    "2021",
+    "2022",
+    "2023",
+    "2024"
+   ]
+  },
+  {
+   "model": "rolls-royce-phantom-2018-2024",
+   "file": "assets/img/interiors/rolls-royce-phantom-2018-2024.jpg",
+   "title": "Rolls-Royce Phantom VIII interior, press image published by MotorTrend",
+   "artist": "Rolls-Royce",
+   "license": "press image, published by MotorTrend",
+   "license_class": "press",
+   "source_page": "https://www.motortrend.com/news/2018-rolls-royce-phantom-first-look-review",
+   "source_url": "https://www.motortrend.com/news/2018-rolls-royce-phantom-first-look-review",
+   "evidence": "Phantom VIII, LHD, covers the whole row; the lit panel across the fascia is the car's own Gallery feature, not an overlay or watermark",
    "years_hit": []
   }
  ]

@@ -109,10 +109,6 @@
       "why": "a person is in the frame"
     },
     {
-      "model": "rolls-royce-phantom-2018-2024",
-      "why": "a person is in the frame"
-    },
-    {
       "model": "lexus-is-2021-2024",
       "why": "a person is in the frame"
     },
@@ -126,10 +122,6 @@
     },
     {
       "model": "mercedes-benz-eqc-class-2020-2024",
-      "why": "a person is in the frame"
-    },
-    {
-      "model": "seat-ibiza-protection-kit-2020-2024",
       "why": "a person is in the frame"
     },
     {
@@ -175,11 +167,7 @@
     {
       "model": "audi-q2-2017-2026",
       "why": "readability: the cabin barely reads or the highlights are clipped, so the page does not show the parts the film covers"
-    },
-    {
-      "model": "opel-insignia-protection-kit-2019-2023",
-      "why": "legible printed material in the frame: printed dealer floor mats reading THANK YOU"
     }
   ],
-  "count": 32
+  "count": 29
 }
