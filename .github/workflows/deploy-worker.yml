@@ -74,6 +74,14 @@ jobs:
           rm -rf dist && mkdir -p dist
           cp -R assets index.html credits.html dist/
           if [ -f .nojekyll ]; then cp .nojekyll dist/; fi
+      # Card derivatives: any cabin photo without a 400px assets/img/interiors/s/NAME.webp
+      # gets one in dist, so wiring a photo never leaves a broken card. Never fails the deploy.
+      - name: Make missing card thumbnails
+        run: |
+          set +e
+          npm i --no-save --no-package-lock sharp >/dev/null 2>&1 || echo "sharp not installed"
+          node tools/make-card-thumbs.mjs dist || echo "card thumbs skipped"
+          exit 0
       - name: Deploy to Cloudflare
         uses: cloudflare/wrangler-action@v3
         with:
