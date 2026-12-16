@@ -3,7 +3,8 @@
  "brands": [
   "chevrolet",
   "land-rover",
-  "lexus"
+  "lexus",
+  "volkswagen"
  ],
  "note": "hard-brand browser lane: Chinese-market rows whose manufacturer sites render by JS; autohome series galleries pulled directly with curl, one frame per row, no shared files",
  "entries": [
@@ -49,6 +50,17 @@
    "license_class": "press",
    "source_page": "https://pressroom.lexus.com/album/2022-lexus-gx/",
    "evidence": "Lexus USA Newsroom album titled 2022 Lexus GX; frame is the GX 460 J150 dashboard with the Lexus badge on the wheel; J150 generation, not the 2024 J250; press photography, no people, no watermark",
+   "years_hit": []
+  },
+  {
+   "model": "volkswagen-golf-gti-type1-2021-2022",
+   "file": "assets/img/interiors/volkswagen-golf-gti-type1-2021-2022.jpg",
+   "title": "2023 Volkswagen Golf GTI interior.jpg",
+   "artist": "Wikimedia Commons user Deathtrip04 (CC BY-SA 4.0)",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:2023_Volkswagen_Golf_GTI_interior.jpg",
+   "evidence": "Commons file described as the dashboard of a 2023 Volkswagen Golf GTI 5-door hatchback, i.e. the Mk8 GTI the 2021-2022 row covers; Mk8 twin-screen dash with the red GTI badge on the wheel rim and the VW roundel on the hub; cropped above the dealer floor mat so no dealer text is in frame; no people, no watermark",
    "years_hit": []
   }
  ]
