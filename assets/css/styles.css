@@ -4303,7 +4303,7 @@ body.has-pagebg { background: transparent; }
 .page-bg picture { position: absolute; inset: 0; display: block; }
 .page-bg-photo {
   position: absolute; inset: 0; width: 100%; height: 100%;
-  object-fit: cover; object-position: 50% 45%; display: block;
-  filter: blur(30px); transform: scale(1.12);
+  object-fit: cover; object-position: 50% 50%; display: block;
 }
-.page-bg::after { content: ""; position: absolute; inset: 0; background: rgba(250,250,248,.82); }
+/* ستارة خفيفة بس: العربية تبان، والكلام الغامق يفضل مقروء */
+.page-bg::after { content: ""; position: absolute; inset: 0; background: rgba(250,250,248,.30); }
