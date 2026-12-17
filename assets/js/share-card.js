@@ -214,9 +214,7 @@
      مش قابل للفوكس)، ولو لأ بيرجع. بيشتغل على أي صفحة فيها الزرار، مش على
      صفحة الموديل بس. */
   function guardTitle(b) {
-    var raf = 0;
     function sync() {
-      raf = 0;
       var t = document.querySelector('.ap-name') || document.querySelector('#view-app h1') ||
               document.querySelector('.page-head h1') || document.querySelector('h1');
       if (!t) return;
@@ -233,7 +231,7 @@
         b.removeAttribute('tabindex');
       }
     }
-    function queue() { if (!raf) raf = requestAnimationFrame(sync); }
+    function queue() { sync(); }   /* مباشر: rAF ممكن يتأجل في تاب مش ظاهر */
     window.addEventListener('scroll', queue, { passive: true });
     window.addEventListener('resize', queue);
     if (window.ResizeObserver) { try { new ResizeObserver(queue).observe(document.body); } catch (e) {} }
