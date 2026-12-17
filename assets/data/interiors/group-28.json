@@ -1,0 +1,203 @@
+{
+ "group": "group-28",
+ "brands": [
+  "Honda",
+  "JAC",
+  "Jeep",
+  "Kia",
+  "Lotus",
+  "MINI"
+ ],
+ "note": "G-N slice: 7 interior photos with full provenance from the drawings/photo lane, wired 2026-12-17. Thumbs are 400px longest edge WebP. Honda Accord and Kia Sportage stay at native size (no upsampling); Lotus Eletre is manufacturer CGI by label.",
+ "entries": [
+  {
+   "model": "jeep-compass-2022-2024",
+   "file": "assets/img/interiors/jeep-compass-2022-2024.jpg",
+   "title": "Jeep Compass",
+   "artist": "Stellantis North America media gallery (the manufacturer's own press image library), image JP022_050CP served at hi-res",
+   "license": "manufacturer-press",
+   "license_class": "manufacturer-press",
+   "source_page": "https://media.stellantisnorthamerica.com/image-gallery.do?imageGalleryId=1268&method=view",
+   "provenance_url": "https://media.stellantisnorthamerica.com/ms-media/dispatch/media?images=57566&size=hi",
+   "evidence": "Manufacturer studio photograph. Jeep wordmark legible on the wheel boss; pedals and driver door switch panel at left of frame (LHD); no mirrored text. Dashboard, centre console, both front seats and driver door card in frame. No watermark or composite.",
+   "covers": "the whole 2022-2024 row (Compass facelift / 2022MY cabin)",
+   "uncovered": "none known",
+   "pixels": [
+    2400,
+    1600
+   ],
+   "native_pixels": [
+    3000,
+    2000
+   ],
+   "thumb_pixels": [
+    400,
+    267
+   ],
+   "thumb_sha256": "327dedfc9c96409b99cc4efa5bf470c0f462841137e5d037741d72983007e9fc",
+   "years_hit": []
+  },
+  {
+   "model": "honda-accord-2019-2022",
+   "file": "assets/img/interiors/honda-accord-2019-2022.jpg",
+   "title": "Honda Accord",
+   "artist": "Honda's own press site (hondanews.com), 2021 Accord press release photo set, image b944473905fa95dca1663eb706450c214bb2341b",
+   "license": "manufacturer-press",
+   "license_class": "manufacturer-press",
+   "source_page": "https://hondanews.com/en-US/releases/release-6863b02537c7e48379ea3d103c0a22e5-2021-honda-accord-gets-refreshed-styling-updated-hybrid-variant-new-sport-special-edition-trim-plus-wireless-apple-carplay-and-android-auto-integration",
+   "provenance_url": "https://hondanews.com/en-US/releases/release-6863b02537c7e48379ea3d103c0a22e5-2021-honda-accord-gets-refreshed-styling-updated-hybrid-variant-new-sport-special-edition-trim-plus-wireless-apple-carplay-and-android-auto-integration?selectedTabId=release-6863b02537c7e48379ea3d103c0a22e5-photos",
+   "evidence": "Manufacturer press photograph, beige leather. Honda H legible on the wheel boss; wheel, pedals and driver door controls at left (LHD); cluster text unmirrored. Delivered at the largest size hondanews.com serves openly (928x696); its 1200x900 download link returns an HTML page, not an image. No watermark or composite.",
+   "covers": "the whole 2019-2022 row (tenth-generation Accord, 2021 facelift cabin)",
+   "uncovered": "none known",
+   "pixels": [
+    928,
+    696
+   ],
+   "native_pixels": [
+    928,
+    696
+   ],
+   "thumb_pixels": [
+    400,
+    300
+   ],
+   "thumb_sha256": "007492f2476d7b01c774012a43e9b73ad7bb3106e9c63394f309f918915212fc",
+   "years_hit": []
+  },
+  {
+   "model": "kia-sportage-2022-2025",
+   "file": "assets/img/interiors/kia-sportage-2022-2025.jpg",
+   "title": "Kia Sportage",
+   "artist": "Kia Egypt official Sportage brochure PDF (authorised importer), page 3, interior photograph embedded at 784x523",
+   "license": "importer-official",
+   "license_class": "importer-official",
+   "source_page": "https://www.kia.com.eg/models/The_Sportage",
+   "provenance_url": "https://kia.com.eg/uploads/models/6902014ecd8991761739086.pdf",
+   "evidence": "Brochure photograph of the NQ5 Sportage cabin, lifted losslessly from the PDF (not a page render). Kia wordmark legible on the wheel; wheel, pedals and driver door switch panel at left (LHD); cluster text unmirrored. Whole dashboard, console and both front seats in frame. Native 784x523 is what the importer ships; no upscaling. The Kia US 2023 brochure carries the same cabin only as a tighter crop (1188x629) that cuts the seats, so the Egyptian full-cabin frame was kept.",
+   "covers": "the whole 2022-2025 row (fifth-generation NQ5 Sportage cabin)",
+   "uncovered": "none known",
+   "pixels": [
+    784,
+    523
+   ],
+   "native_pixels": [
+    784,
+    523
+   ],
+   "thumb_pixels": [
+    400,
+    267
+   ],
+   "thumb_sha256": "e07a941a6defc9106facfd5235951b799b69598c1de8b62e138f6b1a1065e08d",
+   "years_hit": []
+  },
+  {
+   "model": "mini-cooper-hatch-2022-2024",
+   "file": "assets/img/interiors/mini-cooper-hatch-2022-2024.jpg",
+   "title": "MINI Cooper Hatch",
+   "artist": "MINI / BMW Group press image library (press.bmwgroup.com, content.presspage.com), 'The original - new every time: The MINI 3-door, the MINI 5-door, the MINI Convertible', asset P90411768 at 6378x4252",
+   "license": "manufacturer-press",
+   "license_class": "manufacturer-press",
+   "source_page": "https://www.press.bmwgroup.com/global/article/detail/T0324748EN/the-original-%E2%80%93-new-every-time:-the-mini-3-door-the-mini-5-door-the-mini-convertible?language=en",
+   "provenance_url": "https://content.presspage.com/uploads/3228/",
+   "evidence": "Manufacturer studio photograph of the three-door hatch cabin, manual gearbox. MINI wordmark legible on the wheel boss; wheel, pedals and driver door switch panel at left (LHD); cluster and centre-screen text unmirrored. No watermark or composite.",
+   "covers": "the whole 2022-2024 row (F56 three-door hatch, 2021 LCI cabin)",
+   "uncovered": "the five-door body shares this dash but is a different car; this file is the three-door",
+   "pixels": [
+    2400,
+    1600
+   ],
+   "native_pixels": [
+    6378,
+    4252
+   ],
+   "thumb_pixels": [
+    400,
+    267
+   ],
+   "thumb_sha256": "4b2e4f480dfa4e7663343113b1ada6fe253ef62af0427aa96312cfb3c846571d",
+   "years_hit": []
+  },
+  {
+   "model": "mini-cooper-countryman-2021-2024",
+   "file": "assets/img/interiors/mini-cooper-countryman-2021-2024.jpg",
+   "title": "MINI Cooper Countryman",
+   "artist": "MINI / BMW Group press image library, 'The new MINI Countryman' (2021 model year), asset P90389444 at 7952x5304",
+   "license": "manufacturer-press",
+   "license_class": "manufacturer-press",
+   "source_page": "https://www.press.bmwgroup.com/global/article/detail/T0308578EN/the-new-mini-countryman?language=en",
+   "provenance_url": "https://content.presspage.com/uploads/3228/",
+   "evidence": "Manufacturer press photograph of the Countryman cabin; a different car from the hatch and the Works, so this cabin is not reused for either. MINI wordmark legible on the wheel boss; wheel, pedals and driver door at left (LHD); no mirrored text. No watermark or composite.",
+   "covers": "the whole 2021-2024 row (F60 Countryman facelift cabin)",
+   "uncovered": "none known",
+   "pixels": [
+    2400,
+    1601
+   ],
+   "native_pixels": [
+    7952,
+    5304
+   ],
+   "thumb_pixels": [
+    400,
+    267
+   ],
+   "thumb_sha256": "a678dbe41f5fee16104f606669de5d357e6a229a952d24d908c8d0b77b165182",
+   "years_hit": []
+  },
+  {
+   "model": "lotus-eletre-2023-2027",
+   "file": "assets/img/interiors/lotus-eletre-2023-2027.jpg",
+   "title": "Lotus Eletre",
+   "artist": "Lotus Cars official Eletre interior page (lotuscars.com/en/eletre/interior), manufacturer imagery",
+   "license": "manufacturer-imagery-cgi",
+   "license_class": "manufacturer-imagery-cgi",
+   "source_page": "https://www.lotuscars.com/en/eletre/interior",
+   "provenance_url": "https://www.lotuscars.com/en/eletre/interior",
+   "evidence": "MANUFACTURER CGI, not a photograph: Lotus’s own interior visualisation for the Eletre, recorded as manufacturer imagery under the revised bar. Wheel, pedals and driver door at left (LHD). Whole dash, centre screen and console in frame. No watermark or composite.",
+   "covers": "the whole 2023-2027 row (Eletre cabin)",
+   "uncovered": "none known",
+   "pixels": [
+    2000,
+    1092
+   ],
+   "native_pixels": [
+    2000,
+    1092
+   ],
+   "thumb_pixels": [
+    400,
+    218
+   ],
+   "thumb_sha256": "252ab814a7d79bd1e491f40c61db65dd8f612960e43aec7e279b7c7918e2d5a0",
+   "years_hit": []
+  },
+  {
+   "model": "jac-js4-2020-2025",
+   "file": "assets/img/interiors/jac-js4-2020-2025.jpg",
+   "title": "JAC JS4",
+   "artist": "JAC Motors global official site (jacen.jac.com.cn), JS4 model page, interior image at 3382x2040",
+   "license": "manufacturer-imagery",
+   "license_class": "manufacturer-imagery",
+   "source_page": "https://jacen.jac.com.cn/models/js4/",
+   "provenance_url": "https://jacen.jac.com.cn/_nuxt/img/4@2x.d3b6e5f.jpg",
+   "evidence": "Manufacturer image of the JS4 cabin. JAC badge legible on the wheel boss; wheel, pedals and driver door switch panel at left (LHD); screen text unmirrored. Whole dash, console, both front seats and both door cards in frame. No watermark or composite.",
+   "covers": "the whole 2020-2025 row (JS4 cabin)",
+   "uncovered": "none known",
+   "pixels": [
+    2400,
+    1448
+   ],
+   "native_pixels": [
+    3382,
+    2040
+   ],
+   "thumb_pixels": [
+    400,
+    241
+   ],
+   "thumb_sha256": "9fc056f069be611124463b018260fcfe193d4fd2905ed9de3b61dcb8869eef16",
+   "years_hit": []
+  }
+ ]
+}
