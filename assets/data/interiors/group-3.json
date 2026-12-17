@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 200,
+ "count": 201,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -2499,6 +2499,21 @@
    "bytes": 162305,
    "date": "2026-12-17",
    "serve_as": "assets/img/interiors/cadillac-xt4-2019-2023.jpg?v=2"
+  },
+  {
+   "model": "toyota-land-cruiser-prado-2021-2023",
+   "file": "assets/img/interiors/toyota-land-cruiser-prado-2021-2023.jpg",
+   "md5": "f7ebce038213e935cdd1a35f04d5126a",
+   "title": "Refreshed Land Cruiser Prado - interior (press set, 31 Aug 2020)",
+   "artist": "Toyota Motor Europe",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://newsroom.toyota.eu/refreshed-land-cruiser-prado-comes-with-more-performance-and-unique-black-pack/",
+   "years_hit": [],
+   "evidence": "manufacturer-press-gallery",
+   "note": "European car (2.8 diesel). Egypt's Prado is the petrol 2.7 or 4.0; the J150 dash reads as the same panel across those engines. If anything downstream shows a petrol trim with a different centre stack, this frame comes off and becomes a named absence rather than staying up as nearly right.",
+   "placed_at": "2026-12-17",
+   "crop": "5000x4140 original, 3:2 at y403, served 1200x800"
   }
  ],
  "pulled": [
@@ -2561,7 +2576,9 @@
    "license_class": "commons",
    "source_page": "https://commons.wikimedia.org/wiki/File:2007_Toyota_Land_Cruiser_Prado_(GRJ120R)_GXL_wagon_(2011-04-22).jpg",
    "years_hit": [],
-   "evidence": "commons-file"
+   "evidence": "commons-file",
+   "superseded_by": "assets/img/interiors/toyota-land-cruiser-prado-2021-2023.jpg?v=2",
+   "superseded_note": "a 150-series facelift cabin was placed on 17 Dec from the Toyota Europe newsroom press set, so this record no longer forbids a photo on the row"
   },
   {
    "model": "kia-sorento-prime-2018-2021",
