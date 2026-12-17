@@ -14,6 +14,9 @@
 
   var CFG = window.INSHIELD_CONFIG || {};
   var CAT = { brands: [], groups: [], material: [], yearWindow: [2020, 2027] };
+  /* علامات الماركات: ملف واحد جانبه مصدر كل علامة. الماركة اللي ملهاش
+     علامة متأكد منها بتفضل من غيرها، ما بنحطش علامة قريبة الشبه. */
+  var BRAND_LOGOS = {};
   var CONTACT = CFG.contact || {};
 
   /* ---------------- i18n ---------------- */
@@ -1762,6 +1765,7 @@
       });
       grid.innerHTML = brandOrder.map(function (b) {
         return '<a class="brand-card" href="#/brand/' + b.id + '">' +
+          brandMark(b.id) +
           '<span class="ar">' + esc(b.ar) + '</span>' +
           '<span class="en">' + esc(b.name) + '</span>' +
           '<span class="cnt">' + b.models.length + ' ' + t('count.models') + '</span>' +
@@ -2017,6 +2021,18 @@
       '</div>';
   }
 
+  /* علامة الماركة: صورة واحدة بمقاس واحد لكل الماركات، والبلاطة اللي وراها
+     هي اللي بتتغيّر - غامقة للعلامات الفاتحة زي Alpine، وبيضا لغيرها.
+     الماركة اللي ملهاش علامة مسجّلة بتاخد مكان فاضي بنفس المقاس عشان
+     السطور تفضل مستوية. */
+  function brandMark(id) {
+    var L = BRAND_LOGOS[id];
+    if (!L || !L.file) return '<span class="bl is-empty" aria-hidden="true"></span>';
+    return '<span class="bl' + (L.plate === 'dark' ? ' is-dark' : '') + '">' +
+      '<img src="' + esc(L.file) + '" alt="" width="192" height="192" loading="lazy" decoding="async">' +
+      '</span>';
+  }
+
   function chooserHits(st) {
     return modelsFlat.filter(function (r) {
       return (!st.m || r.m.id === st.m) && (!st.b || r.b.id === st.b) &&
@@ -2206,7 +2222,38 @@
       pop.style.maxHeight = 'none';
       if (up) { pop.style.top = 'auto'; pop.style.bottom = 'calc(100% - 2px)'; }
       else { pop.style.top = ''; pop.style.bottom = 'auto'; }
+
+      /* تصحيح أخير بالمقاس الحقيقي. الحساب فوق بيفترض إن الصندوق بيتقاس من
+         الخانة نفسها، وده مش مضمون لو الخانة جوه حاوية متحركة أو ليها إزاحة:
+         الصندوق بيخرج من الشاشة من ناحية الشمال وتتقص منه الكروت وأرقام
+         الموديلات. فبنقيس الصندوق بعد ما اتحط، وبنزحزحه لحد ما يبقى جوه
+         الشاشة بهامش M من الناحيتين. */
+      var pr = pop.getBoundingClientRect();
+      var dx = 0;
+      if (pr.left < M) dx = M - pr.left;
+      else if (pr.right > vw - M) dx = (vw - M) - pr.right;
+      if (dx) {
+        var cur = parseFloat(rtl ? pop.style.right : pop.style.left) || 0;
+        var next = rtl ? cur - dx : cur + dx;
+        if (rtl) pop.style.right = Math.round(next) + 'px';
+        else pop.style.left = Math.round(next) + 'px';
+      }
+      /* وعموديًا: لو لسه بيخرج من تحت، نقصّ الطول بدل ما نطلعه فوق الخانة. */
+      pr = pop.getBoundingClientRect();
+      if (pr.bottom > vh - M && pr.top > M) {
+        pop.style.height = Math.round(Math.max(220, vh - M - pr.top)) + 'px';
+      }
     }
+
+    /* الصندوق مثبّت على الخانة، فلازم يتعاد حسابه مع السكرول والريزن،
+       وإلا بيفضل في مكانه القديم بعد ما الصفحة تتحرك. */
+    function replaceOpenPops() {
+      combos.forEach(function (c) {
+        if (c.pop && c.pop !== c.list && !c.pop.hidden) placePop(c, c.list.scrollHeight + 14);
+      });
+    }
+    window.addEventListener('scroll', replaceOpenPops, { passive: true });
+    window.addEventListener('resize', replaceOpenPops);
 
     function openBrand(c, filter) {
       var nq = norm(filter || '');
@@ -2221,10 +2268,12 @@
           var n = (b.models || []).length;
           return '<li role="option" id="' + c.sel.id + 'Opt' + i + '" data-v="' + esc(b.id) + '"' +
             (b.id === c.sel.value ? ' aria-selected="true" class="is-on"' : '') + '>' +
+            brandMark(b.id) +
+            '<span class="t-txt">' +
             '<span class="t-en" dir="ltr">' + esc(b.name) + '</span>' +
             '<span class="t-ar">' + esc(b.ar || '') + '</span>' +
             (n ? '<span class="t-n">' + n + ' ' + t('count.models') + '</span>' : '') +
-            '</li>';
+            '</span></li>';
         }).join('');
       }
       paintRail(c, typed);
@@ -2851,7 +2900,7 @@
       '<nav class="crumb"><a href="#/">' + t('crumb.home') + '</a><span>›</span>' +
       (t('crumb.brands') ? '<a href="#brands">' + t('crumb.brands') + '</a><span>›</span>' : '') + '<span>' + esc(brandName(b)) + '</span></nav>' +
       /* 53 ماركة في التصدير اسمها العربي هو نفسه اللاتيني. لما يكونوا نفس الحاجة بنكتبه مرة واحدة. */
-      '<header class="page-head"><h1>' + esc(b.ar) + (b.ar === b.name ? ''
+      '<header class="page-head is-brand-page"><div class="page-mark">' + brandMark(b.id) + '</div><h1>' + esc(b.ar) + (b.ar === b.name ? ''
         : ' <span style="color:#8ea79a;font-weight:700;font-size:.6em">' + esc(b.name) + '</span>') + '</h1>' +
       '<p class="sub">' + esc(sub) + '</p></header>' +
       '<div class="search-wrap"><svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12Zm0-2a8 8 0 1 0 4.9 14.3l4.4 4.4 1.4-1.4-4.4-4.4A8 8 0 0 0 10 2Z"/></svg>' +
@@ -4609,7 +4658,11 @@
       .then(function (r) { return r.ok ? r.json() : {}; })
       .then(function (rv) { renderReviews(rv); })
       .catch(function () { renderReviews({}); });
-    fetch('assets/data/catalogue.json', { cache: 'no-cache' })
+    var logosReady = fetch('assets/data/brand-logos.json', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : {}; })
+      .then(function (j) { BRAND_LOGOS = (j && j.brands) || {}; })
+      .catch(function () { BRAND_LOGOS = {}; });
+    logosReady.then(function () { return fetch('assets/data/catalogue.json', { cache: 'no-cache' }); })
       .then(function (r) { if (!r.ok) throw new Error('catalogue ' + r.status); return r.json(); })
       .then(function (data) { CAT = foldDeep(data);
         if (CAT.yearWindow && CAT.yearWindow.length === 2) WINDOW = CAT.yearWindow;

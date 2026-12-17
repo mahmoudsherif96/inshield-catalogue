@@ -4433,3 +4433,33 @@ body.has-pagebg { background: transparent; }
 @media (max-width: 759px) {
   .kit-figure { padding-bottom: 81px; }
 }
+
+/* ============================================================
+   علامات الماركات في خانة الماركة وصفحة الماركة.
+   مقاس واحد لكل العلامات: ٢٦ بكسل في القايمة و٤٤ في رأس الصفحة،
+   والبلاطة ورا العلامة هي اللي بتتغيّر حسب لون العلامة نفسها.
+   ============================================================ */
+.bl {
+  flex: 0 0 auto; display: grid; place-items: center;
+  width: 26px; height: 26px; border-radius: 6px;
+  background: #fff; box-shadow: inset 0 0 0 1px rgba(13, 21, 18, .10);
+  overflow: hidden;
+}
+.bl img { width: 22px; height: 22px; object-fit: contain; display: block; }
+.bl.is-dark { background: #1b2320; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .10); }
+.bl.is-empty { background: rgba(13, 21, 18, .04); box-shadow: inset 0 0 0 1px rgba(13, 21, 18, .06); }
+.sel-pop.is-brand .sel-list li[role="option"] {
+  display: grid; grid-template-columns: 26px minmax(0, 1fr);
+  align-items: center; gap: 7px;
+}
+.sel-pop.is-brand .sel-list li[role="option"] .t-txt { min-width: 0; display: block; }
+.page-head.is-brand-page { display: flex; align-items: center; gap: 12px; }
+.page-mark .bl { width: 44px; height: 44px; border-radius: 10px; }
+.page-mark .bl img { width: 36px; height: 36px; }
+.page-head.is-brand-page h1 { margin: 0; }
+.brand-card .bl { margin: 0 auto 4px; width: 30px; height: 30px; }
+.brand-card .bl img { width: 25px; height: 25px; }
+@media (max-width: 480px) {
+  .page-mark .bl { width: 38px; height: 38px; }
+  .page-mark .bl img { width: 31px; height: 31px; }
+}
