@@ -14077,7 +14077,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/interiors/mercedes-benz-eqc-class-2020-2024.jpg"
+     "interior": "assets/img/interiors/mercedes-benz-eqc-class-2020-2024.jpg?v=2"
     },
     {
      "id": "mercedes-benz-e-class-w213-2020-2023",
@@ -23411,7 +23411,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/haval-h5-interior-protection-kit-2020.jpg"
+     "interior": "assets/img/interiors/haval-h5-interior-protection-kit-2020.jpg?v=2"
     },
     {
      "id": "haval-h6-interior-protection-kit-2021",
@@ -46141,7 +46141,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/xpeng-p7-2024-2027.jpg"
+     "interior": "assets/img/interiors/xpeng-p7-2024-2027.jpg?v=2"
     },
     {
      "id": "xpeng-mona-mo3-2024-2027",
@@ -52249,7 +52249,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/lexus-is-2021-2024.jpg"
+     "interior": "assets/img/interiors/lexus-is-2021-2024.jpg?v=2"
     },
     {
      "id": "lexus-lc-2024",

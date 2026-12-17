@@ -1697,7 +1697,8 @@
    "source_page": "https://www.autohome.com.cn/spec/57319/",
    "source_url": "https://car2.autoimg.cn/cardfs/product/g25/M07/F6/BB/1024x0_1_q95_autohomecar__ChtliGLI-BWAVdbIAC4ZEeaA7ZQ200.jpg",
    "evidence": "autohome 实拍 (real photo) of 2022款 改款 EQC 400 4MATIC, read by eye at full size 02:19: no watermark, no third-party name or logo in frame, no person, left-hand drive",
-   "years_hit": []
+   "years_hit": [],
+   "serve_as": "assets/img/interiors/mercedes-benz-eqc-class-2020-2024.jpg?v=2"
   },
   {
    "model": "xpeng-p7-2024-2027",
@@ -1709,7 +1710,8 @@
    "source_page": "https://www.autohome.com.cn/spec/75159/",
    "source_url": "https://car2.autoimg.cn/cardfs/product/g33/M05/01/69/1024x0_1_q95_autohomecar__ChxpVmq8fBKAMXNBAEIA_GNyNik422.jpg",
    "evidence": "autohome 实拍 (real photo) of 2026款 增程 1550 Max 旗舰版, read by eye at full size 02:19: no watermark, no third-party name or logo in frame, no person, left-hand drive",
-   "years_hit": []
+   "years_hit": [],
+   "serve_as": "assets/img/interiors/xpeng-p7-2024-2027.jpg?v=2"
   },
   {
    "model": "haval-h5-interior-protection-kit-2020",
@@ -1724,7 +1726,8 @@
    "years_hit": [
     2018,
     2020
-   ]
+   ],
+   "serve_as": "assets/img/interiors/haval-h5-interior-protection-kit-2020.jpg?v=2"
   },
   {
    "model": "zeekr-001-fr-2024",
@@ -1753,7 +1756,8 @@
    "evidence": "manufacturer press photo from the 2021 IS vehicle page, read by eye at full size 02:19: 3/4 driver-side cabin frame, wheel to the left, full dash and console visible, no watermark, no third-party branding, no person",
    "years_hit": [
     2021
-   ]
+   ],
+   "serve_as": "assets/img/interiors/lexus-is-2021-2024.jpg?v=2"
   }
  ]
 }
