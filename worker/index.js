@@ -865,6 +865,13 @@ function stripSupplier(cat) {
     if ('sheet' in m) delete m.sheet;
     for (const r of m.kitRows || []) if ('sheet' in r) delete r.sheet;
   }
+  /* The retired rows keep their whole record so the redirect has something to
+     read, and that record carries the supplier's sheet URL. They are served in
+     the same JSON, so they have to be stripped with the rest. */
+  for (const u of cat.unpublished || []) {
+    if ('sheet' in u) delete u.sheet;
+    for (const r of u.kitRows || []) if ('sheet' in r) delete r.sheet;
+  }
   return cat;
 }
 
