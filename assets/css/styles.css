@@ -1285,10 +1285,10 @@ section:not(.hero)::before { content: none; }
 .head-search { position: relative; display: none; flex: 1 1 240px; max-width: 360px; }
 .head-search input {
   width: 100%; border: 1px solid var(--line-2); background: var(--panel, #fff); border-radius: 12px;
-  /* الأيقونة متثبتة بـinset-inline-start، فالفراغ لازم يكون منطقي كمان. كان
-     padding-left ثابت، ففي العربي الأيقونة على اليمين والفراغ على الشمال،
-     فكانت بتركب على أول كلمة في الـplaceholder. */
-  padding-block: 9px; padding-inline: 34px 12px; font: inherit; font-size: var(--t3); color: var(--text);
+  /* الأيقونة بتتحط بـinset-inline-start، والـplaceholder ممكن يتقلب مع اتجاه
+     النص، فالمساحة لازم تبقى متساوية على الناحيتين: النص عمره ما يعدي تحت
+     الأيقونة مهما كان الاتجاه أو العرض. */
+  padding-block: 9px; padding-inline: 34px; font: inherit; font-size: var(--t3); color: var(--text);
 }
 .head-search input:focus { outline: 2px solid rgba(49, 212, 101, 0.45); outline-offset: 1px; }
 .hs-ico { position: absolute; inset-inline-start: 11px; top: 50%; transform: translateY(-50%); width: 17px; height: 17px; fill: #7b8b83; pointer-events: none; }
@@ -1314,7 +1314,7 @@ body.is-home .hs-btn { display: inline-flex; }
 .ss-bar { display: flex; align-items: center; gap: 8px; position: relative; }
 .ss-bar input {
   flex: 1 1 auto; min-width: 0; border: 1px solid var(--line-2); border-radius: 12px;
-  padding: 11px 14px; padding-inline-start: 40px; font: inherit; font-size: var(--t3); color: var(--text);
+  padding-block: 11px; padding-inline: 40px; font: inherit; font-size: var(--t3); color: var(--text);
   background: var(--panel, #fff);
 }
 .ss-bar input:focus { outline: none; border-color: rgba(var(--sf-rgb-green-01, 49, 212, 101), .55); box-shadow: 0 0 0 3px rgba(var(--sf-rgb-green-01, 49, 212, 101), .12); }
@@ -2792,7 +2792,7 @@ html[dir="rtl"] .cc-value { text-align: right; }
 .hero-search { display: flex; align-items: center; gap: 10px; position: relative;
   max-width: 720px; margin: 0 auto clamp(20px, 3vw, 34px); }
 .hero-search input { flex: 1 1 auto; min-width: 0; font: inherit; font-size: var(--t3); color: var(--text);
-  background: var(--panel, #fff); border: 1px solid var(--line-2); border-radius: 14px; padding: 14px 18px; padding-inline-end: 52px; }
+  background: var(--panel, #fff); border: 1px solid var(--line-2); border-radius: 14px; padding-block: 14px; padding-inline: 52px; }
 .hero-search input:focus { outline: none; border-color: rgba(var(--sf-rgb-green-01, 49, 212, 101), .55); box-shadow: 0 0 0 4px rgba(var(--sf-rgb-green-01, 49, 212, 101), .12); }
 .hero-search input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; display: none; }
 .hero-search .hs-go { position: absolute; inset-inline-end: 8px; width: 38px; height: 38px; border: 0; border-radius: 10px;
