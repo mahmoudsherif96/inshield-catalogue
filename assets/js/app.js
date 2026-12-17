@@ -2959,7 +2959,13 @@
        الكارت بيقول حالته بدل ما يعرض رسم عام مش بتاعه. */
     var own = hasOwnDrawing(r.m);
     var art = cardSrc
-      ? '<img width="558" height="370" ' + (eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"') + ' decoding="async" src="' + esc(cardSrc) + '" data-full="' + esc(src) + '" onerror="if(this.dataset.full&amp;&amp;this.src.indexOf(\'/interiors/s/\')&gt;-1){this.src=this.dataset.full;}else{this.style.visibility=\'hidden\';var c=this.closest(\'.model-card\');if(c&amp;&amp;!c.querySelector(\'.mc-draw\'))c.classList.add(\'is-nocard\');}" alt="' + esc(r.b.ar + ' ' + r.m.name) + '">' +
+      ? '<img width="558" height="370" ' + (eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"') + ' decoding="async" src="' + esc(cardSrc) + '" data-full="' + esc(src) + '" onerror="' +
+        /* المصغّرة الأول: لو فشلت بنعيدها مرة واحدة بكويري جديد قبل ما نرجع
+           للـ JPEG الكامل (حوالي 20 ضعف البايتات). الرجوع للكامل بعد المحاولتين بس. */
+        "if(this.dataset.retried){if(this.dataset.full){this.src=this.dataset.full;}else{this.style.visibility=\'hidden\';var c=this.closest(\'.model-card\');if(c&amp;&amp;!c.querySelector(\'.mc-draw\'))c.classList.add(\'is-nocard\');}}" +
+        "else if(this.dataset.full&amp;&amp;this.src.indexOf(\'/interiors/s/\')&gt;-1){this.dataset.retried=\'1\';this.src=this.src+((this.src.indexOf(\'?\')&gt;-1)?\'&amp;\':\'?\')+\'r=\'+Date.now();}" +
+        "else{this.style.visibility=\'hidden\';var c=this.closest(\'.model-card\');if(c&amp;&amp;!c.querySelector(\'.mc-draw\'))c.classList.add(\'is-nocard\');}" +
+        '" alt="' + esc(r.b.ar + ' ' + r.m.name) + '">' +
         (own ? '<span class="mc-draw" aria-hidden="true">' + kitTileArt(r.m) + '</span>' : '') +
         '<span class="ph-mark" aria-hidden="true"><img src="' + MARK_SRC + '" alt=""></span>'
       : (noBrand || !own ? '' : kitTileArt(r.m));
