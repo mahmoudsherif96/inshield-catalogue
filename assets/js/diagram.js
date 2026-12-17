@@ -500,7 +500,7 @@
     if (markBg) {
       /* العلامة كبيرة وورا الرسم: بتتحط قبل كل حاجة عشان تبقى تحته */
       /* بعد <svg> و<defs> بالظبط، وقبل أي قطعة: كده بتبقى تحتها كلها */
-      parts.splice(2, 0, '<image class="dg-mark-bg" href="assets/img/mark-192.png" x="' + markBg.x + '" y="' + markBg.y +
+      parts.splice(2, 0, '<image class="dg-mark-bg" href="/assets/img/mark-192.png" x="' + markBg.x + '" y="' + markBg.y +
         '" width="' + markBg.w + '" height="' + markBg.h + '" opacity="0.08"/>');
     }
     parts.push('</svg>');

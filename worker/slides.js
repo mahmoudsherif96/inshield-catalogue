@@ -93,12 +93,12 @@ function slideHtml(s, i, total) {
     '          </div>\n';
   let media;
   if (s.kind === 'plain') {
-    media = '          <div class="hs-fill" aria-hidden="true" style="background-image:url(\'' + esc(s.img) + '\')"></div>\n' +
-      '          <img class="hs-img" src="' + esc(s.img) + '" alt="' + esc(s.alt) + '" width="' + s.w + '" height="' + s.h + '"' + load + '>\n';
+    media = '          <div class="hs-fill" aria-hidden="true" style="background-image:url(\'' + esc(rootPath(s.img)) + '\')"></div>\n' +
+      '          <img class="hs-img" src="' + esc(rootPath(s.img)) + '" alt="' + esc(s.alt) + '" width="' + s.w + '" height="' + s.h + '"' + load + '>\n';
   } else {
     media = '          <picture class="hs-photo">\n' +
-      '            <source media="(min-width:760px)" srcset="' + esc(s.imgD) + '">\n' +
-      '            <img class="hs-img" src="' + esc(s.img) + '" alt="' + esc(s.alt) + '" width="' + s.w + '" height="' + s.h + '"' + load + '>\n' +
+      '            <source media="(min-width:760px)" srcset="' + esc(rootPath(s.imgD)) + '">\n' +
+      '            <img class="hs-img" src="' + esc(rootPath(s.img)) + '" alt="' + esc(s.alt) + '" width="' + s.w + '" height="' + s.h + '"' + load + '>\n' +
       '          </picture>\n';
   }
   return '        <article class="' + cls.join(' ') + '"' + aria + '>\n' + media + body + '        </article>\n';
