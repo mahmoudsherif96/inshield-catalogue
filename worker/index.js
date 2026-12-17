@@ -1344,21 +1344,29 @@ async function api(request, env, url) {
     const inRepo = (repoDoc.models || []).some((r) => r.handle === handle);
     const live = await readLive(env);
     const inPending = live.models.some((r) => r.handle === handle);
-    if (!inRepo && !inPending) return jsonResp({ ok: false, error: 'الموديل مش من اللوحة' }, 404);
-    let commit = null;
+    const pub = await readPublished(env);
+    const inPub = (pub.models || []).some((r) => r.handle === handle);
+    if (!inRepo && !inPending && !inPub) return jsonResp({ ok: false, error: 'الموديل مش من اللوحة' }, 404);
+    let commit = null, commitError = null;
     if (inRepo) {
       const gone = repoDoc.models.find((r) => r.handle === handle);
       const kept = repoDoc.models.filter((r) => r.handle !== handle);
       const files = [{ path: 'assets/data/admin-models.json', content: JSON.stringify({ version: 1, updated: new Date().toISOString(), models: kept }, null, 2) + '\n' }];
       if (gone && gone.file && !kept.some((r) => r.file === gone.file)) files.push({ path: 'assets/img/pages/' + gone.file, content: null });
-      commit = await commitFiles(env, 'InShield admin: remove ' + (gone && gone.name ? gone.name : handle) + ' from the catalogue', files);
+      try { commit = await commitFiles(env, 'InShield admin: remove ' + (gone && gone.name ? gone.name : handle) + ' from the catalogue', files); }
+      catch (e) { commitError = String((e && e.message) || e); }
     }
     if (inPending) {
       live.models = live.models.filter((r) => r.handle !== handle);
       live.publishedAt = new Date().toISOString();
       await env.CATALOGUE_KV.put('live:v1', JSON.stringify(live));
     }
-    return jsonResp({ ok: true, handle, commit });
+    /* الصفوف المنشورة في التخزين لازم تتشال كمان، وإلا عربية اتشالت تفضل على
+       الموقع للأبد: الكوميت مرآة، ومحدش بيقرا منه وقت الطلب. */
+    if (inPub) {
+      await writePublished(env, { models: (pub.models || []).filter((r) => r.handle !== handle) });
+    }
+    return jsonResp({ ok: true, handle, commit, commitError, removedFromPublished: inPub });
   }
 
   if (path === 'publish' && method === 'POST') {
