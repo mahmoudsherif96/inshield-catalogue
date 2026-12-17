@@ -286,6 +286,11 @@
     'rv.h': ['', ''],
     'wa.kits': ['', ''],
     'wa.year': ['سنة', 'Year'],
+    'close.line': ['خلي عربيتك بشكلها الجديد مع حماية الشاشات والعدادات والبيانو بلاك', 'Keep your car looking new, with protection for the screens, the instrument cluster and the piano black.'],
+    'isr.h': ['تقييمات العملاء', 'Customer reviews'],
+    'isr.sub': ['تقييمات <span class="isr-listing">Inshield protection</span> على خرائط Google.', 'Reviews of <span class="isr-listing">Inshield protection</span> on Google Maps.'],
+    'isr.cta': ['شوف كل التقييمات على جوجل', 'See all reviews on Google'],
+    'isr.count': ['تقييم على جوجل', 'reviews on Google'],
 
     'rows.screen.h': ['الشاشة', 'The screen'],
     'rows.screen.p': ['مع إن شيلد يمكنك الحفاظ على شاشات اللمس والأسطح الداخلية لتبدو وكأنها جديدة وخالية من الخدوش ولا عيوب', 'With InShield you can keep the touch screens and the interior surfaces looking new, with no scratches and no defects.'],
