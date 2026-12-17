@@ -2060,7 +2060,9 @@ small, .copy, .foot-credits p { font-size: var(--t12); }
 @media (min-width: 760px) {
   .work-grid.is-two { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; gap: 20px; }
 }
-.work-tile { position: relative; display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; padding: 0; align-self: start; border: 1px solid var(--hair);
+/* margin:0 مقصود: الـ figure الافتراضي في المتصفح بياخد margin 1em 40px، وده كان
+   بيزق كروت الفيديو جوه الشبكة والشريط بره أعمدة الـ grid (كارت x=-20 عند 390). */
+.work-tile { position: relative; display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; padding: 0; margin: 0; align-self: start; border: 1px solid var(--hair);
   border-radius: var(--r-card); overflow: hidden; background: var(--sf-dark-20, #0B0F0C); cursor: pointer; }
 .work-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
 /* صورة مش بنسبة الكارت (الشعار مثلًا) بتتعرض كاملة على أسود بدل ما تتقص */
