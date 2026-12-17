@@ -56,7 +56,10 @@ for (const p of ['assets', 'index.html', 'credits.html']) {
   fs.cpSync(path.join(ROOT, p), path.join(DIST, p), { recursive: true });
 }
 
-/* 4. the gates, in the order that catches the most common break first */
+/* 4. the gates, in the order that catches the most common break first.
+   check-files comes first: a catalogue pointing at a file nobody shipped is the
+   quietest failure of the lot, because every other gate still passes. */
+run('every catalogue path resolves', 'node', ['tools/check-files.mjs', DIST]);
 run('slider matches its data', 'node', ['tools/check-slides.mjs']);
 run('gallery matches its data', 'node', ['tools/check-gallery.mjs']);
 run('every plate present', 'node', ['tools/check-plates.mjs', DIST]);
