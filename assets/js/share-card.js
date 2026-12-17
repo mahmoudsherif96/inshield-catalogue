@@ -241,6 +241,14 @@
         var tr = t.getBoundingClientRect();
         hit = !(tr.right <= br.left || tr.left >= br.right || tr.bottom <= br.top || tr.top >= br.bottom);
       }
+      /* الفوتر: الزرار ما يفضلش عايم فوقه خالص، لأن روابطه لازم تتلمس */
+      if (!hit) {
+        var foot = document.querySelector('footer.site-foot, footer, .site-foot');
+        if (foot) {
+          var fr = foot.getBoundingClientRect();
+          if (fr.height && !(fr.right <= br.left || fr.left >= br.right || fr.bottom <= br.top || fr.top >= br.bottom)) hit = true;
+        }
+      }
       if (!hit && document.elementsFromPoint) {
         b.style.visibility = 'hidden';
         var pts = [[br.left + 6, br.top + br.height / 2], [br.left + br.width / 2, br.top + br.height / 2], [br.right - 6, br.top + br.height / 2]];
