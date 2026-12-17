@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 203,
+ "count": 197,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -1518,13 +1518,6 @@
    "source": "web image search, VS30 dash, Mercedes star verified"
   },
   {
-   "model": "mercedes-benz-vito-2024-2025",
-   "name": "Mercedes-Benz Vito (W447 facelift)",
-   "years": "2024-2025",
-   "file": "assets/img/interiors/mercedes-benz-vito-2024-2025.jpg",
-   "source": "Parkers gallery, W447 facelift dash, Mercedes star verified"
-  },
-  {
    "model": "mercedes-benz-x-2018",
    "name": "Mercedes-Benz X-Class (W470)",
    "years": "2018",
@@ -1648,6 +1641,15 @@
    "evidence": "official-press",
    "years_hit": [],
    "note": "2025 Escalade cockpit press frame; ESV row keeps its own file so the two rows never share an image"
+  }
+ ],
+ "pulled": [
+  {
+   "model": "mercedes-benz-vito-2024-2025",
+   "file": "assets/img/interiors/mercedes-benz-vito-2024-2025.jpg",
+   "md5": "24da275bc17b336a75fab8d8f7648e0b",
+   "date": "2026-12-17",
+   "why": "photo is the pre-facelift W447 Vito: pre-2020 three-spoke wheel with the old button clusters, older instrument cluster and centre stack. The 2024 Vito facelift has a 10.25-inch MBUX screen, a 5.5-inch colour cluster and a new wheel (Parkers 2024 Vito; carsales/paultan 2024 Vito-V-Class launch)."
   }
  ]
 }

@@ -3,6 +3,7 @@
 // ledgers and the catalogue, and fails when a pulled row still has an interior.
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 
 const arg = process.argv[2] || 'live';
 const LIVE = 'https://inshield-catalogue.inshield-eg.workers.dev/assets/data/catalogue.json';
@@ -14,10 +15,20 @@ const cat = arg === 'live'
   : JSON.parse(fs.readFileSync(path.join(dist, 'assets/data/catalogue.json'), 'utf8'));
 const dir = path.join(process.cwd(), 'assets/data/interiors');
 const pulled = new Map();
+const md5 = (rel) => {
+  const abs = path.join(process.cwd(), rel.split('?')[0]);
+  return fs.existsSync(abs) ? crypto.createHash('md5').update(fs.readFileSync(abs)).digest('hex') : null;
+};
 for (const f of fs.readdirSync(dir)) {
   if (!/^group-.*\.json$/.test(f)) continue;
   const d = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
-  for (const e of d.pulled || []) if (e && e.model) pulled.set(e.model, { why: e.why || '', file: f });
+  for (const e of d.pulled || []) {
+    if (!e || !e.model) continue;
+    /* superseded_by: the bad photo came down and a different one was wired later.
+       The record stays as history; it no longer forbids a photo on that row. */
+    if (e.superseded_by) continue;
+    pulled.set(e.model, { why: e.why || '', file: f, named: e.file || '', namedMd5: e.md5 || '' });
+  }
 }
 const rows = new Map();
 for (const b of cat.brands || []) for (const m of b.models || []) rows.set(m.id, m);
@@ -25,7 +36,14 @@ const bad = [];
 for (const [id, p] of pulled) {
   const m = rows.get(id);
   if (!m) { bad.push(`${id}: pulled (${p.file}) but no catalogue row`); continue; }
-  if (m.interior) bad.push(`${id}: pulled (${p.file}) but still serves ${m.interior}`);
+  if (!m.interior) continue;
+  /* A record that names the file it pulled only forbids that file, not the row:
+     a re-photographed row is fine, the same bad bytes are not. */
+  const served = m.interior.split('?')[0];
+  /* compare only when the file is here to hash; a file we cannot read is not a pass */
+  if (p.namedMd5) { const h = md5(m.interior); if (h && h !== p.namedMd5) continue; }
+  if (p.named && served !== p.named.split('?')[0]) continue;
+  bad.push(`${id}: pulled (${p.file}) but still serves ${m.interior}`);
 }
 console.log(`pulled rows: ${pulled.size} (catalogue: ${arg === 'live' ? 'live' : dist})`);
 if (bad.length) {
