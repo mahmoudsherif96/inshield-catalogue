@@ -2412,12 +2412,12 @@
      ١٢٨٠: أسماء كاملة. تحت ٧٦٠: أرقام على القطع وليجند تحتها. */
   function kitFigure() {
     var ar = LANG !== 'en';
-    var base = 'assets/img/kit/kit-diagram-' + (ar ? 'ar' : 'en');
+    /* رسمة العميل نفسها، زي ما بعتها: واحدة للغتين، من غير أي تعديل عليها.
+       كانت هنا رسمة SVG بالعربي مرسومة بالإيد، وهي اللي كانت بتظهر في صفحة
+       القطع بعد ما اتبدلت رسمة الرئيسية. */
     return '<figure class="kit-figure">' +
-      '<picture>' +
-        '<source media="(max-width:759px)" srcset="' + base + '-m.svg?v=4">' +
-        '<img src="' + base + '.svg?v=4" alt="' + (ar ? 'قطع الكيت السبعة في مكانها في العربية' : 'The seven kit pieces in place in the car') + '" loading="lazy" decoding="async">' +
-      '</picture>' +
+      '<img src="assets/img/pieces/interior-pieces.jpg?v=2" width="1072" height="960"' +
+        ' alt="' + (ar ? 'قطع الكيت السبعة في مكانها في العربية' : 'The seven kit pieces in place in the car') + '" decoding="async">' +
       '</figure>';
   }
 
