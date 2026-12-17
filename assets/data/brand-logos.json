@@ -404,7 +404,8 @@
    "file": "assets/img/brands/brand-rising.png",
    "plate": "light",
    "source": "https://www.saicmotor.com/english/ brand wall, logo alt=\"飞凡汽车\" linking to risingauto.com, captured 2026-12-17",
-   "source_file": "3.png"
+   "source_file": "3.png",
+   "note": "source asset is only 45x39 pixels and there is no vector published - the .svg path 404s and SAIC's own asset folder holds only white lockups. Sharp at the 26px tile and adequate at 36px in the page header, soft if anyone ever blows it up. The delivered PNG is 192x192, an upscale of that 45x39 source; the file is 10575 bytes because the tile padding is included."
   },
   "roewe": {
    "file": "assets/img/brands/brand-roewe.png",
@@ -422,7 +423,8 @@
    "file": "assets/img/brands/brand-rox.png",
    "plate": "light",
    "source": "https://www.roxmotor.com/ (site header logo.svg, captured 2026-12-17)",
-   "source_file": "logo.svg"
+   "source_file": "logo.svg",
+   "note": "vector source (roxmotor.com logo.svg), no resolution caveat."
   },
   "seat": {
    "file": "assets/img/brands/brand-seat.png",
