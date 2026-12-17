@@ -3235,9 +3235,16 @@
   function orderableKits(m) { return kitsFor(m).filter(isOrderable); }
   function orderableKitCount(m) { return orderableKits(m).length; }
 
-  function kpStageHTML() {
+  function kpStageHTML(m) {
     /* الصورة بديل مؤقت: مفيش دبابيس على عربية مش بتاعت الموديل.
-       أسماء القطع بكلماته تحت الصورة، والدبابيس بتيجي مع الرسم الحقيقي. */
+       أسماء القطع بكلماته تحت الصورة، والدبابيس بتيجي مع الرسم الحقيقي.
+       ولو العربية ليها صورة حقيقية (صالون، أو من برّه لو مفيش صالون) هي
+       اللي بتقف في المكان، والمسرح يبقى آخر حل. */
+    var ph = modelPhoto(m);
+    if (ph) {
+      return '<img class="km-page is-full" src="' + esc(ph) + '" alt="' +
+        esc(((m && m.name) || '')) + '" width="1200" height="800" loading="lazy" decoding="async">';
+    }
     var PIECES = [
       ['\u0634\u0627\u0634\u0627\u062a', 'Screens'],
       ['\u0639\u062f\u0627\u062f\u0627\u062a', 'Gauges'],
@@ -3493,7 +3500,7 @@
       (trimList ? '<p class="ki-meta">' + bi('\u0627\u0644\u0641\u0626\u0627\u062a:\u00a0', 'Trims:\u00a0') +
         '<span dir="ltr">' + trimList + '</span></p>' : '') +
       '</div>' +
-      '<div class="ki-stage">' + (pg ? pageFullImg(pg, '', true) : kpStageHTML()) + '</div>' +
+      '<div class="ki-stage">' + (pg ? pageFullImg(pg, '', true) : kpStageHTML(m)) + '</div>' +
       kpPickHTML(m) +
       modeBlockHTML() +
       '<div class="ki-contacts">' +
