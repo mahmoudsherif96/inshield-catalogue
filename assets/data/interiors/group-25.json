@@ -1,0 +1,66 @@
+{
+  "note": "A-F slice of 17 Dec 2026, six cabins. Five photographs and one manufacturer CGI (BYD Qin Plus), recorded as such. Sizes are the delivered sizes, downscaled to the house 1200x800 where larger and never upscaled: Chery Tiggo 3 stays at its native 394x263.",
+  "count": 6,
+  "entries": [
+    {
+      "model": "cadillac-xt4-2024-2025",
+      "file": "assets/img/interiors/cadillac-xt4-2024-2025.jpg",
+      "title": "cadillac xt4 2024 2025 interior",
+      "artist": "manufacturer/importer asset",
+      "license": "GM press asset; redistribution licence not verified.",
+      "license_class": "manufacturer-press",
+      "source_page": "https://news.gm.com/home.detail.html/Pages/news/us/en/2023/feb/0220-xt4.html",
+      "interior_kind": "photo"
+    },
+    {
+      "model": "citroen-c5-2020-2022",
+      "file": "assets/img/interiors/citroen-c5-2020-2022.jpg",
+      "title": "citroen c5 2020 2022 interior",
+      "artist": "manufacturer/importer asset",
+      "license": "Stellantis/Citroen press asset; redistribution licence not verified.",
+      "license_class": "manufacturer-press",
+      "source_page": "https://www.media.stellantis.com/uk-en/citroen/press/new-citroen-c5-aircross-suv-the-ultra-modular-ultra-comfortable-new-generation-suv",
+      "interior_kind": "photo"
+    },
+    {
+      "model": "byd-seal-07-2026-2027",
+      "file": "assets/img/interiors/byd-seal-07-2026-2027.jpg",
+      "title": "byd seal 07 2026 2027 interior",
+      "artist": "manufacturer/importer asset",
+      "license": "BYD manufacturer product image; redistribution licence not verified.",
+      "license_class": "manufacturer-press",
+      "source_page": "https://www.byd.com/en-sa/car/seal-7-dmi",
+      "interior_kind": "photo"
+    },
+    {
+      "model": "byd-yuan-plus-2024-2025",
+      "file": "assets/img/interiors/byd-yuan-plus-2024-2025.jpg",
+      "title": "byd yuan plus 2024 2025 interior",
+      "artist": "manufacturer/importer asset",
+      "license": "BYD manufacturer product image; redistribution licence not verified.",
+      "license_class": "manufacturer-press",
+      "source_page": "https://www.byd.com/cn/dynasty-home/models/yuan/yuan-plus-rongyao",
+      "interior_kind": "photo"
+    },
+    {
+      "model": "byd-qin-plus-2023-2025",
+      "file": "assets/img/interiors/byd-qin-plus-2023-2025.jpg",
+      "title": "byd qin plus 2023 2025 interior",
+      "artist": "manufacturer/importer asset",
+      "license": "BYD manufacturer imagery (CGI); redistribution licence not verified.",
+      "license_class": "manufacturer-cgi",
+      "source_page": "https://www.byd.com/en-qa/car/qin-plus-dmi",
+      "interior_kind": "manufacturer-cgi"
+    },
+    {
+      "model": "chery-tiggo-3-2020-2023",
+      "file": "assets/img/interiors/chery-tiggo-3-2020-2023.jpg",
+      "title": "chery tiggo 3 2020 2023 interior",
+      "artist": "manufacturer/importer asset",
+      "license": "Ghabbour (Egyptian Chery importer) brochure asset, hosted by El Rizk; redistribution licence not verified.",
+      "license_class": "manufacturer-press",
+      "source_page": "https://elrizk.com/Brands/Chery/assets/pdf/Tiggo-3.pdf",
+      "interior_kind": "photo"
+    }
+  ]
+}

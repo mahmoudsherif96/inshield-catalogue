@@ -8723,7 +8723,7 @@
               ]
             }
           ],
-          "interior": "",
+          "interior": "assets/img/interiors/byd-qin-plus-2023-2025.jpg",
           "pieces": [
             {
               "n": "1",
@@ -8755,7 +8755,8 @@
               "ar": "الابواب",
               "canonical": "Door Trim"
             }
-          ]
+          ],
+          "interiorKind": "manufacturer-cgi"
         },
         {
           "id": "byd-seal-07-2026-2027",
@@ -8819,7 +8820,7 @@
               ]
             }
           ],
-          "interior": "",
+          "interior": "assets/img/interiors/byd-seal-07-2026-2027.jpg",
           "pieces": [
             {
               "n": "1",
@@ -8857,7 +8858,8 @@
               "ar": "الابواب",
               "canonical": "Door Trim"
             }
-          ]
+          ],
+          "interiorKind": "photo"
         },
         {
           "id": "byd-yuan-plus-2024-2025",
@@ -8927,7 +8929,7 @@
               ]
             }
           ],
-          "interior": "",
+          "interior": "assets/img/interiors/byd-yuan-plus-2024-2025.jpg",
           "pieces": [
             {
               "n": "1",
@@ -8971,7 +8973,8 @@
               "ar": "الابواب",
               "canonical": "Door Trim"
             }
-          ]
+          ],
+          "interiorKind": "photo"
         }
       ]
     },
@@ -12926,7 +12929,7 @@
               ]
             }
           ],
-          "interior": "",
+          "interior": "assets/img/interiors/chery-tiggo-3-2020-2023.jpg",
           "pieces": [
             {
               "n": "1",
@@ -12934,7 +12937,8 @@
               "ar": "الشاشة الرئيسية",
               "canonical": "Display Screen"
             }
-          ]
+          ],
+          "interiorKind": "photo"
         }
       ]
     },
@@ -20872,7 +20876,7 @@
               ]
             }
           ],
-          "interior": "",
+          "interior": "assets/img/interiors/cadillac-xt4-2024-2025.jpg",
           "pieces": [
             {
               "n": "1",
@@ -20898,7 +20902,8 @@
               "ar": "الابواب",
               "canonical": "Door Trim"
             }
-          ]
+          ],
+          "interiorKind": "photo"
         }
       ]
     },
@@ -35398,7 +35403,7 @@
               ]
             }
           ],
-          "interior": "",
+          "interior": "assets/img/interiors/citroen-c5-2020-2022.jpg",
           "pieces": [
             {
               "n": "1",
@@ -35412,7 +35417,8 @@
               "ar": "العدادات",
               "canonical": "Dashboard"
             }
-          ]
+          ],
+          "interiorKind": "photo"
         }
       ]
     },
