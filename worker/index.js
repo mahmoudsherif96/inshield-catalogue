@@ -118,6 +118,8 @@ export const PERMS = [
   { id: 'featured.edit', ar: 'الأكثر مبيعاً وقسم الكهربا', desc: 'يغيّر شريط الأكثر مبيعاً وترتيبه، وقايمة قسم الكهربا.' },
   { id: 'featured.publish', ar: 'نشر الأكثر مبيعاً', desc: 'ينشر الشريط وقسم الكهربا على الموقع.', ownerOnly: true },
   { id: 'views.read', ar: 'عدّاد فتح العربيات', desc: 'يشوف عدّاد فتح صفحات العربيات. قراءة بس.' },
+  { id: 'home.edit', ar: 'أقسام الصفحة الرئيسية', desc: 'يعدّل نص قسم من أقسام الرئيسية ويحفظه مسودة.' },
+  { id: 'home.publish', ar: 'نشر أقسام الرئيسية', desc: 'ينشر تعديل الأقسام على الموقع.', ownerOnly: true },
   { id: 'team.manage', ar: 'المستخدمين والصلاحيات', desc: 'يضيف حد ويحدد هو يشوف إيه، ويغيّر صلاحياته، ويشيله.' }
 ];
 export const PERM_IDS = PERMS.map(function (p) { return p.id; });
@@ -164,6 +166,9 @@ export const ROUTE_PERMS = {
   'GET cars/photo': ['cars.media', 'cars.edit'],
   'POST cars/photo/draft': ['cars.media'],
   'POST cars/photo/publish': ['cars.publish'],
+  'GET home': [],
+  'POST home/publish': ['home.publish'],
+  'GET home/health': [],
   'GET reviews': ['reviews.edit'],
   'POST reviews/draft': ['reviews.edit'],
   'POST reviews/reset': ['reviews.edit'],
@@ -1134,6 +1139,114 @@ async function recordView(request, env, ctx) {
   return new Response(null, { status: 204 });
 }
 
+/* ---------------- الصفحة الرئيسية من قايمة ----------------
+   كل قسم في الرئيسية ليه وصف في التخزين: نصه بالعربي والإنجليزي، ترتيبه، وهل ظاهر.
+   لحد دلوقتي قسم واحد بس (الماتريال) هو اللي على القايمة، والباقي زي ما هو في الملف.
+   القاعدة اللي بتحمي الموقع: لو القايمة فيها أي حاجة غلط، الصفحة بتتخدم من آخر نسخة
+   ناجحة اتخزنت وقت النشر. لو مفيش ولا نسخة، الملف اللي في الريبو زي ما هو.
+   وكل مرة الفالباك بيشتغل بتتكتب سطر في السجل، عشان محدش يكتشف بعد أسبوع إن الموقع
+   بيخدم صفحة قديمة. */
+
+const HOME_KEY = 'home:v1';
+const HOME_LASTGOOD = 'home:lastgood';
+const HOME_LOG = 'home:fallback:log';
+
+function homeField(f, what) {
+  if (!f || typeof f !== 'object') throw new Error('الحقل مش موجود: ' + what);
+  const ar = String(f.ar == null ? '' : f.ar).trim();
+  const en = String(f.en == null ? '' : f.en).trim();
+  if (!ar) throw new Error('نص عربي فاضي: ' + what);
+  return { ar: ar, en: en || ar };
+}
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+/* الأقسام اللي بقت على القايمة. كل واحد بيرسم نفسه من حقوله، ومفيش قسم بيلمس قسم تاني. */
+const HOME_KINDS = {
+  material: function (sec) {
+    const f = sec.fields || {};
+    const h2 = homeField(f.h2, 'material.h2');
+    const p = homeField(f.p, 'material.p');
+    const more = homeField(f.more, 'material.more');
+    return '<section class="section alt" id="material">\n'
+      + '      <div class="wrap">\n'
+      + '        <header class="sec-head">\n'
+      /* النص المنشور بيطلع من غير data-i18n: القاموس بيكتب فوق أي عنصر عليه المفتاح ده،
+         وإحنا عايزين اللي صاحب الموقع كتبه هو اللي يبان. */
+      + '          <h2>' + esc(h2.ar) + '</h2>\n'
+      + '          <p>' + esc(p.ar) + '</p>\n'
+      + '        </header>\n'
+      + '        <div class="spec-teaser" id="specTeaser"></div>\n'
+      + '        <a class="btn btn-ghost btn-sm spec-more" href="#/material">' + esc(more.ar) + '</a>\n'
+      + '      </div>\n'
+      + '    </section>';
+  }
+};
+
+/* بياخد ملف الصفحة ويرجع نسخة الأقسام اللي على القايمة متغيرة، والباقي زي ما هو بالحرف. */
+function renderHomeFromList(base, doc) {
+  if (!doc || typeof doc !== 'object') throw new Error('القايمة مش مقروءة');
+  const sections = doc.sections;
+  if (!sections || typeof sections !== 'object') throw new Error('القايمة مفيهاش أقسام');
+  let out = base;
+  const ids = Object.keys(sections);
+  for (const id of ids) {
+    const sec = sections[id];
+    if (!sec || typeof sec !== 'object') throw new Error('قسم مش مقروء: ' + id);
+    const kind = String(sec.kind || id);
+    const fn = HOME_KINDS[kind];
+    if (!fn) throw new Error('نوع قسم مش معروف: ' + kind);
+    const re = new RegExp('<section[^>]*id="' + id + '"[^>]*>[\\s\\S]*?</section>');
+    if (!re.test(out)) throw new Error('القسم مش موجود في الصفحة: ' + id);
+    const html = fn(sec);
+    out = out.replace(re, function () { return html; });
+  }
+  return out;
+}
+
+async function logHomeFallback(env, reason, served, path) {
+  if (!env.CATALOGUE_KV) return;
+  try {
+    const cur = (await kvJson(env, HOME_LOG)) || { events: [] };
+    const events = Array.isArray(cur.events) ? cur.events : [];
+    events.unshift({ at: new Date().toISOString(), path: String(path || '/'), reason: String(reason).slice(0, 300), served: served });
+    await env.CATALOGUE_KV.put(HOME_LOG, JSON.stringify({ events: events.slice(0, 50) }));
+  } catch (e) { /* السجل ما يصحش يوقف الصفحة */ }
+}
+
+async function homePage(env, request, path) {
+  const assetRes = await env.ASSETS.fetch(new Request(new URL('/index.html', request.url).toString()));
+  const base = await assetRes.text();
+  /* بنقرا النص الخام مش kvJson: لازم نفرّق بين «مفيش قايمة» و«قايمة مش مقروءة»،
+     الأولى معناها الموقع زي ما هو، والتانية معناها الفالباك. */
+  const raw = env.CATALOGUE_KV ? await env.CATALOGUE_KV.get(HOME_KEY) : null;
+  if (!raw) {
+    return new Response(base, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': cacheControlFor(path, '') } });
+  }
+  let html = null, reason = null;
+  try {
+    let doc = null;
+    try { doc = JSON.parse(raw); } catch (e) { throw new Error('القايمة مش مقروءة'); }
+    if (!doc || !doc.sections || !Object.keys(doc.sections).length) {
+      return new Response(base, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': cacheControlFor(path, '') } });
+    }
+    html = renderHomeFromList(base, doc);
+  } catch (e) {
+    reason = String((e && e.message) || e);
+  }
+  if (html) {
+    return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': cacheControlFor(path, '') } });
+  }
+  const last = await (env.CATALOGUE_KV ? env.CATALOGUE_KV.get(HOME_LASTGOOD) : null);
+  const served = last ? 'last-good' : 'file';
+  await logHomeFallback(env, reason || 'render failed', served, path);
+  return new Response(last || base, {
+    headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-inshield-fallback': served }
+  });
+}
+
 async function serveKit(env, request, path) {
   /* المفتاح في التخزين هو اسم الملف بس، والمسار ممكن يكون صفحات أو صور صالون. */
   const file = decodeURIComponent(String(path).split('/').pop() || '');
@@ -1969,6 +2082,62 @@ async function api(request, env, url) {
     return jsonResp({ ok: true, commit: commit, commitError: commitError, rows: done, publishedAt: when });
   }
 
+  /* ---- أقسام الرئيسية ---- */
+  if (path === 'home' && method === 'GET') {
+    const doc = await kvJson(env, HOME_KEY);
+    const base = await env.ASSETS.fetch(new Request(new URL('/index.html', request.url).toString()));
+    const baseHtml = await base.text();
+    /* الحقول الشغالة دلوقتي هي اللي في الملف، والقايمة بتكتب فوقها. */
+    const shipped = {};
+    try {
+      const m = /<section[^>]*id="material"[^>]*>([\s\S]*?)<\/section>/.exec(baseHtml);
+      const body = (m && m[1]) || '';
+      const h2 = (/<h2[^>]*>([\s\S]*?)<\/h2>/.exec(body) || [])[1] || '';
+      const pp = (/<p[^>]*>([\s\S]*?)<\/p>/.exec(body) || [])[1] || '';
+      const more = (/<a[^>]*class="[^"]*spec-more[^"]*"[^>]*>([\s\S]*?)<\/a>/.exec(body) || [])[1] || '';
+      shipped.material = { fields: { h2: { ar: h2.trim(), en: h2.trim() }, p: { ar: pp.trim(), en: pp.trim() }, more: { ar: more.trim(), en: more.trim() } } };
+    } catch (e) { shipped.material = { fields: {} }; }
+    return jsonResp({
+      ok: true,
+      sections: (doc && doc.sections) || {},
+      shipped: shipped,
+      onList: HOME_KINDS ? Object.keys(HOME_KINDS) : [],
+      updatedAt: (doc && doc.updatedAt) || null,
+      hasDraft: false
+    });
+  }
+
+  if (path === 'home/health' && method === 'GET') {
+    const log = (await kvJson(env, HOME_LOG)) || { events: [] };
+    const doc = await kvJson(env, HOME_KEY);
+    return jsonResp({ ok: true, fallbacks: Array.isArray(log.events) ? log.events : [], sections: doc ? Object.keys(doc.sections || {}) : [], updatedAt: (doc && doc.updatedAt) || null });
+  }
+
+  if (path === 'home/publish' && method === 'POST') {
+    let body = {};
+    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات غير مقروءة' }, 400); }
+    const sections = body && body.sections;
+    if (!sections || typeof sections !== 'object') return jsonResp({ ok: false, error: 'مفيش أقسام تنشرها' }, 400);
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    /* بنجرّب نرسم الصفحة قبل ما نحفظ أي حاجة: قايمة غلط ما توصلش للموقع أصلاً. */
+    const baseRes = await env.ASSETS.fetch(new Request(new URL('/index.html', request.url).toString()));
+    const baseHtml = await baseRes.text();
+    let rendered = null;
+    try { rendered = renderHomeFromList(baseHtml, { sections: sections }); }
+    catch (e) { return jsonResp({ ok: false, error: 'القايمة فيها حاجة غلط: ' + String((e && e.message) || e) }, 400); }
+    const doc = { version: 1, updatedAt: new Date().toISOString(), sections: sections };
+    await env.CATALOGUE_KV.put(HOME_KEY, JSON.stringify(doc));
+    /* النسخة اللي اترسمت بنجاح هي اللي الموقع بيخدمها لو حصلت مشكلة بعد كده. */
+    await env.CATALOGUE_KV.put(HOME_LASTGOOD, rendered);
+    let commit = null, commitError = null;
+    try {
+      commit = await commitFiles(env, 'InShield admin: أقسام الرئيسية من اللوحة', [
+        { path: 'assets/data/home.json', content: JSON.stringify(doc, null, 2) + '\n' }
+      ]);
+    } catch (e) { commitError = String((e && e.message) || e); }
+    return jsonResp({ ok: true, commit: commit, commitError: commitError, sections: Object.keys(sections), publishedAt: doc.updatedAt });
+  }
+
   /* ---- التقييمات ---- */
   if (path === 'reviews' && method === 'GET') {
     const rj = (await assetJson(env, request, '/assets/data/reviews.json')) || {};
@@ -2295,6 +2464,8 @@ export default {
         });
       }
       if (path === '/theme.css') return await themeStyles(env, request);
+      /* الرئيسية بتتبني من قايمة الأقسام، والفالباك جواها. */
+      if (path === '/' || path === '/index.html') return await homePage(env, request, path);
       /* سجلات داخلية للشغل، مش للزوار: ما بتتخدمش على أي لينك حتى لو اتحطت في dist. */
       if (path === '/assets/data/year-spans-held.json' || path === '/assets/data/plate-rerender-queue.json') {
         return new Response('Not found', { status: 404, headers: { 'cache-control': 'no-store' } });

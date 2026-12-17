@@ -281,7 +281,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
   <div class="area" data-area="photos">
   <section class="card" data-perm="cars.media,cars.edit">
     <h2>صور الصالون</h2>
-    <p class="muted" style="margin:0 0 12px">اختار عربية، وحدّد صورتها. الصورة بتتحفظ في مسودة الأول، والنشر بيحطها في الريبو؛ و merge-interiors هو اللي بيربطها بالعربية وقت الديبلوي — اللوحة ما بتكتبش الحقل بنفسها.</p>
+    <p class="muted" style="margin:0 0 12px">اختار عربية، وحدّد صورتها. الصورة بتتحفظ في مسودة الأول، والنشر بيخليها تبان على الموقع في نفس اللحظة. النسخة اللي في الريبو بتتكتب كمان لما التوكن يشتغل، و merge-interiors بيربطها بالعربية وقت الديبلوي.</p>
     <input id="phq" placeholder="دوّر باسم العربية أو الماركة" style="margin-bottom:10px">
     <div class="list" id="phres"></div>
     <div id="phedit" hidden>
@@ -292,7 +292,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
         <button class="primary" id="phsave" type="button">احفظ في المسودة</button>
         <button id="phpublish" data-need-perm="cars.publish" type="button">انشر على الموقع</button>
-        <p class="muted" style="margin:8px 0 0">التغيير بيبان على الموقع خلال دقيقتين على الأكثر. استنى شوية واعمل ريفريش للصفحة، مش تدوس «انشر» تاني.</p>
+        <p class="muted" style="margin:8px 0 0">الصورة بتظهر على الموقع خلال دقيقة على الأكثر. استنى شوية واعمل ريفريش للصفحة، مش تدوس «انشر» تاني.</p>
         <button class="ghost" id="phclear" type="button">شيل الصورة</button>
         <button class="ghost" id="phback" type="button">إلغاء</button>
       </div>
@@ -359,6 +359,32 @@ border-radius:12px;padding:10px;background:var(--panel)}
       <span class="tstate" id="ftst">—</span>
     </div>
     <div class="pub" id="ftpubout"></div>
+  </section>
+  </div>
+
+  <div class="area" data-area="home">
+  <section class="card" data-perm="home.edit">
+    <h2>أقسام الصفحة الرئيسية</h2>
+    <p class="muted" style="margin:0 0 12px">قسم واحد بس من أقسام الرئيسية على اللوحة لحد دلوقتي: الماتريال. باقي الأقسام (السلايدر، الأكثر مبيعاً، الماركات، الأسئلة الشائعة…) لسه في مكانها في الصفحة وبتتعدل من مكانها القديم، وهتيجي هنا واحدة واحدة. اللي مش على اللوحة مش ناقص: هو زي ما هو على الموقع.</p>
+    <div class="row g2">
+      <div><label for="hmh2">عنوان القسم بالعربي</label><input id="hmh2" maxlength="120"></div>
+      <div><label for="hmh2en">عنوان القسم بالإنجليزي</label><input id="hmh2en" dir="ltr" maxlength="120"></div>
+    </div>
+    <div style="margin-top:10px"><label for="hmp">نص القسم بالعربي</label><input id="hmp" maxlength="300"></div>
+    <div style="margin-top:10px"><label for="hmpen">نص القسم بالإنجليزي</label><input id="hmpen" dir="ltr" maxlength="300"></div>
+    <div style="margin-top:10px"><label for="hmmore">نص اللينك</label><input id="hmmore" maxlength="60"></div>
+    <p class="err" id="hmerr"></p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+      <button class="primary" id="hmpublish" data-need-perm="home.publish" type="button">انشر على الموقع</button>
+      <button class="ghost" id="hmreload" type="button">رجّع المنشور</button>
+      <span class="tstate" id="hmst">—</span>
+    </div>
+    <div class="pub" id="hmpubout"></div>
+    <details style="margin-top:22px">
+      <summary style="cursor:pointer;font-weight:700;font-size:16px;color:#fff">لو الصفحة رجعت لنسخة قديمة</summary>
+      <p class="muted" style="margin:8px 0 10px">لو القايمة باظت، الموقع بيخدم آخر نسخة ناجحة بدل ما يقف. كل مرة يحصل ده بتتسجل هنا.</p>
+      <div class="list" id="hmhealth"><p class="muted">مفيش حاجة مسجلة.</p></div>
+    </details>
   </section>
   </div>
 
@@ -1593,6 +1619,51 @@ document.getElementById('ftpublish').addEventListener('click',async function(){
   loadFeatured();
 });
 
+/* ---- أقسام الرئيسية ---- */
+var HOME={sections:{},shipped:{}};
+async function loadHome(){
+  var j=await api('home');
+  if(!j||!j.ok)return;
+  HOME=j;
+  var cur=(j.sections&&j.sections.material&&j.sections.material.fields)||null;
+  var base=(j.shipped&&j.shipped.material&&j.shipped.material.fields)||{};
+  var f=cur||base;
+  document.getElementById('hmh2').value=(f.h2&&f.h2.ar)||'';
+  document.getElementById('hmh2en').value=(f.h2&&f.h2.en)||'';
+  document.getElementById('hmp').value=(f.p&&f.p.ar)||'';
+  document.getElementById('hmpen').value=(f.p&&f.p.en)||'';
+  document.getElementById('hmmore').value=(f.more&&f.more.ar)||'';
+  var st=document.getElementById('hmst');
+  if(st){st.textContent=(j.sections&&j.sections.material)?'فيه تعديل منشور':'زي الملف';st.className='tstate'+((j.sections&&j.sections.material)?' dirty':'');}
+  loadHomeHealth();
+}
+async function loadHomeHealth(){
+  var host=document.getElementById('hmhealth');
+  if(!host)return;
+  var j=await api('home/health');
+  if(!j||!j.ok){host.innerHTML='<p class="muted">مش عارف أقرا السجل.</p>';return;}
+  var ev=(j.fallbacks||[]).slice(0,8);
+  if(!ev.length){host.innerHTML='<p class="muted">مفيش حاجة مسجلة.</p>';return;}
+  host.innerHTML=ev.map(function(e){
+    return '<div class="srow" style="grid-template-columns:1fr"><div class="sn"><b>'+h(e.at||'')+'</b><span>'+h(e.reason||'')+'</span><span class="muted">اتخدم: '+(e.served==='last-good'?'آخر نسخة ناجحة':'ملف الصفحة')+'</span></div></div>';
+  }).join('');
+}
+document.getElementById('hmreload').addEventListener('click',function(){loadHome();});
+document.getElementById('hmpublish').addEventListener('click',async function(){
+  var b=this,e=document.getElementById('hmerr'),out=document.getElementById('hmpubout');
+  e.textContent='';out.innerHTML='';b.disabled=true;
+  var payload={sections:{material:{kind:'material',order:1,visible:true,fields:{
+    h2:{ar:document.getElementById('hmh2').value,en:document.getElementById('hmh2en').value},
+    p:{ar:document.getElementById('hmp').value,en:document.getElementById('hmpen').value},
+    more:{ar:document.getElementById('hmmore').value,en:document.getElementById('hmmore').value}
+  }}}};
+  var j=await api('home/publish',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
+  b.disabled=false;
+  if(!j||!j.ok){e.textContent=(j&&j.error)||'النشر فشل';return;}
+  out.innerHTML=pubOk(j,'القسم اتحفظ في الريبو واتنشر.','القسم اتنشر على الموقع.')+'<p class="muted" style="margin-top:8px">الصفحة بتتغير على طول، مفيش ديبلوي مستني.</p>';
+  loadHome();
+});
+
 /* ---- الصلاحيات ---- */
 function myPerms(){return (S.state&&S.state.me&&S.state.me.perms)||[];}
 function isOwner(){return myPerms().indexOf('*')>-1;}
@@ -1602,7 +1673,7 @@ function permLabel(id){
   for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i].ar;
   return id;
 }
-var AREA_LABEL={cars:'العربيات',pieces:'قطع الكيت',photos:'صور الصالون',featured:'الأكثر مبيعاً',reviews:'التقييمات',theme:'ألوان الموقع',slider:'السلايدر',gallery:'سابقة الأعمال',views:'العدّاد',account:'حسابي',team:'الفريق'};
+var AREA_LABEL={cars:'العربيات',pieces:'قطع الكيت',photos:'صور الصالون',featured:'الأكثر مبيعاً',reviews:'التقييمات',home:'أقسام الرئيسية',theme:'ألوان الموقع',slider:'السلايدر',gallery:'سابقة الأعمال',views:'العدّاد',account:'حسابي',team:'الفريق'};
 function showArea(id){
   [].forEach.call(document.querySelectorAll('.area'),function(a){a.classList.toggle('on',a.getAttribute('data-area')===id);});
   [].forEach.call(document.querySelectorAll('#anav [data-go]'),function(b){b.classList.toggle('on',b.getAttribute('data-go')===id);});
@@ -1794,6 +1865,7 @@ document.getElementById('uadd').addEventListener('submit',async function(ev){
   if(has('gallery.edit')||has('gallery.publish')){loadGalleryPanel();bindGalleryFiles();gTypeSync();}
   if(has('reviews.edit'))loadReviews();
   if(has('featured.edit'))loadFeatured();
+  if(has('home.edit')||has('home.publish'))loadHome();
   if(has('cars.pieces')||has('cars.edit'))carSearch('','pcres',pickForPieces);
   if(has('cars.media')||has('cars.edit'))carSearch('','phres',pickForPhoto);
   if(has('views.read'))loadViews(7);

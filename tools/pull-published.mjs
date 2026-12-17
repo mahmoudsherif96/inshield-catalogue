@@ -113,15 +113,21 @@ if (pub.photos && Object.keys(pub.photos).length) {
   const ledger = readJson(LEDGER, { version: 1, note: 'صور الصالون اللي جاية من اللوحة. merge-interiors هو اللي بيحوّلها لـ interior.', entries: [] });
   if (!Array.isArray(ledger.entries)) ledger.entries = [];
   let touched = 0;
+  const missing = [];
   for (const id of Object.keys(pub.photos)) {
     const file = pub.photos[id];
     const i = ledger.entries.findIndex((e) => e && e.model === id);
     if (file) {
+      /* merge-interiors بيفشّل الديبلوي لو الدفتر فيه صورة مش موجودة في الريبو.
+         الصورة بتوصل الريبو من كوميت اللوحة؛ لو الكوميت فشل، السطر ما يتكتبش هنا،
+         والصورة تفضل على الموقع من التخزين لحد ما الكوميت ينجح. */
+      if (!fs.existsSync(path.join(ROOT, String(file)))) { missing.push(id + ' -> ' + file); continue; }
       const entry = { model: id, file: String(file), from: 'panel', at: pub.updatedAt || null };
       if (i === -1) { ledger.entries.push(entry); touched++; }
       else if (JSON.stringify(ledger.entries[i]) !== JSON.stringify(entry)) { ledger.entries[i] = entry; touched++; }
     } else if (i !== -1) { ledger.entries.splice(i, 1); touched++; }
   }
+  if (missing.length) console.log('pull: ' + missing.length + ' photo(s) are published but the image is not in the repo yet, left out of the ledger: ' + missing.join(', '));
   if (touched && writeIfChanged(LEDGER, JSON.stringify(ledger, null, 2) + '\n')) changed.push('group-admin.json: interior photos for ' + touched + ' models');
 }
 
