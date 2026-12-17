@@ -53,7 +53,8 @@
    "years_hit": [
     2025
    ],
-   "note": "Escalade IQL row: own file, distinct frame from the IQ row"
+   "note": "Escalade IQL row: own file, distinct frame from the IQ row",
+   "serve_as": "assets/img/interiors/cadillac-escalade-iql-2025-2027.jpg?v=2"
   },
   {
    "model": "cadillac-lyriq-2023-2024",
@@ -65,7 +66,8 @@
    "source_page": "https://www.sayaratbay.com/",
    "evidence": "dealer-gallery",
    "years_hit": [],
-   "note": "Lyriq 2023-2024 own file, distinct frame from the 2023-2027 row"
+   "note": "Lyriq 2023-2024 own file, distinct frame from the 2023-2027 row",
+   "serve_as": "assets/img/interiors/cadillac-lyriq-2023-2024.jpg?v=2"
   },
   {
    "model": "cadillac-lyriq-2023-2027",
@@ -185,7 +187,8 @@
    "source_page": "https://www.sayaratbay.com/",
    "evidence": "dealer-gallery",
    "years_hit": [],
-   "note": "Deepal S07 cabin, dealer gallery dashboard frame"
+   "note": "Deepal S07 cabin, dealer gallery dashboard frame",
+   "serve_as": "assets/img/interiors/deepal-s07-2024.jpg?v=2"
   },
   {
    "model": "gac-gn8-interior-protection-kit-2022",
@@ -267,7 +270,8 @@
    "source_page": "https://www.carsguide.com.au/haval/h7",
    "evidence": "editorial-gallery",
    "years_hit": [],
-   "note": "2025 H7 (second generation) cabin"
+   "note": "2025 H7 (second generation) cabin",
+   "serve_as": "assets/img/interiors/haval-h7-interior-protection-kit-2025-2027.jpg?v=2"
   },
   {
    "model": "haval-shenshou-interior-protection-kit-2022",
@@ -280,7 +284,8 @@
    "source_url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Haval_Shenshou_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
    "evidence": "editorial-gallery",
    "years_hit": [],
-   "note": "Haval Shenshou (2022) front cabin from the driver's door"
+   "note": "Haval Shenshou (2022) front cabin from the driver's door",
+   "serve_as": "assets/img/interiors/haval-shenshou-interior-protection-kit-2022.jpg?v=2"
   },
   {
    "model": "kia-k4-2026-2027",
@@ -443,7 +448,8 @@
    "years_hit": [
     2019
    ],
-   "note": "Skoda press dashboard frame of the Scala"
+   "note": "Skoda press dashboard frame of the Scala",
+   "serve_as": "assets/img/interiors/skoda-scala-protection-kit-2019-2027.jpg?v=2"
   },
   {
    "model": "toyota-corolla-2020-2022",
@@ -456,7 +462,8 @@
    "source_url": "https://images.cars.com/cldstatic/wp-content/uploads/09-toyota-corolla-2020-cockpit-shot--interior.jpg",
    "evidence": "editorial-gallery",
    "years_hit": [],
-   "note": "2020 Corolla sedan (E210) front cabin, US-market cars.com gallery frame"
+   "note": "2020 Corolla sedan (E210) front cabin, US-market cars.com gallery frame",
+   "serve_as": "assets/img/interiors/toyota-corolla-2020-2022.jpg?v=2"
   },
   {
    "model": "volkswagen-arteon-2018-2020",
@@ -505,7 +512,8 @@
    "source_url": "https://paultan.org/image/2019/02/2019-B8-Volkswagen-Passat-facelift-7-BM.jpg",
    "evidence": "editorial-gallery",
    "years_hit": [],
-   "note": "B8 facelift (2020-2024) cabin, launch photography"
+   "note": "B8 facelift (2020-2024) cabin, launch photography",
+   "serve_as": "assets/img/interiors/volkswagen-passat-interior-protection-kit-2020-2024.jpg?v=2"
   },
   {
    "model": "volkswagen-passat-interior-protection-kit-2025-2027",
@@ -518,7 +526,8 @@
    "source_url": "https://images.prismic.io/carwow/Zs4FCkaF0TcGJb6y_2024VWPassatcabin.jpg",
    "evidence": "editorial-gallery",
    "years_hit": [],
-   "note": "B9 Passat cabin with the 15-inch centre screen; replaces the frame with the crowd and two other cars through the windscreen; windscreen shows a hedge, no people, plates or lettering."
+   "note": "B9 Passat cabin with the 15-inch centre screen; replaces the frame with the crowd and two other cars through the windscreen; windscreen shows a hedge, no people, plates or lettering.",
+   "serve_as": "assets/img/interiors/volkswagen-passat-interior-protection-kit-2025-2027.jpg?v=2"
   },
   {
    "model": "volkswagen-polo-type2-2020",
@@ -531,7 +540,8 @@
    "source_url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Volkswagen_Polo_TSI_Highline_%28ABA-AWCHZ%29_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
    "evidence": "commons-category",
    "years_hit": [],
-   "note": "both rows are the Polo VI cabin"
+   "note": "both rows are the Polo VI cabin",
+   "serve_as": "assets/img/interiors/volkswagen-polo-type2-2020.jpg?v=2"
   },
   {
    "model": "volkswagen-tayron-interior-protection-kit-2025-2027",
@@ -593,7 +603,8 @@
    "source_page": "https://www.sayaratbay.com/",
    "evidence": "dealer-gallery",
    "years_hit": [],
-   "note": "2025 Escalade 55-inch display cockpit"
+   "note": "2025 Escalade 55-inch display cockpit",
+   "serve_as": "assets/img/interiors/cadillac-escalade-2025.jpg?v=2"
   },
   {
    "model": "geely-coolray-2023-2026",
@@ -617,7 +628,8 @@
    "source_page": "https://www.zigwheels.ph/",
    "evidence": "editorial-gallery",
    "years_hit": [],
-   "note": "Coolray 2027 row: own file, straight-on dash"
+   "note": "Coolray 2027 row: own file, straight-on dash",
+   "serve_as": "assets/img/interiors/geely-coolray-2027.jpg?v=2"
   },
   {
    "model": "volkswagen-t-roc-interior-protection-kit-2018-2024",
@@ -643,7 +655,8 @@
    "source_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kia%20Stinger%20interior.jpg",
    "evidence": "editorial-gallery",
    "years_hit": [],
-   "note": "Pre-facelift Stinger cabin for the 2018-2020 row"
+   "note": "Pre-facelift Stinger cabin for the 2018-2020 row",
+   "serve_as": "assets/img/interiors/kia-stinger-gt-interior-protection-kit-2018-2020.jpg?v=2"
   },
   {
    "model": "kia-stinger-gt-interior-protection-kit-2021-2023",
@@ -669,7 +682,8 @@
    "source_url": "https://images.cars.com/cldstatic/wp-content/uploads/kia-carnival-sx-prestige-2022--18-front-row--interior.jpg",
    "evidence": "editorial-gallery",
    "years_hit": [],
-   "note": "KA4 Carnival front row and dash"
+   "note": "KA4 Carnival front row and dash",
+   "serve_as": "assets/img/interiors/kia-carnival-2022-2024.jpg?v=2"
   },
   {
    "model": "haval-h6-interior-protection-kit-2021",
@@ -682,7 +696,8 @@
    "source_url": "https://commons.wikimedia.org/wiki/Special:FilePath/2024%20Haval%20H6%20HEV%20Interior%20in%20TSM%20Bandung.jpg",
    "evidence": "editorial-gallery",
    "years_hit": [],
-   "note": "H6 2021 row: own file, distinct from the H6 2022-2025 row"
+   "note": "H6 2021 row: own file, distinct from the H6 2022-2025 row",
+   "serve_as": "assets/img/interiors/haval-h6-interior-protection-kit-2021.jpg?v=2"
   },
   {
    "model": "skoda-kodiaq-2025-2027",
@@ -720,7 +735,8 @@
    "source_url": "https://commons.wikimedia.org/wiki/Special:FilePath/L462%20Land%20Rover%20Discovery%20Interior.jpg",
    "evidence": "commons-search",
    "years_hit": [],
-   "note": "Same L462 cabin as the 2019-2023 row"
+   "note": "Same L462 cabin as the 2019-2023 row",
+   "serve_as": "assets/img/interiors/land-rover-range-rover-discovery-2021-2027.jpg?v=2"
   },
   {
    "model": "zeekr-009-grand-2024",
@@ -769,7 +785,8 @@
    "source_page": "https://carsbooster.com/",
    "evidence": "editorial-gallery",
    "years_hit": [],
-   "note": "Changan UNI-T front cabin, red leather"
+   "note": "Changan UNI-T front cabin, red leather",
+   "serve_as": "assets/img/interiors/changan-uni-t-interior-protection-kit-2023-2025.jpg?v=2"
   },
   {
    "model": "geely-monjaro-2022-2027",
@@ -793,7 +810,8 @@
    "source_page": "https://www.sibra.com/sa/en/new-cars/kia/sportage/images",
    "evidence": "official-importer",
    "years_hit": [],
-   "note": "Sibra Kia Sportage dashboard"
+   "note": "Sibra Kia Sportage dashboard",
+   "serve_as": "assets/img/interiors/kia-sportage-2026-2027.jpg?v=2"
   },
   {
    "model": "geely-okavango-interior-protection-kit-2020-2023",
@@ -805,7 +823,8 @@
    "source_page": "https://www.chinamobil.ru/photo/GeHaoYue/",
    "evidence": "editorial-gallery",
    "years_hit": [],
-   "note": "Pre-facelift Okavango/Hao Yue cabin"
+   "note": "Pre-facelift Okavango/Hao Yue cabin",
+   "serve_as": "assets/img/interiors/geely-okavango-interior-protection-kit-2020-2023.jpg?v=2"
   },
   {
    "model": "geely-okavango-interior-protection-kit-2024-2025",
@@ -817,7 +836,8 @@
    "source_page": "https://chinacardrive.ru/",
    "evidence": "editorial-gallery",
    "years_hit": [],
-   "note": "2024 Okavango facelift cabin, wide landscape screen"
+   "note": "2024 Okavango facelift cabin, wide landscape screen",
+   "serve_as": "assets/img/interiors/geely-okavango-interior-protection-kit-2024-2025.jpg?v=2"
   },
   {
    "model": "changan-uni-v-2022-2026",
@@ -829,7 +849,8 @@
    "source_page": "https://www.sibra.com/sa/en/new-cars/changan/uni-v/images",
    "evidence": "official-importer",
    "years_hit": [],
-   "note": "Sibra dealer gallery cabin shot"
+   "note": "Sibra dealer gallery cabin shot",
+   "serve_as": "assets/img/interiors/changan-uni-v-2022-2026.jpg?v=2"
   },
   {
    "model": "changan-uni-v-2022-2026-pre-cut-film",
@@ -841,7 +862,8 @@
    "source_page": "https://www.zigwheels.ae/",
    "evidence": "editorial-gallery",
    "years_hit": [],
-   "note": "UNI-V 2022-2026 row: own file"
+   "note": "UNI-V 2022-2026 row: own file",
+   "serve_as": "assets/img/interiors/changan-uni-v-2022-2026-pre-cut-film.jpg?v=2"
   },
   {
    "model": "changan-uni-v-2027",
@@ -853,7 +875,8 @@
    "source_page": "https://www.changan.com.cn/",
    "evidence": "editorial-gallery",
    "years_hit": [],
-   "note": "UNI-V 2027 row: own file"
+   "note": "UNI-V 2027 row: own file",
+   "serve_as": "assets/img/interiors/changan-uni-v-2027.jpg?v=2"
   },
   {
    "model": "peugeot-3008-interior-protection-kit-2024",
@@ -865,7 +888,8 @@
    "source_page": "https://www.topgear.com/car-reviews/peugeot/3008",
    "evidence": "editorial-gallery",
    "years_hit": [],
-   "note": "Second-generation 3008 cabin for the 2024 row; the 2025-2027 row keeps the new-generation photo"
+   "note": "Second-generation 3008 cabin for the 2024 row; the 2025-2027 row keeps the new-generation photo",
+   "serve_as": "assets/img/interiors/peugeot-3008-interior-protection-kit-2024.jpg?v=2"
   },
   {
    "model": "peugeot-3008-interior-protection-kit-2025-2027",
@@ -889,7 +913,8 @@
    "source_page": "https://www.sibra.com/sa/en/new-cars/peugeot/5008/images",
    "evidence": "official-importer",
    "years_hit": [],
-   "note": "Sibra dealer gallery cabin shot, model named on the page"
+   "note": "Sibra dealer gallery cabin shot, model named on the page",
+   "serve_as": "assets/img/interiors/peugeot-5008-interior-protection-kit-2024.jpg?v=2"
   },
   {
    "model": "toyota-corolla-2023-2027",
@@ -901,7 +926,8 @@
    "source_page": "https://www.sibra.com/sa/en/new-cars/toyota/corolla/images",
    "evidence": "official-importer",
    "years_hit": [],
-   "note": "Sibra dealer gallery cabin shot, model named on the page"
+   "note": "Sibra dealer gallery cabin shot, model named on the page",
+   "serve_as": "assets/img/interiors/toyota-corolla-2023-2027.jpg?v=2"
   },
   {
    "model": "changan-eado-plus-2024-2027",
@@ -925,7 +951,8 @@
    "source_page": "https://www.autohome.com.cn/cars/imgs-5102-x-10-x/0.html",
    "evidence": "gallery-site",
    "years_hit": [],
-   "note": "凯迪拉克XT6 (Cadillac XT6) interior gallery, page year 2025款"
+   "note": "凯迪拉克XT6 (Cadillac XT6) interior gallery, page year 2025款",
+   "serve_as": "assets/img/interiors/cadillac-xt6-2020-2024.jpg?v=2"
   },
   {
    "model": "cadillac-xt6-2020-2025",
@@ -937,7 +964,8 @@
    "source_page": "https://www.autohome.com.cn/cars/imgs-5102-x-10-x/0.html",
    "evidence": "gallery-site",
    "years_hit": [],
-   "note": "Same XT6 cabin as the 2020-2024 row"
+   "note": "Same XT6 cabin as the 2020-2024 row",
+   "serve_as": "assets/img/interiors/cadillac-xt6-2020-2025.jpg?v=2"
   },
   {
    "model": "haval-f7-interior-protection-kit-2019-2021",
@@ -949,7 +977,8 @@
    "source_page": "https://www.autohome.com.cn/cars/imgs-4898-x-10-x/0.html",
    "evidence": "gallery-site",
    "years_hit": [],
-   "note": "哈弗F7 (Haval F7) interior gallery, page year 2021款"
+   "note": "哈弗F7 (Haval F7) interior gallery, page year 2021款",
+   "serve_as": "assets/img/interiors/haval-f7-interior-protection-kit-2019-2021.jpg?v=2"
   },
   {
    "model": "baic-bj40-2024",
@@ -961,7 +990,8 @@
    "source_page": "https://www.autohome.com.cn/cars/imgs-623-x-10-x/0.html",
    "evidence": "gallery-site",
    "years_hit": [],
-   "note": "北京越野BJ40 (BAIC BJ40) interior gallery, page year 2026款"
+   "note": "北京越野BJ40 (BAIC BJ40) interior gallery, page year 2026款",
+   "serve_as": "assets/img/interiors/baic-bj40-2024.jpg?v=2"
   },
   {
    "model": "baic-beijing-bj40-2024",
@@ -973,7 +1003,8 @@
    "source_page": "https://www.autohome.com.cn/cars/imgs-623-x-10-x/0.html",
    "evidence": "gallery-site",
    "years_hit": [],
-   "note": "Same BJ40 cabin as the BJ40 row"
+   "note": "Same BJ40 cabin as the BJ40 row",
+   "serve_as": "assets/img/interiors/baic-beijing-bj40-2024.jpg?v=2"
   },
   {
    "model": "zeekr-x-2023-2027",
@@ -1009,7 +1040,8 @@
    "source_page": "https://www.autohome.com.cn/cars/imgs-5593-x-10-x/0.html",
    "evidence": "gallery-site",
    "years_hit": [],
-   "note": "凯迪拉克CT4 interior gallery, page year 2023款"
+   "note": "凯迪拉克CT4 interior gallery, page year 2023款",
+   "serve_as": "assets/img/interiors/cadillac-ct4-2020-2024.jpg?v=2"
   },
   {
    "model": "cadillac-ct6-2023",
@@ -1021,7 +1053,8 @@
    "source_page": "https://www.autohome.com.cn/cars/imgs-3802-x-10-x/0.html",
    "evidence": "gallery-site",
    "years_hit": [],
-   "note": "凯迪拉克CT6 interior gallery, page year 2026款, current CT6 generation"
+   "note": "凯迪拉克CT6 interior gallery, page year 2026款, current CT6 generation",
+   "serve_as": "assets/img/interiors/cadillac-ct6-2023.jpg?v=2"
   },
   {
    "model": "volkswagen-id-4-corzz-interior-protection-kit-2021-2024",
@@ -1033,7 +1066,8 @@
    "source_page": "https://www.autohome.com.cn/cars/imgs-5785-x-10-x/0.html",
    "evidence": "gallery-site",
    "years_hit": [],
-   "note": "ID.4 CROZZ interior gallery, page year 2026款"
+   "note": "ID.4 CROZZ interior gallery, page year 2026款",
+   "serve_as": "assets/img/interiors/volkswagen-id-4-corzz-interior-protection-kit-2021-2024.jpg?v=2"
   },
   {
    "model": "haval-chitu-interior-protection-kit-2021",
@@ -1045,7 +1079,8 @@
    "source_page": "https://www.autohome.com.cn/cars/imgs-6048-x-10-x/0.html",
    "evidence": "gallery-site",
    "years_hit": [],
-   "note": "哈弗赤兔 interior gallery, page title names the model"
+   "note": "哈弗赤兔 interior gallery, page title names the model",
+   "serve_as": "assets/img/interiors/haval-chitu-interior-protection-kit-2021.jpg?v=2"
   },
   {
    "model": "haval-menglong-2023",
@@ -1057,7 +1092,8 @@
    "source_page": "https://www.autohome.com.cn/cars/imgs-7298-x-10-x/0.html",
    "evidence": "gallery-site",
    "years_hit": [],
-   "note": "哈弗猛龙 interior gallery, page title names the model"
+   "note": "哈弗猛龙 interior gallery, page title names the model",
+   "serve_as": "assets/img/interiors/haval-menglong-2023.jpg?v=2"
   },
   {
    "model": "volkswagen-id6-interior-protection-kit-2021",
@@ -1069,7 +1105,8 @@
    "source_page": "https://www.autohome.com.cn/cars/imgs-6055-x-10-x/0.html",
    "evidence": "gallery-site",
    "years_hit": [],
-   "note": "ID.6 CROZZ interior gallery, page title names the model"
+   "note": "ID.6 CROZZ interior gallery, page title names the model",
+   "serve_as": "assets/img/interiors/volkswagen-id6-interior-protection-kit-2021.jpg?v=2"
   },
   {
    "model": "changan-qiyuan-a07-2023",
@@ -1081,7 +1118,8 @@
    "source_page": "https://www.autohome.com.cn/cars/imgs-7209-x-10-x/0.html",
    "evidence": "gallery-site",
    "years_hit": [],
-   "note": "长安启源A07 interior gallery, page year 2025-2026款"
+   "note": "长安启源A07 interior gallery, page year 2025-2026款",
+   "serve_as": "assets/img/interiors/changan-qiyuan-a07-2023.jpg?v=2"
   },
   {
    "model": "geely-ex5-em-i-interior-protection-kit-2025-2027",
@@ -1093,7 +1131,8 @@
    "source_page": "https://www.autohome.com.cn/cars/imgs-7650-x-10-x/0.html",
    "evidence": "gallery-site",
    "years_hit": [],
-   "note": "银河E5 interior gallery, page year 2025-2026款"
+   "note": "银河E5 interior gallery, page year 2025-2026款",
+   "serve_as": "assets/img/interiors/geely-ex5-em-i-interior-protection-kit-2025-2027.jpg?v=2"
   },
   {
    "model": "land-rover-range-rover-sport-2023-2027",
@@ -1105,7 +1144,8 @@
    "source_page": "https://www.autohome.com.cn/cars/imgs-850-x-10-x/0.html",
    "evidence": "gallery-site",
    "years_hit": [],
-   "note": "揽胜运动 interior gallery, page year 2025-2026款"
+   "note": "揽胜运动 interior gallery, page year 2025-2026款",
+   "serve_as": "assets/img/interiors/land-rover-range-rover-sport-2023-2027.jpg?v=2"
   },
   {
    "model": "gac-emzoom-gs3-2023-2027",
@@ -1117,7 +1157,8 @@
    "source_page": "https://www.autohome.com.cn/cars/imgs-3495-x-10-x/0.html",
    "evidence": "gallery-site",
    "years_hit": [],
-   "note": "传祺GS3 interior gallery, page year 2025-2026款"
+   "note": "传祺GS3 interior gallery, page year 2025-2026款",
+   "serve_as": "assets/img/interiors/gac-emzoom-gs3-2023-2027.jpg?v=2"
   },
   {
    "model": "volkswagen-t6-2019",
@@ -1141,7 +1182,8 @@
    "source_page": "https://www.autohome.com.cn/cars/imgs-8140/0.html",
    "evidence": "gallery-site",
    "years_hit": [],
-   "note": "长安启源A06 interior gallery, spec 2026款"
+   "note": "长安启源A06 interior gallery, spec 2026款",
+   "serve_as": "assets/img/interiors/changan-qiyuan-a06-2026-2027.jpg?v=2"
   },
   {
    "model": "porsche-panamera-type-1-protection-kit-2017-2023",
@@ -1177,7 +1219,8 @@
    "source_page": "https://www.autohome.com.cn/cars/imgs-3014-3019/0.html",
    "evidence": "gallery-site",
    "years_hit": [],
-   "note": "Flying Spur interior gallery, spec 2024款 Flying Spur V8"
+   "note": "Flying Spur interior gallery, spec 2024款 Flying Spur V8",
+   "serve_as": "assets/img/interiors/bentley-flying-spur-type2-interior-protection-kit-2020-2024.jpg?v=2"
   },
   {
    "model": "peugeot-5008-interior-protection-kit-2025-2027",
@@ -1190,7 +1233,8 @@
    "source_url": "https://images.prismic.io/carwow/ZzyBBK8jQArT1BqC_2024Peugeot5008interior.jpg",
    "evidence": "editorial-gallery",
    "years_hit": [],
-   "note": "new-generation 5008 cabin, 21-inch panoramic curved display, i-Toggles strip, compact wheel with the new shield badge; replaces the previous-generation cabin this row was serving; third-row and seven-seat boot frames from the same shoot confirm the 5008 rather than the 3008"
+   "note": "new-generation 5008 cabin, 21-inch panoramic curved display, i-Toggles strip, compact wheel with the new shield badge; replaces the previous-generation cabin this row was serving; third-row and seven-seat boot frames from the same shoot confirm the 5008 rather than the 3008",
+   "serve_as": "assets/img/interiors/peugeot-5008-interior-protection-kit-2025-2027.jpg?v=2"
   },
   {
    "model": "volvo-ex30-2025-2027",
@@ -1203,7 +1247,8 @@
    "source_url": "https://images.prismic.io/carwow/aTxAeXNYClf9oHuT_2025VolvoEX30interior.jpg",
    "evidence": "editorial-gallery",
    "years_hit": [],
-   "note": "EX30 cabin with the single centre screen and no driver display; replaces the frame with the showroom crowd behind the glass; windscreen shows a hedge, no people, plates or lettering."
+   "note": "EX30 cabin with the single centre screen and no driver display; replaces the frame with the showroom crowd behind the glass; windscreen shows a hedge, no people, plates or lettering.",
+   "serve_as": "assets/img/interiors/volvo-ex30-2025-2027.jpg?v=2"
   },
   {
    "model": "cadillac-ct5-2022-2024",
@@ -1460,7 +1505,8 @@
    "source_page": "https://www.motortrend.com/news/inside-redesigned-2019-mercedes-benz-g-class",
    "source_url": "https://hips.hearstapps.com/mtg-prod/65cd491f8311150008354fd1/2019-mercedes-benz-g-class-dashboard-01.jpg",
    "evidence": "editorial; Mercedes badge on the wheel, W463 2019-on twin-screen cabin, LHD; centred view of the dash with both vents and the centre stack; desert hillside through the glass",
-   "years_hit": []
+   "years_hit": [],
+   "serve_as": "assets/img/interiors/mercedes-benz-g-class-2019-2024.jpg?v=2"
   },
   {
    "model": "kia-sorento-interior-protection-kit-2021-2023",
@@ -1472,7 +1518,8 @@
    "source_page": "https://www.motortrend.com/reviews/2021-kia-sorento-interior-review",
    "source_url": "https://hips.hearstapps.com/mtg-prod/65a38b14dad09f0008c8170c/2021-kia-sorento-x-line-2.jpg",
    "evidence": "editorial; Kia badge on the wheel, MQ Sorento cabin, LHD; centred full-dash view, wood trim across the dash, brown quilted seats; woodland through the glass, no printed material in frame",
-   "years_hit": []
+   "years_hit": [],
+   "serve_as": "assets/img/interiors/kia-sorento-interior-protection-kit-2021-2023.jpg?v=2"
   },
   {
    "model": "land-rover-range-rover-sport-2013-2016",
@@ -1484,7 +1531,8 @@
    "source_page": "https://www.motortrend.com/reviews/2014-range-rover-sport-first-drive",
    "source_url": "https://hips.hearstapps.com/mtg-prod/65ca24f6ea801e00080606e7/2014-range-rover-sport-interior-cockpit.jpg",
    "evidence": "editorial; Range Rover lettering on the wheel, L494 cabin, LHD; driver-side view of dash and centre console; meadow through the glass",
-   "years_hit": []
+   "years_hit": [],
+   "serve_as": "assets/img/interiors/land-rover-range-rover-sport-2013-2016.jpg?v=2"
   },
   {
    "model": "kia-soul-2020-2022",
@@ -1496,7 +1544,8 @@
    "source_page": "https://www.caranddriver.com/photos/g26470889/2020-kia-soul-first-drive-gallery/",
    "source_url": "https://hips.hearstapps.com/hmg-prod/images/2020-kia-soul-gt-line-turbo-109-2-1563332373.jpg",
    "evidence": "editorial; Kia badge on the wheel, third-generation Soul cabin, LHD; dash full width with the passenger door in frame; brick building through the glass",
-   "years_hit": []
+   "years_hit": [],
+   "serve_as": "assets/img/interiors/kia-soul-2020-2022.jpg?v=2"
   },
   {
    "model": "haval-h9-interior-protection-kit-2021-2024",
@@ -1508,7 +1557,8 @@
    "source_page": "https://www.autohome.com.cn/cars/imgs-3298-66484-10-x/0.html",
    "source_url": "https://car3.autoimg.cn/cardfs/product/g31/M0B/F5/A4/1400x0_1_q95_autohomecar__ChxoHWYoVzOASh50AFnwjyu6Q-E496.jpg",
    "evidence": "editorial; Haval badge on the wheel, H9 facelift cabin with the portrait screen, LHD; centred full-dash view, orange leather; plain bright glass",
-   "years_hit": []
+   "years_hit": [],
+   "serve_as": "assets/img/interiors/haval-h9-interior-protection-kit-2021-2024.jpg?v=2"
   },
   {
    "model": "volkswagen-teramont-interior-protection-kit-2024-2025",
@@ -1520,7 +1570,8 @@
    "source_page": "https://www.autohome.com.cn/cars/imgs-4232-69914-10-x/0.html",
    "source_url": "https://car2.autoimg.cn/cardfs/product/g31/M09/38/D1/1400x0_1_q95_autohomecar__ChxoHmeyvvaAVPFzAB5bWP8SOxg098.jpg",
    "evidence": "editorial; VW badge on the wheel, Teramont cabin with the wide twin-screen dash, LHD; centred full-dash view; plain light glass",
-   "years_hit": []
+   "years_hit": [],
+   "serve_as": "assets/img/interiors/volkswagen-teramont-interior-protection-kit-2024-2025.jpg?v=2"
   },
   {
    "model": "baic-bj40c-2023-2025",
@@ -1532,7 +1583,8 @@
    "source_page": "https://www.autohome.com.cn/cars/imgs-623-64285-10-x/0.html",
    "source_url": "https://car2.autoimg.cn/cardfs/product/g31/M00/30/5F/1400x0_1_q95_autohomecar__ChxoHWXuZuWAYvqsABtJN3-sq7I785.jpg",
    "evidence": "editorial; BAIC badge on the wheel, BJ40 cabin, LHD; centred full-dash view, green leather seats; a wall and a tree through the glass",
-   "years_hit": []
+   "years_hit": [],
+   "serve_as": "assets/img/interiors/baic-bj40c-2023-2025.jpg?v=2"
   },
   {
    "model": "im-ls6-2026-2027",
@@ -1544,7 +1596,8 @@
    "source_page": "https://www.autohome.com.cn/cars/imgs-7305-78966-10-x/0.html",
    "source_url": "https://car2.autoimg.cn/cardfs/product/g34/M08/FA/32/1400x0_1_q95_autohomecar__ChxpWGqfsnmAJ0OIACduEGbzra0630.jpg",
    "evidence": "editorial; IM badge on the wheel, LS6 cabin with the full-width screen, LHD; centred full-dash view, white leather; plain bright glass",
-   "years_hit": []
+   "years_hit": [],
+   "serve_as": "assets/img/interiors/im-ls6-2026-2027.jpg?v=2"
   },
   {
    "model": "lynk-co-07-2024",
@@ -1556,7 +1609,8 @@
    "source_page": "https://www.autohome.com.cn/cars/imgs-5576-68030-10-x/0.html",
    "source_url": "https://car3.autoimg.cn/cardfs/product/g31/M02/1F/09/1400x0_1_q95_autohomecar__ChxoHWY_VC2AHlE1AClSgyi7vgc377.jpg",
    "evidence": "editorial; Lynk and Co badge on the wheel, 07 cabin with the portrait screen, LHD; centred full-dash view, pale leather; plain bright glass",
-   "years_hit": []
+   "years_hit": [],
+   "serve_as": "assets/img/interiors/lynk-co-07-2024.jpg?v=2"
   },
   {
    "model": "audi-q2-2017-2026",
@@ -1572,7 +1626,8 @@
     2017,
     2024
    ],
-   "note": "Left-hand drive. Straight-on symmetrical view from between the rear seats. This frame shows the cabin with the rotary MMI controller and covers 2017 to mid-2024. Audi changed the Q2's infotainment and virtual cockpit in mid-2024, so 2025-2026 are not what this photograph shows."
+   "note": "Left-hand drive. Straight-on symmetrical view from between the rear seats. This frame shows the cabin with the rotary MMI controller and covers 2017 to mid-2024. Audi changed the Q2's infotainment and virtual cockpit in mid-2024, so 2025-2026 are not what this photograph shows.",
+   "serve_as": "assets/img/interiors/audi-q2-2017-2026.jpg?v=2"
   },
   {
    "model": "mercedes-benz-glc-class-2023-2027",
@@ -1588,7 +1643,8 @@
     2023,
     2026
    ],
-   "note": "Left-hand drive, X254 generation. Straight-on from between the rear seats: both front seat backs along the bottom of the frame, the whole centre console up the middle, the full dash width from driver's door to passenger's door with both outer air vents in shot. Sienna-brown leather seats and lower dash, black upper dash, dark open-pore wood on the dash and doors with a fine red pinstripe, gloss black console top. Centre portrait screen shows the navigation map with route and search fields; driver's display shows the digital speedo. Through the glass, window by window: windscreen a plain pale concrete wall with vertical seams and no lettering; left front window the same wall plus the driver's door mirror, whose glass reflects bare tree branches against a pale sky; right front window the same wall plus the passenger mirror, also reflecting bare branches and sky. Nothing legible or identifiable in any of the three. No people, no plate, no watermark. This is the X254 launch cabin as shown at the June 2022 world premiere and sold from model year 2023; it represents 2023-2026, and the row's 2027 year is not covered by this photograph."
+   "note": "Left-hand drive, X254 generation. Straight-on from between the rear seats: both front seat backs along the bottom of the frame, the whole centre console up the middle, the full dash width from driver's door to passenger's door with both outer air vents in shot. Sienna-brown leather seats and lower dash, black upper dash, dark open-pore wood on the dash and doors with a fine red pinstripe, gloss black console top. Centre portrait screen shows the navigation map with route and search fields; driver's display shows the digital speedo. Through the glass, window by window: windscreen a plain pale concrete wall with vertical seams and no lettering; left front window the same wall plus the driver's door mirror, whose glass reflects bare tree branches against a pale sky; right front window the same wall plus the passenger mirror, also reflecting bare branches and sky. Nothing legible or identifiable in any of the three. No people, no plate, no watermark. This is the X254 launch cabin as shown at the June 2022 world premiere and sold from model year 2023; it represents 2023-2026, and the row's 2027 year is not covered by this photograph.",
+   "serve_as": "assets/img/interiors/mercedes-benz-glc-class-2023-2027.jpg?v=2"
   },
   {
    "model": "toyota-fortuner-2019-2026",
@@ -1604,7 +1660,8 @@
     2021,
     2026
    ],
-   "note": "Left-hand drive, 2021-on AN160 facelift. Straight-on from between the front seats: full dash width and the whole centre console in frame, both front seats along the bottom. Black dash top and door uppers, tan leather seats and knee pads, gloss black console with the automatic shifter, 8-inch touchscreen flanked by knobs, twin-dial instrument cluster. Screen: Toyota infotainment menu with a source list, no map. Through the glass, window by window: windscreen a bay of water with a long low bridge running left to the shoreline and a distant tower right of centre, plus a green band across the lower windscreen and along the left A-pillar that reads as a reflection or the windscreen's own tint band and cannot be identified; rear-view mirror a reflected interior with a light headrest and seat tops, nothing more identifiable; driver's window water and sky past the A-pillar; passenger window water and sky plus the door mirror housing. No people, no plate, no signage, no watermark. This is the 2021-on facelift cabin and covers 2021-2026; the 2019-2020 pre-facelift dash is a gap on this row."
+   "note": "Left-hand drive, 2021-on AN160 facelift. Straight-on from between the front seats: full dash width and the whole centre console in frame, both front seats along the bottom. Black dash top and door uppers, tan leather seats and knee pads, gloss black console with the automatic shifter, 8-inch touchscreen flanked by knobs, twin-dial instrument cluster. Screen: Toyota infotainment menu with a source list, no map. Through the glass, window by window: windscreen a bay of water with a long low bridge running left to the shoreline and a distant tower right of centre, plus a green band across the lower windscreen and along the left A-pillar that reads as a reflection or the windscreen's own tint band and cannot be identified; rear-view mirror a reflected interior with a light headrest and seat tops, nothing more identifiable; driver's window water and sky past the A-pillar; passenger window water and sky plus the door mirror housing. No people, no plate, no signage, no watermark. This is the 2021-on facelift cabin and covers 2021-2026; the 2019-2020 pre-facelift dash is a gap on this row.",
+   "serve_as": "assets/img/interiors/toyota-fortuner-2019-2026.jpg?v=2"
   },
   {
    "model": "cadillac-escalade-2021-2023",
@@ -1620,7 +1677,8 @@
     2021,
     2023
    ],
-   "note": "Left-hand drive, Cadillac crest on the wheel. Frame 068 of the launch set. Camera between the second-row seats, full dash width, both front seats and the whole console in shot. Pale greige leather seats, door cards and console sides, dark grey dash top, open-pore wood inlay across the dash and the console lid. Screens: centre display on the app grid, driver's display showing the trip readout over the car's camera view of the ground ahead, no map open. Through the glass, window by window: windscreen shows a desert hillside, boulders and a corner of a glass-fronted building at the right, nothing legible; left door window shows a white Escalade from the same press fleet parked outside, no plate and no people; left mirror shows that car's flank and desert; right door window shows desert and Joshua trees; right mirror shows the car's own flank and desert. No people anywhere, no signage, no plate, no watermark."
+   "note": "Left-hand drive, Cadillac crest on the wheel. Frame 068 of the launch set. Camera between the second-row seats, full dash width, both front seats and the whole console in shot. Pale greige leather seats, door cards and console sides, dark grey dash top, open-pore wood inlay across the dash and the console lid. Screens: centre display on the app grid, driver's display showing the trip readout over the car's camera view of the ground ahead, no map open. Through the glass, window by window: windscreen shows a desert hillside, boulders and a corner of a glass-fronted building at the right, nothing legible; left door window shows a white Escalade from the same press fleet parked outside, no plate and no people; left mirror shows that car's flank and desert; right door window shows desert and Joshua trees; right mirror shows the car's own flank and desert. No people anywhere, no signage, no plate, no watermark.",
+   "serve_as": "assets/img/interiors/cadillac-escalade-2021-2023.jpg?v=2"
   },
   {
    "model": "cadillac-vistiq-2026-2027",
@@ -1635,7 +1693,8 @@
    "years_hit": [
     2026
    ],
-   "note": "Left-hand drive. Straight-on from between the rear seats: both front seat backs along the bottom of the frame, the whole centre console up the middle, the full dash width with both outer vents, and the entire 33-inch display in shot. Light grey leather seats and door panels, open-pore wood on dash and doors, black upper dash and console surround, silver speaker grilles. The 33-inch display shows the home screen with app tiles and an energy-efficiency readout in the driver's section; the lower console screen shows climate controls; no map. Through the glass, window by window: windscreen a paved road curving away to the left, a clipped hedge and shrubs, trees, a low modern building with a timber pergola at the right, and a lamp post, nothing legible; left front window road, grass verge and trees, the driver's door mirror showing the car's own red flank and greenery; right front window hedge, lawn and trees, the car's own red bodywork visible below the passenger door mirror. No people, no plate, no watermark, no legible signage. This is a 2026 VISTIQ and it covers 2026; the row's 2027 year is not covered by this photograph."
+   "note": "Left-hand drive. Straight-on from between the rear seats: both front seat backs along the bottom of the frame, the whole centre console up the middle, the full dash width with both outer vents, and the entire 33-inch display in shot. Light grey leather seats and door panels, open-pore wood on dash and doors, black upper dash and console surround, silver speaker grilles. The 33-inch display shows the home screen with app tiles and an energy-efficiency readout in the driver's section; the lower console screen shows climate controls; no map. Through the glass, window by window: windscreen a paved road curving away to the left, a clipped hedge and shrubs, trees, a low modern building with a timber pergola at the right, and a lamp post, nothing legible; left front window road, grass verge and trees, the driver's door mirror showing the car's own red flank and greenery; right front window hedge, lawn and trees, the car's own red bodywork visible below the passenger door mirror. No people, no plate, no watermark, no legible signage. This is a 2026 VISTIQ and it covers 2026; the row's 2027 year is not covered by this photograph.",
+   "serve_as": "assets/img/interiors/cadillac-vistiq-2026-2027.jpg?v=2"
   },
   {
    "model": "mg-er6-2021",
@@ -1769,7 +1828,8 @@
    "source_page": "",
    "source_url": "",
    "evidence": "delivered by the interiors lane; photograph read by eye at full size: no watermark, no third-party name or logo in frame, no dealer signage or price board, no person, left-hand drive. The car carries its own badge, which main ruled acceptable at 02:37. Lockup present at x964-1091 y741-785, identical to the other cards. Source records not supplied with this batch.",
-   "years_hit": []
+   "years_hit": [],
+   "serve_as": "assets/img/interiors/gac-empow-2024-2027.jpg?v=2"
   },
   {
    "model": "jaecoo-j8-2025-2027",

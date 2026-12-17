@@ -19,7 +19,8 @@
    "license_class": "unclear",
    "source_page": "https://car.autohome.com.cn/pic/series/403-10.html",
    "evidence": "autohome 中控方向盘 gallery for 雷克萨斯ES, page title names the series; frame is the 2026款 300h cabin with the Lexus badge on the wheel; no people, no watermark; 3840x2880 original cropped to 3:2",
-   "years_hit": []
+   "years_hit": [],
+   "serve_as": "assets/img/interiors/lexus-es-2026-2027.jpg?v=2"
   },
   {
    "model": "chevrolet-corvette-interior-protection-kit-2026",
@@ -30,7 +31,8 @@
    "license_class": "unclear",
    "source_page": "https://car.autohome.com.cn/pic/series/387-10.html",
    "evidence": "autohome 中控方向盘 gallery for 科尔维特, page title names the series; 2024款 Stingray cabin; Chevrolet Corvette C8 Stingray badge on the wheel; no people, no watermark",
-   "years_hit": []
+   "years_hit": [],
+   "serve_as": "assets/img/interiors/chevrolet-corvette-interior-protection-kit-2026.jpg?v=2"
   },
   {
    "model": "land-rover-range-rover-discovery-2019-2023-sport-2019-2023",
@@ -41,7 +43,8 @@
    "license_class": "unclear",
    "source_page": "https://car.autohome.com.cn/pic/series/5536-10.html",
    "evidence": "autohome 中控方向盘 gallery for 发现运动, page title names the series; 2025款 249PS cabin; Land Rover Discovery Sport badge on the wheel; no people, no watermark",
-   "years_hit": []
+   "years_hit": [],
+   "serve_as": "assets/img/interiors/land-rover-range-rover-discovery-2019-2023-sport-2019-2023.jpg?v=2"
   },
   {
    "model": "lexus-gx-2022-2023",
@@ -52,7 +55,8 @@
    "license_class": "press",
    "source_page": "https://pressroom.lexus.com/album/2022-lexus-gx/",
    "evidence": "Lexus USA Newsroom album titled 2022 Lexus GX; frame is the GX 460 J150 dashboard with the Lexus badge on the wheel; J150 generation, not the 2024 J250; press photography, no people, no watermark",
-   "years_hit": []
+   "years_hit": [],
+   "serve_as": "assets/img/interiors/lexus-gx-2022-2023.jpg?v=2"
   },
   {
    "model": "volkswagen-golf-gti-type1-2021-2022",

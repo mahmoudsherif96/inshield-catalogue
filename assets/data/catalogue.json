@@ -1186,7 +1186,7 @@
        ]
       }
      ],
-     "interior": "assets/img/interiors/bmw-x3-2025.jpg",
+     "interior": "assets/img/interiors/bmw-x3-2025.jpg?v=2",
      "pieces": [
       {
        "n": "1",
@@ -2953,7 +2953,7 @@
        ]
       }
      ],
-     "interior": "assets/img/interiors/bmw-7-series-2023-2025.jpg",
+     "interior": "assets/img/interiors/bmw-7-series-2023-2025.jpg?v=2",
      "pieces": [
       {
        "n": "1",
@@ -4744,7 +4744,7 @@
        ]
       }
      ],
-     "interior": "assets/img/interiors/bmw-x1-2019-2022.jpg",
+     "interior": "assets/img/interiors/bmw-x1-2019-2022.jpg?v=2",
      "ownPageOnly": true,
      "pieces": [
       {
@@ -6958,7 +6958,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/interiors/byd-e2-2023.jpg"
+     "interior": "assets/img/interiors/byd-e2-2023.jpg?v=2"
     },
     {
      "id": "byd-dolphin-surf-2025-2027",
@@ -12734,7 +12734,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/interiors/mercedes-benz-v-class-2024-2025.jpg"
+     "interior": "assets/img/interiors/mercedes-benz-v-class-2024-2025.jpg?v=2"
     },
     {
      "id": "mercedes-benz-marco-polo-2024-2025",
@@ -13304,7 +13304,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/interiors/mercedes-benz-glc-class-2023-2027.jpg"
+     "interior": "assets/img/interiors/mercedes-benz-glc-class-2023-2027.jpg?v=2"
     },
     {
      "id": "mercedes-benz-s-class-580-2023-2026",
@@ -13379,7 +13379,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/interiors/mercedes-benz-s-class-580-2023-2026.jpg"
+     "interior": "assets/img/interiors/mercedes-benz-s-class-580-2023-2026.jpg?v=2"
     },
     {
      "id": "mercedes-benz-eqs-class-2024-2026",
@@ -14022,7 +14022,7 @@
       }
      ],
      "ownPageOnly": true,
-     "interior": "assets/img/interiors/mercedes-benz-g-class-2019-2024.jpg"
+     "interior": "assets/img/interiors/mercedes-benz-g-class-2019-2024.jpg?v=2"
     },
     {
      "id": "mercedes-benz-eqc-class-2020-2024",
@@ -14438,7 +14438,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/interiors/mercedes-benz-a-class-2019-2022.jpg"
+     "interior": "assets/img/interiors/mercedes-benz-a-class-2019-2022.jpg?v=2"
     },
     {
      "id": "mercedes-benz-s-class-2021-2026",
@@ -14521,7 +14521,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/interiors/mercedes-benz-s-class-2021-2026.jpg"
+     "interior": "assets/img/interiors/mercedes-benz-s-class-2021-2026.jpg?v=2"
     }
    ]
   },
@@ -15903,7 +15903,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/interiors/audi-q2-2017-2026.jpg"
+     "interior": "assets/img/interiors/audi-q2-2017-2026.jpg?v=2"
     },
     {
      "id": "audi-a5-2025-2027",
@@ -15977,7 +15977,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/interiors/audi-a5-2025-2027.jpg"
+     "interior": "assets/img/interiors/audi-a5-2025-2027.jpg?v=2"
     },
     {
      "id": "audi-a3-2021-2027",
@@ -16484,7 +16484,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/interiors/audi-a4-2019-2024.jpg"
+     "interior": "assets/img/interiors/audi-a4-2019-2024.jpg?v=2"
     }
    ]
   },
@@ -18567,7 +18567,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/cadillac-escalade-iql-2025-2027.jpg"
+     "interior": "assets/img/interiors/cadillac-escalade-iql-2025-2027.jpg?v=2"
     },
     {
      "id": "cadillac-escalade-iq-2025-2027",
@@ -18947,7 +18947,7 @@
        "canonical": "Display Screen"
       }
      ],
-     "interior": "assets/img/interiors/cadillac-lyriq-2023-2024.jpg"
+     "interior": "assets/img/interiors/cadillac-lyriq-2023-2024.jpg?v=2"
     },
     {
      "id": "cadillac-ct5-2022-2024",
@@ -19118,7 +19118,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/cadillac-ct4-2020-2024.jpg"
+     "interior": "assets/img/interiors/cadillac-ct4-2020-2024.jpg?v=2"
     },
     {
      "id": "cadillac-lyriq-v-2026-2027",
@@ -19309,7 +19309,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/cadillac-xt6-2020-2024.jpg"
+     "interior": "assets/img/interiors/cadillac-xt6-2020-2024.jpg?v=2"
     },
     {
      "id": "cadillac-xt5-2017-2026",
@@ -19517,7 +19517,7 @@
        "ar": "الأبواب"
       }
      ],
-     "interior": "assets/img/interiors/cadillac-xt6-2020-2025.jpg"
+     "interior": "assets/img/interiors/cadillac-xt6-2020-2025.jpg?v=2"
     },
     {
      "id": "cadillac-vistiq-2026-2027",
@@ -19566,7 +19566,7 @@
        ]
       }
      ],
-     "interior": "assets/img/interiors/cadillac-vistiq-2026-2027.jpg",
+     "interior": "assets/img/interiors/cadillac-vistiq-2026-2027.jpg?v=2",
      "pieces": [
       {
        "n": "1",
@@ -19734,7 +19734,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/cadillac-escalade-esv-2025.jpg"
+     "interior": "assets/img/interiors/cadillac-escalade-esv-2025.jpg?v=2"
     },
     {
      "id": "cadillac-escalade-v-2023",
@@ -19964,7 +19964,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/cadillac-escalade-2021-2023.jpg"
+     "interior": "assets/img/interiors/cadillac-escalade-2021-2023.jpg?v=2"
     },
     {
      "id": "cadillac-escalade-2025",
@@ -20067,7 +20067,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/cadillac-escalade-2025.jpg"
+     "interior": "assets/img/interiors/cadillac-escalade-2025.jpg?v=2"
     },
     {
      "id": "cadillac-ct6-2023",
@@ -20194,7 +20194,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/cadillac-ct6-2023.jpg"
+     "interior": "assets/img/interiors/cadillac-ct6-2023.jpg?v=2"
     },
     {
      "id": "cadillac-ct5-2020-2024",
@@ -20536,7 +20536,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/volkswagen-passat-interior-protection-kit-2025-2027.jpg"
+     "interior": "assets/img/interiors/volkswagen-passat-interior-protection-kit-2025-2027.jpg?v=2"
     },
     {
      "id": "volkswagen-tayron-interior-protection-kit-2025-2027",
@@ -20781,7 +20781,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/volkswagen-teramont-interior-protection-kit-2024-2025.jpg"
+     "interior": "assets/img/interiors/volkswagen-teramont-interior-protection-kit-2024-2025.jpg?v=2"
     },
     {
      "id": "volkswagen-tiguan-interior-protection-kit-2024-2027",
@@ -21028,7 +21028,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/volkswagen-id6-interior-protection-kit-2021.jpg"
+     "interior": "assets/img/interiors/volkswagen-id6-interior-protection-kit-2021.jpg?v=2"
     },
     {
      "id": "volkswagen-passat-interior-protection-kit-2020-2024",
@@ -21131,7 +21131,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/volkswagen-passat-interior-protection-kit-2020-2024.jpg"
+     "interior": "assets/img/interiors/volkswagen-passat-interior-protection-kit-2020-2024.jpg?v=2"
     },
     {
      "id": "volkswagen-t-roc-interior-protection-kit-2018-2024",
@@ -21603,7 +21603,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/volkswagen-id-4-corzz-interior-protection-kit-2021-2024.jpg"
+     "interior": "assets/img/interiors/volkswagen-id-4-corzz-interior-protection-kit-2021-2024.jpg?v=2"
     },
     {
      "id": "volkswagen-id-4x-interior-protection-kit-2021-2024",
@@ -22293,7 +22293,7 @@
        "canonical": "Steering Wheel Trim"
       }
      ],
-     "interior": "assets/img/interiors/volkswagen-polo-type2-2020.jpg"
+     "interior": "assets/img/interiors/volkswagen-polo-type2-2020.jpg?v=2"
     },
     {
      "id": "volkswagen-polo-2018",
@@ -23134,7 +23134,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/haval-chitu-interior-protection-kit-2021.jpg"
+     "interior": "assets/img/interiors/haval-chitu-interior-protection-kit-2021.jpg?v=2"
     },
     {
      "id": "haval-dargo-2022",
@@ -23471,7 +23471,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/haval-h6-interior-protection-kit-2021.jpg"
+     "interior": "assets/img/interiors/haval-h6-interior-protection-kit-2021.jpg?v=2"
     },
     {
      "id": "haval-h9-interior-protection-kit-2021-2024",
@@ -23543,7 +23543,7 @@
      ],
      "pageAlias": "haval-h9-interior-protection-kit-2024",
      "pageAliasNote": "year ranges overlap; recorded so the page is not lost, pending the sheet title-band review",
-     "interior": "assets/img/interiors/haval-h9-interior-protection-kit-2021-2024.jpg"
+     "interior": "assets/img/interiors/haval-h9-interior-protection-kit-2021-2024.jpg?v=2"
     },
     {
      "id": "haval-h9-interior-protection-kit-2024",
@@ -23733,7 +23733,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/haval-menglong-2023.jpg"
+     "interior": "assets/img/interiors/haval-menglong-2023.jpg?v=2"
     },
     {
      "id": "haval-shenshou-interior-protection-kit-2022",
@@ -23783,7 +23783,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/haval-shenshou-interior-protection-kit-2022.jpg"
+     "interior": "assets/img/interiors/haval-shenshou-interior-protection-kit-2022.jpg?v=2"
     },
     {
      "id": "haval-xiolmax-interior-protection-kit-2023",
@@ -23888,7 +23888,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/haval-h7-interior-protection-kit-2025-2027.jpg"
+     "interior": "assets/img/interiors/haval-h7-interior-protection-kit-2025-2027.jpg?v=2"
     },
     {
      "id": "haval-h6-interior-protection-kit-2026-2027",
@@ -23990,7 +23990,7 @@
       }
      ],
      "ownPageOnly": true,
-     "interior": "assets/img/interiors/haval-f7-interior-protection-kit-2019-2021.jpg"
+     "interior": "assets/img/interiors/haval-f7-interior-protection-kit-2019-2021.jpg?v=2"
     },
     {
      "id": "haval-h6-2022-2025",
@@ -24050,7 +24050,7 @@
      ],
      "pageAlias": "haval-h6-interior-protection-kit-2023",
      "pageAliasNote": "year ranges overlap; recorded so the page is not lost, pending the sheet title-band review",
-     "interior": "assets/img/interiors/haval-h6-2022-2025.jpg"
+     "interior": "assets/img/interiors/haval-h6-2022-2025.jpg?v=2"
     }
    ]
   },
@@ -24298,7 +24298,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/changan-qiyuan-a07-2023.jpg"
+     "interior": "assets/img/interiors/changan-qiyuan-a07-2023.jpg?v=2"
     },
     {
      "id": "changan-qiyuan-a06-2026-2027",
@@ -24358,7 +24358,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/changan-qiyuan-a06-2026-2027.jpg"
+     "interior": "assets/img/interiors/changan-qiyuan-a06-2026-2027.jpg?v=2"
     },
     {
      "id": "changan-uni-v-2027",
@@ -24425,7 +24425,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/changan-uni-v-2027.jpg",
+     "interior": "assets/img/interiors/changan-uni-v-2027.jpg?v=2",
      "ownPageOnly": true
     },
     {
@@ -24488,7 +24488,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/changan-uni-v-2022-2026-pre-cut-film.jpg",
+     "interior": "assets/img/interiors/changan-uni-v-2022-2026-pre-cut-film.jpg?v=2",
      "ownPageOnly": true
     },
     {
@@ -24796,7 +24796,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/changan-eado-2024-2027.jpg"
+     "interior": "assets/img/interiors/changan-eado-2024-2027.jpg?v=2"
     },
     {
      "id": "changan-uni-t-interior-protection-kit-2023-2025",
@@ -24841,7 +24841,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/changan-uni-t-interior-protection-kit-2023-2025.jpg"
+     "interior": "assets/img/interiors/changan-uni-t-interior-protection-kit-2023-2025.jpg?v=2"
     },
     {
      "id": "changan-cs85-interior-protection-kit-2022",
@@ -25141,7 +25141,7 @@
        "piecesFrom": "LANE-AUDI-MAHMOUD.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/changan-uni-v-2022-2026.jpg"
+     "interior": "assets/img/interiors/changan-uni-v-2022-2026.jpg?v=2"
     }
    ]
   },
@@ -25378,7 +25378,7 @@
        ]
       }
      ],
-     "interior": "assets/img/interiors/kia-sportage-2026-2027.jpg",
+     "interior": "assets/img/interiors/kia-sportage-2026-2027.jpg?v=2",
      "pieces": [
       {
        "n": "1",
@@ -25660,7 +25660,7 @@
        ]
       }
      ],
-     "interior": "assets/img/interiors/kia-sorento-interior-protection-kit-2021-2023.jpg",
+     "interior": "assets/img/interiors/kia-sorento-interior-protection-kit-2021-2023.jpg?v=2",
      "ownPageOnly": true,
      "pageDroppedNote": "The band printed inside the borrowed page reads \"Kia Sorento Prime 2018-2021\"; this row is 2021-2023, so that drawing is a different car's years. Dropped 2026-12-16.",
      "pieces": [
@@ -25954,7 +25954,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/kia-stinger-gt-interior-protection-kit-2018-2020.jpg"
+     "interior": "assets/img/interiors/kia-stinger-gt-interior-protection-kit-2018-2020.jpg?v=2"
     },
     {
      "id": "kia-soul-2020-2022",
@@ -25989,7 +25989,7 @@
        ]
       }
      ],
-     "interior": "assets/img/interiors/kia-soul-2020-2022.jpg",
+     "interior": "assets/img/interiors/kia-soul-2020-2022.jpg?v=2",
      "pieces": [
       {
        "n": "1",
@@ -26362,7 +26362,7 @@
        ]
       }
      ],
-     "interior": "assets/img/interiors/kia-carnival-2022-2024.jpg",
+     "interior": "assets/img/interiors/kia-carnival-2022-2024.jpg?v=2",
      "pieces": [
       {
        "n": "1",
@@ -26471,7 +26471,7 @@
        ]
       }
      ],
-     "interior": "assets/img/interiors/kia-xceed-2021-2025.jpg",
+     "interior": "assets/img/interiors/kia-xceed-2021-2025.jpg?v=2",
      "pieces": [
       {
        "n": "1",
@@ -26582,7 +26582,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/geely-coolray-2027.jpg",
+     "interior": "assets/img/interiors/geely-coolray-2027.jpg?v=2",
      "ownPageOnly": true
     },
     {
@@ -26643,7 +26643,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/geely-ex5-2024-2027.jpg"
+     "interior": "assets/img/interiors/geely-ex5-2024-2027.jpg?v=2"
     },
     {
      "id": "geely-ex5-em-i-interior-protection-kit-2025-2027",
@@ -26698,7 +26698,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/geely-ex5-em-i-interior-protection-kit-2025-2027.jpg"
+     "interior": "assets/img/interiors/geely-ex5-em-i-interior-protection-kit-2025-2027.jpg?v=2"
     },
     {
      "id": "geely-monjaro-2022-2027",
@@ -26951,7 +26951,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/geely-okavango-interior-protection-kit-2024-2025.jpg"
+     "interior": "assets/img/interiors/geely-okavango-interior-protection-kit-2024-2025.jpg?v=2"
     },
     {
      "id": "geely-starray-interior-protection-kit-2023-2025",
@@ -27188,7 +27188,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/geely-okavango-interior-protection-kit-2020-2023.jpg"
+     "interior": "assets/img/interiors/geely-okavango-interior-protection-kit-2020-2023.jpg?v=2"
     },
     {
      "id": "geely-coolray-interior-protection-kit-2020-2022",
@@ -27481,7 +27481,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/land-rover-range-rover-vogue-2013-2016.jpg"
+     "interior": "assets/img/interiors/land-rover-range-rover-vogue-2013-2016.jpg?v=2"
     },
     {
      "id": "land-rover-range-rover-sport-2013-2016",
@@ -27620,7 +27620,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/land-rover-range-rover-sport-2013-2016.jpg"
+     "interior": "assets/img/interiors/land-rover-range-rover-sport-2013-2016.jpg?v=2"
     },
     {
      "id": "land-rover-range-rover-interior-protection-kit-2023-2024",
@@ -27910,7 +27910,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/land-rover-range-rover-sport-2023-2027.jpg"
+     "interior": "assets/img/interiors/land-rover-range-rover-sport-2023-2027.jpg?v=2"
     },
     {
      "id": "land-rover-range-rover-discovery-2019-2023-sport-2019-2023",
@@ -28037,7 +28037,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/land-rover-range-rover-discovery-2019-2023-sport-2019-2023.jpg"
+     "interior": "assets/img/interiors/land-rover-range-rover-discovery-2019-2023-sport-2019-2023.jpg?v=2"
     },
     {
      "id": "land-rover-range-rover-discovery-2021-2027",
@@ -28189,7 +28189,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/land-rover-range-rover-discovery-2021-2027.jpg"
+     "interior": "assets/img/interiors/land-rover-range-rover-discovery-2021-2027.jpg?v=2"
     },
     {
      "id": "land-rover-range-rover-velar-2019-2023",
@@ -28738,7 +28738,7 @@
        "ar": "اضاءه الصالون"
       }
      ],
-     "interior": "assets/img/interiors/baic-beijing-bj30-2024.jpg"
+     "interior": "assets/img/interiors/baic-beijing-bj30-2024.jpg?v=2"
     },
     {
      "id": "baic-beijing-bj40-2024",
@@ -28854,7 +28854,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/baic-beijing-bj40-2024.jpg"
+     "interior": "assets/img/interiors/baic-beijing-bj40-2024.jpg?v=2"
     },
     {
      "id": "baic-beijing-212-2024",
@@ -28969,7 +28969,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/baic-beijing-212-2024.jpg"
+     "interior": "assets/img/interiors/baic-beijing-212-2024.jpg?v=2"
     },
     {
      "id": "baic-beijing-bj60-2022-2027",
@@ -29084,7 +29084,7 @@
        "canonical": "LED Reading"
       }
      ],
-     "interior": "assets/img/interiors/baic-beijing-bj60-2022-2027.jpg"
+     "interior": "assets/img/interiors/baic-beijing-bj60-2022-2027.jpg?v=2"
     },
     {
      "id": "baic-beijing-bj60e-2024",
@@ -29338,7 +29338,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/baic-bj40-2024.jpg"
+     "interior": "assets/img/interiors/baic-bj40-2024.jpg?v=2"
     },
     {
      "id": "baic-bj40c-2023-2025",
@@ -29429,7 +29429,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/baic-bj40c-2023-2025.jpg"
+     "interior": "assets/img/interiors/baic-bj40c-2023-2025.jpg?v=2"
     },
     {
      "id": "baic-bj30-2024-2027",
@@ -29547,7 +29547,7 @@
        "canonical": "LED Reading"
       }
      ],
-     "interior": "assets/img/interiors/baic-bj30-2024-2027.jpg"
+     "interior": "assets/img/interiors/baic-bj30-2024-2027.jpg?v=2"
     },
     {
      "id": "baic-x55-2023-2027",
@@ -30053,7 +30053,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/chevrolet-corvette-interior-protection-kit-2026.jpg"
+     "interior": "assets/img/interiors/chevrolet-corvette-interior-protection-kit-2026.jpg?v=2"
     },
     {
      "id": "chevrolet-corvette-interior-protection-kit-2025-2026",
@@ -30144,7 +30144,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/chevrolet-corvette-interior-protection-kit-2025-2026.jpg"
+     "interior": "assets/img/interiors/chevrolet-corvette-interior-protection-kit-2025-2026.jpg?v=2"
     },
     {
      "id": "chevrolet-corvette-interior-protection-kit-2023-2024",
@@ -30697,7 +30697,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/chevrolet-volt-interior-protection-kit-2015.jpg"
+     "interior": "assets/img/interiors/chevrolet-volt-interior-protection-kit-2015.jpg?v=2"
     }
    ]
   },
@@ -30820,7 +30820,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/porsche-panamera-type-2-protection-kit-2017-2023.jpg"
+     "interior": "assets/img/interiors/porsche-panamera-type-2-protection-kit-2017-2023.jpg?v=2"
     },
     {
      "id": "porsche-cayenne-2024-2025",
@@ -31155,7 +31155,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/porsche-panamera-protection-kit-2018-2023.jpg"
+     "interior": "assets/img/interiors/porsche-panamera-protection-kit-2018-2023.jpg?v=2"
     },
     {
      "id": "porsche-panamera-type-1-protection-kit-2017-2023",
@@ -31596,7 +31596,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/porsche-cayenne-2019-2023.jpg"
+     "interior": "assets/img/interiors/porsche-cayenne-2019-2023.jpg?v=2"
     },
     {
      "id": "porsche-718-protection-kit-2017-2024",
@@ -32404,7 +32404,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/interiors/skoda-scala-protection-kit-2019-2027.jpg"
+     "interior": "assets/img/interiors/skoda-scala-protection-kit-2019-2027.jpg?v=2"
     },
     {
      "id": "skoda-karoq-protection-kit-2018-2026",
@@ -33793,7 +33793,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/citroen-c5-aircross-2027-interior-protection-2027.jpg"
+     "interior": "assets/img/interiors/citroen-c5-aircross-2027-interior-protection-2027.jpg?v=2"
     },
     {
      "id": "citroen-c3-2020-2024",
@@ -33886,7 +33886,7 @@
       }
      ],
      "ownPageOnly": true,
-     "interior": "assets/img/interiors/citroen-c5-2023-2026.jpg"
+     "interior": "assets/img/interiors/citroen-c5-2023-2026.jpg?v=2"
     },
     {
      "id": "citroen-grand-c4-2022-2027",
@@ -34089,7 +34089,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/gac-s9-2026-2027.jpg"
+     "interior": "assets/img/interiors/gac-s9-2026-2027.jpg?v=2"
     },
     {
      "id": "gac-gs5-2018",
@@ -34808,7 +34808,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/gac-empow-2024-2027.jpg"
+     "interior": "assets/img/interiors/gac-empow-2024-2027.jpg?v=2"
     },
     {
      "id": "gac-gs4-max-2024-2027",
@@ -34992,7 +34992,7 @@
        "canonical": "Steering Wheel Trim"
       }
      ],
-     "interior": "assets/img/interiors/gac-emzoom-gs3-2023-2027.jpg"
+     "interior": "assets/img/interiors/gac-emzoom-gs3-2023-2027.jpg?v=2"
     }
    ]
   },
@@ -35103,7 +35103,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/peugeot-3008-interior-protection-kit-2024.jpg"
+     "interior": "assets/img/interiors/peugeot-3008-interior-protection-kit-2024.jpg?v=2"
     },
     {
      "id": "peugeot-5008-interior-protection-kit-2025-2027",
@@ -35218,7 +35218,7 @@
        "canonical": "LED Reading"
       }
      ],
-     "interior": "assets/img/interiors/peugeot-5008-interior-protection-kit-2025-2027.jpg"
+     "interior": "assets/img/interiors/peugeot-5008-interior-protection-kit-2025-2027.jpg?v=2"
     },
     {
      "id": "peugeot-3008-interior-protection-kit-2025-2027",
@@ -35436,7 +35436,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/peugeot-5008-interior-protection-kit-2024.jpg"
+     "interior": "assets/img/interiors/peugeot-5008-interior-protection-kit-2024.jpg?v=2"
     },
     {
      "id": "peugeot-408-interior-protection-kit-2023-2027",
@@ -35618,7 +35618,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/peugeot-peugeot-2008-2021-2026-interior-protection-kit-pre-cut-film-2008-2026.jpg"
+     "interior": "assets/img/interiors/peugeot-peugeot-2008-2021-2026-interior-protection-kit-pre-cut-film-2008-2026.jpg?v=2"
     }
    ]
   },
@@ -35790,7 +35790,7 @@
        ]
       }
      ],
-     "interior": "assets/img/interiors/toyota-corolla-2023-2027.jpg",
+     "interior": "assets/img/interiors/toyota-corolla-2023-2027.jpg?v=2",
      "pieces": [
       {
        "n": "1",
@@ -36046,7 +36046,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/toyota-hilux-2020-2022.jpg"
+     "interior": "assets/img/interiors/toyota-hilux-2020-2022.jpg?v=2"
     },
     {
      "id": "toyota-highlander-2021-2024",
@@ -36210,7 +36210,7 @@
        ]
       }
      ],
-     "interior": "assets/img/interiors/toyota-fortuner-2019-2026.jpg",
+     "interior": "assets/img/interiors/toyota-fortuner-2019-2026.jpg?v=2",
      "pieces": [
       {
        "n": "1",
@@ -36313,7 +36313,7 @@
        ]
       }
      ],
-     "interior": "assets/img/interiors/toyota-corolla-2020-2022.jpg",
+     "interior": "assets/img/interiors/toyota-corolla-2020-2022.jpg?v=2",
      "pieces": [
       {
        "n": "1",
@@ -36845,7 +36845,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/bentley-flying-spur-type2-interior-protection-kit-2020-2024.jpg"
+     "interior": "assets/img/interiors/bentley-flying-spur-type2-interior-protection-kit-2020-2024.jpg?v=2"
     },
     {
      "id": "bentley-flying-spur-type1-interior-protection-kit-2020-2024",
@@ -37754,7 +37754,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/deepal-s09-2025.jpg"
+     "interior": "assets/img/interiors/deepal-s09-2025.jpg?v=2"
     },
     {
      "id": "deepal-s07-2026-2027",
@@ -37972,7 +37972,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/deepal-s07-2024.jpg"
+     "interior": "assets/img/interiors/deepal-s07-2024.jpg?v=2"
     },
     {
      "id": "deepal-s05-2024-2027",
@@ -38418,7 +38418,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/hongqi-h5-2018.jpg"
+     "interior": "assets/img/interiors/hongqi-h5-2018.jpg?v=2"
     },
     {
      "id": "hongqi-h5-2023",
@@ -38468,7 +38468,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/hongqi-h5-2023.jpg"
+     "interior": "assets/img/interiors/hongqi-h5-2023.jpg?v=2"
     },
     {
      "id": "hongqi-h9-2021",
@@ -39439,7 +39439,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/lynk-co-z20-2025.jpg"
+     "interior": "assets/img/interiors/lynk-co-z20-2025.jpg?v=2"
     },
     {
      "id": "lynk-co-07-2024",
@@ -39494,7 +39494,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/lynk-co-07-2024.jpg"
+     "interior": "assets/img/interiors/lynk-co-07-2024.jpg?v=2"
     },
     {
      "id": "lynk-co-06-2024",
@@ -39766,7 +39766,7 @@
        "canonical": "Dashboard Trim"
       }
      ],
-     "interior": "assets/img/interiors/aston-martin-vantage-2025-2027.jpg"
+     "interior": "assets/img/interiors/aston-martin-vantage-2025-2027.jpg?v=2"
     },
     {
      "id": "aston-martin-db12-interior-protection-kit-2024-2025",
@@ -39822,7 +39822,7 @@
        "canonical": "Center Console"
       }
      ],
-     "interior": "assets/img/interiors/aston-martin-db12-interior-protection-kit-2024-2025.jpg"
+     "interior": "assets/img/interiors/aston-martin-db12-interior-protection-kit-2024-2025.jpg?v=2"
     },
     {
      "id": "aston-martin-vantage-2019-2023",
@@ -40097,7 +40097,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/aston-martin-dbx-interior-protection-kit-2022-2024.jpg"
+     "interior": "assets/img/interiors/aston-martin-dbx-interior-protection-kit-2022-2024.jpg?v=2"
     },
     {
      "id": "aston-martin-dbs-2018-2023",
@@ -40212,7 +40212,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/aston-martin-dbs-2018-2023.jpg"
+     "interior": "assets/img/interiors/aston-martin-dbs-2018-2023.jpg?v=2"
     },
     {
      "id": "aston-martin-db11-2018-2023",
@@ -40616,7 +40616,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/honda-pilot-2018-2022.jpg"
+     "interior": "assets/img/interiors/honda-pilot-2018-2022.jpg?v=2"
     },
     {
      "id": "honda-e-np1-2022-2024",
@@ -41198,7 +41198,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/seat-arona-2019-2022.jpg"
+     "interior": "assets/img/interiors/seat-arona-2019-2022.jpg?v=2"
     },
     {
      "id": "seat-ibiza-2026-2027",
@@ -41366,7 +41366,7 @@
       }
      ],
      "ownPageOnly": true,
-     "interior": "assets/img/interiors/seat-leon-interior-protection-kit-2021-2027.jpg"
+     "interior": "assets/img/interiors/seat-leon-interior-protection-kit-2021-2027.jpg?v=2"
     },
     {
      "id": "seat-leon-interior-protection-kit-2019-2020",
@@ -41578,7 +41578,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/volvo-ex30-2025-2027.jpg"
+     "interior": "assets/img/interiors/volvo-ex30-2025-2027.jpg?v=2"
     },
     {
      "id": "volvo-xc90-2023-2024",
@@ -42746,7 +42746,7 @@
        "piecesFrom": "lane-acura-to-bestune.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/arcfox-alfa-s-2021-2027.jpg"
+     "interior": "assets/img/interiors/arcfox-alfa-s-2021-2027.jpg?v=2"
     },
     {
      "id": "arcfox-kaola-2023",
@@ -43063,7 +43063,7 @@
      ],
      "ownPageOnly": true,
      "pageDroppedNote": "The band inside the borrowed page reads \"Arcfox Alpha T5\"; this row is the Alfa T, a different model. Dropped 2026-12-16 on the band read.",
-     "interior": "assets/img/interiors/arcfox-alfa-t-2024.jpg"
+     "interior": "assets/img/interiors/arcfox-alfa-t-2024.jpg?v=2"
     }
    ]
   },
@@ -43747,7 +43747,7 @@
        ]
       }
      ],
-     "interior": "assets/img/interiors/hyundai-tucson-2025-2027.jpg",
+     "interior": "assets/img/interiors/hyundai-tucson-2025-2027.jpg?v=2",
      "pieces": [
       {
        "n": "1",
@@ -43849,7 +43849,7 @@
        ]
       }
      ],
-     "interior": "assets/img/interiors/hyundai-tucson-2020-2024.jpg",
+     "interior": "assets/img/interiors/hyundai-tucson-2020-2024.jpg?v=2",
      "pieces": [
       {
        "n": "1",
@@ -44488,7 +44488,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/im-ls6-2026-2027.jpg"
+     "interior": "assets/img/interiors/im-ls6-2026-2027.jpg?v=2"
     },
     {
      "id": "im-l6-2024-2025",
@@ -44567,7 +44567,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/im-l6-2024-2025.jpg"
+     "interior": "assets/img/interiors/im-l6-2024-2025.jpg?v=2"
     },
     {
      "id": "im-5-2025",
@@ -44952,7 +44952,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/nissan-qashqai-type2-protection-kit-2017-2020.jpg"
+     "interior": "assets/img/interiors/nissan-qashqai-type2-protection-kit-2017-2020.jpg?v=2"
     },
     {
      "id": "nissan-qashqai-type1-protection-kit-2017-2020",
@@ -45043,7 +45043,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/nissan-qashqai-type1-protection-kit-2017-2020.jpg"
+     "interior": "assets/img/interiors/nissan-qashqai-type1-protection-kit-2017-2020.jpg?v=2"
     },
     {
      "id": "nissan-qashqai-2022-2026",
@@ -45944,7 +45944,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/xpeng-g9-2023-2025.jpg"
+     "interior": "assets/img/interiors/xpeng-g9-2023-2025.jpg?v=2"
     },
     {
      "id": "xpeng-g6-2025",
@@ -47360,7 +47360,7 @@
        "piecesFrom": "lane-acura-to-bestune.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/rolls-royce-wraith-protection-kit-2014-2024.jpg"
+     "interior": "assets/img/interiors/rolls-royce-wraith-protection-kit-2014-2024.jpg?v=2"
     },
     {
      "id": "rolls-royce-phantom-2018-2024",
@@ -47878,7 +47878,7 @@
        "piecesFrom": "lane-f.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/subaru-impreza-protection-kit-2020-2023.jpg"
+     "interior": "assets/img/interiors/subaru-impreza-protection-kit-2020-2023.jpg?v=2"
     }
    ]
   },
@@ -48101,7 +48101,7 @@
        "piecesFrom": "lane-f.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/tesla-model-y-protection-kit-2020-2024.jpg"
+     "interior": "assets/img/interiors/tesla-model-y-protection-kit-2020-2024.jpg?v=2"
     },
     {
      "id": "tesla-model-x-protection-kit-2020-2024",
@@ -48878,7 +48878,7 @@
        "piecesFrom": "lane-acura-to-bestune.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/avatr-12-2024-2025.jpg"
+     "interior": "assets/img/interiors/avatr-12-2024-2025.jpg?v=2"
     },
     {
      "id": "avatr-11-2023-2025",
@@ -49186,7 +49186,7 @@
       }
      ],
      "ownPageOnly": true,
-     "interior": "assets/img/interiors/cupra-formentor-2021-2027.jpg"
+     "interior": "assets/img/interiors/cupra-formentor-2021-2027.jpg?v=2"
     }
    ]
   },
@@ -49531,7 +49531,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/infiniti-qx80-2020.jpg"
+     "interior": "assets/img/interiors/infiniti-qx80-2020.jpg?v=2"
     },
     {
      "id": "infiniti-qx80-2018",
@@ -49949,7 +49949,7 @@
        "piecesFrom": "lane-acura-to-bestune.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/jaguar-xj-2016.jpg"
+     "interior": "assets/img/interiors/jaguar-xj-2016.jpg?v=2"
     },
     {
      "id": "jaguar-i-pace-2021-2024",
@@ -50715,7 +50715,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/icar-v27-2026-2027.jpg"
+     "interior": "assets/img/interiors/icar-v27-2026-2027.jpg?v=2"
     },
     {
      "id": "icar-v23-2025",
@@ -50806,7 +50806,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/icar-v23-2025.jpg"
+     "interior": "assets/img/interiors/icar-v23-2025.jpg?v=2"
     },
     {
      "id": "icar-03-2024",
@@ -51150,7 +51150,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/jaecoo-j7-2026-2027.jpg"
+     "interior": "assets/img/interiors/jaecoo-j7-2026-2027.jpg?v=2"
     }
    ]
   },
@@ -51763,7 +51763,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/lexus-es-2026-2027.jpg"
+     "interior": "assets/img/interiors/lexus-es-2026-2027.jpg?v=2"
     },
     {
      "id": "lexus-es-2025",
@@ -51878,7 +51878,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/lexus-es-2025.jpg"
+     "interior": "assets/img/interiors/lexus-es-2025.jpg?v=2"
     },
     {
      "id": "lexus-lx-2017-2021",
@@ -52191,7 +52191,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/lexus-gx-2022-2023.jpg"
+     "interior": "assets/img/interiors/lexus-gx-2022-2023.jpg?v=2"
     },
     {
      "id": "lexus-is-2021-2024",
@@ -53160,7 +53160,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/interiors/opel-grandland-2025-2027.jpg"
+     "interior": "assets/img/interiors/opel-grandland-2025-2027.jpg?v=2"
     },
     {
      "id": "opel-insignia-protection-kit-2019-2023",
@@ -53390,7 +53390,7 @@
       }
      ],
      "ownPageOnly": true,
-     "interior": "assets/img/interiors/alpine-a110-2018-2024.jpg"
+     "interior": "assets/img/interiors/alpine-a110-2018-2024.jpg?v=2"
     }
    ]
   },
@@ -53735,7 +53735,7 @@
        "ar": "الشاشة الرئيسية"
       }
      ],
-     "interior": "assets/img/interiors/ford-expedition-2022-2024.jpg"
+     "interior": "assets/img/interiors/ford-expedition-2022-2024.jpg?v=2"
     }
    ]
   },
@@ -53795,7 +53795,7 @@
        "ar": "العدادات"
       }
      ],
-     "interior": "assets/img/interiors/great-wall-poer-2025-2027.jpg"
+     "interior": "assets/img/interiors/great-wall-poer-2025-2027.jpg?v=2"
     },
     {
      "id": "great-wall-poer-2022",
@@ -54041,7 +54041,7 @@
        "piecesFrom": "lane-acura-to-bestune.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/li-l6-2024.jpg"
+     "interior": "assets/img/interiors/li-l6-2024.jpg?v=2"
     },
     {
      "id": "li-i6-2025",

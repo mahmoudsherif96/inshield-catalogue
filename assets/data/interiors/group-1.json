@@ -97,7 +97,8 @@
    "years_hit": [],
    "source": "bmwblog BMW 7 Series 2023 interior press gallery, BMW roundel verified",
    "name": "BMW 7 Series (G70)",
-   "years": "2023-2025"
+   "years": "2023-2025",
+   "serve_as": "assets/img/interiors/bmw-7-series-2023-2025.jpg?v=2"
   },
   {
    "model": "bmw-ix-2022-2025",
@@ -434,7 +435,8 @@
    "license_class": "licensed",
    "source_page": "https://commons.wikimedia.org/wiki/File%3AMercedes-AMG_S_63_E_PERFORMANCE_%28W223%29_interior.jpg",
    "evidence": "Commons file names generation W223 and the model",
-   "years_hit": []
+   "years_hit": [],
+   "serve_as": "assets/img/interiors/mercedes-benz-s-class-2021-2026.jpg?v=2"
   },
   {
    "model": "mg-4-ev-2025",
@@ -561,7 +563,8 @@
    "years_hit": [],
    "source": "bimmertoday 2021 X3 G01 LCI interior, BMW roundel verified",
    "name": "BMW X3 (G01 LCI)",
-   "years": "2025"
+   "years": "2025",
+   "serve_as": "assets/img/interiors/bmw-x3-2025.jpg?v=2"
   },
   {
    "model": "bmw-3-series-2023-2027",
@@ -680,7 +683,8 @@
    "years_hit": [],
    "source": "drivespark gallery, V-Class facelift dash, Mercedes star verified",
    "name": "Mercedes-Benz V-Class (W447 facelift)",
-   "years": "2024-2025"
+   "years": "2024-2025",
+   "serve_as": "assets/img/interiors/mercedes-benz-v-class-2024-2025.jpg?v=2"
   },
   {
    "model": "bmw-z4-2020-2025",
@@ -714,7 +718,8 @@
    "source_page": "https://www.fletcherjonesmbnewport.com/",
    "evidence": "dealer-gallery",
    "years_hit": [],
-   "note": "W223 S-Class cockpit; own file, distinct from the S-Class 2021-2026 row"
+   "note": "W223 S-Class cockpit; own file, distinct from the S-Class 2021-2026 row",
+   "serve_as": "assets/img/interiors/mercedes-benz-s-class-580-2023-2026.jpg?v=2"
   },
   {
    "model": "byd-seal-ev-2025",
@@ -923,7 +928,8 @@
    "license_class": "press",
    "source_page": "https://www.audi.com/en/images/detail/audi-a5-sedan-126587",
    "evidence": "audi.com official photo database, alt text names the model and \"Cockpit\"",
-   "years_hit": []
+   "years_hit": [],
+   "serve_as": "assets/img/interiors/audi-a5-2025-2027.jpg?v=2"
   },
   {
    "model": "audi-q3-2026-2027",
@@ -1470,14 +1476,16 @@
    "name": "BMW X1 (F48 LCI)",
    "years": "2019-2022",
    "file": "assets/img/interiors/bmw-x1-2019-2022.jpg",
-   "source": "Parkers gallery"
+   "source": "Parkers gallery",
+   "serve_as": "assets/img/interiors/bmw-x1-2019-2022.jpg?v=2"
   },
   {
    "model": "mercedes-benz-a-class-2019-2022",
    "name": "Mercedes-Benz A-Class (W177)",
    "years": "2019-2022",
    "file": "assets/img/interiors/mercedes-benz-a-class-2019-2022.jpg",
-   "source": "autoevolution gallery"
+   "source": "autoevolution gallery",
+   "serve_as": "assets/img/interiors/mercedes-benz-a-class-2019-2022.jpg?v=2"
   },
   {
    "model": "mercedes-benz-cla-class-2024-2025",
@@ -1616,7 +1624,8 @@
    "source_page": "https://gmauthority.com/blog/2024/07/",
    "evidence": "official-press",
    "years_hit": [],
-   "note": "2025 Escalade cockpit press frame; ESV row keeps its own file so the two rows never share an image"
+   "note": "2025 Escalade cockpit press frame; ESV row keeps its own file so the two rows never share an image",
+   "serve_as": "assets/img/interiors/cadillac-escalade-esv-2025.jpg?v=2"
   },
   {
    "model": "audi-a4-2019-2024",
@@ -1630,7 +1639,8 @@
    "evidence": "title-year; cropped re-add by the audit lane at 02:50, delivered in review bundle ab1e1ca. The frame is the same licensed photograph, cropped; provenance carried over from the pulled record unchanged.",
    "years_hit": [
     2019
-   ]
+   ],
+   "serve_as": "assets/img/interiors/audi-a4-2019-2024.jpg?v=2"
   }
  ],
  "pulled": [

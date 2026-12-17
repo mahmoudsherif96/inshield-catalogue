@@ -352,7 +352,8 @@
    "source_page": "https://commons.wikimedia.org/wiki/File%3ALEXUS_ES_300h_%28XZ10%29_SECOND_FACELIFT_INTERIOR.jpg",
    "evidence": "commons-category-title",
    "years_hit": [],
-   "share_reason": "Same XZ10 ES generation; the photo shows the second-facelift cabin that both rows carry."
+   "share_reason": "Same XZ10 ES generation; the photo shows the second-facelift cabin that both rows carry.",
+   "serve_as": "assets/img/interiors/lexus-es-2025.jpg?v=2"
   },
   {
    "model": "lexus-lc-2024",
@@ -819,7 +820,8 @@
    "source_page": "https://commons.wikimedia.org/wiki/File:2026_Lepas_L6_EV_(Thailand)_interior.jpg",
    "evidence": "commons-file",
    "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
+   "note": "photograph from Wikimedia Commons",
+   "serve_as": "assets/img/interiors/im-l6-2024-2025.jpg?v=2"
   },
   {
    "model": "im-ls8-2026-2027",
@@ -867,7 +869,8 @@
    "source_page": "https://commons.wikimedia.org/wiki/File:2026_Lepas_L6_EV_(Thailand)_interior.jpg",
    "evidence": "commons-file",
    "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
+   "note": "photograph from Wikimedia Commons",
+   "serve_as": "assets/img/interiors/li-l6-2024.jpg?v=2"
   },
   {
    "model": "renault-koleos-2020-2024",
@@ -891,7 +894,8 @@
    "source_page": "https://commons.wikimedia.org/wiki/File:1948_Rolls-Royce_Silver_Wraith_James_Young_drophead_intR_(5012706704).jpg",
    "evidence": "commons-file",
    "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
+   "note": "photograph from Wikimedia Commons",
+   "serve_as": "assets/img/interiors/rolls-royce-wraith-protection-kit-2014-2024.jpg?v=2"
   },
   {
    "model": "seat-leon-interior-protection-kit-2021-2027",
@@ -903,7 +907,8 @@
    "source_page": "https://commons.wikimedia.org/wiki/File:SEAT_Leon_Cupra_-_wn%C4%99trze_(MSP16).jpg",
    "evidence": "commons-file",
    "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
+   "note": "photograph from Wikimedia Commons",
+   "serve_as": "assets/img/interiors/seat-leon-interior-protection-kit-2021-2027.jpg?v=2"
   },
   {
    "model": "skoda-superb-2025-2027",
@@ -951,7 +956,8 @@
    "source_page": "https://commons.wikimedia.org/wiki/File:2023_Toyota_Hilux_Champ_2.4_Diesel_SWB_Attractive_Package_(Cockpit).jpg",
    "evidence": "commons-file",
    "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
+   "note": "photograph from Wikimedia Commons",
+   "serve_as": "assets/img/interiors/toyota-hilux-2020-2022.jpg?v=2"
   },
   {
    "model": "toyota-camry-2021-2024",
@@ -1000,7 +1006,8 @@
    "evidence": "dealer listing for a 2019 (69-plate) Qashqai Tekna, J11 facelift cabin; Nissan badge on the wheel, dash, screen and console in frame, no people",
    "years_hit": [
     2019
-   ]
+   ],
+   "serve_as": "assets/img/interiors/nissan-qashqai-type1-protection-kit-2017-2020.jpg?v=2"
   },
   {
    "model": "nissan-qashqai-type2-protection-kit-2017-2020",
@@ -1013,7 +1020,8 @@
    "evidence": "Commons file names the 2019 J11 facelift Tekna; Nissan badge on the wheel, full dash and console; top band cropped to drop a person seen through the glass",
    "years_hit": [
     2019
-   ]
+   ],
+   "serve_as": "assets/img/interiors/nissan-qashqai-type2-protection-kit-2017-2020.jpg?v=2"
   },
   {
    "model": "porsche-cayenne-type2-protection-kit-2018",
@@ -1085,7 +1093,8 @@
    "source_page": "https://www.netcarshow.com/baic/2023-beijing_bj60/",
    "evidence": "manufacturer-press-gallery",
    "years_hit": [],
-   "note": "manufacturer press photograph (interior), via netcarshow.com"
+   "note": "manufacturer press photograph (interior), via netcarshow.com",
+   "serve_as": "assets/img/interiors/baic-beijing-bj60-2022-2027.jpg?v=2"
   },
   {
    "model": "citroen-c5-aircross-2027-interior-protection-2027",
@@ -1098,7 +1107,7 @@
    "evidence": "manufacturer-press-gallery",
    "years_hit": [],
    "note": "manufacturer press photograph (interior), via netcarshow.com",
-   "serve_as": null
+   "serve_as": "assets/img/interiors/citroen-c5-aircross-2027-interior-protection-2027.jpg?v=2"
   },
   {
    "model": "aston-martin-db12-interior-protection-kit-2024-2025",
@@ -1110,7 +1119,8 @@
    "source_page": "https://www.netcarshow.com/aston_martin/2024-db12/",
    "evidence": "manufacturer-press-gallery",
    "years_hit": [],
-   "note": "manufacturer press photograph (interior), via netcarshow.com"
+   "note": "manufacturer press photograph (interior), via netcarshow.com",
+   "serve_as": "assets/img/interiors/aston-martin-db12-interior-protection-kit-2024-2025.jpg?v=2"
   },
   {
    "model": "acura-adx-2025-2027",
@@ -1230,7 +1240,8 @@
    "source_page": "https://commons.wikimedia.org/wiki/File:Hongqi_H5_II_on_display_7.jpg",
    "evidence": "commons-file",
    "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
+   "note": "photograph from Wikimedia Commons",
+   "serve_as": "assets/img/interiors/hongqi-h5-2018.jpg?v=2"
   },
   {
    "model": "icar-03-2024",
@@ -1470,7 +1481,8 @@
    "source_page": "https://www.autohome.com.cn/cars/imgs-7331-x-10-x/0.html",
    "evidence": "manufacturer-press-gallery",
    "years_hit": [],
-   "note": "manufacturer official interior photograph, via autohome.com.cn"
+   "note": "manufacturer official interior photograph, via autohome.com.cn",
+   "serve_as": "assets/img/interiors/gac-s9-2026-2027.jpg?v=2"
   },
   {
    "model": "haval-m6-interior-protection-kit-2023",
@@ -1782,7 +1794,8 @@
    "source_page": "https://www.autohome.com.cn/cars/imgs-5824-x-10-x/0.html",
    "evidence": "manufacturer-press-gallery",
    "years_hit": [],
-   "note": "manufacturer official interior photograph, via autohome.com.cn"
+   "note": "manufacturer official interior photograph, via autohome.com.cn",
+   "serve_as": "assets/img/interiors/arcfox-alfa-s-2021-2027.jpg?v=2"
   },
   {
    "model": "arcfox-alfa-s5-2024-2027",
@@ -1806,7 +1819,8 @@
    "source_page": "https://www.autohome.com.cn/cars/imgs-5590-x-10-x/0.html",
    "evidence": "manufacturer-press-gallery",
    "years_hit": [],
-   "note": "manufacturer official interior photograph, via autohome.com.cn"
+   "note": "manufacturer official interior photograph, via autohome.com.cn",
+   "serve_as": "assets/img/interiors/arcfox-alfa-t-2024.jpg?v=2"
   },
   {
    "model": "arcfox-alfa-t5-2023-2027",
@@ -1842,7 +1856,8 @@
    "source_page": "https://www.autohome.com.cn/cars/imgs-7798-x-10-x/0.html",
    "evidence": "manufacturer-press-gallery",
    "years_hit": [],
-   "note": "manufacturer official interior photograph, via autohome.com.cn"
+   "note": "manufacturer official interior photograph, via autohome.com.cn",
+   "serve_as": "assets/img/interiors/baic-beijing-212-2024.jpg?v=2"
   },
   {
    "model": "bentley-bentayga-ewb-2023-2027",
@@ -1866,7 +1881,8 @@
    "source_page": "https://www.autohome.com.cn/cars/imgs-2429-x-10-x/0.html",
    "evidence": "manufacturer-press-gallery",
    "years_hit": [],
-   "note": "manufacturer official interior photograph, via autohome.com.cn"
+   "note": "manufacturer official interior photograph, via autohome.com.cn",
+   "serve_as": "assets/img/interiors/changan-eado-2024-2027.jpg?v=2"
   },
   {
    "model": "chevrolet-equinox-plus-interior-protection-kit-2024",
@@ -1891,7 +1907,7 @@
    "evidence": "manufacturer-press-gallery",
    "years_hit": [],
    "note": "manufacturer official interior photograph, via autohome.com.cn",
-   "serve_as": null
+   "serve_as": "assets/img/interiors/citroen-c5-2023-2026.jpg?v=2"
   },
   {
    "model": "dfsk-e5-2026-2027",
@@ -2240,7 +2256,8 @@
    "years_hit": [
     2022
    ],
-   "note": "DBX707 cabin on the UK press launch, full dash, flat-bottom wheel with the Aston wings, carbon console, yellow stitching; the only lettering is a factory glass-compliance label on the passenger window; trim is the 707, the performance version of the same 2022-2024 DBX."
+   "note": "DBX707 cabin on the UK press launch, full dash, flat-bottom wheel with the Aston wings, carbon console, yellow stitching; the only lettering is a factory glass-compliance label on the passenger window; trim is the 707, the performance version of the same 2022-2024 DBX.",
+   "serve_as": "assets/img/interiors/aston-martin-dbx-interior-protection-kit-2022-2024.jpg?v=2"
   },
   {
    "model": "alpine-a110-2018-2024",
@@ -2255,7 +2272,8 @@
    "years_hit": [
     2022
    ],
-   "note": "A110 S cabin from the passenger door, three-pod binnacle, flat-bottom wheel with the Alpine A badge, R/N/D push-button console, Sabelt seats, orange door trim; lettering limited to the Alpine badge and the Alpine script on the dash."
+   "note": "A110 S cabin from the passenger door, three-pod binnacle, flat-bottom wheel with the Alpine A badge, R/N/D push-button console, Sabelt seats, orange door trim; lettering limited to the Alpine badge and the Alpine script on the dash.",
+   "serve_as": "assets/img/interiors/alpine-a110-2018-2024.jpg?v=2"
   },
   {
    "model": "aston-martin-vantage-2025-2027",
@@ -2270,7 +2288,8 @@
    "years_hit": [
     2024
    ],
-   "note": "new-generation Vantage cabin on the 2024 UK launch, carbon dash, flat-bottom wheel with the Aston wings, angled centre stack, carbon transmission tunnel; glass shows summer foliage and the door mirror; the only lettering is the factory Bowers & Wilkins speaker grille on the dash top."
+   "note": "new-generation Vantage cabin on the 2024 UK launch, carbon dash, flat-bottom wheel with the Aston wings, angled centre stack, carbon transmission tunnel; glass shows summer foliage and the door mirror; the only lettering is the factory Bowers & Wilkins speaker grille on the dash top.",
+   "serve_as": "assets/img/interiors/aston-martin-vantage-2025-2027.jpg?v=2"
   },
   {
    "model": "cupra-formentor-2021-2027",
@@ -2285,7 +2304,8 @@
    "years_hit": [
     2025
    ],
-   "note": "right-hand-drive Formentor cabin from the driver's door, 12.9-inch floating touchscreen, copper-trimmed wheel, raised centre tunnel, bucket seats; the 2024-on facelift cabin, inside this row's 2021-2027 span; glass shows trees and an empty gravel track, lettering only on the factory navigation screen and the badge."
+   "note": "right-hand-drive Formentor cabin from the driver's door, 12.9-inch floating touchscreen, copper-trimmed wheel, raised centre tunnel, bucket seats; the 2024-on facelift cabin, inside this row's 2021-2027 span; glass shows trees and an empty gravel track, lettering only on the factory navigation screen and the badge.",
+   "serve_as": "assets/img/interiors/cupra-formentor-2021-2027.jpg?v=2"
   },
   {
    "model": "jaecoo-j7-2026-2027",
@@ -2300,7 +2320,8 @@
    "years_hit": [
     2025
    ],
-   "note": "J7 cabin down the centre line, 13.2-inch portrait touchscreen, flat-bottom wheel with JAECOO lettering, chunky gear selector, textured door cards; glass shows a hedge and grass verge, lettering only on the factory settings screen and the wheel badge."
+   "note": "J7 cabin down the centre line, 13.2-inch portrait touchscreen, flat-bottom wheel with JAECOO lettering, chunky gear selector, textured door cards; glass shows a hedge and grass verge, lettering only on the factory settings screen and the wheel badge.",
+   "serve_as": "assets/img/interiors/jaecoo-j7-2026-2027.jpg?v=2"
   },
   {
    "model": "icar-v23-2025",
@@ -2315,7 +2336,8 @@
    "years_hit": [
     2026
    ],
-   "note": "V23 cabin down the centre line, round-cornered dash with the BORN TO PLAY trim badge, portrait touchscreen showing the surround camera, three rotary dials, wheel with the iCAR badge, two-tone seats; cropped from the 4032x3024 original to drop the top of the windscreen and a no-entry sign outside; background is an empty paved car park; factory marks in frame are the BORN TO PLAY badge, the screen UI and a small glass-compliance label with a QR mark at the lower right of the windscreen."
+   "note": "V23 cabin down the centre line, round-cornered dash with the BORN TO PLAY trim badge, portrait touchscreen showing the surround camera, three rotary dials, wheel with the iCAR badge, two-tone seats; cropped from the 4032x3024 original to drop the top of the windscreen and a no-entry sign outside; background is an empty paved car park; factory marks in frame are the BORN TO PLAY badge, the screen UI and a small glass-compliance label with a QR mark at the lower right of the windscreen.",
+   "serve_as": "assets/img/interiors/icar-v23-2025.jpg?v=2"
   },
   {
    "model": "haval-h6-2022-2025",
@@ -2328,7 +2350,8 @@
    "source_url": "https://greatwall.eg/media/intDesignImages/new_h6_interior__.jpg",
    "evidence": "manufacturer-model-page",
    "years_hit": [],
-   "note": "Third-generation H6 cabin as sold in Egypt: cream dash, landscape centre screen, HAVAL badge readable on the wheel. Frame 1120x824, cropped to 1120x747, downscaled to 984x656, no upscaling."
+   "note": "Third-generation H6 cabin as sold in Egypt: cream dash, landscape centre screen, HAVAL badge readable on the wheel. Frame 1120x824, cropped to 1120x747, downscaled to 984x656, no upscaling.",
+   "serve_as": "assets/img/interiors/haval-h6-2022-2025.jpg?v=2"
   },
   {
    "model": "byd-e2-2023",
@@ -2341,7 +2364,8 @@
    "source_url": "https://global-img.bitauto.com/usercenter/autoalbum/20250407/332/w1920_yichecar_399420633226946.JPG",
    "evidence": "editorial-gallery",
    "years_hit": [],
-   "note": "BYD e2 cabin: floating centre screen, twin round vents, rotary selector on the gloss console, BYD badge legible on the wheel. 1920x1280, exactly the inset ratio, no crop needed. Parked cars and trees behind the glass, no people, no stickers. Model year confirmed as the 2023-on cabin against April 2023 Chinese launch photography."
+   "note": "BYD e2 cabin: floating centre screen, twin round vents, rotary selector on the gloss console, BYD badge legible on the wheel. 1920x1280, exactly the inset ratio, no crop needed. Parked cars and trees behind the glass, no people, no stickers. Model year confirmed as the 2023-on cabin against April 2023 Chinese launch photography.",
+   "serve_as": "assets/img/interiors/byd-e2-2023.jpg?v=2"
   },
   {
    "model": "avatr-07-2025-2027",

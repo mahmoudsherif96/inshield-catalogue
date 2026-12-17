@@ -92,7 +92,11 @@ for (const name of groups) {
       if (!fs.existsSync(abs)) { stat.missingFile.push(`${id} -> ${rel}`); continue; }
       const current = model.interior || '';
       if (current === serveRel) { stat.already++; stat.wired++; continue; }
-      if (current && !entry.supersedes) {
+      /* Same file, different version query: that is a cache-bust on bytes we already
+         ship, not a replacement, so it needs no supersedes. Anything that moves the
+         path still does, which is what stops a photo being swapped silently. */
+      const samePath = String(current).split('?')[0] === String(serveRel).split('?')[0];
+      if (current && !entry.supersedes && !samePath) {
         stat.keptExisting.push(`${id} keeps ${current} (entry wanted ${serveRel})`);
         stat.wired++;
         continue;

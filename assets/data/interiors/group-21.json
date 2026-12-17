@@ -19,7 +19,8 @@
    "note": "Wide cabin view from between the rear seats. Console-mounted T-bar gear lever and the physical climate panel date it to the pre-facelift E3 (2019-2023), not the 2024+ facelift. White studio background, so the glass shows only the white sweep; no people, no plates, no printed material. The yellow tag on the sun visor is the factory airbag label; the centre screen shows the car's own menu icons. Delivered file is the house card, not a bare photo: 1200x800 canvas of #2C2F36, the photograph inset at 984x656 at +108+72, InShield lockup bottom right, matching assets/img/interiors/bmw-x3-2026-2027.jpg.",
    "md5": "dede50c8d3422eba5c741f080b27bbd6",
    "bytes": 184769,
-   "date": "2026-12-16"
+   "date": "2026-12-16",
+   "serve_as": "assets/img/interiors/porsche-cayenne-2019-2023.jpg?v=2"
   },
   {
    "model": "hongqi-h5-2023",
@@ -40,7 +41,8 @@
    "note": "View from between the front seats looking forward over the console. Cabin is maroon/bordeaux leather on the seats, door cards and lower dash, with a brushed dark-wood band running across the dash and into the doors and a black upper dash and black leather wheel. The Hongqi red badge sits in the wheel centre. The centre screen is a large LANDSCAPE touchscreen standing on the dash and showing a Chinese settings menu; a slim row of silver climate switches sits below it. The centre console is a brushed-metal panel with a ROTARY CONTROLLER knob at its front, two cupholders and a padded armrest. The glass shows only a plain white studio sweep, including in the door glass and mirror; no people, no other cars, no printed material. A yellow factory warning label on the passenger sun visor is the only marking. Delivered file is the house card, not a bare photo: 1200x800 canvas of #2C2F36, the photograph inset at 984x656 at +108+72, InShield lockup bottom right, matching assets/img/interiors/bmw-x3-2026-2027.jpg.",
    "md5": "845708877330fd4c3881c7ae6fa878f8",
    "bytes": 167469,
-   "date": "2026-12-16"
+   "date": "2026-12-16",
+   "serve_as": "assets/img/interiors/hongqi-h5-2023.jpg?v=2"
   },
   {
    "model": "lynk-co-z20-2025",
@@ -60,7 +62,8 @@
    "note": "Driver's-side three-quarter view from between the seats. Two-tone cabin: pale grey/off-white dash top, door cards and console, black lower dash, carpet and floor mats. Squircle (flat-bottom, flat-top) two-spoke wheel in pale grey perforated leather with a black hub carrying the LYNK & CO badge. A thin digital instrument strip sits behind the wheel (reading 0). The centre screen is a large landscape touchscreen mounted high, showing a home page with a white Z20 against a city backdrop and Chinese app tiles. A slim silver switch bar sits under the screen, and the floating console carries a round chrome rotary gear selector, cupholders and a textured wireless-charging pad. OUTDOOR shot, not a studio: the windscreen and left door glass show a weathered grey concrete/plaster wall with a green climbing plant bearing small yellow flowers, and the door mirror shows pale sky. No people, no other cars, no printed material; the only text is the badge and the on-screen Chinese UI. A small factory label on the passenger sun visor is visible at the top right. Delivered file is the house card, not a bare photo: 1200x800 canvas of #2C2F36, the photograph inset at 984x656 at +108+72, InShield lockup bottom right, matching assets/img/interiors/bmw-x3-2026-2027.jpg.",
    "md5": "cb01cb9757b381583ee54459c495d0ed",
    "bytes": 176150,
-   "date": "2026-12-16"
+   "date": "2026-12-16",
+   "serve_as": "assets/img/interiors/lynk-co-z20-2025.jpg?v=2"
   },
   {
    "model": "jaguar-xj-2016",
@@ -78,7 +81,8 @@
    "note": "Full cabin from the rear seat: wheel and dash carry the frame, walnut veneer on door and dash, cream quilted Portfolio leather, rotary selector. Glass shows a lit showroom interior, no people, no signage; the door mirror shows the same room. Source is the JLR image pack for the 2016 XJ. 5184x3456 original, cropped only by resize.",
    "md5": "13d49ff201e992bd6f3c00b0bb27a145",
    "bytes": 177146,
-   "date": "2026-12-16"
+   "date": "2026-12-16",
+   "serve_as": "assets/img/interiors/jaguar-xj-2016.jpg?v=2"
   },
   {
    "model": "subaru-impreza-protection-kit-2020-2023",
@@ -96,7 +100,8 @@
    "note": "Wheel and cluster fill the left two-thirds, Starlink screen and climate panel at right; leather grain and dust visible, no people, no watermark. The top 5.5% of the original was cropped off to remove the factory EyeSight lettering printed on the windscreen, so no glass is in frame. 8510x5674 original. This is the tight driver's-side frame, kept because it is clean.",
    "md5": "38c85a5122385d81dac9cabcf60e7599",
    "bytes": 166345,
-   "date": "2026-12-16"
+   "date": "2026-12-16",
+   "serve_as": "assets/img/interiors/subaru-impreza-protection-kit-2020-2023.jpg?v=2"
   },
   {
    "model": "aston-martin-dbs-2018-2023",
@@ -114,7 +119,8 @@
    "note": "Wide cabin view from the open passenger door: wheel, instrument binnacle, centre stack with screen and glass gear buttons, tan leather with contrast stitching, carbon tunnel. Real photograph, leather grain and dust visible. Glass shows a plain white wall, concrete ground and one vertical pole; no people, no other car, nothing legible. The top 14% was cropped to take the factory airbag warning label off the sun visor. 4500x3000 original.",
    "md5": "c99f716fb9397e1b48d94ff771f9000e",
    "bytes": 185704,
-   "date": "2026-12-16"
+   "date": "2026-12-16",
+   "serve_as": "assets/img/interiors/aston-martin-dbs-2018-2023.jpg?v=2"
   },
   {
    "model": "baic-bj30-2024-2027",
@@ -133,7 +139,8 @@
    "note": "Replaced 2026-12-16: the previous image was a CG render, not a photograph. Both BJ30 rows are the same 2024 cabin, so this row and baic-beijing-bj30-2024 share a cabin but not a file. Autohome spec 67379, 2024 BJ30 1.5T hybrid standard. Glass: out-of-focus street behind the windscreen, nothing legible, no identifiable person.",
    "md5": "4bae6f012ab26b9c8ebce451ac616b2b",
    "bytes": 119356,
-   "date": "2026-12-16"
+   "date": "2026-12-16",
+   "serve_as": "assets/img/interiors/baic-bj30-2024-2027.jpg?v=2"
   },
   {
    "model": "baic-beijing-bj30-2024",
@@ -152,7 +159,8 @@
    "md5": "a4ca2b34284c79e7e0727904deb35f72",
    "bytes": 104747,
    "date": "2026-12-16",
-   "supersedes": true
+   "supersedes": true,
+   "serve_as": "assets/img/interiors/baic-beijing-bj30-2024.jpg?v=2"
   },
   {
    "model": "volkswagen-touareg-2019-2026",
@@ -228,7 +236,8 @@
    "note": "LEFT-HAND DRIVE. Studio frame of the Volt cabin from the passenger side: black and grey perforated leather, the bowtie wheel with the digital cluster behind it, the centre screen showing the efficiency ball at 60.0 mpg, and the button-and-knob climate stack below. Behind the glass is a plain studio backdrop, so the windscreen shows only the pale cyc wall and its floor line, no scenery, no people, no other cars, no printed material. Generation is the open question on this row: the gallery is titled 2015 Volt and the exterior frames in it are the first-generation car, but the rotary knob in the centre stack is a layout I cannot place with certainty on the 2011-2015 dash rather than the 2016 car, so treat the model year as unconfirmed until someone checks it against the row's 2015. Delivered file is the house card: 1200x800 canvas of #2C2F36, photograph inset at 984x656 at +108+72, InShield lockup bottom right.",
    "md5": "dbe5d4d788a1beab7a9e54731e1677f0",
    "bytes": 145265,
-   "date": "2026-12-16"
+   "date": "2026-12-16",
+   "serve_as": "assets/img/interiors/chevrolet-volt-interior-protection-kit-2015.jpg?v=2"
   },
   {
    "model": "chery-omoda-s5-2023",
@@ -263,7 +272,8 @@
    "note": "LEFT-HAND DRIVE. Pre-facelift NX4 cabin: hooded instrument cluster, portrait centre screen with its own button row beneath it, and shift buttons on the console bridge. The frame is cropped above the windscreen so no glass is in it at all, which is deliberate: the original carried a green emissions sticker and a QR code on the glass. Years: the row opens at 2020, but the 2020 model year of that row is the previous-generation TL, so this frame covers 2021-2024. Hyundai German press kit for the 2021 Tucson.",
    "md5": "058744e1450d36268d7a458a195a09f4",
    "bytes": 181022,
-   "date": "2026-12-16"
+   "date": "2026-12-16",
+   "serve_as": "assets/img/interiors/hyundai-tucson-2020-2024.jpg?v=2"
   },
   {
    "model": "hyundai-tucson-2025-2027",
@@ -281,7 +291,8 @@
    "note": "LEFT-HAND DRIVE. Facelift cabin: one continuous curved panel carries the instrument cluster and the centre screen, physical climate knobs below it, and no gear selector in the console. Through the windscreen: a dark glass-walled lobby with rope stanchions and a parasol beyond it, written as it is rather than as a plain background; no people, no other cars, no legible signage. Hyundai EU press kit for the facelift.",
    "md5": "411cbe55f2deecf8628d3027b2f26c81",
    "bytes": 147382,
-   "date": "2026-12-16"
+   "date": "2026-12-16",
+   "serve_as": "assets/img/interiors/hyundai-tucson-2025-2027.jpg?v=2"
   },
   {
    "model": "honda-pilot-2018-2022",
@@ -299,7 +310,8 @@
    "note": "LEFT-HAND DRIVE. The frame is the 2019 facelift cabin, and the row opens at 2018, which is the pre-facelift dash, so this frame covers 2019 onward. Through the windscreen: a dry hillside and mountains under a plain sky, nothing else. Editorial photograph from an Autoweek gallery.",
    "md5": "a1fd0f40eb59a5092cdfb9ed783d5220",
    "bytes": 230340,
-   "date": "2026-12-16"
+   "date": "2026-12-16",
+   "serve_as": "assets/img/interiors/honda-pilot-2018-2022.jpg?v=2"
   },
   {
    "model": "citroen-grand-c4-2022-2027",
@@ -335,7 +347,8 @@
    "note": "LEFT-HAND DRIVE. Studio frame of the second-generation 2008 cabin, the car launched in 2020 that covers the row's 2021-2026 span: 3D i-Cockpit digital cluster above the small wheel, the freestanding centre touchscreen, the piano-black console with the toggle switches and the automatic selector, and the carbon-look dash insert. Plain white studio behind the glass, no scenery, no people, no other cars, no printed material beyond the car's own screen UI and the PEUGEOT badge on the wheel. Cropped for delivery: the top 96 pixels were removed to take the rear-view mirror out of the frame, because the mirror held the photographer's hand and a studio light stand, and the remainder was then cropped to 1.5:1, giving 1135x757 before the inset. The Chinese-market route was closed first on the frames and only then on the market: Autohome's Dongfeng 2008 series 3234 has 1000 frames across three spec ids and the only wide cabin shots are dealer-yard pictures with white vans and containers behind the glass and airbag warning stickers on both sun visors, so there was no clean frame to compare against the European cabin at all. Delivered file is the house card: 1200x800 canvas of #2C2F36, photograph inset at 984x656 at +108+72, InShield lockup bottom right. The crop has a cost worth naming: the rear-view mirror is no longer in this frame at all, so a reader comparing this card with the same cabin elsewhere should not read the missing mirror as an accident.",
    "md5": "3f82761537c8b39fab019e1780c05d54",
    "bytes": 219676,
-   "date": "2026-12-16"
+   "date": "2026-12-16",
+   "serve_as": "assets/img/interiors/peugeot-peugeot-2008-2021-2026-interior-protection-kit-pre-cut-film-2008-2026.jpg?v=2"
   },
   {
    "model": "porsche-panamera-type-2-protection-kit-2017-2023",
@@ -353,7 +366,8 @@
    "note": "LEFT-HAND DRIVE. Porsche Panamera Turbo (971, the generation launched in 2016 that both catalogue rows cover): the three-spoke Sport wheel with the Porsche crest, the analogue centre tachometer flanked by the two seven-inch screens, the 12.3-inch centre display showing the navigation map, the Sport Chrono clock on the dash top, and the gloss black centre console with its selector and the cupholders in the cream leather armrest. Trim is the Turbo with the two-tone cream and black leather interior, which is the trim the 2016 press cars were photographed in; the rows are protection-film kits, so the trim is context rather than a match requirement. This card uses the whole 1280x853 frame, so nothing was cropped away. Behind the glass: the pit-lane barriers, the concrete pit building and the distant treeline of the test circuit where Porsche ran the launch drive, with plain overcast sky. No people anywhere in frame, no other cars, no printed text on the image, no rain on the glass. The rear-view mirror is clean and holds only sky. The same photograph also fills the 2018-2023 row, as a tighter crop, because the two rows are the same 971 car and only one frame in the route set met the rules. Delivered file is the house card: 1200x800 canvas of #2C2F36, photograph inset at 984x656 at +108+72, InShield lockup bottom right.",
    "md5": "645f10b0205261be56971bc762db621b",
    "bytes": 175798,
-   "date": "2026-12-16"
+   "date": "2026-12-16",
+   "serve_as": "assets/img/interiors/porsche-panamera-type-2-protection-kit-2017-2023.jpg?v=2"
   },
   {
    "model": "porsche-panamera-protection-kit-2018-2023",
@@ -371,7 +385,8 @@
    "note": "LEFT-HAND DRIVE. Porsche Panamera Turbo (971, the generation launched in 2016 that both catalogue rows cover): the three-spoke Sport wheel with the Porsche crest, the analogue centre tachometer flanked by the two seven-inch screens, the 12.3-inch centre display showing the navigation map, the Sport Chrono clock on the dash top, and the gloss black centre console with its selector and the cupholders in the cream leather armrest. Trim is the Turbo with the two-tone cream and black leather interior, which is the trim the 2016 press cars were photographed in; the rows are protection-film kits, so the trim is context rather than a match requirement. This is a tighter crop of the same frame that fills the 2017-2023 row, taken from 1100x733 of the 1280x853 original to keep the wheel, dash and console as the subject and to give the two rows different pictures. Crop cost: the rear quarter of the cabin and the passenger-side rear window are no longer in frame, so the left-hand-drive check now rests on the wheel sitting left of the centre console rather than on the full cabin width. Behind the glass: the pit-lane barriers, the concrete pit building and the distant treeline of the test circuit where Porsche ran the launch drive, with plain overcast sky. No people anywhere in frame, no other cars, no printed text on the image, no rain on the glass. The rear-view mirror is clean and holds only sky. Delivered file is the house card: 1200x800 canvas of #2C2F36, photograph inset at 984x656 at +108+72, InShield lockup bottom right.",
    "md5": "46c44771191175d0f6cad0014706cdd4",
    "bytes": 183479,
-   "date": "2026-12-16"
+   "date": "2026-12-16",
+   "serve_as": "assets/img/interiors/porsche-panamera-protection-kit-2018-2023.jpg?v=2"
   },
   {
    "model": "land-rover-range-rover-vogue-2013-2016",
@@ -389,7 +404,8 @@
    "note": "LEFT-HAND DRIVE. Fourth-generation Range Rover (L405) cabin, the body the row covers, shot straight down the car from the rear bench: the two-spoke wheel with the wood rim and the RANGE ROVER bar on the airbag cover, the digital instrument pack behind it, the centre screen, the climate panel with its three dials, the wood veneer across the console, the rotary gear selector and the terrain-response dial, and the black perforated leather seats. The trim in the frame is the Autobiography press car rather than the Vogue the row names; the dash, wheel, console and selector are the same parts across the L405 range and the difference is materials, not cabin shape. The car is a 2013 model year L405 and the essai was published in April 2013, so the frame sits inside the row's span. Behind the glass: a pine forest, plain sky and low sun, no people, no other cars, no printed text, no rain on the glass. Crop cost, stated so nobody reads it as an accident: the frame was cut from 2592x1728 down to 2151x1434 with the right side and the top removed, which drops the rear-view mirror out of frame entirely (so there is no mirror reflection to worry about) and also removes a small roadside card that was visible through the passenger-side window on the right edge. Nothing was upscaled: the crop is 2151x1434 before the resize to 984x656. Delivered file is the house card: 1200x800 canvas of #2C2F36, photograph inset at 984x656 at +108+72, InShield lockup bottom right.",
    "md5": "9898280f3d61bc8a143ead9e74872bad",
    "bytes": 144277,
-   "date": "2026-12-16"
+   "date": "2026-12-16",
+   "serve_as": "assets/img/interiors/land-rover-range-rover-vogue-2013-2016.jpg?v=2"
   },
   {
    "model": "xpeng-g9-2023-2025",
@@ -404,7 +420,8 @@
    "card": "1200x800",
    "md5": "d1360abd8eb1a5c776f77a0747c1b940",
    "bytes": 131029,
-   "date": "2026-12-16"
+   "date": "2026-12-16",
+   "serve_as": "assets/img/interiors/xpeng-g9-2023-2025.jpg?v=2"
   },
   {
    "model": "avatr-12-2024-2025",
@@ -419,7 +436,8 @@
    "card": "1200x800",
    "md5": "c8132dec56e2ba34ba6f0d0c64cdd5ef",
    "bytes": 139763,
-   "date": "2026-12-16"
+   "date": "2026-12-16",
+   "serve_as": "assets/img/interiors/avatr-12-2024-2025.jpg?v=2"
   },
   {
    "model": "icar-v27-2026-2027",
@@ -434,7 +452,8 @@
    "card": "1200x800",
    "md5": "3c30cc299c466248e54da8e643675005",
    "bytes": 186590,
-   "date": "2026-12-16"
+   "date": "2026-12-16",
+   "serve_as": "assets/img/interiors/icar-v27-2026-2027.jpg?v=2"
   },
   {
    "model": "kaiyi-x3-2022",
@@ -465,7 +484,8 @@
    "md5": "def9f2a92a9f5a88f37171492158895e",
    "bytes": 166635,
    "date": "2026-12-16",
-   "card": "1200x800"
+   "card": "1200x800",
+   "serve_as": "assets/img/interiors/seat-arona-2019-2022.jpg?v=2"
   },
   {
    "model": "kia-xceed-2021-2025",
@@ -481,7 +501,8 @@
    "md5": "bbd84a5e1686d17222998d52e298e7a6",
    "bytes": 170973,
    "date": "2026-12-16",
-   "card": "1200x800"
+   "card": "1200x800",
+   "serve_as": "assets/img/interiors/kia-xceed-2021-2025.jpg?v=2"
   },
   {
    "model": "opel-grandland-2025-2027",
@@ -497,7 +518,8 @@
    "md5": "20e2c02d5c7ba0b59b7d7f18f42733d3",
    "bytes": 167988,
    "date": "2026-12-16",
-   "card": "1200x800"
+   "card": "1200x800",
+   "serve_as": "assets/img/interiors/opel-grandland-2025-2027.jpg?v=2"
   },
   {
    "model": "infiniti-qx80-2020",
@@ -513,7 +535,8 @@
    "md5": "8b5bd9e9677a7c4bc641c901d3612971",
    "bytes": 193320,
    "date": "2026-12-16",
-   "card": "1200x800"
+   "card": "1200x800",
+   "serve_as": "assets/img/interiors/infiniti-qx80-2020.jpg?v=2"
   },
   {
    "model": "tesla-model-y-protection-kit-2020-2024",
@@ -529,7 +552,8 @@
    "md5": "51114d2665a0abd1d64c13f4d246fb1b",
    "bytes": 215794,
    "date": "2026-12-16",
-   "card": "1200x800"
+   "card": "1200x800",
+   "serve_as": "assets/img/interiors/tesla-model-y-protection-kit-2020-2024.jpg?v=2"
   }
  ],
  "pulled": []

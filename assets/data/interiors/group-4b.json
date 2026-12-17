@@ -18,7 +18,8 @@
    "license_class": "licensed",
    "source_page": "https://commons.wikimedia.org/wiki/File%3ACorvette_C8_interior.jpg",
    "evidence": "commons-file, cabin matches the generation on the source page; wheel badge confirms brand",
-   "years_hit": []
+   "years_hit": [],
+   "serve_as": "assets/img/interiors/chevrolet-corvette-interior-protection-kit-2025-2026.jpg?v=2"
   },
   {
    "model": "deepal-s09-2025",
@@ -29,7 +30,8 @@
    "license_class": "unclear",
    "source_page": "https://www.autohome.com.cn/cars/imgs-7979-x-10-x/0.html",
    "evidence": "autohome 中控 interior gallery, image 1 of the series gallery; page names the model and the gallery is 2025款; GWM/GAC/Deepal badge on the wheel matches the row",
-   "years_hit": []
+   "years_hit": [],
+   "serve_as": "assets/img/interiors/deepal-s09-2025.jpg?v=2"
   },
   {
    "model": "geely-ex5-2024-2027",
@@ -42,7 +44,8 @@
    "evidence": "autohome interior gallery for the 银河E5 2024款 spec; page names the model, the year and the trim; Geely Galaxy badge on the wheel, Flyme Sound dash speaker and the floating instrument match the EX5",
    "years_hit": [
     2024
-   ]
+   ],
+   "serve_as": "assets/img/interiors/geely-ex5-2024-2027.jpg?v=2"
   },
   {
    "model": "toyota-highlander-2021-2024",
