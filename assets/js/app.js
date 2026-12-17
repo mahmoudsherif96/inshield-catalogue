@@ -4428,7 +4428,7 @@
       lb.addEventListener('click', function (e) { if (e.target === lb) closeLightbox(); });
       /* الضغط على اللوحة في صفحة الكيت بيفتحها مكبّرة. */
       document.addEventListener('click', function (e) {
-        var img = e.target && e.target.closest ? e.target.closest('.ki-stage img.km-page') : null;
+        var img = e.target && e.target.closest ? e.target.closest('#kmMain img, .ki-stage img, .km-main img') : null;
         if (!img) return;
         e.preventDefault();
         openPlateZoom(img.currentSrc || img.src, img.getAttribute('alt') || '');
