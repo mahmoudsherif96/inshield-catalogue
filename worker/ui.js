@@ -321,6 +321,51 @@ border-radius:12px;padding:10px;background:var(--panel)}
   </section>
   </div>
 
+  <div class="area" data-area="gallery">
+  <section class="card" data-perm="gallery.edit,gallery.publish">
+    <h2>سابقة الأعمال</h2>
+    <p class="muted" style="margin:0 0 12px">الصور والفيديوهات اللي في قسم سابقة الأعمال، بالترتيب اللي تحت. التعديل بيتحفظ في مسودة الأول — الموقع ما بيتغيرش غير لما تدوس «انشر على الموقع».</p>
+    <div class="list" id="glist"></div>
+    <p class="muted" id="gstate" style="margin:10px 0 0">—</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+      <button class="primary" id="gsave" data-need-perm="gallery.edit" type="button">احفظ في المسودة</button>
+      <button id="gpublish" data-need-perm="gallery.publish" type="button">انشر على الموقع</button>
+      <button class="ghost" id="greset" data-need-perm="gallery.edit" type="button">رجّع المنشور</button>
+      <button class="ghost" id="gdiscard" data-need-perm="gallery.edit" type="button">امسح تعديلاتي</button>
+      <span class="tstate" id="gst">—</span>
+    </div>
+    <div class="pub" id="gpubout"></div>
+    <h2 style="margin-top:22px" id="gformtitle">بند جديد</h2>
+    <form id="gform" class="row">
+      <div class="row g2">
+        <div><label for="gtype">النوع</label><select id="gtype">
+          <option value="photo">صورة</option>
+          <option value="video">فيديو في الموقع</option>
+          <option value="fb">فيديو على فيسبوك</option>
+        </select></div>
+        <div><label for="gcapar">الكلام العربي (اختياري)</label><input id="gcapar" maxlength="140"></div>
+      </div>
+      <div class="row g2">
+        <div><label for="gcapen">الكلام الإنجليزي (اختياري)</label><input id="gcapen" dir="ltr" maxlength="140"></div>
+        <div><label for="gmodel">الموديل (اختياري)</label><input id="gmodel" dir="ltr" maxlength="80"></div>
+      </div>
+      <div class="row g2" id="gfileRow">
+        <div><label id="gfileLabel">الصورة</label><div class="drop2" id="gdrop">دوس واختار صورة<input id="gfile" type="file" accept="image/*" hidden></div></div>
+        <div><label for="gsrc">مسار أو لينك</label><input id="gsrc" dir="ltr" placeholder="assets/video/work-6.mp4 أو لينك فيسبوك"></div>
+      </div>
+      <div id="gposterRow" hidden>
+        <label>صورة الغلاف (لازم للفيديو)</label>
+        <div class="drop2" id="gdropP">دوس واختار صورة الغلاف<input id="gfileP" type="file" accept="image/*" hidden></div>
+      </div>
+      <p class="err" id="gerr"></p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="primary" id="gaddbtn" type="submit">أضف البند</button>
+        <button class="ghost" id="gcancel" type="button" hidden>إلغاء التعديل</button>
+      </div>
+    </form>
+  </section>
+  </div>
+
   <div class="area" data-area="views">
     <section class="card" data-perm="views.read">
       <h2>السيارات الأكتر فتحاً</h2>
@@ -928,6 +973,156 @@ document.getElementById('spublish').addEventListener('click',async function(){
   loadSlides();
 });
 
+/* ---- سابقة الأعمال ---- */
+var GA={list:[],shipped:[],max:24,edit:null,src:'',poster:''};
+async function loadGalleryPanel(){
+  var j=await api('gallery');
+  if(!j||!j.ok)return;
+  GA.max=j.max||24;
+  GA.shipped=j.shipped||[];
+  GA.list=(j.items||[]).map(function(x){return Object.assign({},x);});
+  paintGallery(j);
+}
+function gTypeAr(t){return t==='video'?'فيديو':t==='fb'?'فيديو فيسبوك':'صورة';}
+function gThumb(x){return x.type==='video'?(x.poster||''):(x.type==='fb'?'':x.src);}
+function paintGallery(j){
+  var d=document.getElementById('glist');
+  if(!d)return;
+  d.innerHTML=GA.list.map(function(x,i){
+    var th=gThumb(x);
+    return '<div class="srow" data-i="'+i+'">'+
+      (th?'<img src="'+h(th)+'" alt="">':'<div style="width:86px;height:56px;border-radius:8px;background:#000;display:grid;place-items:center;font-size:11px;color:var(--muted)">فيسبوك</div>')+
+      '<div class="sn"><b>'+h(x.capAr||x.capEn||x.src)+'</b><span>'+h(gTypeAr(x.type))+' · '+h(x.src)+'</span></div>'+
+      '<div class="sb">'+
+        '<button class="ghost" data-gup="'+i+'"'+(i===0?' disabled':'')+'>↑</button>'+
+        '<button class="ghost" data-gdown="'+i+'"'+(i===GA.list.length-1?' disabled':'')+'>↓</button>'+
+        '<button class="ghost" data-gedit="'+i+'">تعديل</button>'+
+        '<button class="ghost" data-gdel="'+i+'">حذف</button>'+
+      '</div></div>';
+  }).join('')||'<p class="muted">مفيش بنود.</p>';
+  [].forEach.call(d.querySelectorAll('[data-gup]'),function(b){b.addEventListener('click',function(){
+    var i=+b.getAttribute('data-gup');if(i<1)return;var a=GA.list.slice();var t=a[i-1];a[i-1]=a[i];a[i]=t;GA.list=a;paintGallery();});});
+  [].forEach.call(d.querySelectorAll('[data-gdown]'),function(b){b.addEventListener('click',function(){
+    var i=+b.getAttribute('data-gdown');if(i>=GA.list.length-1)return;var a=GA.list.slice();var t=a[i+1];a[i+1]=a[i];a[i]=t;GA.list=a;paintGallery();});});
+  [].forEach.call(d.querySelectorAll('[data-gedit]'),function(b){b.addEventListener('click',function(){gStartEdit(+b.getAttribute('data-gedit'));});});
+  [].forEach.call(d.querySelectorAll('[data-gdel]'),function(b){b.addEventListener('click',function(){
+    if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='متأكد؟';setTimeout(function(){if(b.isConnected){b.dataset.armed='0';b.textContent='حذف';}},4000);return;}
+    GA.list.splice(+b.getAttribute('data-gdel'),1);paintGallery();});});
+  var st=document.getElementById('gst');
+  if(st){if(j&&j.differs){st.textContent='فيه تعديلات مش منشورة';st.className='tstate dirty';}else{st.textContent='مفيش تعديلات';st.className='tstate';}}
+  var note=document.getElementById('gstate');
+  if(note)note.textContent=(j&&j.draftUpdatedAt)?('آخر حفظ للمسودة: '+new Date(j.draftUpdatedAt).toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'})):'مفيش مسودة محفوظة.';
+}
+function gTypeSync(){
+  var t=document.getElementById('gtype').value;
+  document.getElementById('gposterRow').hidden=(t!=='video');
+  document.getElementById('gfileLabel').textContent=(t==='photo')?'الصورة':'صورة الغلاف';
+  var src=document.getElementById('gsrc');
+  src.placeholder=(t==='fb')?'https://www.facebook.com/.../videos/...':(t==='video'?'assets/video/work-6.mp4':'اتركه فاضي لو رفعت صورة');
+}
+function gFormReset(){
+  GA.edit=null;GA.src='';GA.poster='';
+  document.getElementById('gform').reset();
+  document.getElementById('gformtitle').textContent='بند جديد';
+  document.getElementById('gaddbtn').textContent='أضف البند';
+  document.getElementById('gcancel').hidden=true;
+  document.getElementById('gerr').textContent='';
+  var dd=document.getElementById('gdrop');dd.className='drop2';dd.textContent='دوس واختار صورة';
+  var dp=document.getElementById('gdropP');dp.className='drop2';dp.textContent='دوس واختار صورة الغلاف';
+  gTypeSync();bindGalleryFiles();
+}
+function gStartEdit(i){
+  var x=GA.list[i];if(!x)return;
+  GA.edit=i;GA.src=x.src||'';GA.poster=x.poster||'';
+  document.getElementById('gtype').value=x.type;
+  document.getElementById('gsrc').value=x.src||'';
+  document.getElementById('gcapar').value=x.capAr||'';
+  document.getElementById('gcapen').value=x.capEn||'';
+  document.getElementById('gmodel').value=x.model||'';
+  document.getElementById('gformtitle').textContent='تعديل بند';
+  document.getElementById('gaddbtn').textContent='احفظ التعديل';
+  document.getElementById('gcancel').hidden=false;
+  gTypeSync();
+  var th=gThumb(x);
+  if(th){var dd=document.getElementById('gdrop');dd.className='drop2 has';dd.innerHTML='<img src="'+h(th)+'" alt="">';}
+  document.getElementById('gform').scrollIntoView({block:'center'});
+}
+async function gUpload(f){
+  var bmp=await createImageBitmap(f);
+  var maxW=1600,sc=Math.min(1,maxW/bmp.width);
+  var w=Math.round(bmp.width*sc),ht=Math.round(bmp.height*sc);
+  var c=document.createElement('canvas');c.width=w;c.height=ht;
+  c.getContext('2d').drawImage(bmp,0,0,w,ht);
+  var blob=await new Promise(function(r){c.toBlob(r,'image/webp',0.9);});
+  var r=await fetch('/api/admin/upload?dest=gallery',{method:'POST',headers:{'content-type':'image/webp','x-inshield':'1'},body:blob||f});
+  var j=await r.json();
+  if(!j.ok)throw new Error(j.error||'الرفع فشل');
+  return j.path;
+}
+function bindGalleryFiles(){
+  var pairs=[['gdrop','gfile','src'],['gdropP','gfileP','poster']];
+  pairs.forEach(function(pp){
+    var drop=document.getElementById(pp[0]),inp=document.getElementById(pp[1]);
+    if(!drop||!inp||drop.dataset.bound==='1')return;
+    drop.dataset.bound='1';
+    drop.addEventListener('click',function(){inp.click();});
+    inp.addEventListener('change',async function(){
+      var f=inp.files&&inp.files[0];if(!f)return;
+      drop.textContent='بجهّز الصورة...';
+      try{
+        var p=await gUpload(f);
+        if(pp[2]==='src'){GA.src=p;if(document.getElementById('gtype').value==='photo')document.getElementById('gsrc').value=p;}
+        else{GA.poster=p;}
+        drop.className='drop2 has';
+        drop.innerHTML='<img src="'+h(p)+'" alt=""><span>'+h(p.split('/').pop())+'</span>';
+      }catch(e){drop.className='drop2';drop.textContent='الصورة مش مقروءة، جرّب غيرها';}
+    });
+  });
+}
+document.getElementById('gtype').addEventListener('change',gTypeSync);
+document.getElementById('gcancel').addEventListener('click',function(){gFormReset();});
+document.getElementById('gform').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var e=document.getElementById('gerr');e.textContent='';
+  var type=document.getElementById('gtype').value;
+  var src=document.getElementById('gsrc').value.trim()||GA.src;
+  var poster=GA.poster||'';
+  if(type!=='photo'&&!src){e.textContent='اكتب مسار الفيديو أو اللينك';return;}
+  if(type==='video'&&!poster){e.textContent='الفيديو لازم معاه صورة غلاف';return;}
+  if(type==='photo'&&!src){e.textContent='لازم ترفع صورة';return;}
+  var x={type:type,src:src,capAr:document.getElementById('gcapar').value.trim(),capEn:document.getElementById('gcapen').value.trim()};
+  if(type==='video')x.poster=poster;
+  var m=document.getElementById('gmodel').value.trim();if(m)x.model=m;
+  if(GA.edit!==null)GA.list[GA.edit]=x;else GA.list.push(x);
+  gFormReset();paintGallery();
+  toast('اتحفظ في الشاشة — دوس «احفظ في المسودة»');
+});
+document.getElementById('gsave').addEventListener('click',async function(){
+  var b=this;b.disabled=true;
+  var j=await api('gallery/draft',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:GA.list})});
+  b.disabled=false;
+  if(j&&j.ok){toast('المسودة اتحفظت');loadGalleryPanel();}else toast((j&&j.error)||'مش عارف أحفظ');
+});
+document.getElementById('greset').addEventListener('click',async function(){
+  var j=await api('gallery/reset',{method:'POST',headers:{'content-type':'application/json'},body:'{}'});
+  if(j&&j.ok){toast('رجعت للمنشور');loadGalleryPanel();}else toast((j&&j.error)||'مش عارف');
+});
+document.getElementById('gdiscard').addEventListener('click',async function(){
+  var j=await api('gallery/discard',{method:'POST',headers:{'content-type':'application/json'},body:'{}'});
+  if(j&&j.ok){toast('اتمسحت التعديلات');loadGalleryPanel();}else toast((j&&j.error)||'مش عارف');
+});
+document.getElementById('gpublish').addEventListener('click',async function(){
+  var b=this,e=document.getElementById('gpubout');b.disabled=true;
+  var j=await api('gallery/publish',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:GA.list})});
+  b.disabled=false;
+  if(!j||!j.ok){e.className='pub on';e.innerHTML='<p class="err">'+h((j&&j.error)||'النشر فشل')+'</p>';return;}
+  e.className='pub on';
+  e.innerHTML='<p class="ok">سابقة الأعمال اتحفظت في الريبو واتنشرت.</p>'+
+    (j.commit&&j.commit.url?'<p style="margin:6px 0 0"><a href="'+h(j.commit.url)+'" target="_blank" rel="noopener">شوف الكوميت في جيتهاب ←</a></p>':'')+
+    '<p class="muted" style="margin-top:8px">وقت النشر: '+new Date(j.publishedAt).toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'})+' · القسم بيتغير بعد ما الديبلوي يخلص (حوالي دقيقة).</p>';
+  loadGalleryPanel();
+});
+
 /* ---- الصلاحيات ---- */
 function myPerms(){return (S.state&&S.state.me&&S.state.me.perms)||[];}
 function isOwner(){return myPerms().indexOf('*')>-1;}
@@ -937,7 +1132,7 @@ function permLabel(id){
   for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i].ar;
   return id;
 }
-var AREA_LABEL={cars:'العربيات',theme:'ألوان الموقع',slider:'السلايدر',views:'العدّاد',account:'حسابي',team:'الفريق'};
+var AREA_LABEL={cars:'العربيات',theme:'ألوان الموقع',slider:'السلايدر',gallery:'سابقة الأعمال',views:'العدّاد',account:'حسابي',team:'الفريق'};
 function showArea(id){
   [].forEach.call(document.querySelectorAll('.area'),function(a){a.classList.toggle('on',a.getAttribute('data-area')===id);});
   [].forEach.call(document.querySelectorAll('#anav [data-go]'),function(b){b.classList.toggle('on',b.getAttribute('data-go')===id);});
@@ -1126,6 +1321,7 @@ document.getElementById('uadd').addEventListener('submit',async function(ev){
   if(has('cars.add')||has('cars.edit')||has('cars.media')||has('cars.pieces'))loadModels();
   if(has('theme.edit')||has('theme.publish'))loadTheme();
   if(has('slider.edit')||has('slider.publish')){loadSlides();bindSlideFiles();}
+  if(has('gallery.edit')||has('gallery.publish')){loadGalleryPanel();bindGalleryFiles();gTypeSync();}
   if(has('views.read'))loadViews(7);
   if(has('team.manage'))loadUsers();
 })();

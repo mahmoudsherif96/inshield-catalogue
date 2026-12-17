@@ -22,15 +22,9 @@ window.INSHIELD_CONFIG = {
   },
 
   // ===== سابقة الأعمال =====
-  // الصور والفيديوهات بتيجي من شيت جوجل بينشر للويب (File > Share > Publish to web،
-  // بصيغة CSV أو JSON). سطر واحد هنا بيوصل الشيت بالموقع، ومفيش سيرفر ولا لوحة تحكم.
-  // سيبها فاضية وهتقرا من assets/data/gallery.json المحلي.
-  gallery: {
-    // مثال: "https://docs.google.com/spreadsheets/d/e/2PACX-.../pub?output=csv"
-    sheetUrl: "",
-    // فولدر الدرايف اللي بيتشارك مع حساب المسؤول (للمرجع بس، الموقع مش بيقرا منه)
-    driveFolder: ""
-  },
+  // المصدر الوحيد: assets/data/gallery.json، واللوحة (/admin) هي اللي بتكتبه.
+  // الشيت اللي كان هنا اتشال: ملف واحد، كاتب واحد، ومفيش مسار تاني بيقرا منه.
+  gallery: {},
 
   brand: {
     nameAr: "إن شيلد",

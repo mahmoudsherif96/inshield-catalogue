@@ -9,6 +9,7 @@
 */
 import { loginPage, panelPage } from './ui.js';
 import { validateSlides, replaceSlider, KINDS as SLIDE_KINDS, MAX_SLIDES } from './slides.js';
+import { validateItems, MAX_ITEMS } from './gallery.js';
 export { ViewCounter } from './views.js';
 
 const COOKIE = 'inshield_admin';
@@ -147,6 +148,11 @@ export const ROUTE_PERMS = {
   'POST slides/reset': ['slider.edit'],
   'POST slides/discard': ['slider.edit'],
   'POST slides/publish': ['slider.publish'],
+  'GET gallery': ['gallery.edit', 'gallery.publish'],
+  'POST gallery/draft': ['gallery.edit'],
+  'POST gallery/reset': ['gallery.edit'],
+  'POST gallery/discard': ['gallery.edit'],
+  'POST gallery/publish': ['gallery.publish'],
   'GET users': ['team.manage'],
   'POST users/add': ['team.manage'],
   'POST users/update': ['team.manage'],
@@ -1175,13 +1181,14 @@ async function api(request, env, url) {
     const okWebp = String.fromCharCode(...head.slice(0, 4)) === 'RIFF' && String.fromCharCode(...head.slice(8, 12)) === 'WEBP';
     const okSvg = String.fromCharCode(...head.slice(0, 5)).toLowerCase().includes('<svg') || String.fromCharCode(...head.slice(0, 5)).includes('<?xml');
     if (!(okPng || okJpg || okWebp || okSvg)) return jsonResp({ ok: false, error: 'الملف مش صورة صالحة' }, 415);
-    const dest = url.searchParams.get('dest') === 'hero' ? 'hero' : 'pages';
+    const destParam = url.searchParams.get('dest');
+    const dest = destParam === 'hero' ? 'hero' : destParam === 'gallery' ? 'gallery' : 'pages';
     const file = 'admin-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7) + '.' + ext;
     await env.CATALOGUE_KV.put('img:' + file, buf);
     return jsonResp({
       ok: true, file: file, bytes: buf.byteLength,
-      url: dest === 'hero' ? '/assets/img/hero/' + file : '/assets/img/pages/' + file,
-      path: dest === 'hero' ? 'assets/img/hero/' + file : 'assets/img/pages/' + file
+      url: dest === 'hero' ? '/assets/img/hero/' + file : dest === 'gallery' ? '/assets/media/' + file : '/assets/img/pages/' + file,
+      path: dest === 'hero' ? 'assets/img/hero/' + file : dest === 'gallery' ? 'assets/media/' + file : 'assets/img/pages/' + file
     });
   }
 
@@ -1451,6 +1458,92 @@ async function api(request, env, url) {
     const commit = await commitFiles(env, 'InShield admin: السلايدر من اللوحة', files);
     if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('slides:draft');
     return jsonResp({ ok: true, commit: commit, slides: slides, publishedAt: doc.updated });
+  }
+
+  /* ---- سابقة الأعمال ---- */
+  if (path === 'gallery' && method === 'GET') {
+    const shippedDoc = await assetJson(env, request, '/assets/data/gallery.json');
+    const shipped = (shippedDoc && shippedDoc.items) || [];
+    const draftDoc = await kvJson(env, 'gallery:draft');
+    let draft = null;
+    if (draftDoc && draftDoc.items) {
+      const v = validateItems(draftDoc.items);
+      if (v.ok) draft = v.items;
+    }
+    return jsonResp({
+      ok: true,
+      items: draft || shipped,
+      shipped: shipped,
+      hasDraft: !!draft,
+      differs: !!draft && JSON.stringify(draft) !== JSON.stringify(shipped),
+      draftUpdatedAt: (draftDoc && draftDoc.updatedAt) || null,
+      max: MAX_ITEMS,
+      canPublish: !!env.GITHUB_TOKEN
+    });
+  }
+
+  if (path === 'gallery/draft' && method === 'POST') {
+    let body = {};
+    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات غير مقروءة' }, 400); }
+    const v = validateItems(body.items);
+    if (!v.ok) return jsonResp({ ok: false, error: v.error }, 400);
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    const doc = { items: v.items, updatedAt: new Date().toISOString() };
+    await env.CATALOGUE_KV.put('gallery:draft', JSON.stringify(doc));
+    return jsonResp({ ok: true, items: v.items, updatedAt: doc.updatedAt });
+  }
+
+  if (path === 'gallery/reset' && method === 'POST') {
+    const doc0 = await assetJson(env, request, '/assets/data/gallery.json');
+    const shipped = (doc0 && doc0.items) || [];
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    const doc = { items: shipped, updatedAt: new Date().toISOString() };
+    await env.CATALOGUE_KV.put('gallery:draft', JSON.stringify(doc));
+    return jsonResp({ ok: true, items: shipped, updatedAt: doc.updatedAt });
+  }
+
+  if (path === 'gallery/discard' && method === 'POST') {
+    if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('gallery:draft');
+    return jsonResp({ ok: true });
+  }
+
+  if (path === 'gallery/publish' && method === 'POST') {
+    if (!env.GITHUB_TOKEN) return jsonResp({ ok: false, error: 'النشر للسيرفر مش متظبط (توكن GitHub ناقص)' }, 503);
+    let body = {};
+    try { body = await request.json(); } catch (e) {}
+    let items = null;
+    if (body && Array.isArray(body.items)) {
+      const v = validateItems(body.items);
+      if (!v.ok) return jsonResp({ ok: false, error: v.error }, 400);
+      items = v.items;
+    } else {
+      const draftDoc = await kvJson(env, 'gallery:draft');
+      const v = validateItems(draftDoc && draftDoc.items ? draftDoc.items : []);
+      if (!v.ok) return jsonResp({ ok: false, error: 'مفيش حاجة في المسودة تنشرها' }, 400);
+      items = v.items;
+    }
+    const doc = {
+      version: 1,
+      note: 'سابقة الأعمال. الملف ده هو المصدر الوحيد: اللوحة (/admin) بتكتبه، والموقع بيرسم الشبكة منه. الشيت اتشال، مفيش كاتب تاني.',
+      updated: new Date().toISOString(),
+      items: items
+    };
+    const files = [{ path: 'assets/data/gallery.json', content: JSON.stringify(doc, null, 2) + '\n' }];
+    const seen = {};
+    for (const it of items) {
+      for (const p of [it.src, it.poster]) {
+        if (!p || seen[p] || !/^assets\//.test(p)) continue;
+        seen[p] = 1;
+        const base = p.split('/').pop();
+        if (!/^admin-/.test(base)) continue;
+        const buf = await env.CATALOGUE_KV.get('img:' + base, 'arrayBuffer');
+        if (!buf) return jsonResp({ ok: false, error: 'ملف ' + base + ' مش موجود، ارفعه تاني' }, 400);
+        files.push({ path: p, content: new Uint8Array(buf) });
+      }
+    }
+    const commit = await commitFiles(env, 'InShield admin: سابقة الأعمال من اللوحة', files);
+    if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('gallery:draft');
+    return jsonResp({ ok: true, commit: commit, items: items, publishedAt: doc.updated });
   }
 
   /* ---- المستخدمين والصلاحيات ---- */

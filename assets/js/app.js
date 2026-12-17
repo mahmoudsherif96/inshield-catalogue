@@ -1079,29 +1079,11 @@
   }
 
   /* ================= سابقة الأعمال =================
-     المصدر: شيت جوجل منشور للويب (سطر واحد في config.js)، أو الملف المحلي
-     assets/data/gallery.json لو الشيت فاضي. كل صف بايظ بيتشال لوحده من غير ما
-     يوقع الصفحة. مفيش تشغيل تلقائي لأي فيديو في أي مكان. */
+     المصدر الوحيد: assets/data/gallery.json، واللوحة (/admin) هي اللي بتكتبه.
+     الشيت اللي كان مسار تاني اتشال. كل صف بايظ بيتشال لوحده من غير ما يوقع
+     الصفحة. مفيش تشغيل تلقائي لأي فيديو في أي مكان. */
   var GALLERY = { items: [] };
 
-  function csvRows(text) {
-    var rows = [], row = [], cell = '', q = false;
-    for (var i = 0; i < text.length; i++) {
-      var c = text[i];
-      if (q) {
-        if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; }
-        else if (c === '"') q = false;
-        else cell += c;
-      } else if (c === '"') q = true;
-      else if (c === ',') { row.push(cell); cell = ''; }
-      else if (c === '\n' || c === '\r') {
-        if (cell !== '' || row.length) { row.push(cell); rows.push(row); row = []; cell = ''; }
-        if (c === '\r' && text[i + 1] === '\n') i++;
-      } else cell += c;
-    }
-    if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
-    return rows;
-  }
 
   // الفيديوهات بتيجي من صفحة الفيس بوك. بنحوّل لينك الفيديو لصفحة المشغّل
   // بتاعة فيسبوك، والطلب ده مش بيتبعت غير لما حد يفتح الفيديو.
@@ -1310,34 +1292,11 @@
   }
 
   function loadGallery() {
-    var g = CFG.gallery || {};
-    var url = (g.sheetUrl || '').trim();
-    if (!url) {
-      return fetch('assets/data/gallery.json', { cache: 'no-cache' })
-        .then(function (r) { return r.ok ? r.json() : { items: [] }; })
-        .then(function (j) { GALLERY.items = foldDeep(dropPlaceholders((j.items || []).map(normItem).filter(Boolean))); })
-        .catch(function () { GALLERY.items = []; });
-    }
-    return fetch(url, { cache: 'no-cache' })
-      .then(function (r) { if (!r.ok) throw new Error('gallery ' + r.status); return r.text(); })
-      .then(function (txt) {
-        var rows;
-        if (/^\s*[\[{]/.test(txt)) {
-          var j = JSON.parse(txt);
-          rows = (j.items || j).map(function (o) {
-            return { type: o.type, src: o.src, poster: o.poster, capAr: o.caption_ar || o.capAr, capEn: o.caption_en || o.capEn, model: o.model };
-          });
-        } else {
-          var cells = csvRows(txt);
-          var head = (cells.shift() || []).map(function (h) { return String(h).trim().toLowerCase(); });
-          rows = cells.map(function (r) {
-            var o = {};
-            head.forEach(function (h, i) { o[h] = r[i]; });
-            return o;
-          });
-        }
-        GALLERY.items = foldDeep(dropPlaceholders(rows.map(normItem).filter(Boolean)));
-      })
+    /* المصدر الوحيد: assets/data/gallery.json. اللوحة (/admin) هي اللي بتكتبه.
+       الشيت اللي كان مسار تاني اتشال عشان ما يبقاش فيه كاتبين لملف واحد. */
+    return fetch('assets/data/gallery.json', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : { items: [] }; })
+      .then(function (j) { GALLERY.items = foldDeep(dropPlaceholders((j.items || []).map(normItem).filter(Boolean))); })
       .catch(function () { GALLERY.items = []; });
   }
 
