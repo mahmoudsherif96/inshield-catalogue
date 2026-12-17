@@ -2899,7 +2899,9 @@
       '<nav class="crumb"><a href="#/">' + t('crumb.home') + '</a><span>›</span><span>' + esc(t('nav.brands')) + '</span></nav>' +
       '<header class="page-head"><h1>' + esc(t('brands.h2')) + '</h1>' +
       '<p class="page-sub">' + esc(t('brands.p')) + '</p></header>' +
-      '<div class="brand-grid">' + list.map(function (b) {
+      /* show-all: القاعدة العامة بتخفي الكروت بعد الـ18 في الصفحة الرئيسية
+         لحد ما الزائر يدوس «كل الماركات». صفحة الماركات كلها ماركات. */
+      '<div class="brand-grid show-all">' + list.map(function (b) {
         return '<a class="brand-card" href="#/brand/' + b.id + '">' +
           brandMark(b.id) +
           '<span class="ar">' + esc(b.ar) + '</span>' +
