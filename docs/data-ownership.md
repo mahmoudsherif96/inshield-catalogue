@@ -58,3 +58,17 @@ Make the repo the only source and have the panel commit instead of storing. It
 fails on the thing that has bitten this site all night: the repo token is dead,
 so every panel edit would wait on a working credential, and a dead token would
 take the panel down with it.
+
+## Known defect: the pieces editor writes the wrong field (panel, not data)
+
+The panel's «قطع الكيت» editor writes a row's `pieces`, but the kit page renders
+`kitRows[].pieces` - the legend drawn on the plate. On a row with one kit row the
+page shows the kit-row legend and ignores what the editor wrote, so an edit made
+there looks saved, publishes, and never reaches the customer. Two BMW rows were
+found crossed this way: one had the editor's value and the legend disagreeing in
+each direction.
+
+Until the panel writes `kitRows[].pieces` (or writes both and keeps them equal),
+the editor is decorative for any row that has a kit row. Whoever picks this up:
+write the pieces to the kit row, and make the deploy gate fail when a row's
+`pieces` and its single `kitRows[0].pieces` disagree on the same canonical part.
