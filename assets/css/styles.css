@@ -4500,3 +4500,13 @@ body.has-pagebg { background: transparent; }
 .sp-tools { display: flex; align-items: center; gap: 8px; }
 .sp-sort { padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line);
   background: var(--surface, #fff); color: var(--text); font: inherit; font-size: var(--t2); }
+
+/* 900–1099: العمود الجانبي أضيق من إن الاسم والسنين يقعدوا فيه، فبياكلوا
+   حافة الشاشة. الاسم بياخد صف كامل تحت الكريمب، والصورة بتنزل صف. */
+@media (min-width: 900px) and (max-width: 1099px) {
+  .kit-solo > .kit-head { grid-column: 1 / -1; grid-row: 2; }
+  .kit-solo > .ki-stage { grid-column: 1; grid-row: 3 / span 3; }
+  .kit-solo > .ki-contacts { grid-column: 2; grid-row: 3; }
+  .kit-solo > .kp-pick { grid-column: 2; grid-row: 4; }
+  .kit-solo > .kp-break { grid-column: 1 / -1; grid-row: 6; }
+}
