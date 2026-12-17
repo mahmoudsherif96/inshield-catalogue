@@ -96,3 +96,29 @@ file sits served and unused.
 Hit on 2026-12-17 with `citroen-c3-2027`, the only row carrying a null at that
 time: the C3L frame had been pulled in the panel, the replacement press frame
 was wired in the repo, and the served row still had no photo.
+
+## A panel publish is KV-only while its GitHub credential is dead
+
+The panel is built to do two things on «انشر على الموقع»: write the KV document
+the site renders from, and commit the same change to the repo so the next deploy
+keeps it. On 2026-12-17 the commit half failed and the publish half succeeded.
+The panel reported it on screen, verbatim:
+
+    سبب فشل الكوميت: github /repos/mahmoudsherif96/inshield-catalogue/git/ref/heads/main 401
+
+**A 401 from `github ... /git/ref/heads/main` is the signal.** The panel still
+says the change is live, and it is live, because KV was written. What is missing
+is the repo. So after that publish the site is correct, `git log` is empty of the
+change, and the next deploy from any lane silently reverts it.
+
+Rule until the worker's GitHub token is replaced: **every panel publish is
+mirrored into the repo by hand in the same session.** For the slider that means
+`enH`/`arH` in `assets/data/slides.json` and the matching `data-ar`/`data-en`
+attributes in `index.html` (they must agree; `tools/check-slides.mjs` fails the
+deploy if they do not). For cabin photos it means the `photos` map path above.
+Verify by fetching the served file with a cache-buster, not by reading the
+panel's confirmation.
+
+Hit on 2026-12-17 publishing the two English slide headlines: the served home
+page carried the new strings immediately, the panel's commit returned 401, and
+the repo was mirrored and pushed as `0df0186` minutes later.
