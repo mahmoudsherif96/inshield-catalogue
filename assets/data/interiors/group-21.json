@@ -1,6 +1,6 @@
 {
  "note": "Nine accepted cabins placed after main inspected each at full size against the glass bar: three from cabin lane A (re-sent as 1200x800 house cards after the plain-photo hold), three from cabin lane B, the BJ30 pair (the second row replaces a CG render), and the Cadillac CT5 replacement whose bytes change without changing the row's path, so its ledger entry carries serve_as with a cache-busting query. Ledger titles and notes are main's -final wording.",
- "count": 30,
+ "count": 34,
  "entries": [
   {
    "model": "porsche-cayenne-2019-2023",
@@ -554,6 +554,70 @@
    "date": "2026-12-16",
    "card": "1200x800",
    "serve_as": "assets/img/interiors/tesla-model-y-protection-kit-2020-2024.jpg?v=2"
+  },
+  {
+   "model": "chevrolet-equinox-ev-interior-protection-kit-2024-2025",
+   "file": "assets/img/interiors/chevrolet-equinox-ev-interior-protection-kit-2024-2025.jpg",
+   "title": "composed 1200x800 cabin card, source not recorded",
+   "artist": "unknown",
+   "license": "unknown - recorded as unknown rather than guessed",
+   "license_class": "unknown",
+   "source_page": "",
+   "evidence": "none",
+   "years_hit": [],
+   "note": "Provenance unknown. The file was added in commit c889227 on 2026-12-16 with no ledger entry and no source recorded: that commit has an empty body, and the image itself carries no EXIF, XMP or URL. What is known is only what the file is - a composed 1200x800 card - so the source is recorded as unknown rather than guessed. Recovering it needs whoever supplied the card to say where it came from.",
+   "md5": "3c3cdeac341899d7dd30d87ff7ba4e21",
+   "bytes": 174771,
+   "date": "2026-12-17",
+   "backfilled": "true"
+  },
+  {
+   "model": "chevrolet-corvette-interior-protection-kit-2023-2024",
+   "file": "assets/img/interiors/chevrolet-corvette-interior-protection-kit-2023-2024.jpg",
+   "title": "composed 1200x800 cabin card, source not recorded",
+   "artist": "unknown",
+   "license": "unknown - recorded as unknown rather than guessed",
+   "license_class": "unknown",
+   "source_page": "",
+   "evidence": "none",
+   "years_hit": [],
+   "note": "Provenance unknown. The file was added in commit c889227 on 2026-12-16 with no ledger entry and no source recorded: that commit has an empty body, and the image itself carries no EXIF, XMP or URL. What is known is only what the file is - a composed 1200x800 card - so the source is recorded as unknown rather than guessed. Recovering it needs whoever supplied the card to say where it came from.",
+   "md5": "9c18acdd38d96648b29d31d6afbe722a",
+   "bytes": 267796,
+   "date": "2026-12-17",
+   "backfilled": "true"
+  },
+  {
+   "model": "chevrolet-blazer-ev-2024",
+   "file": "assets/img/interiors/chevrolet-blazer-ev-2024.jpg",
+   "title": "composed 1200x800 cabin card, source not recorded",
+   "artist": "unknown",
+   "license": "unknown - recorded as unknown rather than guessed",
+   "license_class": "unknown",
+   "source_page": "",
+   "evidence": "none",
+   "years_hit": [],
+   "note": "Provenance unknown. The file was added in commit c889227 on 2026-12-16 with no ledger entry and no source recorded: that commit has an empty body, and the image itself carries no EXIF, XMP or URL. What is known is only what the file is - a composed 1200x800 card - so the source is recorded as unknown rather than guessed. Recovering it needs whoever supplied the card to say where it came from.",
+   "md5": "5664f7a4f3e571a05b150fd8dc8e62ad",
+   "bytes": 161311,
+   "date": "2026-12-17",
+   "backfilled": "true"
+  },
+  {
+   "model": "tesla-model-x-protection-kit-2020-2024",
+   "file": "assets/img/interiors/tesla-model-x-protection-kit-2020-2024.jpg",
+   "title": "composed 1200x800 cabin card, source not recorded",
+   "artist": "unknown",
+   "license": "unknown - recorded as unknown rather than guessed",
+   "license_class": "unknown",
+   "source_page": "",
+   "evidence": "none",
+   "years_hit": [],
+   "note": "Provenance unknown. The file was added in commit c889227 on 2026-12-16 with no ledger entry and no source recorded: that commit has an empty body, and the image itself carries no EXIF, XMP or URL. What is known is only what the file is - a composed 1200x800 card - so the source is recorded as unknown rather than guessed. Recovering it needs whoever supplied the card to say where it came from.",
+   "md5": "fa240a9ce643583f3a46f7a135238fc9",
+   "bytes": 148312,
+   "date": "2026-12-17",
+   "backfilled": "true"
   }
  ],
  "pulled": []

@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 194,
+ "count": 198,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -1463,13 +1463,13 @@
    "model": "gac-s9-2026-2027",
    "file": "assets/img/interiors/gac-s9-2026-2027.jpg",
    "title": "传祺ES9 interior (autohome official gallery)",
-   "artist": "Manufacturer",
+   "artist": "Autohome (汽车之家) interior gallery, 传祺向往S9, series 8083 spec 73964",
    "license": "Manufacturer press image",
    "license_class": "official-press",
-   "source_page": "https://www.autohome.com.cn/cars/imgs-7331-x-10-x/0.html",
+   "source_page": "https://car.autohome.com.cn/pic/series/8083-10.html",
    "evidence": "manufacturer-press-gallery",
    "years_hit": [],
-   "note": "manufacturer official interior photograph, via autohome.com.cn",
+   "note": "Source label corrected on 17 Dec: the ledger named the ES9, the card shows the S9. The picture was right and the label was the error. Series 8083, spec 73964, 传祺向往S9. The row id and the file name are unchanged: a source label is not an id. manufacturer official interior photograph, via autohome.com.cn",
    "serve_as": "assets/img/interiors/gac-s9-2026-2027.jpg?v=2"
   },
   {
@@ -2377,6 +2377,88 @@
    "bytes": 157585,
    "date": "2026-12-17",
    "serve_as": "assets/img/interiors/citroen-c5-2023-2026.jpg?v=3"
+  },
+  {
+   "model": "aito-m9-2024",
+   "file": "assets/img/interiors/aito-m9-2024.jpg",
+   "title": "composed 1200x800 cabin card, source not recorded",
+   "artist": "unknown",
+   "license": "unknown - recorded as unknown rather than guessed",
+   "license_class": "unknown",
+   "source_page": "",
+   "evidence": "none",
+   "years_hit": [],
+   "note": "Provenance unknown. The file was added in commit c889227 on 2026-12-16 with no ledger entry and no source recorded: that commit has an empty body, and the image itself carries no EXIF, XMP or URL. What is known is only what the file is - a composed 1200x800 card - so the source is recorded as unknown rather than guessed. Recovering it needs whoever supplied the card to say where it came from.",
+   "md5": "11ea0fce979784181eb1bef017b029ae",
+   "bytes": 224892,
+   "date": "2026-12-17",
+   "backfilled": "true"
+  },
+  {
+   "model": "mitsubishi-outlander-interior-protection-kit-2022-2024",
+   "file": "assets/img/interiors/mitsubishi-outlander-interior-protection-kit-2022-2024.jpg",
+   "title": "composed 1200x800 cabin card, source not recorded",
+   "artist": "unknown",
+   "license": "unknown - recorded as unknown rather than guessed",
+   "license_class": "unknown",
+   "source_page": "",
+   "evidence": "none",
+   "years_hit": [],
+   "note": "Provenance unknown. The file was added in commit c889227 on 2026-12-16 with no ledger entry and no source recorded: that commit has an empty body, and the image itself carries no EXIF, XMP or URL. What is known is only what the file is - a composed 1200x800 card - so the source is recorded as unknown rather than guessed. Recovering it needs whoever supplied the card to say where it came from.",
+   "md5": "a94bda750568d9bc27963edeb4fc567e",
+   "bytes": 173573,
+   "date": "2026-12-17",
+   "backfilled": "true"
+  },
+  {
+   "model": "ford-expedition-2022-2024",
+   "file": "assets/img/interiors/ford-expedition-2022-2024.jpg",
+   "title": "composed 1200x800 cabin card, source not recorded",
+   "artist": "unknown",
+   "license": "unknown - recorded as unknown rather than guessed",
+   "license_class": "unknown",
+   "source_page": "",
+   "evidence": "none",
+   "years_hit": [],
+   "note": "Provenance unknown. The file was added in commit f8dedb7 on 2026-12-16 with no ledger entry and no source recorded: that commit has an empty body, and the image itself carries no EXIF, XMP or URL. What is known is only what the file is - a composed 1200x800 card - so the source is recorded as unknown rather than guessed. Recovering it needs whoever supplied the card to say where it came from. Re-plated in f8dedb7 to the measured inset (108,72); that commit changed geometry only and names no source.",
+   "md5": "d9504096f0e8a37386c66807fd9ca703",
+   "bytes": 171730,
+   "date": "2026-12-17",
+   "backfilled": "true",
+   "serve_as": "assets/img/interiors/ford-expedition-2022-2024.jpg?v=2"
+  },
+  {
+   "model": "great-wall-poer-2025-2027",
+   "file": "assets/img/interiors/great-wall-poer-2025-2027.jpg",
+   "title": "composed 1200x800 cabin card, source not recorded",
+   "artist": "unknown",
+   "license": "unknown - recorded as unknown rather than guessed",
+   "license_class": "unknown",
+   "source_page": "",
+   "evidence": "none",
+   "years_hit": [],
+   "note": "Provenance unknown. The file was added in commit f8dedb7 on 2026-12-16 with no ledger entry and no source recorded: that commit has an empty body, and the image itself carries no EXIF, XMP or URL. What is known is only what the file is - a composed 1200x800 card - so the source is recorded as unknown rather than guessed. Recovering it needs whoever supplied the card to say where it came from. Re-plated in f8dedb7 to the measured inset (108,72); that commit changed geometry only and names no source.",
+   "md5": "684a262207a07c392539d9a7de747546",
+   "bytes": 138063,
+   "date": "2026-12-17",
+   "backfilled": "true",
+   "serve_as": "assets/img/interiors/great-wall-poer-2025-2027.jpg?v=2"
+  },
+  {
+   "model": "buick-envision-2021-2023",
+   "file": "assets/img/interiors/buick-envision-2021-2023.jpg",
+   "title": "composed 1200x800 cabin card, source not recorded",
+   "artist": "unknown",
+   "license": "unknown - recorded as unknown rather than guessed",
+   "license_class": "unknown",
+   "source_page": "",
+   "evidence": "none",
+   "years_hit": [],
+   "note": "Provenance unknown. The file was added in commit c889227 on 2026-12-16 with no ledger entry and no source recorded: that commit has an empty body, and the image itself carries no EXIF, XMP or URL. What is known is only what the file is - a composed 1200x800 card - so the source is recorded as unknown rather than guessed. Recovering it needs whoever supplied the card to say where it came from.",
+   "md5": "86b583c650053477f5766deed697e92c",
+   "bytes": 173672,
+   "date": "2026-12-17",
+   "backfilled": "true"
   }
  ],
  "pulled": [
@@ -2560,7 +2642,8 @@
    "note": "photograph from Wikimedia Commons",
    "md5": "74d4590fc8d7d53eafabbe52c90dd602",
    "date": "2026-12-17",
-   "why": "wrong car: the frame is the CS75 Plus cabin on a 2018 CS75 row. The CS75 Plus is a different car and we carry it as its own row. A replacement frame of the CS75 is being composed."
+   "why": "wrong car: the frame is the CS75 Plus cabin on a 2018 CS75 row. The CS75 Plus is a different car and we carry it as its own row. A replacement frame of the CS75 is being composed.",
+   "now_shows": "drawing, 5 pieces, no photograph; the jpg and the card thumbnail both 404"
   }
  ],
  "superseded_entries": [
