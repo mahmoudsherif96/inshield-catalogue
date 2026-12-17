@@ -4312,8 +4312,9 @@
     var dots = [].slice.call(root.querySelectorAll('.hs-dot'));
     if (slides.length < 2) return;
 
-    var i = 0, timer = null;
-    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var i = 0, timer = null, holding = false;
+    /* السلايدر بيلف لوحده دايمًا. إعداد تقليل الحركة في النظام مش بيوقف اللف:
+       ده اختيار صاحب الموقع، والزائر اللي مش عايزه بيسيب الصفحة. */
     var DWELL = 5600;
 
     function show(n) {
@@ -4335,7 +4336,6 @@
     }
     function stop() { if (timer) { clearInterval(timer); timer = null; } }
     function start() {
-      if (calm) return;
       stop();
       timer = setInterval(function () { if (!document.hidden) show(i + 1); }, DWELL);
     }
@@ -4343,8 +4343,11 @@
     dots.forEach(function (d, k) {
       d.addEventListener('click', function () { show(k); start(); });
     });
-    root.addEventListener('mouseenter', stop);
-    root.addEventListener('mouseleave', start);
+    /* إيده على السلايدر بس هي اللي بتوقفه، وترجع لوحدها لما يسيبها.
+       الوقوف بمجرد إن الماوس فوقه كان بيخليه يبان واقف. */
+    root.addEventListener('pointerdown', function () { holding = true; stop(); });
+    document.addEventListener('pointerup', function () { if (holding) { holding = false; start(); } });
+    document.addEventListener('pointercancel', function () { if (holding) { holding = false; start(); } });
     root.addEventListener('focusin', stop);
     root.addEventListener('focusout', start);
     root.addEventListener('keydown', function (e) {

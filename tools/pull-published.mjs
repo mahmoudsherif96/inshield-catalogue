@@ -40,6 +40,7 @@ const has = (pub && (
   Array.isArray(pub.models) && pub.models.length ||
   pub.pieces && Object.keys(pub.pieces).length ||
   pub.featured && Array.isArray(pub.featured.keys) ||
+  pub.photos && Object.keys(pub.photos).length ||
   pub.gallery || pub.reviews
 ));
 if (!has) {
@@ -104,7 +105,27 @@ if ((pub.pieces && Object.keys(pub.pieces).length) || (pub.featured && Array.isA
   }
 }
 
-/* 3. سابقة الأعمال والتقييمات: الملفين بيتكتبوا زي ما اللوحة نشرتهم */
+/* 3. صور الصالون: اللوحة بتحفظ الصورة والسطر في group-admin.json،
+   و tools/merge-interiors.mjs هو الكاتب الوحيد لحقل interior في الكتالوج.
+   فالسحب هنا بيكتب السطر في الدفتر، مش في الكتالوج. */
+if (pub.photos && Object.keys(pub.photos).length) {
+  const LEDGER = path.join(ROOT, 'assets/data/interiors/group-admin.json');
+  const ledger = readJson(LEDGER, { version: 1, note: 'صور الصالون اللي جاية من اللوحة. merge-interiors هو اللي بيحوّلها لـ interior.', entries: [] });
+  if (!Array.isArray(ledger.entries)) ledger.entries = [];
+  let touched = 0;
+  for (const id of Object.keys(pub.photos)) {
+    const file = pub.photos[id];
+    const i = ledger.entries.findIndex((e) => e && e.model === id);
+    if (file) {
+      const entry = { model: id, file: String(file), from: 'panel', at: pub.updatedAt || null };
+      if (i === -1) { ledger.entries.push(entry); touched++; }
+      else if (JSON.stringify(ledger.entries[i]) !== JSON.stringify(entry)) { ledger.entries[i] = entry; touched++; }
+    } else if (i !== -1) { ledger.entries.splice(i, 1); touched++; }
+  }
+  if (touched && writeIfChanged(LEDGER, JSON.stringify(ledger, null, 2) + '\n')) changed.push('group-admin.json: interior photos for ' + touched + ' models');
+}
+
+/* 4. سابقة الأعمال والتقييمات: الملفين بيتكتبوا زي ما اللوحة نشرتهم */
 const DOCS = [
   ['gallery', 'assets/data/gallery.json', 'gallery.json'],
   ['reviews', 'assets/data/reviews.json', 'reviews.json']

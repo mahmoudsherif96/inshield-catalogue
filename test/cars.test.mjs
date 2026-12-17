@@ -172,5 +172,31 @@ r = await owner('/api/admin/upload?dest=interior', { method: 'POST', headers: Ob
 const up = await r.json();
 check('upload to the interiors folder', r.status === 200 && /^assets\/img\/interiors\/admin-[a-z0-9-]+\.png$/.test(up.path || ''), up);
 
+/* ---------- 7. صور الصالون من غير توكن: التخزين هو النشر، والريبو مرآة ---------- */
+store.set('img:admin-photo.webp', new TextEncoder().encode('photo-bytes'));
+const ghReal = globalThis.fetch;
+globalThis.fetch = async (input, init) => {
+  const url = typeof input === 'string' ? input : input.url;
+  if (url.startsWith('https://api.github.com')) return new Response(JSON.stringify({ message: 'Bad credentials' }), { status: 401 });
+  return ghReal(input, init);
+};
+r = await owner('/api/admin/cars/photo/publish', { method: 'POST', headers: J(), body: JSON.stringify({ items: [{ id: target.id, file: 'assets/img/interiors/admin-photo.webp' }] }) });
+const pdelta = await r.json();
+globalThis.fetch = ghReal;
+check('a photo publishes with the repository token rejected', r.status === 200 && pdelta.ok === true, { status: r.status, body: pdelta });
+check('the failed mirror is reported, not thrown', !!pdelta.commitError, pdelta.commitError);
+const pubDoc = JSON.parse(await (await worker.fetch(new Request('https://x.dev/api/published', { headers: { 'x-inshield': '1' } }), env)).text());
+check('the store carries the photo for that model', pubDoc.photos && pubDoc.photos[target.id] === 'assets/img/interiors/admin-photo.webp', pubDoc.photos && pubDoc.photos[target.id]);
+const servedCat = JSON.parse(await (await worker.fetch(new Request('https://x.dev/assets/data/catalogue.json'), env)).text());
+const servedModel = (servedCat.brands || []).flatMap((b) => b.models || []).filter((m) => m.id === target.id)[0];
+check('the served catalogue shows the new photo', servedModel && servedModel.interior === 'assets/img/interiors/admin-photo.webp', servedModel && servedModel.interior);
+const imgRes = await worker.fetch(new Request('https://x.dev/assets/img/interiors/admin-photo.webp'), env);
+check('the uploaded photo is served from the store', imgRes.status === 200 && (await imgRes.text()) === 'photo-bytes', imgRes.status);
+r = await owner('/api/admin/cars/photo/publish', { method: 'POST', headers: J(), body: JSON.stringify({ items: [{ id: target.id, clear: true }] }) });
+const pclear = await r.json();
+const servedCat2 = JSON.parse(await (await worker.fetch(new Request('https://x.dev/assets/data/catalogue.json'), env)).text());
+const servedModel2 = (servedCat2.brands || []).flatMap((b) => b.models || []).filter((m) => m.id === target.id)[0];
+check('clearing a photo publishes and removes it from the served catalogue', pclear.ok === true && servedModel2 && servedModel2.interior !== 'assets/img/interiors/admin-photo.webp', servedModel2 && servedModel2.interior);
+
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
 if (fail) process.exit(1);

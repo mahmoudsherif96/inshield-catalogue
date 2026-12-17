@@ -967,6 +967,16 @@ async function applyPublished(env, data) {
       if (pub.piecesWhen && pub.piecesWhen[id]) m.piecesEditedAt = pub.piecesWhen[id];
     }
   }
+  if (pub.photos && typeof pub.photos === 'object') {
+    /* صورة الصالون: اللوحة بتحفظ الصورة في التخزين، والسطر هنا هو اللي بيوصلها
+       للموقع من غير ما نستنى ديبلوي. القيمة null معناها إن الصورة اتشالت. */
+    for (const id of Object.keys(pub.photos)) {
+      const m = byId[id];
+      if (!m) continue;
+      const file = pub.photos[id];
+      if (file) m.interior = String(file); else delete m.interior;
+    }
+  }
   if (pub.featured && Array.isArray(pub.featured.keys)) {
     const known = function (k) { const parts = String(k).split('/'); const m = byId[parts[1]]; return !!m; };
     data.featured = pub.featured.keys.filter(known);
@@ -1125,7 +1135,8 @@ async function recordView(request, env, ctx) {
 }
 
 async function serveKit(env, request, path) {
-  const file = path.slice('/assets/img/pages/'.length);
+  /* المفتاح في التخزين هو اسم الملف بس، والمسار ممكن يكون صفحات أو صور صالون. */
+  const file = decodeURIComponent(String(path).split('/').pop() || '');
   const hit = env.CATALOGUE_KV ? await env.CATALOGUE_KV.get('img:' + file, 'arrayBuffer') : null;
   if (!hit) return env.ASSETS.fetch(request);
   const ext = (file.split('.').pop() || '').toLowerCase();
@@ -1893,7 +1904,6 @@ async function api(request, env, url) {
   }
 
   if (path === 'cars/photo/publish' && method === 'POST') {
-    if (!env.GITHUB_TOKEN) return jsonResp({ ok: false, error: 'النشر للسيرفر مش متظبط (توكن GitHub ناقص)' }, 503);
     let body = {};
     try { body = await request.json(); } catch (e) {}
     let items = null;
@@ -1903,19 +1913,18 @@ async function api(request, env, url) {
       items = (doc && doc.items) || [];
     }
     if (!items.length) return jsonResp({ ok: false, error: 'مفيش حاجة في المسودة تنشرها' }, 400);
-    let ledgerRaw = null;
-    try { ledgerRaw = await readRepoFile(env, PHOTO_LEDGER); } catch (e) { return jsonResp({ ok: false, error: 'مش عارف أقرا ملف الصور من الريبو' }, 502); }
-    const ledger = readLedger(ledgerRaw);
-    const cat = await assetJson(env, request, '/assets/data/catalogue.json');
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    /* بنقرا الكتالوج المنشور مش الملف: عربية اتنشرت من اللوحة لازم تتلاقى هنا كمان. */
+    const cat = await publishedCatalogueDoc(env, request);
     const when = new Date().toISOString();
-    const files = [];
+    const photos = {};
     const done = [];
+    const files = [];
     for (const it of items) {
       const hit = findModel(cat, String(it.id || ''));
       if (!hit) return jsonResp({ ok: false, error: 'عربية مش موجودة: ' + it.id }, 400);
       if (it.clear) {
         const cur = String(hit.model.interior || '').split('?')[0];
-        removeFromLedger(ledger, hit.model.id);
         if (cur) {
           let shared = false;
           for (const b of cat.brands || []) for (const m of b.models || []) {
@@ -1924,6 +1933,7 @@ async function api(request, env, url) {
           if (shared) return jsonResp({ ok: false, error: 'الصورة دي مستعملة في عربية تانية، مش هشيلها' }, 400);
           files.push({ path: cur, content: null });
         }
+        photos[hit.model.id] = null;
         done.push({ id: hit.model.id, ar: hit.model.ar, clear: true });
       } else {
         const file = String(it.file || '').trim();
@@ -1934,20 +1944,29 @@ async function api(request, env, url) {
         const buf = await env.CATALOGUE_KV.get('img:' + base, 'arrayBuffer');
         if (!buf) return jsonResp({ ok: false, error: 'صورة ' + base + ' مش موجودة، ارفعها تاني' }, 400);
         files.push({ path: file, content: new Uint8Array(buf) });
-        upsertLedger(ledger, photoEntry(hit.model.id, file, when));
+        photos[hit.model.id] = file;
         done.push({ id: hit.model.id, ar: hit.model.ar, file: file });
       }
     }
-    files.push({ path: PHOTO_LEDGER, content: JSON.stringify(ledger, null, 2) + '\n' });
-    let commit = null;
-    try { commit = await commitFiles(env, 'InShield admin: صور صالون من اللوحة (' + done.length + ')', files); }
-    catch (e) {
-      /* صورة الصالون بتتنشر بالكوميت نفسه: لو الكوميت فشل، مفيش نشر خالص. */
-      console.error('interior photo publish commit failed: ' + String((e && e.message) || e));
-      return jsonResp({ ok: false, error: 'التغيير ما اتنشرش. جرّب تاني بعد شوية، ولو اتكرر قول لمحمود.' }, 502);
-    }
+    /* الصورة بتتنشر في التخزين الأول: الموقع بيقراها من هناك في نفس اللحظة،
+       والسطر في group-admin.json والكوميت مرآة للديبلوي اللي بعد كده. */
+    const cur = await readPublished(env);
+    const mergedPhotos = Object.assign({}, (cur && cur.photos) || {}, photos);
+    await writePublished(env, { photos: mergedPhotos });
+    let commit = null, commitError = null;
+    try {
+      let ledgerRaw = null;
+      try { ledgerRaw = await readRepoFile(env, PHOTO_LEDGER); } catch (e) { ledgerRaw = null; }
+      const ledger = readLedger(ledgerRaw);
+      for (const it of items) {
+        if (it.clear) removeFromLedger(ledger, String(it.id || ''));
+        else upsertLedger(ledger, photoEntry(String(it.id || ''), String(it.file || '').trim(), when));
+      }
+      files.push({ path: PHOTO_LEDGER, content: JSON.stringify(ledger, null, 2) + '\n' });
+      commit = await commitFiles(env, 'InShield admin: صور صالون من اللوحة (' + done.length + ')', files);
+    } catch (e) { commitError = String((e && e.message) || e); }
     if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('photo:draft');
-    return jsonResp({ ok: true, commit: commit, rows: done, publishedAt: when });
+    return jsonResp({ ok: true, commit: commit, commitError: commitError, rows: done, publishedAt: when });
   }
 
   /* ---- التقييمات ---- */
@@ -2281,6 +2300,9 @@ export default {
         return new Response('Not found', { status: 404, headers: { 'cache-control': 'no-store' } });
       }
       if (path.startsWith('/assets/img/pages/admin-')) return await serveKit(env, request, path);
+      /* صور الصالون اللي بترفع من اللوحة بتتحفظ في التخزين، فبتتخدم من هناك
+         لحد ما الديبلوي يشيلها. لو مش موجودة في التخزين بنروح للملف. */
+      if (path.startsWith('/assets/img/interiors/admin-')) return await serveKit(env, request, path);
       if (path === '/assets/data/catalogue.json') return await mergedCatalogue(env, request);
       if (path === '/assets/data/gallery.json') return await mergedPublished(env, request, 'gallery');
       if (path === '/assets/data/reviews.json') return await mergedPublished(env, request, 'reviews');

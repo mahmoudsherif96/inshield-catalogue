@@ -162,5 +162,16 @@ check('a fifth slide adds a fifth dot', (six.match(/class="hs-dot(?![s])/g) || [
 check('the first slide is the only one marked on', (six.match(/hs-slide is-on/g) || []).length === 1);
 check('only the first slide is eager', (six.match(/fetchpriority="high"/g) || []).length === 1);
 
+/* اللف التلقائي: صاحب الموقع عايزه يلف دايمًا. الاختبارات دي بتقفل القرار
+   عشان ما يرجعش وقف بمجرد إن الماوس فوقه من غير ما حد ياخد باله. */
+const appJs = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
+const sliderJs = appJs.slice(appJs.indexOf('function initSlider'), appJs.indexOf('/* ---------------- init ----------------'));
+check('the hero slider does not stop when the mouse is over it', sliderJs.indexOf("'mouseenter'") === -1 && sliderJs.indexOf("'mouseleave'") === -1, 'mouse pause is back');
+check('the hero slider ignores the reduced-motion setting', sliderJs.indexOf('prefers-reduced-motion') === -1 && sliderJs.indexOf('calm') === -1, 'reduced motion still stops it');
+check('the hero slider stops while a finger or pointer is on it', sliderJs.indexOf("'pointerdown'") !== -1 && sliderJs.indexOf("'pointerup'") !== -1);
+check('the hero slider still stops while the tab is hidden', sliderJs.indexOf('visibilitychange') !== -1 && sliderJs.indexOf('document.hidden') !== -1);
+check('the still=1 escape hatch is kept', sliderJs.indexOf('still=1') !== -1);
+check('the dots and the keyboard are kept', sliderJs.indexOf("'ArrowLeft'") !== -1 && sliderJs.indexOf('hs-dot') !== -1);
+
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
 if (fail) process.exit(1);
