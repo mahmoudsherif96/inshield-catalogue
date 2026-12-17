@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  var DATA_URL = 'assets/data/google-reviews.json';
+  var DATA_URL = '/assets/data/google-reviews.json';
   var AUTOPLAY_MS = 6000;
   var STAR_PATH = 'M10 1.4l2.47 5.02 5.53.79-4.01 3.9.95 5.51L10 13.99 5.06 16.62l.95-5.51-4.01-3.9 5.53-.79z';
 
