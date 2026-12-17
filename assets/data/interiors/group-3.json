@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 207,
+ "count": 208,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -2613,6 +2613,22 @@
    "cross_check": "Kaiyi Libya distributor brochure, dead-centre frame 1990x1120, same cabin, not used as an asset",
    "placed_at": "2026-12-17",
    "serve_as": "assets/img/interiors/kaiyi-x3-pro-2023-2027.jpg"
+  },
+  {
+   "model": "jaecoo-5-2026-2027",
+   "file": "assets/img/interiors/jaecoo-5-2026-2027.jpg",
+   "md5": "2a5e3017075b9592bbd8077c4fee5ebf",
+   "title": "Jaecoo J5 brochure (distributed in France), page 3, object i-009",
+   "artist": "Jaecoo (official brochure)",
+   "license": "Manufacturer brochure image",
+   "license_class": "official-press",
+   "source_page": "https://www.fiches-auto.fr/catalogues-pdf-officiels/791-jaecco-5-DBY26_BROCHURE_J5_A4_WEB_MAX.pdf",
+   "evidence": "manufacturer-brochure",
+   "years_hit": [],
+   "kind": "manufacturer studio image",
+   "note": "manufacturer studio image, not a photograph. 2481x1465 source, cropped x310 y225 to x2170 y1465 giving 1860x1240, scaled to 1200x800. The cut lands just under the visor line so the headliner, both visors and the statutory yellow airbag sticker are out of frame; the mirrors survive as small patches at the edges and the rear-view mirror assembly is clipped at the top, which was looked at and accepted.",
+   "placed_at": "2026-12-17",
+   "serve_as": "assets/img/interiors/jaecoo-5-2026-2027.jpg"
   }
  ],
  "pulled": [
