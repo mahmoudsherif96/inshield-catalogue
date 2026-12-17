@@ -101,6 +101,44 @@
    "bytes": 162523,
    "date": "2026-12-17",
    "serve_as": "assets/img/interiors/chevrolet-camaro-interior-protection-kit-2023-2024.jpg?v=2"
+  },
+  {
+   "model": "chevrolet-blazer-interior-protection-kit-2023-2024",
+   "file": "assets/img/interiors/chevrolet-blazer-interior-protection-kit-2023-2024.jpg",
+   "title": "Chevrolet Blazer RS cabin head-on from between the front seats: dash, screen, console and shifter, both front seats",
+   "artist": "Chevrolet pressroom, 2023 Blazer interior gallery, asset 2023-Chevrolet-BlazerRS-012.jpg",
+   "license": "© General Motors / Chevrolet pressroom; press image used at the client's direction",
+   "license_class": "editorial",
+   "source_page": "https://media.gm.com/dld/content/dam/Media/images/US/Vehicles/Chevrolet/Trucks/Blazer/2023/Product/Interior/2023-Chevrolet-BlazerRS-012.jpg",
+   "evidence": "official-importer",
+   "years_hit": [
+    2023,
+    2024
+   ],
+   "note": "Frame from pressroom.chevrolet.com, 2023 Blazer interior gallery, 5700x3231. The real asset path carries a Trucks segment (Chevrolet/Trucks/Blazer/2023/Product/Interior) which the gallery page names and a guess without it 404s. Composed here to the house card template: crop x427 y0 to x5273 y3231 (4846x3231, 3:2), then 984x656 in the window at 108,72. No retouch. The shopping street and shop sign seen through the windscreen are left as they are, on the same ruling as the workshop through the Range Rover glass: at card size the lettering is a smudge, not text. Bowtie on the wheel is Chevrolet's own badge; the screen shows the car's own icon grid.",
+   "md5": "a961524b659046c0501ecddb1bb67d6a",
+   "bytes": 169478,
+   "date": "2026-12-17",
+   "serve_as": "assets/img/interiors/chevrolet-blazer-interior-protection-kit-2023-2024.jpg?v=2"
+  },
+  {
+   "model": "chevrolet-colorado-interior-protection-kit-2023-2024",
+   "file": "assets/img/interiors/chevrolet-colorado-interior-protection-kit-2023-2024.jpg",
+   "title": "Chevrolet Colorado LT cabin, third generation, from the driver's seat at a three-quarter angle",
+   "artist": "Chevrolet pressroom, 2023 Colorado gallery, asset 2023-chevrolet-colorado-lt-004.jpg",
+   "license": "© General Motors / Chevrolet pressroom; press image used at the client's direction",
+   "license_class": "editorial",
+   "source_page": "https://media.gm.com/dld/content/dam/Media/images/US/Vehicles/Chevrolet/Trucks/Colorado/2023/Product/2023-chevrolet-colorado-lt-004.jpg",
+   "evidence": "official-importer",
+   "years_hit": [
+    2023,
+    2024
+   ],
+   "note": "Frame from pressroom.chevrolet.com, 2023 Colorado gallery, 5700x3802, under the same Trucks segment the gallery page names. The frame is already 3:2, so the card crop is the whole frame minus a pixel of rounding (5700x3800), then 984x656 in the window. No retouch: the airbag warning label on the sun visor stays, because at card size it is a grey block and does not read as text. The 2024 Colorado ZR2 Bison press set is exterior and underside only, 19 frames with no cabin, so this remains the right frame if the row is ever widened past 2023. Camera angle is the driver's-seat three-quarter view accepted on the Camaro.",
+   "md5": "a779b8a463a8c00bc33c1bbb06aee585",
+   "bytes": 161343,
+   "date": "2026-12-17",
+   "serve_as": "assets/img/interiors/chevrolet-colorado-interior-protection-kit-2023-2024.jpg?v=2"
   }
  ],
  "pulled": [
@@ -230,20 +268,6 @@
    "provenance_note": "the photo that was pulled here was wired without a ledger entry, so no attribution was ever recorded for it; the row now carries a different photo with its own record in group-2.json"
   },
   {
-   "model": "chevrolet-blazer-interior-protection-kit-2023-2024",
-   "file": "assets/img/interiors/chevrolet-blazer-interior-protection-kit-2023-2024.jpg",
-   "pulled_reason": "A yellow and white dealer tag on a cord hangs inside the cabin, with blue protective film on the floor",
-   "pulled_at": "2026-12-17",
-   "why": "A yellow and white dealer tag on a cord hangs inside the cabin, with blue protective film on the floor"
-  },
-  {
-   "model": "chevrolet-colorado-interior-protection-kit-2023-2024",
-   "file": "assets/img/interiors/chevrolet-colorado-interior-protection-kit-2023-2024.jpg",
-   "pulled_reason": "A yellow dealer tag hangs inside the cabin on the passenger side",
-   "pulled_at": "2026-12-17",
-   "why": "A yellow dealer tag hangs inside the cabin on the passenger side"
-  },
-  {
    "model": "toyota-highlander-2021-2024",
    "file": "assets/img/interiors/toyota-highlander-2021-2024.jpg",
    "pulled_reason": "A printed pictogram card, folded, lies in the console tray beside the shifter inside the cabin",
@@ -253,5 +277,5 @@
    "superseded_note": "a different photograph of the same row was placed on 17 Dec from the audit lane manifest (ZOL gallery, 2024 cabin), so this record no longer forbids a photo on the row"
   }
  ],
- "count": 6
+ "count": 8
 }

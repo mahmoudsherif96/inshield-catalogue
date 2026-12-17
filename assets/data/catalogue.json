@@ -18902,7 +18902,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": null
+     "interior": "assets/img/interiors/cadillac-xt4-2019-2023.jpg?v=2"
     },
     {
      "id": "cadillac-lyriq-2023-2024",
@@ -30096,7 +30096,7 @@
        ]
       }
      ],
-     "interior": null,
+     "interior": "assets/img/interiors/chevrolet-colorado-interior-protection-kit-2023-2024.jpg?v=2",
      "pieces": [
       {
        "n": "1",
@@ -30206,7 +30206,7 @@
        ]
       }
      ],
-     "interior": null,
+     "interior": "assets/img/interiors/chevrolet-blazer-interior-protection-kit-2023-2024.jpg?v=2",
      "pieces": [
       {
        "n": "1",

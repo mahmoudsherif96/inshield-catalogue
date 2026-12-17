@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 199,
+ "count": 200,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -2477,6 +2477,28 @@
    "bytes": 152346,
    "date": "2026-12-17",
    "serve_as": "assets/img/interiors/changan-cs75-2018-interior.jpg?v=2"
+  },
+  {
+   "model": "cadillac-xt4-2019-2023",
+   "file": "assets/img/interiors/cadillac-xt4-2019-2023.jpg",
+   "title": "Cadillac XT4 cabin head-on from the driver's side: crest on the wheel, cluster, centre screen, console and shifter",
+   "artist": "Cadillac pressroom, 2023 XT4 gallery, asset 2023-cadillac-xt4-003.jpg",
+   "license": "© General Motors / Cadillac pressroom; press image used at the client's direction",
+   "license_class": "editorial",
+   "source_page": "https://pressroom.cadillac.com/dld/content/dam/Media/images/US/Vehicles/Cadillac/XT4/2023/Product/2023-cadillac-xt4-003.jpg",
+   "evidence": "official-importer",
+   "years_hit": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+   ],
+   "note": "Frame from the 2023 XT4 gallery on pressroom.cadillac.com, the same tree the Escalade frame came from, 5700x3656, 4,629,378 bytes as served. Composed here to the house card template: centred 3:2 crop 5484x3656 (108px off each side), then 984x656 in the window at 108,72. No retouch: Cadillac crest on the wheel is the marque's own badge, no person, no watermark, no paper. 2023 sits inside the row's 2019-2023 span.",
+   "md5": "563e5d9b9ed01c8783f461e4af48eeb5",
+   "bytes": 162305,
+   "date": "2026-12-17",
+   "serve_as": "assets/img/interiors/cadillac-xt4-2019-2023.jpg?v=2"
   }
  ],
  "pulled": [
@@ -2538,20 +2560,6 @@
    "license": "Public domain",
    "license_class": "commons",
    "source_page": "https://commons.wikimedia.org/wiki/File:2007_Toyota_Land_Cruiser_Prado_(GRJ120R)_GXL_wagon_(2011-04-22).jpg",
-   "years_hit": [],
-   "evidence": "commons-file"
-  },
-  {
-   "model": "cadillac-xt4-2019-2023",
-   "file": "assets/img/interiors/cadillac-xt4-2019-2023.jpg",
-   "md5": "92c56de9c104b361d411b031439af968",
-   "date": "2026-12-17",
-   "why": "photo is the 2024 XT4 facelift: the 33-inch curved LED display across the dash and the new wheel. The row ends at 2023, whose XT4 has an 8-inch screen in a conventional dash.",
-   "title": "2024 Cadillac XT4 interior",
-   "artist": "Deathpallie325",
-   "license": "CC BY-SA 4.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:2024_Cadillac_XT4_interior.jpg",
    "years_hit": [],
    "evidence": "commons-file"
   },
