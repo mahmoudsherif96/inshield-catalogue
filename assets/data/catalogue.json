@@ -4876,7 +4876,10 @@
               "canonical": "Door Trim"
             }
           ],
-          "interiorKind": "photo"
+          "interiorKind": "photo",
+          "exterior": "assets/img/exteriors/bmw-3-series-2017-2018.jpg",
+          "exteriorKind": "photo",
+          "exteriorNote": "BMW Group PressClub photo compilation for the F30 LCI 3 Series Sedan (sedan frames only; the compilation also carries Touring frames, which were not used). Dark blue sedan, front three-quarter, driving. F30 LCI is the car sold in 2017-2018; the G20 arrived for 2019."
         },
         {
           "id": "bmw-x7-2019-2022",
@@ -5057,7 +5060,10 @@
               "canonical": "Door Trim"
             }
           ],
-          "interiorKind": "photo"
+          "interiorKind": "photo",
+          "exterior": "assets/img/exteriors/bmw-x7-2023-2027.jpg",
+          "exteriorKind": "photo",
+          "exteriorNote": "BMW Group PressClub media assets for the new BMW X7, 04/2022 launch of the G07 LCI - the car sold 2023-2027. Blue car, front three-quarter, driving; split headlights and illuminated X7 dash lettering identify the LCI rather than the pre-facelift X7."
         }
       ]
     },
@@ -17452,7 +17458,8 @@
           ],
           "interiorKind": "photo",
           "exterior": "assets/img/exteriors/audi-a6-2025-2027.jpg",
-          "exteriorKind": "photo"
+          "exteriorKind": "photo",
+          "exteriorNote": "Audi AG media release images for the new A6 Sedan (C9, 2025). Grey car, front three-quarter, static in desert location, no people. This is the combustion A6 sedan, not the A6 e-tron."
         },
         {
           "id": "audi-s8-2020-2027",
@@ -17567,7 +17574,10 @@
               "canonical": "Door Trim"
             }
           ],
-          "interiorKind": "photo"
+          "interiorKind": "photo",
+          "exterior": "assets/img/exteriors/audi-s8-2020-2027.jpg",
+          "exteriorKind": "photo",
+          "exteriorNote": "Audi AG photo detail (audi.com photos, id audi-s8-108007) for the S8 D5 facelift. Blue car on Ingolstadt S-plate IN S 8518, front three-quarter, driving. Row spans 2020-2027; this is the 2022 facelift, the later and longer part of the range."
         }
       ]
     },
@@ -24765,7 +24775,10 @@
               "canonical": "Door Trim"
             }
           ],
-          "interiorKind": "studio"
+          "interiorKind": "studio",
+          "exterior": "assets/img/exteriors/haval-jolion-2021-2027.jpg",
+          "exteriorKind": "photo",
+          "exteriorNote": "GWM official German press kit imagery for the Haval Jolion. Teal car, near-side front three-quarter on a road, German press plate, no people. First-generation Jolion body, which is the car sold 2021-2025 in Egypt."
         }
       ]
     },
@@ -27480,7 +27493,8 @@
             }
           ],
           "exterior": "assets/img/exteriors/kia-sportage-2022-2025.jpg",
-          "exteriorKind": "render"
+          "exteriorKind": "render",
+          "exteriorNote": "Kia Egypt official showroom imagery for the Sportage (NQ5) GT-line. Note: this is the manufacturer studio render on black, not a location photograph - the only official exterior Kia publishes for this row on a retrievable source. Front three-quarter, no people, no plate text other than the model badge."
         }
       ]
     },
@@ -31896,7 +31910,10 @@
               "ar": "الابواب",
               "canonical": "Door Trim"
             }
-          ]
+          ],
+          "exterior": "assets/img/exteriors/chevrolet-captiva-2019-2022.jpg",
+          "exteriorKind": "photo",
+          "exteriorNote": "General Motors Middle East (GM Arabia) official media gallery for the 2020 Captiva Turbo - the facelift body this 2019-2022 row covers. Silver, front three-quarter on a road, no people in frame."
         }
       ]
     },
@@ -33805,7 +33822,7 @@
           ],
           "exterior": "assets/img/exteriors/skoda-octavia-a8-2021-2026.jpg",
           "exteriorKind": "photo",
-          "exteriorNote": "Skoda press image, Octavia A8 pre-facelift front (the car sold from 2021), Croatian plate 6ST 6395."
+          "exteriorNote": "Skoda official press/storyboard imagery for the Octavia A8. Grey sedan, front three-quarter, driving on a mountain motorway, Croatian press plate, no people. This is the pre-facelift A8 front, which is the car sold from 2021."
         }
       ]
     },
@@ -34847,7 +34864,8 @@
             }
           ],
           "exterior": "assets/img/exteriors/zeekr-001-2025-2027.jpg",
-          "exteriorKind": "photo"
+          "exteriorKind": "photo",
+          "exteriorNote": "Zeekr official press album for the 001 (Zeekr Europe press site). White car, front three-quarter, driving at dusk, no people. Album is the refreshed 001 sold from 2024 as the 2025-2027 car."
         },
         {
           "id": "zeekr-009-2023",
@@ -34988,7 +35006,7 @@
           ],
           "exterior": "assets/img/exteriors/zeekr-009-2023.jpg",
           "exteriorKind": "render",
-          "exteriorNote": "Zeekr model-page studio render of the 009 MPV. Render, not a photograph."
+          "exteriorNote": "Zeekr global model page imagery for the 009 MPV. Black 009, front three-quarter studio render on the light backdrop the brand publishes. No people, no plate. Render rather than a location photograph, recorded as such."
         }
       ]
     },
@@ -41672,7 +41690,8 @@
             }
           ],
           "exterior": "assets/img/exteriors/lynk-co-02-2021.jpg",
-          "exteriorKind": "side-profile"
+          "exteriorKind": "side-profile",
+          "exteriorNote": "Lynk & Co official press media kit for the 02. Pure side profile on the brand red studio backdrop - the kit has no clean front three-quarter of the 02, so this follows the side-on fallback. No people, no plate text."
         },
         {
           "id": "lynk-co-z10-2024",
@@ -42975,7 +42994,7 @@
           ],
           "exterior": "assets/img/exteriors/honda-accord-2019-2022.jpg",
           "exteriorKind": "photo",
-          "exteriorNote": "Honda US newsroom photograph, 10th-gen Accord facelift front, so it matches the 2021-2022 half of the row; the 2019-2020 car differs in the grille and fog-light area. Native 928x619, not upscaled.",
+          "exteriorNote": "Honda US newsroom photography for the 2021 Accord refresh. Red Accord sedan, front three-quarter on a canyon road, no people. The 2021 facelift front only matches the 2021-2022 half of this row; 2019-2020 cars carry a different grille and fog-light area. Delivered at the native published size of 928x618 (3:2 centre crop of the 928x619 original) - deliberately not upscaled, so the page letterboxes it against the card background.",
           "exteriorSize": [
             928,
             619
@@ -43370,7 +43389,10 @@
               "ar": "الشاشة الرئيسية",
               "canonical": "Display Screen"
             }
-          ]
+          ],
+          "exterior": "assets/img/exteriors/renault-arkana-2023-2024.jpg",
+          "exteriorKind": "photo",
+          "exteriorNote": "Renault's own press site (media.renault.com) Arkana press-release gallery - white Arkana front three-quarter by the wooden-clad building, French trade plate. Studio-lit official location shot."
         },
         {
           "id": "renault-duster-2022-2027",
@@ -43938,7 +43960,10 @@
               "ar": "الابواب",
               "canonical": "Door Trim"
             }
-          ]
+          ],
+          "exterior": "assets/img/exteriors/seat-ateca-2021-2024.jpg",
+          "exteriorKind": "photo",
+          "exteriorNote": "SEAT official media centre press kit for the Ateca 2020 (the facelift that ran into 2024). Green Ateca, front three-quarter, static on a quay, no people, no legible plate. 5000x3333 original."
         }
       ]
     },
@@ -48924,7 +48949,7 @@
           ],
           "exterior": "assets/img/exteriors/xpeng-x9-2024.jpg",
           "exteriorKind": "photo",
-          "exteriorNote": "XPeng newsroom image, X9 MPV, German plate M XP0123E."
+          "exteriorNote": "XPeng global newsroom imagery for the X9 MPV. Silver X9, front three-quarter, moving past a glass office facade, German press plate M XP0123E, no people."
         }
       ]
     },
@@ -49286,7 +49311,8 @@
             }
           ],
           "exterior": "assets/img/exteriors/exeed-vx-2020-2023.jpg",
-          "exteriorKind": "photo"
+          "exteriorKind": "photo",
+          "exteriorNote": "Exeed official international model page imagery for the VX. Dark blue car, front three-quarter, city background, EXEED VX badge legible on the grille. Horizontal-slat grille of the 2020-2023 car, not the later facelift."
         }
       ]
     },
@@ -49665,7 +49691,10 @@
               "ar": "العدادات",
               "canonical": "Dashboard"
             }
-          ]
+          ],
+          "exterior": "assets/img/exteriors/jac-js4-2020-2025.jpg",
+          "exteriorKind": "render",
+          "exteriorNote": "JAC's own English site (jacen.jac.com.cn) JS4 model page - manufacturer studio render, red, front three-quarter on a graphic road, plate reads JS 4."
         }
       ]
     },
@@ -58984,7 +59013,8 @@
             }
           ],
           "exterior": "assets/img/exteriors/mini-cooper-countryman-2021-2024.jpg",
-          "exteriorKind": "photo"
+          "exteriorKind": "photo",
+          "exteriorNote": "MINI press material (BMW Group PressClub) for the 2021 model year Countryman facelift (F60 LCI), UK plate OX20 COO. Front three-quarter, driving; the LCI bumper and Union Jack tail lamps match the 2021-2024 car."
         },
         {
           "id": "mini-cooper-hatch-2022-2024",
