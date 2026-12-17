@@ -2568,7 +2568,12 @@
         (list.length
           ? '<div class="model-grid' + (VIEW === 'list' ? ' is-list' : '') + '" id="spGrid">' +
             sortList(list).slice(0, 60).map(function (r) { return modelTile(r); }).join('') + '</div>'
-          : '<p class="sp-none">' + esc(t('search.none')) + '</p>') +
+          : '<div class="sp-none-wrap"><p class="sp-none">' + esc(t('search.none')) + '</p>' +
+            '<div class="nudge"><p>' + (LANG === 'en'
+              ? 'Not seeing your car? Send us the make, model and year and we will confirm the kit.'
+              : 'عربيتك مش موجودة؟ ابعتلنا الماركة والموديل والسنة ونأكدلك الكيت.') + '</p>' +
+            '<a class="btn btn-wa btn-sm" data-wa href="#" rel="noopener" target="_blank">' + ICON.wa +
+            '<span>' + t('cta.whatsapp') + '</span></a></div></div>') +
         (list.length > 60 ? '<div class="sp-more-wrap"><button type="button" class="btn btn-ghost sp-more" id="spMore">' +
           t('cats.more') + '</button></div>' : '');
       var more = document.getElementById('spMore');
