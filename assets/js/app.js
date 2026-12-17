@@ -3633,12 +3633,23 @@
       return [].slice.call(list.querySelectorAll('.kp-check')).filter(function (c) { return c.checked; })
         .map(function (c) { return c.getAttribute('data-slot'); });
     }
+    /* القطعة اللي رقمها «3-4» قطعتين مش صف واحد. العداد كان بيعدّ الصفوف،
+       فالصفحة تقول 7 قطع والرسمة فيها 13 بادج. بنفك المدى ونجمع القطع. */
+    function piecesInRow(row) {
+      if (!row) return 1;
+      var t = ((row.querySelector('.kp-num') || {}).textContent || '').replace(/\s+/g, ' ').trim();
+      var r = t.match(/^(\d+)\s*[-\u2013]\s*(\d+)$/);
+      if (r) { var a = +r[1], z = +r[2]; if (z >= a) return z - a + 1; }
+      var nums = t.match(/\d+/g);
+      return nums && nums.length ? nums.length : 1;
+    }
     function paintCount() {
       if (!countEl || !warnEl || !waBtn) return;
       syncFullSet();
       var reals = realChecks();
-      var n = reals.length ? reals.filter(function (c) { return c.checked; }).length
-        : picked().length;
+      var n = reals.length ? reals.filter(function (c) { return c.checked; }).reduce(function (sum, c) {
+        return sum + piecesInRow(c.closest ? c.closest('.kp-row') : null);
+      }, 0) : picked().length;
       countEl.innerHTML = bi(n === 1 ? '\u0642\u0637\u0639\u0629 \u0648\u0627\u062d\u062f\u0629 \u0645\u062e\u062a\u0627\u0631\u0629'
         : (n === 0 ? '\u0645\u0641\u064a\u0634 \u0642\u0637\u0639 \u0645\u062e\u062a\u0627\u0631\u0629' : String(n) + ' \u0642\u0637\u0639 \u0645\u062e\u062a\u0627\u0631\u0629'),
         n === 1 ? '1 piece selected' : (n === 0 ? 'No pieces selected' : n + ' pieces selected'));
