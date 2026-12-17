@@ -50,3 +50,22 @@ Two nearby cases that do NOT generalise from this one, so a later lane does not 
 
 - forthing-m4 stays: its wheel says FORTHING, which is the marque on the row.
 - mg-er6-2021 stays by the owner's explicit ruling of 17 Dec even though its wheel carries a Rising badge. That is his call on that row, not a licence to keep a sister badge elsewhere.
+
+## Replacing a photograph: the thumbnail is part of the change
+
+When a row's interior is replaced or refilled, its 400px card thumbnail in
+`assets/img/interiors/s/` is rebuilt in the same commit, always. Not when the
+timestamp happens to look newer.
+
+`tools/make-card-thumbs.mjs` keeps a thumbnail whose mtime is not older than its
+source. In a fresh checkout every file carries the checkout time, so a thumbnail
+left on disk from before a pull compares as current and the deploy keeps it. The
+result passes every gate we have: the pointer is right, the jpg is right, the
+deploy is green, and the card shows the car we took down. That happened on 17 Dec
+to porsche-macan-protection-kit-2019-2021, where the frame was pulled, the row
+refilled with the Macan cabin, and the thumbnail of the pulled frame was still
+there.
+
+So: rebuild the thumbnail in the same commit as the file and the pointer, then
+fetch the served `/assets/img/interiors/s/<name>.webp` and look at it before
+calling the row done. The served card is the only place this failure is visible.
