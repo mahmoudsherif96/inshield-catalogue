@@ -3,37 +3,37 @@
  "plateHeaderRule": "the plate header prints the brand and the year span of the row it belongs to, so any change to a row's brand or years needs its plate rebuilt in the same pass",
  "rebranded": [
   {
-   "id": "mg-f7-2023",
+   "id": "rising-f7-2023",
    "brand": "rising",
-   "plate": "mg-f7-2023-interior-protection-kit-pre-cut-film.webp",
+   "plate": "rising-f7-2023-interior-protection-kit-pre-cut-film.webp",
    "platePrints": "MG F7 2023",
    "mustPrint": "Rising F7 2023"
   },
   {
-   "id": "mg-r7-2022",
+   "id": "rising-r7-2022",
    "brand": "rising",
-   "plate": "mg-r7-2022-interior-protection-kit-pre-cut-film.webp",
+   "plate": "rising-r7-2022-interior-protection-kit-pre-cut-film.webp",
    "platePrints": "MG R7 2022",
    "mustPrint": "Rising R7 2022"
   },
   {
-   "id": "mg-d7-2023",
+   "id": "roewe-d7-2023",
    "brand": "roewe",
-   "plate": "mg-d7-2023-interior-protection-kit-pre-cut-film.webp?v=3",
+   "plate": "roewe-d7-2023-interior-protection-kit-pre-cut-film.webp?v=3",
    "platePrints": "MG D7 2023",
    "mustPrint": "Roewe D7 2023"
   },
   {
-   "id": "mg-yunhai-2024",
+   "id": "baojun-yunhai-2024",
    "brand": "baojun",
-   "plate": "mg-yunhai-2024-interior-protection-kit-pre-cut-film.webp?v=2",
+   "plate": "baojun-yunhai-2024-interior-protection-kit-pre-cut-film.webp?v=2",
    "platePrints": "MG Yunhai 2024",
    "mustPrint": "Baojun Yunhai 2024"
   },
   {
-   "id": "mg-xiangjing-2025",
+   "id": "baojun-xiangjing-2025",
    "brand": "baojun",
-   "plate": "mg-xiangjing-2025-interior-protection-kit-pre-cut-film.webp",
+   "plate": "baojun-xiangjing-2025-interior-protection-kit-pre-cut-film.webp",
    "platePrints": "MG Xiangjing 2025",
    "mustPrint": "Baojun Xiangjing 2025"
   }

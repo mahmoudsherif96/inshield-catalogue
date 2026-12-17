@@ -53278,41 +53278,6 @@
    "popular": false,
    "models": [
     {
-     "id": "alpine-abarth-600e-2024-2027",
-     "name": "Abarth 600e",
-     "ar": "طقم حماية داخلية Alpine Abarth 600e 2024-2027 | فيلم مقصوص مسبقًا",
-     "years": [
-      [
-       2024,
-       2027
-      ]
-     ],
-     "trims": [],
-     "handle": "alpine-abarth-600e-2024-2027-interior-protection-kit",
-     "status": "has_diagram",
-     "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/Abarth600e20242026interiorprotectionprecutfilmWMapP6109241.png?v=1783517503",
-     "gap": "",
-     "kitRows": [
-      {
-       "v": "",
-       "yf": 2024,
-       "yt": 2027,
-       "draw": [],
-       "conf": [],
-       "handle": "alpine-abarth-600e-2024-2027-interior-protection-kit",
-       "pieces": [
-        {
-         "n": "1",
-         "en": "Display Screen",
-         "ar": "الشاشة الرئيسية"
-        }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
-      }
-     ],
-     "interior": "assets/img/interiors/alpine-abarth-600e-2024-2027.jpg"
-    },
-    {
      "id": "alpine-a110-2018-2024",
      "name": "A110",
      "ar": "طقم حماية داخلية Alpine A110 موديلات 2018-2024",
@@ -53367,6 +53332,49 @@
      ],
      "ownPageOnly": true,
      "interior": "assets/img/interiors/alpine-a110-2018-2024.jpg"
+    }
+   ]
+  },
+  {
+   "id": "abarth",
+   "name": "Abarth",
+   "ar": "أبارث",
+   "handle": "",
+   "models": [
+    {
+     "id": "abarth-600e-2024-2027",
+     "name": "Abarth 600e",
+     "ar": "طقم حماية داخلية Alpine Abarth 600e 2024-2027 | فيلم مقصوص مسبقًا",
+     "years": [
+      [
+       2024,
+       2027
+      ]
+     ],
+     "trims": [],
+     "handle": "alpine-abarth-600e-2024-2027-interior-protection-kit",
+     "status": "has_diagram",
+     "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/Abarth600e20242026interiorprotectionprecutfilmWMapP6109241.png?v=1783517503",
+     "gap": "",
+     "kitRows": [
+      {
+       "v": "",
+       "yf": 2024,
+       "yt": 2027,
+       "draw": [],
+       "conf": [],
+       "handle": "alpine-abarth-600e-2024-2027-interior-protection-kit",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        }
+       ],
+       "piecesFrom": "lane-acura-to-bestune.legends.json"
+      }
+     ],
+     "interior": "assets/img/interiors/alpine-abarth-600e-2024-2027.jpg"
     }
    ]
   },
@@ -54720,7 +54728,7 @@
    "popular": false,
    "models": [
     {
-     "id": "mg-f7-2023",
+     "id": "rising-f7-2023",
      "name": "F7",
      "ar": "طقم حماية المقصورة الداخلية لسيارة رايزينج F7 موديل 2023",
      "years": [
@@ -54811,7 +54819,7 @@
      "interior": null
     },
     {
-     "id": "mg-r7-2022",
+     "id": "rising-r7-2022",
      "name": "R7",
      "ar": "طقم حماية المقصورة الداخلية لسيارة رايزينج R7 موديل 2022",
      "years": [
@@ -54934,7 +54942,7 @@
    "popular": false,
    "models": [
     {
-     "id": "mg-d7-2023",
+     "id": "roewe-d7-2023",
      "name": "D7",
      "ar": "طقم حماية المقصورة الداخلية لسيارة رووي D7 موديل 2023",
      "years": [
@@ -55045,7 +55053,7 @@
    "popular": false,
    "models": [
     {
-     "id": "mg-yunhai-2024",
+     "id": "baojun-yunhai-2024",
      "name": "Yunhai",
      "ar": "طقم حماية المقصورة الداخلية لسيارة باوجون يونهاي موديل 2024",
      "years": [
@@ -55136,7 +55144,7 @@
      "interior": "assets/img/interiors/mg-yunhai-2024.jpg"
     },
     {
-     "id": "mg-xiangjing-2025",
+     "id": "baojun-xiangjing-2025",
      "name": "Xiangjing",
      "ar": "طقم حماية المقصورة الداخلية لسيارة باوجون شيانغجينغ موديل 2025",
      "years": [
