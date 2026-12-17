@@ -2223,6 +2223,9 @@ small, .copy, .foot-credits p { font-size: var(--t12); }
 .ap-back { margin: 18px 0 0; font-size: var(--t2); }
 .ap-back a { color: var(--muted); text-decoration: none; border-block-end: 1px solid var(--line-2, #dbe4de); padding-block-end: 1px; }
 .ap-photo img { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--line-2, #dbe4de); }
+/* صورة العربية من برّه: بتتعرض بنسبتها الحقيقية، ولو المكان أضيق من نسبتها
+   بتتحاط في إطار بلون الكارت بدل ما تتمط. */
+.ap-photo.is-ext img { object-fit: contain; background: var(--panel, #f6f8f7); }
 /* الرسم على صفحة «اسألنا»: صورة لأماكن القطع، وتحتها سطر بيقول إنه مش كيت مؤكد */
 .ap-art { margin: 0; }
 .ap-art .mc-kit-art {

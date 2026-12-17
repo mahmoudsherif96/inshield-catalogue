@@ -33802,7 +33802,10 @@
               "ar": "المفاتيح",
               "canonical": "Key Trim"
             }
-          ]
+          ],
+          "exterior": "assets/img/exteriors/skoda-octavia-a8-2021-2026.jpg",
+          "exteriorKind": "photo",
+          "exteriorNote": "Skoda press image, Octavia A8 pre-facelift front (the car sold from 2021), Croatian plate 6ST 6395."
         }
       ]
     },
@@ -34982,7 +34985,10 @@
               "ar": "الابواب",
               "canonical": "Door Trim"
             }
-          ]
+          ],
+          "exterior": "assets/img/exteriors/zeekr-009-2023.jpg",
+          "exteriorKind": "render",
+          "exteriorNote": "Zeekr model-page studio render of the 009 MPV. Render, not a photograph."
         }
       ]
     },
@@ -42966,6 +42972,13 @@
               "ar": "العدادات",
               "canonical": "Dashboard"
             }
+          ],
+          "exterior": "assets/img/exteriors/honda-accord-2019-2022.jpg",
+          "exteriorKind": "photo",
+          "exteriorNote": "Honda US newsroom photograph, 10th-gen Accord facelift front, so it matches the 2021-2022 half of the row; the 2019-2020 car differs in the grille and fog-light area. Native 928x619, not upscaled.",
+          "exteriorSize": [
+            928,
+            619
           ]
         }
       ]
@@ -48908,7 +48921,10 @@
               "ar": "الابواب",
               "canonical": "Door Trim"
             }
-          ]
+          ],
+          "exterior": "assets/img/exteriors/xpeng-x9-2024.jpg",
+          "exteriorKind": "photo",
+          "exteriorNote": "XPeng newsroom image, X9 MPV, German plate M XP0123E."
         }
       ]
     },
