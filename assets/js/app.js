@@ -4136,6 +4136,14 @@
     dst.setAttribute('data-cloned', '1');
   }
 
+  /* عنوان صفحة اتشالت: العميل بيتحوّل على الصفحة اللي ورثتها بدل قايمة الموديلات.
+     ده البديل الوحيد الممكن لـ 301 على موقع بيقرا الـhash: اللي بعد # عمره ما
+     بيوصل للسيرفر، فمفيش رد من السيرفر يقدر يحوّله. */
+  var KIT_ALIAS = {
+    'changan-uni-v-interior-protection-kit-2022-2026': 'changan-uni-v-2022-2026-interior-protection-kit-pre-cut-film',
+    'cadillac-escalade-interior-protection-kit-2021-2023': 'cadillac-escalade-2021-2024-interior-protection-kit-pre-cut-film'
+  };
+
   function route() {
     currentWaText = null;
     pendingVariant = null;
@@ -4164,7 +4172,12 @@
         location.replace('#/kit/' + parts[1] + '/' + parts[2] + (h.indexOf('?') > -1 ? h.slice(h.indexOf('?')) : ''));
         return;
       }
-      else if (parts[0] === 'kit' && parts[1] && parts[2]) renderModel(decodeURIComponent(parts[1]), decodeURIComponent(parts[2]));
+      else if (parts[0] === 'kit' && parts[1] && parts[2]) {
+        /* صفحة اتشالت: بيتحوّل على اللي ورثتها، بنفس شكل لينك الـmodel القديم فوق. */
+        var aliasTo = KIT_ALIAS[decodeURIComponent(parts[2])];
+        if (aliasTo) { location.replace('#/kit/' + parts[1] + '/' + aliasTo + (h.indexOf('?') > -1 ? h.slice(h.indexOf('?')) : '')); return; }
+        renderModel(decodeURIComponent(parts[1]), decodeURIComponent(parts[2]));
+      }
       else if (!parts.length) { showHome(); }
       /* عنوان مش معروف (موديل اتشال، أو لينك قديم مكتوب بالإيد): العميل
          بيتبعت لقايمة الموديلات بدل صفحة فاضية، لأن عنوان «مش موجود»

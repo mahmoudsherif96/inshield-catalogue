@@ -19852,121 +19852,6 @@
      "interior": "assets/img/interiors/cadillac-escalade-v-2023.jpg"
     },
     {
-     "id": "cadillac-escalade-2021-2023",
-     "name": "Escalade",
-     "ar": "طقم حماية داخلية Cadillac Escalade موديلات 2021-2023",
-     "years": [
-      [
-       2021,
-       2023
-      ]
-     ],
-     "trims": [],
-     "handle": "cadillac-escalade-interior-protection-kit-2021-2023",
-     "status": "has_diagram",
-     "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/CadillacEscalade2023WMAP02_6d3f4b4d-8f9a-4e1f-afc8-549093e87f81.jpg?v=1704129713",
-     "gap": "",
-     "kitRows": [
-      {
-       "v": "",
-       "yf": 2021,
-       "yt": 2023,
-       "draw": [],
-       "conf": [],
-       "handle": "cadillac-escalade-interior-protection-kit-2021-2023",
-       "pieces": [
-        {
-         "n": "1",
-         "en": "Display Screen",
-         "ar": "الشاشة الرئيسية",
-         "canonical": "Display Screen"
-        },
-        {
-         "n": "2",
-         "en": "AC Control",
-         "ar": "كنترول المكيف",
-         "canonical": "AC Control"
-        },
-        {
-         "n": "3",
-         "en": "Center Console",
-         "ar": "الكونسول الوسطي",
-         "canonical": "Center Console"
-        },
-        {
-         "n": "4-5",
-         "en": "Dashboard Trim",
-         "ar": "التابلوه",
-         "canonical": "Dashboard Trim"
-        },
-        {
-         "n": "6",
-         "en": "Rear Console",
-         "ar": "الكونسول الخلفي",
-         "canonical": "Rear Console"
-        },
-        {
-         "n": "7-8",
-         "en": "Rear Screen",
-         "ar": "الشاشة الخلفية",
-         "canonical": "Rear Screen"
-        },
-        {
-         "n": "9-12",
-         "en": "Door Trim",
-         "ar": "الأبواب",
-         "canonical": "Door Trim"
-        }
-       ]
-      }
-     ],
-     "pieces": [
-      {
-       "n": "1",
-       "en": "Display Screen",
-       "ar": "الشاشة الرئيسية",
-       "canonical": "Display Screen"
-      },
-      {
-       "n": "2",
-       "en": "AC Control",
-       "ar": "كنترول المكيف",
-       "canonical": "AC Control"
-      },
-      {
-       "n": "3",
-       "en": "Center Console",
-       "ar": "الكونسول الوسطي",
-       "canonical": "Center Console"
-      },
-      {
-       "n": "4-5",
-       "en": "Dashboard Trim",
-       "ar": "التابلوه",
-       "canonical": "Dashboard Trim"
-      },
-      {
-       "n": "6",
-       "en": "Rear Console",
-       "ar": "الكونسول الخلفي",
-       "canonical": "Rear Console"
-      },
-      {
-       "n": "7-8",
-       "en": "Rear Screen",
-       "ar": "الشاشة الخلفية",
-       "canonical": "Rear Screen"
-      },
-      {
-       "n": "9-12",
-       "en": "Door Trim",
-       "ar": "الأبواب",
-       "canonical": "Door Trim"
-      }
-     ],
-     "interior": "assets/img/interiors/cadillac-escalade-2021-2023.jpg?v=2"
-    },
-    {
      "id": "cadillac-escalade-2025",
      "name": "Escalade",
      "ar": "طقم حماية المقصورة الداخلية لسيارة كاديلاك إسكاليد موديل 2025",
@@ -25083,65 +24968,6 @@
       }
      ],
      "interior": "assets/img/interiors/changan-cs35-plus-interior-protection-kit-2019-2021.jpg?v=2"
-    },
-    {
-     "id": "changan-uni-v-2022-2026",
-     "name": "UNI-V",
-     "ar": "طقم حماية المقصورة الداخلية لسيارة شانجان UNI-V موديلات 2022-2026",
-     "years": [
-      [
-       2022,
-       2026
-      ]
-     ],
-     "trims": [],
-     "handle": "changan-uni-v-interior-protection-kit-2022-2026",
-     "status": "has_diagram",
-     "gap": "",
-     "kitRows": [
-      {
-       "v": "",
-       "yf": "2022",
-       "yt": "2026",
-       "draw": [],
-       "conf": [],
-       "handle": "changan-uni-v-interior-protection-kit-2022-2026",
-       "pieces": [
-        {
-         "n": "1",
-         "en": "Display Screen",
-         "ar": "الشاشة الرئيسية"
-        },
-        {
-         "n": "2",
-         "en": "Dashboard",
-         "ar": "العدادات"
-        },
-        {
-         "n": "3",
-         "en": "Center Console",
-         "ar": "الكونسول الوسطي"
-        },
-        {
-         "n": "4-5",
-         "en": "Dashboard Trim",
-         "ar": ""
-        },
-        {
-         "n": "6",
-         "en": "Steering Wheel Trim",
-         "ar": "تريم الطارة"
-        },
-        {
-         "n": "7-10",
-         "en": "Door Trim",
-         "ar": "الأبواب"
-        }
-       ],
-       "piecesFrom": "LANE-AUDI-MAHMOUD.legends.json"
-      }
-     ],
-     "interior": "assets/img/interiors/changan-uni-v-2022-2026.jpg?v=2"
     }
    ]
   },
@@ -55273,5 +55099,180 @@
   "rows_without_drawing": 60,
   "source": "catalogue-full.json filtered by pages-manifest.json"
  },
- "unpublished": []
+ "unpublished": [
+  {
+   "id": "cadillac-escalade-2021-2023",
+   "name": "Escalade",
+   "ar": "طقم حماية داخلية Cadillac Escalade موديلات 2021-2023",
+   "years": [
+    [
+     2021,
+     2023
+    ]
+   ],
+   "trims": [],
+   "handle": "cadillac-escalade-interior-protection-kit-2021-2023",
+   "status": "has_diagram",
+   "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/CadillacEscalade2023WMAP02_6d3f4b4d-8f9a-4e1f-afc8-549093e87f81.jpg?v=1704129713",
+   "gap": "",
+   "kitRows": [
+    {
+     "v": "",
+     "yf": 2021,
+     "yt": 2023,
+     "draw": [],
+     "conf": [],
+     "handle": "cadillac-escalade-interior-protection-kit-2021-2023",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "AC Control",
+       "ar": "كنترول المكيف",
+       "canonical": "AC Control"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "4-5",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه",
+       "canonical": "Dashboard Trim"
+      },
+      {
+       "n": "6",
+       "en": "Rear Console",
+       "ar": "الكونسول الخلفي",
+       "canonical": "Rear Console"
+      },
+      {
+       "n": "7-8",
+       "en": "Rear Screen",
+       "ar": "الشاشة الخلفية",
+       "canonical": "Rear Screen"
+      },
+      {
+       "n": "9-12",
+       "en": "Door Trim",
+       "ar": "الأبواب",
+       "canonical": "Door Trim"
+      }
+     ]
+    }
+   ],
+   "pieces": [
+    {
+     "n": "1",
+     "en": "Display Screen",
+     "ar": "الشاشة الرئيسية",
+     "canonical": "Display Screen"
+    },
+    {
+     "n": "2",
+     "en": "AC Control",
+     "ar": "كنترول المكيف",
+     "canonical": "AC Control"
+    },
+    {
+     "n": "3",
+     "en": "Center Console",
+     "ar": "الكونسول الوسطي",
+     "canonical": "Center Console"
+    },
+    {
+     "n": "4-5",
+     "en": "Dashboard Trim",
+     "ar": "التابلوه",
+     "canonical": "Dashboard Trim"
+    },
+    {
+     "n": "6",
+     "en": "Rear Console",
+     "ar": "الكونسول الخلفي",
+     "canonical": "Rear Console"
+    },
+    {
+     "n": "7-8",
+     "en": "Rear Screen",
+     "ar": "الشاشة الخلفية",
+     "canonical": "Rear Screen"
+    },
+    {
+     "n": "9-12",
+     "en": "Door Trim",
+     "ar": "الأبواب",
+     "canonical": "Door Trim"
+    }
+   ],
+   "interior": "assets/img/interiors/cadillac-escalade-2021-2023.jpg?v=2"
+  },
+  {
+   "id": "changan-uni-v-2022-2026",
+   "name": "UNI-V",
+   "ar": "طقم حماية المقصورة الداخلية لسيارة شانجان UNI-V موديلات 2022-2026",
+   "years": [
+    [
+     2022,
+     2026
+    ]
+   ],
+   "trims": [],
+   "handle": "changan-uni-v-interior-protection-kit-2022-2026",
+   "status": "has_diagram",
+   "gap": "",
+   "kitRows": [
+    {
+     "v": "",
+     "yf": "2022",
+     "yt": "2026",
+     "draw": [],
+     "conf": [],
+     "handle": "changan-uni-v-interior-protection-kit-2022-2026",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "4-5",
+       "en": "Dashboard Trim",
+       "ar": ""
+      },
+      {
+       "n": "6",
+       "en": "Steering Wheel Trim",
+       "ar": "تريم الطارة"
+      },
+      {
+       "n": "7-10",
+       "en": "Door Trim",
+       "ar": "الأبواب"
+      }
+     ],
+     "piecesFrom": "LANE-AUDI-MAHMOUD.legends.json"
+    }
+   ],
+   "interior": "assets/img/interiors/changan-uni-v-2022-2026.jpg?v=2"
+  }
+ ]
 }
