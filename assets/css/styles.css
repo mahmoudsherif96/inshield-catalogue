@@ -4527,6 +4527,6 @@ body.has-pagebg { background: transparent; }
 @media (max-width: 788px) {
   #view-home > .chooser { position: static; }
   #view-home .hslider.is-two { min-height: 0; }
-  #view-home .hslider.is-two .hs-slides { height: clamp(320px, 105vw, 470px); }
+  #view-home .hslider.is-two .hs-slides { height: clamp(320px, 105vw, 470px) !important; }
   #view-home .hslider.is-two .hs-body { padding-bottom: 18px; }
 }
