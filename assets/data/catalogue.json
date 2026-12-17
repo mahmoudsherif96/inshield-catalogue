@@ -46260,7 +46260,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": null
+     "interior": "assets/img/interiors/jac-s8-2026-2027.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "jac-j7-2020-2025",
