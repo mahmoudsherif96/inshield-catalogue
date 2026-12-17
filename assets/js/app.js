@@ -71,7 +71,7 @@
     'why.g4': ['قص مخصص لكل سيارة بدقة عالية', 'A custom cut for every car, with high precision'],
     'why.g5': ['ضمان لمدة 5 سنوات', 'A five-year warranty'],
     'why.g6': ['بنركب العربية في مكانك', 'We fit the car at your place'],
-    'why.g7': ['فنين على أعلى مستوى', 'Top-level fitters'],
+    'why.g7': ['فنيين على أعلى مستوى', 'Top-level fitters'],
     'why.close': ['سيارتك تستحق أفضل حماية… من الداخل.', 'Your car deserves the best protection… from the inside.'],
     'why.phone': ['للحجز والاستفسار: 01147020100', 'To book or ask: 01147020100'],
     'why.h2': ['ليه إن شيلد', 'Why InShield'],
@@ -460,7 +460,7 @@
     /* الحجز: نفس شكل التوجل، وتحته يوم ووقت. مدخلات المتصفح نفسها
        (type=date / type=time) عشان تشتغل على موبايل العميل من أول مرة. */
     var appt = '<div class="kp-mode-item">' +
-      '<button type="button" class="kp-chip kp-mode-btn" data-mode="appt" aria-pressed="false">' + bi('حجز معاد', 'Book an appointment') + '</button>' +
+      '<button type="button" class="kp-chip kp-mode-btn" data-mode="appt" aria-pressed="false">' + bi('حجز ميعاد', 'Book an appointment') + '</button>' +
       '<div class="kp-gov kp-appt" id="kpApptWrap" hidden>' +
       '<label class="kp-gov-lab" for="kpApptDay">' + bi('اليوم', 'Day') + '</label>' +
       '<input class="kp-appt-in" id="kpApptDay" type="date" />' +
@@ -609,7 +609,7 @@
           var dy = MODES.appt.day || '', tm = MODES.appt.time || '';
           var dparts = dy.split('-');
           var shown = dparts.length === 3 ? dparts[2] + '/' + dparts[1] + '/' + dparts[0] : dy;
-          out.push('حجز معاد · ' + shown + (tm ? ' · ' + tm : ''));
+          out.push('حجز ميعاد · ' + shown + (tm ? ' · ' + tm : ''));
           return;
         }
         var head = k === 'install' ? 'تركيب عند البيت' : 'شحن';
