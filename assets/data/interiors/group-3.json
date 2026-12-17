@@ -2647,6 +2647,22 @@
    "placed_at": "2026-12-17",
    "resolution_note": "1920x1080 source, cropped to 1620x1080, card 984x656 at 60.7% on the 1200x800 ground",
    "serve_as": "assets/img/interiors/roewe-d7-2023.jpg"
+  },
+  {
+   "model": "haval-f7x-interior-protection-kit-2022",
+   "file": "assets/img/interiors/haval-f7x-interior-protection-kit-2022.jpg",
+   "md5": "ed11165ba01ad095343fe9099def8309",
+   "title": "Haval F7x 2022 - interior",
+   "artist": "Haval (Russian importer catalogue, 2022 model year)",
+   "license": "Manufacturer catalogue image",
+   "license_class": "official-press",
+   "source_page": null,
+   "evidence": "supplied by the finding lane as the 2022 model-year Russian importer catalogue; no URL supplied with it, so none is recorded",
+   "years_hit": [],
+   "note": "manufacturer studio image, painted sunset backdrop. Not a photograph of a customer car; manufacturer art of the real cabin.",
+   "placed_at": "2026-12-17",
+   "serve_as": "assets/img/interiors/haval-f7x-interior-protection-kit-2022.jpg?v=2",
+   "kind": "manufacturer studio image, painted sunset backdrop"
   }
  ],
  "pulled": [
@@ -2811,24 +2827,6 @@
    "pulled_reason": "the cabin is right-hand drive. The sixth-generation Step WGN launched in Japan in January 2022 and is RHD-only - every export market drives on the left and Honda lists no LHD version. This catalogue is Egyptian and every other cabin frame on it is LHD, so a mirrored dash is worse than a drawing.",
    "why": "the cabin is right-hand drive. The sixth-generation Step WGN launched in Japan in January 2022 and is RHD-only - every export market drives on the left and Honda lists no LHD version. This catalogue is Egyptian and every other cabin frame on it is LHD, so a mirrored dash is worse than a drawing.",
    "now_shows": "drawing, 2 pieces, no photograph; the jpg and the card thumbnail both 404"
-  },
-  {
-   "model": "haval-f7x-interior-protection-kit-2022",
-   "file": "assets/img/interiors/haval-f7x-interior-protection-kit-2022.jpg",
-   "md5": "ed11165ba01ad095343fe9099def8309",
-   "title": "Haval F7x 2022 - interior",
-   "artist": "Haval (Russian importer catalogue, 2022 model year)",
-   "license": "Manufacturer catalogue image",
-   "license_class": "official-press",
-   "source_page": null,
-   "evidence": "supplied by the finding lane as the 2022 model-year Russian importer catalogue; no URL supplied with it, so none is recorded",
-   "years_hit": [],
-   "note": "manufacturer studio image, painted sunset backdrop. Not a photograph of a customer car; manufacturer art of the real cabin.",
-   "placed_at": "2026-12-17",
-   "serve_as": "assets/img/interiors/haval-f7x-interior-protection-kit-2022.jpg?v=2",
-   "kind": "manufacturer studio image, painted sunset backdrop",
-   "date": "2026-12-17",
-   "why": "the cabin is the 2023-on F7 family rather than the 2021-22 F7x: flat-mounted floating tablet and a two-spoke wordmark wheel against the F7x's canted silver-bezel screen and three-spoke wheel. The frame came out of the 2022 F7x brochure, so either that spread reuses the F7 cabin or the F7x changed cabin inside 2022; the audit lane is settling it on the brochure pages. A drawing is honest until then, and a wrong-generation cabin is not. Same call as the Step WGN: when the frame and the row disagree about which car it is, the frame comes down first and the argument happens after."
   }
  ],
  "superseded_entries": [
