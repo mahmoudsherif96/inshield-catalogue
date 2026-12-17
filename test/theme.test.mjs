@@ -201,7 +201,9 @@ for (const page of ['index.html', 'credits.html']) {
 }
 const wf = fs.readFileSync(path.join(ROOT, '.github/workflows/deploy-worker.yml'), 'utf8');
 ok('deploy seeds repo:theme', /seed repo:theme assets\/data\/theme\.json/.test(wf));
-ok('deploy clears theme:live', /theme:live/.test(wf));
+/* النشر مابيمسحش theme:live: الموقع بيقرا منه في /theme.css، واللوحة بتكتبه الأول
+   وبعدين تحاول الكوميت كمرآة. الحارس ده هو اللي هيمسك ديبلوي يمسح المفتاح بالغلط. */
+ok('deploy leaves theme:live alone', !/theme:live/.test(wf));
 
 console.log(fails ? '\n' + fails + ' FAILED' : '\nall theme checks passed');
 process.exit(fails ? 1 : 0);
