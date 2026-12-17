@@ -64,9 +64,13 @@ run('no pulled row serves a photo', 'node', ['tools/check-pulled.mjs', DIST]);
 run('asset versions', 'node', ['tools/check-asset-versions.mjs']);
 
 /* 5. the push itself */
-const token = (process.env.INSHIELD_PAT || (fs.existsSync('/tmp/pat3.txt') ? fs.readFileSync('/tmp/pat3.txt', 'utf8') : '')).replace(/\s+/g, '');
+/* The token lives beside the repo, mode 0600 and gitignored, because /tmp is wiped
+   whenever the box restarts and a deploy should not fail at 3am for that. INSHIELD_PAT
+   wins when it is set, which is how a CI or a one-off run can supply its own. */
+const TOKEN_FILE = path.join(ROOT, '.deploy-token');
+const token = (process.env.INSHIELD_PAT || (fs.existsSync(TOKEN_FILE) ? fs.readFileSync(TOKEN_FILE, 'utf8') : '')).replace(/\s+/g, '');
 if (!token) {
-  console.error('\n::error::gates passed but there is no push token (INSHIELD_PAT or /tmp/pat3.txt)');
+  console.error(`\n::error::gates passed but there is no push token: set INSHIELD_PAT or put one in ${TOKEN_FILE} (mode 0600, gitignored)`);
   process.exit(1);
 }
 const branch = out('git', ['rev-parse', '--abbrev-ref', 'HEAD']).stdout;
