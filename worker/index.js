@@ -2601,6 +2601,16 @@ function headFor(kind, cat, hit, index) {
     const yrs = yearsText(m);
     const n = (m.pieces || []).length;
     const some = (m.pieces || []).slice(0, 3).map((p) => p.ar).filter(Boolean).join('، ');
+    if (!n) {
+      /* العربية اللي قطعها لسه ما اترسمتش: الصفحة موجودة، بس الكلام بيقول
+         الحقيقة بدل «كيت من ٠ قطعة». */
+      return {
+        title: 'حماية ' + nm + (yrs ? ' ' + yrs : '') + ' — كيت مقصوص على المقاس | إن شيلد',
+        desc: 'بنقصّ كيت حماية داخلية لـ ' + nm + (yrs ? ' ' + yrs : '') + ' على المقاس. ابعتلنا صورة الكابينة على واتساب ونأكدلك القطع.',
+        image: ORIGIN + '/assets/img/og/inshield-share-1200x630.jpg',
+        noindex: false
+      };
+    }
     return {
       title: 'حماية ' + nm + (yrs ? ' ' + yrs : '') + ' — كيت من ' + n + ' قطع مقصوصة | إن شيلد',
       desc: 'كيت حماية داخلية لـ ' + nm + (yrs ? ' ' + yrs : '') + ': كيت من ' + n + ' قطع مقصوصة على المقاس' + (some ? ' زي ' + some : '') + '. فيلم TPU شفاف بيحمي من الخدوش.',
@@ -2650,10 +2660,13 @@ function injectHead(html, head, canonical, noindex) {
   out = out.replace(/<meta property="og:image" content="[\s\S]*?">/, '<meta property="og:image" content="' + esc(head.image) + '">');
   out = out.replace(/<meta name="twitter:title" content="[\s\S]*?">/, '<meta name="twitter:title" content="' + esc(head.title) + '">');
   out = out.replace(/<meta name="twitter:description" content="[\s\S]*?">/, '<meta name="twitter:description" content="' + esc(head.desc) + '">');
-  const extra = '<link rel="canonical" href="' + esc(canonical) + '">' +
-    '<meta property="og:url" content="' + esc(canonical) + '">' +
+  /* canonical واحد بس في الصفحة: لو الـshell جابه، بنستبدله، مش بنضيف
+     واحد تاني - اتنين canonical معناهم إن جوجل يختار واحد منهم بنفسه. */
+  const canonicalTag = '<link rel="canonical" href="' + esc(canonical) + '">';
+  if (/<link rel="canonical"[^>]*>/.test(out)) out = out.replace(/<link rel="canonical"[^>]*>/, canonicalTag);
+  const extra = '<meta property="og:url" content="' + esc(canonical) + '">' +
     (noindex ? '<meta name="robots" content="noindex,follow">' : '');
-  out = out.replace('</head>', extra + '\n</head>');
+  out = out.replace('</head>', (out.indexOf('rel="canonical"') > -1 ? '' : canonicalTag) + extra + '\n</head>');
   return out;
 }
 
