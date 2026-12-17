@@ -20297,7 +20297,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": null
+     "interior": "assets/img/interiors/cadillac-ct5-2020-2024.jpg?v=2"
     },
     {
      "id": "cadillac-ct5-2025-2027",
@@ -54990,7 +54990,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/mg-r7-2022.jpg"
+     "interior": null
     }
    ]
   },
@@ -55200,7 +55200,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/mg-yunhai-2024.jpg"
+     "interior": null
     },
     {
      "id": "baojun-xiangjing-2025",

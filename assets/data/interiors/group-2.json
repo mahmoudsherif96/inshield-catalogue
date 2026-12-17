@@ -1239,6 +1239,24 @@
    "serve_as": "assets/img/interiors/cadillac-ct5-2022-2024.jpg?v=2"
   },
   {
+   "model": "cadillac-ct5-2020-2024",
+   "file": "assets/img/interiors/cadillac-ct5-2020-2024.jpg",
+   "title": "2024 Cadillac CT5 (facelift) cabin, head-on from between the front seats: crest on the wheel, whole dash, centre screen, console and footwell",
+   "artist": "ZOL (中关村在线) product gallery, 凯迪拉克CT5 2024款 28T 铂金型",
+   "license": "© ZOL (中关村在线), not licensed for redistribution; product gallery image used at the client's direction",
+   "license_class": "editorial",
+   "source_page": "https://detail.zol.com.cn/1984/1984842/pic.shtml",
+   "evidence": "gallery-site",
+   "years_hit": [
+    2024
+   ],
+   "note": "Photographed 2024, the facelift cabin, on a row that spans 2020-2024: this frame shows the 2024 end of the row. Two things in it are the car's own and not defects: blue and white factory shipping film tabs on the windscreen edge and the screen bezel, and the infotainment powered on showing Chinese menu labels. No people, no dealer paper, no watermark. Behind the glass: a plain building wall and a strip of sky, nothing readable. Placed from the audit lane's accepted manifest, which carries the source page, product title, photographed year and watermark status.",
+   "md5": "0659f2b01a80eb2550272ebfa6d0fc43",
+   "bytes": 166390,
+   "date": "2026-12-17",
+   "serve_as": "assets/img/interiors/cadillac-ct5-2020-2024.jpg?v=2"
+  },
+  {
    "model": "porsche-cayenne-2024-2025",
    "file": "assets/img/interiors/porsche-cayenne-2024-2025.jpg",
    "title": "Porsche Cayenne 2025 cabin (Autohome gallery, 2025款 Cayenne 3.0T 劲驰版)",
@@ -1761,20 +1779,6 @@
    "years_hit": []
   },
   {
-   "model": "baojun-yunhai-2024",
-   "file": "assets/img/interiors/mg-yunhai-2024.jpg",
-   "title": "stamped3-mg-yunhai-2024.jpg",
-   "artist": "ZOL (中关村在线)",
-   "license": "editorial use, credited",
-   "license_class": "editorial",
-   "source_page": "https://detail.zol.com.cn/2106/2105377/pic.shtml",
-   "source_url": "https://detail.zol.com.cn/2106/2105377/pic.shtml",
-   "evidence": "ZOL gallery photo of 宝骏云海 2024款 600km 纯电版 (中控方向盘), read by eye at full size: clean cabin, the marque's own badge on the wheel, nothing printed inside the glass, no watermark, no dealer signage, no price paper, no people, left-hand drive. Photographed year 2024 recorded as photographed; trim not verified against the supplier sheet, the model year and cabin generation are what was verified.",
-   "years_hit": [
-    2024
-   ]
-  },
-  {
    "model": "forthing-m4-2023-2024",
    "file": "assets/img/interiors/forthing-m4-2023-2024.jpg",
    "title": "stamped3-forthing-m4-2023-2024.jpg",
@@ -1786,20 +1790,6 @@
    "evidence": "ZOL gallery photo of 风行游艇 2023款 1.5T DCT (中控方向盘), read by eye at full size: clean cabin, the marque's own badge on the wheel, nothing printed inside the glass, no watermark, no dealer signage, no price paper, no people, left-hand drive. Photographed year 2023 recorded as photographed; trim not verified against the supplier sheet, the model year and cabin generation are what was verified.",
    "years_hit": [
     2023
-   ]
-  },
-  {
-   "model": "rising-r7-2022",
-   "file": "assets/img/interiors/mg-r7-2022.jpg",
-   "title": "stamped3-mg-r7-2022.jpg",
-   "artist": "ZOL (中关村在线)",
-   "license": "editorial use, credited",
-   "license_class": "editorial",
-   "source_page": "https://detail.zol.com.cn/2132/2131572/pic.shtml",
-   "source_url": "https://detail.zol.com.cn/2132/2131572/pic.shtml",
-   "evidence": "ZOL gallery photo of 飞凡R7 2025款 都市版 (中控方向盘), read by eye at full size: clean cabin, the marque's own badge on the wheel, nothing printed inside the glass, no watermark, no dealer signage, no price paper, no people, left-hand drive. Photographed year 2025 recorded as photographed; trim not verified against the supplier sheet, the model year and cabin generation are what was verified. photographed car is the 2025款, the row is 2022: the 2022款 and 2025款 share the same 43-inch triple-screen dash, the same vents, the same flat-bottom wheel and the same tan leather, so the cabin is unchanged between the two years. The photographed year is recorded as it is, not adjusted to the row.",
-   "years_hit": [
-    2025
    ]
   }
  ],
@@ -1817,7 +1807,9 @@
    "note": "凯迪拉克CT5 (Cadillac CT5) interior gallery",
    "pulled_reason": "A printed spec sheet lies on the dash inside the cabin; paperwork in the cabin fails the standard",
    "pulled_at": "2026-12-17",
-   "why": "A printed spec sheet lies on the dash inside the cabin; paperwork in the cabin fails the standard"
+   "why": "A printed spec sheet lies on the dash inside the cabin; paperwork in the cabin fails the standard",
+   "superseded_by": "assets/img/interiors/cadillac-ct5-2020-2024.jpg?v=2",
+   "superseded_note": "a different photograph of the same row was placed on 17 Dec from the audit lane manifest (ZOL gallery, 2024 facelift cabin), so the pull record no longer forbids a photo on this row"
   },
   {
    "model": "kia-sportage-2019-2021",
@@ -1864,6 +1856,40 @@
    "pulled_reason": "A black display card with a QR code and a web address stands on the dash inside the windscreen, centred and legible at card size",
    "pulled_at": "2026-12-17",
    "why": "A black display card with a QR code and a web address stands on the dash inside the windscreen, centred and legible at card size"
+  },
+  {
+   "model": "baojun-yunhai-2024",
+   "file": "assets/img/interiors/mg-yunhai-2024.jpg",
+   "title": "stamped3-mg-yunhai-2024.jpg",
+   "artist": "ZOL (中关村在线)",
+   "license": "editorial use, credited",
+   "license_class": "editorial",
+   "source_page": "https://detail.zol.com.cn/2106/2105377/pic.shtml",
+   "source_url": "https://detail.zol.com.cn/2106/2105377/pic.shtml",
+   "evidence": "ZOL gallery photo of 宝骏云海 2024款 600km 纯电版 (中控方向盘), read by eye at full size: clean cabin, the marque's own badge on the wheel, nothing printed inside the glass, no watermark, no dealer signage, no price paper, no people, left-hand drive. Photographed year 2024 recorded as photographed; trim not verified against the supplier sheet, the model year and cabin generation are what was verified.",
+   "years_hit": [
+    2024
+   ],
+   "md5": "0e89d9a1a99e409a4b18b1d50bd9314c",
+   "date": "2026-12-17",
+   "why": "badge: the wheel carries the Baojun diamond, which is not the badge of the marque on the row. Sister product sold under a different badge in Egypt; the cabin matches, the badge does not."
+  },
+  {
+   "model": "rising-r7-2022",
+   "file": "assets/img/interiors/mg-r7-2022.jpg",
+   "title": "stamped3-mg-r7-2022.jpg",
+   "artist": "ZOL (中关村在线)",
+   "license": "editorial use, credited",
+   "license_class": "editorial",
+   "source_page": "https://detail.zol.com.cn/2132/2131572/pic.shtml",
+   "source_url": "https://detail.zol.com.cn/2132/2131572/pic.shtml",
+   "evidence": "ZOL gallery photo of 飞凡R7 2025款 都市版 (中控方向盘), read by eye at full size: clean cabin, the marque's own badge on the wheel, nothing printed inside the glass, no watermark, no dealer signage, no price paper, no people, left-hand drive. Photographed year 2025 recorded as photographed; trim not verified against the supplier sheet, the model year and cabin generation are what was verified. photographed car is the 2025款, the row is 2022: the 2022款 and 2025款 share the same 43-inch triple-screen dash, the same vents, the same flat-bottom wheel and the same tan leather, so the cabin is unchanged between the two years. The photographed year is recorded as it is, not adjusted to the row.",
+   "years_hit": [
+    2025
+   ],
+   "md5": "b2d583ef6e9132758cb7dd3761a48353",
+   "date": "2026-12-17",
+   "why": "badge: the wheel carries the Roewe R, which is not the badge of the marque on the row. Sister product sold under a different badge in Egypt; the cabin matches, the badge does not."
   }
  ]
 }

@@ -37,3 +37,16 @@ Row is back to its drawing. If an MG-badged Whale cabin is found, place it and m
 A cabin frame was placed on this row during the photo-less pass and pulled the same hour: the centre console carries the wordmark DEEPAL and the steering wheel carries Deepal's triangle badge. It is a Deepal S05 cabin, not a Soueast. The page it came from resolves to Soueast and the album is titled for the S05, which is how it got past the first check - the identity confusion between the Deepal S05 and the Soueast S05 was already recorded in gaps.md during the sweep, and this is the photograph that came out of it.
 
 Row is back to its drawing. Any future frame for this row has to show a Soueast badge or wordmark in the frame itself, not just come from a page with Soueast in the URL.
+
+## A class, not five one-offs: Chinese sister products sold under a different badge in Egypt
+
+Five rows are in this class: rising-f7-2023, roewe-d7-2023, rising-r7-2022, baojun-yunhai-2024, baojun-xiangjing-2025. Each of those cars exists in China under its own badge and reaches Egypt as a different marque, so a Chinese gallery photographs the right cabin wearing the wrong badge. The frame matches the row in every other way, which is exactly why it gets through: head-on, correct generation, no watermark, no dealer paper, no people.
+
+The badge is the whole defect. When a frame comes down off one of these rows the reason says badge, not "wrong car", because the car is right and the badge is not. An Egyptian-market frame for any of these rows is welcome: the row is fine, the source was the wrong market.
+
+Two came down on 17 Dec under the owner's rule: baojun-yunhai-2024 (Baojun diamond, row sold as MG) and rising-r7-2022 (Roewe R, row sold as MG). The other three were already gaps. This is the second night running that a sister-marque frame looked acceptable on every check except the badge.
+
+Two nearby cases that do NOT generalise from this one, so a later lane does not turn either into a rule:
+
+- forthing-m4 stays: its wheel says FORTHING, which is the marque on the row.
+- mg-er6-2021 stays by the owner's explicit ruling of 17 Dec even though its wheel carries a Rising badge. That is his call on that row, not a licence to keep a sister badge elsewhere.

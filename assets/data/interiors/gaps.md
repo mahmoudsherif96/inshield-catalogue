@@ -88,7 +88,7 @@ The test is **whose badge it is, not whether there is a badge.** A badge belongi
 
 - geely-ex2-2024-2027 passes with a note. The wheel boss carries a GEOME letterform, and GEOME is Geely's own badge in the market the car was photographed in. Ruled on 16 Dec: keep the card, do not walk the UK frame, do not carry the row as an exception. Wired.
 - mg-er6-2021 stays exactly where it is: its Rising badge is the car's own badge under the rule. Ruled on 17 Dec. Wired, not a gap.
-- Fails, so the row is a gap: rising-f7-2023 and roewe-d7-2023 (a different marque's badge on the frame, and no frame of the right cabin yet), and mg-whales-2022 (a 荣威 Roewe badge on an MG row, pulled 17 Dec after being placed the same hour). Roewe fails on an MG row because Roewe is a separate marque sold as a different brand, not because the mark is a wordmark.
+- Fails, so the row is a gap: rising-f7-2023, roewe-d7-2023, baojun-xiangjing-2025, baojun-yunhai-2024 (Baojun diamond, pulled 17 Dec) and rising-r7-2022 (Roewe R, pulled 17 Dec), all five being Chinese sister products sold under a different badge in Egypt, plus mg-whales-2022 (a 荣威 Roewe badge on an MG row, pulled 17 Dec after being placed the same hour). Roewe fails on an MG row because Roewe is a separate marque sold as a different brand, not because the mark is a wordmark. README-pulls.md carries the class and why it is a class.
 - The same test decides renders: if you cannot tell a configurator render from a photograph, it does not go on the page. That is what caught the Zeekr and the Arcfox above.
 
 This overrules the earlier wording in this file that let a home-market badge pass with a note. That wording was the rule in force when the MG Whale was placed, and it is why the Whale went up before it came down.
