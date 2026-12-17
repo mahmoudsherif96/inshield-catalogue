@@ -1643,7 +1643,16 @@
    "file": "assets/img/interiors/audi-a4-2019-2024.jpg",
    "md5": "acd21c78f99be0bf8c34372a935f03ec",
    "date": "2026-12-17",
-   "why": "pulled by the audit lane at 02:41; the lane may crop and re-add a licensed frame later, which would arrive as a new file and supersede this pull"
+   "why": "pulled by the audit lane at 02:41; the lane may crop and re-add a licensed frame later, which would arrive as a new file and supersede this pull",
+   "title": "2019 Audi A4 S Line 40 TDi Quattro S-Tronic facelift 2.0 Interior.jpg",
+   "artist": "Vauxford",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A2019_Audi_A4_S_Line_40_TDi_Quattro_S-Tronic_facelift_2.0_Interior.jpg",
+   "years_hit": [
+    2019
+   ],
+   "evidence": "title-year"
   }
  ]
 }

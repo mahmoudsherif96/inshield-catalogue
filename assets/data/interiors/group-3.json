@@ -2695,35 +2695,70 @@
    "file": "assets/img/interiors/volkswagen-tiguan-2020-2023.jpg",
    "md5": "d57b79fcac34afed98c91bf688b0aa45",
    "date": "2026-12-16",
-   "why": "windscreen band filled by a showroom ID.3 with Volkswagen and ID.3 livery across the tailgate, a legible registration plate, and dealer posters on the wall behind; cropping the band would leave a cabin shot with no glass, so the row needs a new photograph"
+   "why": "windscreen band filled by a showroom ID.3 with Volkswagen and ID.3 livery across the tailgate, a legible registration plate, and dealer posters on the wall behind; cropping the band would leave a cabin shot with no glass, so the row needs a new photograph",
+   "title": "2020 Volkswagen Tiguan Life facelift Interior",
+   "artist": "Vauxford",
+   "license": "CC BY-SA 4.0",
+   "license_class": "commons",
+   "source_page": "https://commons.wikimedia.org/wiki/File:2020_Volkswagen_Tiguan_Life_facelift_Interior.jpg",
+   "years_hit": [],
+   "evidence": "commons-file"
   },
   {
    "model": "bentley-mulsanne-interior-protection-kit-2020-2022",
    "file": "assets/img/interiors/bentley-mulsanne-interior-protection-kit-2020-2022.jpg",
    "md5": "0f0499ca11a4127a08914036de84a4c7",
    "date": "2026-12-17",
-   "why": "photo is a 1980s Mulsanne Turbo cabin: flat upright dash, square vents, 1980s switchgear and instrument binnacle, tan leather. Row is the 2010-2020 Mulsanne, a completely different interior."
+   "why": "photo is a 1980s Mulsanne Turbo cabin: flat upright dash, square vents, 1980s switchgear and instrument binnacle, tan leather. Row is the 2010-2020 Mulsanne, a completely different interior.",
+   "title": "1985 Bentley Mulsanne Turbo sedan (2015-01-01) 03",
+   "artist": "OSX",
+   "license": "Public domain",
+   "license_class": "commons",
+   "source_page": "https://commons.wikimedia.org/wiki/File:1985_Bentley_Mulsanne_Turbo_sedan_(2015-01-01)_03.jpg",
+   "years_hit": [],
+   "evidence": "commons-file"
   },
   {
    "model": "toyota-land-cruiser-prado-2021-2023",
    "file": "assets/img/interiors/toyota-land-cruiser-prado-2021-2023.jpg",
    "md5": "cb61bec259c39349b4d46b1bf035c724",
    "date": "2026-12-17",
-   "why": "photo is a 120-series Prado (2002-2009): double-DIN radio stack, square vents, floor transfer lever. Row is the 2021-2023 150-series facelift, which has a horizontal dash and a large screen."
+   "why": "photo is a 120-series Prado (2002-2009): double-DIN radio stack, square vents, floor transfer lever. Row is the 2021-2023 150-series facelift, which has a horizontal dash and a large screen.",
+   "title": "2007 Toyota Land Cruiser Prado (GRJ120R) GXL wagon (2011-04-22)",
+   "artist": "OSX",
+   "license": "Public domain",
+   "license_class": "commons",
+   "source_page": "https://commons.wikimedia.org/wiki/File:2007_Toyota_Land_Cruiser_Prado_(GRJ120R)_GXL_wagon_(2011-04-22).jpg",
+   "years_hit": [],
+   "evidence": "commons-file"
   },
   {
    "model": "cadillac-xt4-2019-2023",
    "file": "assets/img/interiors/cadillac-xt4-2019-2023.jpg",
    "md5": "92c56de9c104b361d411b031439af968",
    "date": "2026-12-17",
-   "why": "photo is the 2024 XT4 facelift: the 33-inch curved LED display across the dash and the new wheel. The row ends at 2023, whose XT4 has an 8-inch screen in a conventional dash."
+   "why": "photo is the 2024 XT4 facelift: the 33-inch curved LED display across the dash and the new wheel. The row ends at 2023, whose XT4 has an 8-inch screen in a conventional dash.",
+   "title": "2024 Cadillac XT4 interior",
+   "artist": "Deathpallie325",
+   "license": "CC BY-SA 4.0",
+   "license_class": "commons",
+   "source_page": "https://commons.wikimedia.org/wiki/File:2024_Cadillac_XT4_interior.jpg",
+   "years_hit": [],
+   "evidence": "commons-file"
   },
   {
    "model": "lexus-ls-2022-2023",
    "file": "assets/img/interiors/lexus-ls-2022-2023.jpg",
    "md5": "51ad19d894fd121f53439153d0d09b23",
    "date": "2026-12-17",
-   "why": "photo is an XF40 LS460 (2007-2012): wood-rim wheel with the old button set, analogue clock between the vents, old centre stack and gear lever. Row is the 2022-2024 LS500 (XF50), whose dash, screen and console are all different."
+   "why": "photo is an XF40 LS460 (2007-2012): wood-rim wheel with the old button set, analogue clock between the vents, old centre stack and gear lever. Row is the 2022-2024 LS500 (XF50), whose dash, screen and console are all different.",
+   "title": "Lexus LS 2013 launch Cannes vehicle interior front",
+   "artist": "Lexus_LS_2013_launch_Cannes_vehicle_interior.jpg: Kārlis Dambrāns from Latvia\nderivative work: Altair78",
+   "license": "CC BY 2.0",
+   "license_class": "commons",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Lexus_LS_2013_launch_Cannes_vehicle_interior_front.jpg",
+   "years_hit": [],
+   "evidence": "commons-file"
   }
  ]
 }
