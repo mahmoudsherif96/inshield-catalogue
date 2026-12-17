@@ -4203,8 +4203,19 @@
       window.scrollTo(0, 0);
     } else {
       showHome();
-      var target = document.getElementById(h.slice(1));
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      /* الناف بيوعد بقسم جاهز، فالقفلة لازم تحصل بعد الرسم. كانت smooth وبتنفّذ
+         قبل ما الهوم يترسم، فالزائر بيدوس الماركات ويلاقي نفسه فوق الصفحة -
+         أو في مكان فاضي. دورين rAF بعد showHome، وبنجيب العنصر تاني جوه
+         الفريم لأنه ممكن يكون اتعاد بناؤه. */
+      (function landOnSection() {
+        var id = h.slice(1);
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            var t = document.getElementById(id);
+            if (t) t.scrollIntoView({ block: 'start' });
+          });
+        });
+      })();
     }
     /* أزرار الواتساب في الهيدر والفوتر بتاخد سطر الصفحة اللي الزائر واقف عليها.
        بعد الرسم، عشان السطر يبقى فيه اسم العربية اللي اتفتحت. */
