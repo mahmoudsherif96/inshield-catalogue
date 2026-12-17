@@ -1,6 +1,6 @@
 # Partial asset uploads on deploy
 
-Written 17 Dec 2026, after three deploys in one day landed with files missing while the
+Written 17 Dec 2026, after four deploys in one day landed with files missing while the
 workflow reported success. This is what is known, not a diagnosis. Anyone picking this up
 should start from the probes below rather than from the three stories.
 
@@ -11,15 +11,16 @@ carried are not in the deployment: their URLs 404, or they serve the previous by
 the same tree again, with no content change, fixes it. So the asset list is correct and the
 first attempt lost entries silently.
 
-## The three instances
+## The instances
 
 | commit | what it carried | what was missing afterwards | size of the missing file(s) |
 | --- | --- | --- | --- |
 | c3cf615 (Mulsanne cabin) | 2 json + 1 jpg + 1 thumb webp | the jpg **and** the thumb: both 404'd. The run log said "Uploaded 1 of 4 assets" | jpg 177155, webp 9804 |
 | 1f83fdd (four rows re-filed) | 2 json + 4 jpg renames + 3 thumb renames | `baojun-yep-2023.jpg` and `baojun-yep-plus-2024.jpg`: both 404'd, their thumbs served | 112632 and 114458 |
+| 9b050b7 (Vito cabin) | 1 catalogue + 1 jpg + 1 thumb | the thumb 404'd and the served catalogue still showed the row's pointer null at 627 of 630 while the jpg itself landed. Log: "Uploaded 1 of 4 assets" | 137309 (jpg landed), thumb ~9k |
 | 9983546 (four plates retitled) | 1 manifest + 4 plates | `mg-d5x-2024-...-pre-cut-film.webp` still served the old plate (b42ac292, 91420 bytes) instead of 60a420c2 at 78704 | 78704 |
 
-## What the three have in common
+## What they have in common
 
 - Every run reported success. Nothing in the run status, the log tail, or the exit code
   distinguishes a complete deploy from an incomplete one.
