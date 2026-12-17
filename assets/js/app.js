@@ -3805,16 +3805,25 @@
     bindContactLinks(host);
   }
 
-  function renderModels(yearSel) {
+  /* الصفحة دي هي «الكتالوج»: الفلتر والسنين وشكل العرض والبحث.
+     evOnly معناها نفس الصفحة بالظبط، بس على القايمة اللي في
+     catalogue.json تحت electric.models — مفيش استنتاج من الاسم. */
+  function renderModels(yearSel, evOnly) {
     var host = document.getElementById('view-app');
+    var evKeys = null;
+    if (evOnly) {
+      evKeys = {};
+      ((CAT.electric && CAT.electric.models) || []).forEach(function (k) { evKeys[k] = 1; });
+    }
+    var pageTitle = evOnly ? t('ev.h') : t('models.h1');
     var years = [];
     for (var yy = WINDOW[0]; yy <= WINDOW[1]; yy++) years.push(yy);
 
     host.innerHTML =
       '<div class="wrap page">' +
       '<nav class="crumb"><a href="#/">' + t('crumb.home') + '</a><span>›</span>' +
-      (t('crumb.brands') ? '<a href="#brands">' + t('crumb.brands') + '</a><span>›</span>' : '') + '<span>' + t('models.h1') + '</span></nav>' +
-      '<header class="page-head"><h1>' + t('models.h1') + '</h1>' +
+      (t('crumb.brands') ? '<a href="#brands">' + t('crumb.brands') + '</a><span>›</span>' : '') + '<span>' + esc(pageTitle) + '</span></nav>' +
+      '<header class="page-head"><h1>' + esc(pageTitle) + '</h1>' +
       '<p class="sub">' + esc(CATALOGUE_STALE ? t('models.subStale') : t('models.sub', { n: modelsFlat.length })) + '</p></header>' +
       '<div class="models-bar">' +
       '<button class="rb-btn" type="button" id="mFilter" aria-expanded="false">' + bi('\u0641\u0644\u062a\u0631 \u0648\u062a\u0631\u062a\u064a\u0628', 'Filter & Sort') + '</button>' +
@@ -3831,7 +3840,10 @@
       '<div class="m-panel" id="mFilterPanel" hidden>' +
       '<div class="m-row"><label class="m-lab" for="mBrand">' + t('models.brand') + '</label>' +
       '<select id="mBrand" class="m-select"><option value="">' + t('models.allBrands') + '</option>' +
-      CAT.brands.slice().sort(function (x, y) { return x.ar.localeCompare(y.ar, 'ar'); }).map(function (b) {
+      CAT.brands.filter(function (b) {
+        if (!evOnly) return true;
+        return (b.models || []).some(function (m) { return evKeys[b.id + '/' + m.id]; });
+      }).sort(function (x, y) { return x.ar.localeCompare(y.ar, 'ar'); }).map(function (b) {
         return '<option value="' + b.id + '">' + esc(b.ar) + (b.ar === b.name ? '' : ' · ' + esc(b.name)) + '</option>';
       }).join('') + '</select></div>' +
       '<div class="m-row"><span class="m-lab">' + t('models.year') + '</span>' +
@@ -3927,6 +3939,7 @@
       syncEscape();
       var result = searchAll(state.q, chooserHits({ b: state.brand }), true);
       var base = result.rows;
+      if (evOnly) base = base.filter(function (r) { return !!evKeys[r.b.id + '/' + r.m.id]; });
       paintYearCounts(base);
       if (state.year) base = base.filter(function (r) { return coversYear(r.m, Number(state.year)); });
       var doc = base.filter(function (r) { return hasKit(r.m); });
@@ -4130,7 +4143,9 @@
       appEl.hidden = false;
       if (parts[0] === 'brand' && parts[1]) renderBrand(decodeURIComponent(parts[1]));
       else if (parts[0] === 'search') { applyDeliveryParam(urlState.delivery); renderSearch(urlState.q || '', urlState); }
-      else if (parts[0] === 'electric') renderElectric(urlState.q || '', urlState);
+      /* قسم الكهربائية بقى نفس صفحة الكتالوج على قايمة electric.models:
+         كروت بصورة الكابينة، ونفس السنين وشكل العرض والبحث. */
+      else if (parts[0] === 'electric') renderModels('', true);
       else if (parts[0] === 'models') renderModels(parts[1] ? decodeURIComponent(parts[1]) : '');
       else if (parts[0] === 'year' && parts[1]) renderYear(decodeURIComponent(parts[1]));
       else if (parts[0] === 'material') renderMaterial();
@@ -4598,13 +4613,13 @@
      صور الخدمات هي نفس صور السلايدر (نفس الملفات، مفيش صور جديدة).
      القطع التلاتة (الشاشات/العدادات/البيانو بلاك) مكانها صفحة القطع زي ما هي. */
   var SERVICES = [
-    { ar: 'سيارات', en: 'nav.brands', href: '#/search',
+    { ar: 'سيارات', en: 'nav.brands', href: '#/models',
       m: 'assets/img/hero/car-1.jpg', d: 'assets/img/hero/car-1.jpg' },
     { ar: 'سيارات كهربائية', en: 'ev.h', href: '#/electric',
       m: 'assets/img/hero/ev-m.jpg', d: 'assets/img/hero/ev-d.jpg' },
-    { ar: 'شحن لجميع المحافظات', en: 'hs3.h', href: '#/search?delivery=ship',
+    { ar: 'شحن لجميع المحافظات', en: 'hs3.h', href: '#/models',
       m: 'assets/img/hero/ship-m.jpg', d: 'assets/img/hero/ship-d.jpg' },
-    { ar: 'التركيب عند المنزل', en: 'hs4.h', href: '#/search?delivery=install',
+    { ar: 'التركيب عند المنزل', en: 'hs4.h', href: '#/models',
       m: 'assets/img/hero/home-m.jpg', d: 'assets/img/hero/home-d.jpg' }
   ];
 
