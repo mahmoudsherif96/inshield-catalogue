@@ -106,6 +106,16 @@ function stageArt() {
     '</figure>';
 }
 
+/* عدد القطع بالعربي: واحد واتنين ليهم صيغة، وتلاتة لعشرة صيغة تانية،
+   وأحداشر وفوق بيرجع للمفرد. «كيت من 1 قطع» و«كيت من 2 قطع» غلط. */
+export function piecesPhrase(n) {
+  const k = Number(n) || 0;
+  if (k === 1) return 'قطعة واحدة مقصوصة';
+  if (k === 2) return 'قطعتين مقصوصتين';
+  if (k >= 3 && k <= 10) return k + ' قطع مقصوصة';
+  return k + ' قطعة مقصوصة';
+}
+
 function modelBlock(brand, model, cards, wa) {
   const yrs = yearsText(model);
   const pieces = model.pieces || [];
@@ -114,10 +124,10 @@ function modelBlock(brand, model, cards, wa) {
   const bpath = brandPath(brand.id);
   const piecesNote = pieces.map((p) => p.ar).filter(Boolean).slice(0, 3).join('، ');
   const head = n
-    ? 'حماية ' + ar + (yrs ? ' ' + yrs : '') + ' — كيت من ' + n + ' قطع مقصوصة'
+    ? 'حماية ' + ar + (yrs ? ' ' + yrs : '') + ' — كيت من ' + piecesPhrase(n)
     : 'حماية ' + ar + (yrs ? ' ' + yrs : '');
   const line = n
-    ? 'كيت حماية داخلية لـ ' + ar + (yrs ? ' ' + yrs : '') + ': ' + n + ' قطعة مقصوصة على المقاس' +
+    ? 'كيت حماية داخلية لـ ' + ar + (yrs ? ' ' + yrs : '') + ': ' + piecesPhrase(n) + ' على المقاس' +
       (piecesNote ? ' زي ' + piecesNote : '') + '. فيلم TPU شفاف بيحمي من الخدوش.'
     : 'بنقصّ كيت حماية داخلية لـ ' + ar + (yrs ? ' ' + yrs : '') + ' على المقاس. ابعتلنا صورة الكابينة على واتساب ونأكدلك القطع.';
 

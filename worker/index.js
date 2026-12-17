@@ -8,6 +8,7 @@
    Storage: KV namespace bound as CATALOGUE_KV (keys: live:v1, draft:v1, img:<file>).
 */
 import { loginPage, panelPage, LOGIN_JS, PANEL_JS } from './ui.js';
+import { piecesPhrase } from './ssr.js';
 import { validateSlides, replaceSlider, KINDS as SLIDE_KINDS, MAX_SLIDES } from './slides.js';
 import { validateItems, MAX_ITEMS } from './gallery.js';
 import { pathFor, brandPath, buildIndex, resolve as resolvePath, SECTIONS } from './routes.js';
@@ -2676,8 +2677,8 @@ function headFor(kind, cat, hit, index) {
       };
     }
     return {
-      title: 'حماية ' + nm + (yrs ? ' ' + yrs : '') + ' — كيت من ' + n + ' قطع مقصوصة | إن شيلد',
-      desc: 'كيت حماية داخلية لـ ' + nm + (yrs ? ' ' + yrs : '') + ': كيت من ' + n + ' قطع مقصوصة على المقاس' + (some ? ' زي ' + some : '') + '. فيلم TPU شفاف بيحمي من الخدوش.',
+      title: 'حماية ' + nm + (yrs ? ' ' + yrs : '') + ' — كيت من ' + piecesPhrase(n) + ' | إن شيلد',
+      desc: 'كيت حماية داخلية لـ ' + nm + (yrs ? ' ' + yrs : '') + ': كيت من ' + piecesPhrase(n) + ' على المقاس' + (some ? ' زي ' + some : '') + '. فيلم TPU شفاف بيحمي من الخدوش.',
       image: ORIGIN + '/assets/img/cards/' + (m.handle || m.id) + '.webp?v=3',
       noindex: false
     };
