@@ -2035,12 +2035,20 @@
       /* label جاي من bi() ومعاه وسم <span> للعرض؛ الـaria-label لازم نص عادي
          عشان قارئ الشاشة ما يقراش الوسم. */
       var plain = String(label).replace(/<[^>]*>/g, '');
+      /* الماركة بس ليها شريط حروف: القايمة بتبقى شبكة كروت صغيرة، وعلى جنبها
+         عمود A-Z بيفلتر نفس الشبكة من غير ما يسيب الخانة. */
+      var body = id === 'Brand'
+        ? '<div class="sel-pop is-brand" id="' + p + id + 'Pop" hidden>' +
+            '<ul class="sel-list" id="' + p + id + 'List" role="listbox" aria-label="' + esc(plain) + '"></ul>' +
+            '<div class="sel-rail" id="' + p + id + 'Rail" role="group" aria-label="' + esc(LANG === 'en' ? 'Make letters' : 'حروف الماركات') + '"></div>' +
+          '</div>'
+        : '<ul class="sel-list" id="' + p + id + 'List" role="listbox" aria-label="' + esc(plain) + '" hidden></ul>';
       return '<span class="sel-lbl">' + label + '</span>' +
         '<input class="sel-inp" id="' + p + id + 'Inp" type="text" role="combobox" autocomplete="off"' +
         ' aria-expanded="false" aria-controls="' + p + id + 'List" aria-autocomplete="list"' +
         ' aria-label="' + esc(plain) + '" data-sel="' + p + id + '">' +
         '<select id="' + p + id + '" aria-label="' + esc(plain) + '" tabindex="-1" aria-hidden="true"></select>' +
-        '<ul class="sel-list" id="' + p + id + 'List" role="listbox" aria-label="' + esc(plain) + '" hidden></ul>';
+        body;
     }
     return '<div class="sel-row">' +
       '<label class="sel-f">' + combo('Brand', bi('الماركة', 'Make')) + '</label>' +
@@ -2132,7 +2140,9 @@
       var inp = document.getElementById(selEl.id + 'Inp');
       var list = document.getElementById(selEl.id + 'List');
       if (!inp || !list) return null;
-      return { sel: selEl, inp: inp, list: list, at: -1 };
+      /* الماركة قايمتها جوه صندوق فيه عمود الحروف؛ الصندوق هو اللي بيتفتح ويقفل */
+      return { sel: selEl, inp: inp, list: list,
+        pop: document.getElementById(selEl.id + 'Pop') || list, at: -1 };
     }
     var combos = [comboFor(sb), comboFor(sm), comboFor(sy)].filter(Boolean);
     function labelFor(selEl, v) {
@@ -2151,7 +2161,7 @@
       });
     }
     function closeList(c) {
-      c.list.hidden = true; c.inp.setAttribute('aria-expanded', 'false');
+      c.pop.hidden = true; c.inp.setAttribute('aria-expanded', 'false');
       c.inp.removeAttribute('aria-activedescendant'); c.at = -1;
     }
     function optsOf(c) {
@@ -2162,7 +2172,109 @@
       }
       return out;
     }
+
+    /* ---------- شريط الحروف على خانة الماركة ----------
+       الحروف لاتينية لأن أسامي الماركات نفسها لاتينية، والاسم العربي لسه
+       مكتوب جوه كل كارت. الحرف اللي مفيش وراه ماركة بيتقفل وبيبان باهت،
+       مش بيتشال، عشان العميل يشوف إن الحرف ده موجود في الأبجدية ومش موجود
+       في الكتالوج. */
+    var railLetter = '';
+    var brandLatin = CAT.brands.slice().sort(function (a, b) {
+      return String(a.name || '').localeCompare(String(b.name || ''), 'en', { sensitivity: 'base', numeric: true });
+    });
+    function initialOf(b) {
+      var m = String((b && b.name) || '').trim().charAt(0).toUpperCase();
+      return /[A-Z]/.test(m) ? m : '';
+    }
+    function paintRail(c, typed) {
+      var rail = document.getElementById(c.sel.id + 'Rail');
+      if (!rail) return;
+      var have = {};
+      typed.forEach(function (b) { var k = initialOf(b); if (k) have[k] = (have[k] || 0) + 1; });
+      var out = '<button type="button" class="sr-all' + (railLetter ? '' : ' is-on') + '" data-letter=""' +
+        ' aria-pressed="' + (railLetter ? 'false' : 'true') + '">' + (LANG === 'en' ? 'ALL' : 'كل') + '</button>';
+      for (var i = 65; i <= 90; i++) {
+        var L = String.fromCharCode(i), n = have[L] || 0;
+        out += '<button type="button" class="sr-l' + (n ? '' : ' is-off') + (railLetter === L ? ' is-on' : '') +
+          '" data-letter="' + L + '"' + (n ? '' : ' disabled') +
+          ' aria-pressed="' + (railLetter === L ? 'true' : 'false') + '">' + L + '</button>';
+      }
+      rail.innerHTML = out;
+    }
+    /* البانل أعرض من الخانة وأطول منها، فلازم يتظبط جوه الشاشة:
+       يتزحزح أفقيًا عشان عمود الحروف ما يتقصش، وياخد ارتفاع ثابت
+       عشان الحروف تبقى بنفس الطول على كل ماركة، والشبكة هي اللي
+       بتعمل سكرول جواه. والارتفاع محسوب كمان على شريط الواتساب
+       اللي قاعد تحت، عشان البانل ما يختفيش وراه. */
+    function barHeight() {
+      var bar = document.querySelector('.mobile-bar');
+      if (!bar || bar.hidden) return 0;
+      var cs = window.getComputedStyle(bar);
+      if (cs.display === 'none' || cs.visibility === 'hidden') return 0;
+      var r = bar.getBoundingClientRect();
+      return r.height ? Math.round(r.height) : 0;
+    }
+    function placePop(c, need) {
+      var pop = c.pop, inp = c.inp;
+      if (!pop || pop === c.list) return;
+      var r = inp.getBoundingClientRect();
+      var vw = document.documentElement.clientWidth || 360;
+      var vh = window.innerHeight || 700;
+      var M = 12;
+      var w = Math.min(420, vw - 2 * M);
+      var rtl = (document.documentElement.getAttribute('dir') || 'rtl') === 'rtl';
+      var base = rtl ? r.right : r.left;
+      var left = rtl ? base - w : base;
+      if (left < M) left = M;
+      if (left + w > vw - M) left = vw - M - w;
+      pop.style.width = Math.round(w) + 'px';
+      pop.style.left = 'auto'; pop.style.right = 'auto';
+      if (rtl) pop.style.right = Math.round(base - (left + w)) + 'px';
+      else pop.style.left = Math.round(left - base) + 'px';
+
+      /* الارتفاع: قد اللي الشبكة محتاجاه، بس مش أقل من ٤٣٠ عشان ٢٦ حرف
+         و«كل» يبقى كل واحد فيهم ١٥ بكسل على الأقل، ومش أطول من ٥٢٠
+         ولا من ٦٢٪ من الشاشة. */
+      var want = Math.min(Math.round(vh * 0.62), 520);
+      want = Math.max(Math.min(want, Math.max(430, Math.round(need || 0))), 430);
+      want = Math.min(want, 520);
+      var below = vh - r.bottom - M - barHeight();
+      var above = r.top - M;
+      var h, up = false;
+      if (below >= want || below >= above) h = Math.min(want, Math.max(300, below));
+      else { up = true; h = Math.min(want, Math.max(300, above)); }
+      pop.style.height = Math.round(h) + 'px';
+      pop.style.maxHeight = 'none';
+      if (up) { pop.style.top = 'auto'; pop.style.bottom = 'calc(100% - 2px)'; }
+      else { pop.style.top = ''; pop.style.bottom = 'auto'; }
+    }
+
+    function openBrand(c, filter) {
+      var nq = norm(filter || '');
+      var typed = brandLatin.filter(function (b) {
+        return !nq || norm(b.name).indexOf(nq) >= 0 || norm(b.ar || '').indexOf(nq) >= 0;
+      });
+      var shown = railLetter ? typed.filter(function (b) { return initialOf(b) === railLetter; }) : typed;
+      if (!shown.length) {
+        c.list.innerHTML = '<li class="sel-none">' + esc(t('search.none')) + '</li>';
+      } else {
+        c.list.innerHTML = shown.map(function (b, i) {
+          var n = (b.models || []).length;
+          return '<li role="option" id="' + c.sel.id + 'Opt' + i + '" data-v="' + esc(b.id) + '"' +
+            (b.id === c.sel.value ? ' aria-selected="true" class="is-on"' : '') + '>' +
+            '<span class="t-en" dir="ltr">' + esc(b.name) + '</span>' +
+            '<span class="t-ar">' + esc(b.ar || '') + '</span>' +
+            (n ? '<span class="t-n">' + n + ' ' + t('count.models') + '</span>' : '') +
+            '</li>';
+        }).join('');
+      }
+      paintRail(c, typed);
+      c.pop.hidden = false;
+      placePop(c, c.list.scrollHeight + 14);
+      c.inp.setAttribute('aria-expanded', 'true'); c.at = -1;
+    }
     function openList(c, filter) {
+      if (c.sel === sb) { openBrand(c, filter); return; }
       var nq = norm(filter || '');
       var opts = optsOf(c).filter(function (o) { return !nq || norm(o.t).indexOf(nq) >= 0 || norm(o.v).indexOf(nq) >= 0; });
       if (!opts.length) { c.list.innerHTML = '<li class="sel-none">' + esc(t('search.none')) + '</li>'; }
@@ -2172,7 +2284,7 @@
             (o.v === c.sel.value ? ' aria-selected="true" class="is-on"' : '') + '>' + esc(o.t) + (o.count === null ? '' : ' <span class="chip-n">' + o.count + '</span>') + '</li>';
         }).join('');
       }
-      c.list.hidden = false; c.inp.setAttribute('aria-expanded', 'true'); c.at = -1;
+      c.pop.hidden = false; c.inp.setAttribute('aria-expanded', 'true'); c.at = -1;
     }
     /* الاختيار بيكتب الحالة في العنوان زي ما الزرار بيعمل، فالصفحة بترسم
        الشبكة والعدد على طول، واللينك بيفضل قابل للمشاركة زي الأول. */
@@ -2185,6 +2297,7 @@
       c.sel.value = v;
       c.sel.dispatchEvent(new Event('change', { bubbles: true }));
       c.inp.value = labelFor(c.sel, v);
+      railLetter = '';   /* القايمة تفتح تاني من أول الأبجدية */
       closeList(c);
       c.inp.blur();
       if (searchContext) pushSearchHash();
@@ -2194,6 +2307,8 @@
       c.inp.addEventListener('focus', function () { if (!c.sel.disabled) openList(c, ''); });
       c.inp.addEventListener('input', function () {
         if (c.sel.disabled) return;
+        /* الكتابة أقرب من الحرف، فهي بتشيل فلتر الحرف وبتفلتر هي */
+        railLetter = '';
         /* لو النص اتغيّر عن الاختيار الحالي، الاختيار بيتشال لحد ما يختار تاني */
         if (c.sel.value && norm(c.inp.value) !== norm(labelFor(c.sel, c.sel.value))) {
           cleared = true;
@@ -2223,6 +2338,22 @@
           closeList(c); c.inp.value = labelFor(c.sel, c.sel.value);
         }
       });
+      var rail = document.getElementById(c.sel.id + 'Rail');
+      if (rail) {
+        /* mousedown بيمنع الخانة إنها تفقد التركيز، فالكتابة تفضل شغالة
+           بعد ما تدوس حرف، والقايمة ما تقفلش. */
+        rail.addEventListener('mousedown', function (e) { e.preventDefault(); });
+        rail.addEventListener('click', function (e) {
+          var btn = e.target.closest ? e.target.closest('button[data-letter]') : null;
+          if (!btn || btn.disabled) return;
+          var L = btn.getAttribute('data-letter') || '';
+          /* نفس الحرف تاني، أو «كل» = رجوع لكل الماركات */
+          railLetter = (L && L !== railLetter) ? L : '';
+          c.inp.value = '';
+          openList(c, '');
+          if (!c.pop.hidden) c.inp.focus();
+        });
+      }
       c.list.addEventListener('mousedown', function (e) {
         var li = e.target.closest('[role=option]');
         if (!li) return;

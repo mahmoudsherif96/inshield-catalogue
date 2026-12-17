@@ -4123,6 +4123,67 @@ h1, h2, h3, h4 { font-weight: 600; }
 .sel-list .sel-none { color: var(--muted); cursor: default; }
 
 /* ============================================================
+   خانة الماركة: شبكة كروت + عمود حروف على الجنب.
+   الحرف بيفلتر الشبكة اللي جنبه على طول، مش بيودّي لصفحة تانية،
+   والقايمة بتفضل في نفس الخانة. العمود مش بيسكرول مع الكروت،
+   فالحرف اللي العميل واقف عليه بيفضل ثابت في مكانه.
+   ============================================================ */
+.sel-pop {
+  position: absolute; z-index: 60; top: calc(100% - 2px);
+  inset-inline-start: 0; inset-inline-end: auto;
+  display: flex; align-items: stretch; overflow: hidden;
+  background: #fff; border: 1px solid var(--line-2); border-radius: 12px;
+  box-shadow: 0 12px 26px rgba(10, 40, 20, .16);
+}
+.sel-pop[hidden] { display: none; }
+.sel-pop.is-brand { width: min(92vw, 420px); height: 430px; max-height: 520px; }
+.sel-pop.is-brand .sel-list {
+  position: static; inset: auto; flex: 1 1 auto; min-width: 0;
+  max-height: none; overflow: auto; margin: 0; border: 0; border-radius: 0; box-shadow: none;
+  padding: 6px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px; align-content: start;
+}
+.sel-pop.is-brand .sel-list li[role="option"] {
+  display: flex; flex-direction: column; gap: 1px; min-width: 0;
+  padding: 6px 8px 7px; border-radius: 9px; border: 1px solid var(--line);
+  background: #fbfcfa; font-size: 13px;
+}
+.sel-pop.is-brand .sel-list li[role="option"] .t-en {
+  font-size: 13px; font-weight: 700; line-height: 1.25; color: var(--text);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.sel-pop.is-brand .sel-list li[role="option"] .t-ar {
+  font-size: 11px; line-height: 1.25; color: var(--muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.sel-pop.is-brand .sel-list li[role="option"] .t-n { font-size: 10px; font-weight: 700; color: var(--green-soft); }
+.sel-pop.is-brand .sel-list li[role="option"].is-on {
+  background: rgba(149, 203, 115, .18); border-color: rgba(149, 203, 115, .65);
+}
+.sel-pop.is-brand .sel-list li.sel-none { grid-column: 1 / -1; }
+.sel-rail {
+  flex: 0 0 auto; width: 30px; display: flex; flex-direction: column;
+  padding: 5px 2px; background: #f3f6f1; border-inline-start: 1px solid var(--line);
+  overflow: auto; scrollbar-width: none;
+}
+.sel-rail::-webkit-scrollbar { display: none; }
+.sel-rail button {
+  flex: 1 1 0; min-height: 14px; padding: 0; border: 0; border-radius: 5px;
+  background: none; font: inherit; font-size: 11px; font-weight: 700; line-height: 1;
+  color: var(--green-deep); cursor: pointer;
+}
+.sel-rail button:hover { background: rgba(149, 203, 115, .22); }
+.sel-rail button.is-off { color: rgba(20, 40, 28, .22); cursor: default; background: none; }
+.sel-rail button.is-on { background: var(--green-deep); color: #fff; }
+.sel-rail .sr-all { flex: 0 0 auto; font-size: 10px; height: 18px; line-height: 18px; margin-bottom: 2px; }
+@media (min-width: 760px) {
+  .sel-pop.is-brand { width: min(94vw, 460px); height: 480px; max-height: 520px; }
+  .sel-pop.is-brand .sel-list { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 8px; gap: 5px; }
+  .sel-rail { width: 34px; }
+}
+
+
+/* ============================================================
    الأقسام والقطع: الرسم بقى على لوحة زي لوحات الكيت اللي اتوافق عليها
    (بلاطة غامقة #2c3036 + خطوط خضرا #95cb73 + علامة إن شيلد)، مش أسود
    على كارت أبيض. نفس الرسم، اللوحة بس هي اللي اتغيّرت.
