@@ -130,9 +130,6 @@ export const OWNER_ONLY = PERMS.filter(function (p) { return p.ownerOnly; }).map
    ['a','b'] = واحد منهم على الأقل. */
 export const ROUTE_PERMS = {
   'POST login': null,
-  /* بوابة التهيئة: مسار مؤقت، بيتشال بكوميت تاني. مسجل هنا زي login بالظبط
-     عشان جدول المسارات يفضل كامل، ومحتاج نفس هيدر x-inshield زي أي كتابة. */
-  'POST bootstrap': null,
   /* الخروج مفتوح: بيمسح الكوكي وبس، ومحتاجه يشتغل حتى لو الجلسة بقت باطلة */
   'POST logout': null,
   'GET state': [],
@@ -1047,80 +1044,6 @@ async function api(request, env, url) {
 
   if (path === 'logout' && method === 'POST') {
     return jsonResp({ ok: true }, 200, { 'set-cookie': `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0` });
-  }
-
-  /* ================= بوابة التهيئة لمرة واحدة =================
-     المسار ده موجود في النسخة اللي بتفكّ القفل وبس، وبيتشال بكوميت تاني بعده
-     على طول. مفيش سر في الكود ولا في الريبو: البوابة بتتقفل من نفسها بأول
-     استخدام بمفتاح في التخزين، والمفتاح بيتكتب قبل مستند المستخدمين عشان
-     اتنين يبعتوا في نفس اللحظة ما يسبقوش بعض. ولو فيه مستخدمين متسجلين
-     بالفعل بترفض، مش بتكتب فوق حد. */
-  if (path === 'bootstrap' && method === 'POST') {
-    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
-    if (request.headers.get('x-inshield') !== '1') return jsonResp({ ok: false, error: 'طلب مرفوض' }, 403);
-    if (await env.CATALOGUE_KV.get('admin:bootstrapped')) {
-      return jsonResp({ ok: false, error: 'التهيئة اتقفلت خلاص' }, 410);
-    }
-    let body = {};
-    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات غير مقروءة' }, 400); }
-    const user = String(body.u || '').trim();
-    const pass = normPass(body.p);
-    if (!/^[A-Za-z0-9._@-]{3,32}$/.test(user)) return jsonResp({ ok: false, error: 'اسم المستخدم ٣ حروف على الأقل، حروف إنجليزي وأرقام ونقطة أو شرطة بس' }, 400);
-    if (pass.length < 8) return jsonResp({ ok: false, error: 'كلمة المرور ٨ حروف على الأقل' }, 400);
-    /* المستخدمين قايمة، فالبوابة بتضيف صاحب حساب مش بتشيل حد. مفيش نسخة
-       احتياطية ومفيش استبدال: اللي موجود بيفضل موجود. */
-    let raw = null;
-    try { raw = await env.CATALOGUE_KV.get('admin:users'); }
-    catch (e) { return jsonResp({ ok: false, error: 'مش قادر أقرا المستخدمين الحاليين، ومفيش حاجة اتكتبت' }, 500); }
-    let users = [];
-    const had = !!raw;
-    if (raw) {
-      let doc = null;
-      try { doc = JSON.parse(raw); } catch (e) {}
-      /* مستند مش مقروء بيفشل بصوت عالي: مش بنكتب فوقه ومش بنضيف على حاجة مكسورة. */
-      if (!doc || !Array.isArray(doc.users)) {
-        return jsonResp({ ok: false, error: 'مستند المستخدمين الحالي مش مقروء، ومفيش حاجة اتكتبت' }, 500);
-      }
-      users = doc.users;
-    }
-    const before = users.map(function (u) { return String((u && u.user) || ''); });
-
-    /* نفس الاسم بيتستبدل في مكانه مش بيتكرر. المقارنة من غير حساسية للحالة،
-       زي مسار إضافة عضو في الفريق، عشان «Sherif» و«sherif» ما يبقوش صفين. */
-    let row = null;
-    for (let i = 0; i < users.length; i++) {
-      if (String((users[i] && users[i].user) || '').toLowerCase() === user.toLowerCase()) row = users[i];
-    }
-    const action = row ? 'replaced' : 'appended';
-    const hash = await hashPassword(pass);
-    if (row) {
-      row.user = user;
-      row.hash = hash;
-      row.perms = [OWNER];
-      row.owner = true;
-      row.mustChange = false;
-      row.epoch = Date.now();
-    } else {
-      /* id فريد: الكوكي بيشيل id وبيدوّر بيه في كل الصفوف، فمينفعش يتكرر. */
-      let id;
-      do { id = 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); }
-      while (users.some(function (u) { return u && u.id === id; }));
-      row = {
-        id: id, user: user, hash: hash, perms: [OWNER],
-        epoch: Date.now(), owner: true, mustChange: false, createdAt: new Date().toISOString()
-      };
-      users.push(row);
-    }
-    try { await writeUsersDoc(env, users); }
-    catch (e) { return jsonResp({ ok: false, error: 'الكتابة في التخزين فشلت، جرّب تاني' }, 500); }
-
-    /* العلم آخر حاجة، فالبوابة بتتقفل بعد ما الكتابة تنجح. */
-    await env.CATALOGUE_KV.put('admin:bootstrapped', new Date().toISOString());
-    return jsonResp({
-      ok: true, user: user, action: action, had: had,
-      before: before,
-      after: users.map(function (u) { return String((u && u.user) || ''); })
-    });
   }
 
   const session = await sessionFrom(request, env);

@@ -89,8 +89,7 @@ check('owner state lists all ' + PERMS.length + ' permissions', st.perms.length 
 /* ---------- 3. من غير جلسة: 401 على كل مسار ---------- */
 for (const key of found) {
   const [method, p] = key.split(' ');
-  /* bootstrap مسار مؤقت مالوش جلسة بطبيعته: هو اللي بيعمل أول مستخدم. */
-  if (p === 'login' || p === 'logout' || p === 'bootstrap') continue;
+  if (p === 'login' || p === 'logout') continue;
   const res = await call('/api/admin/' + p, { method, headers: method === 'GET' ? {} : J(), body: method === 'GET' ? undefined : '{}' });
   check('no session -> 401 on ' + key, res.status === 401, 'got ' + res.status);
 }
