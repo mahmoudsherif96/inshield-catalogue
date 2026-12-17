@@ -43,6 +43,24 @@
    "years_hit": [
     2024
    ]
+  },
+  {
+   "model": "toyota-highlander-2021-2024",
+   "file": "assets/img/interiors/toyota-highlander-2021-2024.jpg",
+   "title": "2024 Toyota Highlander cabin, head-on from the driver seat area: badge on the wheel, whole dash, centre screen, console and shifter, driver door card at the left edge",
+   "artist": "ZOL (中关村在线) product gallery, 丰田汉兰达 2024款 2.5L智能电混双擎两驱精英版 5座",
+   "license": "© ZOL (中关村在线), not licensed for redistribution; product gallery image used at the client's direction",
+   "license_class": "editorial",
+   "source_page": "https://detail.zol.com.cn/2019/2018530/pic.shtml",
+   "evidence": "gallery-site",
+   "years_hit": [
+    2024
+   ],
+   "note": "Photographed 2024, inside the row's 2021-2024 range. Through the windscreen: a reservoir, hills, a car park with other cars, and a distant white board with red text that is an unreadable smudge at card size and no better at full size, which is background rather than applied text. No people, no dealer paper, no watermark in any corner at 1:1. Placed from the audit lane's accepted manifest.",
+   "md5": "268c03a9c3142720ea3883bc747db381",
+   "bytes": 195465,
+   "date": "2026-12-17",
+   "serve_as": "assets/img/interiors/toyota-highlander-2021-2024.jpg?v=2"
   }
  ],
  "pulled": [
@@ -224,7 +242,9 @@
    "file": "assets/img/interiors/toyota-highlander-2021-2024.jpg",
    "pulled_reason": "A printed pictogram card, folded, lies in the console tray beside the shifter inside the cabin",
    "pulled_at": "2026-12-17",
-   "why": "A printed pictogram card, folded, lies in the console tray beside the shifter inside the cabin"
+   "why": "A printed pictogram card, folded, lies in the console tray beside the shifter inside the cabin",
+   "superseded_by": "assets/img/interiors/toyota-highlander-2021-2024.jpg?v=2",
+   "superseded_note": "a different photograph of the same row was placed on 17 Dec from the audit lane manifest (ZOL gallery, 2024 cabin), so this record no longer forbids a photo on the row"
   }
  ],
  "count": 3
