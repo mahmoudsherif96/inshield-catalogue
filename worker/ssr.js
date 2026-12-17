@@ -236,7 +236,7 @@ function electricBlock(cat) {
   return pageOpen(
     crumb([['/', 'الرئيسية'], [null, 'العربيات الكهربائية']]) +
     '<div class="m-head"><h1>العربيات الكهربائية — كيتات حماية داخلية</h1>' +
-    '<p>' + esc('حماية داخلية TPU مقصوصة على المقاس لعربيات الكهرباء اللي عندنا: ' + cards.length + ' موديل.') + '</p></div>' +
+    '<p>' + esc('حماية داخلية TPU مقصوصة على المقاس للعربيات الكهربائية اللي عندنا: ' + cards.length + ' موديل.') + '</p></div>' +
     (cards.length ? grid(cards) : '') +
     '<p class="ap-back"><a href="/models">كل الموديلات</a> · <a href="/brands">كل الماركات</a></p>'
   );
