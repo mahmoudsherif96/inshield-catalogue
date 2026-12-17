@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 208,
+ "count": 209,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -2629,6 +2629,23 @@
    "note": "manufacturer studio image, not a photograph. 2481x1465 source, cropped x310 y225 to x2170 y1465 giving 1860x1240, scaled to 1200x800. The cut lands just under the visor line so the headliner, both visors and the statutory yellow airbag sticker are out of frame; the mirrors survive as small patches at the edges and the rear-view mirror assembly is clipped at the top, which was looked at and accepted.",
    "placed_at": "2026-12-17",
    "serve_as": "assets/img/interiors/jaecoo-5-2026-2027.jpg"
+  },
+  {
+   "model": "baojun-xiangjing-2025",
+   "file": "assets/img/interiors/baojun-xiangjing-2025.jpg",
+   "md5": "c36b1209ee2b17a49adfea385f3e552e",
+   "title": "Baojun Xiangjing interior, official press image carried by IT之家, March 2025",
+   "artist": "Baojun (official interior press image)",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://img.ithome.com/newsuploadfiles/2025/3/a4908195-8eb9-461e-a0f1-f8a89d6e22d2.jpg",
+   "evidence": "manufacturer-press-gallery",
+   "years_hit": [],
+   "kind": "manufacturer studio image",
+   "note": "manufacturer studio image, not a photograph. 1440x735 official interior press image; the page asset is cropped x262 y0 to x1364 y734, giving 1102x734, and the card is that crop resized to 984x656 on the 1200x800 ground at (108,72). The 262px off the left edge is what removes the IT之家 watermark by taking it out of frame rather than painting it out; the cost is the driver's door card, which is trimmed. LHD, Baojun diamond on the hub, floating screen, both seats and both right-hand door cards in frame.",
+   "placed_at": "2026-12-17",
+   "resolution_note": "1440x735 source, cropped to 1102x734, card 984x656 on the 1200x800 ground",
+   "serve_as": "assets/img/interiors/baojun-xiangjing-2025.jpg"
   }
  ],
  "pulled": [
