@@ -15287,7 +15287,7 @@
      "trims": [],
      "handle": "audi-rs5-sportback-2025-interior-protection-kit-pre-cut-film",
      "status": "has_diagram",
-     "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/RS5WMAP02.jpg",
+     "sheet": "https://cdn.shopify.com/s/files/1/0813/6782/6710/files/AudiRS5Sportback2025interiorprotection-precutfilm-WMap-P6085887.png?v=1753654157",
      "gap": "",
      "kitRows": [
       {
@@ -15314,7 +15314,7 @@
          "ar": "التابلوه"
         },
         {
-         "n": "5-6",
+         "n": "5-8",
          "en": "Door Trim",
          "ar": "الأبواب"
         }
@@ -15322,7 +15322,29 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/interiors/audi-rs5-sportback-2025.jpg"
+     "interior": "assets/img/interiors/audi-rs5-sportback-2025.jpg",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "3-4",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه"
+      },
+      {
+       "n": "5-8",
+       "en": "Door Trim",
+       "ar": "الأبواب"
+      }
+     ]
     },
     {
      "id": "audi-rs5-interior-protection-kit-2021-2024",
@@ -18911,7 +18933,7 @@
      "years": [
       [
        2020,
-       2026
+       2024
       ]
      ],
      "trims": [],
