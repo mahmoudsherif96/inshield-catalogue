@@ -4338,6 +4338,10 @@
       desc = EN ? (label + ': pre-cut TPU interior protector for every model we cover. Search by car or piece.')
                 : (label + ': حماية داخلية TPU مقصوصة على المقاس لكل موديل عندنا. دوّر بالعربية أو بالقطعة.');
     }
+    /* علامات العزل ثنائي الاتجاه اللي بتحطها windowLabel مش مكانها في عنوان
+       جوجل ولا في الوصف؛ بتتشال هنا عشان العنوان يطلع نص نضيف. */
+    var clean = function (x) { return String(x).replace(/[\u2066-\u2069\u200e\u200f]/g, '').replace(/\s+/g, ' ').trim(); };
+    title = clean(title); desc = clean(desc);
     document.title = title;
     setMetaName('description', desc);
     setMetaProp('og:title', title);
