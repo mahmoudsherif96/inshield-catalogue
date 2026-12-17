@@ -1810,10 +1810,10 @@ html[lang="en"] .brand-card { display: flex; flex-direction: column; }
 @media (min-width: 900px) {
   .kit-layout { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 30px; align-items: start; }
 }
-/* بين 789 و899 العمود واحد: الرسم محدود بـ560 (سقف مقصود لحدة الصورة) فكان بيلزق
-   على حرف البداية ويسيب الفراغ كله في ناحية واحدة (عند 820: 560 عند x=240).
-   بيتوسّط في العمود بدل كده، والسقف بيفضل زي ما هو. */
-@media (min-width: 789px) and (max-width: 899px) {
+/* تحت 900 العمود واحد: الرسم محدود بـ560 (سقف مقصود لحدة الصورة) فكان بيلزق
+   على حرف البداية ويسيب الفراغ كله في ناحية واحدة (عند 820: 560 عند x=240،
+   وعند 768 آيباد: 560 من 728). بيتوسّط بدل كده، والسقف بيفضل زي ما هو. */
+@media (max-width: 899px) {
   .kit-media { margin-inline: auto; }
 }
 .kit-media { min-width: 0; }
