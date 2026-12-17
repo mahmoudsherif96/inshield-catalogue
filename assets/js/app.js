@@ -2493,10 +2493,39 @@
       delivery: st.delivery
     });
 
+    /* الكارت في نتايج البحث بياخد صورته زي كارت الشبكة بالظبط: ملف الكارت
+       المقصوص لو موجود، وبعده صورة الصالون، وبعده علامة الماركة. مفيش مربع فاضي. */
+    function spArt(r) {
+      var pg = pageFor(r.b, r.m, null);
+      var art = pg ? pageFullImg(pg) : '';
+      if (!art) {
+        var ph = modelPhoto(r.m);
+        if (ph) art = '<img class="sp-img" src="' + esc(cardPhoto(ph)) + '" alt="" loading="lazy" decoding="async">';
+        else art = '<span class="sp-mark" aria-hidden="true">' + brandMark(r.b.id) + '</span>';
+      }
+      return '<span class="sp-art">' + art + '</span>';
+    }
     function spTile(r) {
       return '<a class="sp-card" href="#/kit/' + r.b.id + '/' + r.m.id + '">' +
-        twoLine(r.b, r.m, 'sp-name') +
-        '<span class="sp-years" dir="ltr">' + esc(windowLabel(r.m) || yearsLabel(r.m) || '') + '</span></a>';
+        spArt(r) +
+        '<span class="sp-body">' + twoLine(r.b, r.m, 'sp-name') +
+        '<span class="sp-years" dir="ltr">' + esc(windowLabel(r.m) || yearsLabel(r.m) || '') + '</span></span></a>';
+    }
+
+    /* الترتيب والطريقة (شبكة/قايمة) بيتحكموا من هنا، والاختيار بيفضل مع الجلسة. */
+    var SORT = (function () {
+      try { return sessionStorage.getItem('inshield-sort') || 'az'; } catch (e) { return 'az'; }
+    })();
+    var VIEW = (function () {
+      try { return localStorage.getItem('inshield-view') === 'list' ? 'list' : 'grid'; } catch (e) { return 'grid'; }
+    })();
+    function sortList(list) {
+      var coll = new Intl.Collator(LANG === 'en' ? 'en' : 'ar', { sensitivity: 'base', numeric: true });
+      var out = list.slice();
+      if (SORT === 'za') out.sort(function (x, y) { return coll.compare(y.m.name || '', x.m.name || ''); });
+      else if (SORT === 'new') out.sort(function (x, y) { return (Number((y.m.years || [[0]])[0][1]) || 0) - (Number((x.m.years || [[0]])[0][1]) || 0); });
+      else out.sort(function (x, y) { return coll.compare(x.m.name || '', y.m.name || ''); });
+      return out;
     }
     function paintResults() {
       var filters = state();
@@ -2521,10 +2550,22 @@
       box.innerHTML = '<div class="sp-bar"><span class="sp-count" role="status"><b>' + list.length + '</b> ' +
           (LANG === 'en' && list.length === 1 ? 'result' : t('search.count')) +
           (activeFilters.length ? ' · ' + esc(activeFilters.join(' · ')) : '') +
-          (list.length && result.approximate ? ' · ' + esc(t('search.approx')) : '') + '</span></div>' +
+          (list.length && result.approximate ? ' · ' + esc(t('search.approx')) : '') + '</span>' +
+          (list.length ? '<span class="sp-tools">' +
+            '<select id="spSort" class="sp-sort" aria-label="' + esc(bi('ترتيب', 'Sort')) + '">' +
+              '<option value="az"' + (SORT === 'az' ? ' selected' : '') + '>' + esc(bi('أ – ي', 'A – Z')) + '</option>' +
+              '<option value="za"' + (SORT === 'za' ? ' selected' : '') + '>' + esc(bi('ي – أ', 'Z – A')) + '</option>' +
+              '<option value="new"' + (SORT === 'new' ? ' selected' : '') + '>' + esc(bi('الأحدث', 'Newest')) + '</option>' +
+            '</select>' +
+            '<span class="view-toggle" role="group" aria-label="' + esc(t('models.view')) + '">' +
+              '<button class="vt-btn' + (VIEW === 'grid' ? ' is-on' : '') + '" type="button" data-sp-view="grid" aria-label="' + esc(t('models.viewGrid')) + '">' +
+                '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg></button>' +
+              '<button class="vt-btn' + (VIEW === 'list' ? ' is-on' : '') + '" type="button" data-sp-view="list" aria-label="' + esc(t('models.viewList')) + '">' +
+                '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v2H3zM3 11h18v2H3zM3 17h18v2H3z"/></svg></button>' +
+            '</span></span>' : '') + '</div>' +
         (list.length
-          ? '<div class="sp-grid' + (list.length <= 3 ? ' is-few' : '') + '" id="spGrid">' +
-            list.slice(0, 60).map(spTile).join('') + '</div>'
+          ? '<div class="sp-grid' + (VIEW === 'list' ? ' is-list' : '') + (list.length <= 3 && VIEW !== 'list' ? ' is-few' : '') + '" id="spGrid">' +
+            sortList(list).slice(0, 60).map(spTile).join('') + '</div>'
           : '<p class="sp-none">' + esc(t('search.none')) + '</p>') +
         (list.length > 60 ? '<div class="sp-more-wrap"><button type="button" class="btn btn-ghost sp-more" id="spMore">' +
           t('cats.more') + '</button></div>' : '');
@@ -2532,8 +2573,21 @@
       if (more) more.addEventListener('click', function () {
         var grid = document.getElementById('spGrid');
         var from = grid.children.length;
-        grid.insertAdjacentHTML('beforeend', list.slice(from, from + 60).map(spTile).join(''));
+        grid.insertAdjacentHTML('beforeend', sortList(list).slice(from, from + 60).map(spTile).join(''));
         if (grid.children.length >= list.length) more.parentNode.remove();
+      });
+      var sortSel = document.getElementById('spSort');
+      if (sortSel) sortSel.addEventListener('change', function () {
+        SORT = sortSel.value;
+        try { sessionStorage.setItem('inshield-sort', SORT); } catch (e) {}
+        paintResults();
+      });
+      [].forEach.call(document.querySelectorAll('[data-sp-view]'), function (b) {
+        b.addEventListener('click', function () {
+          VIEW = b.getAttribute('data-sp-view');
+          try { localStorage.setItem('inshield-view', VIEW); } catch (e) {}
+          paintResults();
+        });
       });
     }
     paintResults();
