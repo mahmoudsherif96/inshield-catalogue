@@ -526,6 +526,9 @@ const THEME_GROUPS = [
     { token: '--sf-rgb-other-06', label: 'ظل 2' }
   ] },
   { id: 'light', label: 'خلفيات فاتحة', rows: false, tokens: [
+    { token: '--pick-panel', label: 'خانة الماركة: خلفية القايمة' },
+    { token: '--pick-card', label: 'خانة الماركة: خلفية الكارت' },
+    { token: '--pick-rail', label: 'خانة الماركة: عمود الحروف' },
     '--sf-light-01',
     '--sf-light-02',
     '--sf-light-04',
@@ -538,6 +541,10 @@ const THEME_GROUPS = [
     '--sf-light-11',
     '--sf-light-12',
     '--sf-rgb-light-02'
+  ] },
+  { id: 'plates', label: 'بلاطات الماركات', rows: false, tokens: [
+    { token: '--plate-light', label: 'بلاطة فاتحة (ورا ماركة غامقة)' },
+    { token: '--plate-dark', label: 'بلاطة غامقة (ورا ماركة فاتحة)' }
   ] },
   { id: 'dark', label: 'خلفيات غامقة', rows: false, tokens: [
     '--sf-dark-01',
@@ -599,7 +606,10 @@ const TEXT_PAIRS = [
   { fg: '--muted', bg: '--panel', label: 'الكلام الثانوي على الكروت' },
   { fg: '--green-deep', bg: '--panel', label: 'اللينكات الخضراء على الكروت' },
   { fg: '--sf-dark-18', bg: '--panel', label: 'الأخضر الغامق الصغير على الكروت' },
-  { fg: '--panel', bg: '--sf-dark-20', label: 'الكلام الأبيض على الأقسام الغامقة' }
+  { fg: '--panel', bg: '--sf-dark-20', label: 'الكلام الأبيض على الأقسام الغامقة' },
+  { fg: '--sf-dark-30', bg: '--pick-card', label: 'خانة الماركة: الكلام على الكارت' },
+  { fg: '--sf-dark-30', bg: '--pick-panel', label: 'خانة الماركة: الكلام على الخلفية' },
+  { fg: '--sf-dark-30', bg: '--pick-rail', label: 'خانة الماركة: حروف العمود' }
 ];
 
 const tokName = (t) => (typeof t === 'string' ? t : t.token);
@@ -714,6 +724,11 @@ const THEME_ORIGINAL = {
   '--sf-green-08': '#45e37a',
   '--sf-green-09': '#448335',
   '--sf-green-10': '#95cb73',
+  '--pick-panel': '#ffffff',
+  '--pick-card': '#fbfcfa',
+  '--pick-rail': '#f3f6f1',
+  '--plate-light': '#ffffff',
+  '--plate-dark': '#1b2320',
   '--sf-rgb-green-01': '#31d465',
   '--sf-rgb-green-02': '#25d366',
   '--sf-rgb-green-03': '#3ad77e',

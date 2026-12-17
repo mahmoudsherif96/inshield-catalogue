@@ -129,6 +129,11 @@
     "--sf-rgb-other-03": "#c99e2d",
     "--sf-rgb-other-04": "#e6c060",
     "--sf-rgb-other-05": "#b8862a",
-    "--sf-rgb-other-06": "#7b8b84"
+    "--sf-rgb-other-06": "#7b8b84",
+    "--pick-panel": "#ffffff",
+    "--pick-card": "#fbfcfa",
+    "--pick-rail": "#f3f6f1",
+    "--plate-light": "#ffffff",
+    "--plate-dark": "#1b2320"
   }
 }

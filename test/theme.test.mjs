@@ -122,7 +122,7 @@ r = await call('/api/admin/theme', { headers: { cookie } });
 const st = await r.json();
 const nm = (t) => (typeof t === 'string' ? t : t.token);
 const groupTokens = (st.groups || []).reduce((a, g) => a.concat(g.tokens.map(nm)), []);
-ok('state: eight groups', st.ok && st.groups.length === 8, st.groups && st.groups.map((g) => g.id));
+ok('state: nine groups', st.ok && st.groups.length === 9, st.groups && st.groups.map((g) => g.id));
 ok('state: groups cover every token exactly once', groupTokens.length === Object.keys(shipped).length && new Set(groupTokens).size === groupTokens.length, { got: groupTokens.length, want: Object.keys(shipped).length });
 const sameMap = (a, b) => { const ka = Object.keys(a || {}).sort(), kb = Object.keys(b || {}).sort(); return ka.length === kb.length && ka.every((k, i) => k === kb[i] && String(a[k]).toLowerCase() === String(b[k]).toLowerCase()); };
 ok('state: effective equals the shipped defaults', sameMap(st.effective, shipped), { got: Object.keys(st.effective || {}).length, want: Object.keys(shipped).length });
