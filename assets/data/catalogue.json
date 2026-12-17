@@ -21444,12 +21444,13 @@
               "canonical": "LED Reading"
             },
             {
-              "n": "10-15",
+              "n": "10-13",
               "en": "Door Trim",
               "ar": "الابواب",
               "canonical": "Door Trim"
             }
-          ]
+          ],
+          "correction": "Row pieces field Door Trim 10-15 -> 10-13 on 2026-12-17: the row stated two counts, the kitRow list and the supplier printed legend both say 10-13, and the art draws 13. No plate change."
         },
         {
           "id": "volkswagen-id6-interior-protection-kit-2021",
@@ -25766,7 +25767,7 @@
                   "ar": "تريم الطارة"
                 },
                 {
-                  "n": "6-7",
+                  "n": "6-9",
                   "en": "Door Trim",
                   "ar": "الابواب"
                 }
@@ -25774,7 +25775,64 @@
               "piecesFrom": "drawing.legends.json"
             }
           ],
-          "interior": "assets/img/interiors/changan-cs55-plus-2023-2027.jpg"
+          "interior": "assets/img/interiors/changan-cs55-plus-2023-2027.jpg",
+          "pieces": [
+            {
+              "n": "1",
+              "en": "Display Screen",
+              "ar": "الشاشة الرئيسية",
+              "canonical": "Display Screen"
+            },
+            {
+              "n": "2",
+              "en": "Dashboard",
+              "ar": "العدادات",
+              "canonical": "Dashboard"
+            },
+            {
+              "n": "3",
+              "en": "Dashboard Trim",
+              "ar": "التابلو",
+              "canonical": "Dashboard Trim"
+            },
+            {
+              "n": "4",
+              "en": "Center Console",
+              "ar": "الكونسول الوسطي",
+              "canonical": "Center Console"
+            },
+            {
+              "n": "5",
+              "en": "Steering Wheel Trim",
+              "ar": "تريم الطارة",
+              "canonical": "Steering Wheel Trim"
+            },
+            {
+              "n": "6",
+              "en": "Door Trim",
+              "ar": "الابواب",
+              "canonical": "Door Trim"
+            },
+            {
+              "n": "7",
+              "en": "Door Trim",
+              "ar": "الابواب",
+              "canonical": "Door Trim"
+            },
+            {
+              "n": "8",
+              "en": "Door Trim",
+              "ar": "الابواب",
+              "canonical": "Door Trim"
+            },
+            {
+              "n": "9",
+              "en": "Door Trim",
+              "ar": "الابواب",
+              "canonical": "Door Trim"
+            }
+          ],
+          "correction": "Door Trim range 6-7 -> 6-9 and count 7 -> 9 on 2026-12-17: the plate draws four door pieces (two upper, two lower) and badges 8 and 9 were named in the legend with nothing behind them; the drawings lane added the two badges to the lower pieces. Deliberate correction, not a silent edit."
         },
         {
           "id": "changan-cs35-plus-interior-protection-kit-2019-2021",
