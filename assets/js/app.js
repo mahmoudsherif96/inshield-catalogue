@@ -2933,6 +2933,41 @@
   }
   var CARD_SEQ = 0;
 
+  /* معالج فشل صورة الكارت. كان inline onerror على الصورة نفسها، والسياسة
+     script-src 'self' بتمنع أي inline handler، فالكود ده ما كانش بيتنفّذ
+     خالص في الإنتاج: كارت صورته 404 كان بيسيب مربع فاضي.
+     الترتيب: نعيد المصغّرة مرة واحدة بكويري جديد، وبعدها بس نرجع للـ JPEG
+     الكامل (حوالي 20 ضعف البايتات)، ولو الاتنين فشلوا الكارت يبقى كارت فهرس. */
+  document.addEventListener('error', function (e) {
+    var img = e.target;
+    if (!img || img.tagName !== 'IMG') return;
+    if (img.hasAttribute('data-pgfail')) {
+      img.style.display = 'none';
+      var pp = img.parentNode;
+      if (pp) pp.classList.add('is-nofig');
+      return;
+    }
+    if (!img.hasAttribute('data-full')) return;
+    var full = img.getAttribute('data-full') || '';
+    if (img.getAttribute('data-retried')) {
+      if (full) { img.src = full; }
+      else {
+        img.style.visibility = 'hidden';
+        var c1 = img.closest('.model-card');
+        if (c1 && !c1.querySelector('.mc-draw')) c1.classList.add('is-nocard');
+      }
+      return;
+    }
+    if (full && String(img.src).indexOf('/interiors/s/') > -1) {
+      img.setAttribute('data-retried', '1');
+      img.src = img.src + (img.src.indexOf('?') > -1 ? '&' : '?') + 'r=' + Date.now();
+      return;
+    }
+    img.style.visibility = 'hidden';
+    var c2 = img.closest('.model-card');
+    if (c2 && !c2.querySelector('.mc-draw')) c2.classList.add('is-nocard');
+  }, true);
+
   function modelTile(r, label, noBrand) {
     var src = modelPhoto(r.m);
     var cardSrc = cardPhoto(src);
@@ -2959,13 +2994,7 @@
        الكارت بيقول حالته بدل ما يعرض رسم عام مش بتاعه. */
     var own = hasOwnDrawing(r.m);
     var art = cardSrc
-      ? '<img width="558" height="370" ' + (eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"') + ' decoding="async" src="' + esc(cardSrc) + '" data-full="' + esc(src) + '" onerror="' +
-        /* المصغّرة الأول: لو فشلت بنعيدها مرة واحدة بكويري جديد قبل ما نرجع
-           للـ JPEG الكامل (حوالي 20 ضعف البايتات). الرجوع للكامل بعد المحاولتين بس. */
-        "if(this.dataset.retried){if(this.dataset.full){this.src=this.dataset.full;}else{this.style.visibility=\'hidden\';var c=this.closest(\'.model-card\');if(c&amp;&amp;!c.querySelector(\'.mc-draw\'))c.classList.add(\'is-nocard\');}}" +
-        "else if(this.dataset.full&amp;&amp;this.src.indexOf(\'/interiors/s/\')&gt;-1){this.dataset.retried=\'1\';this.src=this.src+((this.src.indexOf(\'?\')&gt;-1)?\'&amp;\':\'?\')+\'r=\'+Date.now();}" +
-        "else{this.style.visibility=\'hidden\';var c=this.closest(\'.model-card\');if(c&amp;&amp;!c.querySelector(\'.mc-draw\'))c.classList.add(\'is-nocard\');}" +
-        '" alt="' + esc(r.b.ar + ' ' + r.m.name) + '">' +
+      ? '<img width="558" height="370" ' + (eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"') + ' decoding="async" src="' + esc(cardSrc) + '" data-full="' + esc(src) + '" alt="' + esc(r.b.ar + ' ' + r.m.name) + '">' +
         (own ? '<span class="mc-draw" aria-hidden="true">' + kitTileArt(r.m) + '</span>' : '') +
         '<span class="ph-mark" aria-hidden="true"><img src="' + MARK_SRC + '" alt=""></span>'
       : (noBrand || !own ? '' : kitTileArt(r.m));
@@ -3454,10 +3483,9 @@
     var cardH = ent.handle || String(pg.png).replace(/\.webp$/i, '');
     if (!forceFull && ent.card && cardH) {
       return '<img class="km-page is-full' + (extra ? ' ' + extra : '') + '" src="/assets/img/cards/' + esc(cardH) +
-        '.webp?v=3" alt="" loading="lazy" decoding="async" onerror="' + "this.style.display='none';var p=this.parentNode;if(p)p.classList.add('is-nofig')" + '">';
+        '.webp?v=3" alt="" loading="lazy" decoding="async" data-pgfail="1">';
     }
     if (ent.cardFail) return '';
-    var dead = "this.style.display='none';var p=this.parentNode;if(p)p.classList.add('is-nofig')";
     /* الكارت بيوري الرسم بس: حدود الرسم محسوبة لكل صفحة (ab = من فوق،
        ارتفاع)، فشريط الليجند المطبوع بيتقص والرسم بيكبر في نفس المربع.
        من غير أي إعادة تصدير: نفس الملف، والصورة بتتزحزح جوه الكادر. */
@@ -3474,7 +3502,7 @@
       st = ' style="object-position:center ' + posY.toFixed(1) + '%"';
     }
     return '<img class="km-page is-full' + (extra ? ' ' + extra : '') + '" src="' + esc(pg.png) +
-      '" alt="" loading="lazy" decoding="async"' + st + ' onerror="' + dead + '">';
+      '" alt="" loading="lazy" decoding="async" data-pgfail="1"' + st + '>';
   }
 
   function pageMediaHTML(pg, extra) {
