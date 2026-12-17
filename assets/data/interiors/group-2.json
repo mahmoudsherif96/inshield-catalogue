@@ -1239,6 +1239,24 @@
    "serve_as": "assets/img/interiors/cadillac-ct5-2022-2024.jpg?v=2"
   },
   {
+   "model": "baojun-yunhai-2024",
+   "file": "assets/img/interiors/baojun-yunhai-2024.jpg",
+   "title": "2024 Baojun Yunhai cabin, head-on: three-panel screen band, console and shifter, Baojun diamond on the wheel",
+   "artist": "ZOL (中关村在线) product gallery, 宝骏云海 2024款 600km 纯电版",
+   "license": "© ZOL (中关村在线), not licensed for redistribution; product gallery image used at the client's direction",
+   "license_class": "editorial",
+   "source_page": "https://detail.zol.com.cn/2105/2105377/pic.shtml",
+   "evidence": "gallery-site",
+   "years_hit": [
+    2024
+   ],
+   "note": "ZOL product 2105377, photographed 2024 on a 2024-only row. Left-hand drive, no people, no dealer paper, nothing readable through the glass. The wheel carries the Baojun diamond, which is this row's own marque since mg-yunhai-2024 was renamed baojun-yunhai-2024 at 03:00, so the badge is the car's own and not a defect. The card arrived already carrying our lockup, so it is placed byte for byte as the lane sent it. The page URL follows ZOL's own product-id shape and was not opened for this card; the product id and title are from the photo lane's confirmation.",
+   "md5": "0e89d9a1a99e409a4b18b1d50bd9314c",
+   "bytes": 236374,
+   "date": "2026-12-17",
+   "serve_as": "assets/img/interiors/baojun-yunhai-2024.jpg?v=2"
+  },
+  {
    "model": "cadillac-ct5-2020-2024",
    "file": "assets/img/interiors/cadillac-ct5-2020-2024.jpg",
    "title": "2024 Cadillac CT5 (facelift) cabin, head-on from between the front seats: crest on the wheel, whole dash, centre screen, console and footwell",
@@ -1872,7 +1890,9 @@
    ],
    "md5": "0e89d9a1a99e409a4b18b1d50bd9314c",
    "date": "2026-12-17",
-   "why": "badge: the wheel carries the Baojun diamond, which is not the badge of the marque on the row. Sister product sold under a different badge in Egypt; the cabin matches, the badge does not."
+   "why": "badge: the wheel carries the Baojun diamond, which is not the badge of the marque on the row. Sister product sold under a different badge in Egypt; the cabin matches, the badge does not.",
+   "superseded_by": "assets/img/interiors/baojun-yunhai-2024.jpg?v=2",
+   "superseded_note": "the same frame comes back under the row's new id. The pull reason was the badge, and the badge is the row's own marque since mg-yunhai-2024 was renamed baojun-yunhai-2024 at 03:00: the pull was made on the pre-rename identity."
   },
   {
    "model": "rising-r7-2022",
