@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 208,
+ "count": 207,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -2533,22 +2533,6 @@
    "kind": "studio photograph, brochure art and retouched"
   },
   {
-   "model": "honda-stepwgn-2022-2027",
-   "file": "assets/img/interiors/honda-stepwgn-2022-2027.jpg",
-   "md5": "9fcee8b3c2ca0ecb61f4b7c332cc9277",
-   "title": "Honda Step WGN 2022-2027 - interior",
-   "artist": "Honda factbook, 2022.05.26 launch",
-   "license": "Manufacturer factbook image",
-   "license_class": "official-press",
-   "source_page": "https://www.honda.co.jp/factbook/auto/STEPWGN/220526/4220526-stepwgn.pdf",
-   "evidence": "manufacturer-factbook",
-   "years_hit": [],
-   "note": "studio photograph. Not a photograph of a customer car; manufacturer art of the real cabin.",
-   "placed_at": "2026-12-17",
-   "serve_as": "assets/img/interiors/honda-stepwgn-2022-2027.jpg?v=2",
-   "kind": "studio photograph"
-  },
-  {
    "model": "soueast-s05-2024-2027",
    "file": "assets/img/interiors/soueast-s05-2024-2027.jpg",
    "md5": "fb678a2d346a7a5e179b1c9ad4873248",
@@ -2774,6 +2758,25 @@
    "why": "dealer paper inside the cabin: a yellow dealer spec sheet with columns of text is taped to the inside of the windscreen on the right, and a white printed document lies at the base of the windscreen. The yellow sheet reads as a yellow rectangle in the corner at card size. Dealer paper in frame is a disqualifier, and a frame that needs an argument fails.",
    "superseded_by": "assets/img/interiors/citroen-c5-2023-2026.jpg?v=3",
    "superseded_note": "a clean frame of the same cabin was placed on 17 Dec (autohome 4370 specid 76491), after the dealer-paper frame came down; the row also got its identity settled as the Egyptian-market C5 Aircross"
+  },
+  {
+   "model": "honda-stepwgn-2022-2027",
+   "file": "assets/img/interiors/honda-stepwgn-2022-2027.jpg",
+   "md5": "9fcee8b3c2ca0ecb61f4b7c332cc9277",
+   "title": "Honda Step WGN 2022-2027 - interior",
+   "artist": "Honda factbook, 2022.05.26 launch",
+   "license": "Manufacturer factbook image",
+   "license_class": "official-press",
+   "source_page": "https://www.honda.co.jp/factbook/auto/STEPWGN/220526/4220526-stepwgn.pdf",
+   "evidence": "manufacturer-factbook",
+   "years_hit": [],
+   "note": "studio photograph. Not a photograph of a customer car; manufacturer art of the real cabin.",
+   "placed_at": "2026-12-17",
+   "kind": "studio photograph",
+   "pulled_at": "2026-12-17",
+   "pulled_reason": "the cabin is right-hand drive. The sixth-generation Step WGN launched in Japan in January 2022 and is RHD-only - every export market drives on the left and Honda lists no LHD version. This catalogue is Egyptian and every other cabin frame on it is LHD, so a mirrored dash is worse than a drawing.",
+   "why": "the cabin is right-hand drive. The sixth-generation Step WGN launched in Japan in January 2022 and is RHD-only - every export market drives on the left and Honda lists no LHD version. This catalogue is Egyptian and every other cabin frame on it is LHD, so a mirrored dash is worse than a drawing.",
+   "now_shows": "drawing, 2 pieces, no photograph; the jpg and the card thumbnail both 404"
   }
  ],
  "superseded_entries": [
