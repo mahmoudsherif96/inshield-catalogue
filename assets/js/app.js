@@ -1754,14 +1754,11 @@
       function docCount(b) {
         return (b.models || []).filter(function (m) { return modelYearsOf(m).length; }).length;
       }
+      /* أبجدي عربي، زي قايمة الماركات في صفحة الموديلات بالحرف - عشان القايمتين
+         يقولوا نفس الترتيب. (كان مرتب بالحضور في مصر، والترتيب ده لسه في
+         صفحة الموديلات لو رجعنا له.) */
       var brandOrder = CAT.brands.slice().sort(function (x, y) {
-        var px = x.popular ? 1 : 0, py = y.popular ? 1 : 0;
-        if (px !== py) return py - px;
-        var dx = docCount(x), dy = docCount(y);
-        if (dx !== dy) return dy - dx;
-        var mx = (x.models || []).length, my = (y.models || []).length;
-        if (mx !== my) return my - mx;
-        return 0;
+        return String(x.ar || x.name || '').localeCompare(String(y.ar || y.name || ''), 'ar');
       });
       grid.innerHTML = brandOrder.map(function (b) {
         return '<a class="brand-card" href="#/brand/' + b.id + '">' +
