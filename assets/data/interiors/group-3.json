@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 211,
+ "count": 213,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -2519,7 +2519,7 @@
   {
    "model": "haval-f7-interior-protection-kit-2024",
    "file": "assets/img/interiors/haval-f7-interior-protection-kit-2024.jpg",
-   "md5": "31c754322a5312788f93f6d73ddd52c2",
+   "md5": "ad32da336fc65c3541c1f2db7f286f06",
    "title": "Haval F7 2024 - interior (second generation)",
    "artist": "Haval (Belarus importer brochure, produced 18 Sep 2024)",
    "license": "Manufacturer brochure image",
@@ -2527,9 +2527,9 @@
    "source_page": "https://haval.by/storage/car-models/October2024/RC24oPX3Jm9cycYFQyGA.pdf",
    "evidence": "manufacturer-brochure",
    "years_hit": [],
-   "note": "studio photograph, brochure art and retouched. Not a photograph of a customer car; manufacturer art of the real cabin.",
+   "note": "studio photograph, brochure art and retouched. Not a photograph of a customer car; manufacturer art of the real cabin. Recomposed on 17 Dec onto the house card (window 984x656 at 108,72, ground #2C2F36, InShield lockup at x964 y741) because it was the only full-bleed card in the grid.",
    "placed_at": "2026-12-17",
-   "serve_as": "assets/img/interiors/haval-f7-interior-protection-kit-2024.jpg?v=2",
+   "serve_as": "assets/img/interiors/haval-f7-interior-protection-kit-2024.jpg?v=3",
    "kind": "studio photograph, brochure art and retouched"
   },
   {
@@ -2617,7 +2617,7 @@
   {
    "model": "baojun-xiangjing-2025",
    "file": "assets/img/interiors/baojun-xiangjing-2025.jpg",
-   "md5": "c36b1209ee2b17a49adfea385f3e552e",
+   "md5": "a397678d75a4158fa277ad70db781129",
    "title": "Baojun Xiangjing interior, official press image carried by IT之家, March 2025",
    "artist": "Baojun (official interior press image)",
    "license": "Manufacturer press image",
@@ -2629,12 +2629,12 @@
    "note": "manufacturer studio image, not a photograph. 1440x735 official interior press image; the page asset is cropped x262 y0 to x1364 y734, giving 1102x734, and the card is that crop resized to 984x656 on the 1200x800 ground at (108,72). The 262px off the left edge is what removes the IT之家 watermark by taking it out of frame rather than painting it out; the cost is the driver's door card, which is trimmed. LHD, Baojun diamond on the hub, floating screen, both seats and both right-hand door cards in frame.",
    "placed_at": "2026-12-17",
    "resolution_note": "1440x735 source, cropped to 1102x734, card 984x656 on the 1200x800 ground",
-   "serve_as": "assets/img/interiors/baojun-xiangjing-2025.jpg"
+   "serve_as": "assets/img/interiors/baojun-xiangjing-2025.jpg?v=2"
   },
   {
    "model": "roewe-d7-2023",
    "file": "assets/img/interiors/roewe-d7-2023.jpg",
-   "md5": "a01a4b1e9943d577242dc83cbad674a9",
+   "md5": "f3e4e6fd1a81170b2acf2943fcd5e53b",
    "title": "Roewe D7 DMH launch interior asset, October 2023",
    "artist": "Roewe (official launch asset)",
    "license": "Manufacturer press image",
@@ -2646,7 +2646,7 @@
    "note": "manufacturer studio image, not a photograph. 1920x1080 launch asset cropped x150 y0 to x1770 y1080 giving 1620x1080, card resized to 984x656 at 60.7% on the 1200x800 ground at (108,72). Best available rather than ideal: this is a close three-quarter of the driver's side, not a head-on dash from the front seats. Five sources were worked - Roewe's own launch library for both the D7 EV and the DMH, two autohome galleries at 3840x2880 with 35 images, pcauto, and a search for a Chinese brochure - and none of them carries a head-on dash. Accepted on that basis and recorded here rather than quietly dropped. ROEWE wordmark legible on the hub; the AIRBAG embossing on the horn pad is factory and ships with the car.",
    "placed_at": "2026-12-17",
    "resolution_note": "1920x1080 source, cropped to 1620x1080, card 984x656 at 60.7% on the 1200x800 ground",
-   "serve_as": "assets/img/interiors/roewe-d7-2023.jpg"
+   "serve_as": "assets/img/interiors/roewe-d7-2023.jpg?v=2"
   },
   {
    "model": "haval-f7x-interior-protection-kit-2022",
@@ -2667,7 +2667,7 @@
   {
    "model": "jac-s8-2026-2027",
    "file": "assets/img/interiors/jac-s8-2026-2027.jpg",
-   "md5": "c202b16d4cefcf3b3919dddce077b974",
+   "md5": "384215cff93612169ea5c249064ce4e9",
    "title": "JAC JS8 Pro interior, Kasrawy Group 2026 brochure, page 3, image object 10",
    "artist": "Kasrawy Group (JAC Egypt distributor) brochure",
    "license": "Manufacturer press image",
@@ -2679,7 +2679,41 @@
    "note": "manufacturer studio image with a street backdrop through the glass, not a photograph. Head-on from between the seats, left-hand drive, JAC badge on the hub, twin 12.3in screens, the console with its rotary selector; no watermark, no people, no legible printed material. 1370x913 crop of image object 10 on page 3, card 984x656 at (108,72) on the 1200x800 ground. The distributor's brochure is titled JS8 PRO while dealer listings call the same seven-seater S8 Pro, so the row's S8 is this car; the naming question is logged for the owner and does not hold the photo.",
    "placed_at": "2026-12-17",
    "resolution_note": "1370x913 crop, card 984x656 on the 1200x800 ground",
-   "serve_as": "assets/img/interiors/jac-s8-2026-2027.jpg"
+   "serve_as": "assets/img/interiors/jac-s8-2026-2027.jpg?v=2"
+  },
+  {
+   "model": "chevrolet-tahoe-interior-protection-kit-2014",
+   "file": "assets/img/interiors/chevrolet-tahoe-interior-protection-kit-2014.jpg",
+   "md5": "c7f36b9c087928d74fa9575135aa680c",
+   "title": "Tahoe LTZ 4WD interior in Light Cashmere/Dark Cashmere, 2013 Canadian Tahoe/Suburban/Avalanche book, page 8",
+   "artist": "General Motors (Canadian market brochure scan)",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "GM Canada 2013 Tahoe/Suburban/Avalanche brochure, page 8",
+   "evidence": "manufacturer-brochure",
+   "years_hit": [],
+   "kind": "manufacturer studio image",
+   "note": "manufacturer studio image from the 2013 Canadian Tahoe/Suburban/Avalanche book, page 8: wide head-on, LHD, GMT900, bowtie on the hub, tan leather. The publisher's own caption on that page reads \"Tahoe LTZ 4WD interior shown in Light Cashmere/Dark Cashmere with available features\", so the book names it a Tahoe and not the pickup. The row's year is 2014 and the frame is a 2013 MY book: same generation, no interior change across 2007-2014, so this is not a date mismatch and must not be pulled for one. The US 2014 book carries an equivalent but narrower driver-side frame on page 7; it was rejected as the softer, less informative picture. Composed on the house card, window 984x656 at (108,72).",
+   "placed_at": "2026-12-17",
+   "resolution_note": "984x656 window on the 1200x800 ground",
+   "serve_as": "assets/img/interiors/chevrolet-tahoe-interior-protection-kit-2014.jpg"
+  },
+  {
+   "model": "honda-stepwgn-2022-2027",
+   "file": "assets/img/interiors/honda-stepwgn-2022-2027.jpg",
+   "md5": "5de931c631df950c33d22f70717b4317",
+   "title": "Honda Step WGN SPADA three-quarter, Honda launch press set (RP generation, pre-facelift)",
+   "artist": "Honda (launch press set)",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "Honda launch press set for the RP-generation Step WGN SPADA",
+   "evidence": "manufacturer-press-gallery",
+   "years_hit": [],
+   "kind": "manufacturer studio image, car exterior",
+   "note": "THE CARD SHOWS THE CAR, NOT A CABIN, on the owner's decision: the Step WGN was never built left-hand drive, so no LHD cabin exists to show. Solo SPADA three-quarter from Honda's own launch press set, studio ground, HONDA display plate, no second vehicle, no watermark, RP generation pre-facelift launch car inside the 2022-2027 span. The display plate is deliberate and stays: a manufacturer plate reading HONDA says the car's own name and is not the class of legible printed material the crop rule exists for. The row carries interiorKind 'car' so the figcaption prints العربية / The car instead of الصالون. Composed on the house card, window 984x656 at (108,72).",
+   "placed_at": "2026-12-17",
+   "resolution_note": "984x656 window on the 1200x800 ground",
+   "serve_as": "assets/img/interiors/honda-stepwgn-2022-2027.jpg"
   }
  ],
  "pulled": [

@@ -22892,7 +22892,7 @@
        "ar": "الشاشة الرئيسية"
       }
      ],
-     "interior": "assets/img/interiors/haval-f7-interior-protection-kit-2024.jpg?v=2",
+     "interior": "assets/img/interiors/haval-f7-interior-protection-kit-2024.jpg?v=3",
      "interiorKind": "studio"
     },
     {
@@ -30206,7 +30206,8 @@
        "canonical": "Rear Console"
       }
      ],
-     "interior": null
+     "interior": "assets/img/interiors/chevrolet-tahoe-interior-protection-kit-2014.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "chevrolet-volt-interior-protection-kit-2015",
@@ -39942,7 +39943,8 @@
        "canonical": "Steering Wheel Trim"
       }
      ],
-     "interior": null
+     "interior": "assets/img/interiors/honda-stepwgn-2022-2027.jpg",
+     "interiorKind": "car"
     },
     {
      "id": "honda-hr-v-type1-2023-2024",
@@ -46260,7 +46262,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/jac-s8-2026-2027.jpg",
+     "interior": "assets/img/interiors/jac-s8-2026-2027.jpg?v=2",
      "interiorKind": "studio"
     },
     {
@@ -54591,7 +54593,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/roewe-d7-2023.jpg",
+     "interior": "assets/img/interiors/roewe-d7-2023.jpg?v=2",
      "interiorKind": "studio"
     }
    ]
@@ -54752,7 +54754,7 @@
        "ar": "الأبواب"
       }
      ],
-     "interior": "assets/img/interiors/baojun-xiangjing-2025.jpg",
+     "interior": "assets/img/interiors/baojun-xiangjing-2025.jpg?v=2",
      "interiorKind": "studio"
     }
    ]

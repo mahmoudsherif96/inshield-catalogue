@@ -3576,9 +3576,11 @@
       /* كارت الصالون تحت الرسمة بنفس العرض ونفس البلاطة، ومش بيظهر لو مفيش صورة */
       (modelPhoto(m) ? '<figure class="km-cabin-card">' +
         '<img src="' + esc(modelPhoto(m)) + '" alt="' + esc((b.ar + ' ' + m.name).trim()) + '" loading="lazy" decoding="async">' +
-        '<figcaption>' + bi('\u0627\u0644\u0635\u0627\u0644\u0648\u0646', 'The cabin') +
-        /* الصورة ممكن تكون استوديو مش صورة حقيقية: الصف هو اللي بيقول، والسطر بيظهر بس لو الحقل موجود */
-        (m.interiorKind === 'studio' ? ' \u00b7 ' + bi('\u0635\u0648\u0631\u0629 \u0627\u0633\u062a\u0648\u062f\u064a\u0648', 'studio image') : '') +
+        /* الحقل بيقول الصورة دي إيه: صالون (الافتراضي)، صالون استوديو، ولا صورة العربية نفسها */
+        '<figcaption>' + (m.interiorKind === 'car'
+          ? bi('\u0627\u0644\u0639\u0631\u0628\u064a\u0629', 'The car')
+          : bi('\u0627\u0644\u0635\u0627\u0644\u0648\u0646', 'The cabin') +
+            (m.interiorKind === 'studio' ? ' \u00b7 ' + bi('\u0635\u0648\u0631\u0629 \u0627\u0633\u062a\u0648\u062f\u064a\u0648', 'studio image') : '')) +
         ' <span class="km-cabin-m" dir="ltr">' + esc(latLine(b, m)) + '</span></figcaption></figure>' : '') +
       ((page && page.png) ? '' : '<p class="km-note">' + (stagePins ? bi('\u0645\u0646 \u0641\u064a\u0644\u0645 \u0625\u0646 \u0634\u064a\u0644\u062f \u00b7 \u0627\u0644\u0631\u0633\u0645 \u0642\u064a\u062f \u0627\u0644\u062a\u062c\u0647\u064a\u0632', 'From the InShield film \u00b7 drawing in preparation') : bi('\u0627\u0644\u0631\u0633\u0645 \u0642\u064a\u062f \u0627\u0644\u062a\u062c\u0647\u064a\u0632', 'Drawing in preparation')) + '</p>') +
       '</div>' +
