@@ -1,0 +1,77 @@
+{
+ "group": "group-29",
+ "brands": [
+  "Chevrolet",
+  "Citroen",
+  "Dodge"
+ ],
+ "note": "A-F slice: three interior photos, all final per the replacement manifest of 2026-12-17. Chevroelt Captiva and Citroen C3 were the last two provisional rows and both were lifted. C3 keeps its French on-screen UI as a recorded knowing choice (screen_ui French); the donor car is the e-C3 of the shared e-C3/C3 dashboard and the row's kit is the display screen only. Exeed VX stays a named gap: no pre-facelift official interior exists, plate art untouched. Thumbs generated here at 400px longest edge WebP q82 because the package carried none.",
+ "entries": [
+  {
+   "model": "chevrolet-captiva-2019-2022",
+   "file": "assets/img/interiors/chevrolet-captiva-2019-2022.jpg",
+   "title": "",
+   "artist": "manufacturer press",
+   "license": "manufacturer-press",
+   "license_class": "manufacturer-press",
+   "source_page": "https://media.gmarabia.com/content/Pages/galleries/eg/ar/vehicles/captiva/captiave-2020.html",
+   "provenance_url": "https://media.gmarabia.com/content/dam/Media/images/EG/ar/Chevrolet/Captiva/2020/captiva-gallery-interior-06.jpg",
+   "evidence": "GM official press frame. Clean, no composite. Final.",
+   "pixels": [
+    1471,
+    981
+   ],
+   "thumb_pixels": [
+    400,
+    267
+   ],
+   "thumb_sha256": "154c4aa7f5c4f58e5dd823c7ccd6514c44f5195089ff8a63881fcd99c85c949e",
+   "screen_ui": "",
+   "years_hit": []
+  },
+  {
+   "model": "dodge-ram-1500-2021-2023",
+   "file": "assets/img/interiors/dodge-ram-1500-2021-2023.jpg",
+   "title": "",
+   "artist": "manufacturer press",
+   "license": "manufacturer-press",
+   "license_class": "manufacturer-press",
+   "source_page": "https://media.stellantisnorthamerica.com/image-gallery.do?imageGalleryId=1143&method=view",
+   "provenance_url": "https://media.stellantisnorthamerica.com/ms-media/dispatch/media?images=53252&size=hi",
+   "evidence": "Stellantis North America press asset 53252, caption \"2021 Ram 1500 Limited interior\". Press-studio composite with the windscreen view composited; cabin itself is the real 2021 Limited. The faint vertical mark on the centre armrest lid is the Ram head embossed tone-on-tone, confirmed by the lane at 100% and against a second press asset - not a defect. Final.",
+   "pixels": [
+    3000,
+    2000
+   ],
+   "thumb_pixels": [
+    400,
+    267
+   ],
+   "thumb_sha256": "5bad736d620221f95619f3d872c27430a85305640e3360674b2ba01fcd9812b9",
+   "screen_ui": "",
+   "years_hit": []
+  },
+  {
+   "model": "citroen-c3-2027",
+   "file": "assets/img/interiors/citroen-c3-2027.jpg",
+   "title": "",
+   "artist": "manufacturer press",
+   "license": "manufacturer-press",
+   "license_class": "manufacturer-press",
+   "source_page": "https://www.media.stellantis.com/em-en/citroen/media-library/press-images/651981",
+   "provenance_url": "https://stellantis3.dam-broadcast.com/medias/domain12808/media110346/3103851-ny0m1b8n2x-whr.jpg",
+   "evidence": "Citroen press gallery asset 3103851. screen_ui French: a knowing choice, not a defect - at card size the screen is ~180px wide and no French word survives the thumbnail, the screen pixels are untouched, and the only English-UI alternative was a lifestyle shot where the screen is too small to use. Donor is the e-C3 of the shared e-C3/C3 dashboard; dashboard and 10.25-inch screen are the same parts in the C3 Hybrid, only the cluster and drive selector differ and neither is in the crop. Final.",
+   "pixels": [
+    1200,
+    800
+   ],
+   "thumb_pixels": [
+    400,
+    267
+   ],
+   "thumb_sha256": "445cf430b509313b1e289a3835d4cc8e9977f41a807c734f4e78f6ec545c847d",
+   "screen_ui": "French",
+   "years_hit": []
+  }
+ ]
+}
