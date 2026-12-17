@@ -1760,6 +1760,9 @@
         '</button>' +
         '</div>' +
         '<div class="group-list is-three">' + HOME_PIECES.map(function (k) {
+          /* في العربي: العنوان عربي والإنجليزي تحته. في الإنجليزي: الإنجليزي بس،
+             عشان الصفحة الإنجليزي ميبقاش فيها سطر عربي. */
+          if (LANG === 'en') return '<article class="group-card"><h3>' + esc(k.en) + '</h3></article>';
           return '<article class="group-card"><h3>' + esc(k.ar) + '</h3>' +
             '<p class="en">' + esc(k.en) + '</p></article>';
         }).join('') + '</div>';
