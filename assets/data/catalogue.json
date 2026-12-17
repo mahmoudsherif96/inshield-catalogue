@@ -3673,7 +3673,7 @@
        ]
       }
      ],
-     "interior": "assets/img/interiors/bmw-x1-2023-2027.jpg",
+     "interior": null,
      "pieces": [
       {
        "n": "1",
@@ -16484,7 +16484,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": null
+     "interior": "assets/img/interiors/audi-a4-2019-2024.jpg"
     }
    ]
   },
@@ -20297,7 +20297,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/cadillac-ct5-2020-2024.jpg"
+     "interior": null
     },
     {
      "id": "cadillac-ct5-2025-2027",
@@ -23236,7 +23236,7 @@
        "ar": "الشاشة الرئيسية"
       }
      ],
-     "interior": "assets/img/interiors/haval-f7-interior-protection-kit-2024.jpg"
+     "interior": null
     },
     {
      "id": "haval-f7x-interior-protection-kit-2022",
@@ -25510,7 +25510,7 @@
        ]
       }
      ],
-     "interior": "assets/img/interiors/kia-sportage-2019-2021.jpg",
+     "interior": null,
      "pieces": [
       {
        "n": "1",
@@ -26041,7 +26041,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/kia-sorento-prime-2018-2021.jpg"
+     "interior": null
     },
     {
      "id": "kia-ceed-2022-2025",
@@ -27724,7 +27724,7 @@
        "canonical": "Door Handle Trim"
       }
      ],
-     "interior": "assets/img/interiors/land-rover-range-rover-interior-protection-kit-2023-2024.jpg"
+     "interior": null
     },
     {
      "id": "land-rover-range-rover-sport-2023-2027",
@@ -30211,7 +30211,7 @@
        ]
       }
      ],
-     "interior": "assets/img/interiors/chevrolet-colorado-interior-protection-kit-2023-2024.jpg",
+     "interior": null,
      "pieces": [
       {
        "n": "1",
@@ -30272,7 +30272,7 @@
        ]
       }
      ],
-     "interior": "assets/img/interiors/chevrolet-camaro-interior-protection-kit-2023-2024.jpg",
+     "interior": null,
      "pieces": [
       {
        "n": "1",
@@ -30321,7 +30321,7 @@
        ]
       }
      ],
-     "interior": "assets/img/interiors/chevrolet-blazer-interior-protection-kit-2023-2024.jpg",
+     "interior": null,
      "pieces": [
       {
        "n": "1",
@@ -30979,7 +30979,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/porsche-macan-protection-kit-2019-2021.jpg",
+     "interior": null,
      "pageDroppedNote": null
     },
     {
@@ -33522,7 +33522,7 @@
        "ar": "الشاشة الرئيسية"
       }
      ],
-     "interior": "assets/img/interiors/citroen-c3-2027.jpg"
+     "interior": null
     },
     {
      "id": "citroen-c4-max-2025-2027",
@@ -33577,7 +33577,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/interiors/citroen-c4-max-2025-2027.jpg"
+     "interior": null
     },
     {
      "id": "citroen-berlingo-2024-2025",
@@ -36052,7 +36052,7 @@
        ]
       }
      ],
-     "interior": "assets/img/interiors/toyota-highlander-2021-2024.jpg",
+     "interior": null,
      "pieces": [
       {
        "n": "1",

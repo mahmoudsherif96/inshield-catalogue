@@ -1,6 +1,6 @@
 {
  "note": "group-2 interiors: sourced by brand group (Cadillac, Volkswagen, Haval, Changan, Kia, Geely, Land Rover, BAIC, Chevrolet, Porsche, Skoda, Zeekr, Citroen, GAC, Peugeot, Toyota, Bentley, Deepal). One photo may serve several catalogue rows of the same generation; shares_cabin_with records which. Sources are Wikimedia Commons plus, where marked evidence=official-importer, the Egyptian importer gallery; every photo was inspected by eye.",
- "count": 141,
+ "count": 137,
  "entries": [
   {
    "model": "bentley-bentayga-2021-2024",
@@ -309,18 +309,6 @@
    ]
   },
   {
-   "model": "kia-sportage-2019-2021",
-   "file": "assets/img/interiors/kia-sportage-2019-2021.jpg",
-   "title": "Kia Sportage (QL) interior.jpg",
-   "artist": "MichalPL",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Kia_Sportage_%28QL%29_interior.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Kia_Sportage_%28QL%29_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": []
-  },
-  {
    "model": "land-rover-range-rover-velar-2019-2023",
    "file": "assets/img/interiors/land-rover-range-rover-velar-2019-2023.jpg",
    "title": "Range-Rover Velar R-Dynamic interior.jpg",
@@ -359,18 +347,6 @@
    "years_hit": [
     2018
    ]
-  },
-  {
-   "model": "porsche-macan-protection-kit-2019-2021",
-   "file": "assets/img/interiors/porsche-macan-protection-kit-2019-2021.jpg",
-   "title": "Porsche Macan interior.jpg",
-   "artist": "TTTNIS",
-   "license": "CC0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Porsche_Macan_interior.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/7/70/Porsche_Macan_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": []
   },
   {
    "model": "porsche-taycan-interior-protection-kit-2020-2027",
@@ -747,19 +723,6 @@
    "note": "Same L462 cabin as the 2019-2023 row"
   },
   {
-   "model": "land-rover-range-rover-interior-protection-kit-2023-2024",
-   "file": "assets/img/interiors/land-rover-range-rover-interior-protection-kit-2023-2024.jpg",
-   "title": "Land Rover Range Rover Autobiography L460 Deep Garnet (1).jpg",
-   "artist": "Damian B Oh",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Land_Rover_Range_Rover_Autobiography_L460_Deep_Garnet_(1).jpg",
-   "source_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Land%20Rover%20Range%20Rover%20Autobiography%20L460%20Deep%20Garnet%20(1).jpg",
-   "evidence": "commons-search",
-   "years_hit": [],
-   "note": "Range Rover L460 cabin"
-  },
-  {
    "model": "zeekr-009-grand-2024",
    "file": "assets/img/interiors/zeekr-009-grand-2024.jpg",
    "title": "Zeekr 009 008.jpg",
@@ -975,18 +938,6 @@
    "evidence": "gallery-site",
    "years_hit": [],
    "note": "Same XT6 cabin as the 2020-2024 row"
-  },
-  {
-   "model": "cadillac-ct5-2020-2024",
-   "file": "assets/img/interiors/cadillac-ct5-2020-2024.jpg",
-   "title": "cadillac-ct5.jpg",
-   "artist": "Autohome (汽车之家) user/press gallery",
-   "license": "gallery image, used with the client's decision to put every photo on our own background",
-   "license_class": "editorial",
-   "source_page": "https://www.autohome.com.cn/cars/imgs-5349-x-10-x/0.html",
-   "evidence": "gallery-site",
-   "years_hit": [],
-   "note": "凯迪拉克CT5 (Cadillac CT5) interior gallery"
   },
   {
    "model": "haval-f7-interior-protection-kit-2019-2021",
@@ -1808,6 +1759,65 @@
    "source_url": "",
    "evidence": "delivered by the interiors lane; photograph read by eye at full size: no watermark, no third-party name or logo in frame, no dealer signage or price board, no person, left-hand drive. The car carries its own badge, which main ruled acceptable at 02:37. Lockup present at x964-1091 y741-785, identical to the other cards. Source records not supplied with this batch.",
    "years_hit": []
+  }
+ ],
+ "pulled": [
+  {
+   "model": "cadillac-ct5-2020-2024",
+   "file": "assets/img/interiors/cadillac-ct5-2020-2024.jpg",
+   "title": "cadillac-ct5.jpg",
+   "artist": "Autohome (汽车之家) user/press gallery",
+   "license": "gallery image, used with the client's decision to put every photo on our own background",
+   "license_class": "editorial",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-5349-x-10-x/0.html",
+   "evidence": "gallery-site",
+   "years_hit": [],
+   "note": "凯迪拉克CT5 (Cadillac CT5) interior gallery",
+   "pulled_reason": "A printed spec sheet lies on the dash inside the cabin; paperwork in the cabin fails the standard",
+   "pulled_at": "2026-12-17"
+  },
+  {
+   "model": "kia-sportage-2019-2021",
+   "file": "assets/img/interiors/kia-sportage-2019-2021.jpg",
+   "title": "Kia Sportage (QL) interior.jpg",
+   "artist": "MichalPL",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Kia_Sportage_%28QL%29_interior.jpg",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Kia_Sportage_%28QL%29_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "evidence": "commons-category",
+   "years_hit": [],
+   "pulled_reason": "A white sheet lies over the dash inside the cabin; paperwork in the cabin fails the standard",
+   "pulled_at": "2026-12-17"
+  },
+  {
+   "model": "porsche-macan-protection-kit-2019-2021",
+   "file": "assets/img/interiors/porsche-macan-protection-kit-2019-2021.jpg",
+   "title": "Porsche Macan interior.jpg",
+   "artist": "TTTNIS",
+   "license": "CC0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Porsche_Macan_interior.jpg",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/7/70/Porsche_Macan_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "evidence": "commons-category",
+   "years_hit": [],
+   "pulled_reason": "Paper on both front seats inside the cabin, a pre-facelift cabin against a 2019-2021 row, and a BMW visible through the windscreen",
+   "pulled_at": "2026-12-17"
+  },
+  {
+   "model": "land-rover-range-rover-interior-protection-kit-2023-2024",
+   "file": "assets/img/interiors/land-rover-range-rover-interior-protection-kit-2023-2024.jpg",
+   "title": "Land Rover Range Rover Autobiography L460 Deep Garnet (1).jpg",
+   "artist": "Damian B Oh",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Land_Rover_Range_Rover_Autobiography_L460_Deep_Garnet_(1).jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Land%20Rover%20Range%20Rover%20Autobiography%20L460%20Deep%20Garnet%20(1).jpg",
+   "evidence": "commons-search",
+   "years_hit": [],
+   "note": "Range Rover L460 cabin",
+   "pulled_reason": "A black display card with a QR code and a web address stands on the dash inside the windscreen, centred and legible at card size",
+   "pulled_at": "2026-12-17"
   }
  ]
 }

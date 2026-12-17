@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 197,
+ "count": 195,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -111,17 +111,6 @@
    "years_hit": [
     2022
    ]
-  },
-  {
-   "model": "bmw-x1-2023-2027",
-   "file": "assets/img/interiors/bmw-x1-2023-2027.jpg",
-   "title": "BMW X1 U11 Interior1.jpg",
-   "artist": "Pixelatedfacealex",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File%3ABMW_X1_U11_Interior1.jpg",
-   "evidence": "Commons file names the generation code (U11)",
-   "years_hit": []
   },
   {
    "model": "bmw-x2-2018-2023",
@@ -1628,6 +1617,20 @@
    "evidence": "official-press",
    "years_hit": [],
    "note": "2025 Escalade cockpit press frame; ESV row keeps its own file so the two rows never share an image"
+  },
+  {
+   "model": "audi-a4-2019-2024",
+   "file": "assets/img/interiors/audi-a4-2019-2024.jpg",
+   "title": "2019 Audi A4 S Line 40 TDi Quattro S-Tronic facelift 2.0 Interior.jpg",
+   "artist": "Vauxford",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A2019_Audi_A4_S_Line_40_TDi_Quattro_S-Tronic_facelift_2.0_Interior.jpg",
+   "source_url": "",
+   "evidence": "title-year; cropped re-add by the audit lane at 02:50, delivered in review bundle ab1e1ca. The frame is the same licensed photograph, cropped; provenance carried over from the pulled record unchanged.",
+   "years_hit": [
+    2019
+   ]
   }
  ],
  "pulled": [
@@ -1652,7 +1655,22 @@
    "years_hit": [
     2019
    ],
-   "evidence": "title-year"
+   "evidence": "title-year",
+   "superseded_by": "assets/img/interiors/audi-a4-2019-2024.jpg",
+   "superseded_note": "cropped re-add of the same licensed frame landed in bundle ab1e1ca; the pull record stays as history"
+  },
+  {
+   "model": "bmw-x1-2023-2027",
+   "file": "assets/img/interiors/bmw-x1-2023-2027.jpg",
+   "title": "BMW X1 U11 Interior1.jpg",
+   "artist": "Pixelatedfacealex",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ABMW_X1_U11_Interior1.jpg",
+   "evidence": "Commons file names the generation code (U11)",
+   "years_hit": [],
+   "pulled_reason": "A printed dealer tag with a yellow band hangs inside the cabin by the passenger seat",
+   "pulled_at": "2026-12-17"
   }
  ]
 }
