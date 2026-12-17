@@ -2879,7 +2879,10 @@
    "note": "manufacturer official interior photograph, via autohome.com.cn",
    "pulled_reason": "The frame is a Citroen C3L, a China-only sedan: the record names a C3L and the cabin shows an analog cluster and a manual lever, not the current C3. The row names a C3 for 2027",
    "pulled_at": "2026-12-17",
-   "why": "The frame is a Citroen C3L, a China-only sedan: the record names a C3L and the cabin shows an analog cluster and a manual lever, not the current C3. The row names a C3 for 2027"
+   "why": "The frame is a Citroen C3L, a China-only sedan: the record names a C3L and the cabin shows an analog cluster and a manual lever, not the current C3. The row names a C3 for 2027",
+   "superseded_by": "group-29.json",
+   "superseded_at": "2026-12-17",
+   "superseded_note": "The C3L frame came down; a Citroen press asset (media library 651981, asset 3103851) was wired at the same path on 2026-12-17. The new frame is the e-C3 of the shared e-C3/C3 dashboard, which is the same dashboard and 10.25-inch screen as the C3 Hybrid; the row kit is the display screen only."
   },
   {
    "model": "citroen-c4-max-2025-2027",
