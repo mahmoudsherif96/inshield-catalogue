@@ -24,6 +24,9 @@ const KIND_CLASS = {
 const IMG_RE = /^assets\/img\/hero\/[A-Za-z0-9._-]+\.(?:jpg|jpeg|png|webp|avif)$/;
 const HREF_RE = /^(?:#\/[A-Za-z0-9?=&/_.-]*|\/[A-Za-z0-9?=&/_.-]*)$/;
 
+/* الصفحة بقت بتتخدم على مسارات عميقة (/brands/bmw/x3-2026-2027)، فأي
+   مسار نسبي جوه الـshell بيروح تحت المسار ده. كل مسار أصل بيتكتب من الجذر. */
+function rootPath(u) { return /^assets\//.test(String(u)) ? '/' + u : u; }
 function esc(s) {
   return String(s == null ? '' : s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')

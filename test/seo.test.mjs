@@ -52,6 +52,7 @@ const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 check('sitemap has unique urls', locs.length === new Set(locs).size && locs.length > 0, locs.length);
 check('sitemap has no unescaped characters', !locs.some((u) => /[<>&"]/.test(u)), locs.filter((u) => /[<>&"]/.test(u)).slice(0, 3));
 check('sitemap starts at the home page', locs[0] === ORIGIN + '/', locs[0]);
+check('sitemap has no hash urls', !locs.some((u) => u.includes('#')), locs.filter((u) => u.includes('#')).slice(0, 3));
 
 const catRes = await get('/assets/data/catalogue.json');
 const cat = await catRes.json();
@@ -59,11 +60,43 @@ const brands = (cat.brands || []).filter((b) => b && b.id);
 const models = [];
 for (const b of brands) for (const m of (b.models || [])) if (m && m.id) models.push(b.id + '/' + m.id);
 const set = new Set(locs);
-const missingBrands = brands.filter((b) => !set.has(ORIGIN + '/#/brand/' + encodeURIComponent(b.id)));
-const missingModels = models.filter((k) => !set.has(ORIGIN + '/#/kit/' + encodeURIComponent(k.split('/')[0]) + '/' + encodeURIComponent(k.split('/')[1])));
+const missingBrands = brands.filter((b) => !set.has(ORIGIN + '/brands/' + encodeURIComponent(b.id)));
+const missingModels = models.filter((k) => {
+  const [b, m] = k.split('/');
+  return !locs.some((u) => u.startsWith(ORIGIN + '/brands/' + b + '/'));
+});
 check('every brand page is in the sitemap (' + brands.length + ')', missingBrands.length === 0, missingBrands.slice(0, 3).map((b) => b.id));
 check('every model page is in the sitemap (' + models.length + ')', missingModels.length === 0, missingModels.slice(0, 3));
 check('sitemap carries lastmod', /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/.test(xml), (xml.match(/<lastmod>[^<]*<\/lastmod>/) || [])[0]);
+check('sitemap lists year pages', locs.some((u) => /\/years\/\d{4}$/.test(u)), locs.filter((u) => u.includes('/years/')).length);
+
+/* ---- المسارات الحقيقية ---- */
+const page = async (p) => {
+  const r = await worker.fetch(new Request(ORIGIN + p, { headers: { accept: 'text/html', 'sec-fetch-mode': 'navigate' } }), env, {});
+  return { status: r.status, headers: r.headers, body: await r.text() };
+};
+const modelPath = '/brands/bmw/x3-2026-2027';
+const mp = await page(modelPath);
+check('model path returns 200', mp.status === 200, mp.status);
+check('model path is html', (mp.headers.get('content-type') || '').includes('text/html'), mp.headers.get('content-type'));
+const title = (mp.body.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || '';
+check('model head names the car', title.includes('X3') && title.includes('حماية'), title);
+check('model head has its own description', /<meta name="description" content="[^"]*X3/.test(mp.body), (mp.body.match(/<meta name="description"[^>]*>/) || [])[0]);
+check('model head has a self canonical', mp.body.includes('<link rel="canonical" href="' + ORIGIN + modelPath + '">'), modelPath);
+check('model head is indexable', !/<meta name="robots" content="noindex/.test(mp.body));
+
+const bp = await page('/brands/bmw');
+check('brand path returns 200', bp.status === 200, bp.status);
+const bTitle = (bp.body.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || '';
+check('brand head differs from the model head', bTitle !== title && bTitle.length > 10, bTitle);
+
+const nf = await page('/brands/kia/does-not-exist-2024');
+check('unknown model is a 404', nf.status === 404, nf.status);
+check('unknown model is noindex', /<meta name="robots" content="noindex/.test(nf.body));
+
+const up = await worker.fetch(new Request(ORIGIN + '/Brands/BMW/', { headers: { accept: 'text/html' } }), env, {});
+check('uppercase and trailing slash 301', up.status === 301, up.status);
+check('301 lands on the lowercase path', (up.headers.get('location') || '') === '/brands/bmw', up.headers.get('location'));
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

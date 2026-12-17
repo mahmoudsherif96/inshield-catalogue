@@ -694,7 +694,7 @@
      بيكتبه بالحرف. ماركة = اسم الماركة بس. أي صفحة تانية = سطر عام،
      من غير ما نخترع عربية الزائر مطلبش عنها. مفيش سعر ومفيش وعد. */
   function waPageLine() {
-    var parts = (location.hash || '').split('?')[0].replace(/^#\/?/, '').split('/').filter(Boolean);
+    var parts = ((location.hash && location.hash.indexOf('#/') === 0) ? location.hash : hashForPath(location.pathname, location.search)).split('?')[0].replace(/^#\/?/, '').split('/').filter(Boolean);
     var brand = null, model = null;
     if (parts[0] === 'kit' && parts[1] && parts[2]) {
       brand = brandById[decodeURIComponent(parts[1])] || null;
@@ -1214,7 +1214,7 @@
       return fetch(u, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : { entries: [] }; })
         .catch(function () { return { entries: [] }; });
     }
-    return Promise.all([get('assets/data/pages-manifest.json'), get('assets/data/legends-index.json')])
+    return Promise.all([get('/assets/data/pages-manifest.json'), get('/assets/data/legends-index.json')])
       .then(function (res) {
         PAGES = (res[0] && (res[0].pages || res[0].entries)) || [];
         /* جدول المفاتيح: الاسم العربي للقطعة -> اسمها الإنجليزي المعتمد.
@@ -1315,7 +1315,7 @@
   function loadGallery() {
     /* المصدر الوحيد: assets/data/gallery.json. اللوحة (/admin) هي اللي بتكتبه.
        الشيت اللي كان مسار تاني اتشال عشان ما يبقاش فيه كاتبين لملف واحد. */
-    return fetch('assets/data/gallery.json', { cache: 'no-cache' })
+    return fetch('/assets/data/gallery.json', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : { items: [] }; })
       .then(function (j) { GALLERY.items = foldDeep(dropPlaceholders((j.items || []).map(normItem).filter(Boolean))); })
       .catch(function () { GALLERY.items = []; });
@@ -1593,7 +1593,7 @@
       /* الاختيار بيفتح صفحة الموديل بالشبكة، مش صفحة كيت واحدة: العميل
          بيشوف كل الكيتات اللي طلعت من اختياره، ولو واحد بس يبقى شبكة بكارت واحد
          ومعاها العدد والفلتر. */
-      location.hash = '#/kit/' + r.b.id + '/' + r.m.id + '?' + qs.join('&');
+      goHash('#/kit/' + r.b.id + '/' + r.m.id + '?' + qs.join('&'));
     });
     sync();
   }
@@ -2335,7 +2335,7 @@
     function pushSearchHash() {
       var h = searchHash({ b: sb.value, m: sm.value, y: sy.value,
         q: searchContext.query(), c: searchContext.piece, delivery: searchContext.delivery });
-      if (location.hash !== h) location.hash = h;
+      if (hashForPath(location.pathname, location.search) !== h) goHash(h);
     }
     function pick(c, v) {
       c.sel.value = v;
@@ -2423,14 +2423,14 @@
         if (pick) {
           var qs = [];
           if (sy.value) qs.push('y=' + sy.value);
-          location.hash = '#/kit/' + pick.b.id + '/' + pick.m.id + (qs.length ? '?' + qs.join('&') : '');
+          goHash('#/kit/' + pick.b.id + '/' + pick.m.id + (qs.length ? '?' + qs.join('&') : ''));
           return;
         }
       }
       var q = [];
       if (sb.value) q.push('b=' + sb.value);
       if (sy.value) q.push('y=' + sy.value);
-      location.hash = '#/search' + (q.length ? '?' + q.join('&') : '');
+      goHash('#/search' + (q.length ? '?' + q.join('&') : ''));
     });
     return fillYears;
   }
@@ -2591,7 +2591,7 @@
       e.preventDefault();
       clearTimeout(liveTimer);
       var h = searchHash(state());
-      if (location.hash !== h) location.hash = h;
+      if (hashForPath(location.pathname, location.search) !== h) goHash(h);
       else refresh();
     });
   }
@@ -2743,7 +2743,7 @@
         if (e.key !== 'Enter') return;
         var first = out.querySelector('.sr-item');
         if (first) {
-          location.hash = first.getAttribute('href');
+          goPath(first.getAttribute('href'));
           out.hidden = true;
           inp.value = '';
           close();
@@ -2756,20 +2756,20 @@
     if (btn) btn.addEventListener('click', function () {
       /* The home brands section is hidden. The icon must reach the real form. */
       var h = searchHash({ q: (input && input.value || '').trim() });
-      if (location.hash !== h) location.hash = h;
+      if (hashForPath(location.pathname, location.search) !== h) goHash(h);
       else {
         var field = document.getElementById('spInput');
         if (field) field.focus();
       }
     });
     [].slice.call(document.querySelectorAll('.js-pick')).forEach(function (p) {
-      p.addEventListener('click', function (e) { e.preventDefault(); location.hash = '#brands'; });
+      p.addEventListener('click', function (e) { e.preventDefault(); goPath('/brands'); });
     });
     /* زرار سلايد الشحن: نفس زرار «شوف الكيت» في شريط الاختيار بالظبط */
     function hsGoKit() {
       var selGo = document.getElementById('selGo');
       if (selGo) { selGo.click(); return; }
-      location.hash = '#/search';
+      goPath('/search');
     }
     /* أزرار السلايدر بقت لينكات لصفحة البحث نفسها: كل واحد بيفتح البحث
        وهو محدد طريقة الاستلام اللي السلايد وعد بيها. مفيش مستمع كليك هنا:
@@ -3498,7 +3498,7 @@
     var b = brandById[brandId];
     var host = document.getElementById('view-app');
     var m = b && b.models.filter(function (x) { return x.id === modelId; })[0];
-    if (!b || !m) { location.replace('#/models'); return; }
+    if (!b || !m) { goPath('/models', true); return; }
 
     var kits = orderableKits(m);
     /* مفيش كيت مسجل للفئة دي = مفيش صفحة كيت. الصفحة بترجع لباب «اسألنا». */
@@ -3722,7 +3722,7 @@
     /* ---- عدد القطع المختارة + رسالة واتساب من الاختيار لحظة الضغط ---- */
     var trimSel = document.getElementById('kpTrim');
     if (trimSel) trimSel.addEventListener('change', function () {
-      location.hash = '#/kit/' + b.id + '/' + m.id + (this.value ? '?v=' + encodeURIComponent(this.value) : '');
+      goHash('#/kit/' + b.id + '/' + m.id + (this.value ? '?v=' + encodeURIComponent(this.value) : ''));
     });
 
     var list = document.getElementById('kpList');
@@ -4335,12 +4335,88 @@
     setMetaName('twitter:description', desc);
   }
 
+  /* ---------- المسار الحقيقي <-> الحالة اللي الراوتر بيفهمها ----------
+     المسار بقى /brands/<ماركة>/<slug>، والراوتر الداخلي لسه بيفكر بالشكل
+     القديم (#/kit/...). الدالتين دول هما الحقيقة الواحدة اللي بتحوّل بين
+     الاتنين: كل لينك على الصفحة بيطلع مسار حقيقي، وكل مسار بيتحول لحالة
+     قبل الرسم. عشان كده الصفحة بتفتح على مسار حقيقي من غير ما نعيد كتابة
+     كل الراوتر. */
+  var ROUTE_MAP = (function () {
+    try { return JSON.parse((document.getElementById('route-map') || {}).textContent || '{}'); }
+    catch (e) { return {}; }
+  })();
+  var BY_PATH = (function () {
+    var out = {};
+    var m = ROUTE_MAP.models || {};
+    for (var id in m) if (m.hasOwnProperty(id)) out[m[id]] = id;
+    return out;
+  })();
+  function brandPathOf(id) {
+    return (ROUTE_MAP.brands || {})[id] || ('/brands/' + id);
+  }
+  function pathForHash(h) {
+    if (!h || h.charAt(0) !== '#') return h || '/';
+    var raw = h.slice(1);
+    var qi = raw.indexOf('?');
+    var q = qi > -1 ? raw.slice(qi) : '';
+    var parts = (qi > -1 ? raw.slice(0, qi) : raw).replace(/^\//, '').split('/').filter(Boolean);
+    var k = parts[0] || '';
+    if (k === 'kit' && parts[1] && parts[2]) return '/brands/' + parts[1] + '/' + ((ROUTE_MAP.models || {})[parts[2]] ? (ROUTE_MAP.models || {})[parts[2]].split('/').pop() : parts[2]) + q;
+    if (k === 'brand' && parts[1]) return brandPathOf(parts[1]) + q;
+    if (k === 'brands') return '/brands' + q;
+    if (k === 'models' && parts[1]) return '/years/' + parts[1] + q;
+    if (k === 'models') return '/models' + q;
+    if (k === 'electric') return '/electric' + q;
+    if (k === 'material') return '/material' + q;
+    if (k === 'work') return '/work' + q;
+    if (k === 'search') return '/search' + q;
+    if (k === 'year' && parts[1]) return '/years/' + parts[1] + q;
+    if (k === 'model' && parts[1] && parts[2]) return '/brands/' + parts[1] + '/' + parts[2] + q;
+    return '/' + q;
+  }
+  function hashForPath(path, search) {
+    var p = String(path || '/').replace(/\/+$/, '') || '/';
+    var q = search || '';
+    if (p === '/') return '#/' + (q ? q : '');
+    if (p === '/brands') return '#/brands' + q;
+    if (p === '/models') return '#/models' + q;
+    if (p === '/electric') return '#/electric' + q;
+    if (p === '/material') return '#/material' + q;
+    if (p === '/work') return '#/work' + q;
+    if (p === '/search') return '#/search' + q;
+    var m = p.match(/^\/years\/(\d{4})$/);
+    if (m) return '#/models/' + m[1] + q;
+    var b = p.match(/^\/brands\/([^\/]+)$/);
+    if (b) return '#/brand/' + b[1] + q;
+    var k = p.match(/^\/brands\/([^\/]+)\/(.+)$/);
+    if (k) {
+      var id = BY_PATH[p] || k[2];
+      return '#/kit/' + k[1] + '/' + id + q;
+    }
+    return '#/models';
+  }
+  /* كل لينك داخلي بيتكتب على الصفحة بيتحول لمساره الحقيقي بعد الرسم. */
+  function rewriteLinks(root) {
+    var as = (root || document).querySelectorAll('a[href^="#/"]');
+    for (var i = 0; i < as.length; i++) {
+      var h = as[i].getAttribute('href');
+      as[i].setAttribute('href', pathForHash(h));
+    }
+  }
+  function goPath(path, replace) {
+    if (replace) history.replaceState({}, '', path);
+    else if (path !== location.pathname + location.search) history.pushState({}, '', path);
+    route();
+  }
+  function goHash(h, replace) { goPath(pathForHash(h), replace); }
+
   function route() {
     currentWaText = null;
     pendingVariant = null;
     document.body.classList.remove('is-home');
     bindContactLinks(document.querySelector('.mobile-bar'));
-    var h = location.hash || '#/';
+    var h = (location.hash && location.hash.indexOf('#/') === 0) ? location.hash
+      : hashForPath(location.pathname, location.search);
     urlState = parseHashState();
     if (h.indexOf('#/') === 0) {
       var parts = h.split('?')[0].slice(2).split('/').filter(Boolean);
@@ -4361,20 +4437,20 @@
       /* صفحة /model/ كانت نصّها مبني: الكارت وصفحة الكيت هما المكانين.
          أي لينك قديم لسه شغال، بيحوّل على صفحة الكيت. */
       else if (parts[0] === 'model' && parts[1] && parts[2]) {
-        location.replace('#/kit/' + parts[1] + '/' + parts[2] + (h.indexOf('?') > -1 ? h.slice(h.indexOf('?')) : ''));
+        goHash('#/kit/' + parts[1] + '/' + parts[2] + (h.indexOf('?') > -1 ? h.slice(h.indexOf('?')) : ''), true);
         return;
       }
       else if (parts[0] === 'kit' && parts[1] && parts[2]) {
         /* صفحة اتشالت: بيتحوّل على اللي ورثتها، بنفس شكل لينك الـmodel القديم فوق. */
         var aliasTo = kitRedirect(decodeURIComponent(parts[2]));
-        if (aliasTo) { location.replace('#/kit/' + parts[1] + '/' + aliasTo + (h.indexOf('?') > -1 ? h.slice(h.indexOf('?')) : '')); return; }
+        if (aliasTo) { goHash('#/kit/' + parts[1] + '/' + aliasTo + (h.indexOf('?') > -1 ? h.slice(h.indexOf('?')) : ''), true); return; }
         renderModel(decodeURIComponent(parts[1]), decodeURIComponent(parts[2]));
       }
       else if (!parts.length) { showHome(); }
       /* عنوان مش معروف (موديل اتشال، أو لينك قديم مكتوب بالإيد): العميل
          بيتبعت لقايمة الموديلات بدل صفحة فاضية، لأن عنوان «مش موجود»
          بالعربي لسه من غير كلام منه والعنصر الفاضي بيتشال من العرض. */
-      else if (location.hash !== '#/models') { location.replace('#/models'); return; }
+      else if (location.pathname !== '/models') { goPath('/models', true); return; }
       else { appEl.innerHTML = notFound(); }
       window.scrollTo(0, 0);
     } else {
@@ -4395,6 +4471,7 @@
     }
     /* العنوان والوصف بيتحسبوا بعد الرسم، لأنهم بيقروا اسم العربية اللي اتفتحت. */
     setPageMeta();
+    rewriteLinks(document);
     /* أزرار الواتساب في الهيدر والفوتر بتاخد سطر الصفحة اللي الزائر واقف عليها.
        بعد الرسم، عشان السطر يبقى فيه اسم العربية اللي اتفتحت. */
     bindContactLinks(document);
@@ -4531,6 +4608,22 @@
     hideEmptyLinks();
     bindHeadSearch();
     bindContactLinks(document);
+    /* زرار الرجوع في المتصفح وإيماءة الرجوع في الموبايل: من غير المستمع ده
+       الزائر بيخرج من الموقع بدل ما يرجع صفحة. */
+    window.addEventListener('popstate', function () { route(); });
+    /* كل لينك داخلي بيتنقل بـpushState، فالموقع بيفضل سريع زي الأول
+       والURL بيفضل مسار حقيقي. */
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target && e.target.closest ? e.target.closest('a') : null;
+      if (!a) return;
+      if (a.target && a.target !== '_self') return;
+      if (a.hasAttribute('download')) return;
+      var href = a.getAttribute('href') || '';
+      if (href.charAt(0) !== '/' || href.indexOf('//') === 0) return;
+      e.preventDefault();
+      goPath(href);
+    });
     route();
 
     var lb = document.getElementById('lightbox');
@@ -4894,15 +4987,15 @@
   function boot() {
     cloneNavIntoPanel();
     loadGallery().then(function () { renderWorkStrip(); });
-    fetch('assets/data/reviews.json', { cache: 'no-cache' })
+    fetch('/assets/data/reviews.json', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : {}; })
       .then(function (rv) { renderReviews(rv); })
       .catch(function () { renderReviews({}); });
-    var logosReady = fetch('assets/data/brand-logos.json', { cache: 'no-cache' })
+    var logosReady = fetch('/assets/data/brand-logos.json', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : {}; })
       .then(function (j) { BRAND_LOGOS = (j && j.brands) || {}; })
       .catch(function () { BRAND_LOGOS = {}; });
-    logosReady.then(function () { return fetch('assets/data/catalogue.json', { cache: 'no-cache' }); })
+    logosReady.then(function () { return fetch('/assets/data/catalogue.json', { cache: 'no-cache' }); })
       .then(function (r) { if (!r.ok) throw new Error('catalogue ' + r.status); return r.json(); })
       .then(function (data) { CAT = foldDeep(data);
         if (CAT.yearWindow && CAT.yearWindow.length === 2) WINDOW = CAT.yearWindow;
@@ -4927,7 +5020,7 @@
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var v = (document.getElementById('heroSearch').value || '').trim();
-      location.hash = '#/search?q=' + encodeURIComponent(v);
+      goPath('/search?q=' + encodeURIComponent(v));
     });
   })();
 

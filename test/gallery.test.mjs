@@ -65,7 +65,7 @@ const appjs = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
 const cfg = fs.readFileSync(path.join(ROOT, 'assets/js/config.js'), 'utf8');
 check('app.js has no sheet branch', appjs.indexOf('sheetUrl') === -1 && appjs.indexOf('csvRows') === -1);
 check('config.js has no sheet key', cfg.indexOf('sheetUrl') === -1 && cfg.indexOf('driveFolder') === -1);
-check('app.js still reads the file', appjs.indexOf("fetch('assets/data/gallery.json'") !== -1);
+check('app.js still reads the file', appjs.indexOf("fetch('/assets/data/gallery.json'") !== -1);
 
 /* ---------- 3. التحقق ---------- */
 const good = [

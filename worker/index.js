@@ -10,6 +10,7 @@
 import { loginPage, panelPage, LOGIN_JS, PANEL_JS } from './ui.js';
 import { validateSlides, replaceSlider, KINDS as SLIDE_KINDS, MAX_SLIDES } from './slides.js';
 import { validateItems, MAX_ITEMS } from './gallery.js';
+import { pathFor, brandPath, buildIndex, resolve as resolvePath, SECTIONS } from './routes.js';
 import { findModel, rowsForPicker, piecesOf, validatePieces, writePieces, photoEntry, readLedger, upsertLedger, removeFromLedger, PHOTO_LEDGER } from './cars.js';
 import { validateAggregate, validateCards, buildFiles } from './reviews.js';
 export { ViewCounter } from './views.js';
@@ -2524,14 +2525,18 @@ function xmlEscape(s) {
 
 /* كل صفحة في الموقع، من الكتالوج المدمج (الريبو + اللوحة). */
 function sitemapRoutes(data, base) {
-  const routes = ['/', '/#/models', '/#/brands', '/#/electric'];
+  const routes = ['/', '/brands', '/models', '/electric', '/material', '/work'];
+  const years = {};
   for (const b of (data.brands || [])) {
     if (!b || !b.id) continue;
-    routes.push('/#/brand/' + encodeURIComponent(b.id));
+    routes.push(brandPath(b.id));
     for (const m of (b.models || [])) {
-      if (m && m.id) routes.push('/#/kit/' + encodeURIComponent(b.id) + '/' + encodeURIComponent(m.id));
+      if (!m || !m.id) continue;
+      routes.push(pathFor(b.id, m.id));
+      for (const span of (m.years || [])) for (let y = span[0]; y <= span[1]; y++) years[y] = 1;
     }
   }
+  Object.keys(years).map(Number).sort().forEach((y) => routes.push('/years/' + y));
   return routes.map((r) => base + r);
 }
 
@@ -2551,6 +2556,171 @@ async function sitemapXml(env, request, url) {
   return new Response(body, {
     headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=3600' }
   });
+}
+
+/* ---------- المسارات الحقيقية ----------
+   الصفحة بتتخدم من نفس الـshell، والعنوان والوصف والcanonical بيتكتبوا في
+   الHTML نفسه قبل ما يوصل للمتصفح. يعني crawler أو بوت واتساب بيقرا عنوان
+   العربية من غير ما يشغّل جافاسكريبت. الجسم لسه بيترسم في المتصفح زي ما هو. */
+
+let ROUTE_CACHE = { at: 0, index: null };
+
+async function routeIndex(env, request) {
+  const now = Date.now();
+  if (ROUTE_CACHE.index && now - ROUTE_CACHE.at < 60000) return ROUTE_CACHE.index;
+  let data = {};
+  try {
+    const res = await mergedCatalogue(env, request);
+    data = await res.json();
+  } catch (e) { data = {}; }
+  ROUTE_CACHE = { at: now, index: buildIndex(data) };
+  return ROUTE_CACHE.index;
+}
+
+function findRow(cat, brandId, modelId) {
+  for (const b of (cat && cat.brands) || []) {
+    if (b.id !== brandId) continue;
+    for (const m of (b.models || [])) if (m.id === modelId) return { brand: b, model: m };
+  }
+  return null;
+}
+
+function yearsText(m) {
+  const ys = (m && m.years) || [];
+  const first = ys[0];
+  if (!first) return '';
+  return first[0] === first[1] ? String(first[0]) : first[0] + '-' + first[1];
+}
+
+/* نفس كلام العناوين اللي في app.js، مكتوب هنا كمان لأن ده اللي البوت بيقراه. */
+function headFor(kind, cat, hit, index) {
+  const ORIGIN = 'https://inshield-catalogue.inshield-eg.workers.dev';
+  if (kind.kind === 'model' && hit) {
+    const b = hit.brand, m = hit.model;
+    const nm = (b.ar || b.name) + ' ' + (m.name || '');
+    const yrs = yearsText(m);
+    const n = (m.pieces || []).length;
+    const some = (m.pieces || []).slice(0, 3).map((p) => p.ar).filter(Boolean).join('، ');
+    return {
+      title: 'حماية ' + nm + (yrs ? ' ' + yrs : '') + ' — كيت من ' + n + ' قطع مقصوصة | إن شيلد',
+      desc: 'كيت حماية داخلية لـ ' + nm + (yrs ? ' ' + yrs : '') + ': كيت من ' + n + ' قطع مقصوصة على المقاس' + (some ? ' زي ' + some : '') + '. فيلم TPU شفاف بيحمي من الخدوش.',
+      image: ORIGIN + '/assets/img/cards/' + (m.handle || m.id) + '.webp',
+      noindex: false
+    };
+  }
+  if (kind.kind === 'brand' && hit) {
+    const b = hit.brand;
+    const n = (b.models || []).length;
+    const nm = b.ar || b.name;
+    return {
+      title: 'حماية سيارات ' + nm + ' — ' + n + ' موديل بكيتات مقصوصة | إن شيلد',
+      desc: 'كل موديلات ' + nm + ' اللي بنقصّ لها كيت حماية داخلي، ' + n + ' موديل. اختار موديلك وشوف القطع.',
+      image: ORIGIN + '/assets/img/og/inshield-share-1200x630.jpg',
+      noindex: false
+    };
+  }
+  if (kind.kind === 'year') {
+    return {
+      title: 'موديلات ' + kind.year + ' — كيتات حماية داخلية | إن شيلد',
+      desc: 'كل العربيات موديل ' + kind.year + ' اللي عندنا لها كيت حماية داخلي مقصوص على المقاس.',
+      image: ORIGIN + '/assets/img/og/inshield-share-1200x630.jpg',
+      noindex: false
+    };
+  }
+  const names = {
+    brands: ['ماركات العربيات — كيتات حماية مقصوصة | إن شيلد', 'اتفرج على كل ماركة بنقصّ لها كيت حماية داخلي، ووصل لموديل عربيتك.'],
+    models: ['كل موديلات العربيات — كيتات حماية داخلية | إن شيلد', 'كل موديلات العربيات: حماية داخلية TPU مقصوصة على المقاس. دوّر بالعربية أو بالقطعة.'],
+    electric: ['العربيات الكهربائية — كيتات حماية داخلية | إن شيلد', 'حماية داخلية TPU مقصوصة على المقاس لعربيات الكهرباء اللي عندنا.'],
+    material: ['الفيلم — حماية إن شيلد', 'الفيلم اللي بنقصّه على مقاس عربيتك: TPU شفاف بيحمي من الخدوش.'],
+    work: ['شغلنا — إن شيلد', 'صور من شغل إن شيلد: كيتات حماية داخلية على عربيات حقيقية.'],
+    search: ['بحث قطع الحماية — إن شيلد', 'دوّر على عربيتك أو على قطعة حماية معينة.'],
+    credits: ['حقوق الصور — إن شيلد', 'مصادر الصور المستخدمة على الموقع.']
+  };
+  const pair = names[kind.kind === 'section' ? kind.name : 'models'] || names.models;
+  return { title: pair[0], desc: pair[1], image: ORIGIN + '/assets/img/og/inshield-share-1200x630.jpg', noindex: kind.kind === 'section' && kind.name === 'search' };
+}
+
+function injectHead(html, head, canonical, noindex) {
+  const esc = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  let out = html;
+  out = out.replace(/<title>[\s\S]*?<\/title>/, '<title>' + esc(head.title) + '</title>');
+  out = out.replace(/<meta name="description" content="[\s\S]*?">/, '<meta name="description" content="' + esc(head.desc) + '">');
+  out = out.replace(/<meta property="og:title" content="[\s\S]*?">/, '<meta property="og:title" content="' + esc(head.title) + '">');
+  out = out.replace(/<meta property="og:description" content="[\s\S]*?">/, '<meta property="og:description" content="' + esc(head.desc) + '">');
+  out = out.replace(/<meta property="og:image" content="[\s\S]*?">/, '<meta property="og:image" content="' + esc(head.image) + '">');
+  out = out.replace(/<meta name="twitter:title" content="[\s\S]*?">/, '<meta name="twitter:title" content="' + esc(head.title) + '">');
+  out = out.replace(/<meta name="twitter:description" content="[\s\S]*?">/, '<meta name="twitter:description" content="' + esc(head.desc) + '">');
+  const extra = '<link rel="canonical" href="' + esc(canonical) + '">' +
+    '<meta property="og:url" content="' + esc(canonical) + '">' +
+    (noindex ? '<meta name="robots" content="noindex,follow">' : '');
+  out = out.replace('</head>', extra + '\n</head>');
+  return out;
+}
+
+/* id الموديل -> مساره. دي الحقيقة اللي المتصفح بيقراها عشان يبني اللينكات. */
+function routeMapTag(cat) {
+  const map = {};
+  for (const b of (cat && cat.brands) || []) {
+    for (const m of (b.models || [])) {
+      if (m && m.id) map[m.id] = pathFor(b.id, m.id);
+    }
+  }
+  const brands = {};
+  for (const b of (cat && cat.brands) || []) if (b && b.id) brands[b.id] = brandPath(b.id);
+  return '<script type="application/json" id="route-map">' +
+    JSON.stringify({ models: map, brands: brands }).replace(/</g, '\\u003c') + '</script>';
+}
+
+async function serveRoute(env, request, url) {
+  const path = url.pathname;
+  /* مسار واحد لكل صفحة: شرطة زيادة أو حروف كبيرة بيتحوّلوا بـ301. */
+  /* خطوة واحدة لكل تعديل: مسار واحد لكل صفحة، مش سلسلة تحويلات. */
+  const cleanPath = (path.length > 1 ? path.replace(/\/+$/, '') : path);
+  const canonPath = cleanPath.toLowerCase();
+  if (canonPath !== path) {
+    return new Response(null, { status: 301, headers: { location: canonPath + url.search, 'cache-control': 'public, max-age=3600' } });
+  }
+  const index = await routeIndex(env, request);
+  const kind = resolvePath(index, path);
+  let cat = {};
+  try { cat = await (await mergedCatalogue(env, request)).json(); } catch (e) { cat = {}; }
+  let hit = null;
+  if (kind && (kind.kind === 'model' || kind.kind === 'brand')) {
+    for (const b of cat.brands || []) {
+      if (b.id !== kind.brandId) continue;
+      if (kind.kind === 'brand') { hit = { brand: b }; break; }
+      const m = (b.models || []).filter((x) => x.id === kind.modelId)[0];
+      if (m) { hit = { brand: b, model: m }; break; }
+    }
+  }
+  const shell = await env.ASSETS.fetch(new Request(new URL('/index.html', url), { headers: request.headers }));
+  let html = await shell.text();
+  /* خريطة المسارات: المتصفح بيبني بيها لينكات الكروت والكروت من غير ما يبقى
+     عنده نسخة تانية من قاعدة الslug. بتتكتب كـJSON مش كسكربت، فسياسة
+     المحتوى (script-src 'self') ما بتوقفش حاجة. */
+  html = html.replace('</body>', routeMapTag(cat) + '\n</body>');
+  const notFound = !kind || (kind.kind !== 'section' && kind.kind !== 'year' && !hit) || (kind.kind === 'brand' && !hit);
+  const head = headFor(kind || { kind: 'models' }, cat, hit, index);
+  if (notFound) {
+    const body = injectHead(html, {
+      title: 'الصفحة مش موجودة — إن شيلد',
+      desc: 'اللينك ده مش على الموقع.',
+      image: 'https://inshield-catalogue.inshield-eg.workers.dev/assets/img/og/inshield-share-1200x630.jpg'
+    }, url.origin + path, true);
+    return new Response(body, { status: 404, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
+  }
+  const canonical = url.origin + path;
+  return new Response(injectHead(html, head, canonical, !!head.noindex), {
+    status: 200,
+    headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=0, must-revalidate' }
+  });
+}
+
+function isRoutePath(path) {
+  const head = path.split('/')[1] || '';
+  if (!head) return false;
+  const h = head.toLowerCase();
+  return SECTIONS.indexOf(h) > -1 || h === 'years' || h === 'brands';
 }
 
 async function handleRequest(request, env, ctx) {
@@ -2648,6 +2818,8 @@ async function handleRequest(request, env, ctx) {
       if (path === '/assets/data/gallery.json') return await mergedPublished(env, request, 'gallery');
       if (path === '/assets/data/reviews.json') return await mergedPublished(env, request, 'reviews');
       if (path === '/assets/data/pages-manifest.json') return await mergedPages(env, request);
+      /* الصفحات بقت مسارات حقيقية: نفس الـshell بعنوان ووصف مكتوبين في الHTML. */
+      if (request.method === 'GET' && isRoutePath(path)) return await serveRoute(env, request, url);
       const res = await env.ASSETS.fetch(request);
       /* لينك غلط: صفحة الموقع نفسها مش صفحة بيضا. الأصول (صور، css، js)
          بترجع 404 فاضي زي ما هي. */
