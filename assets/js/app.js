@@ -1442,8 +1442,27 @@
     var body = document.getElementById('lbBody');
     if (!lb || lb.hidden) return;
     lb.hidden = true;
+    lb.classList.remove('is-zoom');
     if (body) body.innerHTML = '';
     document.documentElement.style.overflow = '';
+  }
+
+  /* عارض اللوحة: نفس اللايت بوكس لكن بمقاس مقروء. الليجند مطبوع جوه الصورة،
+     فتكبيرها في نفس الشاشة هو الحل الوحيد من غير ما نلمس ملفات الرسم. */
+  function openPlateZoom(src, alt) {
+    var lb = document.getElementById('lightbox');
+    var body = document.getElementById('lbBody');
+    if (!lb || !body || !src) return;
+    lb.classList.add('is-zoom');
+    body.innerHTML = '<img src="' + esc(src) + '" alt="' + esc(alt || '') + '">';
+    lb.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    var img = body.querySelector('img');
+    if (img) {
+      img.addEventListener('load', function () { body.scrollTop = 0; body.scrollLeft = 0; });
+    }
+    body.scrollTop = 0;
+    body.scrollLeft = 0;
   }
 
   function bindTiles(root) {
@@ -4407,6 +4426,13 @@
     var lb = document.getElementById('lightbox');
     if (lb) {
       lb.addEventListener('click', function (e) { if (e.target === lb) closeLightbox(); });
+      /* الضغط على اللوحة في صفحة الكيت بيفتحها مكبّرة. */
+      document.addEventListener('click', function (e) {
+        var img = e.target && e.target.closest ? e.target.closest('.ki-stage img.km-page') : null;
+        if (!img) return;
+        e.preventDefault();
+        openPlateZoom(img.currentSrc || img.src, img.getAttribute('alt') || '');
+      });
       var lc = document.getElementById('lbClose');
       if (lc) lc.addEventListener('click', closeLightbox);
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLightbox(); });

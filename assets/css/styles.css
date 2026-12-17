@@ -4474,3 +4474,18 @@ body.has-pagebg { background: transparent; }
   .page-mark .bl { width: 38px; height: 38px; }
   .page-mark .bl img { width: 31px; height: 31px; }
 }
+
+/* ---- عارض اللوحة: الرسم على الموبايل بيتفتح مكبّر عشان الليجند يتقري ----
+   الليجند مطبوع جوه الصورة، وعرضها في الصفحة على موبايل 350px بيخلّي
+   الحروف 6-7px. العارض بيعرضها 2.8 ضعف عرض الشاشة جوه سكرول عادي،
+   فالسحب بالصباع شغال والتكبير باللمس شغال من المتصفح نفسه. */
+.ki-stage img.km-page { cursor: zoom-in; }
+.lightbox.is-zoom { padding: 0; display: block; }
+.lightbox.is-zoom .lb-body { width: 100%; height: 100%; overflow: auto; -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y pinch-zoom; }
+.lightbox.is-zoom .lb-body img { width: 280%; min-width: 900px; max-width: none; height: auto;
+  border-radius: 0; margin: 0; display: block; cursor: grab; }
+.lightbox.is-zoom .lb-close { position: fixed; z-index: 2; background: rgba(11, 15, 12, .82); }
+@media (max-width: 700px) {
+  .lightbox.is-zoom .lb-body img { width: 280%; min-width: 0; }
+}
