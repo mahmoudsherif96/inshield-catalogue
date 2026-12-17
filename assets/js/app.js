@@ -2111,7 +2111,10 @@
        والعربي بيطلع بيه ترتيب يبان عشوائي للقارئ. */
     var coll = new Intl.Collator('ar', { sensitivity: 'base', numeric: true });
     var brands = CAT.brands.slice().sort(function (a, b) { return coll.compare(brandName(a), brandName(b)); });
-    sb.innerHTML = '<option value=""></option>' + brands.map(function (b) {
+    /* الماركة ليها برومبت بتاعها: الأول كانت أول أوبشن فاضية، والفراغ ده كان
+       بيبان كصندوق أبيض تحت «الماركة»، والبرومبت الوحيد اللي على الشاشة كان
+       بتاع الموديل فكان بيقول «اختار الماركة الأول» تحت الموديل. */
+    sb.innerHTML = '<option value="">' + bi('اختار الماركة', 'Choose the make') + '</option>' + brands.map(function (b) {
       return '<option value="' + b.id + '">' + esc(brandName(b)) + '</option>';
     }).join('');
     sb.value = sel.b || '';
