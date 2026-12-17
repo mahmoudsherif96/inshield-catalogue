@@ -1067,21 +1067,60 @@ async function api(request, env, url) {
     const pass = normPass(body.p);
     if (!/^[A-Za-z0-9._@-]{3,32}$/.test(user)) return jsonResp({ ok: false, error: 'اسم المستخدم ٣ حروف على الأقل، حروف إنجليزي وأرقام ونقطة أو شرطة بس' }, 400);
     if (pass.length < 8) return jsonResp({ ok: false, error: 'كلمة المرور ٨ حروف على الأقل' }, 400);
-    if (await readUsersDoc(env)) return jsonResp({ ok: false, error: 'في مستخدمين متسجلين بالفعل، والمسار ده مش بيكتب فوقهم' }, 409);
-    await env.CATALOGUE_KV.put('admin:bootstrapped', new Date().toISOString());
-    const rec = {
-      id: 'u1', user: user, hash: await hashPassword(pass), perms: [OWNER],
-      epoch: Date.now(), owner: true, mustChange: false, createdAt: new Date().toISOString()
-    };
-    try {
-      await writeUsersDoc(env, [rec]);
-    } catch (e) {
-      /* لو الكتابة نفسها فشلت بعد العلم، العلم بيتشال عشان المحاولة تتعاد،
-         وإلا الباب بيقفل على مفيش. الكتابة اللي نجحت مش بتوصل هنا. */
-      try { await env.CATALOGUE_KV.delete('admin:bootstrapped'); } catch (e2) {}
-      return jsonResp({ ok: false, error: 'الكتابة في التخزين فشلت، جرّب تاني' }, 500);
+    /* المستخدمين قايمة، فالبوابة بتضيف صاحب حساب مش بتشيل حد. مفيش نسخة
+       احتياطية ومفيش استبدال: اللي موجود بيفضل موجود. */
+    let raw = null;
+    try { raw = await env.CATALOGUE_KV.get('admin:users'); }
+    catch (e) { return jsonResp({ ok: false, error: 'مش قادر أقرا المستخدمين الحاليين، ومفيش حاجة اتكتبت' }, 500); }
+    let users = [];
+    const had = !!raw;
+    if (raw) {
+      let doc = null;
+      try { doc = JSON.parse(raw); } catch (e) {}
+      /* مستند مش مقروء بيفشل بصوت عالي: مش بنكتب فوقه ومش بنضيف على حاجة مكسورة. */
+      if (!doc || !Array.isArray(doc.users)) {
+        return jsonResp({ ok: false, error: 'مستند المستخدمين الحالي مش مقروء، ومفيش حاجة اتكتبت' }, 500);
+      }
+      users = doc.users;
     }
-    return jsonResp({ ok: true, user: user });
+    const before = users.map(function (u) { return String((u && u.user) || ''); });
+
+    /* نفس الاسم بيتستبدل في مكانه مش بيتكرر. المقارنة من غير حساسية للحالة،
+       زي مسار إضافة عضو في الفريق، عشان «Sherif» و«sherif» ما يبقوش صفين. */
+    let row = null;
+    for (let i = 0; i < users.length; i++) {
+      if (String((users[i] && users[i].user) || '').toLowerCase() === user.toLowerCase()) row = users[i];
+    }
+    const action = row ? 'replaced' : 'appended';
+    const hash = await hashPassword(pass);
+    if (row) {
+      row.user = user;
+      row.hash = hash;
+      row.perms = [OWNER];
+      row.owner = true;
+      row.mustChange = false;
+      row.epoch = Date.now();
+    } else {
+      /* id فريد: الكوكي بيشيل id وبيدوّر بيه في كل الصفوف، فمينفعش يتكرر. */
+      let id;
+      do { id = 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); }
+      while (users.some(function (u) { return u && u.id === id; }));
+      row = {
+        id: id, user: user, hash: hash, perms: [OWNER],
+        epoch: Date.now(), owner: true, mustChange: false, createdAt: new Date().toISOString()
+      };
+      users.push(row);
+    }
+    try { await writeUsersDoc(env, users); }
+    catch (e) { return jsonResp({ ok: false, error: 'الكتابة في التخزين فشلت، جرّب تاني' }, 500); }
+
+    /* العلم آخر حاجة، فالبوابة بتتقفل بعد ما الكتابة تنجح. */
+    await env.CATALOGUE_KV.put('admin:bootstrapped', new Date().toISOString());
+    return jsonResp({
+      ok: true, user: user, action: action, had: had,
+      before: before,
+      after: users.map(function (u) { return String((u && u.user) || ''); })
+    });
   }
 
   const session = await sessionFrom(request, env);
