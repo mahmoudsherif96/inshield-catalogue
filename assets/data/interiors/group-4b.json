@@ -82,6 +82,25 @@
    "bytes": 160329,
    "date": "2026-12-17",
    "serve_as": "assets/img/interiors/changan-cs35-plus-interior-protection-kit-2019-2021.jpg?v=2"
+  },
+  {
+   "model": "chevrolet-camaro-interior-protection-kit-2023-2024",
+   "file": "assets/img/interiors/chevrolet-camaro-interior-protection-kit-2023-2024.jpg",
+   "title": "Chevrolet Camaro cabin, shot from behind the passenger seat: both front seats, console and shifter, centre stack and the passenger-side dash",
+   "artist": "Chevrolet pressroom, 2024 Camaro product set",
+   "license": "© General Motors / Chevrolet pressroom; press image used at the client's direction",
+   "license_class": "editorial",
+   "source_page": null,
+   "evidence": "official-importer",
+   "years_hit": [
+    2023,
+    2024
+   ],
+   "note": "Frame from the Chevrolet pressroom 2024 Camaro product set, 5700x3780, the only interior frame in the set and not a head-on dash view: the camera sits behind the passenger seat. Cropped x700 y300 to x5700 y3633 (5000x3333, right edge on the frame edge), then the standard 3:2 to 984x656 in the template. The composition differs from the card standard on purpose: no head-on frame of a 2023 or 2024 Camaro exists in any open source, and the row would otherwise carry no photograph at all. The exact pressroom URL was not recorded when the frame was supplied, so it is left null here rather than filled with a guess. No retouch: no watermark, no person, no readable text at card size. Replaces the frame pulled on 17 Dec, which showed a modern Chevrolet crossover cabin rather than a sixth-generation Camaro.",
+   "md5": "87c78970e986e6266fa0359dd4fc28ef",
+   "bytes": 162523,
+   "date": "2026-12-17",
+   "serve_as": "assets/img/interiors/chevrolet-camaro-interior-protection-kit-2023-2024.jpg?v=2"
   }
  ],
  "pulled": [
@@ -222,13 +241,6 @@
    "provenance_note": "the photo that was pulled here was wired without a ledger entry, so no attribution was ever recorded for it; the row now carries a different photo with its own record in group-2.json"
   },
   {
-   "model": "chevrolet-camaro-interior-protection-kit-2023-2024",
-   "file": "assets/img/interiors/chevrolet-camaro-interior-protection-kit-2023-2024.jpg",
-   "pulled_reason": "Shows a modern Chevrolet crossover or EV cabin with a wide twin-screen dash and a fully digital cluster, not the sixth-generation Camaro the row names; no provenance recorded",
-   "pulled_at": "2026-12-17",
-   "why": "Shows a modern Chevrolet crossover or EV cabin with a wide twin-screen dash and a fully digital cluster, not the sixth-generation Camaro the row names; no provenance recorded"
-  },
-  {
    "model": "chevrolet-blazer-interior-protection-kit-2023-2024",
    "file": "assets/img/interiors/chevrolet-blazer-interior-protection-kit-2023-2024.jpg",
    "pulled_reason": "A yellow and white dealer tag on a cord hangs inside the cabin, with blue protective film on the floor",
@@ -252,5 +264,5 @@
    "superseded_note": "a different photograph of the same row was placed on 17 Dec from the audit lane manifest (ZOL gallery, 2024 cabin), so this record no longer forbids a photo on the row"
   }
  ],
- "count": 5
+ "count": 6
 }
