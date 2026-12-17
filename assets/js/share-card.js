@@ -214,8 +214,9 @@
     var b = document.createElement('button');
     b.id = BTN_ID;
     b.type = 'button';
-    b.textContent = 'احفظ الرسمة';
-    b.setAttribute('aria-label', 'احفظ الرسمة على تليفونك');
+    var enPage = (document.documentElement.lang || 'ar') === 'en';
+    b.textContent = enPage ? 'Save the drawing' : 'احفظ الرسمة';
+    b.setAttribute('aria-label', enPage ? 'Save the drawing to your phone' : 'احفظ الرسمة على تليفونك');
     b.style.cssText = [
       'position:fixed', 'inset-inline-end:16px', 'bottom:' + bottomOffset() + 'px', 'z-index:9999',
       'padding:14px 22px', 'border:0', 'border-radius:999px', 'cursor:pointer',

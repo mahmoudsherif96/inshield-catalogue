@@ -1730,7 +1730,7 @@
         featGrid.innerHTML = list.map(function (r) {
           var href = r.m ? ('#/kit/' + r.b.id + '/' + r.m.id) : ('#/brand/' + r.b.id);
           var lab = r.m ? (windowLabel(r.m) || yearsLabel(r.m)) : '';
-          var nm = r.m ? arLine(r.b, r.m) : (r.b.ar || '');
+          var nm = r.m ? (LANG === 'en' ? latLine(r.b, r.m) : arLine(r.b, r.m)) : (LANG === 'en' ? (r.b.name || '') : (r.b.ar || ''));
           var lat = r.m ? latLine(r.b, r.m) : (r.b.name || '');
           var src = r.m ? modelPhoto(r.m) : '';
           var ownDraw = !!(r.m && r.m.slots && r.m.slots.length);
@@ -1741,7 +1741,7 @@
               '<a class="fc-img" href="' + href + '">' + pageFullImg(pgF) + '</a>' +
               '<div class="fc-body">' +
               '<a class="fc-name" href="' + href + '">' + esc(nm) + '</a>' +
-              '<span class="fc-ar" dir="ltr">' + esc(lat) + '</span>' +
+              (LANG === 'en' ? '' : '<span class="fc-ar" dir="ltr">' + esc(lat) + '</span>') +
               (lab ? '<span class="fc-years">' + esc(lab) + '</span>' : '') +
               '</div></article>';
           }
@@ -1753,7 +1753,7 @@
             '</a>' +
             '<div class="fc-body">' +
             '<a class="fc-name" href="' + href + '">' + esc(nm) + '</a>' +
-            '<span class="fc-ar" dir="ltr">' + esc(lat) + '</span>' +
+            (LANG === 'en' ? '' : '<span class="fc-ar" dir="ltr">' + esc(lat) + '</span>') +
             (lab ? '<span class="fc-years">' + esc(lab) + '</span>' : '') +
             '</div></article>';
         }).join('');
@@ -1879,8 +1879,10 @@
     var list = ship.governorates || [];
     grid.innerHTML = list.map(function (g) {
       return '<button type="button" class="gov" data-gov="' + esc(g.ar) + '" aria-pressed="false">' +
-        '<span class="gov-ar">' + esc(g.ar) + '</span>' +
-        '<span class="gov-en" dir="ltr">' + esc(g.en) + '</span></button>';
+        (LANG === 'en'
+          ? '<span class="gov-en" dir="ltr">' + esc(g.en || g.ar) + '</span>'
+          : '<span class="gov-ar">' + esc(g.ar) + '</span>' +
+            '<span class="gov-en" dir="ltr">' + esc(g.en) + '</span>') + '</button>';
     }).join('');
     paintGov();
   }
@@ -3241,8 +3243,8 @@
         var ar = (it.ar || '').trim(), en = (it.en || '').trim();
         return '<button type="button" class="kp-chip kp-cell" data-piece="' + esc((ar || en).replace(/\s+/g, ' ')) + '" aria-pressed="false">' +
           '<span class="kp-cell-n" dir="ltr">' + esc(it.n || '') + '</span>' +
-          '<span class="kp-chip-ar">' + esc(ar || en) + '</span>' +
-          (ar && en ? '<span class="kp-chip-en" dir="ltr">' + esc(en) + '</span>' : '') +
+          (LANG === 'en' ? '' : '<span class="kp-chip-ar">' + esc(ar || en) + '</span>') +
+          '<span class="kp-chip-en" dir="ltr">' + esc(en || ar) + '</span>' +
           '</button>';
       }).join('') +
       '</div></div>';
@@ -3517,8 +3519,8 @@
     var sheetRows = recItems ? recItems.map(function (it) {
       var nums = (it.nums && it.nums.length) ? it.nums.join('') : '';
       return '<li class="kp-row"><span class="kp-num" dir="ltr">' + esc(nums) + '</span>' +
-        '<span class="kp-names"><span class="kp-ar">' + esc(it.ar || it.en || '') + '</span>' +
-        (it.ar && it.en ? '<span class="kp-en" dir="ltr">' + esc(it.en) + '</span>' : '') +
+        '<span class="kp-names">' + (LANG === 'en' ? '' : '<span class="kp-ar">' + esc(it.ar || it.en || '') + '</span>') +
+        '<span class="kp-en" dir="ltr">' + esc(it.en || it.ar || '') + '</span>' +
         '</span>' +
         '<input class="kp-check" type="checkbox" checked data-slot="' + esc(nums) + '" aria-label="' +
         esc(it.ar || it.en || '') + '"></li>';
