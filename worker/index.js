@@ -11,6 +11,7 @@ import { loginPage, panelPage } from './ui.js';
 import { validateSlides, replaceSlider, KINDS as SLIDE_KINDS, MAX_SLIDES } from './slides.js';
 import { validateItems, MAX_ITEMS } from './gallery.js';
 import { findModel, rowsForPicker, piecesOf, validatePieces, writePieces, photoEntry, readLedger, upsertLedger, removeFromLedger, PHOTO_LEDGER } from './cars.js';
+import { validateAggregate, validateCards, buildFiles } from './reviews.js';
 export { ViewCounter } from './views.js';
 
 const COOKIE = 'inshield_admin';
@@ -113,7 +114,9 @@ export const PERMS = [
   { id: 'gallery.edit', ar: 'سابقة الأعمال', desc: 'يضيف شغل جديد بصورته ولينكه، ويرتّبه، ويشيله.' },
   { id: 'gallery.publish', ar: 'نشر سابقة الأعمال', desc: 'ينشر سابقة الأعمال على الموقع.', ownerOnly: true },
   { id: 'reviews.edit', ar: 'التقييمات', desc: 'يعدّل كروت آراء العملاء، ورقم التقييم وعدده اللي من جوجل.' },
+  { id: 'reviews.publish', ar: 'نشر التقييمات', desc: 'ينشر التقييمات على الموقع.', ownerOnly: true },
   { id: 'featured.edit', ar: 'الأكثر مبيعاً وقسم الكهربا', desc: 'يغيّر شريط الأكثر مبيعاً وترتيبه، وقايمة قسم الكهربا.' },
+  { id: 'featured.publish', ar: 'نشر الأكثر مبيعاً', desc: 'ينشر الشريط وقسم الكهربا على الموقع.', ownerOnly: true },
   { id: 'views.read', ar: 'عدّاد فتح العربيات', desc: 'يشوف عدّاد فتح صفحات العربيات. قراءة بس.' },
   { id: 'team.manage', ar: 'المستخدمين والصلاحيات', desc: 'يضيف حد ويحدد هو يشوف إيه، ويغيّر صلاحياته، ويشيله.' }
 ];
@@ -161,6 +164,16 @@ export const ROUTE_PERMS = {
   'GET cars/photo': ['cars.media', 'cars.edit'],
   'POST cars/photo/draft': ['cars.media'],
   'POST cars/photo/publish': ['cars.publish'],
+  'GET reviews': ['reviews.edit'],
+  'POST reviews/draft': ['reviews.edit'],
+  'POST reviews/reset': ['reviews.edit'],
+  'POST reviews/discard': ['reviews.edit'],
+  'POST reviews/publish': ['reviews.publish'],
+  'GET featured': ['featured.edit'],
+  'POST featured/draft': ['featured.edit'],
+  'POST featured/reset': ['featured.edit'],
+  'POST featured/discard': ['featured.edit'],
+  'POST featured/publish': ['featured.publish'],
   'GET users': ['team.manage'],
   'POST users/add': ['team.manage'],
   'POST users/update': ['team.manage'],
@@ -324,6 +337,21 @@ function noteFail(ip) {
   if (!rec || now - rec.at > FAIL_WINDOW_MS) fails.set(ip, { n: 1, at: now });
   else { rec.n += 1; rec.at = now; }
   if (fails.size > 500) fails.clear();
+}
+
+function validateKeys(list, what, max) {
+  if (!Array.isArray(list)) return { ok: false, error: what + ': القايمة مش مقروءة' };
+  if (list.length > max) return { ok: false, error: what + ': أقصى عدد ' + max };
+  const out = [];
+  const seen = {};
+  for (const k of list) {
+    const v = String(k || '').trim();
+    if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(v)) return { ok: false, error: what + ': مفتاح غلط ' + v };
+    if (seen[v]) return { ok: false, error: what + ': مكرر ' + v };
+    seen[v] = 1;
+    out.push(v);
+  }
+  return { ok: true, keys: out };
 }
 
 async function readSlides(env, request) {
@@ -1731,6 +1759,183 @@ async function api(request, env, url) {
     const commit = await commitFiles(env, 'InShield admin: صور صالون من اللوحة (' + done.length + ')', files);
     if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('photo:draft');
     return jsonResp({ ok: true, commit: commit, rows: done, publishedAt: when });
+  }
+
+  /* ---- التقييمات ---- */
+  if (path === 'reviews' && method === 'GET') {
+    const rj = (await assetJson(env, request, '/assets/data/reviews.json')) || {};
+    const gj = (await assetJson(env, request, '/assets/data/google-reviews.json')) || {};
+    const shipped = {
+      aggregate: { rating: rj.rating, count: rj.count, listing: rj.listing || gj.listing || '', url: rj.url || '', readAt: rj.readAt || '' },
+      cards: (gj.reviews || []).map((c) => ({ id: c.id || '', name: c.name || '', rating: c.rating, date: c.date || '', text: c.text == null ? '' : c.text }))
+    };
+    const draftDoc = await kvJson(env, 'reviews:draft');
+    const draft = draftDoc && draftDoc.aggregate ? draftDoc : null;
+    return jsonResp({
+      ok: true,
+      aggregate: draft ? draft.aggregate : shipped.aggregate,
+      cards: draft ? draft.cards : shipped.cards,
+      shipped: shipped,
+      hasDraft: !!draft,
+      differs: !!draft && JSON.stringify({ a: draft.aggregate, c: draft.cards }) !== JSON.stringify({ a: shipped.aggregate, c: shipped.cards }),
+      draftUpdatedAt: (draftDoc && draftDoc.updatedAt) || null,
+      reviewUrl: gj.url || '',
+      canPublish: !!env.GITHUB_TOKEN
+    });
+  }
+
+  if (path === 'reviews/draft' && method === 'POST') {
+    let body = {};
+    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات غير مقروءة' }, 400); }
+    const av = validateAggregate(body.aggregate);
+    if (!av.ok) return jsonResp({ ok: false, error: av.error }, 400);
+    const cv = validateCards(body.cards);
+    if (!cv.ok) return jsonResp({ ok: false, error: cv.error }, 400);
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    const doc = { aggregate: av.aggregate, cards: cv.cards, updatedAt: new Date().toISOString() };
+    await env.CATALOGUE_KV.put('reviews:draft', JSON.stringify(doc));
+    return jsonResp({ ok: true, aggregate: doc.aggregate, cards: doc.cards, updatedAt: doc.updatedAt });
+  }
+
+  if (path === 'reviews/reset' && method === 'POST') {
+    if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('reviews:draft');
+    return jsonResp({ ok: true });
+  }
+
+  if (path === 'reviews/discard' && method === 'POST') {
+    if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('reviews:draft');
+    return jsonResp({ ok: true });
+  }
+
+  /* ملفين، كوميت واحد: لو أي كتابة فشلت، مفيش حاجة بتتنشر. */
+  if (path === 'reviews/publish' && method === 'POST') {
+    if (!env.GITHUB_TOKEN) return jsonResp({ ok: false, error: 'النشر للسيرفر مش متظبط (توكن GitHub ناقص)' }, 503);
+    let body = {};
+    try { body = await request.json(); } catch (e) {}
+    let aggregate = null, cards = null;
+    if (body && body.aggregate) {
+      const av = validateAggregate(body.aggregate);
+      if (!av.ok) return jsonResp({ ok: false, error: av.error }, 400);
+      const cv = validateCards(body.cards);
+      if (!cv.ok) return jsonResp({ ok: false, error: cv.error }, 400);
+      aggregate = av.aggregate; cards = cv.cards;
+    } else {
+      const doc = await kvJson(env, 'reviews:draft');
+      if (!doc || !doc.aggregate) return jsonResp({ ok: false, error: 'مفيش حاجة في المسودة تنشرها' }, 400);
+      aggregate = doc.aggregate; cards = doc.cards;
+    }
+    if (!aggregate.readAt) aggregate.readAt = new Date().toISOString().slice(0, 10);
+    let prevR = null, prevG = null;
+    try {
+      const rawR = await readRepoFile(env, 'assets/data/reviews.json');
+      const rawG = await readRepoFile(env, 'assets/data/google-reviews.json');
+      prevR = rawR ? JSON.parse(rawR) : null;
+      prevG = rawG ? JSON.parse(rawG) : null;
+    } catch (e) {
+      return jsonResp({ ok: false, error: 'مش عارف أقرا ملفات التقييمات من الريبو' }, 502);
+    }
+    const built = buildFiles(aggregate, cards, prevR, prevG);
+    const files = [
+      { path: 'assets/data/reviews.json', content: JSON.stringify(built.reviewsJson, null, 2) + '\n' },
+      { path: 'assets/data/google-reviews.json', content: JSON.stringify(built.googleJson, null, 2) + '\n' }
+    ];
+    const commit = await commitFiles(env, 'InShield admin: التقييمات من اللوحة', files);
+    if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('reviews:draft');
+    return jsonResp({ ok: true, commit: commit, aggregate: aggregate, cards: cards.length, publishedAt: new Date().toISOString() });
+  }
+
+  /* ---- الأكثر مبيعاً وقسم الكهربا ---- */
+  if (path === 'featured' && method === 'GET') {
+    const cat = (await assetJson(env, request, '/assets/data/catalogue.json')) || {};
+    const shipped = {
+      featured: (cat.featured || []).slice(),
+      title: Object.assign({ ar: 'الأكثر مبيعاً', en: 'Best sellers' }, cat.featuredTitle || {}),
+      electric: ((cat.electric && cat.electric.models) || []).slice()
+    };
+    const draftDoc = await kvJson(env, 'featured:draft');
+    const draft = draftDoc && draftDoc.featured ? draftDoc : null;
+    const rows = rowsForPicker(cat);
+    const byKey = {};
+    rows.forEach((r) => { byKey[r.brandId + '/' + r.id] = r; });
+    const label = (k) => {
+      const r = byKey[k];
+      return r ? { key: k, ar: r.ar || r.name, known: true } : { key: k, ar: k, known: false };
+    };
+    return jsonResp({
+      ok: true,
+      featured: (draft ? draft.featured : shipped.featured).map(label),
+      title: draft ? draft.title : shipped.title,
+      electric: (draft ? draft.electric : shipped.electric).map(label),
+      shipped: { featured: shipped.featured, title: shipped.title, electric: shipped.electric },
+      hasDraft: !!draft,
+      differs: !!draft && JSON.stringify({ f: draft.featured, t: draft.title, e: draft.electric }) !== JSON.stringify({ f: shipped.featured, t: shipped.title, e: shipped.electric }),
+      draftUpdatedAt: (draftDoc && draftDoc.updatedAt) || null,
+      canPublish: !!env.GITHUB_TOKEN
+    });
+  }
+
+  if (path === 'featured/draft' && method === 'POST') {
+    let body = {};
+    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات غير مقروءة' }, 400); }
+    const fv = validateKeys(body.featured, 'الأكثر مبيعاً', 40);
+    if (!fv.ok) return jsonResp({ ok: false, error: fv.error }, 400);
+    const ev = validateKeys(body.electric, 'قسم الكهربا', 200);
+    if (!ev.ok) return jsonResp({ ok: false, error: ev.error }, 400);
+    const title = { ar: String((body.title && body.title.ar) || '').trim(), en: String((body.title && body.title.en) || '').trim() };
+    if (!title.ar) return jsonResp({ ok: false, error: 'عنوان الشريط بالعربي مطلوب' }, 400);
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    const doc = { featured: fv.keys, electric: ev.keys, title: title, updatedAt: new Date().toISOString() };
+    await env.CATALOGUE_KV.put('featured:draft', JSON.stringify(doc));
+    return jsonResp({ ok: true, featured: doc.featured, electric: doc.electric, title: title, updatedAt: doc.updatedAt });
+  }
+
+  if (path === 'featured/reset' && method === 'POST') {
+    if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('featured:draft');
+    return jsonResp({ ok: true });
+  }
+
+  if (path === 'featured/discard' && method === 'POST') {
+    if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('featured:draft');
+    return jsonResp({ ok: true });
+  }
+
+  if (path === 'featured/publish' && method === 'POST') {
+    if (!env.GITHUB_TOKEN) return jsonResp({ ok: false, error: 'النشر للسيرفر مش متظبط (توكن GitHub ناقص)' }, 503);
+    let body = {};
+    try { body = await request.json(); } catch (e) {}
+    let payload = null;
+    if (body && Array.isArray(body.featured)) {
+      const fv = validateKeys(body.featured, 'الأكثر مبيعاً', 40);
+      if (!fv.ok) return jsonResp({ ok: false, error: fv.error }, 400);
+      const ev = validateKeys(body.electric, 'قسم الكهربا', 200);
+      if (!ev.ok) return jsonResp({ ok: false, error: ev.error }, 400);
+      const title = { ar: String((body.title && body.title.ar) || '').trim(), en: String((body.title && body.title.en) || '').trim() };
+      if (!title.ar) return jsonResp({ ok: false, error: 'عنوان الشريط بالعربي مطلوب' }, 400);
+      payload = { featured: fv.keys, electric: ev.keys, title: title };
+    } else {
+      const doc = await kvJson(env, 'featured:draft');
+      if (!doc || !doc.featured) return jsonResp({ ok: false, error: 'مفيش حاجة في المسودة تنشرها' }, 400);
+      payload = doc;
+    }
+    let raw = null;
+    try { raw = await readRepoFile(env, 'assets/data/catalogue.json'); } catch (e) { return jsonResp({ ok: false, error: 'مش عارف أقرا الكتالوج من الريبو' }, 502); }
+    if (!raw) return jsonResp({ ok: false, error: 'الكتالوج مش موجود في الريبو' }, 502);
+    let cat = null;
+    try { cat = JSON.parse(raw); } catch (e) { return jsonResp({ ok: false, error: 'الكتالوج مش مقروء' }, 502); }
+    /* كل مفتاح لازم يكون لعربية موجودة، وإلا الصف بيتشال من غير ما حد ياخد باله */
+    const known = {};
+    rowsForPicker(cat).forEach((r) => { known[r.brandId + '/' + r.id] = 1; });
+    for (const k of payload.featured.concat(payload.electric)) {
+      if (!known[k]) return jsonResp({ ok: false, error: 'عربية مش موجودة في الكتالوج: ' + k }, 400);
+    }
+    cat.featured = payload.featured.slice();
+    cat.featuredTitle = { ar: payload.title.ar, en: payload.title.en || payload.title.ar };
+    cat.electric = Object.assign({}, cat.electric || {}, { models: payload.electric.slice(), count: payload.electric.length });
+    const commit = await commitFiles(env, 'InShield admin: الأكثر مبيعاً وقسم الكهربا من اللوحة', [
+      { path: 'assets/data/catalogue.json', content: JSON.stringify(cat, null, 1) + '\n' }
+    ]);
+    if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('featured:draft');
+    return jsonResp({ ok: true, commit: commit, publishedAt: new Date().toISOString(), featured: payload.featured.length, electric: payload.electric.length });
   }
 
   /* ---- المستخدمين والصلاحيات ---- */

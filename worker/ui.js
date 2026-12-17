@@ -298,6 +298,65 @@ border-radius:12px;padding:10px;background:var(--panel)}
   </section>
   </div>
 
+  <div class="area" data-area="reviews">
+  <section class="card" data-perm="reviews.edit">
+    <h2>التقييمات</h2>
+    <p class="muted" style="margin:0 0 12px">الرقم والعدد واسم المكان بيتكتبوا هنا مرة واحدة، والنشر بيحطهم في الملفين اللي الموقع بيقرا منهم — ملف الهيدر وملف السلايدر — في كوميت واحد. الكروت تحت بتتعدل لوحدها، ومفيهاش أي خانة للرقم ولا للعدد.</p>
+    <div class="row g2">
+      <div><label for="rvrating">التقييم (من ٥)</label><input id="rvrating" dir="ltr" inputmode="decimal" placeholder="4.9"></div>
+      <div><label for="rvcount">عدد التقييمات</label><input id="rvcount" dir="ltr" inputmode="numeric" placeholder="27"></div>
+    </div>
+    <div class="row g2">
+      <div><label for="rvlisting">اسم المكان على جوجل</label><input id="rvlisting" placeholder="Inshield protection"></div>
+      <div><label for="rvurl">لينك «اكتب تقييم»</label><input id="rvurl" dir="ltr" placeholder="https://search.google.com/..."></div>
+    </div>
+    <p class="muted" id="rvread" style="margin:6px 0 0">—</p>
+    <p class="err" id="rverr"></p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+      <button class="primary" id="rvsave" type="button">احفظ في المسودة</button>
+      <button id="rvpublish" data-need-perm="reviews.publish" type="button">انشر على الموقع</button>
+      <button class="ghost" id="rvreset" type="button">رجّع المنشور</button>
+      <span class="tstate" id="rvst">—</span>
+    </div>
+    <div class="pub" id="rvpubout"></div>
+  </section>
+  <section class="card" data-perm="reviews.edit">
+    <h2>كروت آراء العملاء</h2>
+    <p class="muted" style="margin:0 0 12px">دي الكروت اللي بتلف في السلايدر. الترتيب هنا هو الترتيب على الموقع.</p>
+    <div class="list" id="rvlist"></div>
+    <div style="margin-top:10px"><button class="ghost" id="rvadd" type="button">＋ زوّد كارت</button></div>
+  </section>
+  </div>
+
+  <div class="area" data-area="featured">
+  <section class="card" data-perm="featured.edit">
+    <h2>الأكثر مبيعاً</h2>
+    <p class="muted" style="margin:0 0 12px">العربيات اللي في الشريط، بالترتيب. الكارت لازم يكون معاه صورة، فالعربيات اللي من غير صورة بتتشال من الصف على الموقع لوحدها.</p>
+    <div class="row g2">
+      <div><label for="ftar">عنوان الشريط بالعربي</label><input id="ftar" maxlength="40"></div>
+      <div><label for="ften">عنوان الشريط بالإنجليزي</label><input id="ften" dir="ltr" maxlength="40"></div>
+    </div>
+    <div class="list" id="ftlist" style="margin-top:10px"></div>
+    <input id="ftq" placeholder="زوّد عربية: اكتب اسمها" style="margin-top:10px">
+    <div class="list" id="ftres"></div>
+    <details style="margin-top:22px">
+    <summary style="cursor:pointer;font-weight:700;font-size:16px;color:#fff">قسم الكهربا <span class="badge" id="evcount">—</span></summary>
+    <p class="muted" style="margin:8px 0 10px">قايمة العربيات الكهربائية. نفس القاعدة: الترتيب هنا هو الترتيب على الموقع.</p>
+    <div class="list" id="evlist"></div>
+    <input id="evq" placeholder="زوّد عربية كهربا: اكتب اسمها" style="margin-top:10px">
+    <div class="list" id="evres"></div>
+    </details>
+    <p class="err" id="fterr"></p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+      <button class="primary" id="ftsave" type="button">احفظ في المسودة</button>
+      <button id="ftpublish" data-need-perm="featured.publish" type="button">انشر على الموقع</button>
+      <button class="ghost" id="ftreset" type="button">رجّع المنشور</button>
+      <span class="tstate" id="ftst">—</span>
+    </div>
+    <div class="pub" id="ftpubout"></div>
+  </section>
+  </div>
+
   <div class="area" data-area="theme">
     <section class="card" data-perm="theme.edit,theme.publish">
       <h2>ألوان الموقع</h2>
@@ -1339,6 +1398,186 @@ document.getElementById('phpublish').addEventListener('click',async function(){
     '<p class="muted" style="margin-top:8px">الصورة بتظهر بعد ما الديبلوي يخلص (حوالي دقيقة).</p>';
 });
 
+/* ---- التقييمات ---- */
+var RV={agg:null,cards:[]};
+async function loadReviews(){
+  var j=await api('reviews');
+  if(!j||!j.ok)return;
+  RV.agg=Object.assign({},j.aggregate||{});
+  RV.cards=(j.cards||[]).map(function(c){return Object.assign({},c);});
+  document.getElementById('rvrating').value=RV.agg.rating==null?'':RV.agg.rating;
+  document.getElementById('rvcount').value=RV.agg.count==null?'':RV.agg.count;
+  document.getElementById('rvlisting').value=RV.agg.listing||'';
+  document.getElementById('rvurl').value=RV.agg.url||'';
+  document.getElementById('rvread').textContent=RV.agg.readAt?('آخر قراءة من جوجل: '+RV.agg.readAt+' — هيتحدث لوحده لما تنشر.'):'مفيش تاريخ قراءة محفوظ.';
+  var st=document.getElementById('rvst');
+  if(st){if(j.differs){st.textContent='فيه تعديلات مش منشورة';st.className='tstate dirty';}else{st.textContent='مفيش تعديلات';st.className='tstate';}}
+  paintCards();
+}
+function paintCards(){
+  var d=document.getElementById('rvlist');
+  if(!d)return;
+  d.innerHTML=RV.cards.map(function(c,i){
+    return '<div class="srow" data-ci="'+i+'" style="grid-template-columns:1fr auto">'+
+      '<div style="display:grid;gap:6px">'+
+        '<div style="display:grid;grid-template-columns:1fr 90px 110px;gap:8px">'+
+          '<input data-cf="name" value="'+h(c.name||'')+'" placeholder="الاسم">'+
+          '<select data-cf="rating">'+[5,4,3,2,1].map(function(n){return '<option value="'+n+'"'+(String(c.rating)===String(n)?' selected':'')+'>'+n+' ★</option>';}).join('')+'</select>'+
+          '<input data-cf="date" value="'+h(c.date||'')+'" placeholder="قبل أسبوعين">'+
+        '</div>'+
+        '<textarea data-cf="text" rows="2" placeholder="الكلام (سيبه فاضي لو تقييم من غير كلام)">'+h(c.text||'')+'</textarea>'+
+      '</div>'+
+      '<div class="sb"><button class="ghost" data-cup="'+i+'"'+(i===0?' disabled':'')+'>↑</button>'+
+        '<button class="ghost" data-cdown="'+i+'"'+(i===RV.cards.length-1?' disabled':'')+'>↓</button>'+
+        '<button class="ghost" data-cdel="'+i+'">حذف</button></div></div>';
+  }).join('')||'<p class="muted">مفيش كروت.</p>';
+  [].forEach.call(d.querySelectorAll('[data-cf]'),function(inp){
+    inp.addEventListener('input',function(){
+      var row=inp.closest('[data-ci]'),i=+row.getAttribute('data-ci');
+      RV.cards[i][inp.getAttribute('data-cf')]=inp.value;
+    });
+    inp.addEventListener('change',function(){
+      var row=inp.closest('[data-ci]'),i=+row.getAttribute('data-ci');
+      RV.cards[i][inp.getAttribute('data-cf')]=inp.value;
+    });
+  });
+  [].forEach.call(d.querySelectorAll('[data-cup]'),function(b){b.addEventListener('click',function(){
+    var i=+b.getAttribute('data-cup');if(i<1)return;var a=RV.cards.slice();var t=a[i-1];a[i-1]=a[i];a[i]=t;RV.cards=a;paintCards();});});
+  [].forEach.call(d.querySelectorAll('[data-cdown]'),function(b){b.addEventListener('click',function(){
+    var i=+b.getAttribute('data-cdown');if(i>=RV.cards.length-1)return;var a=RV.cards.slice();var t=a[i+1];a[i+1]=a[i];a[i]=t;RV.cards=a;paintCards();});});
+  [].forEach.call(d.querySelectorAll('[data-cdel]'),function(b){b.addEventListener('click',function(){
+    if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='متأكد؟';setTimeout(function(){if(b.isConnected){b.dataset.armed='0';b.textContent='حذف';}},4000);return;}
+    RV.cards.splice(+b.getAttribute('data-cdel'),1);paintCards();});});
+}
+function rvPayload(){
+  return {
+    aggregate:{
+      rating:document.getElementById('rvrating').value,
+      count:document.getElementById('rvcount').value,
+      listing:document.getElementById('rvlisting').value,
+      url:document.getElementById('rvurl').value,
+      readAt:(RV.agg&&RV.agg.readAt)||''
+    },
+    cards:RV.cards.map(function(c){return {id:c.id||'',name:c.name||'',rating:c.rating,date:c.date||'',text:c.text||''};})
+  };
+}
+document.getElementById('rvadd').addEventListener('click',function(){
+  RV.cards.push({name:'',rating:5,date:'',text:''});paintCards();
+});
+document.getElementById('rvsave').addEventListener('click',async function(){
+  var b=this,e=document.getElementById('rverr');e.textContent='';b.disabled=true;
+  var j=await api('reviews/draft',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(rvPayload())});
+  b.disabled=false;
+  if(j&&j.ok){toast('المسودة اتحفظت');loadReviews();}else e.textContent=(j&&j.error)||'مش عارف أحفظ';
+});
+document.getElementById('rvreset').addEventListener('click',async function(){
+  var j=await api('reviews/reset',{method:'POST',headers:{'content-type':'application/json'},body:'{}'});
+  if(j&&j.ok){toast('رجعت للمنشور');loadReviews();}else toast((j&&j.error)||'مش عارف');
+});
+document.getElementById('rvpublish').addEventListener('click',async function(){
+  var b=this,e=document.getElementById('rvpubout');b.disabled=true;
+  var j=await api('reviews/publish',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(rvPayload())});
+  b.disabled=false;
+  e.className='pub on';
+  if(!j||!j.ok){e.innerHTML='<p class="err">'+h((j&&j.error)||'النشر فشل')+'</p>';return;}
+  e.innerHTML='<p class="ok">الملفين اتكتبوا في كوميت واحد واتنشروا.</p>'+
+    (j.commit&&j.commit.url?'<p style="margin:6px 0 0"><a href="'+h(j.commit.url)+'" target="_blank" rel="noopener">شوف الكوميت في جيتهاب ←</a></p>':'')+
+    '<p class="muted" style="margin-top:8px">الموقع بيتغير بعد ما الديبلوي يخلص (حوالي دقيقة).</p>';
+  loadReviews();
+});
+
+/* ---- الأكثر مبيعاً وقسم الكهربا ---- */
+var FT={featured:[],electric:[],title:{ar:'',en:''}};
+function paintKeyList(hostId,arr,attr){
+  var d=document.getElementById(hostId);
+  if(!d)return;
+  d.innerHTML=arr.map(function(x,i){
+    return '<div class="srow" data-k="'+i+'" style="grid-template-columns:1fr auto">'+
+      '<div class="sn"><b>'+h(x.ar||x.key)+(x.known?'':' <span class="badge">مش في الكتالوج</span>')+'</b><span dir="ltr">'+h(x.key)+'</span></div>'+
+      '<div class="sb"><button class="ghost" data-'+attr+'up="'+i+'"'+(i===0?' disabled':'')+'>↑</button>'+
+      '<button class="ghost" data-'+attr+'down="'+i+'"'+(i===arr.length-1?' disabled':'')+'>↓</button>'+
+      '<button class="ghost" data-'+attr+'del="'+i+'">شيل</button></div></div>';
+  }).join('')||'<p class="muted">فاضي.</p>';
+  [].forEach.call(d.querySelectorAll('[data-'+attr+'up]'),function(b){b.addEventListener('click',function(){
+    var i=+b.getAttribute('data-'+attr+'up');if(i<1)return;var a=arr.slice();var t=a[i-1];a[i-1]=a[i];a[i]=t;arr.splice(0,arr.length);Array.prototype.push.apply(arr,a);paintFeatured();});});
+  [].forEach.call(d.querySelectorAll('[data-'+attr+'down]'),function(b){b.addEventListener('click',function(){
+    var i=+b.getAttribute('data-'+attr+'down');if(i>=arr.length-1)return;var a=arr.slice();var t=a[i+1];a[i+1]=a[i];a[i]=t;arr.splice(0,arr.length);Array.prototype.push.apply(arr,a);paintFeatured();});});
+  [].forEach.call(d.querySelectorAll('[data-'+attr+'del]'),function(b){b.addEventListener('click',function(){
+    arr.splice(+b.getAttribute('data-'+attr+'del'),1);paintFeatured();});});
+}
+function paintFeatured(){
+  paintKeyList('ftlist',FT.featured,'ft');
+  paintKeyList('evlist',FT.electric,'ev');
+  var c=document.getElementById('evcount');
+  if(c)c.textContent=FT.electric.length+' عربية';
+}
+async function loadFeatured(){
+  var j=await api('featured');
+  if(!j||!j.ok)return;
+  FT.featured=(j.featured||[]).map(function(x){return Object.assign({},x);});
+  FT.electric=(j.electric||[]).map(function(x){return Object.assign({},x);});
+  FT.title=Object.assign({ar:'',en:''},j.title||{});
+  document.getElementById('ftar').value=FT.title.ar||'';
+  document.getElementById('ften').value=FT.title.en||'';
+  var st=document.getElementById('ftst');
+  if(st){if(j.differs){st.textContent='فيه تعديلات مش منشورة';st.className='tstate dirty';}else{st.textContent='مفيش تعديلات';st.className='tstate';}}
+  paintFeatured();
+}
+async function ftSearch(q,hostId,onPick){
+  var host=document.getElementById(hostId);
+  if(!host)return;
+  if(!q){host.innerHTML='';return;}
+  var j=await api('cars/rows?q='+encodeURIComponent(q));
+  if(!j||!j.ok)return;
+  host.innerHTML=(j.rows||[]).slice(0,8).map(function(r,i){
+    return '<button type="button" class="ghost" data-ftpick="'+i+'" style="width:100%;text-align:start">'+h(r.ar||r.name)+' <span class="muted" dir="ltr" style="font-size:11px">'+h(r.brandId+'/'+r.id)+'</span></button>';
+  }).join('')||'<p class="muted">مفيش نتايج.</p>';
+  var rows=j.rows||[];
+  [].forEach.call(host.querySelectorAll('[data-ftpick]'),function(b){
+    b.addEventListener('click',function(){
+      var r=rows[+b.getAttribute('data-ftpick')];
+      onPick({key:r.brandId+'/'+r.id,ar:r.ar||r.name,known:true});
+      host.innerHTML='';
+    });
+  });
+}
+document.getElementById('ftq').addEventListener('input',function(){
+  var v=this.value.trim();
+  ftSearch(v,'ftres',function(x){FT.featured.push(x);document.getElementById('ftq').value='';paintFeatured();});
+});
+document.getElementById('evq').addEventListener('input',function(){
+  var v=this.value.trim();
+  ftSearch(v,'evres',function(x){FT.electric.push(x);document.getElementById('evq').value='';paintFeatured();});
+});
+function ftPayload(){
+  return {
+    featured:FT.featured.map(function(x){return x.key;}),
+    electric:FT.electric.map(function(x){return x.key;}),
+    title:{ar:document.getElementById('ftar').value,en:document.getElementById('ften').value}
+  };
+}
+document.getElementById('ftsave').addEventListener('click',async function(){
+  var b=this,e=document.getElementById('fterr');e.textContent='';b.disabled=true;
+  var j=await api('featured/draft',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(ftPayload())});
+  b.disabled=false;
+  if(j&&j.ok){toast('المسودة اتحفظت');loadFeatured();}else e.textContent=(j&&j.error)||'مش عارف أحفظ';
+});
+document.getElementById('ftreset').addEventListener('click',async function(){
+  var j=await api('featured/reset',{method:'POST',headers:{'content-type':'application/json'},body:'{}'});
+  if(j&&j.ok){toast('رجعت للمنشور');loadFeatured();}else toast((j&&j.error)||'مش عارف');
+});
+document.getElementById('ftpublish').addEventListener('click',async function(){
+  var b=this,e=document.getElementById('ftpubout');b.disabled=true;
+  var j=await api('featured/publish',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(ftPayload())});
+  b.disabled=false;
+  e.className='pub on';
+  if(!j||!j.ok){e.innerHTML='<p class="err">'+h((j&&j.error)||'النشر فشل')+'</p>';return;}
+  e.innerHTML='<p class="ok">الشريط وقسم الكهربا اتحفظوا في الريبو واتنشروا.</p>'+
+    (j.commit&&j.commit.url?'<p style="margin:6px 0 0"><a href="'+h(j.commit.url)+'" target="_blank" rel="noopener">شوف الكوميت في جيتهاب ←</a></p>':'')+
+    '<p class="muted" style="margin-top:8px">الموقع بيتغير بعد ما الديبلوي يخلص (حوالي دقيقة).</p>';
+  loadFeatured();
+});
+
 /* ---- الصلاحيات ---- */
 function myPerms(){return (S.state&&S.state.me&&S.state.me.perms)||[];}
 function isOwner(){return myPerms().indexOf('*')>-1;}
@@ -1348,7 +1587,7 @@ function permLabel(id){
   for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i].ar;
   return id;
 }
-var AREA_LABEL={cars:'العربيات',pieces:'قطع الكيت',photos:'صور الصالون',theme:'ألوان الموقع',slider:'السلايدر',gallery:'سابقة الأعمال',views:'العدّاد',account:'حسابي',team:'الفريق'};
+var AREA_LABEL={cars:'العربيات',pieces:'قطع الكيت',photos:'صور الصالون',featured:'الأكثر مبيعاً',reviews:'التقييمات',theme:'ألوان الموقع',slider:'السلايدر',gallery:'سابقة الأعمال',views:'العدّاد',account:'حسابي',team:'الفريق'};
 function showArea(id){
   [].forEach.call(document.querySelectorAll('.area'),function(a){a.classList.toggle('on',a.getAttribute('data-area')===id);});
   [].forEach.call(document.querySelectorAll('#anav [data-go]'),function(b){b.classList.toggle('on',b.getAttribute('data-go')===id);});
@@ -1538,6 +1777,8 @@ document.getElementById('uadd').addEventListener('submit',async function(ev){
   if(has('theme.edit')||has('theme.publish'))loadTheme();
   if(has('slider.edit')||has('slider.publish')){loadSlides();bindSlideFiles();}
   if(has('gallery.edit')||has('gallery.publish')){loadGalleryPanel();bindGalleryFiles();gTypeSync();}
+  if(has('reviews.edit'))loadReviews();
+  if(has('featured.edit'))loadFeatured();
   if(has('cars.pieces')||has('cars.edit'))carSearch('','pcres',pickForPieces);
   if(has('cars.media')||has('cars.edit'))carSearch('','phres',pickForPhoto);
   if(has('views.read'))loadViews(7);

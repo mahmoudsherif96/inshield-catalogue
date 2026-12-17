@@ -22,6 +22,7 @@ export function rowsForPicker(cat) {
       out.push({
         id: m.id,
         handle: m.handle || '',
+        brandId: b.id || '',
         brand: b.name || '',
         brandAr: b.ar || b.name || '',
         name: m.name || '',

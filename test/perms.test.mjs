@@ -117,7 +117,9 @@ r = await ownerCall('/api/admin/users/add', { method: 'POST', headers: J(), body
 check('cannot grant the owner wildcard', r.status === 400, 'got ' + r.status);
 r = await ownerCall('/api/admin/users/add', { method: 'POST', headers: J(), body: JSON.stringify({ user: 'noperms', temp: 'temppass123', perms: [] }) });
 check('cannot create a person with no sections', r.status === 400, 'got ' + r.status);
-check('publish permissions are marked owner-only', OWNER_ONLY.length === 4 && OWNER_ONLY.indexOf('cars.publish') !== -1, OWNER_ONLY.join(','));
+const everyPublish = PERMS.filter((p) => /\.publish$/.test(p.id)).map((p) => p.id);
+check('every publish permission is owner-only', everyPublish.length === 6 && everyPublish.every((id) => OWNER_ONLY.indexOf(id) !== -1), { everyPublish: everyPublish, ownerOnly: OWNER_ONLY });
+check('owner-only is exactly the publish set', OWNER_ONLY.length === everyPublish.length, OWNER_ONLY.join(','));
 
 /* ---------- 7. مستخدم بصلاحية واحدة: بيعدي من قسمه وبس ---------- */
 const grantable = PERMS.filter((p) => !p.ownerOnly && p.id !== 'team.manage').map((p) => p.id);
