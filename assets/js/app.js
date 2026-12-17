@@ -3430,7 +3430,7 @@
     var cardH = ent.handle || String(pg.png).replace(/\.webp$/i, '');
     if (!forceFull && ent.card && cardH) {
       return '<img class="km-page is-full' + (extra ? ' ' + extra : '') + '" src="/assets/img/cards/' + esc(cardH) +
-        '.webp?v=2" alt="" loading="lazy" decoding="async" onerror="' + "this.style.display='none';var p=this.parentNode;if(p)p.classList.add('is-nofig')" + '">';
+        '.webp?v=3" alt="" loading="lazy" decoding="async" onerror="' + "this.style.display='none';var p=this.parentNode;if(p)p.classList.add('is-nofig')" + '">';
     }
     if (ent.cardFail) return '';
     var dead = "this.style.display='none';var p=this.parentNode;if(p)p.classList.add('is-nofig')";

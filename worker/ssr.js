@@ -129,7 +129,7 @@ function modelBlock(brand, model, cards, wa) {
     : '';
 
   const handle = model.handle || '';
-  const card = handle && cards && cards.has(handle) ? '/assets/img/cards/' + handle + '.webp' : '';
+  const card = handle && cards && cards.has(handle) ? '/assets/img/cards/' + handle + '.webp?v=3' : '';
   const photo = model.interior ? '/' + String(model.interior).replace(/^\/+/, '') : '';
   const imgAlt = n
     ? 'رسم كيت حماية إن شيلد لـ ' + ar + (yrs ? ' ' + yrs : '') + ' — ' + n + ' قطعة / InShield protection kit drawing for ' + en + (yrs ? ' ' + yrs : '') + ', ' + n + ' pieces'

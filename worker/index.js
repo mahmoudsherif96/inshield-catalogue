@@ -2678,7 +2678,7 @@ function headFor(kind, cat, hit, index) {
     return {
       title: 'حماية ' + nm + (yrs ? ' ' + yrs : '') + ' — كيت من ' + n + ' قطع مقصوصة | إن شيلد',
       desc: 'كيت حماية داخلية لـ ' + nm + (yrs ? ' ' + yrs : '') + ': كيت من ' + n + ' قطع مقصوصة على المقاس' + (some ? ' زي ' + some : '') + '. فيلم TPU شفاف بيحمي من الخدوش.',
-      image: ORIGIN + '/assets/img/cards/' + (m.handle || m.id) + '.webp',
+      image: ORIGIN + '/assets/img/cards/' + (m.handle || m.id) + '.webp?v=3',
       noindex: false
     };
   }
