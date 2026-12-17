@@ -1,0 +1,80 @@
+/* One atomic commit for every file the panel touches, against the live head.
+   files: [{path, content}] where content is a string (text) or Uint8Array,
+   or {path, content: null} to delete.
+
+   الكوميت ده مرآة للديبلوي: الموقع بيتغير من التخزين (KV) قبله. عشان كده لو
+   الفرع اتحرك وهو بيكتب (حد تاني عمل ديبلوي أو نشر في نفس اللحظة) بنعيد
+   المحاولة: بنقرا الهيد الجديد، ونبني نفس الملفات فوقه. من غير كده كان النشر
+   بيرجع «تم» والريبو يفضل مش متزامن. */
+
+export function ghHeaders(env) {
+  return {
+    authorization: 'Bearer ' + env.GITHUB_TOKEN,
+    accept: 'application/vnd.github+json',
+    'user-agent': 'inshield-admin-panel',
+    'content-type': 'application/json'
+  };
+}
+
+function b64(bytes) {
+  const b = new Uint8Array(bytes);
+  let s = '';
+  for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+
+async function commitOnce(env, repo, branch, message, files) {
+  const get = async (p) => {
+    const r = await fetch('https://api.github.com' + p, { headers: ghHeaders(env) });
+    if (!r.ok) throw new Error('github ' + p + ' ' + r.status);
+    return r.json();
+  };
+  const post = async (p, body, method) => {
+    const r = await fetch('https://api.github.com' + p, { method: method || 'POST', headers: ghHeaders(env), body: JSON.stringify(body) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error('github ' + p + ' ' + r.status + ' ' + (j.message || ''));
+    return j;
+  };
+  const ref = await get('/repos/' + repo + '/git/ref/heads/' + branch);
+  const headSha = ref.object.sha;
+  const head = await get('/repos/' + repo + '/git/commits/' + headSha);
+  const tree = [];
+  for (const f of files) {
+    if (f.content === null) { tree.push({ path: f.path, mode: '100644', type: 'blob', sha: null }); continue; }
+    const bytes = typeof f.content === 'string' ? new TextEncoder().encode(f.content) : f.content;
+    const blob = await post('/repos/' + repo + '/git/blobs', { content: b64(bytes), encoding: 'base64' });
+    tree.push({ path: f.path, mode: '100644', type: 'blob', sha: blob.sha });
+  }
+  const newTree = await post('/repos/' + repo + '/git/trees', { base_tree: head.tree.sha, tree });
+  const commit = await post('/repos/' + repo + '/git/commits', { message, tree: newTree.sha, parents: [headSha] });
+  const upd = await fetch('https://api.github.com/repos/' + repo + '/git/refs/heads/' + branch, {
+    method: 'PATCH', headers: ghHeaders(env), body: JSON.stringify({ sha: commit.sha, force: false })
+  });
+  if (!upd.ok) {
+    const j = await upd.json().catch(() => ({}));
+    throw new Error('github ref update ' + upd.status + ' ' + (j.message || ''));
+  }
+  return { sha: commit.sha, url: 'https://github.com/' + repo + '/commit/' + commit.sha };
+}
+
+export async function commitFiles(env, message, files, opts) {
+  const repo = env.GITHUB_REPO || 'mahmoudsherif96/inshield-catalogue';
+  const branch = (opts && opts.branch) || 'main';
+  const attempts = (opts && opts.attempts) || 3;
+  const wait = [400, 900];
+  let last = null;
+  for (let a = 0; a < attempts; a++) {
+    try {
+      return await commitOnce(env, repo, branch, message, files);
+    } catch (e) {
+      last = e;
+      const m = String((e && e.message) || e);
+      /* الفرع اتحرك: 409 أو 422 على تحديث المرجع. التوكن (401/403) مش بيترجع
+         بالمحاولة، لأن المحاولة التانية مش هتغير حاجة وهتخفي السبب الحقيقي. */
+      const race = /^github ref update (409|422)\b/.test(m);
+      if (!race || a === attempts - 1) throw e;
+      await new Promise((r) => setTimeout(r, wait[a] || 900));
+    }
+  }
+  throw last;
+}

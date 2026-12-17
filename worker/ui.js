@@ -1073,11 +1073,17 @@ document.getElementById('rvpublish').addEventListener('click',async function(){
 
 /* ---- الأكثر مبيعاً وقسم الكهربا ---- */
 /* النشر بيتم في التخزين، والكوميت في الريبو مرآة. لو المرآة فشلت التغيير برضه على الموقع،
-   فمش بنعرضها كخطأ ولا بنوري الراجل مسار جيتهاب: بنقول له إن التغيير نزل وإن ده مش بيأثر على الموقع. */
+   وده اللي بيخلي الريبو مش متزامن: المسارات العميقة والديبلوي الجاي بيقروا الريبو، مش التخزين.
+   فالمرآة الفاشلة بتتعرض كخطأ بالرسالة الحقيقية، مش كملاحظة مطمنة. */
 function pubOk(j,repoText,liveText){
   var failed=!!(j&&j.commitError);
-  return '<p class="ok">'+(failed?liveText:repoText)+'</p>'+
-    (failed?'<p class="muted" style="margin:6px 0 0">النسخة اللي في الريبو ما اتكتبتش، وده مش بيأثر على الموقع خالص.</p>':'');
+  if(!failed){
+    return '<p class="ok">'+repoText+'</p>'+
+      (j&&j.commit&&j.commit.url?'<p style="margin:6px 0 0"><a href="'+h(j.commit.url)+'" target="_blank" rel="noopener">شوف الكوميت في جيتهاب ←</a></p>':'');
+  }
+  return '<p class="err">التغيير نزل على الموقع، بس نسخة الريبو ما اتكتبتش.</p>'+
+    '<p class="muted" style="margin:6px 0 0">يعني الموقع صح دلوقتي، والريبو مش متزامن معاه، والديبلوي الجاي مش هياخد التغيير ده.</p>'+
+    '<p class="muted" style="margin:6px 0 0">سبب فشل الكوميت: '+h(String(j.commitError))+'</p>';
 }
 var FT={featured:[],electric:[],title:{ar:'',en:''}};
 function paintKeyList(hostId,arr,attr){

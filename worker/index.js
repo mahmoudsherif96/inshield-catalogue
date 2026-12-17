@@ -10,6 +10,7 @@
 import { loginPage, panelPage, LOGIN_JS, PANEL_JS } from './ui.js';
 import { piecesPhrase, homeBlocks, fillHome } from './ssr.js';
 import { validateSlides, replaceSlider, KINDS as SLIDE_KINDS, MAX_SLIDES } from './slides.js';
+import { commitFiles, ghHeaders } from './commit.js';
 import { validateItems, MAX_ITEMS } from './gallery.js';
 import { pathFor, brandPath, buildIndex, resolve as resolvePath, SECTIONS } from './routes.js';
 import { buildSsr } from './ssr.js';
@@ -442,15 +443,6 @@ function b64(bytes) {
   return btoa(s);
 }
 
-function ghHeaders(env) {
-  return {
-    authorization: 'Bearer ' + env.GITHUB_TOKEN,
-    accept: 'application/vnd.github+json',
-    'user-agent': 'inshield-admin-panel',
-    'content-type': 'application/json'
-  };
-}
-
 /* قراءة ملف من الريبو نفسه (مش من النسخة المنشورة)، عشان التعديل يتكتب فوق
    اللي في الريبو مش فوق نسخة ممكن تكون قديمة. */
 /* الريبو عام، فالقراءة مش محتاجة توكن أصلاً. التوكن بيتحط في الطلب لو موجود،
@@ -474,41 +466,6 @@ async function readRepoFile(env, file) {
   const j = await r.json();
   if (!j || typeof j.content !== 'string') return null;
   return atob(j.content.replace(/\n/g, ''));
-}
-
-/* One atomic commit for every file the panel touches, against the live head.
-   files: [{path, content}] where content is a string (text) or Uint8Array,
-   or {path, content: null} to delete. */
-async function commitFiles(env, message, files) {
-  const repo = env.GITHUB_REPO || 'mahmoudsherif96/inshield-catalogue';
-  const get = async (p) => {
-    const r = await fetch('https://api.github.com' + p, { headers: ghHeaders(env) });
-    if (!r.ok) throw new Error('github ' + p + ' ' + r.status);
-    return r.json();
-  };
-  const post = async (p, body, method) => {
-    const r = await fetch('https://api.github.com' + p, { method: method || 'POST', headers: ghHeaders(env), body: JSON.stringify(body) });
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error('github ' + p + ' ' + r.status + ' ' + (j.message || ''));
-    return j;
-  };
-  const ref = await get('/repos/' + repo + '/git/ref/heads/main');
-  const headSha = ref.object.sha;
-  const head = await get('/repos/' + repo + '/git/commits/' + headSha);
-  const tree = [];
-  for (const f of files) {
-    if (f.content === null) { tree.push({ path: f.path, mode: '100644', type: 'blob', sha: null }); continue; }
-    const bytes = typeof f.content === 'string' ? new TextEncoder().encode(f.content) : f.content;
-    const blob = await post('/repos/' + repo + '/git/blobs', { content: b64(bytes), encoding: 'base64' });
-    tree.push({ path: f.path, mode: '100644', type: 'blob', sha: blob.sha });
-  }
-  const newTree = await post('/repos/' + repo + '/git/trees', { base_tree: head.tree.sha, tree });
-  const commit = await post('/repos/' + repo + '/git/commits', { message, tree: newTree.sha, parents: [headSha] });
-  const upd = await fetch('https://api.github.com/repos/' + repo + '/git/refs/heads/main', {
-    method: 'PATCH', headers: ghHeaders(env), body: JSON.stringify({ sha: commit.sha, force: false })
-  });
-  if (!upd.ok) throw new Error('github ref update ' + upd.status);
-  return { sha: commit.sha, url: 'https://github.com/' + repo + '/commit/' + commit.sha };
 }
 
 /* ---- ألوان الموقع ----------------------------------------------------------
