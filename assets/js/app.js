@@ -1209,6 +1209,21 @@
     if (sprite) png = '/assets/img/pages/' + sprite.file;
     return { entry: hit, items: items, png: png, sprite: sprite };
   }
+  /* كل مسار صورة جوه البيانات لازم يبدأ بـ/ . الصفحة بقت على
+     /brands/<ماركة>/<slug>، والمسار النسبي بيتحسب من مكان الصفحة فبيبقى
+     /brands/bmw/assets/... ويرجع 404: صور الصالون والكروت كلها بتقع على أي
+     مسار عميق. التعديل هنا مرة واحدة على البيانات وقت التحميل، مش على 105
+     سطر بيرسم صور. أي قيمة بتبدأ بـassets/ بتاخد / قدامها. */
+  function absAssets(v) {
+    if (typeof v === 'string') return v.indexOf('assets/') === 0 ? '/' + v : v;
+    if (Array.isArray(v)) { for (var i = 0; i < v.length; i++) v[i] = absAssets(v[i]); return v; }
+    if (v && typeof v === 'object') {
+      for (var k in v) if (Object.prototype.hasOwnProperty.call(v, k)) v[k] = absAssets(v[k]);
+      return v;
+    }
+    return v;
+  }
+
   function loadPages() {
     function get(u) {
       return fetch(u, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : { entries: [] }; })
@@ -1216,7 +1231,7 @@
     }
     return Promise.all([get('/assets/data/pages-manifest.json'), get('/assets/data/legends-index.json')])
       .then(function (res) {
-        PAGES = (res[0] && (res[0].pages || res[0].entries)) || [];
+        PAGES = absAssets((res[0] && (res[0].pages || res[0].entries)) || []);
         /* جدول المفاتيح: الاسم العربي للقطعة -> اسمها الإنجليزي المعتمد.
            الليجند هو اللي بيحدد القطع، والجدول بيدّي كل قطعة اسم واحد بس،
            فمستحيل قطعتين مختلفتين ياخدوا نفس الاسم الإنجليزي. */
@@ -5006,7 +5021,7 @@
       .catch(function () { BRAND_LOGOS = {}; });
     logosReady.then(function () { return fetch('/assets/data/catalogue.json', { cache: 'no-cache' }); })
       .then(function (r) { if (!r.ok) throw new Error('catalogue ' + r.status); return r.json(); })
-      .then(function (data) { CAT = foldDeep(data);
+      .then(function (data) { CAT = absAssets(foldDeep(data));
         if (CAT.yearWindow && CAT.yearWindow.length === 2) WINDOW = CAT.yearWindow;
         return loadPages(); })
       .then(function () { init(); bindStage(); })
