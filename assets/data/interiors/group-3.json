@@ -2650,7 +2650,9 @@
    "note": "manufacturer official interior photograph, via autohome.com.cn",
    "why": "a white sheet of paper, taped to the windscreen with green tape, fills the upper right of the frame and a second printed label sits behind it: dealer and transport paperwork stuck on the car, the same class as a stock tag on a cord",
    "date": "2026-12-17",
-   "pulled_reason": "a white sheet of paper, taped to the windscreen with green tape, fills the upper right of the frame and a second printed label sits behind it: dealer and transport paperwork stuck on the car, the same class as a stock tag on a cord"
+   "pulled_reason": "a white sheet of paper, taped to the windscreen with green tape, fills the upper right of the frame and a second printed label sits behind it: dealer and transport paperwork stuck on the car, the same class as a stock tag on a cord",
+   "superseded_by": "assets/img/interiors/avatr-07-2025-2027.jpg?v=2",
+   "superseded_note": "a different frame of the same row was placed on 17 Dec (autohome 7652 specid 74886, 2026 model year, no paperwork in frame), so this record no longer forbids a photo on the row"
   },
   {
    "model": "volkswagen-tiguan-2020-2023",
