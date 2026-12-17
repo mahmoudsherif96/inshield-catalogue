@@ -119,7 +119,14 @@ export function piecesPhrase(n) {
 function modelBlock(brand, model, cards, wa) {
   const yrs = yearsText(model);
   const pieces = model.pieces || [];
-  const n = pieces.length;
+  /* العدد اللي بيتكتب هنا لازم يبقى نفس اللي الزائر بيشوفه في الصفحة الحقيقية:
+     الصفوف سبع مجموعات، بس الشارات المرقّمة ١٢ (3-4 و5-6 و9-12 كل واحدة
+     شارة بكذا رقم). العدد القديم كان بيعد الصفوف فيقول 7 والصفحة بتقول 12. */
+  const n = pieces.reduce((sum, p) => {
+    const m = String((p && p.n) || '').match(/^(\d+)\s*-\s*(\d+)$/);
+    if (m) return sum + Math.max(0, (+m[2]) - (+m[1]) + 1);
+    return sum + 1;
+  }, 0);
   const ar = nameAr(brand, model), en = nameEn(brand, model);
   const bpath = brandPath(brand.id);
   const piecesNote = pieces.map((p) => p.ar).filter(Boolean).slice(0, 3).join('، ');
@@ -151,6 +158,9 @@ function modelBlock(brand, model, cards, wa) {
   /* الرسم الأول، وبعده صورة الصالون، ولو مفيش ولا واحد منهم الصفحة ما تقفش
      من غير صورة: بيتحط جسم القطع نفسه اللي المتصفح بيرسمه، بنفس الصورة
      ونفس النقط ونفس الليجنيد، مع سطر بيقول إن الرسم لسه قيد التجهيز. */
+  /* الرسم بيظهر هنا كمان (الصفحة دي أول حاجة الزائر والزحف بيشوفوها)، بس
+     محتاج قاعدة عرض في CSS: من غيرها الصورة كانت بتترسم بعرضها الأصلي
+     1116 والعمود بيقصّها، فالقطع الجانبية كانت بتختفي من الناحيتين. */
   const art = card
     ? '<figure class="ap-art"><img src="' + esc(card) + '" alt="' + esc(imgAlt) + '" width="1116" height="1116" loading="lazy" decoding="async"></figure>'
     : (photo ? '<figure class="ap-photo"><img src="' + esc(photo) + '" alt="' + esc(imgAlt) + '" width="1200" height="800" loading="lazy" decoding="async"></figure>'
@@ -176,8 +186,10 @@ function modelBlock(brand, model, cards, wa) {
     crumb([['/', 'الرئيسية'], [bpath, brand.ar || brand.name || ''], [null, (model.name || '') + (yrs ? ' ' + yrs : '')]]) +
     '<section class="ask-panel' + (art ? '' : ' is-solo') + '">' +
       '<div class="ap-txt">' +
-        '<h1 class="ap-name"><span class="ap-ar">' + esc(head) + '</span>' +
-        '<span class="ap-en" dir="ltr">' + esc((n ? 'InShield interior protection kit for ' : 'InShield interior protection kit for ') + en + (yrs ? ' ' + yrs : '') + (n ? ' — ' + n + ' pre-cut pieces' : '')) + '</span></h1>' +
+        /* عنوان واحد للصفحة. السطر الإنجليزي كان جوه نفس الـh1، فالصفحة
+           كانت بتتقري كعنوانين واحد ورا التاني. نزل لسطر نص تحت العنوان. */
+        '<h1 class="ap-name"><span class="ap-ar">' + esc(head) + '</span></h1>' +
+        '<p class="ap-en" dir="ltr">' + esc('InShield interior protection kit for ' + en + (yrs ? ' ' + yrs : '') + (n ? ' — ' + n + ' pre-cut pieces' : '')) + '</p>' +
         (yrs ? '<p class="ap-years">' + esc(yrs) + '</p>' : '') +
         '<p class="ap-line">' + esc(line) + '</p>' +
         pieceList +
@@ -259,19 +271,33 @@ function modelsBlock(cat) {
 }
 
 function electricBlock(cat) {
-  const ids = [];
+  /* مفاتيح القسم في الكتالوج مكتوبة «ماركة/موديل»، والكود القديم كان بيقارنها
+     بـ m.id لوحده، فما كانش بيلاقي ولا واحدة — الصفحة كانت بتتقري «0 موديل»
+     والزائر يشوف 95 بعد ثانيتين. بنحل المفاتيح بنفس طريقة المتصفح. */
   const el = cat.electric || {};
-  (el.models || []).forEach((x) => { ids.push(typeof x === 'string' ? x : (x && (x.id || x.model)) || ''); });
+  const keys = new Set();
+  const add = (raw) => {
+    const str = String(raw == null ? '' : (typeof raw === 'string' ? raw : (raw.id || raw.model || '')));
+    if (!str) return;
+    const parts = str.split('/');
+    if (parts.length > 1) { keys.add(parts[0] + '/' + parts[1]); keys.add(parts[1]); }
+    else keys.add(str);
+  };
+  (el.models || []).forEach(add);
+  (el.ids || []).forEach(add);
   const cards = [];
   (cat.brands || []).forEach((b) => {
     (b.models || []).forEach((m) => {
-      if (ids.indexOf(m.id) > -1 || (el.ids || []).indexOf(m.id) > -1) cards.push(modelCard(b, m));
+      if (keys.has(b.id + '/' + m.id) || keys.has(m.id)) cards.push(modelCard(b, m));
     });
   });
+  const countLine = cards.length
+    ? 'حماية داخلية TPU مقصوصة على المقاس للعربيات الكهربائية اللي عندنا: ' + cards.length + ' موديل.'
+    : 'حماية داخلية TPU مقصوصة على المقاس للعربيات الكهربائية اللي عندنا.';
   return pageOpen(
     crumb([['/', 'الرئيسية'], [null, 'العربيات الكهربائية']]) +
     '<div class="m-head"><h1>العربيات الكهربائية — كيتات حماية داخلية</h1>' +
-    '<p>' + esc('حماية داخلية TPU مقصوصة على المقاس للعربيات الكهربائية اللي عندنا: ' + cards.length + ' موديل.') + '</p></div>' +
+    '<p>' + esc(countLine) + '</p></div>' +
     (cards.length ? grid(cards) : '') +
     '<p class="ap-back"><a href="/models">كل الموديلات</a> · <a href="/brands">كل الماركات</a></p>'
   );

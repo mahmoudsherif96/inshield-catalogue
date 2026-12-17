@@ -1285,7 +1285,10 @@ section:not(.hero)::before { content: none; }
 .head-search { position: relative; display: none; flex: 1 1 240px; max-width: 360px; }
 .head-search input {
   width: 100%; border: 1px solid var(--line-2); background: var(--panel, #fff); border-radius: 12px;
-  padding: 9px 12px 9px 34px; font: inherit; font-size: var(--t3); color: var(--text);
+  /* الأيقونة متثبتة بـinset-inline-start، فالفراغ لازم يكون منطقي كمان. كان
+     padding-left ثابت، ففي العربي الأيقونة على اليمين والفراغ على الشمال،
+     فكانت بتركب على أول كلمة في الـplaceholder. */
+  padding-block: 9px; padding-inline: 34px 12px; font: inherit; font-size: var(--t3); color: var(--text);
 }
 .head-search input:focus { outline: 2px solid rgba(49, 212, 101, 0.45); outline-offset: 1px; }
 .hs-ico { position: absolute; inset-inline-start: 11px; top: 50%; transform: translateY(-50%); width: 17px; height: 17px; fill: #7b8b83; pointer-events: none; }
@@ -2228,6 +2231,10 @@ small, .copy, .foot-credits p { font-size: var(--t12); }
 .ap-photo.is-ext img { object-fit: contain; background: var(--panel, #f6f8f7); }
 /* الرسم على صفحة «اسألنا»: صورة لأماكن القطع، وتحتها سطر بيقول إنه مش كيت مؤكد */
 .ap-art { margin: 0; }
+/* صورة الرسم في الفالباك: بعرض العمود ونسبتها المربعة، مش بعرضها الأصلي
+   1116 اللي كان بيخلي العمود يقصّ القطع اللي على الجناب. */
+.ap-art img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: contain; display: block;
+  border-radius: 12px; border: 1px solid var(--line-2, #dbe4de); background: var(--panel, #f6f8f7); }
 .ap-art .mc-kit-art {
   display: block;
   aspect-ratio: 3 / 2;
@@ -2407,8 +2414,11 @@ small, .copy, .foot-credits p { font-size: var(--t12); }
    والشيك بوكس أصغر. الطول الزيادة بتروح للرسم، اللي العميل بيبص عليه. ---- */
 .kp-list { border-top: 0; }
 .kp-row { padding: 9px 2px; gap: 10px; min-height: 40px; }
-.kp-num { width: 14px; height: auto; border-radius: 0; background: none; color: var(--muted);
-  font-size: var(--t1); font-weight: 700; display: block; text-align: end; }
+/* رقم القطعة في الليجند ممكن يكون مدى («3-4» أو «9-12»)، والصندوق ده كان
+   عرضه 14px، فالمدى كان بيتكسر على كذا سطر ويبان كأن الشرطة اتشالت:
+   «3 4» و«9 10 11 12». العرض بقى تلقائي والسطر مايتكسرش. */
+.kp-num { width: auto; min-width: 14px; height: auto; border-radius: 0; background: none; color: var(--muted);
+  font-size: var(--t1); font-weight: 700; display: block; text-align: end; white-space: nowrap; }
 .kp-names { flex-direction: row; align-items: baseline; gap: 4px 8px; flex-wrap: wrap; }
 .kp-ar { font-size: var(--t3); font-weight: 700; line-height: 1.3; }
 .kp-en { font-size: var(--t1); font-weight: 400; line-height: 1.3; }
@@ -2786,6 +2796,7 @@ html[dir="rtl"] .cc-value { text-align: right; }
   background: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
 .hero-search .hs-go svg { width: 19px; height: 19px; fill: var(--muted); }
 .hero-search .hs-go:hover svg { fill: var(--green-soft); }
+.boot-state { padding-block: clamp(28px, 6vw, 64px); color: var(--muted); font-size: var(--t3); }
 .search-page { padding-block: clamp(18px, 3vw, 34px) clamp(30px, 5vw, 60px); }
 .sp-h { font-size: var(--t5); font-weight: 700; margin: 0 0 clamp(16px, 2.4vw, 26px); }
 .sp-form { margin: 0 0 14px; max-width: none; }
@@ -3446,6 +3457,12 @@ body.has-host-badge .mobile-bar { bottom: calc(60px + env(safe-area-inset-bottom
 @media (max-width: 1199px) {
   .site-head .nav { display: none; }
   .menu-btn { display: inline-grid; }
+}
+/* 320px: صف الهيدر (زر + بحث + لغة + لوجو) كان أوسع من الشاشة، فزر القائمة
+   كان بيتزحلق بره الحافة وبيتقص. مسافة أقل وزر أصغر بيثبتوه في مكانه. */
+@media (max-width: 380px) {
+  .site-head .head-inner { padding-inline: 12px; gap: 10px; }
+  .menu-btn { width: 40px; height: 40px; }
 }
 @media (min-width: 1200px) {
   .site-head .nav { display: flex; }

@@ -5041,7 +5041,23 @@
     }).join('');
   }
 
+  /* الصفحات اللي مالهاش نسخة من السيرفر (زي /search) كانت بتتعرض فاضية:
+     الهيدر والسلايدر وفوق وفوق وفجأة الفوتر، والزائر مش عارف فيه إيه.
+     بنحط سطر تحميل في نفس اللحظة اللي الصفحة بتفتح فيها، وبيتشال أول ما
+     الصفحة الحقيقية ترسم. الرئيسية ليها محتواها، فمش بنلمسه. */
+  var BOOTED = false;
+  function showBootState() {
+    var el = document.getElementById('view-app');
+    if (!el || BOOTED) return;
+    if ((el.innerHTML || '').trim()) return;
+    if (location.pathname === '/' || location.pathname === '') return;
+    el.hidden = false;
+    el.innerHTML = '<div class="wrap page boot-state"><p>' +
+      (LANG === 'en' ? 'Loading the page…' : 'بنجهّز الصفحة…') + '</p></div>';
+  }
+
   function boot() {
+    showBootState();
     cloneNavIntoPanel();
     loadGallery().then(function () { renderWorkStrip(); });
     fetch('/assets/data/reviews.json', { cache: 'no-cache' })
@@ -5057,7 +5073,7 @@
       .then(function (data) { CAT = absAssets(foldDeep(data));
         if (CAT.yearWindow && CAT.yearWindow.length === 2) WINDOW = CAT.yearWindow;
         return loadPages(); })
-      .then(function () { init(); bindStage(); })
+      .then(function () { BOOTED = true; init(); bindStage(); })
       .catch(function (err) {
         var el = document.getElementById('view-app');
         if (el) { el.hidden = false; el.innerHTML = '<div class="wrap" style="padding:48px 0"><p>' +

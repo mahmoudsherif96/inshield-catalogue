@@ -57,7 +57,18 @@ check('the block is inside #view-app', block.length > 1000, block.length);
 const h1 = (block.match(/<h1[^>]*>[\s\S]*?<\/h1>/) || [''])[0];
 check('h1 names the car', h1.includes(one.b.ar) && h1.includes(one.m.name), h1.slice(0, 200));
 check('h1 names the piece count', h1.includes(String((one.m.pieces || []).length)), h1.slice(0, 200));
-check('h1 carries the English name too', h1.includes(one.b.name) && /dir="ltr"/.test(h1), h1.slice(0, 200));
+/* العنوان الإنجليزي بقى سطر نص تحت الـh1 مش جواه: الصفحة كانت بتتقري كعنوانين
+   (عربي وانجليزي) في نفس الوقت. الاسم الإنجليزي لازم يفضل موجود في الصفحة،
+   ولازم يبقى فيه h1 واحد بس. */
+check('the page carries the English name', r1.html.includes(one.b.name) && /class="ap-en"[^>]*dir="ltr"/.test(r1.html), (r1.html.match(/class="ap-en"[^>]*>/) || [''])[0]);
+check('the page has exactly one h1', (r1.html.match(/<h1[\s>]/g) || []).length === 1, (r1.html.match(/<h1[\s>]/g) || []).length);
+/* العدد في العنوان لازم يبقى عدد الشارات المرقّمة (1,2,3-4,5-6,7,8,9-12 = 12)،
+   مش عدد صفوف المجموعات (7) — ده كان الفرق اللي الزائر كان بيشوفه. */
+const badgeCount = (one.m.pieces || []).reduce((sum, pc) => {
+  const mm = String(pc.n || '').match(/^(\d+)\s*-\s*(\d+)$/);
+  return sum + (mm ? (+mm[2]) - (+mm[1]) + 1 : 1);
+}, 0);
+check('h1 names the badge count, not the row count', h1.includes(String(badgeCount) + ' قطعة'), { badgeCount, h1: h1.slice(0, 120) });
 for (const pc of (one.m.pieces || []).slice(0, 4)) {
   check('piece in the html: ' + pc.en, r1.html.includes(pc.en) && r1.html.includes(pc.ar), pc);
 }
