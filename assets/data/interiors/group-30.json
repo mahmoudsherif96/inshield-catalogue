@@ -65,7 +65,7 @@
   },
   {
    "model": "renault-megane-series-5-4-facelift-2020-2027",
-   "file": "assets/img/interiors/renault-megane-2020-2027-megane4-facelift-oem.jpg",
+   "file": "assets/img/interiors/renault-megane-series-5-4-facelift-2020-2027-oem.jpg",
    "title": "Renault Megane Series 5&4 Facelift",
    "artist": "Manufacturer press (Renault Suisse media, New Megane press kit)",
    "license": "manufacturer-press",
@@ -89,7 +89,8 @@
     267
    ],
    "thumb_sha256": "edb5e7d0e452a6997a315f39b04253e29a5db44e211bb1e21cf1c407557b20ce",
-   "years_hit": []
+   "years_hit": [],
+   "note_file_rename": "renamed to start with the row id, which the deploy gate requires"
   },
   {
    "model": "renault-duster-2022-2027",
