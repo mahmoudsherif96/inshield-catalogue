@@ -1,6 +1,6 @@
 {
  "note": "group-2 interiors: sourced by brand group (Cadillac, Volkswagen, Haval, Changan, Kia, Geely, Land Rover, BAIC, Chevrolet, Porsche, Skoda, Zeekr, Citroen, GAC, Peugeot, Toyota, Bentley, Deepal). One photo may serve several catalogue rows of the same generation; shares_cabin_with records which. Sources are Wikimedia Commons plus, where marked evidence=official-importer, the Egyptian importer gallery; every photo was inspected by eye.",
- "count": 146,
+ "count": 149,
  "entries": [
   {
    "model": "bentley-bentayga-2021-2024",
@@ -1983,6 +1983,60 @@
    "bytes": 188918,
    "date": "2026-12-17",
    "serve_as": "assets/img/interiors/haval-dargo-2022.jpg?v=2"
+  },
+  {
+   "model": "geely-coolray-2027",
+   "file": "assets/img/interiors/geely-coolray-2027.jpg",
+   "title": "Geely Coolray cabin head-on: dash, centre screen, console and shifter, both front seats",
+   "artist": "Autohome (汽车之家) interior gallery, 2027 model year, series 4701 spec 79392",
+   "license": "© Autohome (汽车之家), not licensed for redistribution; gallery image used at the client's direction",
+   "license_class": "editorial",
+   "source_page": "https://car.autohome.com.cn/pic/series/4701-10.html",
+   "evidence": "gallery-site",
+   "years_hit": [
+    2027
+   ],
+   "note": "Frame from autohome series 4701, spec 79392 (2027 model year), gallery frame 1, 3840x2880 original, composed to the 1200x800 card template with a centred 3:2 crop. Retouched: the centre screen was replaced with a neutral dark panel over rect (1572,966)-(2286,1380) in the original; the bezel, the dash and everything outside the glass are untouched. No watermark in the crop zone. Replaces the 2024 Coolray frame that came off this row on 17 Dec for being an earlier car's cabin on a 2027 row.",
+   "md5": "00b9c8fc9920f9227f80828a64bd7df8",
+   "bytes": 166806,
+   "date": "2026-12-17",
+   "serve_as": "assets/img/interiors/geely-coolray-2027.jpg?v=3"
+  },
+  {
+   "model": "rising-r7-2022",
+   "file": "assets/img/interiors/rising-r7-2022.jpg",
+   "title": "Rising R7 cabin head-on: dash, full-width display, console and shifter, both front seats",
+   "artist": "Autohome (汽车之家) interior gallery, 2022 model year, series 6072 spec 50231",
+   "license": "© Autohome (汽车之家), not licensed for redistribution; gallery image used at the client's direction",
+   "license_class": "editorial",
+   "source_page": "https://car.autohome.com.cn/pic/series/6072-10.html",
+   "evidence": "gallery-site",
+   "years_hit": [
+    2022
+   ],
+   "note": "Frame from autohome series 6072, spec 50231 (2022 model year), gallery frame 1, 1920x1440 original, composed to the 1200x800 card template with a centred 3:2 crop. Retouched: the media widget on the right of the display was replaced with a neutral dark panel over polygon (1262,530)-(1627,530)-(1627,706)-(1262,701) in the original; the nav map and the rest of the display are untouched. The wheel carries the Rising R, which is the marque on this row, so the badge is correct here. Replaces the frame pulled on 17 Dec for carrying the wrong badge on a row sold as MG.",
+   "md5": "c4d7a5e9e89f9701d29b1bcfc6f88575",
+   "bytes": 149460,
+   "date": "2026-12-17",
+   "serve_as": "assets/img/interiors/rising-r7-2022.jpg?v=2"
+  },
+  {
+   "model": "land-rover-range-rover-interior-protection-kit-2023-2024",
+   "file": "assets/img/interiors/land-rover-range-rover-interior-protection-kit-2023-2024.jpg",
+   "title": "Range Rover L460 cabin head-on: dash, centre screen, console and shifter, both front seats",
+   "artist": "Autohome (汽车之家) interior gallery, 2023 model year, series 69 spec 55701",
+   "license": "© Autohome (汽车之家), not licensed for redistribution; gallery image used at the client's direction",
+   "license_class": "editorial",
+   "source_page": "https://car.autohome.com.cn/pic/series/69-10.html",
+   "evidence": "gallery-site",
+   "years_hit": [
+    2023
+   ],
+   "note": "Frame from autohome series 69, spec 55701 (2023 model year), gallery frame 1, 3840x2880 original, composed to the 1200x800 card template with a centred 3:2 crop. Retouched: a green dealer plate behind the windscreen in the right third was removed over polygon (3192,330)-(3426,312)-(3444,446)-(3210,470) in the original and filled from the clean dark strip immediately left of it. The workshop visible through the windscreen was left as is, deliberately. Replaces the frame pulled on 17 Dec for a black display card with a QR code standing on the dash.",
+   "md5": "ad9d709b3eb503f37dffd5159b3942b0",
+   "bytes": 175974,
+   "date": "2026-12-17",
+   "serve_as": "assets/img/interiors/land-rover-range-rover-interior-protection-kit-2023-2024.jpg?v=2"
   }
  ],
  "pulled": [
@@ -2019,22 +2073,6 @@
    "why": "A white sheet lies over the dash inside the cabin; paperwork in the cabin fails the standard"
   },
   {
-   "model": "land-rover-range-rover-interior-protection-kit-2023-2024",
-   "file": "assets/img/interiors/land-rover-range-rover-interior-protection-kit-2023-2024.jpg",
-   "title": "Land Rover Range Rover Autobiography L460 Deep Garnet (1).jpg",
-   "artist": "Damian B Oh",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Land_Rover_Range_Rover_Autobiography_L460_Deep_Garnet_(1).jpg",
-   "source_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Land%20Rover%20Range%20Rover%20Autobiography%20L460%20Deep%20Garnet%20(1).jpg",
-   "evidence": "commons-search",
-   "years_hit": [],
-   "note": "Range Rover L460 cabin",
-   "pulled_reason": "A black display card with a QR code and a web address stands on the dash inside the windscreen, centred and legible at card size",
-   "pulled_at": "2026-12-17",
-   "why": "A black display card with a QR code and a web address stands on the dash inside the windscreen, centred and legible at card size"
-  },
-  {
    "model": "baojun-yunhai-2024",
    "file": "assets/img/interiors/mg-yunhai-2024.jpg",
    "title": "stamped3-mg-yunhai-2024.jpg",
@@ -2054,23 +2092,6 @@
    "superseded_note": "the same frame comes back under the row's new id. The pull reason was the badge, and the badge is the row's own marque since mg-yunhai-2024 was renamed baojun-yunhai-2024 at 03:00: the pull was made on the pre-rename identity."
   },
   {
-   "model": "rising-r7-2022",
-   "file": "assets/img/interiors/mg-r7-2022.jpg",
-   "title": "stamped3-mg-r7-2022.jpg",
-   "artist": "ZOL (中关村在线)",
-   "license": "editorial use, credited",
-   "license_class": "editorial",
-   "source_page": "https://detail.zol.com.cn/2132/2131572/pic.shtml",
-   "source_url": "https://detail.zol.com.cn/2132/2131572/pic.shtml",
-   "evidence": "ZOL gallery photo of 飞凡R7 2025款 都市版 (中控方向盘), read by eye at full size: clean cabin, the marque's own badge on the wheel, nothing printed inside the glass, no watermark, no dealer signage, no price paper, no people, left-hand drive. Photographed year 2025 recorded as photographed; trim not verified against the supplier sheet, the model year and cabin generation are what was verified. photographed car is the 2025款, the row is 2022: the 2022款 and 2025款 share the same 43-inch triple-screen dash, the same vents, the same flat-bottom wheel and the same tan leather, so the cabin is unchanged between the two years. The photographed year is recorded as it is, not adjusted to the row.",
-   "years_hit": [
-    2025
-   ],
-   "md5": "b2d583ef6e9132758cb7dd3761a48353",
-   "date": "2026-12-17",
-   "why": "badge: the wheel carries the Roewe R, which is not the badge of the marque on the row. Sister product sold under a different badge in Egypt; the cabin matches, the badge does not."
-  },
-  {
    "model": "haval-f7x-interior-protection-kit-2022",
    "file": "assets/img/interiors/haval-f7x-interior-protection-kit-2022.jpg",
    "title": "2025 Haval F7x Premium 4WD interior.jpg",
@@ -2085,23 +2106,6 @@
    "date": "2026-12-17",
    "why": "wrong generation: the frame is a 2025 Haval F7x on a row that is 2022 only, so it shows a later car's cabin than the row sells.",
    "now_shows": "drawing, 3 pieces, no photograph; the jpg and the card thumbnail both 404"
-  },
-  {
-   "model": "geely-coolray-2027",
-   "file": "assets/img/interiors/geely-coolray-2027.jpg",
-   "title": "Geely Coolray 2024 dashboard view",
-   "artist": "Zigwheels Philippines gallery",
-   "license": "editorial gallery photo",
-   "license_class": "editorial",
-   "source_page": "https://www.zigwheels.ph/",
-   "evidence": "editorial-gallery",
-   "years_hit": [],
-   "note": "Coolray 2027 row: own file, straight-on dash",
-   "serve_as": "assets/img/interiors/geely-coolray-2027.jpg?v=2",
-   "md5": "9d84e752a693211f1919d9fe64d8dcfc",
-   "date": "2026-12-17",
-   "why": "wrong generation: the frame is a 2024 Coolray on a 2027 row, an earlier car's cabin than the row sells.",
-   "now_shows": "drawing, 7 pieces, no photograph; the jpg and the card thumbnail both 404"
   }
  ],
  "superseded_entries": [

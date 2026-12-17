@@ -26582,7 +26582,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": null,
+     "interior": "assets/img/interiors/geely-coolray-2027.jpg?v=3",
      "ownPageOnly": true
     },
     {
@@ -27783,7 +27783,7 @@
        "canonical": "Door Handle Trim"
       }
      ],
-     "interior": null
+     "interior": "assets/img/interiors/land-rover-range-rover-interior-protection-kit-2023-2024.jpg?v=2"
     },
     {
      "id": "land-rover-range-rover-sport-2023-2027",
@@ -54990,7 +54990,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": null
+     "interior": "assets/img/interiors/rising-r7-2022.jpg?v=2"
     }
    ]
   },
