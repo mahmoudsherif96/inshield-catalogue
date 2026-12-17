@@ -63,6 +63,18 @@ const owner = (p, o) => call(p, Object.assign({}, o, { headers: Object.assign({ 
 const baseHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const shipped = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/data/slides.json'), 'utf8')).slides;
 
+/* الشرائح بقت بتشاور على صور اترفعت من اللوحة (admin-*) وبتقعد في التخزين،
+   مش في الريبو لوحدها. النشر بيرفض شريحة صورتها مش في التخزين، فالتست بيحط
+   صور الشرائح المنشورة في التخزين المزيف الأول، زي ما هي موجودة في الإنتاج. */
+for (const s of shipped) {
+  for (const p of [s.img, s.imgD]) {
+    const base = String(p || '').split('/').pop();
+    if (!/^admin-/.test(base)) continue;
+    const f = path.join(ROOT, String(p));
+    if (fs.existsSync(f)) store.set('img:' + base, new Uint8Array(fs.readFileSync(f)));
+  }
+}
+
 /* ---------- 1. الصفحة قبل أي نشر: السلايدر زي ملفه ---------- */
 let html = await home();
 /* الرئيسية بقت بتحمل أقسامها من السيرفر كمان، فالمقارنة الحرفية مع الملف

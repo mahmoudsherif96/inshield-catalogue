@@ -134,14 +134,29 @@ r = await editor('/api/admin/slides/draft', { method: 'POST', headers: J(), body
 check('an invalid draft is refused', r.status === 400, r.status);
 
 /* ---------- 5. النشر ---------- */
+/* الشرائح المنشورة بقت بتشاور على صورة اترفعت من اللوحة (admin-*) وبتقعد في
+   التخزين مش في الريبو لوحده. النشر بيرفض أي صورة admin- مش في التخزين،
+   فبنحط صور الملف في التخزين المزيف زي ما هي موجودة في الإنتاج. */
+for (const s of data.slides) {
+  for (const p of [s.img, s.imgD]) {
+    const base = String(p || '').split('/').pop();
+    if (!/^admin-/.test(base)) continue;
+    const f = path.join(ROOT, String(p));
+    if (fs.existsSync(f)) store.set('img:' + base, new Uint8Array(fs.readFileSync(f)));
+  }
+}
 store.set('img:admin-test.webp', new TextEncoder().encode('x'));
 store.set('img:admin-test-d.webp', new TextEncoder().encode('y'));
 lastTree = null;
 r = await owner('/api/admin/slides/publish', { method: 'POST', headers: J(), body: JSON.stringify({ slides: withNew }) });
 let pub = await r.json();
 check('publish succeeds', r.status === 200 && pub.ok, pub);
-check('publish commits exactly the data, the page and the two new images', !!lastTree && lastTree.tree.length === 4, lastTree && lastTree.tree.map((t) => t.path));
 const paths = (lastTree.tree || []).map((t) => t.path).sort();
+/* الشرائح المنشورة بقت بتشاور على صور اترفعت من اللوحة، والنشر بيحطها في الكوميت
+   مع الملفين. فالعدد المتوقع = slides.json + index.html + كل صورة admin- في الشرائح. */
+const adminImgs = new Set();
+for (const s of withNew) for (const q of [s.img, s.imgD]) { const b = String(q || '').split('/').pop(); if (/^admin-/.test(b)) adminImgs.add('assets/img/hero/' + b); }
+check('publish commits the data, the page and every admin- image the slides use', !!lastTree && lastTree.tree.length === 2 + adminImgs.size && [...adminImgs].every((q) => paths.indexOf(q) !== -1), lastTree && lastTree.tree.map((t) => t.path));
 check('the commit writes slides.json and index.html', paths.indexOf('assets/data/slides.json') !== -1 && paths.indexOf('index.html') !== -1, paths);
 check('the new images go to assets/img/hero/', paths.indexOf('assets/img/hero/admin-test.webp') !== -1 && paths.indexOf('assets/img/hero/admin-test-d.webp') !== -1, paths);
 check('the draft is cleared after publishing', !store.has('slides:draft'));

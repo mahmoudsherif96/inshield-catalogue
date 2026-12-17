@@ -5,7 +5,10 @@ import path from 'node:path';
    والأهم: الفالباك. لو القايمة باظت الصفحة بتتخدم من آخر نسخة ناجحة، ومفيش صفحة بيضا.
    Run: HASH=... PW=... SESS=... node test/home.test.mjs */
 const ROOT = path.resolve('.');
-const dist = path.join(ROOT, 'dist');
+/* الموقع المنشور بيخدم نسخة من الريبو نفسه (الديبلوي بينسخ assets و index.html
+   زي ما هما). زمان كان التست بيخدم ./dist المحلي، ولما index.html اتغير النهاردة
+   بقي بيقارن صفحة النهاردة بملف من امبارح ويفشل من غير عيب حقيقي. */
+const dist = ROOT;
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8' };
 const ASSETS = {
   async fetch(req) {
