@@ -1,226 +1,227 @@
 {
-  "group": "group-4b",
-  "brands": [
-    "chevrolet",
-    "ford",
-    "hongqi",
-    "hyundai",
-    "porsche"
-  ],
-  "note": "batch 4 lane (Porsche/GAC/Chevrolet/Deepal/Geely/JAC/Hongqi/AION/Lexus/Honda/Rolls-Royce/Jaecoo/Great Wall/Hyundai/Mitsubishi/Ford) staged interiors; this lane only; one row per photo, no shared files",
-  "entries": [
-    {
-      "model": "chevrolet-corvette-interior-protection-kit-2025-2026",
-      "file": "assets/img/interiors/chevrolet-corvette-interior-protection-kit-2025-2026.jpg",
-      "title": "Corvette C8 interior.jpg",
-      "artist": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:MN&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:MN (page does not exist)\">MN</a>",
-      "license": "CC BY-SA 4.0",
-      "license_class": "licensed",
-      "source_page": "https://commons.wikimedia.org/wiki/File%3ACorvette_C8_interior.jpg",
-      "evidence": "commons-file, cabin matches the generation on the source page; wheel badge confirms brand",
-      "years_hit": []
-    },
-    {
-      "model": "deepal-s09-2025",
-      "file": "assets/img/interiors/deepal-s09-2025.jpg",
-      "title": "深蓝S09  深蓝汽车 1/916张图片大全_汽车图库-汽车之家",
-      "artist": "汽车之家 autohome (third-party photo)",
-      "license": "unclear",
-      "license_class": "unclear",
-      "source_page": "https://www.autohome.com.cn/cars/imgs-7979-x-10-x/0.html",
-      "evidence": "autohome 中控 interior gallery, image 1 of the series gallery; page names the model and the gallery is 2025款; GWM/GAC/Deepal badge on the wheel matches the row",
-      "years_hit": []
-    },
-    {
-      "model": "geely-ex5-2024-2027",
-      "file": "assets/img/interiors/geely-ex5-2024-2027.jpg",
-      "title": "银河E5 2024款 530km 星舰版 吉利银河 1/168张图片大全_汽车内饰图库-汽车之家",
-      "artist": "汽车之家 autohome (third-party photo)",
-      "license": "unclear",
-      "license_class": "unclear",
-      "source_page": "https://www.autohome.com.cn/cars/imgs-7650-67423-10-x/0.html",
-      "evidence": "autohome interior gallery for the 银河E5 2024款 spec; page names the model, the year and the trim; Geely Galaxy badge on the wheel, Flyme Sound dash speaker and the floating instrument match the EX5",
-      "years_hit": [
-        2024
-      ]
-    }
-  ],
-  "pulled": [
-    {
-      "model": "gac-empow-2024-2027",
-      "why": "dealer signage and plates in the glass band",
-      "title": "影豹  广汽传祺 1/1291张图片大全_汽车内饰图库-汽车之家",
-      "artist": "汽车之家 autohome (third-party photo)",
-      "license": "unclear",
-      "license_class": "unclear",
-      "source_page": "https://www.autohome.com.cn/cars/imgs-5944-x-10-x/0.html",
-      "years_hit": [],
-      "evidence": "autohome 中控 interior gallery, image 1 of the series gallery; page names the model and the gallery is 2025款; GWM/GAC/Deepal badge on the wheel matches the row",
-      "superseded_by": "assets/img/interiors/gac-empow-2024-2027.jpg"
-    },
-    {
-      "model": "mg-r7-2022",
-      "why": "motor-show stand shot: eight or more people standing around the car in the glass band, a Chinese-language stand sign, IM stand branding and an F3 sign all legible"
-    },
-    {
-      "model": "mg-d7-2023",
-      "why": "CG render, not a photograph: cloudless even sky, flat gradient horizon through the glass, no dust or camera reflection in the gloss, rendered scene on the screen"
-    },
-    {
-      "model": "haval-h5-interior-protection-kit-2020",
-      "why": "a shopping mall behind the glass with a large red and yellow poster reading TOYS STAR in letters, plus Chinese characters on the same poster",
-      "superseded_by": "assets/img/interiors/haval-h5-interior-protection-kit-2020.jpg?v=2",
-      "title": "haval-h5-interior-protection-kit-2020-1a60843b.jpg",
-      "artist": "Autohome (汽车之家)",
-      "license": "editorial use, credited",
-      "license_class": "editorial",
-      "source_page": "https://www.autohome.com.cn/spec/31226/",
-      "source_url": "https://car2.autoimg.cn/cardfs/product/g23/M03/6D/02/1024x0_1_q95_autohomecar__wKgFXFnMy4yARkVJAAcQzJw9qVs162.jpg",
-      "years_hit": [
-        2018,
-        2020
-      ],
-      "evidence": "autohome 实拍 (real photo) of 2018款 经典版 2.0T 手动两驱精英型, read by eye at full size 02:19: no watermark, no third-party name or logo in frame, no person, left-hand drive; photographed year 2018款 哈弗H5经典 经典版 2.0T 手动两驱精英型 recorded as it is in the manifest"
-    },
-    {
-      "model": "honda-stepwgn-2022-2027",
-      "why": "a crowd in a street or market fills the windscreen, a dozen or more figures walking",
-      "title": "Honda STEPWGN SPADA・Cool Spirit Honda SENSING (DBA-RP3) interior",
-      "artist": "Tokumeigakarinoaoshima",
-      "license": "CC BY-SA 4.0",
-      "license_class": "commons",
-      "source_page": "https://commons.wikimedia.org/wiki/File:Honda_STEPWGN_SPADA%E3%83%BBCool_Spirit_Honda_SENSING_(DBA-RP3)_interior.jpg",
-      "years_hit": [],
-      "evidence": "commons-file"
-    },
-    {
-      "model": "baic-x55-2023-2027",
-      "file": "assets/img/interiors/baic-x55-2023-2027.jpg",
-      "md5": "f86d7f4159576793680cc5feace27272",
-      "date": "2026-12-16",
-      "why": "PRINTED MATERIAL ON THE GLASS: a printed A4 specification sheet is taped to the inside of the windscreen at the driver side, its heading and rows of text legible in mirror image.",
-      "title": "Baic X55 Automesse Ludwigsburg 2023 1X7A0077",
-      "artist": "Alexander-93",
-      "license": "CC BY-SA 4.0",
-      "license_class": "commons",
-      "source_page": "https://commons.wikimedia.org/wiki/File:Baic_X55_Automesse_Ludwigsburg_2023_1X7A0077.jpg",
-      "years_hit": [],
-      "evidence": "commons-file"
-    },
-    {
-      "model": "gac-m8-2024",
-      "why": "a person is in the frame",
-      "superseded_by": "assets/img/interiors/gac-m8-2024.jpg?v=2",
-      "years_hit": [],
-      "evidence": "card delivered by the interiors lane with the lockup area clear at x964-1091 y741-785, InShield lockup stamped by this lane from the identical region of the existing cards (pixel-identical across four of them); photograph read by eye at full size: no watermark, no third-party name or logo in frame, no person, left-hand drive. Source records not supplied with this batch.",
-      "provenance_note": "the photo that was pulled here was wired without a ledger entry, so no attribution was ever recorded for it; the row now carries a different photo with its own record in group-2.json"
-    },
-    {
-      "model": "lexus-is-2021-2024",
-      "why": "a person is in the frame",
-      "superseded_by": "assets/img/interiors/lexus-is-2021-2024.jpg?v=2",
-      "title": "lexus-is-2021-2024-b50e851f.jpg",
-      "artist": "Lexus USA Newsroom",
-      "license": "manufacturer press use, credited",
-      "license_class": "manufacturer press",
-      "source_page": "https://pressroom.lexus.com/",
-      "source_url": "https://lexus-cms-media.s3.us-east-2.amazonaws.com/wp-content/uploads/2020/09/2021_Lexus_IS_350_F-Sport_Ultra_White_046-1500x900.jpg",
-      "years_hit": [
-        2021
-      ],
-      "evidence": "manufacturer press photo from the 2021 IS vehicle page, read by eye at full size 02:19: 3/4 driver-side cabin frame, wheel to the left, full dash and console visible, no watermark, no third-party branding, no person"
-    },
-    {
-      "model": "mercedes-benz-eqc-class-2020-2024",
-      "why": "a person is in the frame",
-      "superseded_by": "assets/img/interiors/mercedes-benz-eqc-class-2020-2024.jpg?v=2",
-      "title": "mercedes-benz-eqc-class-2020-2024-d64deb9d.jpg",
-      "artist": "Autohome (汽车之家)",
-      "license": "editorial use, credited",
-      "license_class": "editorial",
-      "source_page": "https://www.autohome.com.cn/spec/57319/",
-      "source_url": "https://car2.autoimg.cn/cardfs/product/g25/M07/F6/BB/1024x0_1_q95_autohomecar__ChtliGLI-BWAVdbIAC4ZEeaA7ZQ200.jpg",
-      "years_hit": [],
-      "evidence": "autohome 实拍 (real photo) of 2022款 改款 EQC 400 4MATIC, read by eye at full size 02:19: no watermark, no third-party name or logo in frame, no person, left-hand drive"
-    },
-    {
-      "model": "xpeng-p7-2024-2027",
-      "why": "a person is in the frame",
-      "superseded_by": "assets/img/interiors/xpeng-p7-2024-2027.jpg?v=2",
-      "title": "xpeng-p7-2024-2027-011a5c26.jpg",
-      "artist": "Autohome (汽车之家)",
-      "license": "editorial use, credited",
-      "license_class": "editorial",
-      "source_page": "https://www.autohome.com.cn/spec/75159/",
-      "source_url": "https://car2.autoimg.cn/cardfs/product/g33/M05/01/69/1024x0_1_q95_autohomecar__ChxpVmq8fBKAMXNBAEIA_GNyNik422.jpg",
-      "years_hit": [],
-      "evidence": "autohome 实拍 (real photo) of 2026款 增程 1550 Max 旗舰版, read by eye at full size 02:19: no watermark, no third-party name or logo in frame, no person, left-hand drive"
-    },
-    {
-      "model": "changan-cs35-plus-interior-protection-kit-2019-2021",
-      "why": "a person is in the frame",
-      "title": "changan-cs35-plus-dashboard-view-657292.png",
-      "artist": "Sibra (Saudi dealer)",
-      "license": "dealer marketing image, used with the client's decision to put every photo on our own background",
-      "license_class": "official",
-      "source_page": "https://www.sibra.com/sa/en/new-cars/changan/cs35-plus/images",
-      "years_hit": [],
-      "evidence": "official-importer"
-    },
-    {
-      "model": "chevrolet-tahoe-interior-protection-kit-2014",
-      "why": "legible printed material in the frame",
-      "title": "TAHOE太浩 interior (autohome official gallery)",
-      "artist": "Manufacturer",
-      "license": "Manufacturer press image",
-      "license_class": "official-press",
-      "source_page": "https://www.autohome.com.cn/cars/imgs-2854-x-10-x/0.html",
-      "years_hit": [],
-      "evidence": "manufacturer-press-gallery"
-    },
-    {
-      "model": "cadillac-escalade-2021-2024",
-      "why": "wrong car: an Escalade IQ cabin, not this row",
-      "title": "2025 Cadillac Escalade IQ Interior",
-      "artist": "Wlb5V",
-      "license": "CC BY-SA 4.0",
-      "license_class": "commons",
-      "source_page": "https://commons.wikimedia.org/wiki/File:2025_Cadillac_Escalade_IQ_Interior.jpg",
-      "years_hit": [],
-      "evidence": "commons-file"
-    },
-    {
-      "model": "im-5-2025",
-      "why": "the provenance names an IM L6 2026, and the row is IM 5 single year 2025: different model and different year, so the photograph was refused rather than caveated",
-      "superseded_by": "assets/img/interiors/im-5-2025.jpg",
-      "years_hit": [],
-      "evidence": "card delivered by the interiors lane with the lockup area clear at x964-1091 y741-785, InShield lockup stamped by this lane from the identical region of the existing cards (pixel-identical across four of them); photograph read by eye at full size: no watermark, no third-party name or logo in frame, no person, left-hand drive. Source records not supplied with this batch.",
-      "provenance_note": "the photo that was pulled here was wired without a ledger entry, so no attribution was ever recorded for it; the row now carries a different photo with its own record in group-2.json"
-    },
-    {
-      "model": "chevrolet-camaro-interior-protection-kit-2023-2024",
-      "file": "assets/img/interiors/chevrolet-camaro-interior-protection-kit-2023-2024.jpg",
-      "pulled_reason": "Shows a modern Chevrolet crossover or EV cabin with a wide twin-screen dash and a fully digital cluster, not the sixth-generation Camaro the row names; no provenance recorded",
-      "pulled_at": "2026-12-17"
-    },
-    {
-      "model": "chevrolet-blazer-interior-protection-kit-2023-2024",
-      "file": "assets/img/interiors/chevrolet-blazer-interior-protection-kit-2023-2024.jpg",
-      "pulled_reason": "A yellow and white dealer tag on a cord hangs inside the cabin, with blue protective film on the floor",
-      "pulled_at": "2026-12-17"
-    },
-    {
-      "model": "chevrolet-colorado-interior-protection-kit-2023-2024",
-      "file": "assets/img/interiors/chevrolet-colorado-interior-protection-kit-2023-2024.jpg",
-      "pulled_reason": "A yellow dealer tag hangs inside the cabin on the passenger side",
-      "pulled_at": "2026-12-17"
-    },
-    {
-      "model": "toyota-highlander-2021-2024",
-      "file": "assets/img/interiors/toyota-highlander-2021-2024.jpg",
-      "pulled_reason": "A printed pictogram card, folded, lies in the console tray beside the shifter inside the cabin",
-      "pulled_at": "2026-12-17"
-    }
-  ],
-  "count": 3
+ "group": "group-4b",
+ "brands": [
+  "chevrolet",
+  "ford",
+  "hongqi",
+  "hyundai",
+  "porsche"
+ ],
+ "note": "batch 4 lane (Porsche/GAC/Chevrolet/Deepal/Geely/JAC/Hongqi/AION/Lexus/Honda/Rolls-Royce/Jaecoo/Great Wall/Hyundai/Mitsubishi/Ford) staged interiors; this lane only; one row per photo, no shared files",
+ "entries": [
+  {
+   "model": "chevrolet-corvette-interior-protection-kit-2025-2026",
+   "file": "assets/img/interiors/chevrolet-corvette-interior-protection-kit-2025-2026.jpg",
+   "title": "Corvette C8 interior.jpg",
+   "artist": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:MN&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:MN (page does not exist)\">MN</a>",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ACorvette_C8_interior.jpg",
+   "evidence": "commons-file, cabin matches the generation on the source page; wheel badge confirms brand",
+   "years_hit": []
+  },
+  {
+   "model": "deepal-s09-2025",
+   "file": "assets/img/interiors/deepal-s09-2025.jpg",
+   "title": "深蓝S09  深蓝汽车 1/916张图片大全_汽车图库-汽车之家",
+   "artist": "汽车之家 autohome (third-party photo)",
+   "license": "unclear",
+   "license_class": "unclear",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-7979-x-10-x/0.html",
+   "evidence": "autohome 中控 interior gallery, image 1 of the series gallery; page names the model and the gallery is 2025款; GWM/GAC/Deepal badge on the wheel matches the row",
+   "years_hit": []
+  },
+  {
+   "model": "geely-ex5-2024-2027",
+   "file": "assets/img/interiors/geely-ex5-2024-2027.jpg",
+   "title": "银河E5 2024款 530km 星舰版 吉利银河 1/168张图片大全_汽车内饰图库-汽车之家",
+   "artist": "汽车之家 autohome (third-party photo)",
+   "license": "unclear",
+   "license_class": "unclear",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-7650-67423-10-x/0.html",
+   "evidence": "autohome interior gallery for the 银河E5 2024款 spec; page names the model, the year and the trim; Geely Galaxy badge on the wheel, Flyme Sound dash speaker and the floating instrument match the EX5",
+   "years_hit": [
+    2024
+   ]
+  }
+ ],
+ "pulled": [
+  {
+   "model": "gac-empow-2024-2027",
+   "why": "dealer signage and plates in the glass band",
+   "title": "影豹  广汽传祺 1/1291张图片大全_汽车内饰图库-汽车之家",
+   "artist": "汽车之家 autohome (third-party photo)",
+   "license": "unclear",
+   "license_class": "unclear",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-5944-x-10-x/0.html",
+   "years_hit": [],
+   "evidence": "autohome 中控 interior gallery, image 1 of the series gallery; page names the model and the gallery is 2025款; GWM/GAC/Deepal badge on the wheel matches the row",
+   "superseded_by": "assets/img/interiors/gac-empow-2024-2027.jpg"
+  },
+  {
+   "model": "mg-r7-2022",
+   "why": "motor-show stand shot: eight or more people standing around the car in the glass band, a Chinese-language stand sign, IM stand branding and an F3 sign all legible",
+   "superseded_by": "assets/img/interiors/mg-r7-2022.jpg"
+  },
+  {
+   "model": "mg-d7-2023",
+   "why": "CG render, not a photograph: cloudless even sky, flat gradient horizon through the glass, no dust or camera reflection in the gloss, rendered scene on the screen"
+  },
+  {
+   "model": "haval-h5-interior-protection-kit-2020",
+   "why": "a shopping mall behind the glass with a large red and yellow poster reading TOYS STAR in letters, plus Chinese characters on the same poster",
+   "superseded_by": "assets/img/interiors/haval-h5-interior-protection-kit-2020.jpg?v=2",
+   "title": "haval-h5-interior-protection-kit-2020-1a60843b.jpg",
+   "artist": "Autohome (汽车之家)",
+   "license": "editorial use, credited",
+   "license_class": "editorial",
+   "source_page": "https://www.autohome.com.cn/spec/31226/",
+   "source_url": "https://car2.autoimg.cn/cardfs/product/g23/M03/6D/02/1024x0_1_q95_autohomecar__wKgFXFnMy4yARkVJAAcQzJw9qVs162.jpg",
+   "years_hit": [
+    2018,
+    2020
+   ],
+   "evidence": "autohome 实拍 (real photo) of 2018款 经典版 2.0T 手动两驱精英型, read by eye at full size 02:19: no watermark, no third-party name or logo in frame, no person, left-hand drive; photographed year 2018款 哈弗H5经典 经典版 2.0T 手动两驱精英型 recorded as it is in the manifest"
+  },
+  {
+   "model": "honda-stepwgn-2022-2027",
+   "why": "a crowd in a street or market fills the windscreen, a dozen or more figures walking",
+   "title": "Honda STEPWGN SPADA・Cool Spirit Honda SENSING (DBA-RP3) interior",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "commons",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Honda_STEPWGN_SPADA%E3%83%BBCool_Spirit_Honda_SENSING_(DBA-RP3)_interior.jpg",
+   "years_hit": [],
+   "evidence": "commons-file"
+  },
+  {
+   "model": "baic-x55-2023-2027",
+   "file": "assets/img/interiors/baic-x55-2023-2027.jpg",
+   "md5": "f86d7f4159576793680cc5feace27272",
+   "date": "2026-12-16",
+   "why": "PRINTED MATERIAL ON THE GLASS: a printed A4 specification sheet is taped to the inside of the windscreen at the driver side, its heading and rows of text legible in mirror image.",
+   "title": "Baic X55 Automesse Ludwigsburg 2023 1X7A0077",
+   "artist": "Alexander-93",
+   "license": "CC BY-SA 4.0",
+   "license_class": "commons",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Baic_X55_Automesse_Ludwigsburg_2023_1X7A0077.jpg",
+   "years_hit": [],
+   "evidence": "commons-file"
+  },
+  {
+   "model": "gac-m8-2024",
+   "why": "a person is in the frame",
+   "superseded_by": "assets/img/interiors/gac-m8-2024.jpg?v=2",
+   "years_hit": [],
+   "evidence": "card delivered by the interiors lane with the lockup area clear at x964-1091 y741-785, InShield lockup stamped by this lane from the identical region of the existing cards (pixel-identical across four of them); photograph read by eye at full size: no watermark, no third-party name or logo in frame, no person, left-hand drive. Source records not supplied with this batch.",
+   "provenance_note": "the photo that was pulled here was wired without a ledger entry, so no attribution was ever recorded for it; the row now carries a different photo with its own record in group-2.json"
+  },
+  {
+   "model": "lexus-is-2021-2024",
+   "why": "a person is in the frame",
+   "superseded_by": "assets/img/interiors/lexus-is-2021-2024.jpg?v=2",
+   "title": "lexus-is-2021-2024-b50e851f.jpg",
+   "artist": "Lexus USA Newsroom",
+   "license": "manufacturer press use, credited",
+   "license_class": "manufacturer press",
+   "source_page": "https://pressroom.lexus.com/",
+   "source_url": "https://lexus-cms-media.s3.us-east-2.amazonaws.com/wp-content/uploads/2020/09/2021_Lexus_IS_350_F-Sport_Ultra_White_046-1500x900.jpg",
+   "years_hit": [
+    2021
+   ],
+   "evidence": "manufacturer press photo from the 2021 IS vehicle page, read by eye at full size 02:19: 3/4 driver-side cabin frame, wheel to the left, full dash and console visible, no watermark, no third-party branding, no person"
+  },
+  {
+   "model": "mercedes-benz-eqc-class-2020-2024",
+   "why": "a person is in the frame",
+   "superseded_by": "assets/img/interiors/mercedes-benz-eqc-class-2020-2024.jpg?v=2",
+   "title": "mercedes-benz-eqc-class-2020-2024-d64deb9d.jpg",
+   "artist": "Autohome (汽车之家)",
+   "license": "editorial use, credited",
+   "license_class": "editorial",
+   "source_page": "https://www.autohome.com.cn/spec/57319/",
+   "source_url": "https://car2.autoimg.cn/cardfs/product/g25/M07/F6/BB/1024x0_1_q95_autohomecar__ChtliGLI-BWAVdbIAC4ZEeaA7ZQ200.jpg",
+   "years_hit": [],
+   "evidence": "autohome 实拍 (real photo) of 2022款 改款 EQC 400 4MATIC, read by eye at full size 02:19: no watermark, no third-party name or logo in frame, no person, left-hand drive"
+  },
+  {
+   "model": "xpeng-p7-2024-2027",
+   "why": "a person is in the frame",
+   "superseded_by": "assets/img/interiors/xpeng-p7-2024-2027.jpg?v=2",
+   "title": "xpeng-p7-2024-2027-011a5c26.jpg",
+   "artist": "Autohome (汽车之家)",
+   "license": "editorial use, credited",
+   "license_class": "editorial",
+   "source_page": "https://www.autohome.com.cn/spec/75159/",
+   "source_url": "https://car2.autoimg.cn/cardfs/product/g33/M05/01/69/1024x0_1_q95_autohomecar__ChxpVmq8fBKAMXNBAEIA_GNyNik422.jpg",
+   "years_hit": [],
+   "evidence": "autohome 实拍 (real photo) of 2026款 增程 1550 Max 旗舰版, read by eye at full size 02:19: no watermark, no third-party name or logo in frame, no person, left-hand drive"
+  },
+  {
+   "model": "changan-cs35-plus-interior-protection-kit-2019-2021",
+   "why": "a person is in the frame",
+   "title": "changan-cs35-plus-dashboard-view-657292.png",
+   "artist": "Sibra (Saudi dealer)",
+   "license": "dealer marketing image, used with the client's decision to put every photo on our own background",
+   "license_class": "official",
+   "source_page": "https://www.sibra.com/sa/en/new-cars/changan/cs35-plus/images",
+   "years_hit": [],
+   "evidence": "official-importer"
+  },
+  {
+   "model": "chevrolet-tahoe-interior-protection-kit-2014",
+   "why": "legible printed material in the frame",
+   "title": "TAHOE太浩 interior (autohome official gallery)",
+   "artist": "Manufacturer",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-2854-x-10-x/0.html",
+   "years_hit": [],
+   "evidence": "manufacturer-press-gallery"
+  },
+  {
+   "model": "cadillac-escalade-2021-2024",
+   "why": "wrong car: an Escalade IQ cabin, not this row",
+   "title": "2025 Cadillac Escalade IQ Interior",
+   "artist": "Wlb5V",
+   "license": "CC BY-SA 4.0",
+   "license_class": "commons",
+   "source_page": "https://commons.wikimedia.org/wiki/File:2025_Cadillac_Escalade_IQ_Interior.jpg",
+   "years_hit": [],
+   "evidence": "commons-file"
+  },
+  {
+   "model": "im-5-2025",
+   "why": "the provenance names an IM L6 2026, and the row is IM 5 single year 2025: different model and different year, so the photograph was refused rather than caveated",
+   "superseded_by": "assets/img/interiors/im-5-2025.jpg",
+   "years_hit": [],
+   "evidence": "card delivered by the interiors lane with the lockup area clear at x964-1091 y741-785, InShield lockup stamped by this lane from the identical region of the existing cards (pixel-identical across four of them); photograph read by eye at full size: no watermark, no third-party name or logo in frame, no person, left-hand drive. Source records not supplied with this batch.",
+   "provenance_note": "the photo that was pulled here was wired without a ledger entry, so no attribution was ever recorded for it; the row now carries a different photo with its own record in group-2.json"
+  },
+  {
+   "model": "chevrolet-camaro-interior-protection-kit-2023-2024",
+   "file": "assets/img/interiors/chevrolet-camaro-interior-protection-kit-2023-2024.jpg",
+   "pulled_reason": "Shows a modern Chevrolet crossover or EV cabin with a wide twin-screen dash and a fully digital cluster, not the sixth-generation Camaro the row names; no provenance recorded",
+   "pulled_at": "2026-12-17"
+  },
+  {
+   "model": "chevrolet-blazer-interior-protection-kit-2023-2024",
+   "file": "assets/img/interiors/chevrolet-blazer-interior-protection-kit-2023-2024.jpg",
+   "pulled_reason": "A yellow and white dealer tag on a cord hangs inside the cabin, with blue protective film on the floor",
+   "pulled_at": "2026-12-17"
+  },
+  {
+   "model": "chevrolet-colorado-interior-protection-kit-2023-2024",
+   "file": "assets/img/interiors/chevrolet-colorado-interior-protection-kit-2023-2024.jpg",
+   "pulled_reason": "A yellow dealer tag hangs inside the cabin on the passenger side",
+   "pulled_at": "2026-12-17"
+  },
+  {
+   "model": "toyota-highlander-2021-2024",
+   "file": "assets/img/interiors/toyota-highlander-2021-2024.jpg",
+   "pulled_reason": "A printed pictogram card, folded, lies in the console tray beside the shifter inside the cabin",
+   "pulled_at": "2026-12-17"
+  }
+ ],
+ "count": 3
 }

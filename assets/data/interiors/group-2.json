@@ -1,6 +1,6 @@
 {
  "note": "group-2 interiors: sourced by brand group (Cadillac, Volkswagen, Haval, Changan, Kia, Geely, Land Rover, BAIC, Chevrolet, Porsche, Skoda, Zeekr, Citroen, GAC, Peugeot, Toyota, Bentley, Deepal). One photo may serve several catalogue rows of the same generation; shares_cabin_with records which. Sources are Wikimedia Commons plus, where marked evidence=official-importer, the Egyptian importer gallery; every photo was inspected by eye.",
- "count": 137,
+ "count": 140,
  "entries": [
   {
    "model": "bentley-bentayga-2021-2024",
@@ -1759,6 +1759,48 @@
    "source_url": "",
    "evidence": "delivered by the interiors lane; photograph read by eye at full size: no watermark, no third-party name or logo in frame, no dealer signage or price board, no person, left-hand drive. The car carries its own badge, which main ruled acceptable at 02:37. Lockup present at x964-1091 y741-785, identical to the other cards. Source records not supplied with this batch.",
    "years_hit": []
+  },
+  {
+   "model": "mg-yunhai-2024",
+   "file": "assets/img/interiors/mg-yunhai-2024.jpg",
+   "title": "stamped3-mg-yunhai-2024.jpg",
+   "artist": "ZOL (中关村在线)",
+   "license": "editorial use, credited",
+   "license_class": "editorial",
+   "source_page": "https://detail.zol.com.cn/2106/2105377/pic.shtml",
+   "source_url": "https://detail.zol.com.cn/2106/2105377/pic.shtml",
+   "evidence": "ZOL gallery photo of 宝骏云海 2024款 600km 纯电版 (中控方向盘), read by eye at full size: clean cabin, the marque's own badge on the wheel, nothing printed inside the glass, no watermark, no dealer signage, no price paper, no people, left-hand drive. Photographed year 2024 recorded as photographed; trim not verified against the supplier sheet, the model year and cabin generation are what was verified.",
+   "years_hit": [
+    2024
+   ]
+  },
+  {
+   "model": "forthing-m4-2023-2024",
+   "file": "assets/img/interiors/forthing-m4-2023-2024.jpg",
+   "title": "stamped3-forthing-m4-2023-2024.jpg",
+   "artist": "ZOL (中关村在线)",
+   "license": "editorial use, credited",
+   "license_class": "editorial",
+   "source_page": "https://detail.zol.com.cn/1976/1975547/pic.shtml",
+   "source_url": "https://detail.zol.com.cn/1976/1975547/pic.shtml",
+   "evidence": "ZOL gallery photo of 风行游艇 2023款 1.5T DCT (中控方向盘), read by eye at full size: clean cabin, the marque's own badge on the wheel, nothing printed inside the glass, no watermark, no dealer signage, no price paper, no people, left-hand drive. Photographed year 2023 recorded as photographed; trim not verified against the supplier sheet, the model year and cabin generation are what was verified.",
+   "years_hit": [
+    2023
+   ]
+  },
+  {
+   "model": "mg-r7-2022",
+   "file": "assets/img/interiors/mg-r7-2022.jpg",
+   "title": "stamped3-mg-r7-2022.jpg",
+   "artist": "ZOL (中关村在线)",
+   "license": "editorial use, credited",
+   "license_class": "editorial",
+   "source_page": "https://detail.zol.com.cn/2132/2131572/pic.shtml",
+   "source_url": "https://detail.zol.com.cn/2132/2131572/pic.shtml",
+   "evidence": "ZOL gallery photo of 飞凡R7 2025款 都市版 (中控方向盘), read by eye at full size: clean cabin, the marque's own badge on the wheel, nothing printed inside the glass, no watermark, no dealer signage, no price paper, no people, left-hand drive. Photographed year 2025 recorded as photographed; trim not verified against the supplier sheet, the model year and cabin generation are what was verified. photographed car is the 2025款, the row is 2022: the 2022款 and 2025款 share the same 43-inch triple-screen dash, the same vents, the same flat-bottom wheel and the same tan leather, so the cabin is unchanged between the two years. The photographed year is recorded as it is, not adjusted to the row.",
+   "years_hit": [
+    2025
+   ]
   }
  ],
  "pulled": [

@@ -49325,7 +49325,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": null
+     "interior": "assets/img/interiors/forthing-m4-2023-2024.jpg"
     }
    ]
   },
@@ -54923,7 +54923,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": null
+     "interior": "assets/img/interiors/mg-r7-2022.jpg"
     }
    ]
   },
@@ -55133,7 +55133,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": null
+     "interior": "assets/img/interiors/mg-yunhai-2024.jpg"
     },
     {
      "id": "mg-xiangjing-2025",
