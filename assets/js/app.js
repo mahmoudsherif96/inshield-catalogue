@@ -1654,10 +1654,10 @@
     var lb = document.createElement('div');
     lb.className = 'pieces-lb'; lb.id = 'piecesLb';
     lb.innerHTML = '<div class="pieces-lb-bar">' +
-      '<a href="assets/img/pieces/interior-pieces.jpg" target="_blank" rel="noopener">' + bi('افتح الصورة بالحجم الكامل','Open the full-size picture') + '</a>' +
+      '<a href="assets/img/pieces/interior-pieces.jpg?v=2" target="_blank" rel="noopener">' + bi('افتح الصورة بالحجم الكامل','Open the full-size picture') + '</a>' +
       '<button type="button" class="pieces-lb-x" data-pieces-close aria-label="' + (LANG === 'en' ? 'Close' : 'اقفل') + '">' + bi('اقفل','Close') + '</button>' +
       '</div>' +
-      '<img src="assets/img/pieces/interior-pieces.jpg" alt="" width="1072" height="960">';
+      '<img src="assets/img/pieces/interior-pieces.jpg?v=2" alt="" width="1072" height="960">';
     document.body.appendChild(lb);
     document.documentElement.style.overflow = 'hidden';
     lb.addEventListener('click', function (e) {
@@ -1676,7 +1676,7 @@
       kitGrid.innerHTML =
         '<div class="pieces-ref-wrap">' +
         '<button type="button" class="pieces-ref-btn" data-pieces-open aria-label="' + (LANG === 'en' ? 'Tap to zoom' : 'دوس للتكبير') + '">' +
-        '<img class="pieces-ref" src="assets/img/pieces/interior-pieces.jpg" alt="" width="1072" height="960" loading="lazy" decoding="async">' +
+        '<img class="pieces-ref" src="assets/img/pieces/interior-pieces.jpg?v=2" alt="" width="1072" height="960" loading="lazy" decoding="async">' +
         '<span class="pieces-zoom">' + bi('دوس للتكبير','Tap to zoom') + '</span>' +
         '</button>' +
         '</div>' +
