@@ -78,13 +78,20 @@ Implication: for newer Chinese EVs the product-page route is exhausted by defaul
 
 The catalogue sells to Egypt, so a cabin shot has to be left-hand drive. A right-hand-drive frame fails as a matter of course, the same way a render does: it is the wrong car for the customer even when every other detail is right. kia-xceed-2021-2025 sits empty for exactly this reason, with right-hand-drive frames found and nothing else.
 
-## Badge test: when a wrong badge fails and when it passes
+## The logo rule, 16-17 Dec 2026
 
-A wrong-brand badge fails when the car is not that brand. A home-market badge on the same car passes, and gets a note rather than a gap.
+The owner's words, relayed the same night: «خلي الصور بأصلها عادي وكل عربية لو ظهر اللوجو بتاع الماركة مفيش مشكلة»: keep the photographs as they are; a car showing its own brand's badge is not a problem.
 
-- Fails, so the row is a gap: mg-f7-2023 and mg-r7-2022 (Rising), mg-d7-2023 and mg-er6-2021 (Roewe), mg-yunhai-2024 (Baojun). A customer ordering for an MG would have been shown a different manufacturer's car.
-- Passes, kept with a note: geely-ex2-2024-2027, whose card shows a GEOME letterform on the wheel boss. Geely sells the car as the EX2 here and Geome is the badge it wears in the market it was photographed in, so the frame is the right car with its own factory badge. The row is wired, not a gap.
+What stays out is a watermark, another company's name, dealer signage or a price board in frame, because none of those is the car's own badge.
+
+The test is **whose badge it is, not whether there is a badge.** A badge belonging to the row's manufacturer or to one of that manufacturer's sub-brands passes. A badge belonging to a different manufacturer fails, and the row is a gap.
+
+- geely-ex2-2024-2027 passes with a note. The wheel boss carries a GEOME letterform, and GEOME is Geely's own badge in the market the car was photographed in. Ruled on 16 Dec: keep the card, do not walk the UK frame, do not carry the row as an exception. Wired.
+- mg-er6-2021 stays exactly where it is: its Rising badge is the car's own badge under the rule. Ruled on 17 Dec. Wired, not a gap.
+- Fails, so the row is a gap: rising-f7-2023 and roewe-d7-2023 (a different marque's badge on the frame, and no frame of the right cabin yet), and mg-whales-2022 (a 荣威 Roewe badge on an MG row, pulled 17 Dec after being placed the same hour). Roewe fails on an MG row because Roewe is a separate marque sold as a different brand, not because the mark is a wordmark.
 - The same test decides renders: if you cannot tell a configurator render from a photograph, it does not go on the page. That is what caught the Zeekr and the Arcfox above.
+
+This overrules the earlier wording in this file that let a home-market badge pass with a note. That wording was the rule in force when the MG Whale was placed, and it is why the Whale went up before it came down.
 
 ## Known rendering behaviour, not a defect: the results grid settles for about two seconds
 
