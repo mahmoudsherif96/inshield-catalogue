@@ -866,8 +866,16 @@ async function readRepoModels(env, request) {
 /* Rows the panel published that the last deploy has not picked up yet. */
 async function pendingRows(env) {
   try {
+    const pub = await readPublished(env);
     const live = await readLive(env);
-    return live.models || [];
+    const out = [];
+    const seen = {};
+    for (const r of (pub.models || []).concat(live.models || [])) {
+      if (!r || !r.handle || seen[r.handle]) continue;
+      seen[r.handle] = 1;
+      out.push(r);
+    }
+    return out;
   } catch (e) { return []; }
 }
 
@@ -875,6 +883,29 @@ async function readLive(env) {
   if (!env.CATALOGUE_KV) return { models: [], publishedAt: null };
   const live = await env.CATALOGUE_KV.get('live:v1', 'json');
   return live && Array.isArray(live.models) ? live : { models: [], publishedAt: null };
+}
+
+/* ---- النسخة المنشورة من اللوحة، في التخزين مش في الريبو ------------------
+   الديبلوي بيمسح live:v1 بس، فالمفتاح ده بيفضل. جواه فروق اللوحة وحدها:
+   صفوف عربيات ضافتها اللوحة، وقوايم قطع عدّلتها، ومفاتيح الأكثر مبيعاً.
+   مفيش فيه أي حاجة من الكتالوج الأصلي، عشان ما يبقاش نسخة تانية من الحقيقة.
+   القراءة العامة بتدمجه فوق الكتالوج وقت الطلب. */
+const PUBLISHED_KEY = 'published:v1';
+
+async function readPublished(env) {
+  if (!env.CATALOGUE_KV) return {};
+  try {
+    const doc = await env.CATALOGUE_KV.get(PUBLISHED_KEY, 'json');
+    return doc && typeof doc === 'object' ? doc : {};
+  } catch (e) { return {}; }
+}
+
+async function writePublished(env, patch) {
+  if (!env.CATALOGUE_KV) throw new Error('no kv');
+  const cur = await readPublished(env);
+  const next = Object.assign({}, cur, patch, { version: 1, updatedAt: new Date().toISOString() });
+  await env.CATALOGUE_KV.put(PUBLISHED_KEY, JSON.stringify(next));
+  return next;
 }
 async function readDraft(env) {
   if (!env.CATALOGUE_KV) return { models: [], updatedAt: null };
@@ -903,6 +934,34 @@ function stripSupplier(cat) {
   return cat;
 }
 
+/* دمج فروق اللوحة فوق الكتالوج: قوايم القطع والمفاتيح. الصفوف بتتدمج فوق
+   قبل كده في نفس الدالة. المفتاح اللي مش موجود في الكتالوج بيتشال، عشان
+   إشارة لعربية اتشالت ما تفضلش معلقة. */
+async function applyPublished(env, data) {
+  const pub = await readPublished(env);
+  if (!pub || (!pub.pieces && !pub.featured)) return data;
+  const byId = {};
+  for (const b of data.brands || []) for (const m of b.models || []) byId[m.id] = m;
+  if (pub.pieces) {
+    for (const id of Object.keys(pub.pieces)) {
+      const m = byId[id];
+      if (!m || !Array.isArray(pub.pieces[id])) continue;
+      m.pieces = pub.pieces[id].map(function (p) { return Object.assign({}, p); });
+      if (pub.piecesWhen && pub.piecesWhen[id]) m.piecesEditedAt = pub.piecesWhen[id];
+    }
+  }
+  if (pub.featured && Array.isArray(pub.featured.keys)) {
+    const known = function (k) { const parts = String(k).split('/'); const m = byId[parts[1]]; return !!m; };
+    data.featured = pub.featured.keys.filter(known);
+    if (pub.featured.title && pub.featured.title.ar) data.featuredTitle = { ar: pub.featured.title.ar, en: pub.featured.title.en || pub.featured.title.ar };
+    if (Array.isArray(pub.featured.electric)) {
+      data.electric = Object.assign({}, data.electric || {}, { models: pub.featured.electric.filter(known), count: pub.featured.electric.filter(known).length });
+    }
+  }
+  data.adminOverlay = { count: (pub.models || []).length, publishedAt: pub.updatedAt || null };
+  return data;
+}
+
 async function mergedCatalogue(env, request) {
   const data = await assetJson(env, request, '/assets/data/catalogue.json');
   stripSupplier(data);
@@ -916,6 +975,7 @@ async function mergedCatalogue(env, request) {
   } catch (e) { rows = []; }
   if (!rows.length) {
     data.adminOverlay = { count: 0, publishedAt: null };
+    await applyPublished(env, data);
     return jsonResp(data);
   }
   try {
@@ -944,6 +1004,7 @@ async function mergedCatalogue(env, request) {
   } catch (e) {
     /* never let the overlay break the catalogue: fall back to the static file */
   }
+  await applyPublished(env, data);
   return jsonResp(data);
 }
 
@@ -1320,17 +1381,27 @@ async function api(request, env, url) {
       if (buf) files.push({ path: 'assets/img/pages/' + r.file, content: new Uint8Array(buf) });
     }
     const names = draft.models.map((r) => r.name).join(', ');
-    const commit = await commitFiles(env, 'InShield admin: add ' + names + ' (panel)', files);
-    /* keep the new rows visible in the seconds before the deploy lands */
+    /* الصفوف بتتنشر في التخزين الأول: الموقع بيقراها من هناك على طول، والكوميت
+       بقى مرآة بتتحاول بعدها. توكن بايظ بيوقف المرآة مش النشر. */
+    const prevPub = await readPublished(env);
+    const pubModels = (prevPub.models || []).slice();
+    for (const r of draft.models) if (!pubModels.some((x) => x.handle === r.handle)) pubModels.push(r);
+    const publishedAt = new Date().toISOString();
+    await writePublished(env, { models: pubModels });
+    let commit = null, commitError = null;
+    try { commit = await commitFiles(env, 'InShield admin: add ' + names + ' (panel)', files); }
+    catch (e) { commitError = String((e && e.message) || e); }
+    /* live:v1 بيفضل بيتكتب كنسخة سريعة، والديبلوي بيمسحه زي ما كان */
     const live = await readLive(env);
     for (const r of draft.models) if (!live.models.some((x) => x.handle === r.handle)) live.models.push(r);
-    live.publishedAt = new Date().toISOString();
+    live.publishedAt = publishedAt;
     await env.CATALOGUE_KV.put('live:v1', JSON.stringify(live));
-    await env.CATALOGUE_KV.put('draft:v1', JSON.stringify({ models: [], updatedAt: live.publishedAt }));
+    await env.CATALOGUE_KV.put('draft:v1', JSON.stringify({ models: [], updatedAt: publishedAt }));
     return jsonResp({
       ok: true,
       commit,
-      publishedAt: live.publishedAt,
+      commitError,
+      publishedAt: publishedAt,
       count: models.length,
       links: draft.models.map((r) => ({ name: r.name, ar: r.ar, url: '/#/kit/' + r.brandId + '/' + r.handle, image: '/assets/img/pages/' + r.file }))
     });
@@ -1684,7 +1755,6 @@ async function api(request, env, url) {
   }
 
   if (path === 'cars/pieces/publish' && method === 'POST') {
-    if (!env.GITHUB_TOKEN) return jsonResp({ ok: false, error: 'النشر للسيرفر مش متظبط (توكن GitHub ناقص)' }, 503);
     let body = {};
     try { body = await request.json(); } catch (e) {}
     let items = null;
@@ -1700,25 +1770,38 @@ async function api(request, env, url) {
       if (!v.ok) return jsonResp({ ok: false, error: v.error }, 400);
       it.pieces = v.pieces;
     }
-    let raw = null;
-    try { raw = await readRepoFile(env, 'assets/data/catalogue.json'); } catch (e) { return jsonResp({ ok: false, error: 'مش عارف أقرا الكتالوج من الريبو' }, 502); }
-    if (!raw) return jsonResp({ ok: false, error: 'الكتالوج مش موجود في الريبو' }, 502);
-    let cat = null;
-    try { cat = JSON.parse(raw); } catch (e) { return jsonResp({ ok: false, error: 'الكتالوج في الريبو مش مقروء' }, 502); }
+    const cat = await assetJson(env, request, '/assets/data/catalogue.json');
     const when = new Date().toISOString();
     const done = [];
+    const map = {}, whenMap = {};
     for (const it of items) {
-      const hit = findModel(cat, String(it.id || ''));
+      const hit = cat ? findModel(cat, String(it.id || '')) : null;
       if (!hit) return jsonResp({ ok: false, error: 'عربية مش موجودة: ' + it.id }, 400);
-      writePieces(hit.model, it.pieces, when);
+      map[hit.model.id] = it.pieces;
+      whenMap[hit.model.id] = when;
       done.push({ id: hit.model.id, ar: hit.model.ar, pieces: it.pieces.length });
     }
-    const content = JSON.stringify(cat, null, 1) + '\n';
-    const commit = await commitFiles(env, 'InShield admin: قطع الكيت من اللوحة (' + done.length + ')', [
-      { path: 'assets/data/catalogue.json', content: content }
-    ]);
+    /* القطع بتتنشر في التخزين الأول، والموقع بيدمجها وقت الطلب. الكوميت مرآة. */
+    const prevPub = await readPublished(env);
+    await writePublished(env, {
+      pieces: Object.assign({}, prevPub.pieces || {}, map),
+      piecesWhen: Object.assign({}, prevPub.piecesWhen || {}, whenMap)
+    });
+    let commit = null, commitError = null;
+    try {
+      const raw = await readRepoFile(env, 'assets/data/catalogue.json');
+      if (!raw) throw new Error('الكتالوج مش موجود في الريبو');
+      const repoCat = JSON.parse(raw);
+      for (const it of items) {
+        const hit = findModel(repoCat, String(it.id || ''));
+        if (hit) writePieces(hit.model, it.pieces, when);
+      }
+      commit = await commitFiles(env, 'InShield admin: قطع الكيت من اللوحة (' + done.length + ')', [
+        { path: 'assets/data/catalogue.json', content: JSON.stringify(repoCat, null, 1) + '\n' }
+      ]);
+    } catch (e) { commitError = String((e && e.message) || e); }
     if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('pieces:draft');
-    return jsonResp({ ok: true, commit: commit, rows: done, publishedAt: when });
+    return jsonResp({ ok: true, commit: commit, commitError: commitError, rows: done, publishedAt: when });
   }
 
   if (path === 'cars/photo' && method === 'GET') {
@@ -1943,7 +2026,6 @@ async function api(request, env, url) {
   }
 
   if (path === 'featured/publish' && method === 'POST') {
-    if (!env.GITHUB_TOKEN) return jsonResp({ ok: false, error: 'النشر للسيرفر مش متظبط (توكن GitHub ناقص)' }, 503);
     let body = {};
     try { body = await request.json(); } catch (e) {}
     let payload = null;
@@ -1960,25 +2042,30 @@ async function api(request, env, url) {
       if (!doc || !doc.featured) return jsonResp({ ok: false, error: 'مفيش حاجة في المسودة تنشرها' }, 400);
       payload = doc;
     }
-    let raw = null;
-    try { raw = await readRepoFile(env, 'assets/data/catalogue.json'); } catch (e) { return jsonResp({ ok: false, error: 'مش عارف أقرا الكتالوج من الريبو' }, 502); }
-    if (!raw) return jsonResp({ ok: false, error: 'الكتالوج مش موجود في الريبو' }, 502);
-    let cat = null;
-    try { cat = JSON.parse(raw); } catch (e) { return jsonResp({ ok: false, error: 'الكتالوج مش مقروء' }, 502); }
+    const cat = await assetJson(env, request, '/assets/data/catalogue.json');
     /* كل مفتاح لازم يكون لعربية موجودة، وإلا الصف بيتشال من غير ما حد ياخد باله */
     const known = {};
     rowsForPicker(cat).forEach((r) => { known[r.brandId + '/' + r.id] = 1; });
     for (const k of payload.featured.concat(payload.electric)) {
       if (!known[k]) return jsonResp({ ok: false, error: 'عربية مش موجودة في الكتالوج: ' + k }, 400);
     }
-    cat.featured = payload.featured.slice();
-    cat.featuredTitle = { ar: payload.title.ar, en: payload.title.en || payload.title.ar };
-    cat.electric = Object.assign({}, cat.electric || {}, { models: payload.electric.slice(), count: payload.electric.length });
-    const commit = await commitFiles(env, 'InShield admin: الأكثر مبيعاً وقسم الكهربا من اللوحة', [
-      { path: 'assets/data/catalogue.json', content: JSON.stringify(cat, null, 1) + '\n' }
-    ]);
+    const when = new Date().toISOString();
+    /* المفاتيح بتتنشر في التخزين الأول: الموقع بيدمجها وقت الطلب، والكوميت مرآة. */
+    await writePublished(env, { featured: { keys: payload.featured.slice(), electric: payload.electric.slice(), title: { ar: payload.title.ar, en: payload.title.en || payload.title.ar } } });
+    let commit = null, commitError = null;
+    try {
+      const raw = await readRepoFile(env, 'assets/data/catalogue.json');
+      if (!raw) throw new Error('الكتالوج مش موجود في الريبو');
+      const repoCat = JSON.parse(raw);
+      repoCat.featured = payload.featured.slice();
+      repoCat.featuredTitle = { ar: payload.title.ar, en: payload.title.en || payload.title.ar };
+      repoCat.electric = Object.assign({}, repoCat.electric || {}, { models: payload.electric.slice(), count: payload.electric.length });
+      commit = await commitFiles(env, 'InShield admin: الأكثر مبيعاً وقسم الكهربا من اللوحة', [
+        { path: 'assets/data/catalogue.json', content: JSON.stringify(repoCat, null, 1) + '\n' }
+      ]);
+    } catch (e) { commitError = String((e && e.message) || e); }
     if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('featured:draft');
-    return jsonResp({ ok: true, commit: commit, publishedAt: new Date().toISOString(), featured: payload.featured.length, electric: payload.electric.length });
+    return jsonResp({ ok: true, commit: commit, commitError: commitError, publishedAt: when, featured: payload.featured.length, electric: payload.electric.length });
   }
 
   /* ---- المستخدمين والصلاحيات ---- */
@@ -2086,6 +2173,14 @@ export default {
     try {
       if (path.startsWith('/api/admin/')) return await api(request, env, url);
       if (path === '/api/view' && request.method === 'POST') return await recordView(request, env, ctx);
+      /* فروق اللوحة المنشورة، للقراءة بس. دي نفس الحاجة اللي الموقع بيعرضها،
+         فمفيش حاجة خاصة هنا؛ وبتتقرا عشان تنكتب في الريبو كنسخة دائمة. */
+      if (path === '/api/published' && request.method === 'GET') {
+        const pub = await readPublished(env);
+        return new Response(JSON.stringify(pub), {
+          headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'access-control-allow-origin': '*' }
+        });
+      }
       if (path === '/admin' || path === '/admin/' || path === '/admin/index.html') {
         const session = await sessionFrom(request, env);
         const html = session ? panelPage() : loginPage();
