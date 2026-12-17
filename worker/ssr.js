@@ -50,9 +50,28 @@ function crumb(parts) {
 }
 
 /* كارت الموديل في الشبكة: سطرين - عربي ولاتيني - وسنينه. لينك حقيقي. */
+/* عدد القطع اللي العميل بياخدها = عدد الأرقام المطبوعة على الرسم، مش عدد
+ صفوف القايمة. صف واحد زي «6-9» أربع قطع، وعدّه كواحد بيوعد العميل بأقل
+ من اللي في العلبة. */
+function pieceTotal(pieces) {
+var seen = {};
+(pieces || []).forEach(function (p) {
+String((p && p.n) || '').replace(/[\u2013\u2014]/g, '-').split(/[,\s]+/).forEach(function (part) {
+part = part.trim();
+if (!part) return;
+var m = /^(\d+)-(\d+)$/.exec(part);
+if (m) {
+var a = +m[1], b = +m[2];
+if (a > 0 && b >= a && b <= 99) { for (var i = a; i <= b; i++) seen[i] = 1; }
+} else if (/^\d+$/.test(part)) { seen[+part] = 1; }
+});
+});
+return Object.keys(seen).length;
+}
+
 function modelCard(b, m) {
   const yrs = yearsText(m);
-  const n = (m.pieces || []).length;
+  const n = pieceTotal(m.pieces);
   return '<a class="ssr-card" href="' + esc(pathFor(b.id, m.id)) + '">' +
     '<span class="ssr-ar">' + esc(nameAr(b, m)) + '</span>' +
     '<span class="ssr-en" dir="ltr">' + esc(nameEn(b, m)) + (yrs ? ' · ' + esc(yrs) : '') + '</span>' +

@@ -2652,13 +2652,29 @@ function yearsText(m) {
 }
 
 /* نفس كلام العناوين اللي في app.js، مكتوب هنا كمان لأن ده اللي البوت بيقراه. */
+/* عدد القطع = عدد الأرقام على الرسم، مش عدد صفوف القايمة: «6-9» أربع قطع. */
+function pieceTotal(pieces) {
+  const seen = new Set();
+  for (const p of (pieces || [])) {
+    const raw = String((p && p.n) || '').replace(/[\u2013\u2014]/g, '-');
+    for (const part of raw.split(/[,\s]+/)) {
+      const t = part.trim();
+      if (!t) continue;
+      const m = /^(\d+)-(\d+)$/.exec(t);
+      if (m) { const a = +m[1], b = +m[2]; if (a > 0 && b >= a && b <= 99) for (let i = a; i <= b; i++) seen.add(i); }
+      else if (/^\d+$/.test(t)) seen.add(+t);
+    }
+  }
+  return seen.size;
+}
+
 function headFor(kind, cat, hit, index) {
   const ORIGIN = 'https://inshield-catalogue.inshield-eg.workers.dev';
   if (kind.kind === 'model' && hit) {
     const b = hit.brand, m = hit.model;
     const nm = (b.ar || b.name) + ' ' + (m.name || '');
     const yrs = yearsText(m);
-    const n = (m.pieces || []).length;
+    const n = pieceTotal(m.pieces);
     const some = (m.pieces || []).slice(0, 3).map((p) => p.ar).filter(Boolean).join('، ');
     if (!n) {
       /* العربية اللي قطعها لسه ما اترسمتش: الصفحة موجودة، بس الكلام بيقول

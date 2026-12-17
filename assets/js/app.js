@@ -866,6 +866,25 @@
     return numsList(sorted);
   }
 
+  /* عدد القطع اللي العميل بياخدها = عدد الأرقام المطبوعة على الرسم، مش عدد
+     صفوف القايمة. صف واحد زي «6-9» أربع قطع، وعدّه كواحد بيوعد العميل بأقل
+     من اللي في العلبة. */
+  function pieceTotal(pieces) {
+    var seen = {};
+    (pieces || []).forEach(function (p) {
+      String((p && p.n) || '').replace(/[\u2013\u2014]/g, '-').split(/[,\s]+/).forEach(function (part) {
+        part = part.trim();
+        if (!part) return;
+        var m = /^(\d+)-(\d+)$/.exec(part);
+        if (m) {
+          var a = +m[1], b = +m[2];
+          if (a > 0 && b >= a && b <= 99) { for (var i = a; i <= b; i++) seen[i] = 1; }
+        } else if (/^\d+$/.test(part)) { seen[+part] = 1; }
+      });
+    });
+    return Object.keys(seen).length;
+  }
+
   function piecesCount(n) {
     if (LANG === 'en') return n + (n === 1 ? ' piece' : ' pieces');
     if (n === 1) return 'قطعة واحدة';
@@ -4377,7 +4396,7 @@
       if (b && m) {
         var nm = EN ? (b.name + ' ' + m.name) : ((b.ar || b.name) + ' ' + m.name);
         var yrs = windowLabel(m) || yearsLabel(m) || '';
-        var n = (m.pieces || []).length;
+        var n = pieceTotal(m.pieces);
         var some = (m.pieces || []).slice(0, 3).map(function (pc) { return pieceName(pc); }).filter(Boolean).join(EN ? ', ' : '، ');
         title = EN ? ('Interior protection kit for ' + nm + (yrs ? ' ' + yrs : '') + ' — ' + n + ' pieces | InShield')
                    : ('حماية ' + nm + (yrs ? ' ' + yrs : '') + ' — كيت من ' + n + ' قطع مقصوصة | إن شيلد');
