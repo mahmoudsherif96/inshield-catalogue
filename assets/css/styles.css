@@ -2713,6 +2713,10 @@ body.is-home .hero { display: none; }
 .model-card.is-drawing .mc-draw img { width: 44px; height: 46px; opacity: .5; }
 .model-card.is-drawing .m-name { display: block; font-size: var(--t4); font-weight: 700; }
 .model-card.is-drawing .m-brand { display: block; font-size: var(--t1); color: var(--muted); }
+/* كارت فشلت صورته ومفيش رسم بديل يتحط مكانها: بيتحوّل لكارت فهرس هادي
+   (الاسم والسنين والحالة) بدل ما يفضل مربع فاضي. مفيش وعد بأي حاجة. */
+.model-card.is-nocard .mc-photo { display: none; }
+.model-card.is-nocard { padding-top: 12px; }
 .model-card.is-drawing .m-years { display: block; margin-top: 2px; font-size: var(--t1); color: var(--muted); direction: ltr; }
 .model-card.is-drawing .m-state { display: block; margin-top: 8px; font-size: var(--t1); color: var(--muted, #6B6F6A); }
 
