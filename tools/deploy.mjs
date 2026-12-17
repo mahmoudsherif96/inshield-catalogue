@@ -1,0 +1,88 @@
+#!/usr/bin/env node
+// The deploy command. Nothing reaches production without passing through here.
+//
+//   node tools/deploy.mjs "what changed"      run the gates, then push main
+//   node tools/deploy.mjs --dry-run           run the gates, stop before the push
+//
+// Why a script and not a workflow step: the push token has no workflow scope, so the
+// .github/workflows version cannot be pushed at all, and a second copy of the gate list
+// would only drift from this one. This guards the only writer, which is us.
+//
+// Order matters. merge-interiors is the only thing that writes a model's interior field,
+// so it runs first and then has to be committed: if it changed catalogue.json and that
+// change is not staged, the deploy would ship the old catalogue with new photographs,
+// which is the half-old page this whole thing exists to prevent. The gates run against a
+// staged dist, because the deployed catalogue is what customers load, not the repo copy.
+import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+
+const ROOT = process.cwd();
+const DRY = process.argv.includes('--dry-run');
+const DIST = path.join(os.tmpdir(), 'inshield-deploy-dist');
+const REMOTE = 'github.com/mahmoudsherif96/inshield-catalogue.git';
+
+function run(label, cmd, args, opts = {}) {
+  process.stdout.write(`\n== ${label}\n`);
+  const r = spawnSync(cmd, args, { cwd: ROOT, stdio: 'inherit', ...opts });
+  if (r.status !== 0) {
+    console.error(`\n::error::deploy stopped: ${label} failed (exit ${r.status})`);
+    process.exit(r.status || 1);
+  }
+}
+
+function out(cmd, args) {
+  const r = spawnSync(cmd, args, { cwd: ROOT, encoding: 'utf8' });
+  return { status: r.status, stdout: (r.stdout || '').trim(), stderr: (r.stderr || '').trim() };
+}
+
+/* 1. the ledger writes the catalogue */
+run('merge staged interiors', 'node', ['tools/merge-interiors.mjs']);
+
+/* 2. that write has to be committed, or the deploy ships a catalogue we did not see */
+const catStatus = out('git', ['status', '--porcelain', '--', 'assets/data/catalogue.json']);
+if (catStatus.stdout) {
+  console.error('\n::error::the merge changed assets/data/catalogue.json and it is not committed:');
+  console.error(catStatus.stdout);
+  console.error('stage it and run the deploy again');
+  process.exit(1);
+}
+
+/* 3. a staged dist for the gates that read what we would actually serve */
+fs.rmSync(DIST, { recursive: true, force: true });
+fs.mkdirSync(DIST, { recursive: true });
+for (const p of ['assets', 'index.html', 'credits.html']) {
+  fs.cpSync(path.join(ROOT, p), path.join(DIST, p), { recursive: true });
+}
+
+/* 4. the gates, in the order that catches the most common break first */
+run('slider matches its data', 'node', ['tools/check-slides.mjs']);
+run('gallery matches its data', 'node', ['tools/check-gallery.mjs']);
+run('every plate present', 'node', ['tools/check-plates.mjs', DIST]);
+run('no pulled row serves a photo', 'node', ['tools/check-pulled.mjs', DIST]);
+run('asset versions', 'node', ['tools/check-asset-versions.mjs']);
+
+/* 5. the push itself */
+const token = (process.env.INSHIELD_PAT || (fs.existsSync('/tmp/pat3.txt') ? fs.readFileSync('/tmp/pat3.txt', 'utf8') : '')).replace(/\s+/g, '');
+if (!token) {
+  console.error('\n::error::gates passed but there is no push token (INSHIELD_PAT or /tmp/pat3.txt)');
+  process.exit(1);
+}
+const branch = out('git', ['rev-parse', '--abbrev-ref', 'HEAD']).stdout;
+const head = out('git', ['rev-parse', 'HEAD']).stdout;
+/* origin/main in a clone that has not fetched for a while is not the live tip, and
+   counting against it once told us we were 127 commits ahead when we were level. */
+const remote = out('git', ['ls-remote', `https://x-access-token:${token}@${REMOTE}`, 'refs/heads/main']).stdout.split(/\s+/)[0];
+const ahead = remote === head ? '0' : out('git', ['rev-list', '--count', `${remote || 'origin/main'}..HEAD`]).stdout;
+console.log(`\n== gates passed: ${branch} is ${ahead} commit(s) ahead of the live main`);
+if (DRY) {
+  console.log('dry run: stopping before the push');
+  process.exit(0);
+}
+if (ahead === '0') {
+  console.log('nothing to push');
+  process.exit(0);
+}
+run('push', 'git', ['push', `https://x-access-token:${token}@${REMOTE}`, `${branch}:main`]);
+console.log('\ndeploy pushed. watch the run: gh run list, or the Actions tab');
