@@ -564,9 +564,10 @@ function bindSlideFiles(){
   });
 }
 document.getElementById('scancel').addEventListener('click',function(){sFormReset();});
-document.getElementById('sform').addEventListener('submit',function(ev){
-  ev.preventDefault();
-  var e=document.getElementById('serr');e.textContent='';
+/* الشريحة اللي في الفورم دلوقتي. دالة واحدة بيستخدمها «احفظ التعديل» و
+   «انشر على الموقع»، عشان النشر ما ينشرش قايمة قديمة وتسيب شغله في الفورم.
+   بترجّع {slide} أو {error} باللي ناقص. */
+function slideFromForm(){
   var kind=document.getElementById('skind').value||'photo';
   /* الشريحة اللي بتتعدّل بتبدأ من نفسها: الفورم بيملك العنوان واللينك والصور،
      وأي حقل تاني (زي alt و clearDelivery) بيفضل زي ما هو. من غير كده تعديل
@@ -586,15 +587,36 @@ document.getElementById('sform').addEventListener('submit',function(ev){
     enCta:document.getElementById('sencta').value.trim()
   });
   if(prev&&typeof prev.clearDelivery==='boolean')x.clearDelivery=prev.clearDelivery;
-  if(!x.img){e.textContent='لازم صورة الموبايل';return;}
-  if(kind!=='plain'&&!x.imgD){e.textContent='النوع ده محتاج صورة ديسكتوب كمان';return;}
-  if(!x.arH){e.textContent='العنوان العربي مطلوب';return;}
-  if(!x.arCta){e.textContent='نص الزرار العربي مطلوب';return;}
-  if(!x.href){e.textContent='اللينك مطلوب';return;}
+  if(!x.img)return {error:'لازم صورة الموبايل'};
+  if(kind!=='plain'&&!x.imgD)return {error:'النوع ده محتاج صورة ديسكتوب كمان'};
+  if(!x.arH)return {error:'العنوان العربي مطلوب'};
+  if(!x.arCta)return {error:'نص الزرار العربي مطلوب'};
+  if(!x.href)return {error:'اللينك مطلوب'};
   if(kind!=='plain'&&SL.wD){x.w=SL.wD;x.h=SL.hD;}
+  return {slide:x};
+}
+/* فيه حاجة في الفورم لسه ما اتحفظتش؟ */
+function slideFormDirty(){
+  if(SL.edit!==null)return true;
+  if(SL.imgM||SL.imgD)return true;
+  var ids=['shref','sarh','senh','sarcta','sencta'];
+  for(var i=0;i<ids.length;i++){
+    var el=document.getElementById(ids[i]);
+    if(el&&String(el.value||'').trim())return true;
+  }
+  return false;
+}
+function applySlideFromForm(x){
   if(SL.edit!==null)SL.list[SL.edit]=x;else SL.list.push(x);
   sFormReset();
   paintSlides();
+}
+document.getElementById('sform').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var e=document.getElementById('serr');e.textContent='';
+  var r=slideFromForm();
+  if(r.error){e.textContent=r.error;return;}
+  applySlideFromForm(r.slide);
   toast('اتحفظت في الشاشة — دوس «احفظ في المسودة»');
 });
 document.getElementById('ssave').addEventListener('click',async function(){
@@ -613,7 +635,21 @@ document.getElementById('sdiscard').addEventListener('click',async function(){
   if(j&&j.ok){toast('اتمسحت التعديلات');loadSlides();}else toast((j&&j.error)||'مش عارف');
 });
 document.getElementById('spublish').addEventListener('click',async function(){
-  var b=this,e=document.getElementById('spubout');b.disabled=true;
+  var b=this,e=document.getElementById('spubout');
+  /* تعديل في الفورم ولسه محدش داس «احفظ التعديل»: بيتحط في القايمة قبل النشر.
+     النشر كان بينشر القايمة القديمة ويسيب اختياره في الفورم من غير أي رسالة،
+     فيفتكر إن الصورة اتنشرت والموقع بيفضل على القديمة. لو الفورم ناقص بنقول
+     له إيه الناقص ومش بننشر حاجة. */
+  if(slideFormDirty()){
+    var r=slideFromForm();
+    if(r.error){
+      var fe=document.getElementById('serr');if(fe)fe.textContent=r.error;
+      e.className='pub on';e.innerHTML='<p class="err">في تعديل في الفورم مش محفوظ: '+h(r.error)+'</p>';
+      return;
+    }
+    applySlideFromForm(r.slide);
+  }
+  b.disabled=true;
   var j=await api('slides/publish',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({slides:SL.list})});
   b.disabled=false;
   if(!j||!j.ok){e.className='pub on';e.innerHTML='<p class="err">'+h((j&&j.error)||'النشر فشل')+'</p>';return;}

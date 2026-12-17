@@ -18,7 +18,8 @@ import { validateAggregate, validateCards, buildFiles } from './reviews.js';
 export { ViewCounter } from './views.js';
 
 const COOKIE = 'inshield_admin';
-const SESSION_SECONDS = 30 * 24 * 60 * 60;
+/* الجلسة أسبوع. كانت ٣٠ يوم، وده أطول من اللازم للوحة فيها كل حاجة. */
+const SESSION_SECONDS = 7 * 24 * 60 * 60;
 const FAIL_LIMIT = 5;
 const FAIL_WINDOW_MS = 15 * 60 * 1000;
 const MAX_UPLOAD = 6 * 1024 * 1024;
@@ -1371,6 +1372,21 @@ async function api(request, env, url) {
   }
 
   if (path === 'logout' && method === 'POST') {
+    /* الخروج بيمسح الجلسة من السيرفر كمان: بنزوّد رقم جلسة المستخدم، فأي نسخة
+       من الكوكي — حتى لو حد نسخها قبل ما يدوس خروج — بتبقى ميتة من اللحظة دي.
+       من غير كده مسح الكوكي في المتصفح بس، والنسخة المنسوخة بتفضل شغالة. */
+    const gone = await sessionFrom(request, env);
+    if (gone && env.CATALOGUE_KV) {
+      try {
+        const users = await listUsers(env);
+        const me = users.filter((u) => u.id === gone.uid)[0];
+        if (me) {
+          me.epoch = Date.now();
+          await writeUsersDoc(env, users);
+          if (me.owner) await env.CATALOGUE_KV.put('admin:epoch', String(me.epoch));
+        }
+      } catch (e) {}
+    }
     return jsonResp({ ok: true }, 200, { 'set-cookie': `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0` });
   }
 
@@ -2478,9 +2494,13 @@ async function api(request, env, url) {
     const users = await listUsers(env);
     const rec = users.filter((u) => u.id === String(body.id || ''))[0];
     if (!rec) return jsonResp({ ok: false, error: 'المستخدم مش موجود' }, 404);
-    if (rec.owner) return jsonResp({ ok: false, error: 'صاحب الحساب ما بيتشالش' }, 400);
     if (rec.id === session.uid) return jsonResp({ ok: false, error: 'ما تقدرش تشيل نفسك' }, 400);
+    /* صاحب الحساب بيتشال لو فيه صاحب حساب تاني بيفضل. آخر صاحب حساب في اللوحة
+       ما بيتشالش أبداً: من غيره مفيش حد يقدر يدخل ولا يرجّع حد. */
     const kept = users.filter((u) => u.id !== rec.id);
+    if (!kept.some((u) => u.owner)) {
+      return jsonResp({ ok: false, error: 'ما ينفعش تشيل آخر صاحب حساب. لازم يفضل واحد على الأقل.' }, 400);
+    }
     await writeUsersDoc(env, kept);
     return jsonResp({ ok: true, removed: rec.id });
   }

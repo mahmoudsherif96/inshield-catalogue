@@ -189,6 +189,16 @@ check('the new permission works straight away', r.status === 200, 'got ' + r.sta
 const owner = ulist.users.find((u) => u.owner);
 r = await ownerCall('/api/admin/users/remove', { method: 'POST', headers: J(), body: JSON.stringify({ id: owner.id }) });
 check('the owner cannot be removed', r.status === 400, 'got ' + r.status);
+/* صاحب حساب تاني موجود: بيتشال، لكن آخر صاحب حساب ما بيتشالش */
+{
+  const doc = JSON.parse(new TextDecoder().decode(store.get('admin:users')));
+  doc.users.push({ id: 'u2extra', user: 'second-owner', hash: doc.users[0].hash, perms: ['*'], epoch: 0, owner: true, mustChange: false, createdAt: null });
+  store.set('admin:users', new TextEncoder().encode(JSON.stringify(doc)));
+  r = await ownerCall('/api/admin/users/remove', { method: 'POST', headers: J(), body: JSON.stringify({ id: 'u2extra' }) });
+  check('a second owner can be removed', r.status === 200, 'got ' + r.status);
+  r = await ownerCall('/api/admin/users/remove', { method: 'POST', headers: J(), body: JSON.stringify({ id: owner.id }) });
+  check('the last owner still cannot be removed', r.status === 400, 'got ' + r.status);
+}
 r = await ownerCall('/api/admin/users/update', { method: 'POST', headers: J(), body: JSON.stringify({ id: owner.id, perms: ['views.read'] }) });
 check('the owner cannot be demoted', r.status === 400, 'got ' + r.status);
 const gone = ulist.users.find((u) => u.user === 'u_cars_add');

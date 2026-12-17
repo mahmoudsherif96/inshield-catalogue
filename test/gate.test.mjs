@@ -107,6 +107,21 @@ for (const p of ['/api/admin/theme', '/api/admin/theme/publish', '/api/admin/the
   ok('valid session + header -> publish accepted', r.status === 200, r.status);
 }
 
+
+
+/* 6b. the session cookie is short lived, and logout kills it on the server */
+{
+  const login = await call('/api/admin/login', { method: 'POST', headers: H(), body: JSON.stringify({ u: 'admin', p: process.env.PW }) });
+  const raw = login.headers.get('set-cookie') || '';
+  ok('the session cookie lasts seven days', /Max-Age=604800/.test(raw), raw);
+  ok('the session cookie is HttpOnly, Secure and SameSite=Lax', /HttpOnly/.test(raw) && /Secure/.test(raw) && /SameSite=Lax/.test(raw), raw);
+  const cookie = raw.split(';')[0];
+  const out = await call('/api/admin/logout', { method: 'POST', headers: H({ cookie }), body: '{}' });
+  ok('logout answers ok', out.status === 200, out.status);
+  const after = await call('/api/admin/theme', { headers: { cookie } });
+  ok('a copied cookie is dead on the server after logout', after.status === 401, after.status);
+}
+
 /* 6. a password change invalidates every issued session */
 {
   const login = await call('/api/admin/login', { method: 'POST', headers: H(), body: JSON.stringify({ u: 'admin', p: process.env.PW }) });
