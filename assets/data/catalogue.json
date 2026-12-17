@@ -29738,21 +29738,21 @@
                 },
                 {
                   "n": "2",
+                  "en": "Dashboard",
+                  "ar": "العدادات",
+                  "canonical": "Dashboard"
+                },
+                {
+                  "n": "3",
                   "en": "Center Console",
                   "ar": "الكونسول الوسطي",
                   "canonical": "Center Console"
                 },
                 {
-                  "n": "3",
-                  "en": "AC Control",
-                  "ar": "كنترول المكيف",
-                  "canonical": "AC Control"
-                },
-                {
                   "n": "4",
-                  "en": "Dashboard",
-                  "ar": "العدادات",
-                  "canonical": "Dashboard"
+                  "en": "Dashboard Trim",
+                  "ar": "التابلو",
+                  "canonical": "Dashboard Trim"
                 },
                 {
                   "n": "5",
@@ -29785,21 +29785,21 @@
             },
             {
               "n": "2",
+              "en": "Dashboard",
+              "ar": "العدادات",
+              "canonical": "Dashboard"
+            },
+            {
+              "n": "3",
               "en": "Center Console",
               "ar": "الكونسول الوسطي",
               "canonical": "Center Console"
             },
             {
-              "n": "3",
-              "en": "AC Control",
-              "ar": "كنترول المكيف",
-              "canonical": "AC Control"
-            },
-            {
               "n": "4",
-              "en": "Dashboard",
-              "ar": "العدادات",
-              "canonical": "Dashboard"
+              "en": "Dashboard Trim",
+              "ar": "التابلو",
+              "canonical": "Dashboard Trim"
             },
             {
               "n": "5",
@@ -29970,15 +29970,15 @@
                 },
                 {
                   "n": "2",
-                  "en": "Center Console",
-                  "ar": "الكونسول الوسطي",
-                  "canonical": "Center Console"
+                  "en": "Dashboard",
+                  "ar": "العدادات",
+                  "canonical": "Dashboard"
                 },
                 {
                   "n": "3",
-                  "en": "AC Control",
-                  "ar": "كنترول المكيف",
-                  "canonical": "AC Control"
+                  "en": "Center Console",
+                  "ar": "الكونسول الوسطي",
+                  "canonical": "Center Console"
                 },
                 {
                   "n": "4",
@@ -29988,14 +29988,20 @@
                 },
                 {
                   "n": "5,6",
-                  "en": "Left Air Ventilation Trim",
-                  "ar": "فتحة التهوية الشمال",
-                  "canonical": "Left Air Ventilation Trim"
+                  "en": "Air Ventilation Trim",
+                  "ar": "فتحات التهوية",
+                  "canonical": "Air Ventilation Trim"
                 },
                 {
-                  "n": "7-10",
+                  "n": "7",
+                  "en": "LED Reading",
+                  "ar": "إضاءة الصالون",
+                  "canonical": "LED Reading"
+                },
+                {
+                  "n": "8,9",
                   "en": "Door Trim",
-                  "ar": "الابواب",
+                  "ar": "الأبواب",
                   "canonical": "Door Trim"
                 }
               ]
@@ -30010,15 +30016,15 @@
             },
             {
               "n": "2",
-              "en": "Center Console",
-              "ar": "الكونسول الوسطي",
-              "canonical": "Center Console"
+              "en": "Dashboard",
+              "ar": "العدادات",
+              "canonical": "Dashboard"
             },
             {
               "n": "3",
-              "en": "AC Control",
-              "ar": "كنترول المكيف",
-              "canonical": "AC Control"
+              "en": "Center Console",
+              "ar": "الكونسول الوسطي",
+              "canonical": "Center Console"
             },
             {
               "n": "4",
@@ -30028,14 +30034,20 @@
             },
             {
               "n": "5,6",
-              "en": "Left Air Ventilation Trim",
-              "ar": "فتحة التهوية الشمال",
-              "canonical": "Left Air Ventilation Trim"
+              "en": "Air Ventilation Trim",
+              "ar": "فتحات التهوية",
+              "canonical": "Air Ventilation Trim"
             },
             {
-              "n": "7-10",
+              "n": "7",
+              "en": "LED Reading",
+              "ar": "إضاءة الصالون",
+              "canonical": "LED Reading"
+            },
+            {
+              "n": "8,9",
               "en": "Door Trim",
-              "ar": "الابواب",
+              "ar": "الأبواب",
               "canonical": "Door Trim"
             }
           ],
