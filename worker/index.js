@@ -11,6 +11,7 @@ import { loginPage, panelPage, LOGIN_JS, PANEL_JS } from './ui.js';
 import { validateSlides, replaceSlider, KINDS as SLIDE_KINDS, MAX_SLIDES } from './slides.js';
 import { validateItems, MAX_ITEMS } from './gallery.js';
 import { pathFor, brandPath, buildIndex, resolve as resolvePath, SECTIONS } from './routes.js';
+import { buildSsr } from './ssr.js';
 import { findModel, rowsForPicker, piecesOf, validatePieces, writePieces, photoEntry, readLedger, upsertLedger, removeFromLedger, PHOTO_LEDGER } from './cars.js';
 import { validateAggregate, validateCards, buildFiles } from './reviews.js';
 export { ViewCounter } from './views.js';
@@ -2579,6 +2580,41 @@ async function routeCatalogue(env, request) {
   return data;
 }
 
+/* صفحات الكيت اللي ليها كارت رسم حقيقي: نفس المانيفست اللي الموقع بيقراه،
+   فالـ<img> في الـHTML ما بيشاورش على ملف مش موجود. */
+let CARDS_CACHE = { at: 0, set: null };
+
+async function cardSet(env, request) {
+  const now = Date.now();
+  if (CARDS_CACHE.set && now - CARDS_CACHE.at < 60000) return CARDS_CACHE.set;
+  const set = new Set();
+  try {
+    const res = await mergedPages(env, request);
+    const man = await res.json();
+    for (const p of (man && man.pages) || []) {
+      if (p && p.handle && p.card && !p.missingFile) set.add(p.handle);
+    }
+  } catch (e) { /* من غير مانيفست: مفيش صور، والباقي بيفضل صح */ }
+  CARDS_CACHE = { at: now, set };
+  return set;
+}
+
+/* رقم الواتساب من نفس ملف الإعداد اللي الموقع بيقراه، مش رقم مكتوب هنا. */
+let WA_CACHE = { at: 0, n: '' };
+
+async function waDigits(env, request) {
+  const now = Date.now();
+  if (WA_CACHE.n && now - WA_CACHE.at < 600000) return WA_CACHE.n;
+  let n = '';
+  try {
+    const res = await env.ASSETS.fetch(new Request(new URL('/assets/js/config.js', request.url), { headers: request.headers }));
+    const m = (await res.text()).match(/whatsapp\s*:\s*["']([0-9+]+)["']/);
+    if (m) n = m[1].replace(/[^0-9]/g, '');
+  } catch (e) { n = ''; }
+  WA_CACHE = { at: now, n };
+  return n;
+}
+
 function findRow(cat, brandId, modelId) {
   for (const b of (cat && cat.brands) || []) {
     if (b.id !== brandId) continue;
@@ -2724,6 +2760,13 @@ async function serveRoute(env, request, url) {
       image: 'https://inshield-catalogue.inshield-eg.workers.dev/assets/img/og/inshield-share-1200x630.jpg'
     }, url.origin + path, true);
     return new Response(body, { status: 404, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
+  }
+  /* الجسم: نفس الكلام اللي في العنوان، مكتوب في الـHTML. #view-home بيتخفي
+     و#view-app بياخد المحتوى، وأبلكيشن المتصفح بيستبدله بالعرض التفاعلي. */
+  const block = buildSsr({ kind, cat, hit, cards: await cardSet(env, request), wa: await waDigits(env, request) });
+  if (block) {
+    html = html.replace('<section id="view-home">', '<section id="view-home" hidden>');
+    html = html.replace('<section id="view-app" hidden></section>', '<section id="view-app">' + block + '</section>');
   }
   const canonical = url.origin + path;
   return new Response(injectHead(html, head, canonical, !!head.noindex), {

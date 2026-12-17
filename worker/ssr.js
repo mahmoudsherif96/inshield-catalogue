@@ -1,0 +1,291 @@
+/* المحتوى في الـHTML نفسه.
+   كل مسار حقيقي بيوصل للزائر ولجوجل بنفس الكلام: اسم العربية، السنين، قايمة
+   القطع، الرسم كـ<img> حقيقي، وواتساب - مكتوبين في الصفحة اللي بترجع من
+   السيرفر، مش بيتولدوا بجافاسكريبت بعد كده. الجسم ده بيتحط جوه #view-app
+   والـshell بيخفي #view-home، وأبلكيشن المتصفح بيستبدل #view-app بالعرض
+   التفاعلي لما يشتغل، فالزائر ما بيشوفش نسختين.
+   الروابط هنا <a href> حقيقية بين الموديل والماركة والسنة، عشان جوجل توصل
+   لكل الـ677 صفحة من غير ما تعتمد على كليكات. */
+
+import { pathFor, brandPath } from './routes.js';
+
+const esc = (x) => String(x == null ? '' : x)
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+const AR = 'ar', EN = 'en';
+
+/* سنين الموديل: [[2026,2027]] أو من صفوف الكيت. */
+function yearsOf(m) {
+  if (m && m.years && m.years.length) return m.years;
+  const out = [];
+  ((m && m.kitRows) || []).forEach((r) => {
+    const a = parseInt(r && r.yf, 10), b = parseInt(r && r.yt, 10);
+    if (!isNaN(a)) out.push([a, isNaN(b) ? a : b]);
+  });
+  return out;
+}
+
+function yearsText(m) {
+  const ys = yearsOf(m);
+  if (!ys.length) return '';
+  const f = ys[0];
+  if (f[1] == null) return String(f[0]);
+  return f[0] === f[1] ? String(f[0]) : f[0] + '-' + f[1];
+}
+
+const nameAr = (b, m) => (((b && b.ar) || '') + ' ' + ((m && m.name) || '')).replace(/\s+/g, ' ').trim();
+const nameEn = (b, m) => (((b && b.name) || '') + ' ' + ((m && m.name) || '')).replace(/\s+/g, ' ').trim();
+
+function waHref(wa, text) {
+  if (!wa) return '';
+  return 'https://wa.me/' + wa + (text ? '?text=' + encodeURIComponent(text) : '');
+}
+
+function crumb(parts) {
+  /* parts: [[href, ar]...] آخر واحد من غير لينك */
+  return '<nav class="crumb">' + parts.map((p, i) => {
+    const sep = i ? '<span>›</span>' : '';
+    return sep + (p[0] ? '<a href="' + esc(p[0]) + '">' + esc(p[1]) + '</a>' : '<span>' + esc(p[1]) + '</span>');
+  }).join('') + '</nav>';
+}
+
+/* كارت الموديل في الشبكة: سطرين - عربي ولاتيني - وسنينه. لينك حقيقي. */
+function modelCard(b, m) {
+  const yrs = yearsText(m);
+  const n = (m.pieces || []).length;
+  return '<a class="ssr-card" href="' + esc(pathFor(b.id, m.id)) + '">' +
+    '<span class="ssr-ar">' + esc(nameAr(b, m)) + '</span>' +
+    '<span class="ssr-en" dir="ltr">' + esc(nameEn(b, m)) + (yrs ? ' · ' + esc(yrs) : '') + '</span>' +
+    (n ? '<span class="ssr-n">' + n + ' قطعة</span>' : '') +
+    '</a>';
+}
+
+function grid(list) {
+  return '<div class="model-grid ssr-grid">' + list.join('') + '</div>';
+}
+
+function waButton(wa, text, label) {
+  const href = waHref(wa, text);
+  if (!href) return '';
+  return '<a class="btn btn-wa ap-go" href="' + esc(href) + '" rel="noopener" target="_blank"><span>' + esc(label || 'واتساب') + '</span></a>';
+}
+
+function pageOpen(inner) { return '<div class="wrap page">' + inner + '</div>'; }
+
+function siblings(brand, model, limit) {
+  return ((brand && brand.models) || [])
+    .filter((x) => x.id !== model.id)
+    .sort((a, c) => (c.pieces || []).length - (a.pieces || []).length)
+    .slice(0, limit || 12)
+    .map((x) => modelCard(brand, x));
+}
+
+function yearsLinks(m) {
+  const ys = yearsOf(m);
+  const out = [];
+  ys.forEach((r) => {
+    for (let y = r[0]; y <= (r[1] == null ? r[0] : r[1]); y++) if (out.indexOf(y) === -1) out.push(y);
+  });
+  return out.map((y) => '<a href="/years/' + y + '">' + y + '</a>').join(' · ');
+}
+
+/* ---------- صفحة موديل ---------- */
+function modelBlock(brand, model, cards, wa) {
+  const yrs = yearsText(model);
+  const pieces = model.pieces || [];
+  const n = pieces.length;
+  const ar = nameAr(brand, model), en = nameEn(brand, model);
+  const bpath = brandPath(brand.id);
+  const piecesNote = pieces.map((p) => p.ar).filter(Boolean).slice(0, 3).join('، ');
+  const head = n
+    ? 'حماية ' + ar + (yrs ? ' ' + yrs : '') + ' — كيت من ' + n + ' قطع مقصوصة'
+    : 'حماية ' + ar + (yrs ? ' ' + yrs : '');
+  const line = n
+    ? 'كيت حماية داخلية لـ ' + ar + (yrs ? ' ' + yrs : '') + ': ' + n + ' قطعة مقصوصة على المقاس' +
+      (piecesNote ? ' زي ' + piecesNote : '') + '. فيلم TPU شفاف بيحمي من الخدوش.'
+    : 'بنقصّ كيت حماية داخلية لـ ' + ar + (yrs ? ' ' + yrs : '') + ' على المقاس. ابعتلنا صورة الكابينة على واتساب ونأكدلك القطع.';
+
+  const pieceList = n
+    ? '<ul class="ssr-pieces">' + pieces.map((p) =>
+        '<li class="kp-row"><span class="kp-num" dir="ltr">' + esc(p.n) + '</span>' +
+        '<span class="kp-names"><span class="kp-ar">' + esc(p.ar || p.en || '') + '</span>' +
+        '<span class="kp-en" dir="ltr">' + esc(p.en || p.ar || '') + '</span></span></li>').join('') + '</ul>'
+    : '';
+
+  const handle = model.handle || '';
+  const card = handle && cards && cards.has(handle) ? '/assets/img/cards/' + handle + '.webp' : '';
+  const photo = model.interior ? '/' + String(model.interior).replace(/^\/+/, '') : '';
+  const imgAlt = n
+    ? 'رسم كيت حماية إن شيلد لـ ' + ar + (yrs ? ' ' + yrs : '') + ' — ' + n + ' قطعة / InShield protection kit drawing for ' + en + (yrs ? ' ' + yrs : '') + ', ' + n + ' pieces'
+    : 'إن شيلد — ' + ar + ' ' + en;
+  const art = card
+    ? '<figure class="ap-art"><img src="' + esc(card) + '" alt="' + esc(imgAlt) + '" width="1116" height="1116" loading="lazy" decoding="async"></figure>'
+    : (photo ? '<figure class="ap-photo"><img src="' + esc(photo) + '" alt="' + esc(imgAlt) + '" width="1200" height="800" loading="lazy" decoding="async"></figure>' : '');
+
+  const waText = n
+    ? 'السلام عليكم، عايز كيت حماية ' + ar + (yrs ? ' ' + yrs : '') + ' (' + n + ' قطعة)'
+    : 'السلام عليكم، عايز أسأل على كيت حماية ' + ar + (yrs ? ' ' + yrs : '');
+
+  const sibs = siblings(brand, model, 12);
+  const jsonld = '<script type="application/ld+json">' + JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: '/' },
+      { '@type': 'ListItem', position: 2, name: (brand.ar || brand.name || ''), item: bpath },
+      { '@type': 'ListItem', position: 3, name: (model.name || '') + (yrs ? ' ' + yrs : ''), item: pathFor(brand.id, model.id) }
+    ]
+  }).replace(/</g, '\\u003c') + '</script>';
+
+  return pageOpen(
+    crumb([['/', 'الرئيسية'], [bpath, brand.ar || brand.name || ''], [null, (model.name || '') + (yrs ? ' ' + yrs : '')]]) +
+    '<section class="ask-panel' + (art ? '' : ' is-solo') + '">' +
+      '<div class="ap-txt">' +
+        '<h1 class="ap-name"><span class="ap-ar">' + esc(head) + '</span>' +
+        '<span class="ap-en" dir="ltr">' + esc((n ? 'InShield interior protection kit for ' : 'InShield interior protection kit for ') + en + (yrs ? ' ' + yrs : '') + (n ? ' — ' + n + ' pre-cut pieces' : '')) + '</span></h1>' +
+        (yrs ? '<p class="ap-years">' + esc(yrs) + '</p>' : '') +
+        '<p class="ap-line">' + esc(line) + '</p>' +
+        pieceList +
+        '<div class="ap-acts">' + waButton(wa, waText, 'واتساب') + '</div>' +
+        '<p class="ap-back">' + (yearsLinks(model) ? 'موديلات: ' + yearsLinks(model) + ' · ' : '') +
+        '<a href="/models">كل الموديلات</a></p>' +
+      '</div>' + art +
+    '</section>' +
+    (sibs.length ? '<section class="block"><div class="m-head"><h2>موديلات تانية من ' + esc(brand.ar || brand.name || '') + '</h2></div>' +
+      grid(sibs) + '</section>' : '') +
+    jsonld
+  );
+}
+
+/* ---------- صفحة ماركة ---------- */
+function brandBlock(brand, wa) {
+  const models = (brand.models || []).slice();
+  const ar = brand.ar || brand.name || '';
+  const withPieces = models.filter((m) => (m.pieces || []).length).length;
+  return pageOpen(
+    crumb([['/', 'الرئيسية'], ['/brands', 'الماركات'], [null, ar]]) +
+    '<div class="m-head"><h1>' + esc('حماية سيارات ' + ar + ' — ' + models.length + ' موديل') + '</h1>' +
+    '<p>' + esc('كل موديلات ' + ar + ' اللي بنقصّ لها كيت حماية داخلي: ' + models.length + ' موديل، ' + withPieces + ' منهم الكيت بتاعهم مرسوم على الموقع. اختار موديلك وشوف القطع.') + '</p>' +
+    (wa ? '<p>' + waButton(wa, 'السلام عليكم، عايز أسأل على كيت حماية ' + ar, 'واتساب') + '</p>' : '') + '</div>' +
+    grid(models.map((m) => modelCard(brand, m))) +
+    '<p class="ap-back"><a href="/brands">كل الماركات</a> · <a href="/models">كل الموديلات</a></p>'
+  );
+}
+
+/* ---------- صفحة سنة ---------- */
+function yearBlock(cat, year, wa) {
+  const rows = [];
+  (cat.brands || []).forEach((b) => {
+    (b.models || []).forEach((m) => {
+      const ys = yearsOf(m);
+      const inYear = ys.some((r) => year >= r[0] && year <= (r[1] == null ? r[0] : r[1]));
+      if (inYear) rows.push(modelCard(b, m));
+    });
+  });
+  return pageOpen(
+    crumb([['/', 'الرئيسية'], ['/models', 'الموديلات'], [null, String(year)]]) +
+    '<div class="m-head"><h1>' + esc('موديلات ' + year + ' — كيتات حماية داخلية') + '</h1>' +
+    '<p>' + esc('كل العربيات موديل ' + year + ' اللي عندنا لها كيت حماية داخلي مقصوص على المقاس: ' + rows.length + ' موديل.') + '</p>' +
+    (wa ? '<p>' + waButton(wa, 'السلام عليكم، عايز أسأل على كيت حماية لموديل ' + year, 'واتساب') + '</p>' : '') + '</div>' +
+    grid(rows) +
+    '<p class="ap-back"><a href="/models">كل الموديلات</a> · <a href="/brands">كل الماركات</a></p>'
+  );
+}
+
+/* ---------- الأقسام ---------- */
+function brandsBlock(cat) {
+  const brands = cat.brands || [];
+  return pageOpen(
+    crumb([['/', 'الرئيسية'], [null, 'الماركات']]) +
+    '<div class="m-head"><h1>ماركات العربيات — كيتات حماية مقصوصة</h1>' +
+    '<p>' + esc('اتفرج على كل ماركة بنقصّ لها كيت حماية داخلي: ' + brands.length + ' ماركة. اختار الماركة ووصل لموديل عربيتك.') + '</p></div>' +
+    grid(brands.map((b) => '<a class="ssr-card" href="' + esc(brandPath(b.id)) + '">' +
+      '<span class="ssr-ar">' + esc(b.ar || b.name || '') + '</span>' +
+      '<span class="ssr-en" dir="ltr">' + esc(b.name || '') + '</span>' +
+      '<span class="ssr-n">' + ((b.models || []).length) + ' موديل</span></a>')) +
+    '<p class="ap-back"><a href="/models">كل الموديلات</a></p>'
+  );
+}
+
+function modelsBlock(cat) {
+  const out = [];
+  (cat.brands || []).forEach((b) => {
+    const list = (b.models || []).map((m) => modelCard(b, m));
+    if (!list.length) return;
+    out.push('<section class="block"><div class="m-head"><h2><a href="' + esc(brandPath(b.id)) + '">' + esc(b.ar || b.name || '') + '</a></h2></div>' +
+      grid(list) + '</section>');
+  });
+  return pageOpen(
+    crumb([['/', 'الرئيسية'], [null, 'الموديلات']]) +
+    '<div class="m-head"><h1>كل موديلات العربيات — كيتات حماية داخلية</h1>' +
+    '<p>كل موديلات العربيات: حماية داخلية TPU مقصوصة على المقاس. دوّر بالعربية أو بالقطعة.</p></div>' +
+    out.join('')
+  );
+}
+
+function electricBlock(cat) {
+  const ids = [];
+  const el = cat.electric || {};
+  (el.models || []).forEach((x) => { ids.push(typeof x === 'string' ? x : (x && (x.id || x.model)) || ''); });
+  const cards = [];
+  (cat.brands || []).forEach((b) => {
+    (b.models || []).forEach((m) => {
+      if (ids.indexOf(m.id) > -1 || (el.ids || []).indexOf(m.id) > -1) cards.push(modelCard(b, m));
+    });
+  });
+  return pageOpen(
+    crumb([['/', 'الرئيسية'], [null, 'العربيات الكهربائية']]) +
+    '<div class="m-head"><h1>العربيات الكهربائية — كيتات حماية داخلية</h1>' +
+    '<p>' + esc('حماية داخلية TPU مقصوصة على المقاس لعربيات الكهرباء اللي عندنا: ' + cards.length + ' موديل.') + '</p></div>' +
+    (cards.length ? grid(cards) : '') +
+    '<p class="ap-back"><a href="/models">كل الموديلات</a> · <a href="/brands">كل الماركات</a></p>'
+  );
+}
+
+function materialBlock(cat) {
+  const rows = (cat.material || []).map((r) =>
+    '<li class="kp-row"><span class="kp-names"><span class="kp-ar">' + esc(r.ar || '') + '</span>' +
+    '<span class="kp-en" dir="ltr">' + esc(r.en || '') + '</span></span></li>').join('');
+  return pageOpen(
+    crumb([['/', 'الرئيسية'], [null, 'الفيلم']]) +
+    '<div class="m-head"><h1>الفيلم — حماية إن شيلد</h1>' +
+    '<p>الفيلم اللي بنقصّه على مقاس عربيتك: TPU شفاف بيحمي من الخدوش.</p></div>' +
+    (rows ? '<ul class="ssr-pieces">' + rows + '</ul>' : '') +
+    '<p class="ap-back"><a href="/models">كل الموديلات</a></p>'
+  );
+}
+
+function simpleBlock(title, line, crumbName, links) {
+  return pageOpen(
+    crumb([['/', 'الرئيسية'], [null, crumbName]]) +
+    '<div class="m-head"><h1>' + esc(title) + '</h1><p>' + esc(line) + '</p></div>' +
+    (links || '')
+  );
+}
+
+/* ---------- المخرج ---------- */
+export function buildSsr(opts) {
+  const kind = opts.kind || {};
+  const cat = opts.cat || {};
+  const hit = opts.hit || null;
+  const cards = opts.cards || new Set();
+  const wa = opts.wa || '';
+  try {
+    if (kind.kind === 'model' && hit && hit.brand && hit.model) return modelBlock(hit.brand, hit.model, cards, wa);
+    if (kind.kind === 'brand' && hit && hit.brand) return brandBlock(hit.brand, wa);
+    if (kind.kind === 'year') return yearBlock(cat, kind.year, wa);
+    if (kind.kind === 'section') {
+      if (kind.name === 'brands') return brandsBlock(cat);
+      if (kind.name === 'models') return modelsBlock(cat);
+      if (kind.name === 'electric') return electricBlock(cat);
+      if (kind.name === 'material') return materialBlock(cat);
+      if (kind.name === 'work') return simpleBlock('شغلنا — إن شيلد', 'صور من شغل إن شيلد: كيتات حماية داخلية على عربيات حقيقية.', 'شغلنا',
+        '<p class="ap-back"><a href="/models">كل الموديلات</a> · <a href="/brands">كل الماركات</a></p>');
+      if (kind.name === 'search') return simpleBlock('بحث قطع الحماية — إن شيلد', 'دوّر على عربيتك أو على قطعة حماية معينة.', 'بحث',
+        '<p class="ap-back"><a href="/models">كل الموديلات</a> · <a href="/brands">كل الماركات</a></p>');
+      if (kind.name === 'credits') return simpleBlock('حقوق الصور — إن شيلد', 'مصادر الصور المستخدمة على الموقع.', 'حقوق الصور',
+        '<p class="ap-back"><a href="/">الرئيسية</a></p>');
+    }
+  } catch (e) { return ''; }
+  return '';
+}
