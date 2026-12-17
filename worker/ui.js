@@ -38,34 +38,10 @@ button:disabled{opacity:.5;cursor:default}
 .pill{display:inline-block;font-size:11px;padding:3px 8px;border-radius:999px;border:1px solid var(--line2);color:var(--green)}
 `;
 
-export function loginPage() {
-  return `<!doctype html><html lang="ar" dir="rtl"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>دخول الإدارة — InShield</title><meta name="robots" content="noindex,nofollow">
-<style>${BASE_CSS}
-.login{min-height:100vh;display:grid;place-items:center;padding:18px}
-.login .card{width:100%;max-width:380px}
-.login .brand{margin-bottom:18px}
-.login button{width:100%;margin-top:6px}
-</style></head><body>
-<div class="login"><div class="card">
-  <div class="brand"><span class="mark">IS</span><div><b>InShield</b><i>لوحة الإدارة</i></div></div>
-  <form id="f">
-    <div style="margin-bottom:12px"><label for="u">اسم المستخدم</label><input id="u" name="u" autocomplete="username" dir="ltr" required></div>
-    <div style="margin-bottom:6px"><label for="p">كلمة المرور</label>
-      <div style="position:relative">
-        <input id="p" name="p" type="password" autocomplete="current-password" dir="ltr" required
-               autocapitalize="none" autocorrect="off" spellcheck="false" style="padding-inline-end:64px">
-        <button type="button" id="eye" aria-label="إظهار كلمة المرور"
-                style="position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);padding:6px 10px;font-size:12px;background:transparent;border:1px solid var(--line)">إظهار</button>
-      </div></div>
-    <p class="err" id="e"></p>
-    <button class="primary" id="go" type="submit">دخول</button>
-  </form>
-  <p class="muted" style="margin:14px 0 0;text-align:center"><a href="/">رجوع للموقع</a></p>
-</div></div>
-<script>
-var f=document.getElementById('f'),e=document.getElementById('e'),go=document.getElementById('go');
+/* سكربت الصفحتين بقى ملف لوحده: سياسة الموقع بتمنع السكربت اللي جوه الصفحة،
+   واللوحة كانت بتتقفل كلها بسببها. الملفين بيتخدموا من /admin-login.js
+   و/admin-panel.js، وسياسة الموقع تفضل ضيقة زي ما هي. */
+export const LOGIN_JS = String.raw`var f=document.getElementById('f'),e=document.getElementById('e'),go=document.getElementById('go');
 var pw=document.getElementById('p'),eye=document.getElementById('eye');
 eye.addEventListener('click',function(){
   var on=pw.type==='password';
@@ -83,493 +59,9 @@ f.addEventListener('submit',async function(ev){
     e.textContent=j.error||'مش عارف أدخلك';
   }catch(err){e.textContent='الشبكة مش راضية';}
   go.disabled=false;
-});
-</script></body></html>`;
-}
+});`;
 
-export function panelPage() {
-  return `<!doctype html><html lang="ar" dir="rtl"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>لوحة الإدارة — InShield</title><meta name="robots" content="noindex,nofollow">
-<style>${BASE_CSS}
-header.top{position:sticky;top:0;z-index:5;background:rgba(5,15,10,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
-@media(max-width:640px){.stats{grid-template-columns:1fr}}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
-.stat b{display:block;font-size:22px;color:#fff}
-.stat span{font-size:12px;color:var(--muted)}
-section{margin:18px 0}
-.drop{border:1px dashed var(--line2);border-radius:14px;padding:16px;text-align:center;color:var(--muted);cursor:pointer;background:#07160e}
-.drop.has{border-style:solid;border-color:var(--green);color:var(--txt)}
-.drop img{max-width:100%;max-height:180px;border-radius:10px;display:block;margin:0 auto 8px}
-.draft{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--panel)}
-.draft img{width:74px;height:52px;object-fit:cover;border-radius:8px;background:#000}
-.draft .n{flex:1;min-width:0}
-.draft .n b{display:block;font-size:14px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.draft .n span{font-size:12px;color:var(--muted);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.list{display:grid;gap:8px}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}
-th{color:var(--muted);font-weight:600;position:sticky;top:0;background:#08170f}
-.tbox{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:10px}
-.toast{position:fixed;inset-inline:0;bottom:18px;display:flex;justify-content:center;pointer-events:none;z-index:9}
-.toast div{background:#0e2a19;border:1px solid var(--green);color:#fff;padding:11px 16px;border-radius:12px;font-size:14px;max-width:92vw}
-.pub{display:none;margin-top:12px}
-.pub.on{display:block}
-.pub a{display:inline-block;margin-top:6px}
-.badge{font-size:11px;padding:2px 7px;border-radius:999px;background:rgba(149,203,115,.14);color:var(--green)}
-.themerow{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:#07160e}
-.themerow .lbl{flex:1;min-width:0;font-size:13px;color:var(--txt)}
-.themerow .lbl small{display:block;color:var(--muted);font-size:11px;direction:ltr;text-align:right;margin-top:2px;font-family:ui-monospace,Menlo,Consolas,monospace}
-.themerow input[type=color]{width:38px;height:34px;padding:2px;border-radius:9px;border:1px solid var(--line2);background:#07160e;flex:0 0 auto;cursor:pointer}
-.themerow input.hex{width:96px;flex:0 0 auto;padding:8px 10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;direction:ltr;text-align:center}
-.themegrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-@media(max-width:640px){.themegrid{grid-template-columns:1fr}}
-.tgroup{margin-top:16px}
-.tgroup h3{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 8px}
-.tgroup .cnt{color:var(--muted);font-size:11px;font-weight:400}
-.tsw{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}
-.tsw .cell{border:1px solid var(--line);border-radius:10px;padding:6px;background:#07160e;display:flex;flex-direction:column;gap:5px}
-.tsw .cell .lb{font-size:10px;color:var(--muted);text-align:center;line-height:1.3;min-height:13px}
-.tsw input[type=color]{width:100%;height:30px;padding:0;border:0;border-radius:7px;background:transparent;cursor:pointer}
-.tsw input.hex{width:100%;padding:3px 4px;font-size:10px;font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:center;border-radius:6px;background:#04120b;border:1px solid var(--line);color:var(--txt)}
-.tprev{margin-top:14px;border-radius:14px;padding:16px;border:1px solid var(--line);background:#fafaf8}
-.tprev .pcard{background:#ffffff;border:1px solid #e6e4df;border-radius:6px;padding:14px}
-.tprev .pcard b{color:#0b0f0c;font-size:15px}
-.tprev .pcard p{color:#6b6f6a;font-size:12px;margin:6px 0 12px}
-.tprev .pchip{display:inline-block;background:#2fb45a;color:#04150a;font-weight:700;font-size:12px;padding:6px 12px;border-radius:4px}
-.tprev .plink{color:#0b7a37;font-weight:700;font-size:12px;margin-inline-start:10px}
-.tprev .pmeta{margin-top:12px;color:#6b6f6a;font-size:11px}
-.tcontrast{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#07160e}
-.tcontrast h3{font-size:12px;color:var(--muted);margin:0 0 8px;font-weight:600}
-.tcontrast .row2{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:4px 0;border-top:1px solid rgba(149,203,115,.10)}
-.tcontrast .row2:first-of-type{border-top:0}
-.tcontrast .r{font-variant-numeric:tabular-nums;direction:ltr;flex:0 0 auto}
-.tcontrast .ok{color:var(--green)}
-.tcontrast .warn{color:#ffb4a2}
-.tcontrast .note{color:var(--muted);font-size:11px;margin-top:8px;line-height:1.6}
-.tstate{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--muted)}
-.tstate.dirty{color:#ffd479;border-color:#7a5c1e}
-.pchecks{display:flex;flex-wrap:wrap;gap:8px}
-.pchecks label{display:flex;align-items:center;gap:6px;font-size:12.5px;white-space:nowrap;color:var(--txt);
-border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:rgba(255,255,255,.02);cursor:pointer}
-.pchecks input{accent-color:var(--green);margin:0}
-.uchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
-.uchip{font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--txt)}
-.uchip.own{background:rgba(149,203,115,.16);color:var(--green);border-color:transparent}
-.urow{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--panel);display:grid;gap:10px}
-.urow .un b{font-size:14px;color:#fff}
-.urow .ubtns{display:flex;gap:8px;flex-wrap:wrap}
-.urow .uout .ok{color:var(--green);margin:0}
-.urow .uout{font-size:13px}
-.banner{border-color:#7a5c1e;background:linear-gradient(180deg,#1d1608,#141006)}
-.banner b{color:#ffd479}
-.anav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 6px}
-.anav button{font:inherit;font-size:13px;padding:8px 14px;border-radius:999px;border:1px solid var(--line2);
-background:transparent;color:var(--muted);cursor:pointer}
-.anav button.on{background:linear-gradient(160deg,var(--green),var(--green-deep));color:#04120b;border-color:transparent;font-weight:700}
-.srow{display:grid;grid-template-columns:86px 1fr auto;gap:12px;align-items:center;border:1px solid var(--line);
-border-radius:12px;padding:10px;background:var(--panel)}
-.srow img{width:86px;height:56px;object-fit:cover;border-radius:8px;background:#000;display:block}
-.srow .sn{min-width:0}
-.srow .sn b{display:block;font-size:14px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.srow .sn span{font-size:12px;color:var(--muted);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.srow .sb{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.srow button{font:inherit;font-size:12px;padding:5px 9px}
-.drop2{border:1px dashed var(--line2);border-radius:10px;padding:10px;text-align:center;color:var(--muted);font-size:12.5px;cursor:pointer}
-.drop2.has{color:var(--txt);border-style:solid}
-.drop2 img{width:100%;height:64px;object-fit:cover;border-radius:6px;margin-top:6px}
-.area{display:none}
-.area.on{display:block}
-</style></head><body>
-<header class="top"><div class="wrap">
-  <div class="brand"><span class="mark">IS</span><div><b>InShield</b><i>لوحة الإدارة</i></div></div>
-  <div style="display:flex;gap:8px;align-items:center">
-    <a class="muted" href="/" target="_blank" rel="noopener">الموقع</a>
-    <button class="ghost" id="out">خروج</button>
-  </div>
-</div></header>
-
-<div class="wrap">
-  <div class="card banner" id="mcbanner" hidden>
-    <h2><b>كلمة المرور اللي معاك مؤقتة</b></h2>
-    <p class="muted" style="margin:8px 0 0">لازم تغيّرها قبل ما تقدر تستعمل أي قسم تاني. الفورم تحت في «بيانات الدخول».</p>
-  </div>
-  <div class="card" id="noperm" hidden>
-    <h2>القسم ده مش من صلاحياتك</h2>
-    <p class="muted" style="margin:8px 0 10px">انت داخل، بس القسم اللي فتحته مش من الأقسام اللي عليك. دي الأقسام اللي تقدر تدخلها:</p>
-    <div class="uchips" id="npmine"></div>
-    <p class="muted" style="margin:12px 0 0">لو محتاج قسم تاني، كلّم صاحب الحساب.</p>
-  </div>
-  <div class="stats">
-    <div class="stat"><b id="s1">—</b><span>موديل على الموقع</span></div>
-    <div class="stat"><b id="s2">—</b><span>مضاف من اللوحة (لايف)</span></div>
-    <div class="stat"><b id="s3">—</b><span>آخر نشر</span></div>
-  </div>
-  <nav class="anav" id="anav" hidden></nav>
-  <div class="area" data-area="cars">
-    <section class="card" data-perm="cars.add">
-      <h2>أضف موديل</h2>
-      <form id="add" class="row">
-        <div class="row g2">
-          <div><label for="brand">الماركة</label><select id="brand"></select></div>
-          <div><label for="model">اسم الموديل (إنجليزي)</label><input id="model" placeholder="X3" dir="ltr"></div>
-        </div>
-        <div id="newbrand" class="row g2" hidden>
-          <div><label for="bn">اسم الماركة (إنجليزي)</label><input id="bn" dir="ltr" placeholder="BMW"></div>
-          <div><label for="ba">اسم الماركة (عربي)</label><input id="ba" placeholder="بي إم دبليو"></div>
-        </div>
-        <div><label for="ar">عنوان الكارت بالعربي</label><input id="ar" placeholder="طقم الحماية الداخلي BMW X3 2025"></div>
-        <div class="row g3">
-          <div><label for="yf">من سنة</label><input id="yf" type="number" inputmode="numeric" min="1990" max="2100" dir="ltr"></div>
-          <div><label for="yt">إلى سنة</label><input id="yt" type="number" inputmode="numeric" min="1990" max="2100" dir="ltr"></div>
-          <div><label>&nbsp;</label><div class="muted" id="yhint" style="padding-top:11px">السنين تتحط زي ما هي على الكارت</div></div>
-        </div>
-        <div>
-          <label>رسمة الكيت</label>
-          <div class="drop" id="drop">دوس هنا واختار صورة الرسمة (PNG / JPG / WebP)<input id="file" type="file" accept="image/*" hidden></div>
-        </div>
-        <p class="err" id="ae"></p>
-        <div><button class="primary" id="addbtn" type="submit">أضف للمسودة</button></div>
-      </form>
-    </section>
-    <section class="card" data-perm="cars.add">
-      <h2>المسودة (لسه مش على الموقع)</h2>
-      <p class="muted" id="dnote">مفيش حاجة في المسودة.</p>
-      <div class="list" id="dlist"></div>
-      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
-        <button class="primary" id="pub" data-need-perm="cars.publish" disabled>انشر على الموقع</button>
-        <p class="muted" style="margin:8px 0 0">التغيير بيبان على الموقع خلال دقيقتين على الأكثر. استنى شوية واعمل ريفريش للصفحة، مش تدوس «انشر» تاني.</p>
-        <span class="muted" id="pubbusy"></span>
-      </div>
-      <div class="pub" id="pubout"></div>
-    </section>
-    <section class="card" data-perm="cars.publish">
-      <h2>المنشور من اللوحة</h2>
-      <p class="muted" id="lnote">مفيش موديلات مضافة من اللوحة.</p>
-      <div class="list" id="llist"></div>
-    </section>
-    <section class="card" data-perm="cars.add,cars.edit,cars.media,cars.pieces">
-      <h2>الموديلات على الموقع <span class="badge" id="mtotal"></span></h2>
-      <input id="q" placeholder="دوّر باسم الماركة أو الموديل" style="margin-top:6px">
-      <div class="tbox"><table><thead><tr><th>الماركة</th><th>الموديل</th><th>السنين</th><th>رسمة</th></tr></thead><tbody id="mtb"></tbody></table></div>
-    </section>
-  </div>
-  <div class="area" data-area="pieces">
-  <section class="card" data-perm="cars.pieces,cars.edit">
-    <h2>قطع الكيت</h2>
-    <p class="muted" style="margin:0 0 12px">اختار عربية، وعدّل قايمة القطع اللي بتظهر على صفحتها. التعديل بيتحفظ في مسودة الأول — الموقع ما بيتغيرش غير لما حد ينشر.</p>
-    <input id="pcq" placeholder="دوّر باسم العربية أو الماركة" style="margin-bottom:10px">
-    <div class="list" id="pcres"></div>
-    <div id="pcedit" hidden>
-      <h2 style="margin-top:20px" id="pctitle">—</h2>
-      <div class="list" id="pclist"></div>
-      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
-        <button class="ghost" id="pcadd" type="button">＋ زوّد قطعة</button>
-        <button class="primary" id="pcsave" type="button">احفظ في المسودة</button>
-        <button id="pcpublish" data-need-perm="cars.publish" type="button">انشر على الموقع</button>
-        <p class="muted" style="margin:8px 0 0">التغيير بيبان على الموقع خلال دقيقتين على الأكثر. استنى شوية واعمل ريفريش للصفحة، مش تدوس «انشر» تاني.</p>
-        <button class="ghost" id="pcback" type="button">رجّع المحفوظ</button>
-      </div>
-      <p class="err" id="pcerr"></p>
-      <div class="pub" id="pcpubout"></div>
-    </div>
-  </section>
-  </div>
-
-  <div class="area" data-area="photos">
-  <section class="card" data-perm="cars.media,cars.edit">
-    <h2>صور الصالون</h2>
-    <p class="muted" style="margin:0 0 12px">اختار عربية، وحدّد صورتها. الصورة بتتحفظ في مسودة الأول، والنشر بيخليها تبان على الموقع في نفس اللحظة. النسخة اللي في الريبو بتتكتب كمان لما التوكن يشتغل، و merge-interiors بيربطها بالعربية وقت الديبلوي.</p>
-    <input id="phq" placeholder="دوّر باسم العربية أو الماركة" style="margin-bottom:10px">
-    <div class="list" id="phres"></div>
-    <div id="phedit" hidden>
-      <h2 style="margin-top:20px" id="phtitle">—</h2>
-      <div id="phcur" style="margin-bottom:12px"></div>
-      <div class="drop2" id="phdrop">دوس واختار صورة الصالون<input id="phfile" type="file" accept="image/*" hidden></div>
-      <p class="err" id="pherr"></p>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-        <button class="primary" id="phsave" type="button">احفظ في المسودة</button>
-        <button id="phpublish" data-need-perm="cars.publish" type="button">انشر على الموقع</button>
-        <p class="muted" style="margin:8px 0 0">الصورة بتظهر على الموقع خلال دقيقة على الأكثر. استنى شوية واعمل ريفريش للصفحة، مش تدوس «انشر» تاني.</p>
-        <button class="ghost" id="phclear" type="button">شيل الصورة</button>
-        <button class="ghost" id="phback" type="button">إلغاء</button>
-      </div>
-      <div class="pub" id="phpubout"></div>
-    </div>
-  </section>
-  </div>
-
-  <div class="area" data-area="reviews">
-  <section class="card" data-perm="reviews.edit">
-    <h2>التقييمات</h2>
-    <p class="muted" style="margin:0 0 12px">الرقم والعدد واسم المكان بيتكتبوا هنا مرة واحدة، والنشر بيحطهم في الملفين اللي الموقع بيقرا منهم — ملف الهيدر وملف السلايدر — في كوميت واحد. الكروت تحت بتتعدل لوحدها، ومفيهاش أي خانة للرقم ولا للعدد.</p>
-    <div class="row g2">
-      <div><label for="rvrating">التقييم (من ٥)</label><input id="rvrating" dir="ltr" inputmode="decimal" placeholder="4.9"></div>
-      <div><label for="rvcount">عدد التقييمات</label><input id="rvcount" dir="ltr" inputmode="numeric" placeholder="27"></div>
-    </div>
-    <div class="row g2">
-      <div><label for="rvlisting">اسم المكان على جوجل</label><input id="rvlisting" placeholder="Inshield protection"></div>
-      <div><label for="rvurl">لينك «اكتب تقييم»</label><input id="rvurl" dir="ltr" placeholder="https://search.google.com/..."></div>
-    </div>
-    <p class="muted" id="rvread" style="margin:6px 0 0">—</p>
-    <p class="err" id="rverr"></p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-      <button class="primary" id="rvsave" type="button">احفظ في المسودة</button>
-      <button id="rvpublish" data-need-perm="reviews.publish" type="button">انشر على الموقع</button>
-      <p class="muted" style="margin:8px 0 0">التغيير بيبان على الموقع خلال دقيقتين على الأكثر. استنى شوية واعمل ريفريش للصفحة، مش تدوس «انشر» تاني.</p>
-      <button class="ghost" id="rvreset" type="button">رجّع المنشور</button>
-      <span class="tstate" id="rvst">—</span>
-    </div>
-    <div class="pub" id="rvpubout"></div>
-  </section>
-  <section class="card" data-perm="reviews.edit">
-    <h2>كروت آراء العملاء</h2>
-    <p class="muted" style="margin:0 0 12px">دي الكروت اللي بتلف في السلايدر. الترتيب هنا هو الترتيب على الموقع.</p>
-    <div class="list" id="rvlist"></div>
-    <div style="margin-top:10px"><button class="ghost" id="rvadd" type="button">＋ زوّد كارت</button></div>
-  </section>
-  </div>
-
-  <div class="area" data-area="featured">
-  <section class="card" data-perm="featured.edit">
-    <h2>الأكثر مبيعاً</h2>
-    <p class="muted" style="margin:0 0 12px">العربيات اللي في الشريط، بالترتيب. الكارت لازم يكون معاه صورة، فالعربيات اللي من غير صورة بتتشال من الصف على الموقع لوحدها.</p>
-    <div class="row g2">
-      <div><label for="ftar">عنوان الشريط بالعربي</label><input id="ftar" maxlength="40"></div>
-      <div><label for="ften">عنوان الشريط بالإنجليزي</label><input id="ften" dir="ltr" maxlength="40"></div>
-    </div>
-    <div class="list" id="ftlist" style="margin-top:10px"></div>
-    <input id="ftq" placeholder="زوّد عربية: اكتب اسمها" style="margin-top:10px">
-    <div class="list" id="ftres"></div>
-    <details style="margin-top:22px">
-    <summary style="cursor:pointer;font-weight:700;font-size:16px;color:#fff">قسم الكهربا <span class="badge" id="evcount">—</span></summary>
-    <p class="muted" style="margin:8px 0 10px">قايمة العربيات الكهربائية. نفس القاعدة: الترتيب هنا هو الترتيب على الموقع.</p>
-    <div class="list" id="evlist"></div>
-    <input id="evq" placeholder="زوّد عربية كهربا: اكتب اسمها" style="margin-top:10px">
-    <div class="list" id="evres"></div>
-    </details>
-    <p class="err" id="fterr"></p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-      <button class="primary" id="ftsave" type="button">احفظ في المسودة</button>
-      <button id="ftpublish" data-need-perm="featured.publish" type="button">انشر على الموقع</button>
-      <p class="muted" style="margin:8px 0 0">التغيير بيبان على الموقع خلال دقيقتين على الأكثر. استنى شوية واعمل ريفريش للصفحة، مش تدوس «انشر» تاني.</p>
-      <button class="ghost" id="ftreset" type="button">رجّع المنشور</button>
-      <span class="tstate" id="ftst">—</span>
-    </div>
-    <div class="pub" id="ftpubout"></div>
-  </section>
-  </div>
-
-  <div class="area" data-area="home">
-  <section class="card" data-perm="home.edit">
-    <h2>أقسام الصفحة الرئيسية</h2>
-    <p class="muted" style="margin:0 0 12px">قسم واحد بس من أقسام الرئيسية على اللوحة لحد دلوقتي: الماتريال. باقي الأقسام (السلايدر، الأكثر مبيعاً، الماركات، الأسئلة الشائعة…) لسه في مكانها في الصفحة وبتتعدل من مكانها القديم، وهتيجي هنا واحدة واحدة. اللي مش على اللوحة مش ناقص: هو زي ما هو على الموقع.</p>
-    <div class="row g2">
-      <div><label for="hmh2">عنوان القسم بالعربي</label><input id="hmh2" maxlength="120"></div>
-      <div><label for="hmh2en">عنوان القسم بالإنجليزي</label><input id="hmh2en" dir="ltr" maxlength="120"></div>
-    </div>
-    <div style="margin-top:10px"><label for="hmp">نص القسم بالعربي</label><input id="hmp" maxlength="300"></div>
-    <div style="margin-top:10px"><label for="hmpen">نص القسم بالإنجليزي</label><input id="hmpen" dir="ltr" maxlength="300"></div>
-    <div style="margin-top:10px"><label for="hmmore">نص اللينك</label><input id="hmmore" maxlength="60"></div>
-    <p class="err" id="hmerr"></p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-      <button class="primary" id="hmpublish" data-need-perm="home.publish" type="button">انشر على الموقع</button>
-      <button class="ghost" id="hmreload" type="button">رجّع المنشور</button>
-      <span class="tstate" id="hmst">—</span>
-    </div>
-    <div class="pub" id="hmpubout"></div>
-    <details style="margin-top:22px">
-      <summary style="cursor:pointer;font-weight:700;font-size:16px;color:#fff">لو الصفحة رجعت لنسخة قديمة</summary>
-      <p class="muted" style="margin:8px 0 10px">لو القايمة باظت، الموقع بيخدم آخر نسخة ناجحة بدل ما يقف. كل مرة يحصل ده بتتسجل هنا.</p>
-      <div class="list" id="hmhealth"><p class="muted">مفيش حاجة مسجلة.</p></div>
-    </details>
-  </section>
-  </div>
-
-  <div class="area" data-area="theme">
-    <section class="card" data-perm="theme.edit,theme.publish">
-      <h2>ألوان الموقع</h2>
-      <p class="muted" style="margin:0 0 12px">دي ألوان الموقع كلها، مقسّمة: الألوان الأساسية، وخلفيات فاتحة وغامقة، ودرجات الأخضر. بتتعدل هنا، وبتتحفظ في مسودة الأول — الموقع ما بيتغيرش غير لما تدوس «انشر على الموقع».</p>
-      <div id="tgroups"></div>
-      <div class="tcontrast" id="tcontrast"></div>
-      <div class="tprev" id="tprev">
-        <div class="pcard">
-          <b>شكل الكارت على الموقع</b>
-          <p>ده مثال صغير بيتغير معاك وانت بتختار، من غير ما تنشر حاجة.</p>
-          <span class="pchip">اختيار</span><span class="plink">لينك أخضر</span>
-        </div>
-        <div class="pmeta">الخط الفاصل، الكلام الثانوي، والخلفية بيتغيروا كلهم مع نفس الألوان دي.</div>
-      </div>
-      <p class="err" id="terr"></p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px">
-        <button class="primary" id="tsave" type="button">احفظ في المسودة</button>
-        <button id="tpublish" data-need-perm="theme.publish" type="button">انشر على الموقع</button>
-        <p class="muted" style="margin:8px 0 0">التغيير بيبان على الموقع خلال دقيقتين على الأكثر. استنى شوية واعمل ريفريش للصفحة، مش تدوس «انشر» تاني.</p>
-        <button class="ghost" id="treset" data-need-perm="theme.edit" type="button">رجّع الألوان الأصلية</button>
-        <button class="ghost" id="tdiscard" type="button">امسح تعديلاتي</button>
-        <span class="tstate" id="tstate">—</span>
-      </div>
-      <div class="pub" id="tpubout"></div>
-    </section>
-  </div>
-  <div class="area" data-area="slider">
-  <section class="card" data-perm="slider.edit,slider.publish">
-    <h2>السلايدر</h2>
-    <p class="muted" style="margin:0 0 12px">الشرائح اللي فوق في الرئيسية، بالترتيب اللي تحت. التعديل بيتحفظ في مسودة الأول — الموقع ما بيتغيرش غير لما تدوس «انشر على الموقع».</p>
-    <div class="list" id="slist"></div>
-    <p class="muted" id="sstate" style="margin:10px 0 0">—</p>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
-      <button class="primary" id="ssave" data-need-perm="slider.edit" type="button">احفظ في المسودة</button>
-      <button id="spublish" data-need-perm="slider.publish" type="button">انشر على الموقع</button>
-      <p class="muted" style="margin:8px 0 0">التغيير بيبان على الموقع خلال دقيقتين على الأكثر. استنى شوية واعمل ريفريش للصفحة، مش تدوس «انشر» تاني.</p>
-      <button class="ghost" id="sreset" data-need-perm="slider.edit" type="button">رجّع الشرائح المنشورة</button>
-      <button class="ghost" id="sdiscard" data-need-perm="slider.edit" type="button">امسح تعديلاتي</button>
-      <span class="tstate" id="sst">—</span>
-    </div>
-    <div class="pub" id="spubout"></div>
-    <h2 style="margin-top:22px" id="sformtitle">شريحة جديدة</h2>
-    <form id="sform" class="row">
-      <div class="row g2">
-        <div><label for="skind">نوع الشريحة</label><select id="skind"></select></div>
-        <div><label for="shref">اللينك اللي بتفتحه</label><input id="shref" dir="ltr" placeholder="#/search?delivery=ship"></div>
-      </div>
-      <div class="row g2">
-        <div><label for="sarh">العنوان بالعربي</label><input id="sarh" maxlength="120"></div>
-        <div><label for="senh">العنوان بالإنجليزي</label><input id="senh" dir="ltr" maxlength="120"></div>
-      </div>
-      <div class="row g2">
-        <div><label for="sarcta">نص الزرار بالعربي</label><input id="sarcta" maxlength="60"></div>
-        <div><label for="sencta">نص الزرار بالإنجليزي</label><input id="sencta" dir="ltr" maxlength="60"></div>
-      </div>
-      <div class="row g2">
-        <div><label>صورة الموبايل</label><div class="drop2" id="sdropM">دوس واختار صورة<input id="sfileM" type="file" accept="image/*" hidden></div></div>
-        <div><label>صورة الديسكتوب</label><div class="drop2" id="sdropD">دوس واختار صورة<input id="sfileD" type="file" accept="image/*" hidden></div></div>
-      </div>
-      <p class="err" id="serr"></p>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="primary" id="saddbtn" type="submit">أضف الشريحة</button>
-        <button class="ghost" id="scancel" type="button" hidden>إلغاء التعديل</button>
-      </div>
-    </form>
-  </section>
-  </div>
-
-  <div class="area" data-area="gallery">
-  <section class="card" data-perm="gallery.edit,gallery.publish">
-    <h2>سابقة الأعمال</h2>
-    <p class="muted" style="margin:0 0 12px">الصور والفيديوهات اللي في قسم سابقة الأعمال، بالترتيب اللي تحت. التعديل بيتحفظ في مسودة الأول — الموقع ما بيتغيرش غير لما تدوس «انشر على الموقع».</p>
-    <div class="list" id="glist"></div>
-    <p class="muted" id="gstate" style="margin:10px 0 0">—</p>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
-      <button class="primary" id="gsave" data-need-perm="gallery.edit" type="button">احفظ في المسودة</button>
-      <button id="gpublish" data-need-perm="gallery.publish" type="button">انشر على الموقع</button>
-      <p class="muted" style="margin:8px 0 0">التغيير بيبان على الموقع خلال دقيقتين على الأكثر. استنى شوية واعمل ريفريش للصفحة، مش تدوس «انشر» تاني.</p>
-      <button class="ghost" id="greset" data-need-perm="gallery.edit" type="button">رجّع المنشور</button>
-      <button class="ghost" id="gdiscard" data-need-perm="gallery.edit" type="button">امسح تعديلاتي</button>
-      <span class="tstate" id="gst">—</span>
-    </div>
-    <div class="pub" id="gpubout"></div>
-    <h2 style="margin-top:22px" id="gformtitle">بند جديد</h2>
-    <form id="gform" class="row">
-      <div class="row g2">
-        <div><label for="gtype">النوع</label><select id="gtype">
-          <option value="photo">صورة</option>
-          <option value="video">فيديو في الموقع</option>
-          <option value="fb">فيديو على فيسبوك</option>
-        </select></div>
-        <div><label for="gcapar">الكلام العربي (اختياري)</label><input id="gcapar" maxlength="140"></div>
-      </div>
-      <div class="row g2">
-        <div><label for="gcapen">الكلام الإنجليزي (اختياري)</label><input id="gcapen" dir="ltr" maxlength="140"></div>
-        <div><label for="gmodel">الموديل (اختياري)</label><input id="gmodel" dir="ltr" maxlength="80"></div>
-      </div>
-      <div class="row g2" id="gfileRow">
-        <div><label id="gfileLabel">الصورة</label><div class="drop2" id="gdrop">دوس واختار صورة<input id="gfile" type="file" accept="image/*" hidden></div></div>
-        <div><label for="gsrc">مسار أو لينك</label><input id="gsrc" dir="ltr" placeholder="assets/video/work-6.mp4 أو لينك فيسبوك"></div>
-      </div>
-      <div id="gposterRow" hidden>
-        <label>صورة الغلاف (لازم للفيديو)</label>
-        <div class="drop2" id="gdropP">دوس واختار صورة الغلاف<input id="gfileP" type="file" accept="image/*" hidden></div>
-      </div>
-      <p class="err" id="gerr"></p>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="primary" id="gaddbtn" type="submit">أضف البند</button>
-        <button class="ghost" id="gcancel" type="button" hidden>إلغاء التعديل</button>
-      </div>
-    </form>
-  </section>
-  </div>
-
-  <div class="area" data-area="views">
-    <section class="card" data-perm="views.read">
-      <h2>السيارات الأكتر فتحاً</h2>
-      <p class="muted" style="margin:0 0 10px">دي عدد مرات فتح صفحة العربية. كل مرة حد يفتح صفحة عربية بتتحسب مرة واحدة، سواء وصلها من كارت على الموقع أو من لينك حد بعتهوله. مش عدد الزوار، ومش عدد مرات الظهور.</p>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center">
-        <button class="primary" id="vw7" type="button">آخر ٧ أيام</button>
-        <button class="ghost" id="vw30" type="button">آخر ٣٠ يوم</button>
-        <span class="muted" id="vwtotal"></span>
-      </div>
-      <div class="tbox"><table><thead><tr><th>#</th><th>العربية</th><th>مرات الفتح</th></tr></thead><tbody id="vwtb"><tr><td colspan="3" class="muted">…</td></tr></tbody></table></div>
-      <p class="muted" id="vwnote" style="margin-top:8px"></p>
-    </section>
-  </div>
-  <div class="area" data-area="account">
-    <section class="card" id="credcard">
-      <h2>بيانات الدخول</h2>
-      <p class="muted" style="margin:0 0 10px">اسم المستخدم الحالي: <b id="cuser" dir="ltr" style="color:#fff">—</b></p>
-      <div data-need-perm="team.manage">
-      <form id="unf" class="row" style="margin-bottom:18px">
-        <div><label for="un">اسم المستخدم الجديد</label><input id="un" dir="ltr" autocapitalize="none" spellcheck="false" placeholder="admin"></div>
-        <div><label for="unc">كلمة المرور الحالية للتأكيد</label><input id="unc" type="password" dir="ltr" autocapitalize="none" spellcheck="false"></div>
-        <p class="err" id="une"></p>
-        <div><button class="primary" id="unbtn" type="submit">غيّر اسم المستخدم</button></div>
-      </form>
-      </div>
-      <h2>تغيير كلمة المرور</h2>
-      <form id="pwf" class="row">
-        <div><label for="pwc">كلمة المرور الحالية</label><input id="pwc" type="password" dir="ltr" autocomplete="current-password" autocapitalize="none" spellcheck="false"></div>
-        <div class="row g2">
-          <div><label for="pwn">الجديدة</label><input id="pwn" type="password" dir="ltr" autocomplete="new-password" autocapitalize="none" spellcheck="false"></div>
-          <div><label for="pwn2">الجديدة تاني</label><input id="pwn2" type="password" dir="ltr" autocomplete="new-password" autocapitalize="none" spellcheck="false"></div>
-        </div>
-        <p class="muted" style="margin:0">٨ حروف على الأقل. بعد التغيير، أي جهاز تاني كان داخل بيتشال.</p>
-        <p class="err" id="pwe"></p>
-        <div><button class="primary" id="pwbtn" type="submit">غيّر كلمة المرور</button></div>
-      </form>
-    </section>
-  </div>
-  <div class="area" data-area="team">
-    <section class="card" data-perm="team.manage">
-      <h2>المستخدمين والصلاحيات</h2>
-      <p class="muted" style="margin:0 0 12px">كل حد بتضيفه بياخد الأقسام اللي تعلّم عليها بس، والباقي مش بيشوفه. حسابك انت فيه كل حاجة، والنشر مقفول عليك انت بس.</p>
-      <div class="list" id="ulist"></div>
-      <h2 style="margin-top:20px">ضيف حد</h2>
-      <form id="uadd" class="row">
-        <div class="row g2">
-          <div><label for="unu">اسم المستخدم</label><input id="unu" dir="ltr" autocapitalize="none" spellcheck="false" placeholder="ahmed"></div>
-          <div><label for="unp">كلمة مرور مؤقتة</label><input id="unp" dir="ltr" autocapitalize="none" spellcheck="false" placeholder="٨ حروف على الأقل"></div>
-        </div>
-        <div>
-          <label>الأقسام اللي يشوفها</label>
-          <div class="pchecks" id="unperm"></div>
-        </div>
-        <p class="err" id="uadderr"></p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="primary" id="uaddbtn" type="submit">ضيفه</button>
-          <button class="ghost" id="ugen" type="button">ولّد كلمة مرور</button>
-        </div>
-        <div class="pub" id="uaddout"></div>
-      </form>
-    </section>
-  </div>
-
-</div>
-<div class="toast" id="toast"></div>
-
-<script>
-var S={state:null,models:[],file:null};
+export const PANEL_JS = String.raw`var S={state:null,models:[],file:null};
 function h(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function toast(m){var t=document.getElementById('toast');t.innerHTML='<div>'+h(m)+'</div>';setTimeout(function(){t.innerHTML='';},3200);}
 async function api(p,o){o=o||{};o.headers=Object.assign({'x-inshield':'1'},o.headers||{});
@@ -1870,6 +1362,517 @@ document.getElementById('uadd').addEventListener('submit',async function(ev){
   if(has('cars.media')||has('cars.edit'))carSearch('','phres',pickForPhoto);
   if(has('views.read'))loadViews(7);
   if(has('team.manage'))loadUsers();
-})();
-</script></body></html>`;
+})();`;
+
+export function loginPage() {
+  return `<!doctype html><html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دخول الإدارة — InShield</title><meta name="robots" content="noindex,nofollow">
+<style>${BASE_CSS}
+.login{min-height:100vh;display:grid;place-items:center;padding:18px}
+.login .card{width:100%;max-width:380px}
+.login .brand{margin-bottom:18px}
+.login button{width:100%;margin-top:6px}
+</style></head><body>
+<div class="login"><div class="card">
+  <div class="brand"><span class="mark">IS</span><div><b>InShield</b><i>لوحة الإدارة</i></div></div>
+  <form id="f">
+    <div style="margin-bottom:12px"><label for="u">اسم المستخدم</label><input id="u" name="u" autocomplete="username" dir="ltr" required></div>
+    <div style="margin-bottom:6px"><label for="p">كلمة المرور</label>
+      <div style="position:relative">
+        <input id="p" name="p" type="password" autocomplete="current-password" dir="ltr" required
+               autocapitalize="none" autocorrect="off" spellcheck="false" style="padding-inline-end:64px">
+        <button type="button" id="eye" aria-label="إظهار كلمة المرور"
+                style="position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);padding:6px 10px;font-size:12px;background:transparent;border:1px solid var(--line)">إظهار</button>
+      </div></div>
+    <p class="err" id="e"></p>
+    <button class="primary" id="go" type="submit">دخول</button>
+  </form>
+  <p class="muted" style="margin:14px 0 0;text-align:center"><a href="/">رجوع للموقع</a></p>
+</div></div>
+<script src="/admin-login.js" defer></script></body></html>`;
+}
+
+export function panelPage() {
+  return `<!doctype html><html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة الإدارة — InShield</title><meta name="robots" content="noindex,nofollow">
+<style>${BASE_CSS}
+header.top{position:sticky;top:0;z-index:5;background:rgba(5,15,10,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+@media(max-width:640px){.stats{grid-template-columns:1fr}}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.stat b{display:block;font-size:22px;color:#fff}
+.stat span{font-size:12px;color:var(--muted)}
+section{margin:18px 0}
+.drop{border:1px dashed var(--line2);border-radius:14px;padding:16px;text-align:center;color:var(--muted);cursor:pointer;background:#07160e}
+.drop.has{border-style:solid;border-color:var(--green);color:var(--txt)}
+.drop img{max-width:100%;max-height:180px;border-radius:10px;display:block;margin:0 auto 8px}
+.draft{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--panel)}
+.draft img{width:74px;height:52px;object-fit:cover;border-radius:8px;background:#000}
+.draft .n{flex:1;min-width:0}
+.draft .n b{display:block;font-size:14px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.draft .n span{font-size:12px;color:var(--muted);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.list{display:grid;gap:8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;position:sticky;top:0;background:#08170f}
+.tbox{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:10px}
+.toast{position:fixed;inset-inline:0;bottom:18px;display:flex;justify-content:center;pointer-events:none;z-index:9}
+.toast div{background:#0e2a19;border:1px solid var(--green);color:#fff;padding:11px 16px;border-radius:12px;font-size:14px;max-width:92vw}
+.pub{display:none;margin-top:12px}
+.pub.on{display:block}
+.pub a{display:inline-block;margin-top:6px}
+.badge{font-size:11px;padding:2px 7px;border-radius:999px;background:rgba(149,203,115,.14);color:var(--green)}
+.themerow{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:#07160e}
+.themerow .lbl{flex:1;min-width:0;font-size:13px;color:var(--txt)}
+.themerow .lbl small{display:block;color:var(--muted);font-size:11px;direction:ltr;text-align:right;margin-top:2px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.themerow input[type=color]{width:38px;height:34px;padding:2px;border-radius:9px;border:1px solid var(--line2);background:#07160e;flex:0 0 auto;cursor:pointer}
+.themerow input.hex{width:96px;flex:0 0 auto;padding:8px 10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;direction:ltr;text-align:center}
+.themegrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:640px){.themegrid{grid-template-columns:1fr}}
+.tgroup{margin-top:16px}
+.tgroup h3{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 8px}
+.tgroup .cnt{color:var(--muted);font-size:11px;font-weight:400}
+.tsw{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}
+.tsw .cell{border:1px solid var(--line);border-radius:10px;padding:6px;background:#07160e;display:flex;flex-direction:column;gap:5px}
+.tsw .cell .lb{font-size:10px;color:var(--muted);text-align:center;line-height:1.3;min-height:13px}
+.tsw input[type=color]{width:100%;height:30px;padding:0;border:0;border-radius:7px;background:transparent;cursor:pointer}
+.tsw input.hex{width:100%;padding:3px 4px;font-size:10px;font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:center;border-radius:6px;background:#04120b;border:1px solid var(--line);color:var(--txt)}
+.tprev{margin-top:14px;border-radius:14px;padding:16px;border:1px solid var(--line);background:#fafaf8}
+.tprev .pcard{background:#ffffff;border:1px solid #e6e4df;border-radius:6px;padding:14px}
+.tprev .pcard b{color:#0b0f0c;font-size:15px}
+.tprev .pcard p{color:#6b6f6a;font-size:12px;margin:6px 0 12px}
+.tprev .pchip{display:inline-block;background:#2fb45a;color:#04150a;font-weight:700;font-size:12px;padding:6px 12px;border-radius:4px}
+.tprev .plink{color:#0b7a37;font-weight:700;font-size:12px;margin-inline-start:10px}
+.tprev .pmeta{margin-top:12px;color:#6b6f6a;font-size:11px}
+.tcontrast{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#07160e}
+.tcontrast h3{font-size:12px;color:var(--muted);margin:0 0 8px;font-weight:600}
+.tcontrast .row2{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:4px 0;border-top:1px solid rgba(149,203,115,.10)}
+.tcontrast .row2:first-of-type{border-top:0}
+.tcontrast .r{font-variant-numeric:tabular-nums;direction:ltr;flex:0 0 auto}
+.tcontrast .ok{color:var(--green)}
+.tcontrast .warn{color:#ffb4a2}
+.tcontrast .note{color:var(--muted);font-size:11px;margin-top:8px;line-height:1.6}
+.tstate{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--muted)}
+.tstate.dirty{color:#ffd479;border-color:#7a5c1e}
+.pchecks{display:flex;flex-wrap:wrap;gap:8px}
+.pchecks label{display:flex;align-items:center;gap:6px;font-size:12.5px;white-space:nowrap;color:var(--txt);
+border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:rgba(255,255,255,.02);cursor:pointer}
+.pchecks input{accent-color:var(--green);margin:0}
+.uchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.uchip{font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--txt)}
+.uchip.own{background:rgba(149,203,115,.16);color:var(--green);border-color:transparent}
+.urow{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--panel);display:grid;gap:10px}
+.urow .un b{font-size:14px;color:#fff}
+.urow .ubtns{display:flex;gap:8px;flex-wrap:wrap}
+.urow .uout .ok{color:var(--green);margin:0}
+.urow .uout{font-size:13px}
+.banner{border-color:#7a5c1e;background:linear-gradient(180deg,#1d1608,#141006)}
+.banner b{color:#ffd479}
+.anav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 6px}
+.anav button{font:inherit;font-size:13px;padding:8px 14px;border-radius:999px;border:1px solid var(--line2);
+background:transparent;color:var(--muted);cursor:pointer}
+.anav button.on{background:linear-gradient(160deg,var(--green),var(--green-deep));color:#04120b;border-color:transparent;font-weight:700}
+.srow{display:grid;grid-template-columns:86px 1fr auto;gap:12px;align-items:center;border:1px solid var(--line);
+border-radius:12px;padding:10px;background:var(--panel)}
+.srow img{width:86px;height:56px;object-fit:cover;border-radius:8px;background:#000;display:block}
+.srow .sn{min-width:0}
+.srow .sn b{display:block;font-size:14px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srow .sn span{font-size:12px;color:var(--muted);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srow .sb{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.srow button{font:inherit;font-size:12px;padding:5px 9px}
+.drop2{border:1px dashed var(--line2);border-radius:10px;padding:10px;text-align:center;color:var(--muted);font-size:12.5px;cursor:pointer}
+.drop2.has{color:var(--txt);border-style:solid}
+.drop2 img{width:100%;height:64px;object-fit:cover;border-radius:6px;margin-top:6px}
+.area{display:none}
+.area.on{display:block}
+</style></head><body>
+<header class="top"><div class="wrap">
+  <div class="brand"><span class="mark">IS</span><div><b>InShield</b><i>لوحة الإدارة</i></div></div>
+  <div style="display:flex;gap:8px;align-items:center">
+    <a class="muted" href="/" target="_blank" rel="noopener">الموقع</a>
+    <button class="ghost" id="out">خروج</button>
+  </div>
+</div></header>
+
+<div class="wrap">
+  <div class="card banner" id="mcbanner" hidden>
+    <h2><b>كلمة المرور اللي معاك مؤقتة</b></h2>
+    <p class="muted" style="margin:8px 0 0">لازم تغيّرها قبل ما تقدر تستعمل أي قسم تاني. الفورم تحت في «بيانات الدخول».</p>
+  </div>
+  <div class="card" id="noperm" hidden>
+    <h2>القسم ده مش من صلاحياتك</h2>
+    <p class="muted" style="margin:8px 0 10px">انت داخل، بس القسم اللي فتحته مش من الأقسام اللي عليك. دي الأقسام اللي تقدر تدخلها:</p>
+    <div class="uchips" id="npmine"></div>
+    <p class="muted" style="margin:12px 0 0">لو محتاج قسم تاني، كلّم صاحب الحساب.</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="s1">—</b><span>موديل على الموقع</span></div>
+    <div class="stat"><b id="s2">—</b><span>مضاف من اللوحة (لايف)</span></div>
+    <div class="stat"><b id="s3">—</b><span>آخر نشر</span></div>
+  </div>
+  <nav class="anav" id="anav" hidden></nav>
+  <div class="area" data-area="cars">
+    <section class="card" data-perm="cars.add">
+      <h2>أضف موديل</h2>
+      <form id="add" class="row">
+        <div class="row g2">
+          <div><label for="brand">الماركة</label><select id="brand"></select></div>
+          <div><label for="model">اسم الموديل (إنجليزي)</label><input id="model" placeholder="X3" dir="ltr"></div>
+        </div>
+        <div id="newbrand" class="row g2" hidden>
+          <div><label for="bn">اسم الماركة (إنجليزي)</label><input id="bn" dir="ltr" placeholder="BMW"></div>
+          <div><label for="ba">اسم الماركة (عربي)</label><input id="ba" placeholder="بي إم دبليو"></div>
+        </div>
+        <div><label for="ar">عنوان الكارت بالعربي</label><input id="ar" placeholder="طقم الحماية الداخلي BMW X3 2025"></div>
+        <div class="row g3">
+          <div><label for="yf">من سنة</label><input id="yf" type="number" inputmode="numeric" min="1990" max="2100" dir="ltr"></div>
+          <div><label for="yt">إلى سنة</label><input id="yt" type="number" inputmode="numeric" min="1990" max="2100" dir="ltr"></div>
+          <div><label>&nbsp;</label><div class="muted" id="yhint" style="padding-top:11px">السنين تتحط زي ما هي على الكارت</div></div>
+        </div>
+        <div>
+          <label>رسمة الكيت</label>
+          <div class="drop" id="drop">دوس هنا واختار صورة الرسمة (PNG / JPG / WebP)<input id="file" type="file" accept="image/*" hidden></div>
+        </div>
+        <p class="err" id="ae"></p>
+        <div><button class="primary" id="addbtn" type="submit">أضف للمسودة</button></div>
+      </form>
+    </section>
+    <section class="card" data-perm="cars.add">
+      <h2>المسودة (لسه مش على الموقع)</h2>
+      <p class="muted" id="dnote">مفيش حاجة في المسودة.</p>
+      <div class="list" id="dlist"></div>
+      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="primary" id="pub" data-need-perm="cars.publish" disabled>انشر على الموقع</button>
+        <p class="muted" style="margin:8px 0 0">التغيير بيبان على الموقع خلال دقيقتين على الأكثر. استنى شوية واعمل ريفريش للصفحة، مش تدوس «انشر» تاني.</p>
+        <span class="muted" id="pubbusy"></span>
+      </div>
+      <div class="pub" id="pubout"></div>
+    </section>
+    <section class="card" data-perm="cars.publish">
+      <h2>المنشور من اللوحة</h2>
+      <p class="muted" id="lnote">مفيش موديلات مضافة من اللوحة.</p>
+      <div class="list" id="llist"></div>
+    </section>
+    <section class="card" data-perm="cars.add,cars.edit,cars.media,cars.pieces">
+      <h2>الموديلات على الموقع <span class="badge" id="mtotal"></span></h2>
+      <input id="q" placeholder="دوّر باسم الماركة أو الموديل" style="margin-top:6px">
+      <div class="tbox"><table><thead><tr><th>الماركة</th><th>الموديل</th><th>السنين</th><th>رسمة</th></tr></thead><tbody id="mtb"></tbody></table></div>
+    </section>
+  </div>
+  <div class="area" data-area="pieces">
+  <section class="card" data-perm="cars.pieces,cars.edit">
+    <h2>قطع الكيت</h2>
+    <p class="muted" style="margin:0 0 12px">اختار عربية، وعدّل قايمة القطع اللي بتظهر على صفحتها. التعديل بيتحفظ في مسودة الأول — الموقع ما بيتغيرش غير لما حد ينشر.</p>
+    <input id="pcq" placeholder="دوّر باسم العربية أو الماركة" style="margin-bottom:10px">
+    <div class="list" id="pcres"></div>
+    <div id="pcedit" hidden>
+      <h2 style="margin-top:20px" id="pctitle">—</h2>
+      <div class="list" id="pclist"></div>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="ghost" id="pcadd" type="button">＋ زوّد قطعة</button>
+        <button class="primary" id="pcsave" type="button">احفظ في المسودة</button>
+        <button id="pcpublish" data-need-perm="cars.publish" type="button">انشر على الموقع</button>
+        <p class="muted" style="margin:8px 0 0">التغيير بيبان على الموقع خلال دقيقتين على الأكثر. استنى شوية واعمل ريفريش للصفحة، مش تدوس «انشر» تاني.</p>
+        <button class="ghost" id="pcback" type="button">رجّع المحفوظ</button>
+      </div>
+      <p class="err" id="pcerr"></p>
+      <div class="pub" id="pcpubout"></div>
+    </div>
+  </section>
+  </div>
+
+  <div class="area" data-area="photos">
+  <section class="card" data-perm="cars.media,cars.edit">
+    <h2>صور الصالون</h2>
+    <p class="muted" style="margin:0 0 12px">اختار عربية، وحدّد صورتها. الصورة بتتحفظ في مسودة الأول، والنشر بيخليها تبان على الموقع في نفس اللحظة. النسخة اللي في الريبو بتتكتب كمان لما التوكن يشتغل، و merge-interiors بيربطها بالعربية وقت الديبلوي.</p>
+    <input id="phq" placeholder="دوّر باسم العربية أو الماركة" style="margin-bottom:10px">
+    <div class="list" id="phres"></div>
+    <div id="phedit" hidden>
+      <h2 style="margin-top:20px" id="phtitle">—</h2>
+      <div id="phcur" style="margin-bottom:12px"></div>
+      <div class="drop2" id="phdrop">دوس واختار صورة الصالون<input id="phfile" type="file" accept="image/*" hidden></div>
+      <p class="err" id="pherr"></p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <button class="primary" id="phsave" type="button">احفظ في المسودة</button>
+        <button id="phpublish" data-need-perm="cars.publish" type="button">انشر على الموقع</button>
+        <p class="muted" style="margin:8px 0 0">الصورة بتظهر على الموقع خلال دقيقة على الأكثر. استنى شوية واعمل ريفريش للصفحة، مش تدوس «انشر» تاني.</p>
+        <button class="ghost" id="phclear" type="button">شيل الصورة</button>
+        <button class="ghost" id="phback" type="button">إلغاء</button>
+      </div>
+      <div class="pub" id="phpubout"></div>
+    </div>
+  </section>
+  </div>
+
+  <div class="area" data-area="reviews">
+  <section class="card" data-perm="reviews.edit">
+    <h2>التقييمات</h2>
+    <p class="muted" style="margin:0 0 12px">الرقم والعدد واسم المكان بيتكتبوا هنا مرة واحدة، والنشر بيحطهم في الملفين اللي الموقع بيقرا منهم — ملف الهيدر وملف السلايدر — في كوميت واحد. الكروت تحت بتتعدل لوحدها، ومفيهاش أي خانة للرقم ولا للعدد.</p>
+    <div class="row g2">
+      <div><label for="rvrating">التقييم (من ٥)</label><input id="rvrating" dir="ltr" inputmode="decimal" placeholder="4.9"></div>
+      <div><label for="rvcount">عدد التقييمات</label><input id="rvcount" dir="ltr" inputmode="numeric" placeholder="27"></div>
+    </div>
+    <div class="row g2">
+      <div><label for="rvlisting">اسم المكان على جوجل</label><input id="rvlisting" placeholder="Inshield protection"></div>
+      <div><label for="rvurl">لينك «اكتب تقييم»</label><input id="rvurl" dir="ltr" placeholder="https://search.google.com/..."></div>
+    </div>
+    <p class="muted" id="rvread" style="margin:6px 0 0">—</p>
+    <p class="err" id="rverr"></p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+      <button class="primary" id="rvsave" type="button">احفظ في المسودة</button>
+      <button id="rvpublish" data-need-perm="reviews.publish" type="button">انشر على الموقع</button>
+      <p class="muted" style="margin:8px 0 0">التغيير بيبان على الموقع خلال دقيقتين على الأكثر. استنى شوية واعمل ريفريش للصفحة، مش تدوس «انشر» تاني.</p>
+      <button class="ghost" id="rvreset" type="button">رجّع المنشور</button>
+      <span class="tstate" id="rvst">—</span>
+    </div>
+    <div class="pub" id="rvpubout"></div>
+  </section>
+  <section class="card" data-perm="reviews.edit">
+    <h2>كروت آراء العملاء</h2>
+    <p class="muted" style="margin:0 0 12px">دي الكروت اللي بتلف في السلايدر. الترتيب هنا هو الترتيب على الموقع.</p>
+    <div class="list" id="rvlist"></div>
+    <div style="margin-top:10px"><button class="ghost" id="rvadd" type="button">＋ زوّد كارت</button></div>
+  </section>
+  </div>
+
+  <div class="area" data-area="featured">
+  <section class="card" data-perm="featured.edit">
+    <h2>الأكثر مبيعاً</h2>
+    <p class="muted" style="margin:0 0 12px">العربيات اللي في الشريط، بالترتيب. الكارت لازم يكون معاه صورة، فالعربيات اللي من غير صورة بتتشال من الصف على الموقع لوحدها.</p>
+    <div class="row g2">
+      <div><label for="ftar">عنوان الشريط بالعربي</label><input id="ftar" maxlength="40"></div>
+      <div><label for="ften">عنوان الشريط بالإنجليزي</label><input id="ften" dir="ltr" maxlength="40"></div>
+    </div>
+    <div class="list" id="ftlist" style="margin-top:10px"></div>
+    <input id="ftq" placeholder="زوّد عربية: اكتب اسمها" style="margin-top:10px">
+    <div class="list" id="ftres"></div>
+    <details style="margin-top:22px">
+    <summary style="cursor:pointer;font-weight:700;font-size:16px;color:#fff">قسم الكهربا <span class="badge" id="evcount">—</span></summary>
+    <p class="muted" style="margin:8px 0 10px">قايمة العربيات الكهربائية. نفس القاعدة: الترتيب هنا هو الترتيب على الموقع.</p>
+    <div class="list" id="evlist"></div>
+    <input id="evq" placeholder="زوّد عربية كهربا: اكتب اسمها" style="margin-top:10px">
+    <div class="list" id="evres"></div>
+    </details>
+    <p class="err" id="fterr"></p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+      <button class="primary" id="ftsave" type="button">احفظ في المسودة</button>
+      <button id="ftpublish" data-need-perm="featured.publish" type="button">انشر على الموقع</button>
+      <p class="muted" style="margin:8px 0 0">التغيير بيبان على الموقع خلال دقيقتين على الأكثر. استنى شوية واعمل ريفريش للصفحة، مش تدوس «انشر» تاني.</p>
+      <button class="ghost" id="ftreset" type="button">رجّع المنشور</button>
+      <span class="tstate" id="ftst">—</span>
+    </div>
+    <div class="pub" id="ftpubout"></div>
+  </section>
+  </div>
+
+  <div class="area" data-area="home">
+  <section class="card" data-perm="home.edit">
+    <h2>أقسام الصفحة الرئيسية</h2>
+    <p class="muted" style="margin:0 0 12px">قسم واحد بس من أقسام الرئيسية على اللوحة لحد دلوقتي: الماتريال. باقي الأقسام (السلايدر، الأكثر مبيعاً، الماركات، الأسئلة الشائعة…) لسه في مكانها في الصفحة وبتتعدل من مكانها القديم، وهتيجي هنا واحدة واحدة. اللي مش على اللوحة مش ناقص: هو زي ما هو على الموقع.</p>
+    <div class="row g2">
+      <div><label for="hmh2">عنوان القسم بالعربي</label><input id="hmh2" maxlength="120"></div>
+      <div><label for="hmh2en">عنوان القسم بالإنجليزي</label><input id="hmh2en" dir="ltr" maxlength="120"></div>
+    </div>
+    <div style="margin-top:10px"><label for="hmp">نص القسم بالعربي</label><input id="hmp" maxlength="300"></div>
+    <div style="margin-top:10px"><label for="hmpen">نص القسم بالإنجليزي</label><input id="hmpen" dir="ltr" maxlength="300"></div>
+    <div style="margin-top:10px"><label for="hmmore">نص اللينك</label><input id="hmmore" maxlength="60"></div>
+    <p class="err" id="hmerr"></p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+      <button class="primary" id="hmpublish" data-need-perm="home.publish" type="button">انشر على الموقع</button>
+      <button class="ghost" id="hmreload" type="button">رجّع المنشور</button>
+      <span class="tstate" id="hmst">—</span>
+    </div>
+    <div class="pub" id="hmpubout"></div>
+    <details style="margin-top:22px">
+      <summary style="cursor:pointer;font-weight:700;font-size:16px;color:#fff">لو الصفحة رجعت لنسخة قديمة</summary>
+      <p class="muted" style="margin:8px 0 10px">لو القايمة باظت، الموقع بيخدم آخر نسخة ناجحة بدل ما يقف. كل مرة يحصل ده بتتسجل هنا.</p>
+      <div class="list" id="hmhealth"><p class="muted">مفيش حاجة مسجلة.</p></div>
+    </details>
+  </section>
+  </div>
+
+  <div class="area" data-area="theme">
+    <section class="card" data-perm="theme.edit,theme.publish">
+      <h2>ألوان الموقع</h2>
+      <p class="muted" style="margin:0 0 12px">دي ألوان الموقع كلها، مقسّمة: الألوان الأساسية، وخلفيات فاتحة وغامقة، ودرجات الأخضر. بتتعدل هنا، وبتتحفظ في مسودة الأول — الموقع ما بيتغيرش غير لما تدوس «انشر على الموقع».</p>
+      <div id="tgroups"></div>
+      <div class="tcontrast" id="tcontrast"></div>
+      <div class="tprev" id="tprev">
+        <div class="pcard">
+          <b>شكل الكارت على الموقع</b>
+          <p>ده مثال صغير بيتغير معاك وانت بتختار، من غير ما تنشر حاجة.</p>
+          <span class="pchip">اختيار</span><span class="plink">لينك أخضر</span>
+        </div>
+        <div class="pmeta">الخط الفاصل، الكلام الثانوي، والخلفية بيتغيروا كلهم مع نفس الألوان دي.</div>
+      </div>
+      <p class="err" id="terr"></p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px">
+        <button class="primary" id="tsave" type="button">احفظ في المسودة</button>
+        <button id="tpublish" data-need-perm="theme.publish" type="button">انشر على الموقع</button>
+        <p class="muted" style="margin:8px 0 0">التغيير بيبان على الموقع خلال دقيقتين على الأكثر. استنى شوية واعمل ريفريش للصفحة، مش تدوس «انشر» تاني.</p>
+        <button class="ghost" id="treset" data-need-perm="theme.edit" type="button">رجّع الألوان الأصلية</button>
+        <button class="ghost" id="tdiscard" type="button">امسح تعديلاتي</button>
+        <span class="tstate" id="tstate">—</span>
+      </div>
+      <div class="pub" id="tpubout"></div>
+    </section>
+  </div>
+  <div class="area" data-area="slider">
+  <section class="card" data-perm="slider.edit,slider.publish">
+    <h2>السلايدر</h2>
+    <p class="muted" style="margin:0 0 12px">الشرائح اللي فوق في الرئيسية، بالترتيب اللي تحت. التعديل بيتحفظ في مسودة الأول — الموقع ما بيتغيرش غير لما تدوس «انشر على الموقع».</p>
+    <div class="list" id="slist"></div>
+    <p class="muted" id="sstate" style="margin:10px 0 0">—</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+      <button class="primary" id="ssave" data-need-perm="slider.edit" type="button">احفظ في المسودة</button>
+      <button id="spublish" data-need-perm="slider.publish" type="button">انشر على الموقع</button>
+      <p class="muted" style="margin:8px 0 0">التغيير بيبان على الموقع خلال دقيقتين على الأكثر. استنى شوية واعمل ريفريش للصفحة، مش تدوس «انشر» تاني.</p>
+      <button class="ghost" id="sreset" data-need-perm="slider.edit" type="button">رجّع الشرائح المنشورة</button>
+      <button class="ghost" id="sdiscard" data-need-perm="slider.edit" type="button">امسح تعديلاتي</button>
+      <span class="tstate" id="sst">—</span>
+    </div>
+    <div class="pub" id="spubout"></div>
+    <h2 style="margin-top:22px" id="sformtitle">شريحة جديدة</h2>
+    <form id="sform" class="row">
+      <div class="row g2">
+        <div><label for="skind">نوع الشريحة</label><select id="skind"></select></div>
+        <div><label for="shref">اللينك اللي بتفتحه</label><input id="shref" dir="ltr" placeholder="#/search?delivery=ship"></div>
+      </div>
+      <div class="row g2">
+        <div><label for="sarh">العنوان بالعربي</label><input id="sarh" maxlength="120"></div>
+        <div><label for="senh">العنوان بالإنجليزي</label><input id="senh" dir="ltr" maxlength="120"></div>
+      </div>
+      <div class="row g2">
+        <div><label for="sarcta">نص الزرار بالعربي</label><input id="sarcta" maxlength="60"></div>
+        <div><label for="sencta">نص الزرار بالإنجليزي</label><input id="sencta" dir="ltr" maxlength="60"></div>
+      </div>
+      <div class="row g2">
+        <div><label>صورة الموبايل</label><div class="drop2" id="sdropM">دوس واختار صورة<input id="sfileM" type="file" accept="image/*" hidden></div></div>
+        <div><label>صورة الديسكتوب</label><div class="drop2" id="sdropD">دوس واختار صورة<input id="sfileD" type="file" accept="image/*" hidden></div></div>
+      </div>
+      <p class="err" id="serr"></p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="primary" id="saddbtn" type="submit">أضف الشريحة</button>
+        <button class="ghost" id="scancel" type="button" hidden>إلغاء التعديل</button>
+      </div>
+    </form>
+  </section>
+  </div>
+
+  <div class="area" data-area="gallery">
+  <section class="card" data-perm="gallery.edit,gallery.publish">
+    <h2>سابقة الأعمال</h2>
+    <p class="muted" style="margin:0 0 12px">الصور والفيديوهات اللي في قسم سابقة الأعمال، بالترتيب اللي تحت. التعديل بيتحفظ في مسودة الأول — الموقع ما بيتغيرش غير لما تدوس «انشر على الموقع».</p>
+    <div class="list" id="glist"></div>
+    <p class="muted" id="gstate" style="margin:10px 0 0">—</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+      <button class="primary" id="gsave" data-need-perm="gallery.edit" type="button">احفظ في المسودة</button>
+      <button id="gpublish" data-need-perm="gallery.publish" type="button">انشر على الموقع</button>
+      <p class="muted" style="margin:8px 0 0">التغيير بيبان على الموقع خلال دقيقتين على الأكثر. استنى شوية واعمل ريفريش للصفحة، مش تدوس «انشر» تاني.</p>
+      <button class="ghost" id="greset" data-need-perm="gallery.edit" type="button">رجّع المنشور</button>
+      <button class="ghost" id="gdiscard" data-need-perm="gallery.edit" type="button">امسح تعديلاتي</button>
+      <span class="tstate" id="gst">—</span>
+    </div>
+    <div class="pub" id="gpubout"></div>
+    <h2 style="margin-top:22px" id="gformtitle">بند جديد</h2>
+    <form id="gform" class="row">
+      <div class="row g2">
+        <div><label for="gtype">النوع</label><select id="gtype">
+          <option value="photo">صورة</option>
+          <option value="video">فيديو في الموقع</option>
+          <option value="fb">فيديو على فيسبوك</option>
+        </select></div>
+        <div><label for="gcapar">الكلام العربي (اختياري)</label><input id="gcapar" maxlength="140"></div>
+      </div>
+      <div class="row g2">
+        <div><label for="gcapen">الكلام الإنجليزي (اختياري)</label><input id="gcapen" dir="ltr" maxlength="140"></div>
+        <div><label for="gmodel">الموديل (اختياري)</label><input id="gmodel" dir="ltr" maxlength="80"></div>
+      </div>
+      <div class="row g2" id="gfileRow">
+        <div><label id="gfileLabel">الصورة</label><div class="drop2" id="gdrop">دوس واختار صورة<input id="gfile" type="file" accept="image/*" hidden></div></div>
+        <div><label for="gsrc">مسار أو لينك</label><input id="gsrc" dir="ltr" placeholder="assets/video/work-6.mp4 أو لينك فيسبوك"></div>
+      </div>
+      <div id="gposterRow" hidden>
+        <label>صورة الغلاف (لازم للفيديو)</label>
+        <div class="drop2" id="gdropP">دوس واختار صورة الغلاف<input id="gfileP" type="file" accept="image/*" hidden></div>
+      </div>
+      <p class="err" id="gerr"></p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="primary" id="gaddbtn" type="submit">أضف البند</button>
+        <button class="ghost" id="gcancel" type="button" hidden>إلغاء التعديل</button>
+      </div>
+    </form>
+  </section>
+  </div>
+
+  <div class="area" data-area="views">
+    <section class="card" data-perm="views.read">
+      <h2>السيارات الأكتر فتحاً</h2>
+      <p class="muted" style="margin:0 0 10px">دي عدد مرات فتح صفحة العربية. كل مرة حد يفتح صفحة عربية بتتحسب مرة واحدة، سواء وصلها من كارت على الموقع أو من لينك حد بعتهوله. مش عدد الزوار، ومش عدد مرات الظهور.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center">
+        <button class="primary" id="vw7" type="button">آخر ٧ أيام</button>
+        <button class="ghost" id="vw30" type="button">آخر ٣٠ يوم</button>
+        <span class="muted" id="vwtotal"></span>
+      </div>
+      <div class="tbox"><table><thead><tr><th>#</th><th>العربية</th><th>مرات الفتح</th></tr></thead><tbody id="vwtb"><tr><td colspan="3" class="muted">…</td></tr></tbody></table></div>
+      <p class="muted" id="vwnote" style="margin-top:8px"></p>
+    </section>
+  </div>
+  <div class="area" data-area="account">
+    <section class="card" id="credcard">
+      <h2>بيانات الدخول</h2>
+      <p class="muted" style="margin:0 0 10px">اسم المستخدم الحالي: <b id="cuser" dir="ltr" style="color:#fff">—</b></p>
+      <div data-need-perm="team.manage">
+      <form id="unf" class="row" style="margin-bottom:18px">
+        <div><label for="un">اسم المستخدم الجديد</label><input id="un" dir="ltr" autocapitalize="none" spellcheck="false" placeholder="admin"></div>
+        <div><label for="unc">كلمة المرور الحالية للتأكيد</label><input id="unc" type="password" dir="ltr" autocapitalize="none" spellcheck="false"></div>
+        <p class="err" id="une"></p>
+        <div><button class="primary" id="unbtn" type="submit">غيّر اسم المستخدم</button></div>
+      </form>
+      </div>
+      <h2>تغيير كلمة المرور</h2>
+      <form id="pwf" class="row">
+        <div><label for="pwc">كلمة المرور الحالية</label><input id="pwc" type="password" dir="ltr" autocomplete="current-password" autocapitalize="none" spellcheck="false"></div>
+        <div class="row g2">
+          <div><label for="pwn">الجديدة</label><input id="pwn" type="password" dir="ltr" autocomplete="new-password" autocapitalize="none" spellcheck="false"></div>
+          <div><label for="pwn2">الجديدة تاني</label><input id="pwn2" type="password" dir="ltr" autocomplete="new-password" autocapitalize="none" spellcheck="false"></div>
+        </div>
+        <p class="muted" style="margin:0">٨ حروف على الأقل. بعد التغيير، أي جهاز تاني كان داخل بيتشال.</p>
+        <p class="err" id="pwe"></p>
+        <div><button class="primary" id="pwbtn" type="submit">غيّر كلمة المرور</button></div>
+      </form>
+    </section>
+  </div>
+  <div class="area" data-area="team">
+    <section class="card" data-perm="team.manage">
+      <h2>المستخدمين والصلاحيات</h2>
+      <p class="muted" style="margin:0 0 12px">كل حد بتضيفه بياخد الأقسام اللي تعلّم عليها بس، والباقي مش بيشوفه. حسابك انت فيه كل حاجة، والنشر مقفول عليك انت بس.</p>
+      <div class="list" id="ulist"></div>
+      <h2 style="margin-top:20px">ضيف حد</h2>
+      <form id="uadd" class="row">
+        <div class="row g2">
+          <div><label for="unu">اسم المستخدم</label><input id="unu" dir="ltr" autocapitalize="none" spellcheck="false" placeholder="ahmed"></div>
+          <div><label for="unp">كلمة مرور مؤقتة</label><input id="unp" dir="ltr" autocapitalize="none" spellcheck="false" placeholder="٨ حروف على الأقل"></div>
+        </div>
+        <div>
+          <label>الأقسام اللي يشوفها</label>
+          <div class="pchecks" id="unperm"></div>
+        </div>
+        <p class="err" id="uadderr"></p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="primary" id="uaddbtn" type="submit">ضيفه</button>
+          <button class="ghost" id="ugen" type="button">ولّد كلمة مرور</button>
+        </div>
+        <div class="pub" id="uaddout"></div>
+      </form>
+    </section>
+  </div>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="/admin-panel.js" defer></script></body></html>`;
 }

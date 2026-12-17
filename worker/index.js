@@ -7,7 +7,7 @@
    Secrets used: ADMIN_USER, ADMIN_PASS_HASH, SESSION_SECRET.
    Storage: KV namespace bound as CATALOGUE_KV (keys: live:v1, draft:v1, img:<file>).
 */
-import { loginPage, panelPage } from './ui.js';
+import { loginPage, panelPage, LOGIN_JS, PANEL_JS } from './ui.js';
 import { validateSlides, replaceSlider, KINDS as SLIDE_KINDS, MAX_SLIDES } from './slides.js';
 import { validateItems, MAX_ITEMS } from './gallery.js';
 import { findModel, rowsForPicker, piecesOf, validatePieces, writePieces, photoEntry, readLedger, upsertLedger, removeFromLedger, PHOTO_LEDGER } from './cars.js';
@@ -2479,15 +2479,6 @@ const SECURITY_HEADERS = {
   ].join('; ')
 };
 
-/* لوحة الإدارة صفحة واحدة سكربتها جواها. سياسة الموقع بتمنع السكربت اللي جوه الصفحة،
-   فاللوحة كلها كانت بتتقفل من غير أي رسالة. السياسة هنا بتسمح بالسكربت الداخلي
-   على مسار اللوحة بس: الصفحة مفيهاش أي HTML من حد بره ولا سكربت من موقع تاني.
-   الحل الدائم إن سكربت اللوحة يبقى ملف لوحده، وساعتها السطر ده بيتشال. */
-const ADMIN_CSP = SECURITY_HEADERS['content-security-policy'].replace(
-  "script-src 'self' https://connect.facebook.net",
-  "script-src 'self' 'unsafe-inline' https://connect.facebook.net"
-);
-
 function withSecurityHeaders(res) {
   const out = new Response(res.body, res);
   for (const k in SECURITY_HEADERS) if (!out.headers.has(k)) out.headers.set(k, SECURITY_HEADERS[k]);
@@ -2534,6 +2525,16 @@ async function handleRequest(request, env, ctx) {
           headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'access-control-allow-origin': '*' }
         });
       }
+      /* سكربت اللوحة كملف، عشان سياسة المحتوى تفضل ضيقة على مسار الإدارة كمان. */
+      if (path === '/admin-login.js' || path === '/admin-panel.js') {
+        return new Response(path === '/admin-login.js' ? LOGIN_JS : PANEL_JS, {
+          headers: {
+            'content-type': 'application/javascript; charset=utf-8',
+            'cache-control': 'no-store',
+            'x-robots-tag': 'noindex, nofollow'
+          }
+        });
+      }
       if (path === '/admin' || path === '/admin/' || path === '/admin/index.html') {
         /* الباب اللي بيوصل للنشر. محاولات الدخول القديمة (Basic) بتتحسب فشل
            وبتتقفل بعد حد، والزائر العادي اللي بيفتح اللوجين مش محاولة فاشلة. */
@@ -2560,8 +2561,7 @@ async function handleRequest(request, env, ctx) {
               'cache-control': 'no-store',
               'x-frame-options': 'DENY',
               'x-robots-tag': 'noindex, nofollow',
-              'referrer-policy': 'same-origin',
-              'content-security-policy': ADMIN_CSP
+              'referrer-policy': 'same-origin'
             }
           });
         }
@@ -2576,8 +2576,7 @@ async function handleRequest(request, env, ctx) {
             'cache-control': 'no-store',
             'x-frame-options': 'DENY',
             'x-robots-tag': 'noindex, nofollow',
-            'referrer-policy': 'same-origin',
-            'content-security-policy': ADMIN_CSP
+            'referrer-policy': 'same-origin'
           }
         });
       }

@@ -44,8 +44,15 @@ check('a static asset carries them too', !!r.headers.get('x-content-type-options
    وسياسة الموقع نفسه تفضل مانعاه. ده اللي وقعت فيه اللوحة مرة. */
 let ra = await hit('/admin', { headers: { accept: 'text/html', 'cf-connecting-ip': 'ip-csp' } });
 let cspA = ra.headers.get('content-security-policy') || '';
-check('the admin page allows its own inline script', /script-src[^;]*'unsafe-inline'/.test(cspA), cspA.slice(0, 90));
-check('and the admin page carries a script to run', (await ra.text()).indexOf('<script') !== -1);
+let adminHtml = await ra.text();
+check('the admin page runs no inline script', adminHtml.indexOf('<script>') === -1, adminHtml.slice(0, 60));
+check('its script is a file the strict policy already allows', /<script src="\/admin-login\.js"/.test(adminHtml), adminHtml.slice(-200));
+check('so the admin policy needs no inline allowance', !/script-src[^;]*'unsafe-inline'/.test(cspA), cspA.slice(0, 90));
+for (const f of ['/admin-login.js', '/admin-panel.js']) {
+  const rf = await hit(f, { headers: { accept: '*/*', 'cf-connecting-ip': 'ip-csp3' } });
+  const body = await rf.text();
+  check('the panel script file is served as javascript: ' + f, rf.status === 200 && /javascript/.test(rf.headers.get('content-type') || '') && body.length > 200, { s: rf.status, ct: rf.headers.get('content-type'), n: body.length });
+}
 let rh = await hit('/', { headers: { accept: 'text/html', 'cf-connecting-ip': 'ip-csp2' } });
 let cspH = rh.headers.get('content-security-policy') || '';
 check('the public pages stay strict: no inline scripts', !/script-src[^;]*'unsafe-inline'/.test(cspH), cspH.slice(0, 90));
