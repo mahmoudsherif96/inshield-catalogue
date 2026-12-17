@@ -28374,7 +28374,10 @@
               "ar": "الابواب",
               "canonical": "Door Trim"
             }
-          ]
+          ],
+          "exterior": "assets/img/exteriors/geely-atlas-pro-2021-2023.jpg",
+          "exteriorKind": "photo",
+          "exteriorNote": "Geely's own model page for the Atlas Pro (geely-motors.com, Russian market site), studio/lifestyle press set. Silver Atlas Pro, front three-quarter, parked, whole car in frame, no people. Manufacturer material, correct generation for the 2021-2023 row (Atlas Pro is the 2021-on facelifted Atlas). 3000x1346 source, 3:2 centre crop."
         }
       ]
     },
@@ -43611,7 +43614,10 @@
               "ar": "شاشة التابلو",
               "canonical": "Dashboard Screen"
             }
-          ]
+          ],
+          "exterior": "assets/img/exteriors/renault-kadjar-2020-2022.jpg",
+          "exteriorKind": "photo",
+          "exteriorNote": "Renault Group press material (Belgian Renault Group media site) from the September 2018 press release for the Kadjar's restyle. Blue Kadjar, front three-quarter, studio white background, whole car in frame, no people. Verified against the 2019-on facelift front (C-shaped LED DRLs in the bumper corners, restyled grille and lower bumper); that restyled body is the one sold through the 2020-2022 row, the Kadjar getting no further facelift before it was discontinued."
         },
         {
           "id": "renault-megane-series-5-4-facelift-2020-2027",
