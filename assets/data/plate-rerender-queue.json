@@ -1,82 +1,86 @@
 {
- "note": "Plates whose painted header text no longer matches the page it sits on, or will stop matching the moment a held change is applied. Each entry names the row, the plate file, what the plate prints today and what it must print. Nothing here is applied by this commit; it is the batch the plate generator has to rebuild.",
- "plateHeaderRule": "the plate header prints the brand and the year span of the row it belongs to, so any change to a row's brand or years needs its plate rebuilt in the same pass",
- "rebranded": [
-  {
-   "id": "rising-f7-2023",
-   "brand": "rising",
-   "plate": "rising-f7-2023-interior-protection-kit-pre-cut-film.webp",
-   "platePrints": "MG F7 2023",
-   "mustPrint": "Rising F7 2023"
-  },
-  {
-   "id": "rising-r7-2022",
-   "brand": "rising",
-   "plate": "rising-r7-2022-interior-protection-kit-pre-cut-film.webp",
-   "platePrints": "MG R7 2022",
-   "mustPrint": "Rising R7 2022"
-  },
-  {
-   "id": "roewe-d7-2023",
-   "brand": "roewe",
-   "plate": "roewe-d7-2023-interior-protection-kit-pre-cut-film.webp?v=3",
-   "platePrints": "MG D7 2023",
-   "mustPrint": "Roewe D7 2023"
-  },
-  {
-   "id": "baojun-yunhai-2024",
-   "brand": "baojun",
-   "plate": "baojun-yunhai-2024-interior-protection-kit-pre-cut-film.webp?v=2",
-   "platePrints": "MG Yunhai 2024",
-   "mustPrint": "Baojun Yunhai 2024"
-  },
-  {
-   "id": "baojun-xiangjing-2025",
-   "brand": "baojun",
-   "plate": "baojun-xiangjing-2025-interior-protection-kit-pre-cut-film.webp",
-   "platePrints": "MG Xiangjing 2025",
-   "mustPrint": "Baojun Xiangjing 2025"
-  },
-  {
-   "row": "abarth-600e-2024-2027",
-   "plate": "assets/img/pages/alpine-abarth-600e-interior-protection-kit.webp",
-   "prints_today": "Alpine Abarth 600e 2024-2027",
-   "must_print": "Abarth 600e 2024-2027",
-   "why": "the row moved out of Alpine into the Abarth brand; the plate still paints the old brand in its header"
+  "note": "Plates whose painted header text no longer matches the page it sits on, or will stop matching the moment a held change is applied. Each entry names the row, the plate file, what the plate prints today and what it must print. Nothing here is applied by this commit; it is the batch the plate generator has to rebuild.",
+  "plateHeaderRule": "the plate header prints the brand and the year span of the row it belongs to, so any change to a row's brand or years needs its plate rebuilt in the same pass",
+  "rebranded": [
+    {
+      "id": "rising-f7-2023",
+      "brand": "rising",
+      "plate": "rising-f7-2023-interior-protection-kit-pre-cut-film.webp",
+      "platePrints": "MG F7 2023",
+      "mustPrint": "Rising F7 2023"
+    },
+    {
+      "id": "rising-r7-2022",
+      "brand": "rising",
+      "plate": "rising-r7-2022-interior-protection-kit-pre-cut-film.webp",
+      "platePrints": "MG R7 2022",
+      "mustPrint": "Rising R7 2022"
+    },
+    {
+      "id": "roewe-d7-2023",
+      "brand": "roewe",
+      "plate": "roewe-d7-2023-interior-protection-kit-pre-cut-film.webp?v=3",
+      "platePrints": "MG D7 2023",
+      "mustPrint": "Roewe D7 2023"
+    },
+    {
+      "id": "baojun-yunhai-2024",
+      "brand": "baojun",
+      "plate": "baojun-yunhai-2024-interior-protection-kit-pre-cut-film.webp?v=2",
+      "platePrints": "MG Yunhai 2024",
+      "mustPrint": "Baojun Yunhai 2024"
+    },
+    {
+      "id": "baojun-xiangjing-2025",
+      "brand": "baojun",
+      "plate": "baojun-xiangjing-2025-interior-protection-kit-pre-cut-film.webp",
+      "platePrints": "MG Xiangjing 2025",
+      "mustPrint": "Baojun Xiangjing 2025"
+    },
+    {
+      "row": "abarth-600e-2024-2027",
+      "plate": "assets/img/pages/alpine-abarth-600e-interior-protection-kit.webp",
+      "prints_today": "Alpine Abarth 600e 2024-2027",
+      "must_print": "Abarth 600e 2024-2027",
+      "why": "the row moved out of Alpine into the Abarth brand; the plate still paints the old brand in its header"
+    }
+  ],
+  "yearsHeld": [
+    {
+      "id": "cadillac-ct4-2020-2024",
+      "brand": "cadillac",
+      "plate": "cadillac-ct4-interior-protection-kit-2020-2024.webp",
+      "platePrints": "Cadillac CT4 2020-2026",
+      "mustPrint": "Cadillac CT4 2020-2024",
+      "applyWhen": "the years change is applied"
+    },
+    {
+      "id": "mercedes-benz-c-class-w205-2018-2021",
+      "brand": "mercedes-benz",
+      "plate": "mercedes-c-class-interior-protection-2018-2021.webp?v=2",
+      "platePrints": "Mercedes-Benz C-Class W205 2018-2021",
+      "mustPrint": "Mercedes-Benz C-Class W205 2019-2021",
+      "applyWhen": "the years change is applied"
+    },
+    {
+      "id": "chery-arrizo-6-2022-2027",
+      "brand": "chery",
+      "plate": "chery-arrizo-6-interior-protection-kit-2027-2022.webp?v=3",
+      "platePrints": "2021-2026",
+      "mustPrint": "2022-2027",
+      "applyWhen": "the years change is applied"
+    },
+    {
+      "id": "nissan-juke-2021-2026",
+      "brand": "nissan",
+      "plate": "nissan-juke-interior-protection-2020-2026.webp",
+      "platePrints": "2025-2026",
+      "mustPrint": "2021-2026",
+      "applyWhen": "the years change is applied"
+    }
+  ],
+  "stale": {
+    "checkedAt": "2026-12-17T20:23+02:00",
+    "note": "Read back off the live plates on 17 Dec 2026: 9 of the 10 entries below no longer describe their plate. rising-f7-2023, rising-r7-2022, roewe-d7-2023, baojun-yunhai-2024 and baojun-xiangjing-2025 already print the correct marque; cadillac-ct4-2020-2024, mercedes-benz-c-class-w205-2018-2021, chery-arrizo-6-2022-2027 and nissan-juke-2021-2026 already print their row's current years (the juke row is 2025-2026, not the 2021-2026 this file records). Only abarth-600e-2024-2027 was wrong, and it printed the brand twice (\"Abarth Abarth 600e\"), which is a brand+name duplication in the generator, not an old header. Its header was repainted to \"Abarth 600e 2024-2027\" on 17 Dec 2026. Do not act on the entries below without re-reading the plate first."
   }
- ],
- "yearsHeld": [
-  {
-   "id": "cadillac-ct4-2020-2024",
-   "brand": "cadillac",
-   "plate": "cadillac-ct4-interior-protection-kit-2020-2024.webp",
-   "platePrints": "Cadillac CT4 2020-2026",
-   "mustPrint": "Cadillac CT4 2020-2024",
-   "applyWhen": "the years change is applied"
-  },
-  {
-   "id": "mercedes-benz-c-class-w205-2018-2021",
-   "brand": "mercedes-benz",
-   "plate": "mercedes-c-class-interior-protection-2018-2021.webp?v=2",
-   "platePrints": "Mercedes-Benz C-Class W205 2018-2021",
-   "mustPrint": "Mercedes-Benz C-Class W205 2019-2021",
-   "applyWhen": "the years change is applied"
-  },
-  {
-   "id": "chery-arrizo-6-2022-2027",
-   "brand": "chery",
-   "plate": "chery-arrizo-6-interior-protection-kit-2027-2022.webp?v=3",
-   "platePrints": "2021-2026",
-   "mustPrint": "2022-2027",
-   "applyWhen": "the years change is applied"
-  },
-  {
-   "id": "nissan-juke-2021-2026",
-   "brand": "nissan",
-   "plate": "nissan-juke-interior-protection-2020-2026.webp",
-   "platePrints": "2025-2026",
-   "mustPrint": "2021-2026",
-   "applyWhen": "the years change is applied"
-  }
- ]
 }
