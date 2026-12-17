@@ -41,6 +41,7 @@ const has = (pub && (
   pub.pieces && Object.keys(pub.pieces).length ||
   pub.featured && Array.isArray(pub.featured.keys) ||
   pub.photos && Object.keys(pub.photos).length ||
+  (Array.isArray(pub.slides) && pub.slides.length) ||
   pub.gallery || pub.reviews
 ));
 if (!has) {
@@ -102,6 +103,23 @@ if ((pub.pieces && Object.keys(pub.pieces).length) || (pub.featured && Array.isA
     if (before !== after) {
       if (writeIfChanged(CAT, JSON.stringify(cat, null, 1) + '\n')) changed.push('catalogue.json: best-seller and electric keys');
     }
+  }
+}
+
+/* 2ب. السلايدر: الشرائح بقت تتنشر في التخزين، والنسخة الدائمة في الريبو هي
+   slides.json و index.html مع بعض. لازم يكتبوا الاتنين، لأن فحص الديبلوي
+   بيتأكد إن الصفحة مطابقة للشرائح. */
+if (Array.isArray(pub.slides) && pub.slides.length) {
+  const { validateSlides, renderSlider, replaceSlider } = await import('../worker/slides.js');
+  const v = validateSlides(pub.slides);
+  if (!v.ok) {
+    console.error('pull: the published slides are not valid, left alone: ' + v.error);
+  } else {
+    const doc = { version: 1, note: 'شرائح السلايدر اللي فوق في الرئيسية، بالترتيب. الملف ده هو المصدر، و index.html بيتولد منه.', updated: pub.updatedAt || new Date().toISOString(), slides: v.slides };
+    if (writeIfChanged(path.join(ROOT, 'assets/data/slides.json'), JSON.stringify(doc, null, 2) + '\n')) changed.push('slides.json');
+    const page = fs.existsSync(path.join(ROOT, 'index.html')) ? fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8') : '';
+    const next = page ? replaceSlider(page, v.slides) : null;
+    if (next && writeIfChanged(path.join(ROOT, 'index.html'), next)) changed.push('index.html: slider');
   }
 }
 

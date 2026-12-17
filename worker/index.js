@@ -1250,19 +1250,28 @@ async function homePage(env, request, path) {
   /* بنقرا النص الخام مش kvJson: لازم نفرّق بين «مفيش قايمة» و«قايمة مش مقروءة»،
      الأولى معناها الموقع زي ما هو، والتانية معناها الفالباك. */
   const raw = env.CATALOGUE_KV ? await env.CATALOGUE_KV.get(HOME_KEY) : null;
-  if (!raw) {
-    return new Response(base, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': cacheControlFor(path, '') } });
-  }
   let html = null, reason = null;
   try {
-    let doc = null;
-    try { doc = JSON.parse(raw); } catch (e) { throw new Error('القايمة مش مقروءة'); }
-    if (!doc || !doc.sections || !Object.keys(doc.sections).length) {
-      return new Response(base, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': cacheControlFor(path, '') } });
+    if (raw) {
+      let doc = null;
+      try { doc = JSON.parse(raw); } catch (e) { throw new Error('القايمة مش مقروءة'); }
+      html = (doc && doc.sections && Object.keys(doc.sections).length) ? renderHomeFromList(base, doc) : base;
+    } else {
+      html = base;
     }
-    html = renderHomeFromList(base, doc);
+    /* السلايدر كمان بيتجاب من اللي اتنشر: الصور والكلام اللي فوقها.
+       من غير كده تغيير شريحة كان محتاج كوميت وديبلوي، والتوكن هو اللي بيقف. */
+    const pub = await readPublished(env);
+    if (pub && Array.isArray(pub.slides) && pub.slides.length) {
+      const v = validateSlides(pub.slides);
+      if (!v.ok) throw new Error('شرائح مش مظبوطة: ' + v.error);
+      const next = replaceSlider(html, v.slides);
+      if (next === null) throw new Error('مش لاقي قسم السلايدر في الصفحة');
+      html = next;
+    }
   } catch (e) {
     reason = String((e && e.message) || e);
+    html = null;
   }
   if (html) {
     return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': cacheControlFor(path, '') } });
@@ -1777,7 +1786,6 @@ async function api(request, env, url) {
   /* النشر: كوميت واحد فيه slides.json و index.html اللي اتولد منه، مع أي صور
      جديدة اترفعت من اللوحة. الصفحة نفسها ما بتتغيرش غير بالكوميت ده. */
   if (path === 'slides/publish' && method === 'POST') {
-    if (!env.GITHUB_TOKEN) return jsonResp({ ok: false, error: 'النشر للسيرفر مش متظبط (توكن GitHub ناقص)' }, 503);
     let body = {};
     try { body = await request.json(); } catch (e) {}
     let slides = null;
@@ -1791,10 +1799,16 @@ async function api(request, env, url) {
       if (!v.ok) return jsonResp({ ok: false, error: 'مفيش شرائح في المسودة تنشرها' }, 400);
       slides = v.slides;
     }
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
     const pageRes = await env.ASSETS.fetch(new Request(new URL('/index.html', request.url).toString()));
     const pageHtml = await pageRes.text();
     const nextHtml = replaceSlider(pageHtml, slides);
     if (nextHtml === null) return jsonResp({ ok: false, error: 'مش لاقي قسم السلايدر في الصفحة' }, 500);
+    /* الصور والكلام بيتنشروا في التخزين الأول: الصفحة بتتولد منهم وقت الطلب،
+       فالتغيير بيبان على الموقع في نفس اللحظة. الكوميت مرآة للديبلوي. */
+    await writePublished(env, { slides: slides });
+    /* النسخة اللي اترسمت بنجاح هي اللي الموقع بيخدمها لو حصلت مشكلة بعد كده. */
+    try { await env.CATALOGUE_KV.put(HOME_LASTGOOD, nextHtml); } catch (e) {}
     const doc = {
       version: 1,
       note: 'شرائح السلايدر اللي فوق في الرئيسية، بالترتيب. الملف ده هو المصدر، و index.html بيتولد منه.',
@@ -1818,15 +1832,15 @@ async function api(request, env, url) {
         files.push({ path: p, content: new Uint8Array(buf) });
       }
     }
-    let commit = null;
+    let commit = null, commitError = null;
     try { commit = await commitFiles(env, 'InShield admin: السلايدر من اللوحة', files); }
     catch (e) {
-      /* السلايدر بيتنشر بالكوميت نفسه: لو الكوميت فشل، مفيش نشر خالص. */
+      /* الشرائح اتنشرت في التخزين خلاص، فالكوميت هنا مرآة: فشله ما بيوقفش النشر. */
       console.error('slides publish commit failed: ' + String((e && e.message) || e));
-      return jsonResp({ ok: false, error: 'التغيير ما اتنشرش. جرّب تاني بعد شوية، ولو اتكرر قول لمحمود.' }, 502);
+      commitError = String((e && e.message) || e);
     }
     if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('slides:draft');
-    return jsonResp({ ok: true, commit: commit, slides: slides, publishedAt: doc.updated });
+    return jsonResp({ ok: true, commit: commit, commitError: commitError, slides: slides, publishedAt: doc.updated });
   }
 
   /* ---- سابقة الأعمال ---- */
@@ -2883,6 +2897,11 @@ async function handleRequest(request, env, ctx) {
       /* صور الصالون اللي بترفع من اللوحة بتتحفظ في التخزين، فبتتخدم من هناك
          لحد ما الديبلوي يشيلها. لو مش موجودة في التخزين بنروح للملف. */
       if (path.startsWith('/assets/img/interiors/admin-')) return await serveKit(env, request, path);
+      /* صور السلايدر وسابقة الأعمال اللي بترفع من اللوحة بتتحفظ في التخزين،
+         فبتتخدم من هناك زي صور الصالون. من غير السطرين دول الصورة بتوصل
+         للموقع مكسورة لحد ما حد يعمل ديبلوي. */
+      if (path.startsWith('/assets/img/hero/admin-')) return await serveKit(env, request, path);
+      if (path.startsWith('/assets/media/admin-')) return await serveKit(env, request, path);
       if (path === '/assets/data/catalogue.json') return await mergedCatalogue(env, request);
       if (path === '/assets/data/gallery.json') return await mergedPublished(env, request, 'gallery');
       if (path === '/assets/data/reviews.json') return await mergedPublished(env, request, 'reviews');
