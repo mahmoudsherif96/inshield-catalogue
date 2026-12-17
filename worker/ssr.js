@@ -118,6 +118,10 @@ export function piecesPhrase(n) {
 
 function modelBlock(brand, model, cards, wa) {
   const yrs = yearsText(model);
+  /* المدى «2022-2027» كان بيتكسر بعد الشرطة على 390، فالعنوان كان بيقرا
+     «T5 2022-» وسطر تاني «2027». الشرطة غير القابلة للكسر بتخلي المدى وحدة
+     واحدة مهما ضاق العرض. */
+  const yrsSolid = yrs ? yrs.replace(/-/g, '\u2011') : '';
   const pieces = model.pieces || [];
   /* العدد اللي بيتكتب هنا لازم يبقى نفس اللي الزائر بيشوفه في الصفحة الحقيقية:
      الصفوف سبع مجموعات، بس الشارات المرقّمة ١٢ (3-4 و5-6 و9-12 كل واحدة
@@ -131,8 +135,8 @@ function modelBlock(brand, model, cards, wa) {
   const bpath = brandPath(brand.id);
   const piecesNote = pieces.map((p) => p.ar).filter(Boolean).slice(0, 3).join('، ');
   const head = n
-    ? 'حماية ' + ar + (yrs ? ' ' + yrs : '') + ' — كيت من ' + piecesPhrase(n)
-    : 'حماية ' + ar + (yrs ? ' ' + yrs : '');
+    ? 'حماية ' + ar + (yrsSolid ? ' ' + yrsSolid : '') + ' — كيت من ' + piecesPhrase(n)
+    : 'حماية ' + ar + (yrsSolid ? ' ' + yrsSolid : '');
   const line = n
     ? 'كيت حماية داخلية لـ ' + ar + (yrs ? ' ' + yrs : '') + ': ' + piecesPhrase(n) + ' على المقاس' +
       (piecesNote ? ' زي ' + piecesNote : '') + '. فيلم TPU شفاف بيحمي من الخدوش.'
