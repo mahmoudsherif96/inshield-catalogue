@@ -1,0 +1,24 @@
+{
+  "note": "Two single-cockpit rows from the G-N lane's package of 17 Dec 2026, both bound row-wide because each row has one cockpit for its whole span. Hashes and provenance are the lane's own manifest, checked here against the files before staging.",
+  "count": 2,
+  "entries": [
+    {
+      "model": "mg-6-2020-2024",
+      "file": "assets/img/interiors/mg-6-2020-2024.jpg",
+      "title": "MG 6 2020-2024 interior, front cabin, red leather",
+      "artist": "MG Egypt (importer)",
+      "license": "MG Egypt importer feature photograph, mgmotor.com.eg, read via an archived copy of the model page on 17 Dec 2026",
+      "license_class": "importer-official",
+      "source_page": "https://web.archive.org/web/20230323104304/https://www.mgmotor.com.eg/model/mg6/"
+    },
+    {
+      "model": "hongqi-e-hs9-2020",
+      "file": "assets/img/interiors/hongqi-e-hs9-2020.jpg",
+      "title": "Hongqi E-HS9 2020 interior, front cabin",
+      "artist": "Hongqi Norge (authorised importer brochure)",
+      "license": "Hongqi Norge importer brochure, page 6, hongqi.no, read 17 Dec 2026",
+      "license_class": "importer-official",
+      "source_page": "https://hongqi.no/biler/e-hs9/interior/"
+    }
+  ]
+}

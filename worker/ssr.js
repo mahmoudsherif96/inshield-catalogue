@@ -90,6 +90,22 @@ function yearsLinks(m) {
 }
 
 /* ---------- صفحة موديل ---------- */
+/* صفحة من غير رسم ومن غير صورة صالون: نفس جسم القطع اللي app.js بيرسمه
+   (kp-stage + النقط + الليجنيد التلاتة)، عشان اللي بيوصل من السيرفر يبقى
+   نفس اللي بيشوفه اللي الجافاسكريبت شغال عنده. */
+function stageArt() {
+  const pin = (n, x, y) => '<span class="kp-pin" style="--x:' + x + '%;--y:' + y + '%">' + n + '</span>';
+  const pieces = ['شاشات', 'عدادات', 'بيانو بلاك'];
+  return '<figure class="ap-art kp-stage-wrap">' +
+    '<div class="kp-stage">' +
+    '<img class="kp-stage-img" src="/assets/img/hero/car-1.jpg" alt="إن شيلد — كيت حماية داخلي" width="1080" height="1920" loading="lazy" decoding="async">' +
+    pin(1, 68, 28) + pin(2, 35, 25) + pin(3, 55, 50) +
+    '</div>' +
+    '<ol class="kp-legend3">' + pieces.map((p, i) => '<li><span class="kpn">' + (i + 1) + '</span>' + p + '</li>').join('') + '</ol>' +
+    '<figcaption>الرسم قيد التجهيز</figcaption>' +
+    '</figure>';
+}
+
 function modelBlock(brand, model, cards, wa) {
   const yrs = yearsText(model);
   const pieces = model.pieces || [];
@@ -118,9 +134,12 @@ function modelBlock(brand, model, cards, wa) {
   const imgAlt = n
     ? 'رسم كيت حماية إن شيلد لـ ' + ar + (yrs ? ' ' + yrs : '') + ' — ' + n + ' قطعة / InShield protection kit drawing for ' + en + (yrs ? ' ' + yrs : '') + ', ' + n + ' pieces'
     : 'إن شيلد — ' + ar + ' ' + en;
+  /* الرسم الأول، وبعده صورة الصالون، ولو مفيش ولا واحد منهم الصفحة ما تقفش
+     من غير صورة: بيتحط جسم القطع نفسه اللي المتصفح بيرسمه، بنفس الصورة
+     ونفس النقط ونفس الليجنيد، مع سطر بيقول إن الرسم لسه قيد التجهيز. */
   const art = card
     ? '<figure class="ap-art"><img src="' + esc(card) + '" alt="' + esc(imgAlt) + '" width="1116" height="1116" loading="lazy" decoding="async"></figure>'
-    : (photo ? '<figure class="ap-photo"><img src="' + esc(photo) + '" alt="' + esc(imgAlt) + '" width="1200" height="800" loading="lazy" decoding="async"></figure>' : '');
+    : (photo ? '<figure class="ap-photo"><img src="' + esc(photo) + '" alt="' + esc(imgAlt) + '" width="1200" height="800" loading="lazy" decoding="async"></figure>' : stageArt());
 
   const waText = n
     ? 'السلام عليكم، عايز كيت حماية ' + ar + (yrs ? ' ' + yrs : '') + ' (' + n + ' قطعة)'
