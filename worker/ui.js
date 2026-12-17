@@ -169,6 +169,17 @@ border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:rgba
 .anav button{font:inherit;font-size:13px;padding:8px 14px;border-radius:999px;border:1px solid var(--line2);
 background:transparent;color:var(--muted);cursor:pointer}
 .anav button.on{background:linear-gradient(160deg,var(--green),var(--green-deep));color:#04120b;border-color:transparent;font-weight:700}
+.srow{display:grid;grid-template-columns:86px 1fr auto;gap:12px;align-items:center;border:1px solid var(--line);
+border-radius:12px;padding:10px;background:var(--panel)}
+.srow img{width:86px;height:56px;object-fit:cover;border-radius:8px;background:#000;display:block}
+.srow .sn{min-width:0}
+.srow .sn b{display:block;font-size:14px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srow .sn span{font-size:12px;color:var(--muted);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srow .sb{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.srow button{font:inherit;font-size:12px;padding:5px 9px}
+.drop2{border:1px dashed var(--line2);border-radius:10px;padding:10px;text-align:center;color:var(--muted);font-size:12.5px;cursor:pointer}
+.drop2.has{color:var(--txt);border-style:solid}
+.drop2 img{width:100%;height:64px;object-fit:cover;border-radius:6px;margin-top:6px}
 .area{display:none}
 .area.on{display:block}
 </style></head><body>
@@ -269,6 +280,47 @@ background:transparent;color:var(--muted);cursor:pointer}
       <div class="pub" id="tpubout"></div>
     </section>
   </div>
+  <div class="area" data-area="slider">
+  <section class="card" data-perm="slider.edit,slider.publish">
+    <h2>السلايدر</h2>
+    <p class="muted" style="margin:0 0 12px">الشرائح اللي فوق في الرئيسية، بالترتيب اللي تحت. التعديل بيتحفظ في مسودة الأول — الموقع ما بيتغيرش غير لما تدوس «انشر على الموقع».</p>
+    <div class="list" id="slist"></div>
+    <p class="muted" id="sstate" style="margin:10px 0 0">—</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+      <button class="primary" id="ssave" data-need-perm="slider.edit" type="button">احفظ في المسودة</button>
+      <button id="spublish" data-need-perm="slider.publish" type="button">انشر على الموقع</button>
+      <button class="ghost" id="sreset" data-need-perm="slider.edit" type="button">رجّع الشرائح المنشورة</button>
+      <button class="ghost" id="sdiscard" data-need-perm="slider.edit" type="button">امسح تعديلاتي</button>
+      <span class="tstate" id="sst">—</span>
+    </div>
+    <div class="pub" id="spubout"></div>
+    <h2 style="margin-top:22px" id="sformtitle">شريحة جديدة</h2>
+    <form id="sform" class="row">
+      <div class="row g2">
+        <div><label for="skind">نوع الشريحة</label><select id="skind"></select></div>
+        <div><label for="shref">اللينك اللي بتفتحه</label><input id="shref" dir="ltr" placeholder="#/search?delivery=ship"></div>
+      </div>
+      <div class="row g2">
+        <div><label for="sarh">العنوان بالعربي</label><input id="sarh" maxlength="120"></div>
+        <div><label for="senh">العنوان بالإنجليزي</label><input id="senh" dir="ltr" maxlength="120"></div>
+      </div>
+      <div class="row g2">
+        <div><label for="sarcta">نص الزرار بالعربي</label><input id="sarcta" maxlength="60"></div>
+        <div><label for="sencta">نص الزرار بالإنجليزي</label><input id="sencta" dir="ltr" maxlength="60"></div>
+      </div>
+      <div class="row g2">
+        <div><label>صورة الموبايل</label><div class="drop2" id="sdropM">دوس واختار صورة<input id="sfileM" type="file" accept="image/*" hidden></div></div>
+        <div><label>صورة الديسكتوب</label><div class="drop2" id="sdropD">دوس واختار صورة<input id="sfileD" type="file" accept="image/*" hidden></div></div>
+      </div>
+      <p class="err" id="serr"></p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="primary" id="saddbtn" type="submit">أضف الشريحة</button>
+        <button class="ghost" id="scancel" type="button" hidden>إلغاء التعديل</button>
+      </div>
+    </form>
+  </section>
+  </div>
+
   <div class="area" data-area="views">
     <section class="card" data-perm="views.read">
       <h2>السيارات الأكتر فتحاً</h2>
@@ -714,6 +766,168 @@ document.getElementById('out').addEventListener('click',async function(){
   await api('logout',{method:'POST',headers:{'content-type':'application/json'},body:'{}'});
   location.replace('/admin');
 });
+/* ---- السلايدر ---- */
+var SL={list:[],shipped:[],kinds:[],max:8,edit:null,imgM:'',imgD:'',wM:0,hM:0,wD:0,hD:0};
+async function loadSlides(){
+  var j=await api('slides');
+  if(!j||!j.ok)return;
+  SL.kinds=j.kinds||[];
+  SL.max=j.max||8;
+  SL.shipped=j.shipped||[];
+  SL.list=(j.draft||j.shipped||[]).map(function(x){return Object.assign({},x);});
+  var sel=document.getElementById('skind');
+  if(sel&&!sel.options.length){
+    sel.innerHTML=SL.kinds.map(function(k){return '<option value="'+h(k.id)+'">'+h(k.ar)+'</option>';}).join('');
+  }
+  paintSlides(j);
+}
+function slideKindAr(id){for(var i=0;i<SL.kinds.length;i++)if(SL.kinds[i].id===id)return SL.kinds[i].ar;return id;}
+function paintSlides(j){
+  var d=document.getElementById('slist');
+  if(!d)return;
+  d.innerHTML=SL.list.map(function(x,i){
+    return '<div class="srow" data-i="'+i+'">'+
+      '<img src="'+h(x.img)+'" alt="">'+
+      '<div class="sn"><b>'+h(x.arH)+'</b><span>'+h(slideKindAr(x.kind))+' · '+h(x.href)+'</span></div>'+
+      '<div class="sb">'+
+        '<button class="ghost" data-up="'+i+'"'+(i===0?' disabled':'')+'>↑</button>'+
+        '<button class="ghost" data-down="'+i+'"'+(i===SL.list.length-1?' disabled':'')+'>↓</button>'+
+        '<button class="ghost" data-edit="'+i+'">تعديل</button>'+
+        '<button class="ghost" data-del="'+i+'">حذف</button>'+
+      '</div></div>';
+  }).join('')||'<p class="muted">مفيش شرائح.</p>';
+  [].forEach.call(d.querySelectorAll('[data-up]'),function(b){b.addEventListener('click',function(){
+    var i=+b.getAttribute('data-up');if(i<1)return;var a=SL.list.slice();var t=a[i-1];a[i-1]=a[i];a[i]=t;SL.list=a;paintSlides();});});
+  [].forEach.call(d.querySelectorAll('[data-down]'),function(b){b.addEventListener('click',function(){
+    var i=+b.getAttribute('data-down');if(i>=SL.list.length-1)return;var a=SL.list.slice();var t=a[i+1];a[i+1]=a[i];a[i]=t;SL.list=a;paintSlides();});});
+  [].forEach.call(d.querySelectorAll('[data-edit]'),function(b){b.addEventListener('click',function(){startEdit(+b.getAttribute('data-edit'));});});
+  [].forEach.call(d.querySelectorAll('[data-del]'),function(b){b.addEventListener('click',function(){
+    if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='متأكد؟';setTimeout(function(){if(b.isConnected){b.dataset.armed='0';b.textContent='حذف';}},4000);return;}
+    SL.list.splice(+b.getAttribute('data-del'),1);paintSlides();});});
+  var st=document.getElementById('sst');
+  if(st){
+    if(j&&j.differs){st.textContent='فيه تعديلات مش منشورة';st.className='tstate dirty';}
+    else if(j&&j.hasDraft){st.textContent='المسودة زي المنشور';st.className='tstate';}
+    else{st.textContent='مفيش تعديلات';st.className='tstate';}
+  }
+  var note=document.getElementById('sstate');
+  if(note)note.textContent=(j&&j.draftUpdatedAt)?('آخر حفظ للمسودة: '+new Date(j.draftUpdatedAt).toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'})):'مفيش مسودة محفوظة.';
+}
+function sFormReset(){
+  SL.edit=null;SL.imgM='';SL.imgD='';SL.wM=0;SL.hM=0;SL.wD=0;SL.hD=0;
+  document.getElementById('sform').reset();
+  document.getElementById('sformtitle').textContent='شريحة جديدة';
+  document.getElementById('saddbtn').textContent='أضف الشريحة';
+  document.getElementById('scancel').hidden=true;
+  document.getElementById('serr').textContent='';
+  document.getElementById('sdropM').className='drop2';document.getElementById('sdropM').textContent='دوس واختار صورة';
+  document.getElementById('sdropD').className='drop2';document.getElementById('sdropD').textContent='دوس واختار صورة';
+  bindSlideFiles();
+}
+function startEdit(i){
+  var x=SL.list[i];if(!x)return;
+  SL.edit=i;SL.imgM=x.img;SL.imgD=x.imgD||'';SL.wM=x.w;SL.hM=x.h;SL.wD=x.w;SL.hD=x.h;
+  document.getElementById('skind').value=x.kind;
+  document.getElementById('shref').value=x.href;
+  document.getElementById('sarh').value=x.arH;
+  document.getElementById('senh').value=x.enH||'';
+  document.getElementById('sarcta').value=x.arCta;
+  document.getElementById('sencta').value=x.enCta||'';
+  document.getElementById('sformtitle').textContent='تعديل شريحة';
+  document.getElementById('saddbtn').textContent='احفظ التعديل';
+  document.getElementById('scancel').hidden=false;
+  var m=document.getElementById('sdropM'),dd=document.getElementById('sdropD');
+  m.className='drop2 has';m.innerHTML='<img src="'+h(x.img)+'" alt=""><span>'+h(x.img.split('/').pop())+' — دوس تغيّرها</span>';
+  if(x.imgD){dd.className='drop2 has';dd.innerHTML='<img src="'+h(x.imgD)+'" alt=""><span>'+h(x.imgD.split('/').pop())+' — دوس تغيّرها</span>';}
+  document.getElementById('sform').scrollIntoView({block:'center'});
+}
+async function slideUpload(f){
+  var bmp=await createImageBitmap(f);
+  var maxW=1800,sc=Math.min(1,maxW/bmp.width);
+  var w=Math.round(bmp.width*sc),ht=Math.round(bmp.height*sc);
+  var c=document.createElement('canvas');c.width=w;c.height=ht;
+  c.getContext('2d').drawImage(bmp,0,0,w,ht);
+  var blob=await new Promise(function(r){c.toBlob(r,'image/webp',0.9);});
+  var r=await fetch('/api/admin/upload?dest=hero',{method:'POST',headers:{'content-type':'image/webp','x-inshield':'1'},body:blob||f});
+  var j=await r.json();
+  if(!j.ok)throw new Error(j.error||'الرفع فشل');
+  return {path:j.path,w:w,h:ht};
+}
+function bindSlideFiles(){
+  var pairs=[['sdropM','sfileM','M'],['sdropD','sfileD','D']];
+  pairs.forEach(function(pp){
+    var drop=document.getElementById(pp[0]),inp=document.getElementById(pp[1]);
+    if(!drop||!inp||drop.dataset.bound==='1')return;
+    drop.dataset.bound='1';
+    drop.addEventListener('click',function(){inp.click();});
+    inp.addEventListener('change',async function(){
+      var f=inp.files&&inp.files[0];if(!f)return;
+      drop.textContent='بجهّز الصورة...';
+      try{
+        var up=await slideUpload(f);
+        if(pp[2]==='M'){SL.imgM=up.path;SL.wM=up.w;SL.hM=up.h;}else{SL.imgD=up.path;SL.wD=up.w;SL.hD=up.h;}
+        drop.className='drop2 has';
+        drop.innerHTML='<img src="'+h(up.path)+'" alt=""><span>'+h(up.path.split('/').pop())+' — دوس تغيّرها</span>';
+      }catch(e){drop.className='drop2';drop.textContent='الصورة مش مقروءة، جرّب غيرها';}
+    });
+  });
+}
+document.getElementById('scancel').addEventListener('click',function(){sFormReset();});
+document.getElementById('sform').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var e=document.getElementById('serr');e.textContent='';
+  var kind=document.getElementById('skind').value||'photo';
+  var x={
+    id:(SL.edit!==null&&SL.list[SL.edit]?SL.list[SL.edit].id:('s'+Date.now().toString(36))),
+    kind:kind,
+    img:SL.imgM,imgD:(kind==='plain'?'':SL.imgD),
+    alt:'',
+    w:SL.wM||1080,h:SL.hM||1920,
+    href:document.getElementById('shref').value.trim(),
+    clearDelivery:false,
+    arH:document.getElementById('sarh').value.trim(),
+    enH:document.getElementById('senh').value.trim(),
+    arCta:document.getElementById('sarcta').value.trim(),
+    enCta:document.getElementById('sencta').value.trim()
+  };
+  if(!x.img){e.textContent='لازم صورة الموبايل';return;}
+  if(kind!=='plain'&&!x.imgD){e.textContent='النوع ده محتاج صورة ديسكتوب كمان';return;}
+  if(!x.arH){e.textContent='العنوان العربي مطلوب';return;}
+  if(!x.arCta){e.textContent='نص الزرار العربي مطلوب';return;}
+  if(!x.href){e.textContent='اللينك مطلوب';return;}
+  if(kind!=='plain'&&SL.wD){x.w=SL.wD;x.h=SL.hD;}
+  if(SL.edit!==null)SL.list[SL.edit]=x;else SL.list.push(x);
+  sFormReset();
+  paintSlides();
+  toast('اتحفظت في الشاشة — دوس «احفظ في المسودة»');
+});
+document.getElementById('ssave').addEventListener('click',async function(){
+  var b=this;b.disabled=true;
+  var j=await api('slides/draft',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({slides:SL.list})});
+  b.disabled=false;
+  if(j&&j.ok){toast('المسودة اتحفظت');loadSlides();}
+  else toast((j&&j.error)||'مش عارف أحفظ');
+});
+document.getElementById('sreset').addEventListener('click',async function(){
+  var j=await api('slides/reset',{method:'POST',headers:{'content-type':'application/json'},body:'{}'});
+  if(j&&j.ok){toast('رجعت للشرائح المنشورة');loadSlides();}else toast((j&&j.error)||'مش عارف');
+});
+document.getElementById('sdiscard').addEventListener('click',async function(){
+  var j=await api('slides/discard',{method:'POST',headers:{'content-type':'application/json'},body:'{}'});
+  if(j&&j.ok){toast('اتمسحت التعديلات');loadSlides();}else toast((j&&j.error)||'مش عارف');
+});
+document.getElementById('spublish').addEventListener('click',async function(){
+  var b=this,e=document.getElementById('spubout');b.disabled=true;
+  var j=await api('slides/publish',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({slides:SL.list})});
+  b.disabled=false;
+  if(!j||!j.ok){e.className='pub on';e.innerHTML='<p class="err">'+h((j&&j.error)||'النشر فشل')+'</p>';return;}
+  e.className='pub on';
+  e.innerHTML='<p class="ok">الشرائح اتحفظت في الريبو واتنشرت.</p>'+
+    (j.commit&&j.commit.url?'<p style="margin:6px 0 0"><a href="'+h(j.commit.url)+'" target="_blank" rel="noopener">شوف الكوميت في جيتهاب ←</a></p>':'')+
+    '<p class="muted" style="margin-top:8px">وقت النشر: '+new Date(j.publishedAt).toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'})+' · الصفحة بتتغير بعد ما الديبلوي يخلص (حوالي دقيقة).</p>';
+  loadSlides();
+});
+
 /* ---- الصلاحيات ---- */
 function myPerms(){return (S.state&&S.state.me&&S.state.me.perms)||[];}
 function isOwner(){return myPerms().indexOf('*')>-1;}
@@ -723,7 +937,7 @@ function permLabel(id){
   for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i].ar;
   return id;
 }
-var AREA_LABEL={cars:'العربيات',theme:'ألوان الموقع',views:'العدّاد',account:'حسابي',team:'الفريق'};
+var AREA_LABEL={cars:'العربيات',theme:'ألوان الموقع',slider:'السلايدر',views:'العدّاد',account:'حسابي',team:'الفريق'};
 function showArea(id){
   [].forEach.call(document.querySelectorAll('.area'),function(a){a.classList.toggle('on',a.getAttribute('data-area')===id);});
   [].forEach.call(document.querySelectorAll('#anav [data-go]'),function(b){b.classList.toggle('on',b.getAttribute('data-go')===id);});
@@ -911,6 +1125,7 @@ document.getElementById('uadd').addEventListener('submit',async function(ev){
   if(s.mustChange){showForceChange();return;}
   if(has('cars.add')||has('cars.edit')||has('cars.media')||has('cars.pieces'))loadModels();
   if(has('theme.edit')||has('theme.publish'))loadTheme();
+  if(has('slider.edit')||has('slider.publish')){loadSlides();bindSlideFiles();}
   if(has('views.read'))loadViews(7);
   if(has('team.manage'))loadUsers();
 })();

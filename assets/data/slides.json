@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "note": "شرائح السلايدر اللي فوق في الرئيسية، بالترتيب. الملف ده هو المصدر، و index.html بيتولد منه: اللوحة (/admin) بتكتب الاتنين في كوميت واحد، و tools/check-slides.mjs بيفشل الديبلوي لو الاتنين اختلفوا. مفيش حد تاني بيكتب فيهم.",
+  "slides": [
+    {
+      "id": "s1",
+      "kind": "plain",
+      "img": "assets/img/hero/car-1.jpg",
+      "imgD": "",
+      "alt": "إن شيلد",
+      "w": 1080,
+      "h": 1920,
+      "href": "#/search?delivery=none",
+      "clearDelivery": true,
+      "arH": "حماية مش بتبان. ولمعان بيفضل.",
+      "enH": "Invisible protection. Lasting luxury.",
+      "arCta": "اختار عربيتك",
+      "enCta": "Choose your car"
+    },
+    {
+      "id": "s2",
+      "kind": "service-ship",
+      "img": "assets/img/hero/ship-m.jpg",
+      "imgD": "assets/img/hero/ship-d.jpg",
+      "alt": "",
+      "w": 780,
+      "h": 1688,
+      "href": "#/search?delivery=ship",
+      "clearDelivery": false,
+      "arH": "شحن لجميع المحافظات",
+      "enH": "Shipping to every governorate",
+      "arCta": "اختار عربيتك ومكان التوصيل",
+      "enCta": "Choose your car and delivery location"
+    },
+    {
+      "id": "s3",
+      "kind": "service-home",
+      "img": "assets/img/hero/home-m.jpg",
+      "imgD": "assets/img/hero/home-d.jpg",
+      "alt": "",
+      "w": 780,
+      "h": 1688,
+      "href": "#/search?delivery=install",
+      "clearDelivery": false,
+      "arH": "بنركب قدام بيتك",
+      "enH": "We fit it at your home",
+      "arCta": "اختار عربيتك وقولنا المكان",
+      "enCta": "Choose your car and tell us the place"
+    },
+    {
+      "id": "s4",
+      "kind": "ev",
+      "img": "assets/img/hero/ev-m.jpg",
+      "imgD": "assets/img/hero/ev-d.jpg",
+      "alt": "",
+      "w": 780,
+      "h": 1560,
+      "href": "#/electric",
+      "clearDelivery": false,
+      "arH": "قسم خاص بالسيارات الكهربائية",
+      "enH": "A section for electric cars",
+      "arCta": "اختار عربيتك",
+      "enCta": "Choose your car"
+    }
+  ]
+}

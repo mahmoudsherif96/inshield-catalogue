@@ -4193,6 +4193,12 @@
     [].forEach.call(document.querySelectorAll('[data-i18n-ph]'), function (el) {
       el.setAttribute('placeholder', t(el.getAttribute('data-i18n-ph')));
     });
+    /* شرائح السلايدر بقت بيانات في slides.json، فالنصين (عربي/إنجليزي) جايين مع
+       الشريحة نفسها بدل قاموس الترجمة. الإنجليزي لو فاضي، العربي بيفضل زي ما هو. */
+    [].forEach.call(document.querySelectorAll('[data-slide-h],[data-slide-cta]'), function (el) {
+      var v = el.getAttribute(LANG === 'en' ? 'data-en' : 'data-ar');
+      if (String(v == null ? '' : v).trim() !== '') el.textContent = v;
+    });
     /* القايمتين بيعيدوا بناء نفسهم من الكود، فالسطر الأول بيتكتب هنا كمان */
     var ysel = document.getElementById('pickYear');
     if (ysel && ysel.options[0]) ysel.options[0].textContent = t('pick.anyYear');
