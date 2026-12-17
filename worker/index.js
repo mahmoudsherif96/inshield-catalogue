@@ -2094,7 +2094,12 @@ export default {
       out.headers.set('cache-control', cacheControlFor(path, url.search));
       return out;
     } catch (err) {
-      return new Response('Server error: ' + (err && err.message ? err.message : 'unknown'), { status: 500, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+      const msg = (err && err.message) ? String(err.message) : 'unknown';
+      /* مسارات اللوحة كلها بترجع JSON، فالخطأ المفاجئ لازم يرجع JSON كمان:
+         اللوحة ما بتعرفش تقرا نص عادي، وبتعرض «النشر فشل» من غير السبب.
+         الرسالة دي جاية من السيرفر، ومحدش بيشوفها غير بعد الجلسة. */
+      if (path.startsWith('/api/admin/')) return jsonResp({ ok: false, error: 'خطأ في السيرفر: ' + msg }, 500);
+      return new Response('Server error: ' + msg, { status: 500, headers: { 'content-type': 'text/plain; charset=utf-8' } });
     }
   }
 };
