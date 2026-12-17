@@ -23194,7 +23194,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/haval-dargo-2022.jpg"
+     "interior": null
     },
     {
      "id": "haval-f7-interior-protection-kit-2024",
@@ -23281,7 +23281,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/haval-f7x-interior-protection-kit-2022.jpg"
+     "interior": null
     },
     {
      "id": "haval-h3-2024",
@@ -24738,7 +24738,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/changan-cs75-2018.jpg"
+     "interior": null
     },
     {
      "id": "changan-eado-2024-2027",
@@ -26582,7 +26582,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/geely-coolray-2027.jpg?v=2",
+     "interior": null,
      "ownPageOnly": true
     },
     {

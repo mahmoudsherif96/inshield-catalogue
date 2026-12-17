@@ -763,18 +763,6 @@
    "note": "photograph from Wikimedia Commons"
   },
   {
-   "model": "changan-cs75-2018",
-   "file": "assets/img/interiors/changan-cs75-2018.jpg",
-   "title": "Changan CS75 Plus interior",
-   "artist": "Throwawayacc222",
-   "license": "CC0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Changan_CS75_Plus_interior.jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
    "model": "deepal-s05-2024-2027",
    "file": "assets/img/interiors/deepal-s05-2024-2027.jpg",
    "title": "Changan Deepal S05, Munich (20250909-P1050609)",
@@ -2558,6 +2546,21 @@
    "why": "dealer paper inside the cabin: a yellow dealer spec sheet with columns of text is taped to the inside of the windscreen on the right, and a white printed document lies at the base of the windscreen. The yellow sheet reads as a yellow rectangle in the corner at card size. Dealer paper in frame is a disqualifier, and a frame that needs an argument fails.",
    "superseded_by": "assets/img/interiors/citroen-c5-2023-2026.jpg?v=3",
    "superseded_note": "a clean frame of the same cabin was placed on 17 Dec (autohome 4370 specid 76491), after the dealer-paper frame came down; the row also got its identity settled as the Egyptian-market C5 Aircross"
+  },
+  {
+   "model": "changan-cs75-2018",
+   "file": "assets/img/interiors/changan-cs75-2018.jpg",
+   "title": "Changan CS75 Plus interior",
+   "artist": "Throwawayacc222",
+   "license": "CC0",
+   "license_class": "commons",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Changan_CS75_Plus_interior.jpg",
+   "evidence": "commons-file",
+   "years_hit": [],
+   "note": "photograph from Wikimedia Commons",
+   "md5": "74d4590fc8d7d53eafabbe52c90dd602",
+   "date": "2026-12-17",
+   "why": "wrong car: the frame is the CS75 Plus cabin on a 2018 CS75 row. The CS75 Plus is a different car and we carry it as its own row. A replacement frame of the CS75 is being composed."
   }
  ],
  "superseded_entries": [

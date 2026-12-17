@@ -225,30 +225,6 @@
    "years_hit": []
   },
   {
-   "model": "haval-dargo-2022",
-   "file": "assets/img/interiors/haval-dargo-2022.jpg",
-   "title": "2025 Haval Dargo Premium 4WD interior.jpg",
-   "artist": "Throwawayacc222",
-   "license": "CC0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:2025_Haval_Dargo_Premium_4WD_interior.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/2025_Haval_Dargo_Premium_4WD_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": []
-  },
-  {
-   "model": "haval-f7x-interior-protection-kit-2022",
-   "file": "assets/img/interiors/haval-f7x-interior-protection-kit-2022.jpg",
-   "title": "2025 Haval F7x Premium 4WD interior.jpg",
-   "artist": "Throwawayacc222",
-   "license": "CC0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:2025_Haval_F7x_Premium_4WD_interior.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/2025_Haval_F7x_Premium_4WD_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": []
-  },
-  {
    "model": "haval-h6-interior-protection-kit-2026-2027",
    "file": "assets/img/interiors/haval-h6-interior-protection-kit-2026-2027.jpg",
    "title": "Haval Egypt importer interior gallery image",
@@ -617,19 +593,6 @@
    "evidence": "official-importer",
    "years_hit": [],
    "note": "Geely Egypt Coolray cabin"
-  },
-  {
-   "model": "geely-coolray-2027",
-   "file": "assets/img/interiors/geely-coolray-2027.jpg",
-   "title": "Geely Coolray 2024 dashboard view",
-   "artist": "Zigwheels Philippines gallery",
-   "license": "editorial gallery photo",
-   "license_class": "editorial",
-   "source_page": "https://www.zigwheels.ph/",
-   "evidence": "editorial-gallery",
-   "years_hit": [],
-   "note": "Coolray 2027 row: own file, straight-on dash",
-   "serve_as": "assets/img/interiors/geely-coolray-2027.jpg?v=2"
   },
   {
    "model": "volkswagen-t-roc-interior-protection-kit-2018-2024",
@@ -1957,6 +1920,52 @@
    "md5": "b2d583ef6e9132758cb7dd3761a48353",
    "date": "2026-12-17",
    "why": "badge: the wheel carries the Roewe R, which is not the badge of the marque on the row. Sister product sold under a different badge in Egypt; the cabin matches, the badge does not."
+  },
+  {
+   "model": "haval-dargo-2022",
+   "file": "assets/img/interiors/haval-dargo-2022.jpg",
+   "title": "2025 Haval Dargo Premium 4WD interior.jpg",
+   "artist": "Throwawayacc222",
+   "license": "CC0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:2025_Haval_Dargo_Premium_4WD_interior.jpg",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/2025_Haval_Dargo_Premium_4WD_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "evidence": "commons-category",
+   "years_hit": [],
+   "md5": "bce00e33f5851581e03dacde30bde558",
+   "date": "2026-12-17",
+   "why": "wrong generation: the frame is a 2025 Haval Dargo on a row that is 2022 only, so it shows a later car's cabin than the row sells."
+  },
+  {
+   "model": "haval-f7x-interior-protection-kit-2022",
+   "file": "assets/img/interiors/haval-f7x-interior-protection-kit-2022.jpg",
+   "title": "2025 Haval F7x Premium 4WD interior.jpg",
+   "artist": "Throwawayacc222",
+   "license": "CC0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:2025_Haval_F7x_Premium_4WD_interior.jpg",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/2025_Haval_F7x_Premium_4WD_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "evidence": "commons-category",
+   "years_hit": [],
+   "md5": "0245fec216bfa0446b5c04b1dd71cf0c",
+   "date": "2026-12-17",
+   "why": "wrong generation: the frame is a 2025 Haval F7x on a row that is 2022 only, so it shows a later car's cabin than the row sells."
+  },
+  {
+   "model": "geely-coolray-2027",
+   "file": "assets/img/interiors/geely-coolray-2027.jpg",
+   "title": "Geely Coolray 2024 dashboard view",
+   "artist": "Zigwheels Philippines gallery",
+   "license": "editorial gallery photo",
+   "license_class": "editorial",
+   "source_page": "https://www.zigwheels.ph/",
+   "evidence": "editorial-gallery",
+   "years_hit": [],
+   "note": "Coolray 2027 row: own file, straight-on dash",
+   "serve_as": "assets/img/interiors/geely-coolray-2027.jpg?v=2",
+   "md5": "9d84e752a693211f1919d9fe64d8dcfc",
+   "date": "2026-12-17",
+   "why": "wrong generation: the frame is a 2024 Coolray on a 2027 row, an earlier car's cabin than the row sells."
   }
  ],
  "superseded_entries": [
