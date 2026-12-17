@@ -2718,7 +2718,8 @@
    "years_hit": [],
    "note": "UM generation",
    "pulled_reason": "A white sheet lies over the dash inside the cabin; paperwork in the cabin fails the standard",
-   "pulled_at": "2026-12-17"
+   "pulled_at": "2026-12-17",
+   "why": "A white sheet lies over the dash inside the cabin; paperwork in the cabin fails the standard"
   },
   {
    "model": "haval-f7-interior-protection-kit-2024",
@@ -2732,7 +2733,8 @@
    "years_hit": [],
    "note": "photograph from Wikimedia Commons",
    "pulled_reason": "The steering wheel carries a Rising Auto R badge, another marque, not Haval",
-   "pulled_at": "2026-12-17"
+   "pulled_at": "2026-12-17",
+   "why": "The steering wheel carries a Rising Auto R badge, another marque, not Haval"
   },
   {
    "model": "citroen-c3-2027",
@@ -2746,7 +2748,8 @@
    "years_hit": [],
    "note": "manufacturer official interior photograph, via autohome.com.cn",
    "pulled_reason": "The frame is a Citroen C3L, a China-only sedan: the record names a C3L and the cabin shows an analog cluster and a manual lever, not the current C3. The row names a C3 for 2027",
-   "pulled_at": "2026-12-17"
+   "pulled_at": "2026-12-17",
+   "why": "The frame is a Citroen C3L, a China-only sedan: the record names a C3L and the cabin shows an analog cluster and a manual lever, not the current C3. The row names a C3 for 2027"
   },
   {
    "model": "citroen-c4-max-2025-2027",
@@ -2760,7 +2763,8 @@
    "years_hit": [],
    "note": "manufacturer official interior photograph, via autohome.com.cn",
    "pulled_reason": "The frame is a Citroen C4L, a China-only sedan: the record names a C4L and the cabin is that car, not the C4 the row names for 2025-2027",
-   "pulled_at": "2026-12-17"
+   "pulled_at": "2026-12-17",
+   "why": "The frame is a Citroen C4L, a China-only sedan: the record names a C4L and the cabin is that car, not the C4 the row names for 2025-2027"
   }
  ]
 }

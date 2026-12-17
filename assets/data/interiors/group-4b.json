@@ -202,25 +202,29 @@
    "model": "chevrolet-camaro-interior-protection-kit-2023-2024",
    "file": "assets/img/interiors/chevrolet-camaro-interior-protection-kit-2023-2024.jpg",
    "pulled_reason": "Shows a modern Chevrolet crossover or EV cabin with a wide twin-screen dash and a fully digital cluster, not the sixth-generation Camaro the row names; no provenance recorded",
-   "pulled_at": "2026-12-17"
+   "pulled_at": "2026-12-17",
+   "why": "Shows a modern Chevrolet crossover or EV cabin with a wide twin-screen dash and a fully digital cluster, not the sixth-generation Camaro the row names; no provenance recorded"
   },
   {
    "model": "chevrolet-blazer-interior-protection-kit-2023-2024",
    "file": "assets/img/interiors/chevrolet-blazer-interior-protection-kit-2023-2024.jpg",
    "pulled_reason": "A yellow and white dealer tag on a cord hangs inside the cabin, with blue protective film on the floor",
-   "pulled_at": "2026-12-17"
+   "pulled_at": "2026-12-17",
+   "why": "A yellow and white dealer tag on a cord hangs inside the cabin, with blue protective film on the floor"
   },
   {
    "model": "chevrolet-colorado-interior-protection-kit-2023-2024",
    "file": "assets/img/interiors/chevrolet-colorado-interior-protection-kit-2023-2024.jpg",
    "pulled_reason": "A yellow dealer tag hangs inside the cabin on the passenger side",
-   "pulled_at": "2026-12-17"
+   "pulled_at": "2026-12-17",
+   "why": "A yellow dealer tag hangs inside the cabin on the passenger side"
   },
   {
    "model": "toyota-highlander-2021-2024",
    "file": "assets/img/interiors/toyota-highlander-2021-2024.jpg",
    "pulled_reason": "A printed pictogram card, folded, lies in the console tray beside the shifter inside the cabin",
-   "pulled_at": "2026-12-17"
+   "pulled_at": "2026-12-17",
+   "why": "A printed pictogram card, folded, lies in the console tray beside the shifter inside the cabin"
   }
  ],
  "count": 3

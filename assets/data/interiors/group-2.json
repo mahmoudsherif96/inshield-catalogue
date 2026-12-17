@@ -1816,7 +1816,8 @@
    "years_hit": [],
    "note": "凯迪拉克CT5 (Cadillac CT5) interior gallery",
    "pulled_reason": "A printed spec sheet lies on the dash inside the cabin; paperwork in the cabin fails the standard",
-   "pulled_at": "2026-12-17"
+   "pulled_at": "2026-12-17",
+   "why": "A printed spec sheet lies on the dash inside the cabin; paperwork in the cabin fails the standard"
   },
   {
    "model": "kia-sportage-2019-2021",
@@ -1830,7 +1831,8 @@
    "evidence": "commons-category",
    "years_hit": [],
    "pulled_reason": "A white sheet lies over the dash inside the cabin; paperwork in the cabin fails the standard",
-   "pulled_at": "2026-12-17"
+   "pulled_at": "2026-12-17",
+   "why": "A white sheet lies over the dash inside the cabin; paperwork in the cabin fails the standard"
   },
   {
    "model": "porsche-macan-protection-kit-2019-2021",
@@ -1844,7 +1846,8 @@
    "evidence": "commons-category",
    "years_hit": [],
    "pulled_reason": "Paper on both front seats inside the cabin, a pre-facelift cabin against a 2019-2021 row, and a BMW visible through the windscreen",
-   "pulled_at": "2026-12-17"
+   "pulled_at": "2026-12-17",
+   "why": "Paper on both front seats inside the cabin, a pre-facelift cabin against a 2019-2021 row, and a BMW visible through the windscreen"
   },
   {
    "model": "land-rover-range-rover-interior-protection-kit-2023-2024",
@@ -1859,7 +1862,8 @@
    "years_hit": [],
    "note": "Range Rover L460 cabin",
    "pulled_reason": "A black display card with a QR code and a web address stands on the dash inside the windscreen, centred and legible at card size",
-   "pulled_at": "2026-12-17"
+   "pulled_at": "2026-12-17",
+   "why": "A black display card with a QR code and a web address stands on the dash inside the windscreen, centred and legible at card size"
   }
  ]
 }
