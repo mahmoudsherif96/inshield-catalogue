@@ -266,10 +266,12 @@
   {
    "model": "im-5-2025",
    "why": "the provenance names an IM L6 2026, and the row is IM 5 single year 2025: different model and different year, so the photograph was refused rather than caveated",
-   "superseded_by": "assets/img/interiors/im-5-2025.jpg",
    "years_hit": [],
    "evidence": "card delivered by the interiors lane with the lockup area clear at x964-1091 y741-785, InShield lockup stamped by this lane from the identical region of the existing cards (pixel-identical across four of them); photograph read by eye at full size: no watermark, no third-party name or logo in frame, no person, left-hand drive. Source records not supplied with this batch.",
-   "provenance_note": "the photo that was pulled here was wired without a ledger entry, so no attribution was ever recorded for it; the row now carries a different photo with its own record in group-2.json"
+   "provenance_note": "the photo that was pulled here was wired without a ledger entry, so no attribution was ever recorded for it; the row now carries a different photo with its own record in group-2.json",
+   "removed_at": "2026-12-17",
+   "removed_note": "the orphan file assets/img/interiors/im-5-2025.jpg was deleted from the tree on 17 Dec by the owner's order: it was reachable at its URL with no row pointing at it, and it was the one orphan with a wrong-model provenance. The row itself serves a different file (im-5-2025-b.jpg, group-2.json), which is what superseded_by now names; a future frame for this row must arrive as a new filename and never reuse the deleted path.",
+   "superseded_by": "assets/img/interiors/im-5-2025-b.jpg"
   },
   {
    "model": "toyota-highlander-2021-2024",
