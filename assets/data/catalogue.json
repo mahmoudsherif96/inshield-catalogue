@@ -27399,9 +27399,9 @@
             },
             {
               "n": "10",
-              "en": "",
-              "ar": "",
-              "canonical": ""
+              "en": "LED Reading",
+              "ar": "إضاءة الصالون",
+              "canonical": "LED Reading"
             },
             {
               "n": "11-14",
@@ -59151,7 +59151,10 @@
               "ar": "العدادات",
               "canonical": "Dashboard"
             }
-          ]
+          ],
+          "exterior": "assets/img/exteriors/mini-cooper-hatch-2022-2024.jpg",
+          "exteriorKind": "photo",
+          "exteriorNote": "BMW Group newsroom press gallery for the 2021 MINI Hatch facelift - studio front three-quarter of the MINI Cooper S 3-door, the facelifted hatch this 2022-2024 row covers."
         },
         {
           "id": "mini-cooper-works-2021-2024",
@@ -59229,7 +59232,10 @@
               "ar": "التابلو",
               "canonical": "Dashboard Trim"
             }
-          ]
+          ],
+          "exterior": "assets/img/exteriors/mini-cooper-works-2021-2024.jpg",
+          "exteriorKind": "photo",
+          "exteriorNote": "BMW Group newsroom press gallery for the 2021 MINI John Cooper Works - black JCW 3-door front three-quarter under way. Facelifted JCW hatch, the body this 2021-2024 row covers."
         }
       ]
     }
