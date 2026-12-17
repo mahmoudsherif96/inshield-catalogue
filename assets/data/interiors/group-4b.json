@@ -64,6 +64,24 @@
    "bytes": 195465,
    "date": "2026-12-17",
    "serve_as": "assets/img/interiors/toyota-highlander-2021-2024.jpg?v=2"
+  },
+  {
+   "model": "changan-cs35-plus-interior-protection-kit-2019-2021",
+   "file": "assets/img/interiors/changan-cs35-plus-interior-protection-kit-2019-2021.jpg",
+   "title": "Changan CS35 Plus cabin head-on: dash, centre screen, console and shifter, both front seats",
+   "artist": "Autohome (汽车之家) interior gallery, 2019款, series 4976 spec 39889",
+   "license": "© Autohome (汽车之家), not licensed for redistribution; gallery image used at the client's direction",
+   "license_class": "editorial",
+   "source_page": "https://car.autohome.com.cn/pic/series/4976-10.html",
+   "evidence": "gallery-site",
+   "years_hit": [
+    2019
+   ],
+   "note": "Frame from autohome series 4976, spec 39889 (2019款), gallery frame 55, 1920x1440 original. Centred crop. Not retouched. The catalogue pointed at nothing for this row until now, so the file alone would not have made it appear.",
+   "md5": "96ddb5bc04223c921378b811eee8ad1f",
+   "bytes": 160329,
+   "date": "2026-12-17",
+   "serve_as": "assets/img/interiors/changan-cs35-plus-interior-protection-kit-2019-2021.jpg?v=2"
   }
  ],
  "pulled": [
@@ -179,17 +197,6 @@
    "evidence": "autohome 实拍 (real photo) of 2026款 增程 1550 Max 旗舰版, read by eye at full size 02:19: no watermark, no third-party name or logo in frame, no person, left-hand drive"
   },
   {
-   "model": "changan-cs35-plus-interior-protection-kit-2019-2021",
-   "why": "a person is in the frame",
-   "title": "changan-cs35-plus-dashboard-view-657292.png",
-   "artist": "Sibra (Saudi dealer)",
-   "license": "dealer marketing image, used with the client's decision to put every photo on our own background",
-   "license_class": "official",
-   "source_page": "https://www.sibra.com/sa/en/new-cars/changan/cs35-plus/images",
-   "years_hit": [],
-   "evidence": "official-importer"
-  },
-  {
    "model": "chevrolet-tahoe-interior-protection-kit-2014",
    "why": "legible printed material in the frame",
    "title": "TAHOE太浩 interior (autohome official gallery)",
@@ -250,5 +257,5 @@
    "superseded_note": "a different photograph of the same row was placed on 17 Dec from the audit lane manifest (ZOL gallery, 2024 cabin), so this record no longer forbids a photo on the row"
   }
  ],
- "count": 4
+ "count": 5
 }

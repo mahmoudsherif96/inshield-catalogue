@@ -23194,7 +23194,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": null
+     "interior": "assets/img/interiors/haval-dargo-2022.jpg?v=2"
     },
     {
      "id": "haval-f7-interior-protection-kit-2024",
@@ -25082,7 +25082,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": null
+     "interior": "assets/img/interiors/changan-cs35-plus-interior-protection-kit-2019-2021.jpg?v=2"
     },
     {
      "id": "changan-uni-v-2022-2026",
@@ -31038,7 +31038,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": null,
+     "interior": "assets/img/interiors/porsche-macan-protection-kit-2019-2021.jpg?v=2",
      "pageDroppedNote": null
     },
     {
