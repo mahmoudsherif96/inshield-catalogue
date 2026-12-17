@@ -240,6 +240,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
       <div class="list" id="dlist"></div>
       <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
         <button class="primary" id="pub" data-need-perm="cars.publish" disabled>انشر على الموقع</button>
+        <p class="muted" style="margin:8px 0 0">التغيير بيبان على الموقع خلال دقيقتين على الأكثر. استنى شوية واعمل ريفريش للصفحة، مش تدوس «انشر» تاني.</p>
         <span class="muted" id="pubbusy"></span>
       </div>
       <div class="pub" id="pubout"></div>
@@ -268,6 +269,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
         <button class="ghost" id="pcadd" type="button">＋ زوّد قطعة</button>
         <button class="primary" id="pcsave" type="button">احفظ في المسودة</button>
         <button id="pcpublish" data-need-perm="cars.publish" type="button">انشر على الموقع</button>
+        <p class="muted" style="margin:8px 0 0">التغيير بيبان على الموقع خلال دقيقتين على الأكثر. استنى شوية واعمل ريفريش للصفحة، مش تدوس «انشر» تاني.</p>
         <button class="ghost" id="pcback" type="button">رجّع المحفوظ</button>
       </div>
       <p class="err" id="pcerr"></p>
@@ -290,6 +292,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
         <button class="primary" id="phsave" type="button">احفظ في المسودة</button>
         <button id="phpublish" data-need-perm="cars.publish" type="button">انشر على الموقع</button>
+        <p class="muted" style="margin:8px 0 0">التغيير بيبان على الموقع خلال دقيقتين على الأكثر. استنى شوية واعمل ريفريش للصفحة، مش تدوس «انشر» تاني.</p>
         <button class="ghost" id="phclear" type="button">شيل الصورة</button>
         <button class="ghost" id="phback" type="button">إلغاء</button>
       </div>
@@ -315,6 +318,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
       <button class="primary" id="rvsave" type="button">احفظ في المسودة</button>
       <button id="rvpublish" data-need-perm="reviews.publish" type="button">انشر على الموقع</button>
+      <p class="muted" style="margin:8px 0 0">التغيير بيبان على الموقع خلال دقيقتين على الأكثر. استنى شوية واعمل ريفريش للصفحة، مش تدوس «انشر» تاني.</p>
       <button class="ghost" id="rvreset" type="button">رجّع المنشور</button>
       <span class="tstate" id="rvst">—</span>
     </div>
@@ -350,6 +354,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
       <button class="primary" id="ftsave" type="button">احفظ في المسودة</button>
       <button id="ftpublish" data-need-perm="featured.publish" type="button">انشر على الموقع</button>
+      <p class="muted" style="margin:8px 0 0">التغيير بيبان على الموقع خلال دقيقتين على الأكثر. استنى شوية واعمل ريفريش للصفحة، مش تدوس «انشر» تاني.</p>
       <button class="ghost" id="ftreset" type="button">رجّع المنشور</button>
       <span class="tstate" id="ftst">—</span>
     </div>
@@ -375,6 +380,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px">
         <button class="primary" id="tsave" type="button">احفظ في المسودة</button>
         <button id="tpublish" data-need-perm="theme.publish" type="button">انشر على الموقع</button>
+        <p class="muted" style="margin:8px 0 0">التغيير بيبان على الموقع خلال دقيقتين على الأكثر. استنى شوية واعمل ريفريش للصفحة، مش تدوس «انشر» تاني.</p>
         <button class="ghost" id="treset" data-need-perm="theme.edit" type="button">رجّع الألوان الأصلية</button>
         <button class="ghost" id="tdiscard" type="button">امسح تعديلاتي</button>
         <span class="tstate" id="tstate">—</span>
@@ -391,6 +397,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
       <button class="primary" id="ssave" data-need-perm="slider.edit" type="button">احفظ في المسودة</button>
       <button id="spublish" data-need-perm="slider.publish" type="button">انشر على الموقع</button>
+      <p class="muted" style="margin:8px 0 0">التغيير بيبان على الموقع خلال دقيقتين على الأكثر. استنى شوية واعمل ريفريش للصفحة، مش تدوس «انشر» تاني.</p>
       <button class="ghost" id="sreset" data-need-perm="slider.edit" type="button">رجّع الشرائح المنشورة</button>
       <button class="ghost" id="sdiscard" data-need-perm="slider.edit" type="button">امسح تعديلاتي</button>
       <span class="tstate" id="sst">—</span>
@@ -432,6 +439,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
       <button class="primary" id="gsave" data-need-perm="gallery.edit" type="button">احفظ في المسودة</button>
       <button id="gpublish" data-need-perm="gallery.publish" type="button">انشر على الموقع</button>
+      <p class="muted" style="margin:8px 0 0">التغيير بيبان على الموقع خلال دقيقتين على الأكثر. استنى شوية واعمل ريفريش للصفحة، مش تدوس «انشر» تاني.</p>
       <button class="ghost" id="greset" data-need-perm="gallery.edit" type="button">رجّع المنشور</button>
       <button class="ghost" id="gdiscard" data-need-perm="gallery.edit" type="button">امسح تعديلاتي</button>
       <span class="tstate" id="gst">—</span>
@@ -690,7 +698,7 @@ document.getElementById('pub').addEventListener('click',async function(){
   if(!j.ok){toast(j.error||'النشر فشل');b.disabled=false;return;}
   var out=document.getElementById('pubout');
   out.className='pub on';
-  out.innerHTML='<p class="ok">اتحفظ في الريبو واتنشر. اضغط على الموديل تشوف كارتة لايف:</p>'+
+  out.innerHTML=pubOk(j,'اتحفظ في الريبو واتنشر. اضغط على الموديل تشوف كارتة لايف:','اتنشر على الموقع. اضغط على الموديل تشوف كارتة لايف:')+
     (j.links||[]).map(function(l){return '<a href="'+h(l.url)+'" target="_blank" rel="noopener">افتح كارت '+h(l.ar||l.name)+' ←</a>';}).join('<br>')+
     (j.commit&&j.commit.url?'<p style="margin:8px 0 0"><a href="'+h(j.commit.url)+'" target="_blank" rel="noopener">شوف الكوميت في جيتهاب ←</a></p>':'')+
     '<p class="muted" style="margin-top:8px">وقت النشر: '+new Date(j.publishedAt).toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'})+' · الكارت بيظهر لكل الناس بعد ما الديبلوي يخلص (حوالي دقيقة)</p>';
@@ -869,9 +877,8 @@ document.getElementById('tpublish').addEventListener('click',async function(){
   if(!j.ok){e.textContent=j.error||'النشر فشل';b.disabled=false;return;}
   var out=document.getElementById('tpubout');
   out.className='pub on';
-  out.innerHTML='<p class="ok">'+(j.commit?'الألوان اتحفظت في الريبو واتنشرت.':'الألوان اتنشرت على الموقع.')+'</p>'+
+  out.innerHTML=pubOk(j,'الألوان اتحفظت في الريبو واتنشرت.','الألوان اتنشرت على الموقع.')+
     (j.commit&&j.commit.url?'<p style="margin:6px 0 0"><a href="'+h(j.commit.url)+'" target="_blank" rel="noopener">شوف الكوميت في جيتهاب ←</a></p>':'')+
-    (j.commitError?'<p class="err" style="margin:6px 0 0">النسخة اللي في الريبو ما اتكتبتش ('+h(j.commitError)+'). الألوان على الموقع شغالة، بس مش محفوظة في الريبو.</p>':'')+
     '<p class="muted" style="margin-top:8px">وقت النشر: '+new Date(j.publishedAt).toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'})+' · الألوان بتبان لكل الناس بعد ما الديبلوي يخلص (حوالي دقيقة).</p>';
   T.effective=Object.assign({},j.tokens);
   tState();
@@ -1070,7 +1077,7 @@ document.getElementById('spublish').addEventListener('click',async function(){
   b.disabled=false;
   if(!j||!j.ok){e.className='pub on';e.innerHTML='<p class="err">'+h((j&&j.error)||'النشر فشل')+'</p>';return;}
   e.className='pub on';
-  e.innerHTML='<p class="ok">الشرائح اتحفظت في الريبو واتنشرت.</p>'+
+  e.innerHTML=pubOk(j,'الشرائح اتحفظت في الريبو واتنشرت.','الشرائح اتنشرت على الموقع.')+
     (j.commit&&j.commit.url?'<p style="margin:6px 0 0"><a href="'+h(j.commit.url)+'" target="_blank" rel="noopener">شوف الكوميت في جيتهاب ←</a></p>':'')+
     '<p class="muted" style="margin-top:8px">وقت النشر: '+new Date(j.publishedAt).toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'})+' · الصفحة بتتغير بعد ما الديبلوي يخلص (حوالي دقيقة).</p>';
   loadSlides();
@@ -1220,7 +1227,7 @@ document.getElementById('gpublish').addEventListener('click',async function(){
   b.disabled=false;
   if(!j||!j.ok){e.className='pub on';e.innerHTML='<p class="err">'+h((j&&j.error)||'النشر فشل')+'</p>';return;}
   e.className='pub on';
-  e.innerHTML='<p class="ok">سابقة الأعمال اتحفظت في الريبو واتنشرت.</p>'+
+  e.innerHTML=pubOk(j,'سابقة الأعمال اتحفظت في الريبو واتنشرت.','سابقة الأعمال اتنشرت على الموقع.')+
     (j.commit&&j.commit.url?'<p style="margin:6px 0 0"><a href="'+h(j.commit.url)+'" target="_blank" rel="noopener">شوف الكوميت في جيتهاب ←</a></p>':'')+
     '<p class="muted" style="margin-top:8px">وقت النشر: '+new Date(j.publishedAt).toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'})+' · القسم بيتغير بعد ما الديبلوي يخلص (حوالي دقيقة).</p>';
   loadGalleryPanel();
@@ -1316,7 +1323,7 @@ document.getElementById('pcpublish').addEventListener('click',async function(){
   b.disabled=false;
   out.className='pub on';
   if(!j||!j.ok){out.innerHTML='<p class="err">'+h((j&&j.error)||'النشر فشل')+'</p>';return;}
-  out.innerHTML='<p class="ok">القطع اتحفظت في الريبو واتنشرت.</p>'+
+  out.innerHTML=pubOk(j,'القطع اتحفظت في الريبو واتنشرت.','القطع اتنشرت على الموقع.')+
     (j.commit&&j.commit.url?'<p style="margin:6px 0 0"><a href="'+h(j.commit.url)+'" target="_blank" rel="noopener">شوف الكوميت في جيتهاب ←</a></p>':'')+
     '<p class="muted" style="margin-top:8px">الموقع بيتغير بعد ما الديبلوي يخلص (حوالي دقيقة).</p>';
 });
@@ -1394,7 +1401,7 @@ document.getElementById('phpublish').addEventListener('click',async function(){
   b.disabled=false;
   out.className='pub on';
   if(!j||!j.ok){out.innerHTML='<p class="err">'+h((j&&j.error)||'النشر فشل')+'</p>';return;}
-  out.innerHTML='<p class="ok">الصورة اتحفظت في الريبو واتنشرت.</p>'+
+  out.innerHTML=pubOk(j,'الصورة اتحفظت في الريبو واتنشرت.','الصورة اتنشرت على الموقع.')+
     (j.commit&&j.commit.url?'<p style="margin:6px 0 0"><a href="'+h(j.commit.url)+'" target="_blank" rel="noopener">شوف الكوميت في جيتهاب ←</a></p>':'')+
     '<p class="muted" style="margin-top:8px">الصورة بتظهر بعد ما الديبلوي يخلص (حوالي دقيقة).</p>';
 });
@@ -1481,13 +1488,20 @@ document.getElementById('rvpublish').addEventListener('click',async function(){
   b.disabled=false;
   e.className='pub on';
   if(!j||!j.ok){e.innerHTML='<p class="err">'+h((j&&j.error)||'النشر فشل')+'</p>';return;}
-  e.innerHTML='<p class="ok">الملفين اتكتبوا في كوميت واحد واتنشروا.</p>'+
+  e.innerHTML=pubOk(j,'الملفين اتكتبوا في كوميت واحد واتنشروا.','الملفين اتنشروا على الموقع.')+
     (j.commit&&j.commit.url?'<p style="margin:6px 0 0"><a href="'+h(j.commit.url)+'" target="_blank" rel="noopener">شوف الكوميت في جيتهاب ←</a></p>':'')+
     '<p class="muted" style="margin-top:8px">الموقع بيتغير بعد ما الديبلوي يخلص (حوالي دقيقة).</p>';
   loadReviews();
 });
 
 /* ---- الأكثر مبيعاً وقسم الكهربا ---- */
+/* النشر بيتم في التخزين، والكوميت في الريبو مرآة. لو المرآة فشلت التغيير برضه على الموقع،
+   فمش بنعرضها كخطأ ولا بنوري الراجل مسار جيتهاب: بنقول له إن التغيير نزل وإن ده مش بيأثر على الموقع. */
+function pubOk(j,repoText,liveText){
+  var failed=!!(j&&j.commitError);
+  return '<p class="ok">'+(failed?liveText:repoText)+'</p>'+
+    (failed?'<p class="muted" style="margin:6px 0 0">النسخة اللي في الريبو ما اتكتبتش، وده مش بيأثر على الموقع خالص.</p>':'');
+}
 var FT={featured:[],electric:[],title:{ar:'',en:''}};
 function paintKeyList(hostId,arr,attr){
   var d=document.getElementById(hostId);
@@ -1573,7 +1587,7 @@ document.getElementById('ftpublish').addEventListener('click',async function(){
   b.disabled=false;
   e.className='pub on';
   if(!j||!j.ok){e.innerHTML='<p class="err">'+h((j&&j.error)||'النشر فشل')+'</p>';return;}
-  e.innerHTML='<p class="ok">الشريط وقسم الكهربا اتحفظوا في الريبو واتنشروا.</p>'+
+  e.innerHTML=pubOk(j,'الشريط وقسم الكهربا اتحفظوا في الريبو واتنشروا.','الشريط وقسم الكهربا اتنشروا على الموقع.')+
     (j.commit&&j.commit.url?'<p style="margin:6px 0 0"><a href="'+h(j.commit.url)+'" target="_blank" rel="noopener">شوف الكوميت في جيتهاب ←</a></p>':'')+
     '<p class="muted" style="margin-top:8px">الموقع بيتغير بعد ما الديبلوي يخلص (حوالي دقيقة).</p>';
   loadFeatured();

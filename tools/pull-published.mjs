@@ -36,7 +36,12 @@ if (!res.ok) {
   process.exit(1);
 }
 const pub = await res.json();
-const has = (pub && (Array.isArray(pub.models) && pub.models.length || pub.pieces && Object.keys(pub.pieces).length || pub.featured && Array.isArray(pub.featured.keys)));
+const has = (pub && (
+  Array.isArray(pub.models) && pub.models.length ||
+  pub.pieces && Object.keys(pub.pieces).length ||
+  pub.featured && Array.isArray(pub.featured.keys) ||
+  pub.gallery || pub.reviews
+));
 if (!has) {
   console.log('pull: nothing published from the panel, nothing to write');
   process.exit(0);
@@ -97,6 +102,18 @@ if ((pub.pieces && Object.keys(pub.pieces).length) || (pub.featured && Array.isA
       if (writeIfChanged(CAT, JSON.stringify(cat, null, 1) + '\n')) changed.push('catalogue.json: best-seller and electric keys');
     }
   }
+}
+
+/* 3. سابقة الأعمال والتقييمات: الملفين بيتكتبوا زي ما اللوحة نشرتهم */
+const DOCS = [
+  ['gallery', 'assets/data/gallery.json', 'gallery.json'],
+  ['reviews', 'assets/data/reviews.json', 'reviews.json']
+];
+for (const [key, rel, label] of DOCS) {
+  if (!pub[key] || typeof pub[key] !== 'object') continue;
+  const file = path.join(ROOT, rel);
+  const text = JSON.stringify(pub[key], null, 2) + '\n';
+  if (writeIfChanged(file, text)) changed.push(label);
 }
 
 if (!changed.length) console.log('pull: the repo already matches what the panel published');

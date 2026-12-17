@@ -354,6 +354,23 @@ function validateKeys(list, what, max) {
   return { ok: true, keys: out };
 }
 
+/* المفتاح في الأكثر مبيعاً وقسم الكهربا شكله brandId/modelId، وبيتبني من صفوف الكتالوج.
+   لو مفتاح مش لاقي صفه في الكتالوج بنسميه بالعربي بدل السلَج وبنشاور على زرار «شيل».
+   مش بنصلح المفتاح لوحدنا: الغلط في البيانات لازم يبان لصاحبه. */
+function stripKeyLabel(rows, key) {
+  const brandAr = {};
+  rows.forEach((r) => { brandAr[r.brandId] = r.brandAr || r.brand || r.brandId; });
+  const cut = String(key).indexOf('/');
+  const brand = cut < 0 ? '' : String(key).slice(0, cut);
+  const id = cut < 0 ? String(key) : String(key).slice(cut + 1);
+  const years = (id.match(/(\d{4}(?:-\d{4})?)$/) || [])[1] || '';
+  let namePart = id.replace(/(?:-\d{4})+$/, '');
+  if (namePart.indexOf(brand + '-') === 0) namePart = namePart.slice(brand.length + 1);
+  const words = namePart.split('-').filter(Boolean)
+    .map((w) => (w.length <= 4 ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1))).join(' ');
+  return [brandAr[brand] || brand, words].filter(Boolean).join(' ') + (years ? ' موديل ' + years : '');
+}
+
 async function readSlides(env, request) {
   const doc = await assetJson(env, request, '/assets/data/slides.json');
   const v = validateSlides(doc && doc.slides ? doc.slides : []);
@@ -1008,6 +1025,18 @@ async function mergedCatalogue(env, request) {
   return jsonResp(data);
 }
 
+/* سابقة الأعمال والتقييمات: الموقع بيقرا الملفين من غير توكن، فبنخدمهم من
+   العامل لو اللوحة نشرت نسخة في التخزين، وإلا الملف زي ما هو. */
+async function mergedPublished(env, request, key) {
+  const pub = await readPublished(env);
+  if (pub && pub[key]) {
+    return new Response(JSON.stringify(pub[key]), {
+      headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }
+    });
+  }
+  return env.ASSETS.fetch(request);
+}
+
 async function mergedPages(env, request) {
   const data = await assetJson(env, request, '/assets/data/pages-manifest.json');
   if (!data) return env.ASSETS.fetch(request);
@@ -1625,7 +1654,13 @@ async function api(request, env, url) {
         files.push({ path: p, content: new Uint8Array(buf) });
       }
     }
-    const commit = await commitFiles(env, 'InShield admin: السلايدر من اللوحة', files);
+    let commit = null;
+    try { commit = await commitFiles(env, 'InShield admin: السلايدر من اللوحة', files); }
+    catch (e) {
+      /* السلايدر بيتنشر بالكوميت نفسه: لو الكوميت فشل، مفيش نشر خالص. */
+      console.error('slides publish commit failed: ' + String((e && e.message) || e));
+      return jsonResp({ ok: false, error: 'التغيير ما اتنشرش. جرّب تاني بعد شوية، ولو اتكرر قول لمحمود.' }, 502);
+    }
     if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('slides:draft');
     return jsonResp({ ok: true, commit: commit, slides: slides, publishedAt: doc.updated });
   }
@@ -1678,7 +1713,6 @@ async function api(request, env, url) {
   }
 
   if (path === 'gallery/publish' && method === 'POST') {
-    if (!env.GITHUB_TOKEN) return jsonResp({ ok: false, error: 'النشر للسيرفر مش متظبط (توكن GitHub ناقص)' }, 503);
     let body = {};
     try { body = await request.json(); } catch (e) {}
     let items = null;
@@ -1711,9 +1745,15 @@ async function api(request, env, url) {
         files.push({ path: p, content: new Uint8Array(buf) });
       }
     }
-    const commit = await commitFiles(env, 'InShield admin: سابقة الأعمال من اللوحة', files);
+    /* النشر في التخزين الأول: الموقع بيقرا gallery.json من العامل، فالتغيير
+       بيبان من غير كوميت. الكوميت بقى مرآة بتتحاول بعده. */
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    await writePublished(env, { gallery: doc });
+    let commit = null, commitError = null;
+    try { commit = await commitFiles(env, 'InShield admin: سابقة الأعمال من اللوحة', files); }
+    catch (e) { commitError = String((e && e.message) || e); }
     if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('gallery:draft');
-    return jsonResp({ ok: true, commit: commit, items: items, publishedAt: doc.updated });
+    return jsonResp({ ok: true, commit: commit, commitError: commitError, items: items, publishedAt: doc.updated });
   }
 
   /* ---- العربيات: قطع الكيت وصورة الصالون ---- */
@@ -1890,7 +1930,13 @@ async function api(request, env, url) {
       }
     }
     files.push({ path: PHOTO_LEDGER, content: JSON.stringify(ledger, null, 2) + '\n' });
-    const commit = await commitFiles(env, 'InShield admin: صور صالون من اللوحة (' + done.length + ')', files);
+    let commit = null;
+    try { commit = await commitFiles(env, 'InShield admin: صور صالون من اللوحة (' + done.length + ')', files); }
+    catch (e) {
+      /* صورة الصالون بتتنشر بالكوميت نفسه: لو الكوميت فشل، مفيش نشر خالص. */
+      console.error('interior photo publish commit failed: ' + String((e && e.message) || e));
+      return jsonResp({ ok: false, error: 'التغيير ما اتنشرش. جرّب تاني بعد شوية، ولو اتكرر قول لمحمود.' }, 502);
+    }
     if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('photo:draft');
     return jsonResp({ ok: true, commit: commit, rows: done, publishedAt: when });
   }
@@ -1943,7 +1989,6 @@ async function api(request, env, url) {
 
   /* ملفين، كوميت واحد: لو أي كتابة فشلت، مفيش حاجة بتتنشر. */
   if (path === 'reviews/publish' && method === 'POST') {
-    if (!env.GITHUB_TOKEN) return jsonResp({ ok: false, error: 'النشر للسيرفر مش متظبط (توكن GitHub ناقص)' }, 503);
     let body = {};
     try { body = await request.json(); } catch (e) {}
     let aggregate = null, cards = null;
@@ -1973,9 +2018,13 @@ async function api(request, env, url) {
       { path: 'assets/data/reviews.json', content: JSON.stringify(built.reviewsJson, null, 2) + '\n' },
       { path: 'assets/data/google-reviews.json', content: JSON.stringify(built.googleJson, null, 2) + '\n' }
     ];
-    const commit = await commitFiles(env, 'InShield admin: التقييمات من اللوحة', files);
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    await writePublished(env, { reviews: built.reviewsJson });
+    let commit = null, commitError = null;
+    try { commit = await commitFiles(env, 'InShield admin: التقييمات من اللوحة', files); }
+    catch (e) { commitError = String((e && e.message) || e); }
     if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('reviews:draft');
-    return jsonResp({ ok: true, commit: commit, aggregate: aggregate, cards: cards.length, publishedAt: new Date().toISOString() });
+    return jsonResp({ ok: true, commit: commit, commitError: commitError, aggregate: aggregate, cards: cards.length, publishedAt: new Date().toISOString() });
   }
 
   /* ---- الأكثر مبيعاً وقسم الكهربا ---- */
@@ -2051,11 +2100,23 @@ async function api(request, env, url) {
       payload = doc;
     }
     const cat = await assetJson(env, request, '/assets/data/catalogue.json');
-    /* كل مفتاح لازم يكون لعربية موجودة، وإلا الصف بيتشال من غير ما حد ياخد باله */
+    /* كل مفتاح لازم يكون لعربية موجودة، وإلا الصف بيتشال من غير ما حد ياخد باله.
+       اللي موجود باسم تاني بنلاقيه، واللي مش موجود خالص بنسميه بالعربي ونقول له يشيله. */
+    const rows = rowsForPicker(cat);
     const known = {};
-    rowsForPicker(cat).forEach((r) => { known[r.brandId + '/' + r.id] = 1; });
-    for (const k of payload.featured.concat(payload.electric)) {
-      if (!known[k]) return jsonResp({ ok: false, error: 'عربية مش موجودة في الكتالوج: ' + k }, 400);
+    rows.forEach((r) => { known[r.brandId + '/' + r.id] = 1; });
+    const unknownOf = (keys) => keys.filter((k) => !known[k]).map((k) => ({ key: k, label: stripKeyLabel(rows, k) }));
+    const fUnknown = unknownOf(payload.featured);
+    const eUnknown = unknownOf(payload.electric);
+    const bad = [];
+    if (fUnknown.length) bad.push('الأكثر مبيعاً: ' + fUnknown.map((x) => x.label).join('، '));
+    if (eUnknown.length) bad.push('قسم الكهربا: ' + eUnknown.map((x) => x.label).join('، '));
+    if (bad.length) {
+      return jsonResp({
+        ok: false,
+        error: 'فيه عربيات مش في الكتالوج: ' + bad.join(' — ') + '. دوس «شيل» على الصف اللي عليه علامة «مش في الكتالوج» وابعت تاني.',
+        unknown: fUnknown.concat(eUnknown)
+      }, 400);
     }
     const when = new Date().toISOString();
     /* المفاتيح بتتنشر في التخزين الأول: الموقع بيدمجها وقت الطلب، والكوميت مرآة. */
@@ -2212,6 +2273,8 @@ export default {
       }
       if (path.startsWith('/assets/img/pages/admin-')) return await serveKit(env, request, path);
       if (path === '/assets/data/catalogue.json') return await mergedCatalogue(env, request);
+      if (path === '/assets/data/gallery.json') return await mergedPublished(env, request, 'gallery');
+      if (path === '/assets/data/reviews.json') return await mergedPublished(env, request, 'reviews');
       if (path === '/assets/data/pages-manifest.json') return await mergedPages(env, request);
       const res = await env.ASSETS.fetch(request);
       const out = new Response(res.body, res);
@@ -2222,7 +2285,11 @@ export default {
       /* مسارات اللوحة كلها بترجع JSON، فالخطأ المفاجئ لازم يرجع JSON كمان:
          اللوحة ما بتعرفش تقرا نص عادي، وبتعرض «النشر فشل» من غير السبب.
          الرسالة دي جاية من السيرفر، ومحدش بيشوفها غير بعد الجلسة. */
-      if (path.startsWith('/api/admin/')) return jsonResp({ ok: false, error: 'خطأ في السيرفر: ' + msg }, 500);
+      if (path.startsWith('/api/admin/')) {
+        /* تفاصيل الخطأ بتتسجل للمطور، واللي بيشوفه صاحب الحساب جملة يعرف يتصرف بيها. */
+        console.error('admin route failed (' + path + '): ' + msg);
+        return jsonResp({ ok: false, error: 'حصلت مشكلة والتغيير ما اتنشرش. جرّب تاني بعد شوية، ولو اتكرر قول لمحمود.' }, 500);
+      }
       return new Response('Server error: ' + msg, { status: 500, headers: { 'content-type': 'text/plain; charset=utf-8' } });
     }
   }

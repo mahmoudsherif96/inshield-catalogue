@@ -96,7 +96,15 @@ const pub = await r.json();
 check('publish succeeds', r.status === 200 && pub.ok, pub);
 check('publish commits only the catalogue', lastTree && lastTree.tree.length === 1 && lastTree.tree[0].path === 'assets/data/catalogue.json', lastTree && lastTree.tree.map((t) => t.path));
 r = await owner('/api/admin/featured/publish', { method: 'POST', headers: J(), body: JSON.stringify({ featured: ['bmw/nope'], electric: [], title: { ar: 'x' } }) });
+const badJson = await r.json();
 check('publish refuses a car that does not exist', r.status === 400, r.status);
+check('the refusal names the car in words and points at the remove button', /«شيل»/.test(badJson.error) && /nope/i.test(badJson.error) && /بي إم دبليو|bmw/i.test(badJson.error), badJson.error);
+check('the refusal does not print a bare slug as the name', !/bmw\/nope/.test(badJson.error), badJson.error);
+check('the refusal names which strip it is in', /الأكثر مبيعاً/.test(badJson.error), badJson.error);
+r = await owner('/api/admin/featured/publish', { method: 'POST', headers: J(), body: JSON.stringify({ featured: [], electric: ['cadillac/cadillac-lyriq-2023-2024'], title: { ar: 'x' } }) });
+const deadJson = await r.json();
+check('a dead electric key is refused and named in Arabic', r.status === 400 && /كاديلاك/.test(deadJson.error) && /Lyriq/.test(deadJson.error) && /2023-2024/.test(deadJson.error), deadJson.error);
+check('a dead key is never rewritten to a live row', deadJson.ok === false && !('repaired' in deadJson), deadJson);
 check('the draft is cleared', !store.has('featured:draft'));
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
