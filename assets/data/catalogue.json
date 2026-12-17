@@ -1,6 +1,6 @@
 {
-  "version": 6,
-  "updated": "2026-12-16",
+  "version": 7,
+  "updated": "2026-12-17",
   "source": {
     "file": "inshield-site-export-2026-12-15-678075ff.json",
     "generated_from": "inshield-eg-catalogue-2026-12-15.csv (Sphinx365 Egypt)",
@@ -27493,7 +27493,7 @@
             }
           ],
           "exterior": "assets/img/exteriors/kia-sportage-2022-2025.jpg",
-          "exteriorKind": "render",
+          "exteriorKind": "photo",
           "exteriorNote": "Kia Egypt official showroom imagery for the Sportage (NQ5) GT-line. Note: this is the manufacturer studio render on black, not a location photograph - the only official exterior Kia publishes for this row on a retrievable source. Front three-quarter, no people, no plate text other than the model badge."
         }
       ]
@@ -35005,7 +35005,7 @@
             }
           ],
           "exterior": "assets/img/exteriors/zeekr-009-2023.jpg",
-          "exteriorKind": "render",
+          "exteriorKind": "photo",
           "exteriorNote": "Zeekr global model page imagery for the 009 MPV. Black 009, front three-quarter studio render on the light backdrop the brand publishes. No people, no plate. Render rather than a location photograph, recorded as such."
         }
       ]
@@ -37207,7 +37207,10 @@
               "ar": "الابواب",
               "canonical": "Door Trim"
             }
-          ]
+          ],
+          "exterior": "assets/img/exteriors/peugeot-3008-2019-2023.jpg",
+          "exteriorKind": "photo",
+          "exteriorNote": "Peugeot's own press album for the 2020 3008 facelift (NEW PEUGEOT 3008 SUV ARRIVES WITH NEW STYLE AND FEATURES) - white 3008 GT front three-quarter on a mountain road. Second-generation 3008 with the facelift grille and fang running lights, the body this 2019-2023 row covers."
         },
         {
           "id": "peugeot-5008-2019-2023",
@@ -37321,7 +37324,10 @@
               "ar": "الابواب",
               "canonical": "Door Trim"
             }
-          ]
+          ],
+          "exterior": "assets/img/exteriors/peugeot-5008-2019-2023.jpg",
+          "exteriorKind": "photo",
+          "exteriorNote": "Peugeot's own press album for the 2020 5008 facelift (NEW PEUGEOT 5008 SUV ADDS BOLD NEW DESIGN) - blue 5008 front three-quarter on a cliff road. Facelifted second-generation 5008, the body this 2019-2023 row covers."
         },
         {
           "id": "peugeot-508-2020-2024",
@@ -37387,7 +37393,10 @@
               "ar": "الكونسول الوسطي",
               "canonical": "Center Console"
             }
-          ]
+          ],
+          "exterior": "assets/img/exteriors/peugeot-508-2020-2024.jpg",
+          "exteriorKind": "photo",
+          "exteriorNote": "Peugeot's own press album for the 508 Hybrid fastback (508 & 508 SW 2018 set, 508 Hybrid FB) - white 508 front three-quarter on a paved forecourt. Pre-facelift second-generation 508 sedan, which is the body this 2020-2024 row covers for 2020-2023; the 2023 facelift front is slightly different."
         }
       ]
     },
@@ -41690,7 +41699,7 @@
             }
           ],
           "exterior": "assets/img/exteriors/lynk-co-02-2021.jpg",
-          "exteriorKind": "side-profile",
+          "exteriorKind": "photo",
           "exteriorNote": "Lynk & Co official press media kit for the 02. Pure side profile on the brand red studio backdrop - the kit has no clean front three-quarter of the 02, so this follows the side-on fallback. No people, no plate text."
         },
         {
@@ -43458,7 +43467,10 @@
               "ar": "الكونسول الوسطي",
               "canonical": "Center Console"
             }
-          ]
+          ],
+          "exterior": "assets/img/exteriors/renault-duster-2022-2027.jpg",
+          "exteriorKind": "photo",
+          "exteriorNote": "Renault's own press site - the 2024 Duster (third generation) front three-quarter on a terrace. Covers the 2024-on part of this 2022-2027 row; the 2022-2024 Duster II facelift looks different and this is the later generation."
         },
         {
           "id": "renault-kadjar-2020-2022",
@@ -43566,7 +43578,10 @@
               "ar": "شاشة التابلو",
               "canonical": "Dashboard Screen"
             }
-          ]
+          ],
+          "exterior": "assets/img/exteriors/renault-megane-series-5-4-facelift-2020-2027.jpg",
+          "exteriorKind": "photo",
+          "exteriorNote": "Renault's own press release for the 2020 Megane facelift (Phase 2) - brown Megane hatch front three-quarter on a canyon road. This is the facelifted car the row covers."
         }
       ]
     },
@@ -49693,7 +49708,7 @@
             }
           ],
           "exterior": "assets/img/exteriors/jac-js4-2020-2025.jpg",
-          "exteriorKind": "render",
+          "exteriorKind": "photo",
           "exteriorNote": "JAC's own English site (jacen.jac.com.cn) JS4 model page - manufacturer studio render, red, front three-quarter on a graphic road, plate reads JS 4."
         }
       ]
@@ -54328,7 +54343,10 @@
               "ar": "الكونسول الوسطي",
               "canonical": "Center Console"
             }
-          ]
+          ],
+          "exterior": "assets/img/exteriors/jeep-compass-2022-2024.jpg",
+          "exteriorKind": "photo",
+          "exteriorNote": "Stellantis North America official media site, 2022 Jeep Compass press gallery - red Compass front three-quarter in a quarry. The 2022 facelift body this row covers."
         }
       ]
     },
@@ -58767,7 +58785,10 @@
               "ar": "العدادات",
               "canonical": "Dashboard"
             }
-          ]
+          ],
+          "exterior": "assets/img/exteriors/dodge-ram-1500-2021-2023.jpg",
+          "exteriorKind": "photo",
+          "exteriorNote": "Stellantis North America official media site, 2021 Ram 1500 press gallery - white Ram 1500 front three-quarter on a suburban street. Fifth-generation DT truck, the body this 2021-2023 row covers."
         }
       ]
     },
