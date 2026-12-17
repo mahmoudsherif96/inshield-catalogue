@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 198,
+ "count": 199,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -2459,6 +2459,24 @@
    "bytes": 173672,
    "date": "2026-12-17",
    "backfilled": "true"
+  },
+  {
+   "model": "changan-cs75-2018",
+   "file": "assets/img/interiors/changan-cs75-2018-interior.jpg",
+   "title": "2018 Changan CS75 cabin, from between the front seats: full dash, centre screen, console and shifter, both front seats and door cards",
+   "artist": "Autohome (汽车之家) interior gallery, 2018款 280T 自动睿智型 国V, series 3204 spec 34273",
+   "license": "© Autohome (汽车之家), not licensed for redistribution; gallery image used at the client's direction",
+   "license_class": "editorial",
+   "source_page": "https://car.autohome.com.cn/pic/series/3204-10.html",
+   "evidence": "gallery-site",
+   "years_hit": [
+    2018
+   ],
+   "note": "Frame from autohome series 3204 spec 34273 (2018款 280T 自动睿智型 国V), 1920x1440 original. The windscreen was retouched to remove a dealer sheet taped inside the glass; nothing else in the frame was altered, and that is recorded here so a later pass finding the patch mark does not have to guess who made it. Replaces the CS75 Plus cabin that came off this row on 17 Dec for being the wrong car.",
+   "md5": "487ec631cebf6c797f806d4dfb07e8fe",
+   "bytes": 152346,
+   "date": "2026-12-17",
+   "serve_as": "assets/img/interiors/changan-cs75-2018-interior.jpg?v=2"
   }
  ],
  "pulled": [
@@ -2628,22 +2646,6 @@
    "why": "dealer paper inside the cabin: a yellow dealer spec sheet with columns of text is taped to the inside of the windscreen on the right, and a white printed document lies at the base of the windscreen. The yellow sheet reads as a yellow rectangle in the corner at card size. Dealer paper in frame is a disqualifier, and a frame that needs an argument fails.",
    "superseded_by": "assets/img/interiors/citroen-c5-2023-2026.jpg?v=3",
    "superseded_note": "a clean frame of the same cabin was placed on 17 Dec (autohome 4370 specid 76491), after the dealer-paper frame came down; the row also got its identity settled as the Egyptian-market C5 Aircross"
-  },
-  {
-   "model": "changan-cs75-2018",
-   "file": "assets/img/interiors/changan-cs75-2018.jpg",
-   "title": "Changan CS75 Plus interior",
-   "artist": "Throwawayacc222",
-   "license": "CC0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Changan_CS75_Plus_interior.jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons",
-   "md5": "74d4590fc8d7d53eafabbe52c90dd602",
-   "date": "2026-12-17",
-   "why": "wrong car: the frame is the CS75 Plus cabin on a 2018 CS75 row. The CS75 Plus is a different car and we carry it as its own row. A replacement frame of the CS75 is being composed.",
-   "now_shows": "drawing, 5 pieces, no photograph; the jpg and the card thumbnail both 404"
   }
  ],
  "superseded_entries": [
