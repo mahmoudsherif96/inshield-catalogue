@@ -90,7 +90,9 @@
    ],
    "thumb_sha256": "edb5e7d0e452a6997a315f39b04253e29a5db44e211bb1e21cf1c407557b20ce",
    "years_hit": [],
-   "note_file_rename": "renamed to start with the row id, which the deploy gate requires"
+   "note_file_rename": "renamed to start with the row id, which the deploy gate requires",
+   "supersedes": true,
+   "supersedes_reason": "Same photograph, renamed to start with the row id because the deploy path gate requires it. Not a different photo."
   },
   {
    "model": "renault-duster-2022-2027",
