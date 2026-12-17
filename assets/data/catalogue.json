@@ -18905,154 +18905,6 @@
      "interior": "assets/img/interiors/cadillac-xt4-2019-2023.jpg?v=2"
     },
     {
-     "id": "cadillac-lyriq-2023-2024",
-     "name": "Lyriq",
-     "ar": "طقم حماية داخلية Cadillac Lyriq موديلات 2023-2024",
-     "years": [
-      [
-       2023,
-       2024
-      ]
-     ],
-     "trims": [
-      "Signature Luxury AWD"
-     ],
-     "handle": "cadillac-lyriq-interior-protection-kit-2023-2024",
-     "status": "has_diagram",
-     "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/CadillacLyriq2023-2024WMAP02.jpg?v=1704129947",
-     "gap": "",
-     "kitRows": [
-      {
-       "v": "",
-       "yf": 2023,
-       "yt": 2024,
-       "draw": [],
-       "conf": [],
-       "handle": "cadillac-lyriq-interior-protection-kit-2023-2024",
-       "pieces": [
-        {
-         "n": "1",
-         "en": "Display Screen",
-         "ar": "الشاشة الرئيسية",
-         "canonical": "Display Screen"
-        }
-       ]
-      }
-     ],
-     "pieces": [
-      {
-       "n": "1",
-       "en": "Display Screen",
-       "ar": "الشاشة الرئيسية",
-       "canonical": "Display Screen"
-      }
-     ],
-     "interior": "assets/img/interiors/cadillac-lyriq-2023-2024.jpg?v=2"
-    },
-    {
-     "id": "cadillac-ct5-2022-2024",
-     "name": "CT5",
-     "ar": "طقم حماية داخلية Cadillac CT5 موديلات 2022-2024",
-     "years": [
-      [
-       2022,
-       2024
-      ]
-     ],
-     "trims": [],
-     "handle": "cadillac-ct5-interior-protection-kit-2022-2024",
-     "status": "has_diagram",
-     "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/CadillacCT52020-2024WMAP02.jpg?v=1704129637",
-     "gap": "",
-     "kitRows": [
-      {
-       "v": "",
-       "yf": 2022,
-       "yt": 2024,
-       "draw": [],
-       "conf": [],
-       "handle": "cadillac-ct5-interior-protection-kit-2022-2024",
-       "pieces": [
-        {
-         "n": "1",
-         "en": "Display Screen",
-         "ar": "الشاشة الرئيسية",
-         "canonical": "Display Screen"
-        },
-        {
-         "n": "2",
-         "en": "AC Control",
-         "ar": "كنترول المكيف",
-         "canonical": "AC Control"
-        },
-        {
-         "n": "3",
-         "en": "Center Console",
-         "ar": "الكونسول الوسطي",
-         "canonical": "Center Console"
-        },
-        {
-         "n": "4",
-         "en": "Dashboard Trim",
-         "ar": "التابلوه",
-         "canonical": "Dashboard Trim"
-        },
-        {
-         "n": "5",
-         "en": "Steering Wheel Trim",
-         "ar": "تريم الطارة",
-         "canonical": "Steering Wheel Trim"
-        },
-        {
-         "n": "6-9",
-         "en": "Door Trim",
-         "ar": "الأبواب",
-         "canonical": "Door Trim"
-        }
-       ]
-      }
-     ],
-     "pieces": [
-      {
-       "n": "1",
-       "en": "Display Screen",
-       "ar": "الشاشة الرئيسية",
-       "canonical": "Display Screen"
-      },
-      {
-       "n": "2",
-       "en": "AC Control",
-       "ar": "كنترول المكيف",
-       "canonical": "AC Control"
-      },
-      {
-       "n": "3",
-       "en": "Center Console",
-       "ar": "الكونسول الوسطي",
-       "canonical": "Center Console"
-      },
-      {
-       "n": "4",
-       "en": "Dashboard Trim",
-       "ar": "التابلوه",
-       "canonical": "Dashboard Trim"
-      },
-      {
-       "n": "5",
-       "en": "Steering Wheel Trim",
-       "ar": "عجلة القيادة",
-       "canonical": "Steering Wheel Trim"
-      },
-      {
-       "n": "6-9",
-       "en": "Door Trim",
-       "ar": "الأبواب",
-       "canonical": "Door Trim"
-      }
-     ],
-     "interior": "assets/img/interiors/cadillac-ct5-2022-2024.jpg?v=2"
-    },
-    {
      "id": "cadillac-ct4-2020-2024",
      "name": "CT4",
      "ar": "طقم حماية داخلية Cadillac CT4 موديلات 2020-2026",
@@ -19207,109 +19059,6 @@
       }
      ],
      "interior": "assets/img/interiors/cadillac-lyriq-2023-2027.jpg"
-    },
-    {
-     "id": "cadillac-xt6-2020-2024",
-     "name": "XT6",
-     "ar": "طقم حماية المقصورة الداخلية لسيارات كاديلاك XT6 موديلات 2020-2024",
-     "years": [
-      [
-       2020,
-       2024
-      ]
-     ],
-     "trims": [],
-     "handle": "cadillac-xt6-interior-protection-kit-2020-2024",
-     "status": "has_diagram",
-     "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/CadillacXT62021-2024WMAP02.jpg?v=1704130188",
-     "gap": "",
-     "kitRows": [
-      {
-       "v": "",
-       "yf": 2020,
-       "yt": 2024,
-       "draw": [],
-       "conf": [],
-       "handle": "cadillac-xt6-interior-protection-kit-2020-2024",
-       "pieces": [
-        {
-         "n": "1",
-         "en": "Display Screen",
-         "ar": "الشاشة الرئيسية",
-         "canonical": "Display Screen"
-        },
-        {
-         "n": "2",
-         "en": "AC Control",
-         "ar": "كنترول المكيف",
-         "canonical": "AC Control"
-        },
-        {
-         "n": "3",
-         "en": "Center Console",
-         "ar": "الكونسول الوسطي",
-         "canonical": "Center Console"
-        },
-        {
-         "n": "4-6",
-         "en": "Dashboard Trim",
-         "ar": "التابلوه",
-         "canonical": "Dashboard Trim"
-        },
-        {
-         "n": "7",
-         "en": "Rear Console",
-         "ar": "الكونسول الخلفي",
-         "canonical": "Rear Console"
-        },
-        {
-         "n": "8-11",
-         "en": "Door Trim",
-         "ar": "الأبواب",
-         "canonical": "Door Trim"
-        }
-       ]
-      }
-     ],
-     "pieces": [
-      {
-       "n": "1",
-       "en": "Display Screen",
-       "ar": "الشاشة الرئيسية",
-       "canonical": "Display Screen"
-      },
-      {
-       "n": "2",
-       "en": "AC Control",
-       "ar": "كنترول المكيف",
-       "canonical": "AC Control"
-      },
-      {
-       "n": "3",
-       "en": "Center Console",
-       "ar": "الكونسول الوسطي",
-       "canonical": "Center Console"
-      },
-      {
-       "n": "4-6",
-       "en": "Dashboard Trim",
-       "ar": "التابلوه",
-       "canonical": "Dashboard Trim"
-      },
-      {
-       "n": "7",
-       "en": "Rear Console",
-       "ar": "الكونسول الخلفي",
-       "canonical": "Rear Console"
-      },
-      {
-       "n": "8-11",
-       "en": "Door Trim",
-       "ar": "الأبواب",
-       "canonical": "Door Trim"
-      }
-     ],
-     "interior": "assets/img/interiors/cadillac-xt6-2020-2024.jpg?v=2"
     },
     {
      "id": "cadillac-xt5-2017-2026",
@@ -30866,122 +30615,6 @@
      ],
      "interior": "assets/img/interiors/porsche-macan-protection-kit-2019-2021.jpg?v=2",
      "pageDroppedNote": null
-    },
-    {
-     "id": "porsche-panamera-protection-kit-2018-2023",
-     "name": "Panamera",
-     "ar": "طقم الحماية الداخلية لسيارة بورش باناميرا 2018-2023",
-     "years": [
-      [
-       2018,
-       2023
-      ]
-     ],
-     "trims": [],
-     "handle": "porsche-panamera-protection-kit-2018-2023",
-     "status": "has_diagram",
-     "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/products/porsche_panamera800-800.png?v=1697294867",
-     "gap": "",
-     "kitRows": [
-      {
-       "v": "",
-       "yf": 2018,
-       "yt": 2023,
-       "draw": [],
-       "conf": [],
-       "handle": "porsche-panamera-protection-kit-2018-2023",
-       "pieces": [
-        {
-         "n": "1",
-         "en": "Main Screen",
-         "ar": "الشاشة الرئيسية",
-         "canonical": "Display Screen"
-        },
-        {
-         "n": "2",
-         "en": "Dashboard Screen",
-         "ar": "شاشة التابلوه",
-         "canonical": "Dashboard Screen"
-        },
-        {
-         "n": "3",
-         "en": "Center Console",
-         "ar": "الكونسول الوسطي",
-         "canonical": "Center Console"
-        },
-        {
-         "n": "4-8",
-         "en": "Dashboard Trim",
-         "ar": "التابلوه",
-         "canonical": "Dashboard Trim"
-        },
-        {
-         "n": "9-10",
-         "en": "Back Console",
-         "ar": "الكونسول الخلفي",
-         "canonical": "Rear Console"
-        },
-        {
-         "n": "11",
-         "en": "Steering Wheel Trim",
-         "ar": "تريم الطارة",
-         "canonical": "Steering Wheel Trim"
-        },
-        {
-         "n": "12-15",
-         "en": "Door Trim",
-         "ar": "الأبواب",
-         "canonical": "Door Trim"
-        }
-       ]
-      }
-     ],
-     "ownPageOnly": true,
-     "pieces": [
-      {
-       "n": "1",
-       "en": "Main Screen",
-       "ar": "الشاشة الرئيسية",
-       "canonical": "Display Screen"
-      },
-      {
-       "n": "2",
-       "en": "Dashboard Screen",
-       "ar": "شاشة التابلو",
-       "canonical": "Dashboard Screen"
-      },
-      {
-       "n": "3",
-       "en": "Center Console",
-       "ar": "الكونسول الوسطي",
-       "canonical": "Center Console"
-      },
-      {
-       "n": "4-8",
-       "en": "Dashboard Trim",
-       "ar": "التابلوه",
-       "canonical": "Dashboard Trim"
-      },
-      {
-       "n": "9-10",
-       "en": "Back Console",
-       "ar": "الكونسول الخلفي",
-       "canonical": "Rear Console"
-      },
-      {
-       "n": "11",
-       "en": "Steering Wheel Trim",
-       "ar": "عجلة القيادة",
-       "canonical": "Steering Wheel Trim"
-      },
-      {
-       "n": "12-15",
-       "en": "Door Trim",
-       "ar": "الأبواب",
-       "canonical": "Door Trim"
-      }
-     ],
-     "interior": "assets/img/interiors/porsche-panamera-protection-kit-2018-2023.jpg?v=2"
     },
     {
      "id": "porsche-panamera-type-1-protection-kit-2017-2023",
@@ -55213,7 +54846,9 @@
      "canonical": "Door Trim"
     }
    ],
-   "interior": "assets/img/interiors/cadillac-escalade-2021-2023.jpg?v=2"
+   "interior": "assets/img/interiors/cadillac-escalade-2021-2023.jpg?v=2",
+   "redirectTo": "cadillac-escalade-2021-2024",
+   "reason": "same 12 pieces and a byte-identical sheet as 2021-2024; this is the supplier's 2024-01-01 listing, the survivor is the 2026-05-27 one"
   },
   {
    "id": "changan-uni-v-2022-2026",
@@ -55272,7 +54907,384 @@
      "piecesFrom": "LANE-AUDI-MAHMOUD.legends.json"
     }
    ],
-   "interior": "assets/img/interiors/changan-uni-v-2022-2026.jpg?v=2"
+   "interior": "assets/img/interiors/changan-uni-v-2022-2026.jpg?v=2",
+   "redirectTo": "changan-uni-v-2022-2026-pre-cut-film",
+   "reason": "duplicate of the Flagship row that carries the trims and the supplier sheet"
+  },
+  {
+   "id": "cadillac-lyriq-2023-2024",
+   "name": "Lyriq",
+   "ar": "طقم حماية داخلية Cadillac Lyriq موديلات 2023-2024",
+   "years": [
+    [
+     2023,
+     2024
+    ]
+   ],
+   "trims": [
+    "Signature Luxury AWD"
+   ],
+   "handle": "cadillac-lyriq-interior-protection-kit-2023-2024",
+   "status": "has_diagram",
+   "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/CadillacLyriq2023-2024WMAP02.jpg?v=1704129947",
+   "gap": "",
+   "kitRows": [
+    {
+     "v": "",
+     "yf": 2023,
+     "yt": 2024,
+     "draw": [],
+     "conf": [],
+     "handle": "cadillac-lyriq-interior-protection-kit-2023-2024",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      }
+     ]
+    }
+   ],
+   "pieces": [
+    {
+     "n": "1",
+     "en": "Display Screen",
+     "ar": "الشاشة الرئيسية",
+     "canonical": "Display Screen"
+    }
+   ],
+   "interior": "assets/img/interiors/cadillac-lyriq-2023-2024.jpg?v=2",
+   "redirectTo": "cadillac-lyriq-2023-2027",
+   "reason": "same single piece and same EGP 1,550 as 2023-2027; this is the supplier's 2024-01-01 listing, the survivor is the 2026-05-27 one"
+  },
+  {
+   "id": "cadillac-ct5-2022-2024",
+   "name": "CT5",
+   "ar": "طقم حماية داخلية Cadillac CT5 موديلات 2022-2024",
+   "years": [
+    [
+     2022,
+     2024
+    ]
+   ],
+   "trims": [],
+   "handle": "cadillac-ct5-interior-protection-kit-2022-2024",
+   "status": "has_diagram",
+   "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/CadillacCT52020-2024WMAP02.jpg?v=1704129637",
+   "gap": "",
+   "kitRows": [
+    {
+     "v": "",
+     "yf": 2022,
+     "yt": 2024,
+     "draw": [],
+     "conf": [],
+     "handle": "cadillac-ct5-interior-protection-kit-2022-2024",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "AC Control",
+       "ar": "كنترول المكيف",
+       "canonical": "AC Control"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "4",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه",
+       "canonical": "Dashboard Trim"
+      },
+      {
+       "n": "5",
+       "en": "Steering Wheel Trim",
+       "ar": "تريم الطارة",
+       "canonical": "Steering Wheel Trim"
+      },
+      {
+       "n": "6-9",
+       "en": "Door Trim",
+       "ar": "الأبواب",
+       "canonical": "Door Trim"
+      }
+     ]
+    }
+   ],
+   "pieces": [
+    {
+     "n": "1",
+     "en": "Display Screen",
+     "ar": "الشاشة الرئيسية",
+     "canonical": "Display Screen"
+    },
+    {
+     "n": "2",
+     "en": "AC Control",
+     "ar": "كنترول المكيف",
+     "canonical": "AC Control"
+    },
+    {
+     "n": "3",
+     "en": "Center Console",
+     "ar": "الكونسول الوسطي",
+     "canonical": "Center Console"
+    },
+    {
+     "n": "4",
+     "en": "Dashboard Trim",
+     "ar": "التابلوه",
+     "canonical": "Dashboard Trim"
+    },
+    {
+     "n": "5",
+     "en": "Steering Wheel Trim",
+     "ar": "عجلة القيادة",
+     "canonical": "Steering Wheel Trim"
+    },
+    {
+     "n": "6-9",
+     "en": "Door Trim",
+     "ar": "الأبواب",
+     "canonical": "Door Trim"
+    }
+   ],
+   "interior": "assets/img/interiors/cadillac-ct5-2022-2024.jpg?v=2",
+   "redirectTo": "cadillac-ct5-2020-2024",
+   "reason": "same nine pieces as 2020-2024, which is the supplier's current listing; CT5 stays covered 2020-2027 because cadillac-ct5-2025-2027 exists"
+  },
+  {
+   "id": "cadillac-xt6-2020-2024",
+   "name": "XT6",
+   "ar": "طقم حماية المقصورة الداخلية لسيارات كاديلاك XT6 موديلات 2020-2024",
+   "years": [
+    [
+     2020,
+     2024
+    ]
+   ],
+   "trims": [],
+   "handle": "cadillac-xt6-interior-protection-kit-2020-2024",
+   "status": "has_diagram",
+   "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/CadillacXT62021-2024WMAP02.jpg?v=1704130188",
+   "gap": "",
+   "kitRows": [
+    {
+     "v": "",
+     "yf": 2020,
+     "yt": 2024,
+     "draw": [],
+     "conf": [],
+     "handle": "cadillac-xt6-interior-protection-kit-2020-2024",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "AC Control",
+       "ar": "كنترول المكيف",
+       "canonical": "AC Control"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "4-6",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه",
+       "canonical": "Dashboard Trim"
+      },
+      {
+       "n": "7",
+       "en": "Rear Console",
+       "ar": "الكونسول الخلفي",
+       "canonical": "Rear Console"
+      },
+      {
+       "n": "8-11",
+       "en": "Door Trim",
+       "ar": "الأبواب",
+       "canonical": "Door Trim"
+      }
+     ]
+    }
+   ],
+   "pieces": [
+    {
+     "n": "1",
+     "en": "Display Screen",
+     "ar": "الشاشة الرئيسية",
+     "canonical": "Display Screen"
+    },
+    {
+     "n": "2",
+     "en": "AC Control",
+     "ar": "كنترول المكيف",
+     "canonical": "AC Control"
+    },
+    {
+     "n": "3",
+     "en": "Center Console",
+     "ar": "الكونسول الوسطي",
+     "canonical": "Center Console"
+    },
+    {
+     "n": "4-6",
+     "en": "Dashboard Trim",
+     "ar": "التابلوه",
+     "canonical": "Dashboard Trim"
+    },
+    {
+     "n": "7",
+     "en": "Rear Console",
+     "ar": "الكونسول الخلفي",
+     "canonical": "Rear Console"
+    },
+    {
+     "n": "8-11",
+     "en": "Door Trim",
+     "ar": "الأبواب",
+     "canonical": "Door Trim"
+    }
+   ],
+   "interior": "assets/img/interiors/cadillac-xt6-2020-2024.jpg?v=2",
+   "redirectTo": "cadillac-xt6-2020-2025",
+   "reason": "same eleven pieces as 2020-2025, which is the supplier's current listing"
+  },
+  {
+   "id": "porsche-panamera-protection-kit-2018-2023",
+   "name": "Panamera",
+   "ar": "طقم الحماية الداخلية لسيارة بورش باناميرا 2018-2023",
+   "years": [
+    [
+     2018,
+     2023
+    ]
+   ],
+   "trims": [],
+   "handle": "porsche-panamera-protection-kit-2018-2023",
+   "status": "has_diagram",
+   "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/products/porsche_panamera800-800.png?v=1697294867",
+   "gap": "",
+   "kitRows": [
+    {
+     "v": "",
+     "yf": 2018,
+     "yt": 2023,
+     "draw": [],
+     "conf": [],
+     "handle": "porsche-panamera-protection-kit-2018-2023",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Main Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard Screen",
+       "ar": "شاشة التابلوه",
+       "canonical": "Dashboard Screen"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "4-8",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه",
+       "canonical": "Dashboard Trim"
+      },
+      {
+       "n": "9-10",
+       "en": "Back Console",
+       "ar": "الكونسول الخلفي",
+       "canonical": "Rear Console"
+      },
+      {
+       "n": "11",
+       "en": "Steering Wheel Trim",
+       "ar": "تريم الطارة",
+       "canonical": "Steering Wheel Trim"
+      },
+      {
+       "n": "12-15",
+       "en": "Door Trim",
+       "ar": "الأبواب",
+       "canonical": "Door Trim"
+      }
+     ]
+    }
+   ],
+   "ownPageOnly": true,
+   "pieces": [
+    {
+     "n": "1",
+     "en": "Main Screen",
+     "ar": "الشاشة الرئيسية",
+     "canonical": "Display Screen"
+    },
+    {
+     "n": "2",
+     "en": "Dashboard Screen",
+     "ar": "شاشة التابلو",
+     "canonical": "Dashboard Screen"
+    },
+    {
+     "n": "3",
+     "en": "Center Console",
+     "ar": "الكونسول الوسطي",
+     "canonical": "Center Console"
+    },
+    {
+     "n": "4-8",
+     "en": "Dashboard Trim",
+     "ar": "التابلوه",
+     "canonical": "Dashboard Trim"
+    },
+    {
+     "n": "9-10",
+     "en": "Back Console",
+     "ar": "الكونسول الخلفي",
+     "canonical": "Rear Console"
+    },
+    {
+     "n": "11",
+     "en": "Steering Wheel Trim",
+     "ar": "عجلة القيادة",
+     "canonical": "Steering Wheel Trim"
+    },
+    {
+     "n": "12-15",
+     "en": "Door Trim",
+     "ar": "الأبواب",
+     "canonical": "Door Trim"
+    }
+   ],
+   "interior": "assets/img/interiors/porsche-panamera-protection-kit-2018-2023.jpg?v=2",
+   "redirectTo": "porsche-panamera-type-2-protection-kit-2017-2023",
+   "reason": "the Type 2 kit sold twice: one label differs out of fifteen, its sheet is 1.2% of pixels from Type 2 against 3.8% for Type 1, and the supplier's own photo on it is named Type2KIT02. It was the dearer listing at EGP 6,500 against 6,000, which changes nothing here because the site shows no price and carries no buy link"
   }
  ]
 }

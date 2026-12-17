@@ -4143,7 +4143,11 @@
      #/kit/<brand>/<row id>، والـhandle بيفضل للصورة بس. */
   var KIT_ALIAS = {
     'changan-uni-v-2022-2026': 'changan-uni-v-2022-2026-pre-cut-film',
-    'cadillac-escalade-2021-2023': 'cadillac-escalade-2021-2024'
+    'cadillac-escalade-2021-2023': 'cadillac-escalade-2021-2024',
+    'cadillac-lyriq-2023-2024': 'cadillac-lyriq-2023-2027',
+    'cadillac-ct5-2022-2024': 'cadillac-ct5-2020-2024',
+    'cadillac-xt6-2020-2024': 'cadillac-xt6-2020-2025',
+    'porsche-panamera-protection-kit-2018-2023': 'porsche-panamera-type-2-protection-kit-2017-2023'
   };
 
   function route() {
