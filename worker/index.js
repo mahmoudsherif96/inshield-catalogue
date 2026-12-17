@@ -1383,11 +1383,11 @@ async function api(request, env, url) {
     return jsonResp({ ok: true });
   }
 
-  /* النشر: كوميت واحد فيه assets/data/theme.json، وبعده theme:live عشان التغيير
-     يبان في نفس الثانية قبل ما الديبلوي يخلص. الديبلوي نفسه بيمسح theme:live
-     وبيقرا من الريبو. */
+  /* النشر بقى خطوتين مستقلتين. الأول theme:live في التخزين، لأن ده اللي الموقع
+     بيقراه في /theme.css؛ وبعده الكوميت على الريبو كمرآة. الكوميت لو فشل
+     (توكن بايظ، أو GitHub واقع) الألوان بتبان على الموقع برضه، والرد بيقول
+     إن المرآة فشلت بدل ما النشر كله يفشل. */
   if (path === 'theme/publish' && method === 'POST') {
-    if (!env.GITHUB_TOKEN) return jsonResp({ ok: false, error: 'النشر للسيرفر مش متظبط (توكن GitHub ناقص)' }, 503);
     let body = {};
     try { body = await request.json(); } catch (e) {}
     let tokens = body && typeof body.tokens === 'object' ? themeFromDoc({ tokens: body.tokens }) : null;
@@ -1399,14 +1399,22 @@ async function api(request, env, url) {
       note: 'ألوان الموقع كلها. كل قيمة هنا هي اللون اللي التصميم بيشتغل بيه، واللوحة (/admin) بتكتب فوقها. الملف بيتكتب من اللوحة لما تنشر.',
       tokens
     };
-    const commit = await commitFiles(env, 'InShield admin: ألوان الموقع من اللوحة', [
-      { path: 'assets/data/theme.json', content: JSON.stringify(doc, null, 2) + '\n' }
-    ]);
-    if (env.CATALOGUE_KV) {
-      await env.CATALOGUE_KV.put('theme:live', JSON.stringify({ tokens, publishedAt: doc.updated }));
-      await env.CATALOGUE_KV.delete('theme:draft');
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    await env.CATALOGUE_KV.put('theme:live', JSON.stringify({ tokens, publishedAt: doc.updated }));
+    await env.CATALOGUE_KV.delete('theme:draft');
+    let commit = null, commitError = null;
+    if (env.GITHUB_TOKEN) {
+      try {
+        commit = await commitFiles(env, 'InShield admin: ألوان الموقع من اللوحة', [
+          { path: 'assets/data/theme.json', content: JSON.stringify(doc, null, 2) + '\n' }
+        ]);
+      } catch (e) {
+        commitError = String((e && e.message) || e);
+      }
+    } else {
+      commitError = 'توكن GitHub مش متظبط، فالنسخة في الريبو ما اتكتبتش';
     }
-    return jsonResp({ ok: true, commit, tokens, publishedAt: doc.updated });
+    return jsonResp({ ok: true, commit, commitError, tokens, publishedAt: doc.updated });
   }
 
   /* قراءة العدّاد. بتتنادي من اللوحة بس، ورا الجلسة. */

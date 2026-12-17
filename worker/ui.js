@@ -869,8 +869,9 @@ document.getElementById('tpublish').addEventListener('click',async function(){
   if(!j.ok){e.textContent=j.error||'النشر فشل';b.disabled=false;return;}
   var out=document.getElementById('tpubout');
   out.className='pub on';
-  out.innerHTML='<p class="ok">الألوان اتحفظت في الريبو واتنشرت.</p>'+
+  out.innerHTML='<p class="ok">'+(j.commit?'الألوان اتحفظت في الريبو واتنشرت.':'الألوان اتنشرت على الموقع.')+'</p>'+
     (j.commit&&j.commit.url?'<p style="margin:6px 0 0"><a href="'+h(j.commit.url)+'" target="_blank" rel="noopener">شوف الكوميت في جيتهاب ←</a></p>':'')+
+    (j.commitError?'<p class="err" style="margin:6px 0 0">النسخة اللي في الريبو ما اتكتبتش ('+h(j.commitError)+'). الألوان على الموقع شغالة، بس مش محفوظة في الريبو.</p>':'')+
     '<p class="muted" style="margin-top:8px">وقت النشر: '+new Date(j.publishedAt).toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'})+' · الألوان بتبان لكل الناس بعد ما الديبلوي يخلص (حوالي دقيقة).</p>';
   T.effective=Object.assign({},j.tokens);
   tState();
