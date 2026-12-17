@@ -4469,8 +4469,10 @@ body.has-pagebg { background: transparent; }
 .km-cabin-card img { display: block; width: 100%; height: auto; border-radius: 14px; }
 /* كابشن صورة الصالون: إفصاح صغير تحت الصورة، مش عنوان. الصفوف اللي مالهاش
    كابشن مابيتولّدش عندها العنصر أصلاً، فمفيش مسافة ولا سطر فاضي. */
-.km-cabin-cap { display: block; margin-top: 8px; font-size: var(--t1); line-height: 1.5;
-  color: var(--muted); }
+.km-cabin-cap { display: block; margin-top: 8px; font-size: 12px; line-height: 1.5;
+  /* التباين مقاس مش بالعين: #A8ACA7 على #2C3036 = 5.4:1، و12px هو أصغر مقاس
+     مقبول لسطر بيتقري في الشمس على الموبايل. */
+  color: #A8ACA7; }
 .km-cabin-card figcaption {
   margin-top: 8px;
   font-size: var(--t2);
