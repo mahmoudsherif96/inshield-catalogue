@@ -2425,8 +2425,57 @@ function cacheControlFor(pathname, search) {
   return 'public, max-age=0, must-revalidate';
 }
 
-export default {
-  async fetch(request, env, ctx) {
+/* ترويسات أمان على كل رد: نفس الحاجة على الصفحات والأصول والأخطاء.
+   سياسة المحتوى مفتوحة على اللي الموقع فعلاً بيستخدمه (سكربت فيسبوك للتعليقات،
+   صور من نفس الموقع، خطوط محلية) وضيقة على أي حاجة تانية. */
+const SECURITY_HEADERS = {
+  'strict-transport-security': 'max-age=31536000; includeSubDomains',
+  'x-content-type-options': 'nosniff',
+  'referrer-policy': 'strict-origin-when-cross-origin',
+  'x-frame-options': 'SAMEORIGIN',
+  'permissions-policy': 'geolocation=(), microphone=(), camera=(), payment=()',
+  'content-security-policy': [
+    "default-src 'self'",
+    "script-src 'self' https://connect.facebook.net",
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: blob: https://www.facebook.com https://connect.facebook.net",
+    "font-src 'self'",
+    "media-src 'self'",
+    "connect-src 'self' https://connect.facebook.net https://www.facebook.com",
+    "frame-src https://www.facebook.com https://web.facebook.com",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'self'"
+  ].join('; ')
+};
+
+function withSecurityHeaders(res) {
+  const out = new Response(res.body, res);
+  for (const k in SECURITY_HEADERS) if (!out.headers.has(k)) out.headers.set(k, SECURITY_HEADERS[k]);
+  return out;
+}
+
+/* صفحة واحدة بشكل الموقع لل404 وللقفل المؤقت، من غير أي ملف خارجي. */
+function plainPage(title, heading, line, extra) {
+  return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">' +
+    '<meta name="viewport" content="width=device-width,initial-scale=1">' +
+    '<meta name="robots" content="noindex">' +
+    '<title>' + title + ' | InShield</title><style>' +
+    'html,body{margin:0;padding:0;background:#050f0a;color:#e9f3ec;' +
+    'font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif}' +
+    '.w{max-width:640px;margin:0 auto;padding:56px 20px;text-align:center}' +
+    'img{width:190px;height:auto;margin-bottom:26px}' +
+    'h1{font-size:24px;margin:0 0 12px}p{color:#93a89b;line-height:1.8;margin:0 0 26px;font-size:15px}' +
+    'a.go{display:inline-block;background:#95CB73;color:#04120b;font-weight:700;text-decoration:none;' +
+    'padding:12px 26px;border-radius:12px}' +
+    '</style></head><body><div class="w">' +
+    '<img src="/assets/img/logo.webp" alt="InShield" width="386" height="138">' +
+    '<h1>' + heading + '</h1><p>' + line + '</p>' + (extra || '') +
+    '<a class="go" href="/">الرئيسية</a></div></body></html>';
+}
+
+async function handleRequest(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname;
     /* أي طلب جاي على http بيتحول لـhttps بـ308 دائم، بنفس المسار والاستعلام. */
@@ -2448,6 +2497,33 @@ export default {
         });
       }
       if (path === '/admin' || path === '/admin/' || path === '/admin/index.html') {
+        /* الباب اللي بيوصل للنشر. محاولات الدخول القديمة (Basic) بتتحسب فشل
+           وبتتقفل بعد حد، والزائر العادي اللي بيفتح اللوجين مش محاولة فاشلة. */
+        const adminIp = clientIp(request);
+        if (tooManyFails(adminIp)) {
+          return new Response(plainPage('محاولات كتير', 'محاولات كتير', 'استنى ربع ساعة وجرّب تاني.'), {
+            status: 429,
+            headers: {
+              'content-type': 'text/html; charset=utf-8',
+              'cache-control': 'no-store',
+              'retry-after': '900',
+              'x-robots-tag': 'noindex, nofollow'
+            }
+          });
+        }
+        if (request.headers.get('authorization')) {
+          noteFail(adminIp);
+          return new Response(loginPage(), {
+            status: 401,
+            headers: {
+              'content-type': 'text/html; charset=utf-8',
+              'cache-control': 'no-store',
+              'x-frame-options': 'DENY',
+              'x-robots-tag': 'noindex, nofollow',
+              'referrer-policy': 'same-origin'
+            }
+          });
+        }
         const session = await sessionFrom(request, env);
         const html = session ? panelPage() : loginPage();
         /* من غير كوكي: الصفحة بتترجع 401 مع فورم الدخول، فالزائر بيشوف الفورم
@@ -2479,6 +2555,19 @@ export default {
       if (path === '/assets/data/reviews.json') return await mergedPublished(env, request, 'reviews');
       if (path === '/assets/data/pages-manifest.json') return await mergedPages(env, request);
       const res = await env.ASSETS.fetch(request);
+      /* لينك غلط: صفحة الموقع نفسها مش صفحة بيضا. الأصول (صور، css، js)
+         بترجع 404 فاضي زي ما هي. */
+      if (res.status === 404 && (request.headers.get('accept') || '').indexOf('text/html') !== -1) {
+        return new Response(plainPage('الصفحة مش موجودة', 'الصفحة مش موجودة',
+          'اللينك ده مش على الموقع. يمكن اتكتب غلط أو الصفحة اتشالت.'), {
+          status: 404,
+          headers: {
+            'content-type': 'text/html; charset=utf-8',
+            'cache-control': 'no-store',
+            'x-robots-tag': 'noindex'
+          }
+        });
+      }
       const out = new Response(res.body, res);
       out.headers.set('cache-control', cacheControlFor(path, url.search));
       return out;
@@ -2494,5 +2583,10 @@ export default {
       }
       return new Response('Server error: ' + msg, { status: 500, headers: { 'content-type': 'text/plain; charset=utf-8' } });
     }
+}
+
+export default {
+  async fetch(request, env, ctx) {
+    return withSecurityHeaders(await handleRequest(request, env, ctx));
   }
 };

@@ -200,10 +200,13 @@
     'contact.p': ['', ''],
     'foot.tag': ['', ''],
     'count.models': ['موديل', 'models'],
+    'count.models1': ['موديل', 'model'],
+    'count.parts1': ['قطعة', 'piece'],
+    'count.kits1': ['قطعة', 'piece'],
     'count.parts': ['قطعة', 'pieces'],
     'count.kits': ['قطعة', 'pieces'],
     'crumb.home': ['الرئيسية', 'Home'],
-    'crumb.brands': ['', ''],
+    'crumb.brands': ['الماركات', 'Brands'],
     'brand.subStale': ['', 'The showcase counts are being updated.'],
     'brand.sub': ['', ''],
     'brand.modelSearch': ['دور على موديل في {b}', 'Search models in {b}'],
@@ -254,12 +257,13 @@
     'foot.contact': ['تواصل', 'Contact'],
     'foot.call': ['', ''],
     'foot.wa': ['واتساب', 'WhatsApp'],
-    'foot.fb': ['', ''],
+    'foot.fb': ['فيسبوك', 'Facebook'],
+    'foot.admin': ['دخول الإدارة', 'Admin sign-in'],
     'foot.loc': ['اللوكيشن', 'Location'],
     'foot.locLink': ['افتح على الخريطة', 'Open in Maps'],
     'foot.catalogue': ['الكتالوج', 'Catalogue'],
-    'foot.search': ['', ''],
-    'foot.faq': ['', ''],
+    'foot.search': ['ابحث عن عربيتك', 'Find your car'],
+    'foot.faq': ['الأسئلة الشائعة', 'FAQ'],
     'foot.address': ['', ''],
     'faq.h': ['', ''],
     'faq.q1': ['فيه أسعار على الموقع؟', 'Are there prices on the site?'],
@@ -901,6 +905,8 @@
     return elig.filter(function (id) { return slotState(m, id) !== 'absent'; });
   }
   function brandName(b) { return LANG === 'en' ? b.name : b.ar; }
+  /* الواحد مش جمع: «1 موديل» و«1 model»، مش «1 models». */
+  function countT(key, n) { return t(Number(n) === 1 ? key + '1' : key); }
 
   /* كل عربية بتتسمى بسطرين: العربي فوق واللاتيني تحته.
      العربي = اسم الماركة بالعربي + اسم الموديل زي ما هو في الشيت
@@ -1763,9 +1769,9 @@
       grid.innerHTML = brandOrder.map(function (b) {
         return '<a class="brand-card" href="#/brand/' + b.id + '">' +
           brandMark(b.id) +
-          '<span class="ar">' + esc(b.ar) + '</span>' +
+          (LANG === 'en' ? '' : '<span class="ar">' + esc(b.ar) + '</span>') +
           '<span class="en">' + esc(b.name) + '</span>' +
-          '<span class="cnt">' + b.models.length + ' ' + t('count.models') + '</span>' +
+          '<span class="cnt">' + b.models.length + ' ' + countT('count.models', b.models.length) + '</span>' +
           '</a>';
       }).join('');
     }
@@ -2269,7 +2275,7 @@
             '<span class="t-txt">' +
             '<span class="t-en" dir="ltr">' + esc(b.name) + '</span>' +
             '<span class="t-ar">' + esc(b.ar || '') + '</span>' +
-            (n ? '<span class="t-n">' + n + ' ' + t('count.models') + '</span>' : '') +
+            (n ? '<span class="t-n">' + n + ' ' + countT('count.models', n) + '</span>' : '') +
             '</span></li>';
         }).join('');
       }
@@ -2904,9 +2910,9 @@
       '<div class="brand-grid show-all">' + list.map(function (b) {
         return '<a class="brand-card" href="#/brand/' + b.id + '">' +
           brandMark(b.id) +
-          '<span class="ar">' + esc(b.ar) + '</span>' +
+          (LANG === 'en' ? '' : '<span class="ar">' + esc(b.ar) + '</span>') +
           '<span class="en">' + esc(b.name) + '</span>' +
-          '<span class="cnt">' + b.models.length + ' ' + t('count.models') + '</span>' +
+          '<span class="cnt">' + b.models.length + ' ' + countT('count.models', b.models.length) + '</span>' +
           '</a>';
       }).join('') + '</div>' +
       '</div>';
@@ -3585,7 +3591,7 @@
     host.innerHTML =
       '<div class="wrap page">' +
       '<nav class="crumb"><a href="#/">' + t('crumb.home') + '</a><span>\u203a</span>' +
-      '<span>' + esc(b.ar + ' ' + m.name) + '</span><span>\u203a</span>' +
+      '<span>' + esc((LANG === 'en' ? b.name : b.ar) + ' ' + m.name) + '</span><span>\u203a</span>' +
       '<span>' + bi('\u0627\u0644\u0643\u064a\u062a', 'The kit') + '</span></nav>' +
       (kitRows ? '<div class="kp-trims"><label class="kpt-lab" for="kpTrim">' + bi('\u0627\u0644\u0641\u0626\u0629', 'Trim') + '</label>' +
         '<span class="kp-trim-pick"><select id="kpTrim">' +
