@@ -177,12 +177,83 @@ check('a fifth slide adds a fifth dot', (six.match(/class="hs-dot(?![s])/g) || [
 check('the first slide is the only one marked on', (six.match(/hs-slide is-on/g) || []).length === 1);
 check('only the first slide is eager', (six.match(/fetchpriority="high"/g) || []).length === 1);
 
-/* اللف التلقائي: صاحب الموقع عايزه يلف دايمًا. الاختبارات دي بتقفل القرار
-   عشان ما يرجعش وقف بمجرد إن الماوس فوقه من غير ما حد ياخد باله. */
+/* اللف التلقائي: القرار المحفوظ إن السلايدر بيلف لوحده افتراضيًا (3 ثواني)،
+   وإن الحاجة الوحيدة اللي توقفه هي طلب الزائر نفسه: إيده على السلايدر، أو
+   نظام بيطلب حركة أقل. الاختبارات دي بتقفل الاتنين، وبتحرس إن مفيش وقف تالت
+   يتزحلق من غير ما حد ياخد باله. */
 const appJs = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
 const sliderJs = appJs.slice(appJs.indexOf('function initSlider'), appJs.indexOf('/* ---------------- init ----------------'));
 check('the hero slider does not stop when the mouse is over it', sliderJs.indexOf("'mouseenter'") === -1 && sliderJs.indexOf("'mouseleave'") === -1, 'mouse pause is back');
-check('the hero slider ignores the reduced-motion setting', sliderJs.indexOf('prefers-reduced-motion') === -1 && sliderJs.indexOf('calm') === -1, 'reduced motion still stops it');
+/* سلوك حقيقي مش نص: بنشغّل initSlider على DOM مستعار وبنعدّي الوقت بنفسنا،
+   عشان الاختبار يقول «بيلف» أو «مش بيلف» مش «فيه سطر فيه كلمة». */
+function runSlider(opts) {
+  const handlers = {};
+  const mk = (tag) => {
+    const cl = new Set();
+    return {
+      classList: {
+        toggle(c, on) { if (on) cl.add(c); else cl.delete(c); },
+        add(c) { cl.add(c); },
+        remove(...cs) { cs.forEach((c) => cl.delete(c)); },
+        contains(c) { return cl.has(c); }
+      },
+      setAttribute() {}, getAttribute() { return null; },
+      addEventListener(t, f) { (handlers[tag + ':' + t] = handlers[tag + ':' + t] || []).push(f); },
+      _cl: cl
+    };
+  };
+  const slides = [0, 1, 2, 3].map(() => mk('slide'));
+  const dots = [0, 1, 2, 3].map(() => mk('dot'));
+  const root = mk('root');
+  root.querySelectorAll = (sel) => (sel === '.hs-slide' ? slides : sel === '.hs-dot' ? dots : []);
+  const doc = {
+    getElementById: () => root,
+    addEventListener(t, f) { (handlers['doc:' + t] = handlers['doc:' + t] || []).push(f); },
+    hidden: false
+  };
+  const win = { matchMedia: () => ({ matches: !!opts.reduced, addEventListener() {}, addListener() {} }) };
+  const loc = { href: opts.still ? 'https://x.dev/?still=1' : 'https://x.dev/' };
+  let timer = null;
+  const setI = (fn, ms) => { timer = { fn, ms }; return 1; };
+  const clrI = () => { timer = null; };
+  const run = new Function('document', 'window', 'location', 'setInterval', 'clearInterval', sliderJs + '\nreturn initSlider();');
+  run(doc, win, loc, setI, clrI);
+  return {
+    slides, dots, handlers,
+    timer: () => timer,
+    tick(n) { for (let i = 0; i < n; i++) if (timer) timer.fn(); },
+    clickDot(k) { const h = handlers['dot:click']; if (h && h[k]) h[k]({}); },
+    key(k) { const h = handlers['root:keydown']; if (h && h[0]) h[0]({ key: k }); },
+    onSlide() { return slides.findIndex((s) => s._cl.has('is-on')); }
+  };
+}
+
+const normal = runSlider({ reduced: false });
+check('by default the slider runs on a 3s interval', !!normal.timer() && normal.timer().ms === 3000, normal.timer() && normal.timer().ms);
+const before = normal.onSlide();
+normal.tick(1);
+check('by default each tick advances one slide', normal.onSlide() === (before + 1) % 4, { before, after: normal.onSlide() });
+normal.tick(3);
+check('by default it keeps rotating past the last slide', normal.onSlide() === before, normal.onSlide());
+
+const calm = runSlider({ reduced: true });
+check('under prefers-reduced-motion the slider does not auto-advance', calm.timer() === null, calm.timer());
+calm.clickDot(2);
+check('under prefers-reduced-motion the dots still change the slide', calm.onSlide() === 2, calm.onSlide());
+calm.key('ArrowLeft');
+check('under prefers-reduced-motion the keyboard still changes the slide', calm.onSlide() === 3, calm.onSlide());
+
+const stilled = runSlider({ reduced: false, still: true });
+check('the still=1 escape hatch keeps the timer off', stilled.timer() === null, stilled.timer());
+
+/* الحارس الأصلي: مفيش مسار تالت يوقف المؤقت من غير ما الزائر يطلبه. */
+const stopLines = sliderJs.split('\n').map((l) => l.trim()).filter((l) => /stop\(\)/.test(l) && !/^function stop/.test(l));
+/* المسارات المسموحة: المؤقت بيقف لما الزائر يحط إيده (pointerdown)، ولما
+   يغيّر التاب (visibilitychange)، ولما نظامه يطلب حركة أقل (reduce). أي وقف
+   تاني — زي الماوس وهو فوق السلايدر — كان بيخلي السلايدر يبان واقف من غير سبب. */
+const allowedStop = /(pointerdown|visibilitychange|if \(reduce\))/;
+const okStop = stopLines.every((l) => l === 'stop();' || allowedStop.test(l));
+check('no code path stops the timer outside the ones the visitor triggers', okStop && sliderJs.indexOf('mouseenter') === -1 && sliderJs.indexOf('mouseleave') === -1, stopLines);
 check('the hero slider stops while a finger or pointer is on it', sliderJs.indexOf("'pointerdown'") !== -1 && sliderJs.indexOf("'pointerup'") !== -1);
 check('the hero slider still stops while the tab is hidden', sliderJs.indexOf('visibilitychange') !== -1 && sliderJs.indexOf('document.hidden') !== -1);
 check('the still=1 escape hatch is kept', sliderJs.indexOf('still=1') !== -1);
