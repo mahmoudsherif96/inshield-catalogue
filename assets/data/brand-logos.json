@@ -400,6 +400,12 @@
    "source": "https://www.renault.fr/ (site header, inline SVG, captured 2026-12-17)",
    "source_file": "renault-diamond.svg"
   },
+  "rising": {
+   "file": "assets/img/brands/brand-rising.png",
+   "plate": "light",
+   "source": "https://www.saicmotor.com/english/ brand wall, logo alt=\"飞凡汽车\" linking to risingauto.com, captured 2026-12-17",
+   "source_file": "3.png"
+  },
   "roewe": {
    "file": "assets/img/brands/brand-roewe.png",
    "plate": "light",
@@ -411,6 +417,12 @@
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:Rolls-Royce_Motor_Cars_logo.svg",
    "source_file": "Rolls-Royce Motor Cars logo.svg"
+  },
+  "rox": {
+   "file": "assets/img/brands/brand-rox.png",
+   "plate": "light",
+   "source": "https://www.roxmotor.com/ (site header logo.svg, captured 2026-12-17)",
+   "source_file": "logo.svg"
   },
   "seat": {
    "file": "assets/img/brands/brand-seat.png",
