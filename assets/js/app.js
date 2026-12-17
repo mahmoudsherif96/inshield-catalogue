@@ -4139,9 +4139,11 @@
   /* عنوان صفحة اتشالت: العميل بيتحوّل على الصفحة اللي ورثتها بدل قايمة الموديلات.
      ده البديل الوحيد الممكن لـ 301 على موقع بيقرا الـhash: اللي بعد # عمره ما
      بيوصل للسيرفر، فمفيش رد من السيرفر يقدر يحوّله. */
+  /* الخريطة بالـ id بتاع الصف، مش بالـ handle: اللينك في الموقع
+     #/kit/<brand>/<row id>، والـhandle بيفضل للصورة بس. */
   var KIT_ALIAS = {
-    'changan-uni-v-interior-protection-kit-2022-2026': 'changan-uni-v-2022-2026-interior-protection-kit-pre-cut-film',
-    'cadillac-escalade-interior-protection-kit-2021-2023': 'cadillac-escalade-2021-2024-interior-protection-kit-pre-cut-film'
+    'changan-uni-v-2022-2026': 'changan-uni-v-2022-2026-pre-cut-film',
+    'cadillac-escalade-2021-2023': 'cadillac-escalade-2021-2024'
   };
 
   function route() {
