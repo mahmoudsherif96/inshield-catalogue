@@ -4313,9 +4313,9 @@
         var n = (m.pieces || []).length;
         var some = (m.pieces || []).slice(0, 3).map(function (pc) { return pieceName(pc); }).filter(Boolean).join(EN ? ', ' : '، ');
         title = EN ? ('Interior protection kit for ' + nm + (yrs ? ' ' + yrs : '') + ' — ' + n + ' pieces | InShield')
-                   : ('حماية ' + nm + (yrs ? ' ' + yrs : '') + ' — كيت ' + n + ' قطعة مقصوصة | إن شيلد');
+                   : ('حماية ' + nm + (yrs ? ' ' + yrs : '') + ' — كيت من ' + n + ' قطع مقصوصة | إن شيلد');
         desc = EN ? ('Pre-cut TPU interior protector for ' + nm + (yrs ? ' ' + yrs : '') + ': ' + n + ' pieces' + (some ? ' including ' + some : '') + '. Cut to fit, clear, no trimming.')
-                  : ('كيت حماية داخلية لـ ' + nm + (yrs ? ' ' + yrs : '') + ': ' + n + ' قطعة مقصوصة على المقاس' + (some ? ' زي ' + some : '') + '. فيلم TPU شفاف بيحمي من الخدوش.');
+                  : ('كيت حماية داخلية لـ ' + nm + (yrs ? ' ' + yrs : '') + ': كيت من ' + n + ' قطع مقصوصة على المقاس' + (some ? ' زي ' + some : '') + '. فيلم TPU شفاف بيحمي من الخدوش.');
       }
     } else if (kind === 'brand' && parts[1]) {
       var bb = brandById[decodeURIComponent(parts[1])];
