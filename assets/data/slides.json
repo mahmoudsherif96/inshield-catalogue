@@ -18,6 +18,21 @@
       "enCta": "Choose your car"
     },
     {
+      "id": "s4",
+      "kind": "ev",
+      "img": "assets/img/hero/admin-mxrxjzgw-cvujf.webp",
+      "imgD": "assets/img/hero/admin-mxrwvbwp-0dlo1.webp",
+      "alt": "",
+      "w": 780,
+      "h": 820,
+      "href": "/electric",
+      "clearDelivery": false,
+      "arH": "قسم خاص بالسيارات الكهربائية",
+      "enH": "A section for electric cars",
+      "arCta": "اختار عربيتك",
+      "enCta": "Choose your car"
+    },
+    {
       "id": "s2",
       "kind": "service-ship",
       "img": "assets/img/hero/ship-m.jpg",
@@ -46,21 +61,6 @@
       "enH": "We fit it at your home",
       "arCta": "اختار عربيتك وقولنا المكان",
       "enCta": "Choose your car and tell us the place"
-    },
-    {
-      "id": "s4",
-      "kind": "ev",
-      "img": "assets/img/hero/ev-mobile-0.952-780x820.webp",
-      "imgD": "assets/img/hero/admin-mxrwvbwp-0dlo1.webp",
-      "alt": "",
-      "w": 780,
-      "h": 820,
-      "href": "/electric",
-      "clearDelivery": false,
-      "arH": "قسم خاص بالسيارات الكهربائية",
-      "enH": "A section for electric cars",
-      "arCta": "اختار عربيتك",
-      "enCta": "Choose your car"
     }
   ]
 }
