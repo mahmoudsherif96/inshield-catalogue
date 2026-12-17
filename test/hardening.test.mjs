@@ -68,5 +68,18 @@ check('the retry with the right password goes through', r.status === 200 && !!r.
 const other = await hit('/admin', { headers: { accept: 'text/html', 'cf-connecting-ip': 'ip-other' } });
 check('another visitor is not locked by someone else', other.status === 401, other.status);
 
+/* 5. العدّاد المشترك: نفس الـIP على طلبات متفرقة لازم يتقفل، لأن الذاكرة لوحدها
+   بتتوزع على أكتر من isolate ومبتقفلش في الإنتاج. */
+const codes2 = [];
+for (let i = 0; i < 7; i++) {
+  const rr = await hit('/api/admin/login', { method: 'POST', headers: { 'content-type': 'application/json', 'x-inshield': '1', 'cf-connecting-ip': 'ip-brute' }, body: JSON.stringify({ u: 'admin', p: 'nope' + i }) });
+  codes2.push(rr.status);
+}
+check('repeated wrong passwords end in 429 from the shared counter', codes2[codes2.length - 1] === 429 && codes2[0] === 401, codes2);
+const right = await hit('/api/admin/login', { method: 'POST', headers: { 'content-type': 'application/json', 'x-inshield': '1', 'cf-connecting-ip': 'ip-brute' }, body: JSON.stringify({ u: 'admin', p: process.env.PW }) });
+check('and even the right password waits out the lock', right.status === 429, right.status);
+const fresh = await hit('/api/admin/login', { method: 'POST', headers: { 'content-type': 'application/json', 'x-inshield': '1', 'cf-connecting-ip': 'ip-fresh' }, body: JSON.stringify({ u: 'admin', p: process.env.PW }) });
+check('a different IP signs in normally', fresh.status === 200, fresh.status);
+
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

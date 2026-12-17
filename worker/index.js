@@ -336,6 +336,32 @@ function noteGlobalFail() {
   else globalFails.n += 1;
   if (globalFails.n >= 25) globalFails.lockedUntil = now + 60 * 60 * 1000;
 }
+/* العدّاد في الذاكرة وحده مش كفاية: الـworker بيشتغل على أكتر من isolate،
+   فمحاولات متتالية بتتوزع عليهم والعدّاد ما بيوصلش للحد. العدّاد المشترك في
+   التخزين هو اللي بيتقفل فعلاً، والذاكرة بتفضل كأول خط سريع. */
+async function sharedFailCount(env, key) {
+  if (!env || !env.CATALOGUE_KV) return 0;
+  try {
+    const rec = await env.CATALOGUE_KV.get(key, 'json');
+    if (!rec) return 0;
+    if (Date.now() - Number(rec.at || 0) > FAIL_WINDOW_MS) return 0;
+    return Number(rec.n || 0);
+  } catch (e) { return 0; }
+}
+async function noteSharedFail(env, key) {
+  if (!env || !env.CATALOGUE_KV) return;
+  try {
+    const now = Date.now();
+    const rec = await env.CATALOGUE_KV.get(key, 'json');
+    const n = (rec && now - Number(rec.at || 0) <= FAIL_WINDOW_MS) ? Number(rec.n || 0) + 1 : 1;
+    await env.CATALOGUE_KV.put(key, JSON.stringify({ n: n, at: now }), { expirationTtl: Math.ceil(FAIL_WINDOW_MS / 1000) + 60 });
+  } catch (e) {}
+}
+async function clearSharedFail(env, key) {
+  if (!env || !env.CATALOGUE_KV) return;
+  try { await env.CATALOGUE_KV.delete(key); } catch (e) {}
+}
+
 function noteFail(ip) {
   const now = Date.now();
   const rec = fails.get(ip);
@@ -1270,7 +1296,8 @@ async function api(request, env, url) {
   if (path === 'login' && method === 'POST') {
     const ip = clientIp(request);
     if (globalLocked()) return jsonResp({ ok: false, error: 'الدخول مقفول مؤقتاً بعد محاولات كتير. جرّب بعد ساعة.' }, 429);
-    if (tooManyFails(ip)) return jsonResp({ ok: false, error: 'محاولات كتير. استنى ربع ساعة.' }, 429);
+    const loginKey = 'lock:login:' + ip;
+    if (tooManyFails(ip) || (await sharedFailCount(env, loginKey)) >= FAIL_LIMIT) return jsonResp({ ok: false, error: 'محاولات كتير. استنى ربع ساعة.' }, 429);
     let body = {};
     try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات غير مقروءة' }, 400); }
     const user = String(body.u || '').trim();
@@ -1290,10 +1317,12 @@ async function api(request, env, url) {
     if (!found || !passOk) {
       noteFail(ip);
       noteGlobalFail();
+      await noteSharedFail(env, loginKey);
       await new Promise((r) => setTimeout(r, 350));
       return jsonResp({ ok: false, error: 'الاسم أو كلمة المرور غلط' }, 401);
     }
     fails.delete(ip);
+    await clearSharedFail(env, loginKey);
     globalFails = { n: 0, at: 0, lockedUntil: 0 };
     /* أول دخول بيحوّل الحساب القديم لملف مستخدمين، عشان الصلاحيات تبقى في مكان واحد */
     if (!(await readUsersDoc(env))) await writeUsersDoc(env, [found]);
@@ -2500,7 +2529,8 @@ async function handleRequest(request, env, ctx) {
         /* الباب اللي بيوصل للنشر. محاولات الدخول القديمة (Basic) بتتحسب فشل
            وبتتقفل بعد حد، والزائر العادي اللي بيفتح اللوجين مش محاولة فاشلة. */
         const adminIp = clientIp(request);
-        if (tooManyFails(adminIp)) {
+        const adminKey = 'lock:admin:' + adminIp;
+        if (tooManyFails(adminIp) || (await sharedFailCount(env, adminKey)) >= FAIL_LIMIT) {
           return new Response(plainPage('محاولات كتير', 'محاولات كتير', 'استنى ربع ساعة وجرّب تاني.'), {
             status: 429,
             headers: {
@@ -2513,6 +2543,7 @@ async function handleRequest(request, env, ctx) {
         }
         if (request.headers.get('authorization')) {
           noteFail(adminIp);
+          await noteSharedFail(env, adminKey);
           return new Response(loginPage(), {
             status: 401,
             headers: {
