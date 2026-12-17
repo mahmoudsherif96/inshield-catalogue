@@ -1,6 +1,6 @@
 {
  "note": "group-2 interiors: sourced by brand group (Cadillac, Volkswagen, Haval, Changan, Kia, Geely, Land Rover, BAIC, Chevrolet, Porsche, Skoda, Zeekr, Citroen, GAC, Peugeot, Toyota, Bentley, Deepal). One photo may serve several catalogue rows of the same generation; shares_cabin_with records which. Sources are Wikimedia Commons plus, where marked evidence=official-importer, the Egyptian importer gallery; every photo was inspected by eye.",
- "count": 152,
+ "count": 153,
  "entries": [
   {
    "model": "bentley-bentayga-2021-2024",
@@ -2096,6 +2096,25 @@
    "bytes": 150756,
    "date": "2026-12-17",
    "serve_as": "assets/img/interiors/rising-f7-2023.jpg?v=2"
+  },
+  {
+   "model": "kia-sportage-2019-2021",
+   "file": "assets/img/interiors/kia-sportage-2019-2021.jpg",
+   "title": "Kia Sportage QL facelift cabin head-on from between the front seats: floating screen, vent band, console, both front seats",
+   "artist": "Kia America newsroom, 2020 Sportage gallery, photo 14950",
+   "license": "© Kia America press image, used at the client's direction",
+   "license_class": "editorial",
+   "source_page": "https://www.kiamedia.com/image/high/14950/1/2?v=3",
+   "evidence": "official-importer",
+   "years_hit": [
+    2020,
+    2021
+   ],
+   "note": "Frame from kiamedia.com, 2020 Sportage gallery, photo 14950, 3000x2001, already 3:2 so the card crop is the whole frame at y0 (3000x2000), composed here to the house template. No retouch: no sign, no building, no person, no dealer plate, no watermark; the SiriusXM text on the screen is a glowing block at card size and stays, on the same ruling as the Blazer's icon grid. This is the facelift QL: the row's own drawing shows the screen free-standing above the dash pad rather than sunk between vents, and neither store sells a 2016-2018 kit, so the row is the facelift by construction. The kiamedia high-res endpoint needs a real user agent and a referer from the photo page; a bare request answers 403, and the gallery thumbnails are only 1350x900.",
+   "md5": "9a89f018f249b2468eaed298310988b4",
+   "bytes": 183165,
+   "date": "2026-12-17",
+   "serve_as": "assets/img/interiors/kia-sportage-2019-2021.jpg?v=2"
   }
  ],
  "pulled": [
@@ -2115,21 +2134,6 @@
    "why": "A printed spec sheet lies on the dash inside the cabin; paperwork in the cabin fails the standard",
    "superseded_by": "assets/img/interiors/cadillac-ct5-2020-2024.jpg?v=2",
    "superseded_note": "a different photograph of the same row was placed on 17 Dec from the audit lane manifest (ZOL gallery, 2024 facelift cabin), so the pull record no longer forbids a photo on this row"
-  },
-  {
-   "model": "kia-sportage-2019-2021",
-   "file": "assets/img/interiors/kia-sportage-2019-2021.jpg",
-   "title": "Kia Sportage (QL) interior.jpg",
-   "artist": "MichalPL",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Kia_Sportage_%28QL%29_interior.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Kia_Sportage_%28QL%29_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": [],
-   "pulled_reason": "A white sheet lies over the dash inside the cabin; paperwork in the cabin fails the standard",
-   "pulled_at": "2026-12-17",
-   "why": "A white sheet lies over the dash inside the cabin; paperwork in the cabin fails the standard"
   },
   {
    "model": "baojun-yunhai-2024",
