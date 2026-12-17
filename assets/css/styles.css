@@ -2838,7 +2838,7 @@ html[dir="rtl"] .cc-value { text-align: right; }
 
 /* علامة البحث على صفحة النتايج: زرار مثبت في آخر الخانة، مش بيتحرك مع القيمة */
 .sp-form { position: relative; }
-.sp-form input { padding-left: 46px; padding-right: 14px; text-align: right; }
+.sp-form input { padding-inline: 46px; text-align: right; }
 .sp-form .hs-go { position: absolute; left: 8px; right: auto; top: 50%; transform: translateY(-50%);
   width: 34px; height: 34px; display: grid; place-items: center; border: 0; background: none;
   color: var(--ink); cursor: pointer; padding: 0; }
