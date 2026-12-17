@@ -1676,7 +1676,7 @@
       kitGrid.innerHTML =
         '<div class="pieces-ref-wrap">' +
         '<button type="button" class="pieces-ref-btn" data-pieces-open aria-label="' + (LANG === 'en' ? 'Tap to zoom' : 'دوس للتكبير') + '">' +
-        '<img class="pieces-ref" src="assets/img/pieces/interior-pieces.jpg?v=2" alt="" width="1072" height="960" loading="lazy" decoding="async">' +
+        '<img class="pieces-ref" src="assets/img/pieces/interior-pieces.jpg?v=2" alt="" width="1072" height="960" decoding="async">' +
         '<span class="pieces-zoom">' + bi('دوس للتكبير','Tap to zoom') + '</span>' +
         '</button>' +
         '</div>' +
