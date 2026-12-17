@@ -34749,7 +34749,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": null
+     "interior": "assets/img/interiors/gac-empow-2024-2027.jpg"
     },
     {
      "id": "gac-gs4-max-2024-2027",
@@ -50960,7 +50960,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": null
+     "interior": "assets/img/interiors/jaecoo-j8-2025-2027.jpg"
     },
     {
      "id": "jaecoo-j7-2026-2027",
