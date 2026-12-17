@@ -4136,19 +4136,17 @@
     dst.setAttribute('data-cloned', '1');
   }
 
-  /* عنوان صفحة اتشالت: العميل بيتحوّل على الصفحة اللي ورثتها بدل قايمة الموديلات.
-     ده البديل الوحيد الممكن لـ 301 على موقع بيقرا الـhash: اللي بعد # عمره ما
-     بيوصل للسيرفر، فمفيش رد من السيرفر يقدر يحوّله. */
-  /* الخريطة بالـ id بتاع الصف، مش بالـ handle: اللينك في الموقع
-     #/kit/<brand>/<row id>، والـhandle بيفضل للصورة بس. */
-  var KIT_ALIAS = {
-    'changan-uni-v-2022-2026': 'changan-uni-v-2022-2026-pre-cut-film',
-    'cadillac-escalade-2021-2023': 'cadillac-escalade-2021-2024',
-    'cadillac-lyriq-2023-2024': 'cadillac-lyriq-2023-2027',
-    'cadillac-ct5-2022-2024': 'cadillac-ct5-2020-2024',
-    'cadillac-xt6-2020-2024': 'cadillac-xt6-2020-2025',
-    'porsche-panamera-protection-kit-2018-2023': 'porsche-panamera-type-2-protection-kit-2017-2023'
-  };
+  /* عنوان صفحة اتشالت: بيتقرا من الكتالوج نفسه، من unpublished[].redirectTo،
+     مش من خريطة مكتوبة بالإيد - عشان أي صف بيتشال في المستقبل يجيب معاه تحويله
+     ومحدش يفتكر يضيف سطر في الكود. المفتاح هو id الصف مش الـhandle، لأن لينك
+     الصفحة في الموقع #/kit/<brand>/<row id> والـhandle للصورة بس. */
+  function kitRedirect(id) {
+    var un = (typeof CAT !== 'undefined' && CAT && CAT.unpublished) || [];
+    for (var i = 0; i < un.length; i++) {
+      if (un[i] && un[i].id === id && un[i].redirectTo) return un[i].redirectTo;
+    }
+    return null;
+  }
 
   function route() {
     currentWaText = null;
@@ -4180,7 +4178,7 @@
       }
       else if (parts[0] === 'kit' && parts[1] && parts[2]) {
         /* صفحة اتشالت: بيتحوّل على اللي ورثتها، بنفس شكل لينك الـmodel القديم فوق. */
-        var aliasTo = KIT_ALIAS[decodeURIComponent(parts[2])];
+        var aliasTo = kitRedirect(decodeURIComponent(parts[2]));
         if (aliasTo) { location.replace('#/kit/' + parts[1] + '/' + aliasTo + (h.indexOf('?') > -1 ? h.slice(h.indexOf('?')) : '')); return; }
         renderModel(decodeURIComponent(parts[1]), decodeURIComponent(parts[2]));
       }
