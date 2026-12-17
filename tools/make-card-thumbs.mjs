@@ -15,7 +15,14 @@ for (const f of fs.readdirSync(dir)) {
   const m = /^(.+)\.(jpe?g|png|webp)$/i.exec(f);
   if (!m || !fs.statSync(path.join(dir, f)).isFile()) continue;
   const target = path.join(out, m[1] + '.webp');
-  if (fs.existsSync(target)) { kept++; continue; }
+  /* A thumb is only good while its source is older than it. Keeping every thumb
+     that exists meant a replaced photo served its old card for a week, which is
+     the bug that cost us a night. Rebuild when the source is newer. */
+  if (fs.existsSync(target)) {
+    const srcTime = fs.statSync(path.join(dir, f)).mtimeMs;
+    const thumbTime = fs.statSync(target).mtimeMs;
+    if (thumbTime >= srcTime) { kept++; continue; }
+  }
   try {
     await sharp(path.join(dir, f)).resize({ width: 400, withoutEnlargement: true }).webp({ quality: 72 }).toFile(target);
     made++;

@@ -2702,7 +2702,9 @@
    "license_class": "commons",
    "source_page": "https://commons.wikimedia.org/wiki/File:2020_Volkswagen_Tiguan_Life_facelift_Interior.jpg",
    "years_hit": [],
-   "evidence": "commons-file"
+   "evidence": "commons-file",
+   "superseded_by": "assets/img/interiors/volkswagen-tiguan-2020-2023.jpg",
+   "superseded_note": "this pull never took effect: the row interior is set directly in catalogue.json rather than through the ledger, so no merge ever cleared it. Main ruled at 02:43 that the live frame is a clean VW-newsroom press photo of the correct generation and it stays. The record is kept as history only."
   },
   {
    "model": "bentley-mulsanne-interior-protection-kit-2020-2022",
