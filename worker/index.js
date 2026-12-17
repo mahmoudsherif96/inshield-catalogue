@@ -2752,6 +2752,12 @@ async function handleRequest(request, env, ctx) {
     try {
       if (path.startsWith('/api/admin/')) return await api(request, env, url);
       if (path === '/api/view' && request.method === 'POST') return await recordView(request, env, ctx);
+      /* ملف تأكيد ملكية الموقع في Search Console. جوجل طالب المسار ده بالحرف
+         في جذر الموقع، والملف نفسه في assets/ عشان الوركفلو بينسخ assets كلها
+         لـdist - مفيش ملف جديد في الجذر محتاج خطوة نسخ زيادة. */
+      if (path === '/googleff99a0882e0c6932.html') {
+        return await env.ASSETS.fetch(new Request(new URL('/assets/googleff99a0882e0c6932.html', url), { headers: request.headers }));
+      }
       /* فروق اللوحة المنشورة، للقراءة بس. دي نفس الحاجة اللي الموقع بيعرضها،
          فمفيش حاجة خاصة هنا؛ وبتتقرا عشان تنكتب في الريبو كنسخة دائمة. */
       if (path === '/api/published' && request.method === 'GET') {
