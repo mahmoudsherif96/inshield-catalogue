@@ -4519,3 +4519,14 @@ body.has-pagebg { background: transparent; }
   .kit-solo > .kp-pick { grid-column: 2; grid-row: 4; }
   .kit-solo > .kp-break { grid-column: 1 / -1; grid-row: 6; }
 }
+
+/* ---- موبايل: الصورة تبان، والشريط مايقعدش فوقها ----
+   القواعد اللي فوق بتخلّي الشريط absolute والسلايدر 100svh على كل المقاسات،
+   وده اللي كان بيقصّ الصور لشريحة ويحط البانل فوق وشها. هنا بنلغيه للموبايل بس:
+   الشريط بياخد مكانه في الصفحة، والسلايدر ارتفاعه قريب من المربع. */
+@media (max-width: 788px) {
+  #view-home > .chooser { position: static; }
+  #view-home .hslider.is-two { min-height: 0; }
+  #view-home .hslider.is-two .hs-slides { height: clamp(320px, 105vw, 470px); }
+  #view-home .hslider.is-two .hs-body { padding-bottom: 18px; }
+}
