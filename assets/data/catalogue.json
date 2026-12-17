@@ -34642,7 +34642,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": null
+     "interior": "assets/img/interiors/gac-m8-2024.jpg?v=2"
     },
     {
      "id": "gac-empow-2024-2027",
@@ -44575,7 +44575,7 @@
        "canonical": "Rear AC"
       }
      ],
-     "interior": null
+     "interior": "assets/img/interiors/im-5-2025.jpg"
     },
     {
      "id": "im-ls7-2023-2027",
