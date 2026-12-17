@@ -57,6 +57,11 @@ someone who can push `.github/workflows/`.
 
 ## What to do until then
 
+`tools/deploy.mjs` now waits before it pushes: if any workflow run is still in flight it polls every 10s, up to five minutes,
+and only then pushes. The race is created at push time, so not pushing into an unfinished run removes the overlap at its
+source. If the wait times out it pushes anyway and says so - the served probe is still the last word.
+
+
 Probe served bytes after every deploy, with a cache-buster, and compare md5 against the file
 as committed. Do not treat a green run as proof. The one-file pushes have not failed yet;
 every failure so far carried four or more assets, so a multi-asset push is the case that

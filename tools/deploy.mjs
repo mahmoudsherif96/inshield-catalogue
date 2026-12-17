@@ -93,5 +93,30 @@ if (ahead === '0') {
   console.log('nothing to push');
   process.exit(0);
 }
+
+/* ما تدفعش وفيه رن شغال. الرنّين المتزامنين على نفس الكوميت هما اللي بيخلّوا
+   أصول تضيع (docs/deploy-partial-upload.md) - والتصادم بيتولد وقت الدفع،
+   فالأرخص إننا نستنى بدل ما نكتشفه بعدين بالبروب. */
+async function waitForIdleRuns(pat, maxWaitMs) {
+  const api = 'https://api.github.com/repos/mahmoudsherif96/inshield-catalogue/actions/runs?per_page=10';
+  const started = Date.now();
+  for (;;) {
+    let live = [];
+    try {
+      const r = await fetch(api, { headers: { authorization: 'Bearer ' + pat, accept: 'application/vnd.github+json', 'user-agent': 'inshield-deploy' } });
+      if (!r.ok) { console.log(`  could not read run status (${r.status}); pushing anyway`); return; }
+      const j = await r.json();
+      live = (j.workflow_runs || []).filter((w) => w.status !== 'completed');
+    } catch (e) { console.log('  could not read run status; pushing anyway'); return; }
+    if (!live.length) return;
+    if (Date.now() - started > maxWaitMs) {
+      console.log(`  still ${live.length} run(s) in flight after ${Math.round(maxWaitMs / 1000)}s; pushing anyway, the served probe decides`);
+      return;
+    }
+    console.log('  waiting for ' + live.map((w) => w.head_sha.slice(0, 7) + ' ' + w.status).join(', '));
+    await new Promise((res) => setTimeout(res, 10000));
+  }
+}
+await waitForIdleRuns(token, 5 * 60 * 1000);
 run('push', 'git', ['push', `https://x-access-token:${token}@${REMOTE}`, `${branch}:main`]);
 console.log('\ndeploy pushed. watch the run: gh run list, or the Actions tab');
