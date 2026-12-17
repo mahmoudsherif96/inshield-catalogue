@@ -1,0 +1,46 @@
+{
+  "note": "Slice-A lane, four cabins, 17 Dec 2026. Three photographs and one studio render (Haval Jolion), recorded as such so the caption cannot claim a photograph. Hashes checked against the lane's own manifest before staging.",
+  "count": 4,
+  "entries": [
+    {
+      "model": "bmw-3-series-2017-2018",
+      "file": "assets/img/interiors/bmw-3-series-2017-2018.jpg",
+      "title": "BMW 3 Series interior",
+      "artist": "BMW Group PressClub, compilation T0214827EN",
+      "license": "BMW Group PressClub, compilation T0214827EN — F30 LCI (2015-2019)",
+      "license_class": "manufacturer-press",
+      "source_page": "https://content.presspage.com/uploads/3228/b4a85758-d785-4dce-9f63-c52efb4116fa/P90180613_highRes_the-new-bmw-3-series.jpg",
+      "interior_kind": "photo"
+    },
+    {
+      "model": "bmw-x7-2023-2027",
+      "file": "assets/img/interiors/bmw-x7-2023-2027.jpg",
+      "title": "BMW X7 interior",
+      "artist": "BMW Group PressClub, compilation T0378353EN",
+      "license": "BMW Group PressClub, compilation T0378353EN — X7 LCI / G07 facelift (2022-on)",
+      "license_class": "manufacturer-press",
+      "source_page": "https://content.presspage.com/uploads/3228/ceb51eb7-dac1-4e92-a271-6fb16e95792f/P90457315_highRes_the-new-bmw-x7-04-20.jpg",
+      "interior_kind": "photo"
+    },
+    {
+      "model": "audi-s8-2020-2027",
+      "file": "assets/img/interiors/audi-s8-2020-2027.jpg",
+      "title": "Audi S8 interior",
+      "artist": "Audi MediaCenter, S8 press set (image page audi.com/en/images/detail/audi-s8-108010)",
+      "license": "Audi MediaCenter, S8 press set (image page audi.com/en/images/detail/audi-s8-108010) — D5 A8/S8 (2017-2026), 2022 facelift press set",
+      "license_class": "manufacturer-press",
+      "source_page": "https://uploads.audi.com/system/production/media/108010/images/877680d5ccf8db6cf382caa1eb8d29dcb0297616/A220808_web_2880.jpg",
+      "interior_kind": "photo"
+    },
+    {
+      "model": "haval-jolion-2021-2027",
+      "file": "assets/img/interiors/haval-jolion-2021-2027.jpg",
+      "title": "Haval Jolion interior",
+      "artist": "Haval Jolion brochure PDF (dealer-hosted), embedded image object i-006-038",
+      "license": "Haval Jolion brochure PDF (dealer-hosted), embedded image object i-006-038 — Jolion pre-facelift cabin (2021 to the facelift)",
+      "license_class": "manufacturer-studio-render",
+      "source_page": "https://resource.digitaldealer.com.au/pdf/683728040630da95812aa0516342931.pdf",
+      "interior_kind": "studio"
+    }
+  ]
+}

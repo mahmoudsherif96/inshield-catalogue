@@ -4843,7 +4843,7 @@
               ]
             }
           ],
-          "interior": "",
+          "interior": "assets/img/interiors/bmw-3-series-2017-2018.jpg",
           "pieces": [
             {
               "n": "1",
@@ -4875,7 +4875,8 @@
               "ar": "الابواب",
               "canonical": "Door Trim"
             }
-          ]
+          ],
+          "interiorKind": "photo"
         },
         {
           "id": "bmw-x7-2019-2022",
@@ -5005,7 +5006,7 @@
               ]
             }
           ],
-          "interior": "",
+          "interior": "assets/img/interiors/bmw-x7-2023-2027.jpg",
           "pieces": [
             {
               "n": "1",
@@ -5055,7 +5056,8 @@
               "ar": "الابواب",
               "canonical": "Door Trim"
             }
-          ]
+          ],
+          "interiorKind": "photo"
         }
       ]
     },
@@ -17517,7 +17519,7 @@
               ]
             }
           ],
-          "interior": "",
+          "interior": "assets/img/interiors/audi-s8-2020-2027.jpg",
           "pieces": [
             {
               "n": "1",
@@ -17561,7 +17563,8 @@
               "ar": "الابواب",
               "canonical": "Door Trim"
             }
-          ]
+          ],
+          "interiorKind": "photo"
         }
       ]
     },
@@ -24726,7 +24729,7 @@
               ]
             }
           ],
-          "interior": "",
+          "interior": "assets/img/interiors/haval-jolion-2021-2027.jpg",
           "pieces": [
             {
               "n": "1",
@@ -24758,7 +24761,8 @@
               "ar": "الابواب",
               "canonical": "Door Trim"
             }
-          ]
+          ],
+          "interiorKind": "studio"
         }
       ]
     },
