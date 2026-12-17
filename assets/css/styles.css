@@ -4490,23 +4490,10 @@ body.has-pagebg { background: transparent; }
   .lightbox.is-zoom .lb-body img { width: 280%; min-width: 0; }
 }
 
-/* ---- كارت نتايج البحث: صورة الموديل + اسم + سنين، وشبكة أو قايمة ----
-   الصورة بنسبة ثابتة وبتتحط جوه الكادر من غير قص، عشان قاعدة «مفيش قص
-   ولا تحجيم على رسم العميل» تفضل شغالة على كارت البحث كمان. */
+/* ---- شريط نتايج البحث: العدّاد والترتيب وطريقة العرض ----
+   الكروت نفسها كروت الكتالوج (.model-card) وبتتولد من نفس الدالة، فمفيش
+   ستايل كارت هنا خالص - أي ستايل زيادة كان بيخلي الصفحتين شكلين. */
 .sp-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; justify-content: space-between; }
 .sp-tools { display: flex; align-items: center; gap: 8px; }
 .sp-sort { padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line);
   background: var(--surface, #fff); color: var(--text); font: inherit; font-size: var(--t2); }
-.sp-card { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 12px; }
-.sp-art { display: block; width: 96px; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden;
-  background: rgba(var(--sf-rgb-dark-06, 11, 15, 12), .06); display: grid; place-items: center; }
-.sp-art img, .sp-art .km-page { width: 100%; height: 100%; object-fit: contain; display: block; }
-.sp-mark { display: block; width: 40px; height: 40px; }
-.sp-mark .bl { width: 40px; height: 40px; }
-.sp-body { display: grid; gap: 2px; min-width: 0; }
-.sp-grid.is-list { grid-template-columns: 1fr; }
-.sp-grid.is-list .sp-card { grid-template-columns: 72px 1fr; }
-.sp-grid.is-list .sp-art { width: 72px; }
-@media (min-width: 620px) {
-  .sp-grid.is-list { grid-template-columns: 1fr; }
-}

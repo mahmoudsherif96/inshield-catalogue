@@ -2493,25 +2493,9 @@
       delivery: st.delivery
     });
 
-    /* الكارت في نتايج البحث بياخد صورته زي كارت الشبكة بالظبط: ملف الكارت
-       المقصوص لو موجود، وبعده صورة الصالون، وبعده علامة الماركة. مفيش مربع فاضي. */
-    function spArt(r) {
-      var pg = pageFor(r.b, r.m, null);
-      var art = pg ? pageFullImg(pg) : '';
-      if (!art) {
-        var ph = modelPhoto(r.m);
-        if (ph) art = '<img class="sp-img" src="' + esc(cardPhoto(ph)) + '" alt="" loading="lazy" decoding="async">';
-        else art = '<span class="sp-mark" aria-hidden="true">' + brandMark(r.b.id) + '</span>';
-      }
-      return '<span class="sp-art">' + art + '</span>';
-    }
-    function spTile(r) {
-      return '<a class="sp-card" href="#/kit/' + r.b.id + '/' + r.m.id + '">' +
-        spArt(r) +
-        '<span class="sp-body">' + twoLine(r.b, r.m, 'sp-name') +
-        '<span class="sp-years" dir="ltr">' + esc(windowLabel(r.m) || yearsLabel(r.m) || '') + '</span></span></a>';
-    }
-
+    /* كارت النتايج هو كارت الكتالوج نفسه: نفس الدالة، نفس صورة الكابينة،
+       نفس العنوان والسنين والهوفر. مفيش ماركب تاني بيتكتب هنا عشان الصفحتين
+       ما يختلفوش أبداً. */
     /* الترتيب والطريقة (شبكة/قايمة) بيتحكموا من هنا، والاختيار بيفضل مع الجلسة. */
     var SORT = (function () {
       try { return sessionStorage.getItem('inshield-sort') || 'az'; } catch (e) { return 'az'; }
@@ -2564,8 +2548,8 @@
                 '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v2H3zM3 11h18v2H3zM3 17h18v2H3z"/></svg></button>' +
             '</span></span>' : '') + '</div>' +
         (list.length
-          ? '<div class="sp-grid' + (VIEW === 'list' ? ' is-list' : '') + (list.length <= 3 && VIEW !== 'list' ? ' is-few' : '') + '" id="spGrid">' +
-            sortList(list).slice(0, 60).map(spTile).join('') + '</div>'
+          ? '<div class="model-grid' + (VIEW === 'list' ? ' is-list' : '') + '" id="spGrid">' +
+            sortList(list).slice(0, 60).map(function (r) { return modelTile(r); }).join('') + '</div>'
           : '<p class="sp-none">' + esc(t('search.none')) + '</p>') +
         (list.length > 60 ? '<div class="sp-more-wrap"><button type="button" class="btn btn-ghost sp-more" id="spMore">' +
           t('cats.more') + '</button></div>' : '');
@@ -2573,7 +2557,7 @@
       if (more) more.addEventListener('click', function () {
         var grid = document.getElementById('spGrid');
         var from = grid.children.length;
-        grid.insertAdjacentHTML('beforeend', sortList(list).slice(from, from + 60).map(spTile).join(''));
+        grid.insertAdjacentHTML('beforeend', sortList(list).slice(from, from + 60).map(function (r) { return modelTile(r); }).join(''));
         if (grid.children.length >= list.length) more.parentNode.remove();
       });
       var sortSel = document.getElementById('spSort');
