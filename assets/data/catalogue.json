@@ -16517,200 +16517,6 @@
    "popular": false,
    "models": [
     {
-     "id": "mg-yep-plus-2024",
-     "name": "Yep plus",
-     "ar": "طقم حماية المقصورة الداخلية لسيارة إم جي Yep plus موديل 2024",
-     "years": [
-      [
-       2024,
-       2024
-      ]
-     ],
-     "trims": [],
-     "handle": "mg-yep-plus-2024-interior-protection-kit-pre-cut-film",
-     "status": "has_diagram",
-     "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/MGYepplus2024interiorprotectionprecutfilmWMap.png?v=1786545313",
-     "gap": "",
-     "kitRows": [
-      {
-       "v": "",
-       "yf": 2024,
-       "yt": 2024,
-       "draw": [],
-       "conf": [],
-       "handle": "mg-yep-plus-2024-interior-protection-kit-pre-cut-film",
-       "pieces": [
-        {
-         "n": "1",
-         "en": "Display Screen",
-         "ar": "الشاشة الرئيسية",
-         "canonical": "Display Screen"
-        },
-        {
-         "n": "2",
-         "en": "Dashboard",
-         "ar": "العدادات",
-         "canonical": "Dashboard"
-        },
-        {
-         "n": "3",
-         "en": "Steering Wheel Trim",
-         "ar": "تريم الطارة",
-         "canonical": "Steering Wheel Trim"
-        },
-        {
-         "n": "4-5",
-         "en": "Door Trim",
-         "ar": "الأبواب",
-         "canonical": "Door Trim"
-        }
-       ]
-      }
-     ],
-     "pieces": [
-      {
-       "n": "1",
-       "en": "Display Screen",
-       "ar": "الشاشة الرئيسية",
-       "canonical": "Display Screen"
-      },
-      {
-       "n": "2",
-       "en": "Dashboard",
-       "ar": "العدادات",
-       "canonical": "Dashboard"
-      },
-      {
-       "n": "3",
-       "en": "Steering Wheel Trim",
-       "ar": "عجلة القيادة",
-       "canonical": "Steering Wheel Trim"
-      },
-      {
-       "n": "4-5",
-       "en": "Door Trim",
-       "ar": "الأبواب",
-       "canonical": "Door Trim"
-      }
-     ],
-     "interior": "assets/img/interiors/mg-yep-plus-2024.jpg"
-    },
-    {
-     "id": "mg-yep-2023",
-     "name": "Yep",
-     "ar": "طقم حماية المقصورة الداخلية لسيارة إم جي Yep موديل 2023",
-     "years": [
-      [
-       2023,
-       2023
-      ]
-     ],
-     "trims": [],
-     "handle": "mg-yep-2023-interior-protection-kit-pre-cut-film",
-     "status": "has_diagram",
-     "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/MGYep2023interiorprotectionprecutfilmWMap.png?v=1786544906",
-     "gap": "",
-     "kitRows": [
-      {
-       "v": "",
-       "yf": 2023,
-       "yt": 2023,
-       "draw": [],
-       "conf": [],
-       "handle": "mg-yep-2023-interior-protection-kit-pre-cut-film",
-       "pieces": [
-        {
-         "n": "1",
-         "en": "Display Screen",
-         "ar": "الشاشة الرئيسية",
-         "canonical": "Display Screen"
-        },
-        {
-         "n": "2",
-         "en": "Frame Screen",
-         "ar": "فريم الشاشة",
-         "canonical": "Frame Screen"
-        },
-        {
-         "n": "3",
-         "en": "AC Control",
-         "ar": "كنترول المكيف",
-         "canonical": "AC Control"
-        },
-        {
-         "n": "4",
-         "en": "Center Console",
-         "ar": "الكونسول الوسطي",
-         "canonical": "Center Console"
-        },
-        {
-         "n": "5-6",
-         "en": "Dashboard Trim",
-         "ar": "التابلوه",
-         "canonical": "Dashboard Trim"
-        },
-        {
-         "n": "7",
-         "en": "Steering Wheel Trim",
-         "ar": "تريم الطارة",
-         "canonical": "Steering Wheel Trim"
-        },
-        {
-         "n": "8-9",
-         "en": "Door Trim",
-         "ar": "الأبواب",
-         "canonical": "Door Trim"
-        }
-       ]
-      }
-     ],
-     "pieces": [
-      {
-       "n": "1",
-       "en": "Display Screen",
-       "ar": "الشاشة الرئيسية",
-       "canonical": "Display Screen"
-      },
-      {
-       "n": "2",
-       "en": "Frame Screen",
-       "ar": "فريم الشاشة",
-       "canonical": "Frame Screen"
-      },
-      {
-       "n": "3",
-       "en": "AC Control",
-       "ar": "كنترول المكيف",
-       "canonical": "AC Control"
-      },
-      {
-       "n": "4",
-       "en": "Center Console",
-       "ar": "الكونسول الوسطي",
-       "canonical": "Center Console"
-      },
-      {
-       "n": "5-6",
-       "en": "Dashboard Trim",
-       "ar": "التابلوه",
-       "canonical": "Dashboard Trim"
-      },
-      {
-       "n": "7",
-       "en": "Steering Wheel Trim",
-       "ar": "عجلة القيادة",
-       "canonical": "Steering Wheel Trim"
-      },
-      {
-       "n": "8-9",
-       "en": "Door Trim",
-       "ar": "الأبواب",
-       "canonical": "Door Trim"
-      }
-     ],
-     "interior": "assets/img/interiors/mg-yep-2023.jpg"
-    },
-    {
      "id": "mg-whales-2022",
      "name": "Whale",
      "ar": "طقم حماية المقصورة الداخلية لسيارة إم جي ويلز موديل 2022",
@@ -17220,248 +17026,6 @@
       }
      ],
      "interior": "assets/img/interiors/mg-marvel-r-2021.jpg"
-    },
-    {
-     "id": "mg-er6-2021",
-     "name": "ER6",
-     "ar": "طقم حماية المقصورة الداخلية لسيارة إم جي ER6 موديل 2021",
-     "years": [
-      [
-       2021,
-       2021
-      ]
-     ],
-     "trims": [],
-     "handle": "mg-er6-2021-interior-protection-kit-pre-cut-film",
-     "status": "has_diagram",
-     "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/MGER62021interiorprotectionprecutfilmWMap.png?v=1786538983",
-     "gap": "",
-     "kitRows": [
-      {
-       "v": "",
-       "yf": 2021,
-       "yt": 2021,
-       "draw": [],
-       "conf": [],
-       "handle": "mg-er6-2021-interior-protection-kit-pre-cut-film",
-       "pieces": [
-        {
-         "n": "1",
-         "en": "Display Screen",
-         "ar": "الشاشة الرئيسية",
-         "canonical": "Display Screen"
-        },
-        {
-         "n": "2",
-         "en": "Dashboard",
-         "ar": "العدادات",
-         "canonical": "Dashboard"
-        },
-        {
-         "n": "3",
-         "en": "Center Console",
-         "ar": "الكونسول الوسطي",
-         "canonical": "Center Console"
-        },
-        {
-         "n": "4",
-         "en": "Dashboard Trim",
-         "ar": "التابلوه",
-         "canonical": "Dashboard Trim"
-        },
-        {
-         "n": "5",
-         "en": "Air Ventilation Trim",
-         "ar": "تريم فتحة التهوية",
-         "canonical": "Air Ventilation Trim"
-        },
-        {
-         "n": "6",
-         "en": "Steering Wheel Trim",
-         "ar": "تريم الطارة",
-         "canonical": "Steering Wheel Trim"
-        },
-        {
-         "n": "7",
-         "en": "Rear AC",
-         "ar": "التكييف الخلفي",
-         "canonical": "Rear AC"
-        },
-        {
-         "n": "8-11",
-         "en": "Door Trim",
-         "ar": "الأبواب",
-         "canonical": "Door Trim"
-        }
-       ]
-      }
-     ],
-     "pieces": [
-      {
-       "n": "1",
-       "en": "Display Screen",
-       "ar": "الشاشة الرئيسية",
-       "canonical": "Display Screen"
-      },
-      {
-       "n": "2",
-       "en": "Dashboard",
-       "ar": "العدادات",
-       "canonical": "Dashboard"
-      },
-      {
-       "n": "3",
-       "en": "Center Console",
-       "ar": "الكونسول الوسطي",
-       "canonical": "Center Console"
-      },
-      {
-       "n": "4",
-       "en": "Dashboard Trim",
-       "ar": "التابلوه",
-       "canonical": "Dashboard Trim"
-      },
-      {
-       "n": "5",
-       "en": "Air Ventilation Trim",
-       "ar": "الهويات",
-       "canonical": "Air Ventilation Trim"
-      },
-      {
-       "n": "6",
-       "en": "Steering Wheel Trim",
-       "ar": "عجلة القيادة",
-       "canonical": "Steering Wheel Trim"
-      },
-      {
-       "n": "7",
-       "en": "Rear AC",
-       "ar": "التكييف الخلفي",
-       "canonical": "Rear AC"
-      },
-      {
-       "n": "8-11",
-       "en": "Door Trim",
-       "ar": "الأبواب",
-       "canonical": "Door Trim"
-      }
-     ],
-     "interior": "assets/img/interiors/mg-er6-2021.jpg"
-    },
-    {
-     "id": "mg-d5x-2024",
-     "name": "D5X",
-     "ar": "طقم حماية المقصورة الداخلية لسيارة إم جي D5X موديل 2024",
-     "years": [
-      [
-       2024,
-       2024
-      ]
-     ],
-     "trims": [],
-     "handle": "mg-d5x-2024-interior-protection-kit-pre-cut-film",
-     "status": "has_diagram",
-     "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/MGD5X2024interiorprotectionprecutfilmWMap.png?v=1786538192",
-     "gap": "",
-     "kitRows": [
-      {
-       "v": "",
-       "yf": 2024,
-       "yt": 2024,
-       "draw": [],
-       "conf": [],
-       "handle": "mg-d5x-2024-interior-protection-kit-pre-cut-film",
-       "pieces": [
-        {
-         "n": "1",
-         "en": "Display Screen",
-         "ar": "الشاشة الرئيسية",
-         "canonical": "Display Screen"
-        },
-        {
-         "n": "2",
-         "en": "AC Control",
-         "ar": "كنترول المكيف",
-         "canonical": "AC Control"
-        },
-        {
-         "n": "3",
-         "en": "Center Console",
-         "ar": "الكونسول الوسطي",
-         "canonical": "Center Console"
-        },
-        {
-         "n": "4-5",
-         "en": "Dashboard Trim",
-         "ar": "التابلوه",
-         "canonical": "Dashboard Trim"
-        },
-        {
-         "n": "6",
-         "en": "Steering Wheel Trim",
-         "ar": "تريم الطارة",
-         "canonical": "Steering Wheel Trim"
-        },
-        {
-         "n": "7",
-         "en": "Rear AC",
-         "ar": "التكييف الخلفي",
-         "canonical": "Rear AC"
-        },
-        {
-         "n": "8-16",
-         "en": "Door Trim",
-         "ar": "الأبواب",
-         "canonical": "Door Trim"
-        }
-       ]
-      }
-     ],
-     "pieces": [
-      {
-       "n": "1",
-       "en": "Display Screen",
-       "ar": "الشاشة الرئيسية",
-       "canonical": "Display Screen"
-      },
-      {
-       "n": "2",
-       "en": "AC Control",
-       "ar": "كنترول المكيف",
-       "canonical": "AC Control"
-      },
-      {
-       "n": "3",
-       "en": "Center Console",
-       "ar": "الكونسول الوسطي",
-       "canonical": "Center Console"
-      },
-      {
-       "n": "4-5",
-       "en": "Dashboard Trim",
-       "ar": "التابلوه",
-       "canonical": "Dashboard Trim"
-      },
-      {
-       "n": "6",
-       "en": "Steering Wheel Trim",
-       "ar": "عجلة القيادة",
-       "canonical": "Steering Wheel Trim"
-      },
-      {
-       "n": "7",
-       "en": "Rear AC",
-       "ar": "التكييف الخلفي",
-       "canonical": "Rear AC"
-      },
-      {
-       "n": "8-16",
-       "en": "Door Trim",
-       "ar": "الأبواب",
-       "canonical": "Door Trim"
-      }
-     ],
-     "interior": "assets/img/interiors/mg-d5x-2024.jpg"
     },
     {
      "id": "mg-cyberster-2023-2025",
@@ -54484,6 +54048,133 @@
       }
      ],
      "interior": "assets/img/interiors/rising-r7-2022.jpg?v=2"
+    },
+    {
+     "id": "rising-er6-2021",
+     "name": "ER6",
+     "ar": "طقم حماية المقصورة الداخلية لسيارة رايزينج ER6 موديل 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [],
+     "handle": "mg-er6-2021-interior-protection-kit-pre-cut-film",
+     "status": "has_diagram",
+     "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/MGER62021interiorprotectionprecutfilmWMap.png?v=1786538983",
+     "gap": "",
+     "kitRows": [
+      {
+       "v": "",
+       "yf": 2021,
+       "yt": 2021,
+       "draw": [],
+       "conf": [],
+       "handle": "mg-er6-2021-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "4",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه",
+         "canonical": "Dashboard Trim"
+        },
+        {
+         "n": "5",
+         "en": "Air Ventilation Trim",
+         "ar": "تريم فتحة التهوية",
+         "canonical": "Air Ventilation Trim"
+        },
+        {
+         "n": "6",
+         "en": "Steering Wheel Trim",
+         "ar": "تريم الطارة",
+         "canonical": "Steering Wheel Trim"
+        },
+        {
+         "n": "7",
+         "en": "Rear AC",
+         "ar": "التكييف الخلفي",
+         "canonical": "Rear AC"
+        },
+        {
+         "n": "8-11",
+         "en": "Door Trim",
+         "ar": "الأبواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "4",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه",
+       "canonical": "Dashboard Trim"
+      },
+      {
+       "n": "5",
+       "en": "Air Ventilation Trim",
+       "ar": "الهويات",
+       "canonical": "Air Ventilation Trim"
+      },
+      {
+       "n": "6",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة",
+       "canonical": "Steering Wheel Trim"
+      },
+      {
+       "n": "7",
+       "en": "Rear AC",
+       "ar": "التكييف الخلفي",
+       "canonical": "Rear AC"
+      },
+      {
+       "n": "8-11",
+       "en": "Door Trim",
+       "ar": "الأبواب",
+       "canonical": "Door Trim"
+      }
+     ],
+     "interior": "assets/img/interiors/rising-er6-2021.jpg"
     }
    ]
   },
@@ -54596,6 +54287,121 @@
      ],
      "interior": "assets/img/interiors/roewe-d7-2023.jpg?v=2",
      "interiorKind": "studio"
+    },
+    {
+     "id": "roewe-d5x-2024",
+     "name": "D5X",
+     "ar": "طقم حماية المقصورة الداخلية لسيارة رووي D5X موديل 2024",
+     "years": [
+      [
+       2024,
+       2024
+      ]
+     ],
+     "trims": [],
+     "handle": "mg-d5x-2024-interior-protection-kit-pre-cut-film",
+     "status": "has_diagram",
+     "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/MGD5X2024interiorprotectionprecutfilmWMap.png?v=1786538192",
+     "gap": "",
+     "kitRows": [
+      {
+       "v": "",
+       "yf": 2024,
+       "yt": 2024,
+       "draw": [],
+       "conf": [],
+       "handle": "mg-d5x-2024-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "AC Control",
+         "ar": "كنترول المكيف",
+         "canonical": "AC Control"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "4-5",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه",
+         "canonical": "Dashboard Trim"
+        },
+        {
+         "n": "6",
+         "en": "Steering Wheel Trim",
+         "ar": "تريم الطارة",
+         "canonical": "Steering Wheel Trim"
+        },
+        {
+         "n": "7",
+         "en": "Rear AC",
+         "ar": "التكييف الخلفي",
+         "canonical": "Rear AC"
+        },
+        {
+         "n": "8-16",
+         "en": "Door Trim",
+         "ar": "الأبواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "AC Control",
+       "ar": "كنترول المكيف",
+       "canonical": "AC Control"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "4-5",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه",
+       "canonical": "Dashboard Trim"
+      },
+      {
+       "n": "6",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة",
+       "canonical": "Steering Wheel Trim"
+      },
+      {
+       "n": "7",
+       "en": "Rear AC",
+       "ar": "التكييف الخلفي",
+       "canonical": "Rear AC"
+      },
+      {
+       "n": "8-16",
+       "en": "Door Trim",
+       "ar": "الأبواب",
+       "canonical": "Door Trim"
+      }
+     ],
+     "interior": "assets/img/interiors/roewe-d5x-2024.jpg"
     }
    ]
   },
@@ -54757,6 +54563,200 @@
      ],
      "interior": "assets/img/interiors/baojun-xiangjing-2025.jpg?v=2",
      "interiorKind": "studio"
+    },
+    {
+     "id": "baojun-yep-2023",
+     "name": "Yep",
+     "ar": "طقم حماية المقصورة الداخلية لسيارة باوجون Yep موديل 2023",
+     "years": [
+      [
+       2023,
+       2023
+      ]
+     ],
+     "trims": [],
+     "handle": "mg-yep-2023-interior-protection-kit-pre-cut-film",
+     "status": "has_diagram",
+     "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/MGYep2023interiorprotectionprecutfilmWMap.png?v=1786544906",
+     "gap": "",
+     "kitRows": [
+      {
+       "v": "",
+       "yf": 2023,
+       "yt": 2023,
+       "draw": [],
+       "conf": [],
+       "handle": "mg-yep-2023-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Frame Screen",
+         "ar": "فريم الشاشة",
+         "canonical": "Frame Screen"
+        },
+        {
+         "n": "3",
+         "en": "AC Control",
+         "ar": "كنترول المكيف",
+         "canonical": "AC Control"
+        },
+        {
+         "n": "4",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "5-6",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه",
+         "canonical": "Dashboard Trim"
+        },
+        {
+         "n": "7",
+         "en": "Steering Wheel Trim",
+         "ar": "تريم الطارة",
+         "canonical": "Steering Wheel Trim"
+        },
+        {
+         "n": "8-9",
+         "en": "Door Trim",
+         "ar": "الأبواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Frame Screen",
+       "ar": "فريم الشاشة",
+       "canonical": "Frame Screen"
+      },
+      {
+       "n": "3",
+       "en": "AC Control",
+       "ar": "كنترول المكيف",
+       "canonical": "AC Control"
+      },
+      {
+       "n": "4",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "5-6",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه",
+       "canonical": "Dashboard Trim"
+      },
+      {
+       "n": "7",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة",
+       "canonical": "Steering Wheel Trim"
+      },
+      {
+       "n": "8-9",
+       "en": "Door Trim",
+       "ar": "الأبواب",
+       "canonical": "Door Trim"
+      }
+     ],
+     "interior": "assets/img/interiors/baojun-yep-2023.jpg"
+    },
+    {
+     "id": "baojun-yep-plus-2024",
+     "name": "Yep plus",
+     "ar": "طقم حماية المقصورة الداخلية لسيارة باوجون Yep plus موديل 2024",
+     "years": [
+      [
+       2024,
+       2024
+      ]
+     ],
+     "trims": [],
+     "handle": "mg-yep-plus-2024-interior-protection-kit-pre-cut-film",
+     "status": "has_diagram",
+     "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/MGYepplus2024interiorprotectionprecutfilmWMap.png?v=1786545313",
+     "gap": "",
+     "kitRows": [
+      {
+       "v": "",
+       "yf": 2024,
+       "yt": 2024,
+       "draw": [],
+       "conf": [],
+       "handle": "mg-yep-plus-2024-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        },
+        {
+         "n": "3",
+         "en": "Steering Wheel Trim",
+         "ar": "تريم الطارة",
+         "canonical": "Steering Wheel Trim"
+        },
+        {
+         "n": "4-5",
+         "en": "Door Trim",
+         "ar": "الأبواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
+      },
+      {
+       "n": "3",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة",
+       "canonical": "Steering Wheel Trim"
+      },
+      {
+       "n": "4-5",
+       "en": "Door Trim",
+       "ar": "الأبواب",
+       "canonical": "Door Trim"
+      }
+     ],
+     "interior": "assets/img/interiors/baojun-yep-plus-2024.jpg"
     }
    ]
   }

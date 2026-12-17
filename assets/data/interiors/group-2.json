@@ -1660,8 +1660,8 @@
    "serve_as": "assets/img/interiors/cadillac-vistiq-2026-2027.jpg?v=2"
   },
   {
-   "model": "mg-er6-2021",
-   "file": "assets/img/interiors/mg-er6-2021.jpg",
+   "model": "rising-er6-2021",
+   "file": "assets/img/interiors/rising-er6-2021.jpg",
    "title": "mg-er6-2021-982870cc.jpg",
    "artist": "Autohome (汽车之家)",
    "license": "editorial use, credited",
@@ -1669,7 +1669,8 @@
    "source_page": "https://www.autohome.com.cn/spec/51797/",
    "source_url": "https://car3.autoimg.cn/cardfs/product/g24/M00/F0/33/1024x0_1_q95_autohomecar__Chtk3WDQKJ2AQQZaAAf_C7EFJ6w787.jpg",
    "evidence": "autohome 实拍 (real photo) of 2021款 新动版 620km 智享版, read by eye at full size 02:19: no watermark, no third-party name or logo in frame, no person, left-hand drive",
-   "years_hit": []
+   "years_hit": [],
+   "serve_as": "assets/img/interiors/rising-er6-2021.jpg"
   },
   {
    "model": "arcfox-alfa-t1-2025-2027",

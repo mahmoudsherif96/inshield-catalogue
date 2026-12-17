@@ -870,8 +870,9 @@
    "file": "assets/img/interiors/chery-tiggo-7-pro-2027.jpg"
   },
   {
-   "model": "mg-yep-plus-2024",
-   "file": "assets/img/interiors/mg-yep-plus-2024.jpg"
+   "model": "baojun-yep-plus-2024",
+   "file": "assets/img/interiors/baojun-yep-plus-2024.jpg",
+   "serve_as": "assets/img/interiors/baojun-yep-plus-2024.jpg"
   },
   {
    "model": "bmw-4-series-2024-2027",
@@ -1081,8 +1082,9 @@
    "file": "assets/img/interiors/mg-7-2023-2027.jpg"
   },
   {
-   "model": "mg-d5x-2024",
-   "file": "assets/img/interiors/mg-d5x-2024.jpg"
+   "model": "roewe-d5x-2024",
+   "file": "assets/img/interiors/roewe-d5x-2024.jpg",
+   "serve_as": "assets/img/interiors/roewe-d5x-2024.jpg"
   },
   {
    "model": "mg-pilot-2021",
@@ -1121,8 +1123,9 @@
    "file": "assets/img/interiors/mg-rx5-max-2022.jpg"
   },
   {
-   "model": "mg-yep-2023",
-   "file": "assets/img/interiors/mg-yep-2023.jpg"
+   "model": "baojun-yep-2023",
+   "file": "assets/img/interiors/baojun-yep-2023.jpg",
+   "serve_as": "assets/img/interiors/baojun-yep-2023.jpg"
   },
   {
    "model": "byd-e9-2023",
