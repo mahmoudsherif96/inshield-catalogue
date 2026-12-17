@@ -22892,7 +22892,8 @@
        "ar": "الشاشة الرئيسية"
       }
      ],
-     "interior": "assets/img/interiors/haval-f7-interior-protection-kit-2024.jpg?v=2"
+     "interior": "assets/img/interiors/haval-f7-interior-protection-kit-2024.jpg?v=2",
+     "interiorKind": "studio"
     },
     {
      "id": "haval-f7x-interior-protection-kit-2022",
@@ -22937,7 +22938,8 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/haval-f7x-interior-protection-kit-2022.jpg?v=2"
+     "interior": "assets/img/interiors/haval-f7x-interior-protection-kit-2022.jpg?v=2",
+     "interiorKind": "studio"
     },
     {
      "id": "haval-h3-2024",
@@ -29251,7 +29253,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/baic-x55-2023-2027.jpg?v=2"
+     "interior": "assets/img/interiors/baic-x55-2023-2027.jpg?v=2",
+     "interiorKind": "studio"
     },
     {
      "id": "baic-x7-2023-2027",
@@ -36640,7 +36643,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/bentley-mulsanne-interior-protection-kit-2020-2022.jpg"
+     "interior": "assets/img/interiors/bentley-mulsanne-interior-protection-kit-2020-2022.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "bentley-continental-gt-type2-2020-2027",
@@ -44874,7 +44878,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/soueast-s05-2024-2027.jpg?v=2"
+     "interior": "assets/img/interiors/soueast-s05-2024-2027.jpg?v=2",
+     "interiorKind": "studio"
     },
     {
      "id": "soueast-s06-2024-2027",
@@ -50407,7 +50412,8 @@
        "ar": "الشاشة الرئيسية"
       }
      ],
-     "interior": "assets/img/interiors/jaecoo-5-2026-2027.jpg"
+     "interior": "assets/img/interiors/jaecoo-5-2026-2027.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "jaecoo-j8-2025-2027",
@@ -51004,7 +51010,8 @@
        "piecesFrom": "lane-acura-to-bestune.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/kaiyi-x7-2025-2027.jpg"
+     "interior": "assets/img/interiors/kaiyi-x7-2025-2027.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "kaiyi-x3-pro-2023-2027",
@@ -51068,7 +51075,8 @@
        "piecesFrom": "lane-acura-to-bestune.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/kaiyi-x3-pro-2023-2027.jpg"
+     "interior": "assets/img/interiors/kaiyi-x3-pro-2023-2027.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "kaiyi-x3-2022",
@@ -54582,7 +54590,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/roewe-d7-2023.jpg"
+     "interior": "assets/img/interiors/roewe-d7-2023.jpg",
+     "interiorKind": "studio"
     }
    ]
   },
@@ -54742,7 +54751,8 @@
        "ar": "الأبواب"
       }
      ],
-     "interior": "assets/img/interiors/baojun-xiangjing-2025.jpg"
+     "interior": "assets/img/interiors/baojun-xiangjing-2025.jpg",
+     "interiorKind": "studio"
     }
    ]
   }
