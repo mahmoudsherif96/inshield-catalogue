@@ -4582,9 +4582,11 @@
     if (slides.length < 2) return;
 
     var i = 0, timer = null, holding = false;
-    /* السلايدر بيلف لوحده دايمًا. إعداد تقليل الحركة في النظام مش بيوقف اللف:
-       ده اختيار صاحب الموقع، والزائر اللي مش عايزه بيسيب الصفحة. */
-    var DWELL = 5600;
+    /* السلايدر بيقلب لوحده كل ٣ ثواني، بس مش وهو مش ظاهر، ولا وهو بيتسحب،
+       ومش خالص لو النظام طالب تقليل الحركة. الأسهم والسحب شغالين زي ما هما. */
+    var DWELL = 3000;
+    var reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
 
     function show(n) {
       i = (n + slides.length) % slides.length;
@@ -4606,8 +4608,19 @@
     function stop() { if (timer) { clearInterval(timer); timer = null; } }
     function start() {
       stop();
-      timer = setInterval(function () { if (!document.hidden) show(i + 1); }, DWELL);
+      /* اللي طالب تقليل الحركة مايتحركش لوحده خالص */
+      if (reduce) return;
+      timer = setInterval(function () {
+        /* التاب المخفي مايتحركش، عشان الرجوع ما يلاقيش السلايدر جري عشر مرات */
+        if (document.hidden || holding) return;
+        show(i + 1);
+      }, DWELL);
     }
+    try {
+      var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var onMq = function (e) { reduce = e.matches; if (reduce) stop(); else start(); };
+      if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq);
+    } catch (e) {}
 
     dots.forEach(function (d, k) {
       d.addEventListener('click', function () { show(k); start(); });
