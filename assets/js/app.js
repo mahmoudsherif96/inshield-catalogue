@@ -4218,11 +4218,16 @@
   /* حالة الصفحة في الرابط: السنة، الفئة، والقطع المختارة */
   var urlState = {};
   function parseHashState() {
-    var h = location.hash || '';
-    var i = h.indexOf('?');
+    /* الحالة بقت في المسار نفسه (?q=، ?v=، ?t=، ?b=) مش في الـhash.
+       القراءة من الـhash كانت بتخلي أي مسار حقيقي يفتح بحالة فاضية: الزائر
+       بيكتب بحث، الموقع بيوصل لـ/search?q=x، والـhash فاضي فالصفحة تطلع
+       من غير نتايج. الـhash لسه بيتقرا للينكات القديمة #/... بس. */
+    var h = (location.hash && location.hash.indexOf('#/') === 0) ? location.hash : '';
+    var src = h || (location.search || '');
+    var i = src.indexOf('?');
     var out = {};
     if (i === -1) return out;
-    h.slice(i + 1).split('&').forEach(function (kv) {
+    src.slice(i + 1).split('&').forEach(function (kv) {
       var p = kv.split('=');
       if (p[0]) out[decodeURIComponent(p[0])] = decodeURIComponent(p[1] || '');
     });
@@ -4281,7 +4286,11 @@
   }
   function setPageMeta() {
     var EN = LANG === 'en';
-    var h = (location.hash || '#/').split('?')[0];
+    /* نفس الحقيقة اللي الراوتر بيمشي عليها: الـhash لو اللينك قديم،
+       والمسار الحقيقي لو الزائر على /brands/<ماركة>/<slug>. القراءة من
+       الـhash بس كانت بتمسح عنوان الصفحة اللي السيرفر كتبه وترجع العنوان
+       العام على كل صفحة عربية. */
+    var h = ((location.hash && location.hash.indexOf('#/') === 0) ? location.hash : hashForPath(location.pathname, location.search)).split('?')[0];
     var parts = h.replace(/^#\/?/, '').split('/').filter(Boolean);
     var title = EN ? 'InShield — car interior protection film, cut to fit'
                    : 'إن شيلد InShield — حماية سيارات بفيلم TPU مقصوص على المقاس';
@@ -4330,7 +4339,7 @@
     setMetaName('description', desc);
     setMetaProp('og:title', title);
     setMetaProp('og:description', desc);
-    setMetaProp('og:url', SITE_ORIGIN + (h === '#/' ? '/' : h));
+    setMetaProp('og:url', SITE_ORIGIN + (location.pathname || '/'));
     setMetaName('twitter:title', title);
     setMetaName('twitter:description', desc);
   }
@@ -4684,7 +4693,7 @@
     var lastViewKey = '';
     function countCarView() {
       try {
-        var h = (location.hash || '').split('?')[0];
+        var h = ((location.hash && location.hash.indexOf('#/') === 0) ? location.hash : hashForPath(location.pathname, location.search)).split('?')[0];
         var m = h.match(/^#\/kit\/([A-Za-z0-9-]+)\/([A-Za-z0-9-]+)$/);
         if (!m) return;
         var key = m[1].toLowerCase() + '/' + m[2].toLowerCase();
