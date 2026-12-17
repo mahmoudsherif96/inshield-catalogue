@@ -2551,10 +2551,10 @@
           (activeFilters.length ? ' · ' + esc(activeFilters.join(' · ')) : '') +
           (list.length && result.approximate ? ' · ' + esc(t('search.approx')) : '') + '</span>' +
           (list.length ? '<span class="sp-tools">' +
-            '<select id="spSort" class="sp-sort" aria-label="' + esc(bi('ترتيب', 'Sort')) + '">' +
-              '<option value="az"' + (SORT === 'az' ? ' selected' : '') + '>' + esc(bi('أ – ي', 'A – Z')) + '</option>' +
-              '<option value="za"' + (SORT === 'za' ? ' selected' : '') + '>' + esc(bi('ي – أ', 'Z – A')) + '</option>' +
-              '<option value="new"' + (SORT === 'new' ? ' selected' : '') + '>' + esc(bi('الأحدث', 'Newest')) + '</option>' +
+            '<select id="spSort" class="sp-sort" aria-label="' + esc(LANG === 'en' ? 'Sort' : 'ترتيب') + '">' +
+              '<option value="az"' + (SORT === 'az' ? ' selected' : '') + '>' + esc(LANG === 'en' ? 'A – Z' : 'أ – ي') + '</option>' +
+              '<option value="za"' + (SORT === 'za' ? ' selected' : '') + '>' + esc(LANG === 'en' ? 'Z – A' : 'ي – أ') + '</option>' +
+              '<option value="new"' + (SORT === 'new' ? ' selected' : '') + '>' + esc(LANG === 'en' ? 'Newest' : 'الأحدث') + '</option>' +
             '</select>' +
             '<span class="view-toggle" role="group" aria-label="' + esc(t('models.view')) + '">' +
               '<button class="vt-btn' + (VIEW === 'grid' ? ' is-on' : '') + '" type="button" data-sp-view="grid" aria-label="' + esc(t('models.viewGrid')) + '">' +
