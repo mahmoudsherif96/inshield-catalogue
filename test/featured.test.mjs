@@ -113,5 +113,20 @@ const afterPub = await r.json();
 check('the panel reads the published strip, not the file', afterPub.featured.length === newList.length && afterPub.electric.length === 1, { f: afterPub.featured.length, e: afterPub.electric.length });
 check('the panel read carries the published order', afterPub.featured.map((x) => x.key).join(',') === newList.join(','), afterPub.featured.map((x) => x.key));
 
+/* اللوحة ما يصحش توقف على جيتهاب: التوكن ممكن يكون مرفوض، والشريط لازم يفضل يتقرا. */
+const realFetch = globalThis.fetch;
+globalThis.fetch = async (input, init) => {
+  const url = typeof input === 'string' ? input : input.url;
+  if (url.startsWith('https://api.github.com')) return new Response(JSON.stringify({ message: 'Bad credentials' }), { status: 401 });
+  return realFetch(input, init);
+};
+const t0 = Date.now();
+r = await owner('/api/admin/featured');
+const underBadToken = await r.json();
+const ms = Date.now() - t0;
+globalThis.fetch = realFetch;
+check('the panel reads the strip with the repository token rejected', r.status === 200 && underBadToken.ok === true && underBadToken.featured.length === newList.length, { status: r.status, f: underBadToken && underBadToken.featured && underBadToken.featured.length });
+check('and it does not wait on the repository to answer', ms < 2000, ms);
+
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
 if (fail) process.exit(1);
