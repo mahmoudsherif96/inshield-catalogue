@@ -1,0 +1,72 @@
+{
+ "note": "Held year-span changes. The supplier's live product listing is the fitment of record (decision recorded 2026-12-17 02:12). These rows are NOT changed yet because the years are painted into each row's plate image: changing the years without re-rendering the plate puts a page header and a drawing on one screen saying two different spans. Apply each row's proposed span together with a re-rendered plate when the plate generator exists.",
+ "policy": "supplier live product listing wins over the plate file name, which records when the art was made rather than what the kit covers",
+ "held": [
+  {
+   "id": "cadillac-ct4-2020-2024",
+   "brand": "cadillac",
+   "currentYears": "2020-2026",
+   "proposedYears": "2020-2024",
+   "currentTitle": "طقم حماية داخلية Cadillac CT4 موديلات 2020-2026",
+   "proposedTitle": "طقم حماية داخلية Cadillac CT4 موديلات 2020-2024",
+   "listingUrl": "https://sphinx365eg.com/products/cadillac-ct4-interior-protection-kit-2020-2024",
+   "listingTitle": "Cadillac CT4 2020-2024 Interior Protection Kit | Pre-cut Film",
+   "plate": "cadillac-ct4-interior-protection-kit-2020-2024.webp",
+   "platePrintsYears": "2020-2026"
+  },
+  {
+   "id": "mercedes-benz-c-class-w205-2018-2021",
+   "brand": "mercedes-benz",
+   "currentYears": "2018-2021",
+   "proposedYears": "2019-2021",
+   "currentTitle": "طقم الحماية الداخلية مرسيدس-بنز C-Class 2018-2021",
+   "proposedTitle": "طقم الحماية الداخلية مرسيدس-بنز C-Class 2019-2021",
+   "listingUrl": "https://sphinx365eg.com/products/mercedes-c-class-interior-protection-2018-2021",
+   "listingTitle": "Mercedes-Benz C-Class W205 Interior Protection Kit 2019-2021",
+   "plate": "mercedes-c-class-interior-protection-2018-2021.webp?v=2",
+   "platePrintsYears": "2018-2021"
+  },
+  {
+   "id": "chery-arrizo-6-2022-2027",
+   "brand": "chery",
+   "currentYears": "2021-2026",
+   "proposedYears": "2022-2027",
+   "currentTitle": "طقم حماية داخلية لسيارة Chery Arrizo 6 موديلات 2021-2026",
+   "proposedTitle": "طقم حماية داخلية لسيارة Chery Arrizo 6 موديلات 2022-2027",
+   "listingUrl": "https://sphinx365eg.com/products/chery-arrizo-6-interior-protection-kit-2027-2022",
+   "listingTitle": "Chery Arrizo 6 2022-2027 Interior Protection Kit | Pre-cut Film",
+   "plate": "chery-arrizo-6-interior-protection-kit-2027-2022.webp?v=3",
+   "platePrintsYears": "2021-2026",
+   "note": "the plate file name also says 2021-2026, so the plate and the listing disagree; the policy settles it in favour of the listing"
+  },
+  {
+   "id": "nissan-juke-2021-2026",
+   "brand": "nissan",
+   "currentYears": "2025-2026",
+   "proposedYears": "2021-2026",
+   "currentTitle": "طقم الحماية الداخلية نيسان جوك 2025-2026",
+   "proposedTitle": "طقم الحماية الداخلية نيسان جوك 2021-2026",
+   "listingUrl": "https://sphinx365eg.com/products/nissan-juke-interior-protection-2020-2026",
+   "listingTitle": "Nissan Juke 2021-2026 Interior Protection Kit | Pre-cut Film",
+   "plate": "nissan-juke-interior-protection-2020-2026.webp",
+   "platePrintsYears": "2025-2026",
+   "note": "the row currently claims less than the supplier sells; the plate and the field both say 2025-2026"
+  }
+ ],
+ "unconfirmed": [
+  {
+   "id": "volkswagen-passat-interior-protection-kit-2025-2027",
+   "currentYears": "2025-2027",
+   "listingUrl": "https://sphinx365eg.com/products/volkswagen-passat-interior-protection-kit-2025-2027",
+   "listingTitle": "VW Passat Interior Protection Kit",
+   "note": "the listing carries no years at all; fitment unconfirmed, row keeps what it has until someone establishes it"
+  },
+  {
+   "id": "volkswagen-tayron-interior-protection-kit-2025-2027",
+   "currentYears": "2025-2027",
+   "listingUrl": "https://sphinx365eg.com/products/volkswagen-tayron-interior-protection-kit-2025-2027",
+   "listingTitle": "VW Tayron Interior Protection Kit",
+   "note": "the listing carries no years at all; fitment unconfirmed, row keeps what it has until someone establishes it"
+  }
+ ]
+}

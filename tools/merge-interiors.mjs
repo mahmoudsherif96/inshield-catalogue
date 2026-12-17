@@ -22,12 +22,17 @@ const GROUPS = path.join(ROOT, 'assets/data/interiors');
 
 const cat = JSON.parse(fs.readFileSync(CAT, 'utf8'));
 
-// id -> model object, across every brand
+// id -> model object, across every brand. Unpublished rows are rows too: they
+// keep their id, their drawing and their ledger entries, they are just not in
+// the brand lists. Without this a hidden row's staged photo would fail the build.
 const byId = new Map();
 for (const brand of cat.brands || []) {
   for (const model of brand.models || []) {
     if (model && model.id) byId.set(model.id, model);
   }
+}
+for (const model of cat.unpublished || []) {
+  if (model && model.id) byId.set(model.id, model);
 }
 
 const groups = fs.existsSync(GROUPS)

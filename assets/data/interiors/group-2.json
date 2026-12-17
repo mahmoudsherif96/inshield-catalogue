@@ -1,6 +1,6 @@
 {
  "note": "group-2 interiors: sourced by brand group (Cadillac, Volkswagen, Haval, Changan, Kia, Geely, Land Rover, BAIC, Chevrolet, Porsche, Skoda, Zeekr, Citroen, GAC, Peugeot, Toyota, Bentley, Deepal). One photo may serve several catalogue rows of the same generation; shares_cabin_with records which. Sources are Wikimedia Commons plus, where marked evidence=official-importer, the Egyptian importer gallery; every photo was inspected by eye.",
- "count": 130,
+ "count": 137,
  "entries": [
   {
    "model": "bentley-bentayga-2021-2024",
@@ -1662,6 +1662,98 @@
     2026
    ],
    "note": "Left-hand drive. Straight-on from between the rear seats: both front seat backs along the bottom of the frame, the whole centre console up the middle, the full dash width with both outer vents, and the entire 33-inch display in shot. Light grey leather seats and door panels, open-pore wood on dash and doors, black upper dash and console surround, silver speaker grilles. The 33-inch display shows the home screen with app tiles and an energy-efficiency readout in the driver's section; the lower console screen shows climate controls; no map. Through the glass, window by window: windscreen a paved road curving away to the left, a clipped hedge and shrubs, trees, a low modern building with a timber pergola at the right, and a lamp post, nothing legible; left front window road, grass verge and trees, the driver's door mirror showing the car's own red flank and greenery; right front window hedge, lawn and trees, the car's own red bodywork visible below the passenger door mirror. No people, no plate, no watermark, no legible signage. This is a 2026 VISTIQ and it covers 2026; the row's 2027 year is not covered by this photograph."
+  },
+  {
+   "model": "mg-er6-2021",
+   "file": "assets/img/interiors/mg-er6-2021.jpg",
+   "title": "mg-er6-2021-982870cc.jpg",
+   "artist": "Autohome (汽车之家)",
+   "license": "editorial use, credited",
+   "license_class": "editorial",
+   "source_page": "https://www.autohome.com.cn/spec/51797/",
+   "source_url": "https://car3.autoimg.cn/cardfs/product/g24/M00/F0/33/1024x0_1_q95_autohomecar__Chtk3WDQKJ2AQQZaAAf_C7EFJ6w787.jpg",
+   "evidence": "autohome 实拍 (real photo) of 2021款 新动版 620km 智享版, read by eye at full size 02:19: no watermark, no third-party name or logo in frame, no person, left-hand drive",
+   "years_hit": []
+  },
+  {
+   "model": "arcfox-alfa-t1-2025-2027",
+   "file": "assets/img/interiors/arcfox-alfa-t1-2025-2027.jpg",
+   "title": "arcfox-alfa-t1-2025-2027-938d2f28.jpg",
+   "artist": "Autohome (汽车之家)",
+   "license": "editorial use, credited",
+   "license_class": "editorial",
+   "source_page": "https://www.autohome.com.cn/spec/78187/",
+   "source_url": "https://car2.autoimg.cn/cardfs/product/g34/M03/E0/AC/1024x0_1_q95_autohomecar__ChxpV2pZoiWACK4UABa6-HEYAac732.jpg",
+   "evidence": "autohome 实拍 (real photo) of 2026款 450 MAX, read by eye at full size 02:19: no watermark, no third-party name or logo in frame, no person, left-hand drive",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-eqc-class-2020-2024",
+   "file": "assets/img/interiors/mercedes-benz-eqc-class-2020-2024.jpg",
+   "title": "mercedes-benz-eqc-class-2020-2024-d64deb9d.jpg",
+   "artist": "Autohome (汽车之家)",
+   "license": "editorial use, credited",
+   "license_class": "editorial",
+   "source_page": "https://www.autohome.com.cn/spec/57319/",
+   "source_url": "https://car2.autoimg.cn/cardfs/product/g25/M07/F6/BB/1024x0_1_q95_autohomecar__ChtliGLI-BWAVdbIAC4ZEeaA7ZQ200.jpg",
+   "evidence": "autohome 实拍 (real photo) of 2022款 改款 EQC 400 4MATIC, read by eye at full size 02:19: no watermark, no third-party name or logo in frame, no person, left-hand drive",
+   "years_hit": []
+  },
+  {
+   "model": "xpeng-p7-2024-2027",
+   "file": "assets/img/interiors/xpeng-p7-2024-2027.jpg",
+   "title": "xpeng-p7-2024-2027-011a5c26.jpg",
+   "artist": "Autohome (汽车之家)",
+   "license": "editorial use, credited",
+   "license_class": "editorial",
+   "source_page": "https://www.autohome.com.cn/spec/75159/",
+   "source_url": "https://car2.autoimg.cn/cardfs/product/g33/M05/01/69/1024x0_1_q95_autohomecar__ChxpVmq8fBKAMXNBAEIA_GNyNik422.jpg",
+   "evidence": "autohome 实拍 (real photo) of 2026款 增程 1550 Max 旗舰版, read by eye at full size 02:19: no watermark, no third-party name or logo in frame, no person, left-hand drive",
+   "years_hit": []
+  },
+  {
+   "model": "haval-h5-interior-protection-kit-2020",
+   "file": "assets/img/interiors/haval-h5-interior-protection-kit-2020.jpg",
+   "title": "haval-h5-interior-protection-kit-2020-1a60843b.jpg",
+   "artist": "Autohome (汽车之家)",
+   "license": "editorial use, credited",
+   "license_class": "editorial",
+   "source_page": "https://www.autohome.com.cn/spec/31226/",
+   "source_url": "https://car2.autoimg.cn/cardfs/product/g23/M03/6D/02/1024x0_1_q95_autohomecar__wKgFXFnMy4yARkVJAAcQzJw9qVs162.jpg",
+   "evidence": "autohome 实拍 (real photo) of 2018款 经典版 2.0T 手动两驱精英型, read by eye at full size 02:19: no watermark, no third-party name or logo in frame, no person, left-hand drive; photographed year 2018款 哈弗H5经典 经典版 2.0T 手动两驱精英型 recorded as it is in the manifest",
+   "years_hit": [
+    2018,
+    2020
+   ]
+  },
+  {
+   "model": "zeekr-001-fr-2024",
+   "file": "assets/img/interiors/zeekr-001-fr-2024.jpg",
+   "title": "zeekr-001-fr-2024-01954de9.jpg",
+   "artist": "Autohome (汽车之家)",
+   "license": "editorial use, credited",
+   "license_class": "editorial",
+   "source_page": "https://www.autohome.com.cn/spec/64158/",
+   "source_url": "https://car3.autoimg.cn/cardfs/product/g25/M01/C1/CA/1024x0_1_q95_autohomecar__ChxkqWU_GJKADa2fABn41SrjXck786.jpg",
+   "evidence": "autohome 官图 (official images) of 2023款 FR版 100kWh, read by eye at full size 02:19: composed frame, clean horizon, no watermark, no third-party name or logo in frame, no person; photographed year 2023款 FR版 100kWh recorded as it is in the manifest",
+   "years_hit": [
+    2023,
+    2024
+   ]
+  },
+  {
+   "model": "lexus-is-2021-2024",
+   "file": "assets/img/interiors/lexus-is-2021-2024.jpg",
+   "title": "lexus-is-2021-2024-b50e851f.jpg",
+   "artist": "Lexus USA Newsroom",
+   "license": "manufacturer press use, credited",
+   "license_class": "manufacturer press",
+   "source_page": "https://pressroom.lexus.com/",
+   "source_url": "https://lexus-cms-media.s3.us-east-2.amazonaws.com/wp-content/uploads/2020/09/2021_Lexus_IS_350_F-Sport_Ultra_White_046-1500x900.jpg",
+   "evidence": "manufacturer press photo from the 2021 IS vehicle page, read by eye at full size 02:19: 3/4 driver-side cabin frame, wheel to the left, full dash and console visible, no watermark, no third-party branding, no person",
+   "years_hit": [
+    2021
+   ]
   }
  ]
 }

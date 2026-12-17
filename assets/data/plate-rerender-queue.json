@@ -1,0 +1,75 @@
+{
+ "note": "Plates whose painted header text no longer matches the page it sits on, or will stop matching the moment a held change is applied. Each entry names the row, the plate file, what the plate prints today and what it must print. Nothing here is applied by this commit; it is the batch the plate generator has to rebuild.",
+ "plateHeaderRule": "the plate header prints the brand and the year span of the row it belongs to, so any change to a row's brand or years needs its plate rebuilt in the same pass",
+ "rebranded": [
+  {
+   "id": "mg-f7-2023",
+   "brand": "rising",
+   "plate": "mg-f7-2023-interior-protection-kit-pre-cut-film.webp",
+   "platePrints": "MG F7 2023",
+   "mustPrint": "Rising F7 2023"
+  },
+  {
+   "id": "mg-r7-2022",
+   "brand": "rising",
+   "plate": "mg-r7-2022-interior-protection-kit-pre-cut-film.webp",
+   "platePrints": "MG R7 2022",
+   "mustPrint": "Rising R7 2022"
+  },
+  {
+   "id": "mg-d7-2023",
+   "brand": "roewe",
+   "plate": "mg-d7-2023-interior-protection-kit-pre-cut-film.webp?v=3",
+   "platePrints": "MG D7 2023",
+   "mustPrint": "Roewe D7 2023"
+  },
+  {
+   "id": "mg-yunhai-2024",
+   "brand": "baojun",
+   "plate": "mg-yunhai-2024-interior-protection-kit-pre-cut-film.webp?v=2",
+   "platePrints": "MG Yunhai 2024",
+   "mustPrint": "Baojun Yunhai 2024"
+  },
+  {
+   "id": "mg-xiangjing-2025",
+   "brand": "baojun",
+   "plate": "mg-xiangjing-2025-interior-protection-kit-pre-cut-film.webp",
+   "platePrints": "MG Xiangjing 2025",
+   "mustPrint": "Baojun Xiangjing 2025"
+  }
+ ],
+ "yearsHeld": [
+  {
+   "id": "cadillac-ct4-2020-2024",
+   "brand": "cadillac",
+   "plate": "cadillac-ct4-interior-protection-kit-2020-2024.webp",
+   "platePrints": "Cadillac CT4 2020-2026",
+   "mustPrint": "Cadillac CT4 2020-2024",
+   "applyWhen": "the years change is applied"
+  },
+  {
+   "id": "mercedes-benz-c-class-w205-2018-2021",
+   "brand": "mercedes-benz",
+   "plate": "mercedes-c-class-interior-protection-2018-2021.webp?v=2",
+   "platePrints": "Mercedes-Benz C-Class W205 2018-2021",
+   "mustPrint": "Mercedes-Benz C-Class W205 2019-2021",
+   "applyWhen": "the years change is applied"
+  },
+  {
+   "id": "chery-arrizo-6-2022-2027",
+   "brand": "chery",
+   "plate": "chery-arrizo-6-interior-protection-kit-2027-2022.webp?v=3",
+   "platePrints": "2021-2026",
+   "mustPrint": "2022-2027",
+   "applyWhen": "the years change is applied"
+  },
+  {
+   "id": "nissan-juke-2021-2026",
+   "brand": "nissan",
+   "plate": "nissan-juke-interior-protection-2020-2026.webp",
+   "platePrints": "2025-2026",
+   "mustPrint": "2021-2026",
+   "applyWhen": "the years change is applied"
+  }
+ ]
+}
