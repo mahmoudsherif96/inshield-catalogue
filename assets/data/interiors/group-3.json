@@ -2371,6 +2371,24 @@
    "bytes": 137216,
    "date": "2026-12-17",
    "serve_as": "assets/img/interiors/avatr-07-2025-2027.jpg?v=2"
+  },
+  {
+   "model": "citroen-c5-2023-2026",
+   "file": "assets/img/interiors/citroen-c5-2023-2026.jpg",
+   "title": "Citroen C5 Aircross cabin (Egyptian-market C5), 2026 改款, from the driver's seat: chevrons on the wheel, full dash, 8-inch screen, climate piano-key strip, EAT8 shifter",
+   "artist": "Autohome (汽车之家) interior gallery, 雪铁龙 天逸 C5 AIRCROSS 2026款 改款 360THP 智享版, series 4370 specid 76491",
+   "license": "© Autohome (汽车之家), not licensed for redistribution; gallery image used at the client's direction",
+   "license_class": "editorial",
+   "source_page": "https://car.autohome.com.cn/pic/series/4370-10.html",
+   "evidence": "gallery-site",
+   "years_hit": [
+    2026
+   ],
+   "note": "Which car this row is, settled: in Egypt the row's C5 is the C5 Aircross. Egyptian outlets use both names for the same car (cairo24 writes ستروين C5 موديل 2024, Almal writes ستروين C5 إير كروس, and the Ellaithy dealer page says Citroen C5 Aircross 2024), and Egypt's November 2026 price list runs C3 Aircross, C4X, C5 Aircross with no C5 X at all. So this row is the outgoing C5 Aircross generation and the 2027 row is the new one. The cabin was checked against the Egyptian dealer's 2024 press interior rather than trusted from the name: same climate piano-key strip, same hazard position, same EAT8 shifter, same Grip Control dial, so the facelift did not move the cabin inside the row's span. No dealer sheet, no document on the dash, no person, no belongings, no watermark. Through the glass an anonymous showroom: tables, a plant, a balloon sculpture, nothing readable. Shipping film on the footwell is the car's own. Shot from the driver's seat rather than head-on from between the seats, so the wheel sits left of centre and the passenger door card is out of frame; a head-on frame of the same generation would be a straight swap.",
+   "md5": "de20f40305a758c168ee21153430ef2b",
+   "bytes": 157585,
+   "date": "2026-12-17",
+   "serve_as": "assets/img/interiors/citroen-c5-2023-2026.jpg?v=3"
   }
  ],
  "pulled": [
@@ -2537,7 +2555,9 @@
    "serve_as": "assets/img/interiors/citroen-c5-2023-2026.jpg?v=2",
    "md5": "37732aa75a4e04598ea7fb0f2320e46d",
    "date": "2026-12-17",
-   "why": "dealer paper inside the cabin: a yellow dealer spec sheet with columns of text is taped to the inside of the windscreen on the right, and a white printed document lies at the base of the windscreen. The yellow sheet reads as a yellow rectangle in the corner at card size. Dealer paper in frame is a disqualifier, and a frame that needs an argument fails."
+   "why": "dealer paper inside the cabin: a yellow dealer spec sheet with columns of text is taped to the inside of the windscreen on the right, and a white printed document lies at the base of the windscreen. The yellow sheet reads as a yellow rectangle in the corner at card size. Dealer paper in frame is a disqualifier, and a frame that needs an argument fails.",
+   "superseded_by": "assets/img/interiors/citroen-c5-2023-2026.jpg?v=3",
+   "superseded_note": "a clean frame of the same cabin was placed on 17 Dec (autohome 4370 specid 76491), after the dealer-paper frame came down; the row also got its identity settled as the Egyptian-market C5 Aircross"
   }
  ],
  "superseded_entries": [
