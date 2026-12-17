@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 209,
+ "count": 210,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -2646,6 +2646,23 @@
    "placed_at": "2026-12-17",
    "resolution_note": "1440x735 source, cropped to 1102x734, card 984x656 on the 1200x800 ground",
    "serve_as": "assets/img/interiors/baojun-xiangjing-2025.jpg"
+  },
+  {
+   "model": "roewe-d7-2023",
+   "file": "assets/img/interiors/roewe-d7-2023.jpg",
+   "md5": "a01a4b1e9943d577242dc83cbad674a9",
+   "title": "Roewe D7 DMH launch interior asset, October 2023",
+   "artist": "Roewe (official launch asset)",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://oss.roewe.com.cn",
+   "evidence": "manufacturer-press-gallery",
+   "years_hit": [],
+   "kind": "manufacturer studio image",
+   "note": "manufacturer studio image, not a photograph. 1920x1080 launch asset cropped x150 y0 to x1770 y1080 giving 1620x1080, card resized to 984x656 at 60.7% on the 1200x800 ground at (108,72). Best available rather than ideal: this is a close three-quarter of the driver's side, not a head-on dash from the front seats. Five sources were worked - Roewe's own launch library for both the D7 EV and the DMH, two autohome galleries at 3840x2880 with 35 images, pcauto, and a search for a Chinese brochure - and none of them carries a head-on dash. Accepted on that basis and recorded here rather than quietly dropped. ROEWE wordmark legible on the hub; the AIRBAG embossing on the horn pad is factory and ships with the car.",
+   "placed_at": "2026-12-17",
+   "resolution_note": "1920x1080 source, cropped to 1620x1080, card 984x656 at 60.7% on the 1200x800 ground",
+   "serve_as": "assets/img/interiors/roewe-d7-2023.jpg"
   }
  ],
  "pulled": [

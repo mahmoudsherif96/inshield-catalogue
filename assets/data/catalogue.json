@@ -1211,7 +1211,7 @@
       {
        "n": "7",
        "en": "Steering Wheel Trim",
-       "ar": "عجلة القيادة"
+       "ar": "تريم الطارة"
       },
       {
        "n": "8",
@@ -54582,7 +54582,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": null
+     "interior": "assets/img/interiors/roewe-d7-2023.jpg"
     }
    ]
   },

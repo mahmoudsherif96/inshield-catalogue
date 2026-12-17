@@ -156,7 +156,9 @@
   },
   {
    "model": "roewe-d7-2023",
-   "why": "CG render, not a photograph: cloudless even sky, flat gradient horizon through the glass, no dust or camera reflection in the gloss, rendered scene on the screen"
+   "why": "CG render, not a photograph: cloudless even sky, flat gradient horizon through the glass, no dust or camera reflection in the gloss, rendered scene on the screen",
+   "superseded_by": "assets/img/interiors/roewe-d7-2023.jpg",
+   "superseded_note": "manufacturer studio image, not a photograph, accepted as best available because Roewe has published no head-on dash photograph for the D7 in any reachable source, and a labelled studio image of the real cabin serves the customer better than a drawing. The owner's ruling of 17 Dec: the standard is uniform across the grid, and the eight studio images already placed meet it; the label says studio image, never photograph."
   },
   {
    "model": "haval-h5-interior-protection-kit-2020",
