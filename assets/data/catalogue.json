@@ -29251,7 +29251,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/baic-x55-2023-2027.jpg"
+     "interior": "assets/img/interiors/baic-x55-2023-2027.jpg?v=2"
     },
     {
      "id": "baic-x7-2023-2027",
@@ -51068,7 +51068,7 @@
        "piecesFrom": "lane-acura-to-bestune.legends.json"
       }
      ],
-     "interior": null
+     "interior": "assets/img/interiors/kaiyi-x3-pro-2023-2027.jpg"
     },
     {
      "id": "kaiyi-x3-2022",

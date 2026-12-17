@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 207,
+ "count": 208,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -2599,19 +2599,36 @@
   {
    "model": "baic-x55-2023-2027",
    "file": "assets/img/interiors/baic-x55-2023-2027.jpg",
-   "md5": "c1a428291832b760b90897e14f25a512",
-   "title": "BAIC X55 II design article, 6 July 2022",
-   "artist": "BAIC Group press site",
+   "md5": "e10d44070b7541ccfe04d07924519efc",
+   "title": "BAIC X55 Luxury brochure (BAIC Argentina), page 7, object i-049",
+   "artist": "BAIC Argentina importer brochure",
    "license": "Manufacturer press image",
    "license_class": "official-press",
-   "source_page": "https://www.baicglobal.com/news/newsRelease/detail/58",
+   "source_page": "https://baic.com.ar/wp-content/uploads/2025/07/Brochure__BAIC_X55_Luxury.pdf",
    "evidence": "manufacturer-press-site",
    "years_hit": [],
-   "kind": "studio render",
-   "note": "studio render. Not a photograph of a customer car; manufacturer art of the real cabin. Placed as supplied with no crop: 1268x846, exactly 3:2, scaled to 1200x800. The hub reads BEIJING, BAIC's own passenger brand and how the Egyptian importer badges the car, so the badge passes. 1268px is the largest clean copy in reach - fine for a card, not for a hero.",
+   "kind": "manufacturer studio image",
+   "note": "manufacturer studio image. Not a photograph of a customer car; manufacturer art of the real cabin. Replaces the baicglobal.com press-site webp placed earlier the same hour: same cabin at 1694x1129 instead of 1268x846, and the press-site copy carried a BAIC logo lockup in the top-left corner that this one does not. Full frame, no trim, scaled to 1200x800. Cross-checked against the Egyptian importer page (same seats, same yellow-green stitching, BEIJING embossed) and the Chinese product introduction (same dash, screen, console).",
    "placed_at": "2026-12-17",
-   "resolution_note": "1268x846 source, largest clean copy in reach",
-   "serve_as": "assets/img/interiors/baic-x55-2023-2027.jpg"
+   "resolution_note": "1694x1129 source, full frame",
+   "serve_as": "assets/img/interiors/baic-x55-2023-2027.jpg?v=2"
+  },
+  {
+   "model": "kaiyi-x3-pro-2023-2027",
+   "file": "assets/img/interiors/kaiyi-x3-pro-2023-2027.jpg",
+   "md5": "f592290926c7c29d26908ac6999a35ed",
+   "title": "Kaiyi X3 Pro brochure, page 3, object i-001",
+   "artist": "Kaiyi Motor Egypt importer brochure",
+   "license": "Manufacturer brochure image",
+   "license_class": "official-press",
+   "source_page": "https://kaiyimotorsegypt.com/wp-content/uploads/2025/07/X3-pro-v4.pdf",
+   "evidence": "manufacturer-brochure",
+   "years_hit": [],
+   "kind": "manufacturer studio image, composited skyline",
+   "note": "manufacturer studio image with a composited skyline, not a photograph of a customer car. 2996x1686 source, cropped 2529x1686 at x233 y0, scaled to 1200x800. Shot from the driver's seat so it sits slightly left of centre. The dead-centre frame in the Kaiyi Libya distributor's brochure (1990x1120) was recorded as the cross-check that proves the cabin, not used as an asset: lower resolution and a different market.",
+   "cross_check": "Kaiyi Libya distributor brochure, dead-centre frame 1990x1120, same cabin, not used as an asset",
+   "placed_at": "2026-12-17",
+   "serve_as": "assets/img/interiors/kaiyi-x3-pro-2023-2027.jpg"
   }
  ],
  "pulled": [
