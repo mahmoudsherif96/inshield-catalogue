@@ -410,6 +410,18 @@ async function readSlides(env, request) {
   return v.ok ? v.slides : [];
 }
 
+/* الشرائح اللي الموقع بيخدمها فعلاً: اللي اتنشرت في التخزين، والملف اللي في
+   الريبو fallback بس لو التخزين لسه فاضي. اللوحة لازم تقرا نفس الحاجة اللي
+   الموقع بيقراها، وإلا بعد النشر بترجع لنسخة الديبلوي وتكتب فوق تعديله. */
+async function readShippedSlides(env, request) {
+  const pub = await readPublished(env);
+  if (pub && Array.isArray(pub.slides) && pub.slides.length) {
+    const v = validateSlides(pub.slides);
+    if (v.ok) return v.slides;
+  }
+  return readSlides(env, request);
+}
+
 async function assetJson(env, request, path) {
   const res = await env.ASSETS.fetch(new Request(new URL(path, request.url).toString(), { headers: { accept: 'application/json' } }));
   if (!res.ok) return null;
@@ -1736,7 +1748,7 @@ async function api(request, env, url) {
 
   /* ---- السلايدر ---- */
   if (path === 'slides' && method === 'GET') {
-    const shipped = await readSlides(env, request);
+    const shipped = await readShippedSlides(env, request);
     const draftDoc = await kvJson(env, 'slides:draft');
     let draft = null;
     if (draftDoc && draftDoc.slides) {
@@ -1770,7 +1782,7 @@ async function api(request, env, url) {
   }
 
   if (path === 'slides/reset' && method === 'POST') {
-    const shipped = await readSlides(env, request);
+    const shipped = await readShippedSlides(env, request);
     if (!shipped.length) return jsonResp({ ok: false, error: 'مفيش شرائح منشورة أقراها' }, 503);
     if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
     const doc = { slides: shipped, updatedAt: new Date().toISOString() };

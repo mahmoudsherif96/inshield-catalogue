@@ -568,19 +568,24 @@ document.getElementById('sform').addEventListener('submit',function(ev){
   ev.preventDefault();
   var e=document.getElementById('serr');e.textContent='';
   var kind=document.getElementById('skind').value||'photo';
-  var x={
-    id:(SL.edit!==null&&SL.list[SL.edit]?SL.list[SL.edit].id:('s'+Date.now().toString(36))),
+  /* الشريحة اللي بتتعدّل بتبدأ من نفسها: الفورم بيملك العنوان واللينك والصور،
+     وأي حقل تاني (زي alt و clearDelivery) بيفضل زي ما هو. من غير كده تعديل
+     عنوان كان بيمسح نص الصورة البديل وسلوك اللينك من غير ما حد ياخد باله. */
+  var prev=(SL.edit!==null&&SL.list[SL.edit])?SL.list[SL.edit]:null;
+  var arh=document.getElementById('sarh').value.trim();
+  var x=Object.assign({}, prev||{}, {
+    id:prev?prev.id:('s'+Date.now().toString(36)),
     kind:kind,
     img:SL.imgM,imgD:(kind==='plain'?'':SL.imgD),
-    alt:'',
+    alt:(prev&&prev.alt)?prev.alt:'',
     w:SL.wM||1080,h:SL.hM||1920,
     href:document.getElementById('shref').value.trim(),
-    clearDelivery:false,
-    arH:document.getElementById('sarh').value.trim(),
+    arH:arh,
     enH:document.getElementById('senh').value.trim(),
     arCta:document.getElementById('sarcta').value.trim(),
     enCta:document.getElementById('sencta').value.trim()
-  };
+  });
+  if(prev&&typeof prev.clearDelivery==='boolean')x.clearDelivery=prev.clearDelivery;
   if(!x.img){e.textContent='لازم صورة الموبايل';return;}
   if(kind!=='plain'&&!x.imgD){e.textContent='النوع ده محتاج صورة ديسكتوب كمان';return;}
   if(!x.arH){e.textContent='العنوان العربي مطلوب';return;}

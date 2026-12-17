@@ -117,5 +117,16 @@ store.set('img:admin-media-proof.webp', new TextEncoder().encode('media-bytes'))
 const mediaRes = await call('/assets/media/admin-media-proof.webp');
 check('an uploaded gallery picture is served from the store', mediaRes.status === 200 && (await mediaRes.text()) === 'media-bytes', mediaRes.status);
 
+/* ---------- 8. اللوحة بتقرا اللي الموقع بيخدمه، مش ملف الديبلوي ---------- */
+store.set('published:v1', new TextEncoder().encode(JSON.stringify({ version: 1, slides: edited })));
+const readout = await (await owner('/api/admin/slides')).json();
+check('the panel readout is the published set, not the deploy-time file', readout.slides.length === edited.length && readout.slides[0].arH === 'عنوان جديد من اللوحة', { n: readout.slides.length, arH: readout.slides[0] && readout.slides[0].arH });
+check('the panel counts the published set as shipped', readout.shipped[0].arH === 'عنوان جديد من اللوحة');
+check('so it shows no unpublished changes after a publish', readout.hasDraft === false && readout.differs === false, { hasDraft: readout.hasDraft, differs: readout.differs });
+r = await owner('/api/admin/slides/publish', { method: 'POST', headers: J(), body: JSON.stringify({ slides: readout.slides }) });
+check('a second publish from what the panel shows keeps the change', r.status === 200 && (await home()).indexOf('عنوان جديد من اللوحة') !== -1, r.status);
+const again = await (await owner('/api/admin/slides')).json();
+check('and the panel still shows the published set afterwards', again.slides[0].arH === 'عنوان جديد من اللوحة', again.slides[0] && again.slides[0].arH);
+
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
 if (fail) process.exit(1);
