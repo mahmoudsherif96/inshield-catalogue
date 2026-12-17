@@ -1897,19 +1897,6 @@
    "note": "manufacturer official interior photograph, via autohome.com.cn"
   },
   {
-   "model": "citroen-c5-2023-2026",
-   "file": "assets/img/interiors/citroen-c5-2023-2026.jpg",
-   "title": "天逸 C5 AIRCROSS interior (autohome official gallery)",
-   "artist": "Manufacturer",
-   "license": "Manufacturer press image",
-   "license_class": "official-press",
-   "source_page": "https://www.autohome.com.cn/cars/imgs-4370-x-10-x/0.html",
-   "evidence": "manufacturer-press-gallery",
-   "years_hit": [],
-   "note": "manufacturer official interior photograph, via autohome.com.cn",
-   "serve_as": "assets/img/interiors/citroen-c5-2023-2026.jpg?v=2"
-  },
-  {
    "model": "dfsk-e5-2026-2027",
    "file": "assets/img/interiors/dfsk-e5-2026-2027.jpg",
    "title": "蓝电E5 interior (autohome official gallery)",
@@ -2535,6 +2522,22 @@
    "pulled_reason": "The frame is a Citroen C4L, a China-only sedan: the record names a C4L and the cabin is that car, not the C4 the row names for 2025-2027",
    "pulled_at": "2026-12-17",
    "why": "The frame is a Citroen C4L, a China-only sedan: the record names a C4L and the cabin is that car, not the C4 the row names for 2025-2027"
+  },
+  {
+   "model": "citroen-c5-2023-2026",
+   "file": "assets/img/interiors/citroen-c5-2023-2026.jpg",
+   "title": "天逸 C5 AIRCROSS interior (autohome official gallery)",
+   "artist": "Manufacturer",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-4370-x-10-x/0.html",
+   "evidence": "manufacturer-press-gallery",
+   "years_hit": [],
+   "note": "manufacturer official interior photograph, via autohome.com.cn",
+   "serve_as": "assets/img/interiors/citroen-c5-2023-2026.jpg?v=2",
+   "md5": "37732aa75a4e04598ea7fb0f2320e46d",
+   "date": "2026-12-17",
+   "why": "dealer paper inside the cabin: a yellow dealer spec sheet with columns of text is taped to the inside of the windscreen on the right, and a white printed document lies at the base of the windscreen. The yellow sheet reads as a yellow rectangle in the corner at card size. Dealer paper in frame is a disqualifier, and a frame that needs an argument fails."
   }
  ],
  "superseded_entries": [
