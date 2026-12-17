@@ -3573,6 +3573,9 @@ body.has-host-badge .kp-bar { bottom: calc(72px + env(safe-area-inset-bottom)); 
 
 /* القطعة من غير رقم على الرسم: الشارة الفاضية ما تبانش كدائرة سودا */
 .kp-list .kp-num:empty { visibility: hidden; }
+/* زرار «احفظ الرسمة» عايم في الآخر، فآخر الصفحة بتاخد مساحة بقده عشان ما يقفش
+   على كروت القطع. الارتفاع 46px + 16px مسافة + 22px هامش = 84px. */
+.has-savebtn .kit-layout, .has-savebtn .wrap.page { padding-bottom: 84px; }
 
 
 

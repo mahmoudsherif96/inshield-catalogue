@@ -223,6 +223,9 @@
       'background:' + ACCENT, 'color:#14181b', 'font:700 17px/1 system-ui,sans-serif',
       'box-shadow:0 6px 18px rgba(0,0,0,.35)'
     ].join(';');
+    /* الزرار عايم فوق الصفحة، فلازم الصفحة تسيبلها مساحة في آخرها: من غير
+       كده كان بيقف على كارت «الشاشة الرئيسية» ويقص عنوانه على 360 و390. */
+    document.documentElement.classList.add('has-savebtn');
     b.addEventListener('click', function () {
       var label = b.textContent;
       b.disabled = true;
