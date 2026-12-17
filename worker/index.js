@@ -2479,6 +2479,15 @@ const SECURITY_HEADERS = {
   ].join('; ')
 };
 
+/* لوحة الإدارة صفحة واحدة سكربتها جواها. سياسة الموقع بتمنع السكربت اللي جوه الصفحة،
+   فاللوحة كلها كانت بتتقفل من غير أي رسالة. السياسة هنا بتسمح بالسكربت الداخلي
+   على مسار اللوحة بس: الصفحة مفيهاش أي HTML من حد بره ولا سكربت من موقع تاني.
+   الحل الدائم إن سكربت اللوحة يبقى ملف لوحده، وساعتها السطر ده بيتشال. */
+const ADMIN_CSP = SECURITY_HEADERS['content-security-policy'].replace(
+  "script-src 'self' https://connect.facebook.net",
+  "script-src 'self' 'unsafe-inline' https://connect.facebook.net"
+);
+
 function withSecurityHeaders(res) {
   const out = new Response(res.body, res);
   for (const k in SECURITY_HEADERS) if (!out.headers.has(k)) out.headers.set(k, SECURITY_HEADERS[k]);
@@ -2551,7 +2560,8 @@ async function handleRequest(request, env, ctx) {
               'cache-control': 'no-store',
               'x-frame-options': 'DENY',
               'x-robots-tag': 'noindex, nofollow',
-              'referrer-policy': 'same-origin'
+              'referrer-policy': 'same-origin',
+              'content-security-policy': ADMIN_CSP
             }
           });
         }
@@ -2566,7 +2576,8 @@ async function handleRequest(request, env, ctx) {
             'cache-control': 'no-store',
             'x-frame-options': 'DENY',
             'x-robots-tag': 'noindex, nofollow',
-            'referrer-policy': 'same-origin'
+            'referrer-policy': 'same-origin',
+            'content-security-policy': ADMIN_CSP
           }
         });
       }

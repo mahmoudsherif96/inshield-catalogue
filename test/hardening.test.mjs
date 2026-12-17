@@ -40,6 +40,16 @@ check('the policy allows the facebook sdk the reviews need', /script-src[^;]*con
 r = await hit('/assets/css/styles.css', { headers: { accept: 'text/css', 'cf-connecting-ip': 'ip-h2' } });
 check('a static asset carries them too', !!r.headers.get('x-content-type-options') && !!r.headers.get('strict-transport-security'));
 
+/* 1b. اللوحة صفحة واحدة سكربتها جواها: سياستها لازم تسمح بالسكربت الداخلي،
+   وسياسة الموقع نفسه تفضل مانعاه. ده اللي وقعت فيه اللوحة مرة. */
+let ra = await hit('/admin', { headers: { accept: 'text/html', 'cf-connecting-ip': 'ip-csp' } });
+let cspA = ra.headers.get('content-security-policy') || '';
+check('the admin page allows its own inline script', /script-src[^;]*'unsafe-inline'/.test(cspA), cspA.slice(0, 90));
+check('and the admin page carries a script to run', (await ra.text()).indexOf('<script') !== -1);
+let rh = await hit('/', { headers: { accept: 'text/html', 'cf-connecting-ip': 'ip-csp2' } });
+let cspH = rh.headers.get('content-security-policy') || '';
+check('the public pages stay strict: no inline scripts', !/script-src[^;]*'unsafe-inline'/.test(cspH), cspH.slice(0, 90));
+
 /* 2. لينك غلط: صفحة الموقع مش صفحة بيضا */
 r = await hit('/this-path-does-not-exist', { headers: { accept: 'text/html', 'cf-connecting-ip': 'ip-h3' } });
 let body = await r.text();
