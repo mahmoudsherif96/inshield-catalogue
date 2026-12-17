@@ -4264,7 +4264,11 @@ h1, h2, h3, h4 { font-weight: 600; }
   background: none;
   color: inherit;
 }
-.feat-ico.is-art > img {
+.feat-ico.is-art > img,
+/* الصورة جوه <picture> (نسخة الموبايل) مش ابن مباشر للبوكس، فالقاعدة القديمة
+   ماكانتش بتوصلها: الصورة كانت بتقعد ٠×٠ والكارت يبان فاضي على الموبايل. */
+.feat-ico.is-art > picture { display: block; width: 100%; }
+.feat-ico.is-art > picture > img {
   display: block;
   width: 100%;
   height: auto;
