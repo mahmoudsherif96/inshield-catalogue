@@ -1332,7 +1332,7 @@
        الشيت اللي كان مسار تاني اتشال عشان ما يبقاش فيه كاتبين لملف واحد. */
     return fetch('/assets/data/gallery.json', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : { items: [] }; })
-      .then(function (j) { GALLERY.items = foldDeep(dropPlaceholders((j.items || []).map(normItem).filter(Boolean))); })
+      .then(function (j) { GALLERY.items = absAssets(foldDeep(dropPlaceholders((j.items || []).map(normItem).filter(Boolean)))); })
       .catch(function () { GALLERY.items = []; });
   }
 
@@ -5017,7 +5017,7 @@
       .catch(function () { renderReviews({}); });
     var logosReady = fetch('/assets/data/brand-logos.json', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : {}; })
-      .then(function (j) { BRAND_LOGOS = (j && j.brands) || {}; })
+      .then(function (j) { BRAND_LOGOS = absAssets((j && j.brands) || {}); })
       .catch(function () { BRAND_LOGOS = {}; });
     logosReady.then(function () { return fetch('/assets/data/catalogue.json', { cache: 'no-cache' }); })
       .then(function (r) { if (!r.ok) throw new Error('catalogue ' + r.status); return r.json(); })
