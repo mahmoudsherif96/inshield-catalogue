@@ -33,9 +33,15 @@ for (const f of fs.readdirSync(dir)) {
 const rows = new Map();
 for (const b of cat.brands || []) for (const m of b.models || []) rows.set(m.id, m);
 /* صف متقاعد مش في brands، ساكن في unpublished[] ورا تحويل. ده مش صف ضايع:
-   مش بيتعرض أصلاً، فمش ممكن يخدم صورة، والحارس ماينفعش يفشل عليه. */
-const retired = new Set((cat.unpublished || []).map((m) => m && m.id).filter(Boolean));
+   مش بيتعرض أصلاً، فمش ممكن يخدم صورة، والحارس ماينفعش يفشل عليه.
+   بس التقاعد نفسه لازم يبان: تحويل ولا سبب مكتوب. صف اتشال من غير أي أثر
+   هو بالظبط شكل الغلطة، وده اللي الحارس لازم يمسكه. */
+const retired = new Map((cat.unpublished || []).filter((m) => m && m.id).map((m) => [m.id, m]));
 const bad = [];
+for (const [id, m] of retired) {
+  const reason = String(m.retired_why || m.why || m.reason || '').trim();
+  if (!m.redirectTo && !reason) bad.push(`${id}: retired in unpublished[] with no redirectTo and no recorded reason`);
+}
 for (const [id, p] of pulled) {
   const m = rows.get(id);
   if (!m) {
