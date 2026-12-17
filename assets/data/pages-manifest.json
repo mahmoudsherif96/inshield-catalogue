@@ -8280,7 +8280,7 @@
       "md5": "be2ec689c4e5224087027feb9cbb0d13",
       "legend": "complete",
       "missingFile": false,
-      "cardFail": 1
+      "card": 1
     },
     {
       "handle": "porsche-macan-protection-kit-2021-2024",
@@ -9237,7 +9237,7 @@
       "md5": "4e7002dde0ab5189e411e95d5fec8168",
       "legend": "complete",
       "missingFile": false,
-      "cardFail": 1
+      "card": 1
     },
     {
       "handle": "toyota-rav4-interior-protection-kit-2019-2024",
