@@ -210,6 +210,40 @@
     });
   }
 
+  /* هل الزرار واقف على العنوان؟ لو أيوة بيختفي (visibility + aria-hidden +
+     مش قابل للفوكس)، ولو لأ بيرجع. بيشتغل على أي صفحة فيها الزرار، مش على
+     صفحة الموديل بس. */
+  function guardTitle(b) {
+    var raf = 0;
+    function sync() {
+      raf = 0;
+      var t = document.querySelector('.ap-name') || document.querySelector('#view-app h1') ||
+              document.querySelector('.page-head h1') || document.querySelector('h1');
+      if (!t) return;
+      var br = b.getBoundingClientRect(), tr = t.getBoundingClientRect();
+      if (!br.width || !tr.width) return;
+      var hit = !(tr.right <= br.left || tr.left >= br.right || tr.bottom <= br.top || tr.top >= br.bottom);
+      if (hit) {
+        b.style.visibility = 'hidden';
+        b.setAttribute('aria-hidden', 'true');
+        b.tabIndex = -1;
+      } else {
+        b.style.visibility = '';
+        b.removeAttribute('aria-hidden');
+        b.removeAttribute('tabindex');
+      }
+    }
+    function queue() { if (!raf) raf = requestAnimationFrame(sync); }
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    if (window.ResizeObserver) { try { new ResizeObserver(queue).observe(document.body); } catch (e) {} }
+    sync();
+    /* الخطوط والصور بتغيّر الارتفاعات بعد أول رسم، فبنعيد الفحص بعدهم */
+    setTimeout(sync, 400);
+    setTimeout(sync, 1200);
+    setTimeout(sync, 2500);
+  }
+
   function makeButton(img) {
     var b = document.createElement('button');
     b.id = BTN_ID;
@@ -226,6 +260,12 @@
     /* الزرار عايم فوق الصفحة، فلازم الصفحة تسيبلها مساحة في آخرها: من غير
        كده كان بيقف على كارت «الشاشة الرئيسية» ويقص عنوانه على 360 و390. */
     document.documentElement.classList.add('has-savebtn');
+    /* الزرار عايم فوق الصفحة، فأي حاجة بتعدي من تحته بتتقص. المساحة المحجوزة
+       تحت (has-savebtn) بتحمي آخر عنصر في الصفحة، لكن عنوان الموديل بيقع في
+       نفس الشريط أول ما الصفحة تفتح على الموبايل (الرسم فوقه فبينزل لتحت).
+       الحل: الزرار يختفي وقت ما يكون العنوان تحته بالظبط، ويرجع أول ما يفضى
+       المكان. مفيش تحريك للعنوان، ومفيش تدخّل في تخطيط الصفحة. */
+    guardTitle(b);
     b.addEventListener('click', function () {
       var label = b.textContent;
       b.disabled = true;
