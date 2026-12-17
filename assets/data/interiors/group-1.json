@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 196,
+ "count": 197,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -1641,6 +1641,28 @@
     2019
    ],
    "serve_as": "assets/img/interiors/audi-a4-2019-2024.jpg?v=2"
+  },
+  {
+   "model": "bmw-x1-2023-2027",
+   "file": "assets/img/interiors/bmw-x1-2023-2027.jpg",
+   "title": "BMW X1 U11 cabin head-on: curved display, dash, console with the wireless charging tray, both front seats",
+   "artist": "BMW Group PressClub USA photo compilation T0394853EN_US, image P90465611",
+   "license": "© BMW AG press image, used at the client's direction",
+   "license_class": "editorial",
+   "source_page": "https://content.presspage.com/uploads/3243/249b7537-c95d-42fb-baed-5deb2ff262ab/P90465611_highRes_the-all-new-bmw-x1-x.jpg",
+   "evidence": "official-importer",
+   "years_hit": [
+    2023,
+    2024,
+    2025,
+    2026,
+    2027
+   ],
+   "note": "Frame from press.bmwgroup.com/usa, compilation T0394853EN_US \"The all-new 2023 BMW X1\", image P90465611, 4961x3518 original. Centred 3:2 crop, 4961x3307, trimming 105px top and bottom. Retouched: a phone in the wireless charging tray removed over polygon (2500,2346)-(2704,2338)-(2708,2574)-(2506,2582), filled from the cradle's own plastic. The Chinese galleries only carry the F49 long-wheelbase X1 while Egypt gets the U11, which is why this row had no photograph at all; the maker's own library was the way in. Replaces the frame pulled on 17 Dec for a printed dealer tag hanging in the cabin.",
+   "md5": "3796c4bc8fd52fa798beb1471816ae73",
+   "bytes": 179235,
+   "date": "2026-12-17",
+   "serve_as": "assets/img/interiors/bmw-x1-2023-2027.jpg?v=2"
   }
  ],
  "pulled": [
@@ -1668,20 +1690,6 @@
    "evidence": "title-year",
    "superseded_by": "assets/img/interiors/audi-a4-2019-2024.jpg",
    "superseded_note": "cropped re-add of the same licensed frame landed in bundle ab1e1ca; the pull record stays as history"
-  },
-  {
-   "model": "bmw-x1-2023-2027",
-   "file": "assets/img/interiors/bmw-x1-2023-2027.jpg",
-   "title": "BMW X1 U11 Interior1.jpg",
-   "artist": "Pixelatedfacealex",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File%3ABMW_X1_U11_Interior1.jpg",
-   "evidence": "Commons file names the generation code (U11)",
-   "years_hit": [],
-   "pulled_reason": "A printed dealer tag with a yellow band hangs inside the cabin by the passenger seat",
-   "pulled_at": "2026-12-17",
-   "why": "A printed dealer tag with a yellow band hangs inside the cabin by the passenger seat"
   }
  ]
 }
