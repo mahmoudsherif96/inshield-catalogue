@@ -1384,7 +1384,16 @@
       if (v.getAttribute('data-wired')) return;
       v.setAttribute('data-wired', '1');
       v.addEventListener('play', function () {
-        vids.forEach(function (o) { if (o !== v && !o.paused) o.pause(); });
+        vids.forEach(function (o) {
+          if (o === v || o.paused) return;
+          o.pause();
+          var t = o.closest ? o.closest('.work-tile') : null;
+          if (t) t.classList.remove('is-playing');
+        });
+      });
+      v.addEventListener('pause', function () {
+        var t = v.closest ? v.closest('.work-tile') : null;
+        if (t) t.classList.remove('is-playing');
       });
     });
   }
@@ -1418,8 +1427,11 @@
     if (isVid && /\.mp4($|\?)/i.test(it.src || '')) {
       var capV = bi(it.capAr || it.capEn || '', it.capEn || it.capAr || '');
       return '<figure class="work-tile is-vid is-vert">' +
+        /* من غير controls بتاعة المتصفح: شريط التشغيل فيه قائمة تنزيل بتسلّم
+           ملفاته لأي حد. بدالها غلاف وصورة، ودوسة واحدة تشغّل بالصوت. */
         '<video class="wt-video" src="' + esc(it.src) + '" poster="' + esc(it.poster || '') + '"' +
-        ' preload="none" playsinline controls' + (capV ? ' aria-label="' + esc(it.capAr || it.capEn || '') + '"' : '') + '></video>' +
+        ' preload="none" playsinline' + (capV ? ' aria-label="' + esc(it.capAr || it.capEn || '') + '"' : '') + '></video>' +
+        '<span class="wt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>' +
         (capV ? '<figcaption class="wt-cap">' + capV + '</figcaption>' : '') +
         '</figure>';
     }
@@ -1502,10 +1514,22 @@
   function bindTiles(root) {
     if (!root) return;
     root.addEventListener('click', function (e) {
-      /* الدوس جوه الفيديو نفسه بتاع المشغّل، مش فتح اللايت بوكس */
-      if (e.target.closest && e.target.closest('video')) return;
       var b = e.target.closest ? e.target.closest('.work-tile') : null;
       if (!b) return;
+      /* فيديو الشغل: دوسة تشغّل في مكانه بالصوت، ودوسة تانية توقف. */
+      if (b.classList.contains('is-vid')) {
+        var v = b.querySelector('video');
+        if (!v) return;
+        if (v.paused) {
+          var p = v.play();
+          if (p && p.catch) p.catch(function () {});
+          b.classList.add('is-playing');
+        } else {
+          v.pause();
+          b.classList.remove('is-playing');
+        }
+        return;
+      }
       openLightbox(Number(b.getAttribute('data-i')));
     });
   }
@@ -2144,7 +2168,7 @@
       /* الموديل مقفول لحد ما الماركة تتختار: قايمة 690 عربية من كل ماركة
          مش اختيار، وبعد اختيار الماركة بتيجي موديلاتها هي بس. */
       if (!sb.value) {
-        sm.innerHTML = '<option value="">' + bi('اختار الماركة الأول', 'Choose the make first') + '</option>';
+        sm.innerHTML = '<option value="">' + bi('اختار الموديل', 'Choose the model') + '</option>';
         sm.value = '';
         sm.disabled = true;
         return;

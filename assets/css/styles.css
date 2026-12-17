@@ -2074,6 +2074,7 @@ small, .copy, .foot-credits p { font-size: var(--t12); }
 /* صورة مش بنسبة الكارت (الشعار مثلًا) بتتعرض كاملة على أسود بدل ما تتقص */
 .work-tile.is-contain img { object-fit: contain; background: var(--sf-dark-02, #000); }
 .work-tile .wt-play { position: absolute; inset: 0; display: grid; place-items: center; }
+.work-tile.is-playing .wt-play { display: none; }
 .work-tile .wt-play svg { width: 46px; height: 46px; fill: #fff; opacity: .92;
   filter: drop-shadow(0 2px 10px rgba(0, 0, 0, .55)); }
 .work-tile .wt-cap { position: absolute; inset-inline: 0; inset-block-end: 0; padding: 7px 9px;
