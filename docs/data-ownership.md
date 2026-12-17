@@ -122,3 +122,42 @@ panel's confirmation.
 Hit on 2026-12-17 publishing the two English slide headlines: the served home
 page carried the new strings immediately, the panel's commit returned 401, and
 the repo was mirrored and pushed as `0df0186` minutes later.
+
+## SEO decisions taken on 2026-12-17 (and what is deliberately not done)
+
+Measured state, so nobody re-derives it: 9 fetched routes (/, /brands, /models,
+/work, /material, /electric, /search, /brands/<brand>, /brands/<brand>/<model>)
+each carry a real `<title>`, a meta description and a self-referencing
+canonical; `sitemap.xml` holds 782 URLs; `robots.txt` allows everything except
+`/admin` and `/api`.
+
+**Decision: no English URLs and no hreflang.** There is no `/en/` route (it
+returns the 404 page) and every English string on the site lives behind the
+client-side language toggle, so no English copy is indexable. That is
+deliberate. The shop sells to Egyptian customers who search in Arabic, and
+invented duplicate-content routes put the pages that already earn at risk. The
+toggle stays a client-side preference. Do not add `/en/` routes or `hreflang`
+without the owner asking for them.
+
+**Accepted gap: the kit itself is not in the static HTML.** On
+`/brands/bmw/3-series-2019-2022` the served document has 0 kit grid cells, 0
+badge elements and 0 references to the plate image; the piece list, the badges
+and the drawing all appear only after JS runs. What a non-JS crawler gets is the
+title, the description, the breadcrumb JSON-LD and the intro. Accepted for now
+because Google renders JS and the routes above already carry their metadata;
+revisit only if a route is reported as not indexed.
+
+## Card thumbs are derived from the repo, so a KV-only photo has none
+
+`tools/make-card-thumbs.mjs` walks `dist/assets/img/interiors/*` and writes a
+400px `s/<name>.webp` beside each photo. A photo published through the panel
+lives in KV and never lands in that folder, so it gets no card derivative and
+the card requests a thumb that 404s.
+
+Measured on 2026-12-17 over all 661 rows carrying a cabin photo: 660 card
+thumbs serve 200 and exactly one 404'd - `assets/img/interiors/s/
+admin-mxs2jz1o-7msa6.webp`, the Citroen C3 photo published from the panel that
+evening. Fixed by mirroring the file into the repo at the path it is served from
+and deriving the thumb the same way the build does (commit `6ba8319`), not by
+adding a serve-time thumbnail path. Every panel-published photo needs the same
+mirror for this reason.
