@@ -17450,7 +17450,9 @@
               "canonical": "Center Console"
             }
           ],
-          "interiorKind": "photo"
+          "interiorKind": "photo",
+          "exterior": "assets/img/exteriors/audi-a6-2025-2027.jpg",
+          "exteriorKind": "photo"
         },
         {
           "id": "audi-s8-2020-2027",
@@ -27476,7 +27478,9 @@
               "ar": "الابواب",
               "canonical": "Door Trim"
             }
-          ]
+          ],
+          "exterior": "assets/img/exteriors/kia-sportage-2022-2025.jpg",
+          "exteriorKind": "render"
         }
       ]
     },
@@ -34838,7 +34842,9 @@
               "ar": "التابلو",
               "canonical": "Dashboard Trim"
             }
-          ]
+          ],
+          "exterior": "assets/img/exteriors/zeekr-001-2025-2027.jpg",
+          "exteriorKind": "photo"
         },
         {
           "id": "zeekr-009-2023",
@@ -41658,7 +41664,9 @@
               "ar": "الابواب",
               "canonical": "Door Trim"
             }
-          ]
+          ],
+          "exterior": "assets/img/exteriors/lynk-co-02-2021.jpg",
+          "exteriorKind": "side-profile"
         },
         {
           "id": "lynk-co-z10-2024",
@@ -49260,7 +49268,9 @@
               "ar": "الابواب",
               "canonical": "Door Trim"
             }
-          ]
+          ],
+          "exterior": "assets/img/exteriors/exeed-vx-2020-2023.jpg",
+          "exteriorKind": "photo"
         }
       ]
     },
@@ -58956,7 +58966,9 @@
               "ar": "الابواب",
               "canonical": "Door Trim"
             }
-          ]
+          ],
+          "exterior": "assets/img/exteriors/mini-cooper-countryman-2021-2024.jpg",
+          "exteriorKind": "photo"
         },
         {
           "id": "mini-cooper-hatch-2022-2024",

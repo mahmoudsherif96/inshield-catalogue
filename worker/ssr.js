@@ -141,6 +141,10 @@ function modelBlock(brand, model, cards, wa) {
   const handle = model.handle || '';
   const card = handle && cards && cards.has(handle) ? '/assets/img/cards/' + handle + '.webp?v=3' : '';
   const photo = model.interior ? '/' + String(model.interior).replace(/^\/+/, '') : '';
+  /* عربية من غير صورة صالون: صورتها من برّه هي اللي بتقف في المكان، ومكتوب
+     تحتها «العربية» مش «الصالون»، عشان حد ما يقراهاش على إنها الكابينة. */
+  const ext = model.exterior ? '/' + String(model.exterior).replace(/^\/+/, '') : '';
+  const extAlt = 'صورة ' + ar + (yrs ? ' ' + yrs : '') + ' من برّه / exterior photograph of ' + en;
   const imgAlt = n
     ? 'رسم كيت حماية إن شيلد لـ ' + ar + (yrs ? ' ' + yrs : '') + ' — ' + n + ' قطعة / InShield protection kit drawing for ' + en + (yrs ? ' ' + yrs : '') + ', ' + n + ' pieces'
     : 'إن شيلد — ' + ar + ' ' + en;
@@ -149,7 +153,9 @@ function modelBlock(brand, model, cards, wa) {
      ونفس النقط ونفس الليجنيد، مع سطر بيقول إن الرسم لسه قيد التجهيز. */
   const art = card
     ? '<figure class="ap-art"><img src="' + esc(card) + '" alt="' + esc(imgAlt) + '" width="1116" height="1116" loading="lazy" decoding="async"></figure>'
-    : (photo ? '<figure class="ap-photo"><img src="' + esc(photo) + '" alt="' + esc(imgAlt) + '" width="1200" height="800" loading="lazy" decoding="async"></figure>' : stageArt());
+    : (photo ? '<figure class="ap-photo"><img src="' + esc(photo) + '" alt="' + esc(imgAlt) + '" width="1200" height="800" loading="lazy" decoding="async"></figure>'
+      : (ext ? '<figure class="ap-photo is-ext"><img src="' + esc(ext) + '" alt="' + esc(extAlt) + '" width="1200" height="800" loading="lazy" decoding="async"><figcaption>العربية</figcaption></figure>'
+      : stageArt()));
 
   const waText = n
     ? 'السلام عليكم، عايز كيت حماية ' + ar + (yrs ? ' ' + yrs : '') + ' (' + n + ' قطعة)'

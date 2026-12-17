@@ -2902,6 +2902,9 @@
        عشان أي حد يرفع الصورة تاني ما يلغيش الحكم من غير ما يعرف. */
     if (m && m.photoUnusable) return '';
     if (m && m.interior) return m.interior;
+    /* مفيش صورة صالون: صورة العربية من برّه هي اللي بتتعرض، ومكتوب تحتها
+       «العربية» مش «الصالون». */
+    if (m && m.exterior) return m.exterior;
     var vs = (m && m.variants) || [];
     for (var i = 0; i < vs.length; i++) if (vs[i] && vs[i].interior) return vs[i].interior;
     return '';
@@ -3631,7 +3634,14 @@
 
     if (page && page.png) art = pageFullImg(page, '', true);
     var stagePins = false;
-    if (!(page && page.png)) {
+    /* مفيش بلاطة للعربية دي: صورتها الحقيقية (صالون، أو من برّه لو مفيش صالون)
+       هي اللي بتقف في المكان، والمسرح بييجي آخر حاجة. */
+    var photoIsArt = false;
+    if (!(page && page.png) && modelPhoto(m)) {
+      art = '<img class="km-page is-full" src="' + esc(modelPhoto(m)) + '" alt="' +
+        esc((b.ar + ' ' + m.name).trim()) + '" width="1200" height="800" loading="lazy" decoding="async">';
+      photoIsArt = true;
+    } else if (!(page && page.png)) {
       var PIN = function (n, x, y) {
         return '<span class="kp-pin" style="--x:' + x + '%;--y:' + y + '%">' + n + '</span>';
       };
@@ -3691,10 +3701,10 @@
       '<div class="kit-media">' +
       '<div class="km-main' + (drawOff ? ' is-nodraw' : '') + '" id="kmMain">' + art + '</div>' +
       /* كارت الصالون تحت الرسمة بنفس العرض ونفس البلاطة، ومش بيظهر لو مفيش صورة */
-      (modelPhoto(m) ? '<figure class="km-cabin-card">' +
+      ((modelPhoto(m) && !photoIsArt) ? '<figure class="km-cabin-card">' +
         '<img src="' + esc(modelPhoto(m)) + '" alt="' + esc((b.ar + ' ' + m.name).trim()) + '" loading="lazy" decoding="async">' +
         /* الحقل بيقول الصورة دي إيه: صالون (الافتراضي)، صالون استوديو، ولا صورة العربية نفسها */
-        '<figcaption>' + (m.interiorKind === 'car'
+        '<figcaption>' + ((!m.interior && m.exterior) || m.interiorKind === 'car'
           ? bi('\u0627\u0644\u0639\u0631\u0628\u064a\u0629', 'The car')
           : bi('\u0627\u0644\u0635\u0627\u0644\u0648\u0646', 'The cabin') +
             (m.interiorKind === 'studio' ? ' \u00b7 ' + bi('\u0635\u0648\u0631\u0629 \u0627\u0633\u062a\u0648\u062f\u064a\u0648', 'studio image') : '')) +
