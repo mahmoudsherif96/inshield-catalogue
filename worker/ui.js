@@ -954,7 +954,7 @@ document.getElementById('phfile').addEventListener('change',async function(){
 document.getElementById('phclear').addEventListener('click',function(){
   PH.file='';PH.clear=true;
   document.getElementById('phdrop').className='drop2';
-  setDropText(document.getElementById('phdrop'),'دوس واختار صورة الصالون');
+  setDropText(document.getElementById('phdrop'),'دوس واختار صورة الداخلية');
   paintPhoto({interior:'',draft:null});
 });
 document.getElementById('phback').addEventListener('click',function(){PH.file='';PH.clear=false;if(PH.sel)pickForPhoto(PH.sel);});
@@ -1230,7 +1230,7 @@ function permLabel(id){
   for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i].ar;
   return id;
 }
-var AREA_LABEL={cars:'العربيات',pieces:'قطع الكيت',photos:'صور الصالون',featured:'الأكثر مبيعاً',reviews:'التقييمات',home:'أقسام الرئيسية',theme:'ألوان الموقع',slider:'السلايدر',gallery:'سابقة الأعمال',views:'العدّاد',account:'حسابي',team:'الفريق'};
+var AREA_LABEL={cars:'العربيات',pieces:'قطع الكيت',photos:'صور الداخلية',featured:'الأكثر مبيعاً',reviews:'التقييمات',home:'أقسام الرئيسية',theme:'ألوان الموقع',slider:'السلايدر',gallery:'سابقة الأعمال',views:'العدّاد',account:'حسابي',team:'الفريق'};
 function showArea(id){
   [].forEach.call(document.querySelectorAll('.area'),function(a){a.classList.toggle('on',a.getAttribute('data-area')===id);});
   [].forEach.call(document.querySelectorAll('#anav [data-go]'),function(b){b.classList.toggle('on',b.getAttribute('data-go')===id);});
@@ -1674,14 +1674,14 @@ border-radius:12px;padding:10px;background:var(--panel)}
 
   <div class="area" data-area="photos">
   <section class="card" data-perm="cars.media,cars.edit">
-    <h2>صور الصالون</h2>
+    <h2>صور الداخلية</h2>
     <p class="muted" style="margin:0 0 12px">اختار عربية، وحدّد صورتها. الصورة بتتحفظ في مسودة الأول، والنشر بيخليها تبان على الموقع في نفس اللحظة. النسخة اللي في الريبو بتتكتب كمان لما التوكن يشتغل، و merge-interiors بيربطها بالعربية وقت الديبلوي.</p>
     <input id="phq" placeholder="دوّر باسم العربية أو الماركة" style="margin-bottom:10px">
     <div class="list" id="phres"></div>
     <div id="phedit" hidden>
       <h2 style="margin-top:20px" id="phtitle">—</h2>
       <div id="phcur" style="margin-bottom:12px"></div>
-      <div class="drop2" id="phdrop">دوس واختار صورة الصالون<input id="phfile" type="file" accept="image/*" hidden></div>
+      <div class="drop2" id="phdrop">دوس واختار صورة الداخلية<input id="phfile" type="file" accept="image/*" hidden></div>
       <p class="err" id="pherr"></p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
         <button class="primary" id="phsave" type="button">احفظ في المسودة</button>
