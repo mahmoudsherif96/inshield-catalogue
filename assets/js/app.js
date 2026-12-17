@@ -3554,6 +3554,24 @@
     return pageFullImg(pg, extra, true);
   }
 
+  /* كارت الصالون: صورة الكابينة + سطرين تحتها (نوع الصورة واسم العربية)
+     + سطر الكابشن لو الصف عنده واحد. نفس الكارت بيتستخدم في صفحة الكيت
+     وفي صفحة «مفيش رسم»، عشان الصورة والكابشن يبانوا في الحالتين. */
+  function cabinCardHTML(b, m) {
+    if (!modelPhoto(m)) return '';
+    return '<figure class="km-cabin-card">' +
+      '<img src="' + esc(modelPhoto(m)) + '" alt="' + esc((b.ar + ' ' + m.name).trim()) + '" loading="lazy" decoding="async">' +
+      '<figcaption>' + ((!m.interior && m.exterior) || m.interiorKind === 'car'
+        ? bi('\u0627\u0644\u0639\u0631\u0628\u064a\u0629', 'The car')
+        : bi('\u0627\u0644\u0635\u0627\u0644\u0648\u0646', 'The cabin') +
+          (m.interiorKind === 'studio' ? ' \u00b7 ' + bi('\u0635\u0648\u0631\u0629 \u0627\u0633\u062a\u0648\u062f\u064a\u0648', 'studio image') : '')) +
+      ' <span class="km-cabin-m" dir="ltr">' + esc(latLine(b, m)) + '</span></figcaption>' +
+      (m.interiorCaption && (m.interiorCaption.ar || m.interiorCaption.en)
+        ? '<span class="km-cabin-cap">' + esc(LANG === 'en' ? (m.interiorCaption.en || m.interiorCaption.ar) : (m.interiorCaption.ar || m.interiorCaption.en)) + '</span>'
+        : '') +
+      '</figure>';
+  }
+
   function kitNoSheetHTML(b, m) {
     var yrs = yearsLabel(m);
     var nameAr = (b.ar + ' ' + m.name).replace(/\s+/g, ' ').trim();
@@ -3585,7 +3603,7 @@
       (trimList ? '<p class="ki-meta">' + bi('\u0627\u0644\u0641\u0626\u0627\u062a:\u00a0', 'Trims:\u00a0') +
         '<span dir="ltr">' + trimList + '</span></p>' : '') +
       '</div>' +
-      '<div class="ki-stage">' + (pg ? pageFullImg(pg, '', true) : kpStageHTML(m)) + '</div>' +
+      '<div class="ki-stage">' + (pg ? pageFullImg(pg, '', true) : (modelPhoto(m) ? cabinCardHTML(b, m) : kpStageHTML(m))) + '</div>' +
       kpPickHTML(m) +
       modeBlockHTML() +
       '<div class="ki-contacts">' +
@@ -3793,18 +3811,7 @@
       '<div class="kit-media">' +
       '<div class="km-main' + (drawOff ? ' is-nodraw' : '') + '" id="kmMain">' + art + '</div>' +
       /* كارت الصالون تحت الرسمة بنفس العرض ونفس البلاطة، ومش بيظهر لو مفيش صورة */
-      ((modelPhoto(m) && !photoIsArt) ? '<figure class="km-cabin-card">' +
-        '<img src="' + esc(modelPhoto(m)) + '" alt="' + esc((b.ar + ' ' + m.name).trim()) + '" loading="lazy" decoding="async">' +
-        /* الحقل بيقول الصورة دي إيه: صالون (الافتراضي)، صالون استوديو، ولا صورة العربية نفسها */
-        '<figcaption>' + ((!m.interior && m.exterior) || m.interiorKind === 'car'
-          ? bi('\u0627\u0644\u0639\u0631\u0628\u064a\u0629', 'The car')
-          : bi('\u0627\u0644\u0635\u0627\u0644\u0648\u0646', 'The cabin') +
-            (m.interiorKind === 'studio' ? ' \u00b7 ' + bi('\u0635\u0648\u0631\u0629 \u0627\u0633\u062a\u0648\u062f\u064a\u0648', 'studio image') : '')) +
-        ' <span class="km-cabin-m" dir="ltr">' + esc(latLine(b, m)) + '</span></figcaption>' +
-          /* سطر الكابشن: بيظهر بس لما الصف عنده كابشن، ومفيش أي مساحة محجوزة من غيره */
-          (m.interiorCaption && (m.interiorCaption.ar || m.interiorCaption.en)
-            ? '<span class="km-cabin-cap">' + esc(LANG === 'en' ? (m.interiorCaption.en || m.interiorCaption.ar) : (m.interiorCaption.ar || m.interiorCaption.en)) + '</span>'
-            : '') + '</figure>' : '') +
+      (photoIsArt ? '' : cabinCardHTML(b, m)) +
       ((page && page.png) ? '' : '<p class="km-note">' + (stagePins ? bi('\u0645\u0646 \u0641\u064a\u0644\u0645 \u0625\u0646 \u0634\u064a\u0644\u062f \u00b7 \u0627\u0644\u0631\u0633\u0645 \u0642\u064a\u062f \u0627\u0644\u062a\u062c\u0647\u064a\u0632', 'From the InShield film \u00b7 drawing in preparation') : bi('\u0627\u0644\u0631\u0633\u0645 \u0642\u064a\u062f \u0627\u0644\u062a\u062c\u0647\u064a\u0632', 'Drawing in preparation')) + '</p>') +
       '</div>' +
 
