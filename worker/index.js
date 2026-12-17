@@ -657,8 +657,23 @@ async function readDraft(env) {
   return draft && Array.isArray(draft.models) ? draft : { models: [], updatedAt: null };
 }
 
+/* الملف اللي بيتبعت للزوار ما بيسَمّيش المورّد: بنشيل حقول المصدر من النسخة
+   اللي بتتقرا، والنسخة اللي في الريبو بتفضل زي ما هي للسجل. نفس اللي بيعمله
+   tools/strip-supplier-refs.mjs في البيلد، هنا كضمان إن اللي بيتقدّم نضيف. */
+function stripSupplier(cat) {
+  if (!cat) return cat;
+  const blocks = [cat.source, cat._meta && cat._meta.source].filter(Boolean);
+  for (const src of blocks) for (const k of ['generated_from', 'join_key']) if (k in src) delete src[k];
+  for (const b of cat.brands || []) for (const m of b.models || []) {
+    if ('sheet' in m) delete m.sheet;
+    for (const r of m.kitRows || []) if ('sheet' in r) delete r.sheet;
+  }
+  return cat;
+}
+
 async function mergedCatalogue(env, request) {
   const data = await assetJson(env, request, '/assets/data/catalogue.json');
+  stripSupplier(data);
   if (!data) return env.ASSETS.fetch(request);
   let rows = [];
   try {
