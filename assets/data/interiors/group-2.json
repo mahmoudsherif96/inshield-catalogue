@@ -1,6 +1,6 @@
 {
  "note": "group-2 interiors: sourced by brand group (Cadillac, Volkswagen, Haval, Changan, Kia, Geely, Land Rover, BAIC, Chevrolet, Porsche, Skoda, Zeekr, Citroen, GAC, Peugeot, Toyota, Bentley, Deepal). One photo may serve several catalogue rows of the same generation; shares_cabin_with records which. Sources are Wikimedia Commons plus, where marked evidence=official-importer, the Egyptian importer gallery; every photo was inspected by eye.",
- "count": 139,
+ "count": 146,
  "entries": [
   {
    "model": "bentley-bentayga-2021-2024",
@@ -1819,6 +1819,170 @@
    "years_hit": [
     2023
    ]
+  },
+  {
+   "model": "land-rover-range-rover-sport-2018-2022",
+   "file": "assets/img/interiors/land-rover-range-rover-sport-2018-2022.jpg",
+   "title": "composed 1200x800 cabin card, source not recorded",
+   "artist": "unknown",
+   "license": "unknown - recorded as unknown rather than guessed",
+   "license_class": "unknown",
+   "source_page": "",
+   "evidence": "none",
+   "years_hit": [],
+   "note": "Provenance unknown. The file was added in commit c889227 on 2026-12-16 with no ledger entry and no source recorded: that commit has an empty body, and the image itself carries no EXIF, XMP or URL. What is known is only what the file is - a composed 1200x800 card - so the source is recorded as unknown rather than guessed. Recovering it needs whoever supplied the card to say where it came from.",
+   "md5": "8f8facad790450084bf332f231a65a6d",
+   "bytes": 197886,
+   "date": "2026-12-17",
+   "backfilled": "true"
+  },
+  {
+   "model": "skoda-enyaq-iv-interior-protection-kit-2021-2026",
+   "file": "assets/img/interiors/skoda-enyaq-iv-interior-protection-kit-2021-2026.jpg",
+   "title": "composed 1200x800 cabin card, source not recorded",
+   "artist": "unknown",
+   "license": "unknown - recorded as unknown rather than guessed",
+   "license_class": "unknown",
+   "source_page": "",
+   "evidence": "none",
+   "years_hit": [],
+   "note": "Provenance unknown. The file was added in commit c889227 on 2026-12-16 with no ledger entry and no source recorded: that commit has an empty body, and the image itself carries no EXIF, XMP or URL. What is known is only what the file is - a composed 1200x800 card - so the source is recorded as unknown rather than guessed. Recovering it needs whoever supplied the card to say where it came from.",
+   "md5": "b91c13f67071c02d97b950a03067304a",
+   "bytes": 227083,
+   "date": "2026-12-17",
+   "backfilled": "true"
+  },
+  {
+   "model": "skoda-superb-2016-2024",
+   "file": "assets/img/interiors/skoda-superb-2016-2024.jpg",
+   "title": "composed 1200x800 cabin card, source not recorded",
+   "artist": "unknown",
+   "license": "unknown - recorded as unknown rather than guessed",
+   "license_class": "unknown",
+   "source_page": "",
+   "evidence": "none",
+   "years_hit": [],
+   "note": "Provenance unknown. The file was added in commit c889227 on 2026-12-16 with no ledger entry and no source recorded: that commit has an empty body, and the image itself carries no EXIF, XMP or URL. What is known is only what the file is - a composed 1200x800 card - so the source is recorded as unknown rather than guessed. Recovering it needs whoever supplied the card to say where it came from.",
+   "md5": "4bc9e0e884af0b88ebd8cb697f2def4b",
+   "bytes": 201781,
+   "date": "2026-12-17",
+   "backfilled": "true"
+  },
+  {
+   "model": "toyota-rav4-2019-2024",
+   "file": "assets/img/interiors/toyota-rav4-2019-2024.jpg",
+   "title": "composed 1200x800 cabin card, source not recorded",
+   "artist": "unknown",
+   "license": "unknown - recorded as unknown rather than guessed",
+   "license_class": "unknown",
+   "source_page": "",
+   "evidence": "none",
+   "years_hit": [],
+   "note": "Provenance unknown. The file was added in commit c889227 on 2026-12-16 with no ledger entry and no source recorded: that commit has an empty body, and the image itself carries no EXIF, XMP or URL. What is known is only what the file is - a composed 1200x800 card - so the source is recorded as unknown rather than guessed. Recovering it needs whoever supplied the card to say where it came from.",
+   "md5": "d5b4ec8d2940ce20f07a43878bc6bcbf",
+   "bytes": 177058,
+   "date": "2026-12-17",
+   "backfilled": "true"
+  },
+  {
+   "model": "toyota-c-hr-2019-2024",
+   "file": "assets/img/interiors/toyota-c-hr-2019-2024.jpg",
+   "title": "composed 1200x800 cabin card, source not recorded",
+   "artist": "unknown",
+   "license": "unknown - recorded as unknown rather than guessed",
+   "license_class": "unknown",
+   "source_page": "",
+   "evidence": "none",
+   "years_hit": [],
+   "note": "Provenance unknown. The file was added in commit c889227 on 2026-12-16 with no ledger entry and no source recorded: that commit has an empty body, and the image itself carries no EXIF, XMP or URL. What is known is only what the file is - a composed 1200x800 card - so the source is recorded as unknown rather than guessed. Recovering it needs whoever supplied the card to say where it came from.",
+   "md5": "89c4abbed67992fc838f25b9752387cd",
+   "bytes": 194063,
+   "date": "2026-12-17",
+   "backfilled": "true"
+  },
+  {
+   "model": "deepal-g318-2024-2027",
+   "file": "assets/img/interiors/deepal-g318-2024-2027.jpg",
+   "title": "composed 1200x800 cabin card, source not recorded",
+   "artist": "unknown",
+   "license": "unknown - recorded as unknown rather than guessed",
+   "license_class": "unknown",
+   "source_page": "",
+   "evidence": "none",
+   "years_hit": [],
+   "note": "Provenance unknown. The file was added in commit c889227 on 2026-12-16 with no ledger entry and no source recorded: that commit has an empty body, and the image itself carries no EXIF, XMP or URL. What is known is only what the file is - a composed 1200x800 card - so the source is recorded as unknown rather than guessed. Recovering it needs whoever supplied the card to say where it came from.",
+   "md5": "ba4297da83eeac57418ffc380ebb4c1d",
+   "bytes": 166457,
+   "date": "2026-12-17",
+   "backfilled": "true"
+  },
+  {
+   "model": "rolls-royce-cullinan-2019-2023",
+   "file": "assets/img/interiors/rolls-royce-cullinan-2019-2023.jpg",
+   "title": "composed 1200x800 cabin card, source not recorded",
+   "artist": "unknown",
+   "license": "unknown - recorded as unknown rather than guessed",
+   "license_class": "unknown",
+   "source_page": "",
+   "evidence": "none",
+   "years_hit": [],
+   "note": "Provenance unknown. The file was added in commit c889227 on 2026-12-16 with no ledger entry and no source recorded: that commit has an empty body, and the image itself carries no EXIF, XMP or URL. What is known is only what the file is - a composed 1200x800 card - so the source is recorded as unknown rather than guessed. Recovering it needs whoever supplied the card to say where it came from.",
+   "md5": "3b40268b8551fa5c177dce58fba05393",
+   "bytes": 181104,
+   "date": "2026-12-17",
+   "backfilled": "true"
+  },
+  {
+   "model": "lexus-es-2019-2024",
+   "file": "assets/img/interiors/lexus-es-2019-2024.jpg",
+   "title": "composed 1200x800 cabin card, source not recorded",
+   "artist": "unknown",
+   "license": "unknown - recorded as unknown rather than guessed",
+   "license_class": "unknown",
+   "source_page": "",
+   "evidence": "none",
+   "years_hit": [],
+   "note": "Provenance unknown. The file was added in commit c889227 on 2026-12-16 with no ledger entry and no source recorded: that commit has an empty body, and the image itself carries no EXIF, XMP or URL. What is known is only what the file is - a composed 1200x800 card - so the source is recorded as unknown rather than guessed. Recovering it needs whoever supplied the card to say where it came from.",
+   "md5": "09f083c80f25aaae603b230a35916439",
+   "bytes": 215757,
+   "date": "2026-12-17",
+   "backfilled": "true"
+  },
+  {
+   "model": "porsche-macan-protection-kit-2019-2021",
+   "file": "assets/img/interiors/porsche-macan-protection-kit-2019-2021.jpg",
+   "title": "Porsche Macan cabin head-on: dash, centre screen, console and shifter, both front seats and door cards",
+   "artist": "Autohome (汽车之家) interior gallery, 2020款, series 2838 spec 49857",
+   "license": "© Autohome (汽车之家), not licensed for redistribution; gallery image used at the client's direction",
+   "license_class": "editorial",
+   "source_page": "https://car.autohome.com.cn/pic/series/2838-10.html",
+   "evidence": "gallery-site",
+   "years_hit": [
+    2020
+   ],
+   "note": "Frame from autohome series 2838, spec 49857 (2020款), gallery frame 43, 1920x1440 original. Crop is top-anchored (y 0-1280, full width) rather than centred so the top of the steering wheel rim is not cut; do not re-crop this one centred. Replaces the frame that came off this row on 17 Dec for paper on both front seats, a pre-facelift cabin against a 2019-2021 row, and a BMW visible through the windscreen.",
+   "md5": "a39597810c686c304e2dab99a8c38636",
+   "bytes": 173679,
+   "date": "2026-12-17",
+   "serve_as": "assets/img/interiors/porsche-macan-protection-kit-2019-2021.jpg?v=2"
+  },
+  {
+   "model": "haval-dargo-2022",
+   "file": "assets/img/interiors/haval-dargo-2022.jpg",
+   "title": "Haval Dargo cabin head-on: dash, centre screen, console and shifter, both front seats",
+   "artist": "Autohome (汽车之家) interior gallery, 2022款, series 5770 spec 57157",
+   "license": "© Autohome (汽车之家), not licensed for redistribution; gallery image used at the client's direction",
+   "license_class": "editorial",
+   "source_page": "https://car.autohome.com.cn/pic/series/5770-10.html",
+   "evidence": "gallery-site",
+   "years_hit": [
+    2022
+   ],
+   "note": "Frame from autohome series 5770, spec 57157 (2022款), gallery frame 1, 1920x1440 original. Centred crop; the watermark falls outside it. Not retouched. Replaces the 2025 Dargo frame that came off this row on 17 Dec for being the wrong generation on a 2022-only row.",
+   "md5": "099ad98a9ba06a196180d4f01c46a721",
+   "bytes": 188918,
+   "date": "2026-12-17",
+   "serve_as": "assets/img/interiors/haval-dargo-2022.jpg?v=2"
   }
  ],
  "pulled": [
@@ -1853,21 +2017,6 @@
    "pulled_reason": "A white sheet lies over the dash inside the cabin; paperwork in the cabin fails the standard",
    "pulled_at": "2026-12-17",
    "why": "A white sheet lies over the dash inside the cabin; paperwork in the cabin fails the standard"
-  },
-  {
-   "model": "porsche-macan-protection-kit-2019-2021",
-   "file": "assets/img/interiors/porsche-macan-protection-kit-2019-2021.jpg",
-   "title": "Porsche Macan interior.jpg",
-   "artist": "TTTNIS",
-   "license": "CC0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Porsche_Macan_interior.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/7/70/Porsche_Macan_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": [],
-   "pulled_reason": "Paper on both front seats inside the cabin, a pre-facelift cabin against a 2019-2021 row, and a BMW visible through the windscreen",
-   "pulled_at": "2026-12-17",
-   "why": "Paper on both front seats inside the cabin, a pre-facelift cabin against a 2019-2021 row, and a BMW visible through the windscreen"
   },
   {
    "model": "land-rover-range-rover-interior-protection-kit-2023-2024",
@@ -1922,21 +2071,6 @@
    "why": "badge: the wheel carries the Roewe R, which is not the badge of the marque on the row. Sister product sold under a different badge in Egypt; the cabin matches, the badge does not."
   },
   {
-   "model": "haval-dargo-2022",
-   "file": "assets/img/interiors/haval-dargo-2022.jpg",
-   "title": "2025 Haval Dargo Premium 4WD interior.jpg",
-   "artist": "Throwawayacc222",
-   "license": "CC0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File:2025_Haval_Dargo_Premium_4WD_interior.jpg",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/2025_Haval_Dargo_Premium_4WD_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "evidence": "commons-category",
-   "years_hit": [],
-   "md5": "bce00e33f5851581e03dacde30bde558",
-   "date": "2026-12-17",
-   "why": "wrong generation: the frame is a 2025 Haval Dargo on a row that is 2022 only, so it shows a later car's cabin than the row sells."
-  },
-  {
    "model": "haval-f7x-interior-protection-kit-2022",
    "file": "assets/img/interiors/haval-f7x-interior-protection-kit-2022.jpg",
    "title": "2025 Haval F7x Premium 4WD interior.jpg",
@@ -1949,7 +2083,8 @@
    "years_hit": [],
    "md5": "0245fec216bfa0446b5c04b1dd71cf0c",
    "date": "2026-12-17",
-   "why": "wrong generation: the frame is a 2025 Haval F7x on a row that is 2022 only, so it shows a later car's cabin than the row sells."
+   "why": "wrong generation: the frame is a 2025 Haval F7x on a row that is 2022 only, so it shows a later car's cabin than the row sells.",
+   "now_shows": "drawing, 3 pieces, no photograph; the jpg and the card thumbnail both 404"
   },
   {
    "model": "geely-coolray-2027",
@@ -1965,7 +2100,8 @@
    "serve_as": "assets/img/interiors/geely-coolray-2027.jpg?v=2",
    "md5": "9d84e752a693211f1919d9fe64d8dcfc",
    "date": "2026-12-17",
-   "why": "wrong generation: the frame is a 2024 Coolray on a 2027 row, an earlier car's cabin than the row sells."
+   "why": "wrong generation: the frame is a 2024 Coolray on a 2027 row, an earlier car's cabin than the row sells.",
+   "now_shows": "drawing, 7 pieces, no photograph; the jpg and the card thumbnail both 404"
   }
  ],
  "superseded_entries": [
