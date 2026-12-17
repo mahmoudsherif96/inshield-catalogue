@@ -65,7 +65,12 @@ const shipped = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/data/slides.j
 
 /* ---------- 1. الصفحة قبل أي نشر: السلايدر زي ملفه ---------- */
 let html = await home();
-check('with nothing published the slider is the page file', html === baseHtml, { got: html.length, want: baseHtml.length });
+/* الرئيسية بقت بتحمل أقسامها من السيرفر كمان، فالمقارنة الحرفية مع الملف
+   مش صالحة. اللي يهم هنا إن قسم السلايدر نفسه هو اللي في الملف. */
+const sliderRe = /<section class="hero"[^>]*>[\s\S]*?<\/section>/;
+const pageSlider = (sliderRe.exec(html) || [''])[0];
+const fileSlider = (sliderRe.exec(baseHtml) || [''])[0];
+check('with nothing published the slider is the page file', pageSlider.length > 0 && pageSlider === fileSlider, { got: pageSlider.length, want: fileSlider.length });
 
 /* ---------- 2. النشر مع توكن مرفوض ---------- */
 const ghReal = globalThis.fetch;

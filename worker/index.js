@@ -8,7 +8,7 @@
    Storage: KV namespace bound as CATALOGUE_KV (keys: live:v1, draft:v1, img:<file>).
 */
 import { loginPage, panelPage, LOGIN_JS, PANEL_JS } from './ui.js';
-import { piecesPhrase } from './ssr.js';
+import { piecesPhrase, homeBlocks, fillHome } from './ssr.js';
 import { validateSlides, replaceSlider, KINDS as SLIDE_KINDS, MAX_SLIDES } from './slides.js';
 import { validateItems, MAX_ITEMS } from './gallery.js';
 import { pathFor, brandPath, buildIndex, resolve as resolvePath, SECTIONS } from './routes.js';
@@ -1282,6 +1282,23 @@ async function homePage(env, request, path) {
       if (next === null) throw new Error('مش لاقي قسم السلايدر في الصفحة');
       html = next;
     }
+    /* الأقسام في الرد نفسه: الأكثر مبيعاً، الأقسام، الماركات، سابقة الأعمال،
+       والقطع. من غيرها الصفحة بتوصل فاضية لحد ما الكتالوج (٩٠٠ ك.ب) يوصل في
+       المتصفح، وده اللي العميل شافه صفحة بيضا. لو حاجة فشلت هنا الصفحة تفضل
+       زي ما هي والجافاسكريبت بيرسمها، فمفيش صفحة بتقف. */
+    try {
+      const cat = await assetJson(env, request, '/assets/data/catalogue.json');
+      if (cat && cat.brands && cat.brands.length) {
+        const gal = await assetJson(env, request, '/assets/data/gallery.json');
+        const logoDoc = await assetJson(env, request, '/assets/data/brand-logos.json');
+        html = fillHome(html, homeBlocks({
+          cat,
+          cards: await cardSet(env, request),
+          gallery: (gal && gal.items) || [],
+          logos: (logoDoc && logoDoc.brands) || {}
+        }));
+      }
+    } catch (e) { /* الأقسام مش سبب يوقف الرئيسية */ }
   } catch (e) {
     reason = String((e && e.message) || e);
     html = null;

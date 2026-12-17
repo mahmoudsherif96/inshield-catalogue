@@ -62,9 +62,28 @@ let r = await call('/api/admin/login', { method: 'POST', headers: J(), body: JSO
 const cookie = (r.headers.get('set-cookie') || '').split(';')[0];
 const owner = (p, o) => call(p, Object.assign({}, o, { headers: Object.assign({ cookie }, (o && o.headers) || {}) }));
 
-/* ---------- 1. مفيش قايمة: الصفحة زي ملفها بالحرف ---------- */
+/* الأقسام بقت بتترسم على السيرفر، فالصفحة = الملف + الأقسام الخمسة.
+   بنحسب المتوقع بنفس الدالة، فالاختبار بيثبت إن السيرفر عمل التحويل ده وبس. */
+const { homeBlocks, fillHome } = await import(path.join(ROOT, 'worker/ssr.js'));
+const catData = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/data/catalogue.json'), 'utf8'));
+const galData = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/data/gallery.json'), 'utf8'));
+const logoData = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/data/brand-logos.json'), 'utf8'));
+const manData = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/data/pages-manifest.json'), 'utf8'));
+const cardHandles = new Set((manData.pages || []).filter((p) => p.handle && p.card && !p.missingFile).map((p) => p.handle));
+const expectHome = (base) => fillHome(base, homeBlocks({
+  cat: catData, cards: cardHandles,
+  gallery: galData.items || [], logos: logoData.brands || {}
+}));
+
+/* ---------- 1. مفيش قايمة: الملف زي ما هو + الأقسام الخمسة ---------- */
 let html = await home();
-check('with no list the page is the file, byte for byte', html === baseHtml, { got: html.length, want: baseHtml.length });
+check('with no list the page is the file plus the five server-rendered sections', html === expectHome(baseHtml), { got: html.length, want: expectHome(baseHtml).length });
+const cardCount = (html.match(/class="(?:feat-card|brand-card)[^"]*ssr-card/g) || []).length;
+check('the served home carries real cards, not an empty shell', cardCount > 0, cardCount);
+check('brand names are in the home HTML itself', html.indexOf(catData.brands[0].ar) !== -1, catData.brands[0].ar);
+check('the category tiles are in the home HTML', /id="catGrid"><a class="cat-tile/.test(html));
+check('the pieces block is in the home HTML', /id="kitGrid"><div class="pieces-ref-wrap"/.test(html));
+check('the home HTML stays under 150KB', html.length < 150 * 1024, html.length);
 
 /* ---------- 2. النشر: القسم بيتغير والباقي ما بيتلمسش ---------- */
 const good = {
@@ -88,7 +107,7 @@ html = await home();
 check('the served page shows the new heading', html.indexOf('الماتريال بتاعتنا') !== -1);
 check('the served page shows the new paragraph', html.indexOf('شرح جديد للماتريال.') !== -1);
 const stripped = (h) => h.replace(sectionRe, '');
-check('every other section is byte for byte the file', stripped(html) === stripped(baseHtml));
+check('every other section is byte for byte the file', stripped(html) === stripped(expectHome(baseHtml)));
 
 /* ---------- 3. بريك ١: حقل فاضي ---------- */
 const emptyField = JSON.parse(JSON.stringify(good));

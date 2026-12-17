@@ -17429,7 +17429,7 @@
               ]
             }
           ],
-          "interior": "",
+          "interior": "assets/img/interiors/audi-a6-2025-2027.jpg",
           "pieces": [
             {
               "n": "1",
@@ -17449,7 +17449,8 @@
               "ar": "الكونسول الوسطي",
               "canonical": "Center Console"
             }
-          ]
+          ],
+          "interiorKind": "photo"
         },
         {
           "id": "audi-s8-2020-2027",

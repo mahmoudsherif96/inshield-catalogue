@@ -318,3 +318,106 @@ export function buildSsr(opts) {
   } catch (e) { return ''; }
   return '';
 }
+
+
+/* ---------- الرئيسية: الأقسام في الرد نفسه ----------
+   الرئيسية كانت بتوصل فاضية، والجافاسكريبت بيرسم الأقسام بعد ما الكتالوج
+   (٩٠٠ ك.ب) يوصل، فالصفحة على نت ضعيف بتفضل شل. الدالة دي بتكتب نفس الأقسام
+   في الـHTML اللي بيرجع من السيرفر؛ app.js بيعيد رسمها زي ما هي لما يشتغل،
+   فمفيش نسختين. */
+export function homeBlocks(opts) {
+  const cat = opts.cat || {};
+  const cards = opts.cards || new Set();
+  const gallery = opts.gallery || [];
+  const logos = opts.logos || {};
+  const brands = (cat.brands || []).filter((b) => b && b.id);
+  const out = { featured: '', cats: '', brands: '', work: '', pieces: '' };
+
+  /* الأكثر مبيعاً: نفس قاعدة app.js، الكارت لازم يكون معاه صورة (كارت مرسوم) */
+  const byId = new Map(brands.map((b) => [b.id, b]));
+  const feat = [];
+  for (const key of (cat.featured || [])) {
+    const parts = String(key).split('/');
+    const b = byId.get(parts[0]);
+    const m = b && parts[1] ? (b.models || []).find((x) => x.id === parts[1]) : null;
+    if (!b || !m) continue;
+    const handle = m.handle || m.id;
+    if (!cards.has(handle)) continue;
+    feat.push([b, m, handle]);
+  }
+  out.featured = feat.slice(0, 12).map(([b, m, handle]) => {
+    const href = esc(pathFor(b.id, m.id));
+    const yrs = yearsText(m);
+    const ar = esc(nameAr(b, m));
+    return '<article class="feat-card is-photo ssr-card">' +
+      '<a class="fc-img" href="' + href + '"><img loading="lazy" decoding="async" src="/assets/img/cards/' + esc(handle) + '.webp?v=3" alt="' + ar + '"></a>' +
+      '<div class="fc-body"><a class="fc-name" href="' + href + '">' + ar + '</a>' +
+      '<span class="fc-ar" dir="ltr">' + esc(nameEn(b, m)) + '</span>' +
+      (yrs ? '<span class="fc-years">' + esc(yrs) + '</span>' : '') + '</div></article>';
+  }).join('');
+
+  /* الأقسام: نفس كروت app.js، بلينكات حقيقية مش hash */
+  const CATS = [
+    ['سيارات', '/models', '/assets/img/hero/car-1.jpg'],
+    ['سيارات كهربائية', '/electric', '/assets/img/hero/ev-d.jpg'],
+    ['شحن لجميع المحافظات', '/models', '/assets/img/hero/ship-d.jpg'],
+    ['التركيب عند المنزل', '/models', '/assets/img/hero/home-d.jpg']
+  ];
+  out.cats = CATS.map(([label, href, img]) =>
+    '<a class="cat-tile cat-tile--svc" href="' + href + '">' +
+    '<span class="cat-photo"><img src="' + img + '" alt="" loading="lazy" decoding="async"></span>' +
+    '<span class="cat-name">' + esc(label) + '</span></a>').join('');
+
+  /* الماركات: كلها، أبجدي عربي زي قايمة الصفحة */
+  const sorted = brands.slice().sort((x, y) => String(x.ar || x.name || '').localeCompare(String(y.ar || y.name || ''), 'ar'));
+  out.brands = sorted.map((b) => {
+    const L = logos[b.id];
+    const mark = (L && L.file)
+      ? '<span class="bl' + (L.plate === 'dark' ? ' is-dark' : '') + '"><img src="' + esc(L.file) + '" alt="" width="192" height="192" loading="lazy" decoding="async"></span>'
+      : '<span class="bl is-empty" aria-hidden="true"></span>';
+    return '<a class="brand-card ssr-card" href="' + esc(brandPath(b.id)) + '">' + mark +
+      '<span class="ar">' + esc(b.ar || b.name || '') + '</span>' +
+      '<span class="en" dir="ltr">' + esc(b.name || '') + '</span>' +
+      '<span class="cnt">' + (b.models || []).length + ' موديل</span></a>';
+  }).join('');
+
+  /* سابقة الأعمال: أول تلاتة، وكلها بتودي على صفحة الشغل */
+  out.work = gallery.slice(0, 3).map((it) => {
+    const shot = it.type === 'video' ? (it.poster || '') : (it.src || '');
+    const cap = it.capAr || it.capEn || '';
+    const img = shot
+      ? '<img decoding="async" src="/' + esc(String(shot).replace(/^\/+/, '')) + '" alt="' + esc(cap) + '">'
+      : '<span class="wt-noimg"></span>';
+    return '<a class="work-tile is-photo" href="/work">' + img + (cap ? '<span class="wt-cap">' + esc(cap) + '</span>' : '') + '</a>';
+  }).join('');
+
+  /* القطع: نفس اللي app.js بيرسمه، صورة القطع وتحت منها التلات أصناف */
+  const PIECES = ['الشاشات', 'العدادات', 'البيانو بلاك'];
+  out.pieces = '<div class="pieces-ref-wrap">' +
+    '<a class="pieces-ref-btn" href="/assets/img/pieces/interior-pieces.jpg?v=2" target="_blank" rel="noopener">' +
+    '<img class="pieces-ref" src="/assets/img/pieces/interior-pieces.jpg?v=2" alt="" width="1072" height="960" decoding="async">' +
+    '<span class="pieces-zoom">دوس للتكبير</span></a></div>' +
+    '<div class="group-list is-three">' + PIECES.map((k) => '<article class="group-card"><h3>' + esc(k) + '</h3></article>').join('') + '</div>';
+
+  return out;
+}
+
+/* يحط الأقسام جوه الشل. حاوية مش موجودة = الصفحة تفضل زي ما هي. */
+export function fillHome(html, blocks) {
+  /* كل استبدال بيبدأ من الناتج اللي قبله، مش من الصفحة الأصلية، وإلا كل
+     حاوية بتمسح اللي قبلها. */
+  const put = (src, tag, id, inner) => {
+    if (!inner) return src;
+    const re = new RegExp('(<' + tag + '[^>]*id="' + id + '"[^>]*>)(</' + tag + '>)');
+    if (!re.test(src)) return src;
+    return src.replace(re, (m, open) => open + inner + '</' + tag + '>');
+  };
+  let out = html;
+  out = put(out, 'div', 'featuredGrid', blocks.featured);
+  out = put(out, 'div', 'catGrid', blocks.cats);
+  out = put(out, 'div', 'brandGrid', blocks.brands);
+  out = put(out, 'div', 'workStripGrid', blocks.work);
+  out = put(out, 'div', 'kitGrid', blocks.pieces);
+  if (blocks.work) out = out.replace('<section class="section" id="workStrip" hidden>', '<section class="section" id="workStrip">');
+  return out;
+}
