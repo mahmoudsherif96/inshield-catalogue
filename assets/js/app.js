@@ -2954,7 +2954,7 @@
        الكارت بيقول حالته بدل ما يعرض رسم عام مش بتاعه. */
     var own = hasOwnDrawing(r.m);
     var art = cardSrc
-      ? '<img ' + (eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"') + ' decoding="async" src="' + esc(cardSrc) + '" data-full="' + esc(src) + '" onerror="if(this.dataset.full&amp;&amp;this.src.indexOf(\'/interiors/s/\')&gt;-1){this.src=this.dataset.full;}else{this.style.visibility=\'hidden\';}" alt="' + esc(r.b.ar + ' ' + r.m.name) + '">' +
+      ? '<img width="558" height="370" ' + (eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"') + ' decoding="async" src="' + esc(cardSrc) + '" data-full="' + esc(src) + '" onerror="if(this.dataset.full&amp;&amp;this.src.indexOf(\'/interiors/s/\')&gt;-1){this.src=this.dataset.full;}else{this.style.visibility=\'hidden\';}" alt="' + esc(r.b.ar + ' ' + r.m.name) + '">' +
         (own ? '<span class="mc-draw" aria-hidden="true">' + kitTileArt(r.m) + '</span>' : '') +
         '<span class="ph-mark" aria-hidden="true"><img src="' + MARK_SRC + '" alt=""></span>'
       : (noBrand || !own ? '' : kitTileArt(r.m));
@@ -5068,8 +5068,12 @@
       .then(function (r) { return r.ok ? r.json() : {}; })
       .then(function (j) { BRAND_LOGOS = absAssets((j && j.brands) || {}); })
       .catch(function () { BRAND_LOGOS = {}; });
-    logosReady.then(function () { return fetch('/assets/data/catalogue.json', { cache: 'no-cache' }); })
-      .then(function (r) { if (!r.ok) throw new Error('catalogue ' + r.status); return r.json(); })
+    /* الكتالوج كان بيستنى اللوجوهات تخلص الأول، وده كان بيضيف دورة شبكة كاملة
+       قبل ما أي صفحة داخلية ترسم. الاتنين مستقلين، فبيتبعتوا مع بعض. */
+    var catReady = fetch('/assets/data/catalogue.json', { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error('catalogue ' + r.status); return r.json(); });
+    Promise.all([logosReady, catReady])
+      .then(function (both) { return both[1]; })
       .then(function (data) { CAT = absAssets(foldDeep(data));
         if (CAT.yearWindow && CAT.yearWindow.length === 2) WINDOW = CAT.yearWindow;
         return loadPages(); })
