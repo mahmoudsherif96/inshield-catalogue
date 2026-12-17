@@ -91,7 +91,7 @@
     'brands.browse': ['أو اختار من القايمة', 'Or browse the catalogue'],
     'search.approx': ['نتائج تقريبية', 'Approximate matches'],
     'search.none': ['\u0645\u0641\u064a\u0634 \u0646\u062a\u0627\u0626\u062c', 'No results'],
-    'search.h': ['نتايج البحث', 'Search results'],
+    'search.h': ['نتائج البحث', 'Search results'],
     'search.count': ['نتيجة', 'results'],
     'foot.callwa': ['اتصال وواتساب', 'Call and WhatsApp'],
     'cats.h2': ['الأقسام', 'Categories'],

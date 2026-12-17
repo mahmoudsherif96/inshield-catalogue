@@ -155,7 +155,7 @@ function paintModels(){
   var rows=S.models.filter(function(r){return !q||(r.brand+' '+r.model+' '+r.brandAr+' '+r.ar).toLowerCase().indexOf(q)>-1;});
   document.getElementById('mtb').innerHTML=rows.slice(0,300).map(function(r){
     return '<tr><td>'+h(r.brand)+'</td><td>'+h(r.model)+(r.admin?' <span class="badge">من اللوحة</span>':'')+'</td><td dir="ltr">'+h(r.years)+'</td><td>'+(r.img?'✓':'—')+'</td></tr>';
-  }).join('')||'<tr><td colspan="4" class="muted">مفيش نتايج</td></tr>';
+  }).join('')||'<tr><td colspan="4" class="muted">مفيش نتائج</td></tr>';
 }
 
 document.getElementById('brand').addEventListener('change',function(){
@@ -421,7 +421,7 @@ document.getElementById('tpublish').addEventListener('click',async function(){
   b.disabled=false;
 });
 
-/* ---- السيارات الأكتر فتحاً ---- */
+/* ---- السيارات الأكثر فتحاً ---- */
 var VW={days:7};
 async function loadViews(days){
   VW.days=days;
@@ -1087,7 +1087,7 @@ async function ftSearch(q,hostId,onPick){
   if(!j||!j.ok)return;
   host.innerHTML=(j.rows||[]).slice(0,8).map(function(r,i){
     return '<button type="button" class="ghost" data-ftpick="'+i+'" style="width:100%;text-align:start">'+h(r.ar||r.name)+' <span class="muted" dir="ltr" style="font-size:11px">'+h(r.brandId+'/'+r.id)+'</span></button>';
-  }).join('')||'<p class="muted">مفيش نتايج.</p>';
+  }).join('')||'<p class="muted">مفيش نتائج.</p>';
   var rows=j.rows||[];
   [].forEach.call(host.querySelectorAll('[data-ftpick]'),function(b){
     b.addEventListener('click',function(){
@@ -1833,7 +1833,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
 
   <div class="area" data-area="views">
     <section class="card" data-perm="views.read">
-      <h2>السيارات الأكتر فتحاً</h2>
+      <h2>السيارات الأكثر فتحاً</h2>
       <p class="muted" style="margin:0 0 10px">دي عدد مرات فتح صفحة العربية. كل مرة حد يفتح صفحة عربية بتتحسب مرة واحدة، سواء وصلها من كارت على الموقع أو من لينك حد بعتهوله. مش عدد الزوار، ومش عدد مرات الظهور.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center">
         <button class="primary" id="vw7" type="button">آخر ٧ أيام</button>
