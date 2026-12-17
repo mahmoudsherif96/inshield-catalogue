@@ -63,6 +63,24 @@ f.addEventListener('submit',async function(ev){
 
 export const PANEL_JS = String.raw`var S={state:null,models:[],file:null};
 function h(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+/* صناديق الصور فيها input[type=file] جواها. أي كتابة textContent على الصندوق
+   بتمسح الـinput نفسه، فالزر بيفضل شكله شغال وهو ميت ومحدش يقدر يختار صورة.
+   الدالة دي بتغيّر النص وترجّع نفس الـinput مكانه، فاللي متوصّل عليه بيفضل متوصّل. */
+function setDropHtml(host, html){
+  if(!host) return null;
+  var inp = host.querySelector('input[type=file]');
+  host.innerHTML = html;
+  if (inp) host.appendChild(inp);
+  return inp;
+}
+function setDropText(host, text){
+  if(!host) return null;
+  var inp = host.querySelector('input[type=file]');
+  host.textContent = text;
+  if (inp) host.appendChild(inp);
+  return inp;
+}
 function toast(m){var t=document.getElementById('toast');t.innerHTML='<div>'+h(m)+'</div>';setTimeout(function(){t.innerHTML='';},3200);}
 async function api(p,o){o=o||{};o.headers=Object.assign({'x-inshield':'1'},o.headers||{});
   var r=await fetch('/api/admin/'+p,o);var j={};try{j=await r.json();}catch(e){}
@@ -147,14 +165,14 @@ var drop=document.getElementById('drop'),fileIn=document.getElementById('file');
 drop.addEventListener('click',function(){fileIn.click();});
 fileIn.addEventListener('change',async function(){
   var f=fileIn.files&&fileIn.files[0];if(!f)return;
-  drop.textContent='بجهّز الصورة...';
+  setDropText(drop,'بجهّز الصورة...');
   try{
     var out=await prep(f);
     S.file=out;
     var url=URL.createObjectURL(out);
     drop.className='drop has';
-    drop.innerHTML='<img src="'+url+'" alt=""><span>'+h(f.name)+' · '+Math.round(out.size/1024)+' ك.ب — دوس تغيّرها</span>';
-  }catch(e){drop.className='drop';drop.textContent='الصورة مش مقروءة، جرّب غيرها';S.file=null;}
+    setDropHtml(drop,'<img src="'+url+'" alt=""><span>'+h(f.name)+' · '+Math.round(out.size/1024)+' ك.ب — دوس تغيّرها</span>');
+  }catch(e){drop.className='drop';setDropText(drop,'الصورة مش مقروءة، جرّب غيرها');S.file=null;}
 });
 async function prep(f){
   if(f.type==='image/svg+xml')return f;
@@ -204,8 +222,8 @@ function bindFile(){
     var x=f.files&&f.files[0];if(!x)return;
     d.textContent='بجهّز الصورة...';
     try{var out=await prep(x);S.file=out;var url=URL.createObjectURL(out);
-      d.className='drop has';d.innerHTML='<img src="'+url+'" alt=""><span>'+h(x.name)+' · '+Math.round(out.size/1024)+' ك.ب — دوس تغيّرها</span>';
-    }catch(e){d.className='drop';d.textContent='الصورة مش مقروءة، جرّب غيرها';S.file=null;}
+      d.className='drop has';setDropHtml(d,'<img src="'+url+'" alt=""><span>'+h(x.name)+' · '+Math.round(out.size/1024)+' ك.ب — دوس تغيّرها</span>');
+    }catch(e){d.className='drop';setDropText(d,'الصورة مش مقروءة، جرّب غيرها');S.file=null;}
   });
 }
 document.getElementById('pub').addEventListener('click',async function(){
@@ -493,8 +511,8 @@ function sFormReset(){
   document.getElementById('saddbtn').textContent='أضف الشريحة';
   document.getElementById('scancel').hidden=true;
   document.getElementById('serr').textContent='';
-  document.getElementById('sdropM').className='drop2';document.getElementById('sdropM').textContent='دوس واختار صورة';
-  document.getElementById('sdropD').className='drop2';document.getElementById('sdropD').textContent='دوس واختار صورة';
+  document.getElementById('sdropM').className='drop2';setDropText(document.getElementById('sdropM'),'دوس واختار صورة');
+  document.getElementById('sdropD').className='drop2';setDropText(document.getElementById('sdropD'),'دوس واختار صورة');
   bindSlideFiles();
 }
 function startEdit(i){
@@ -510,8 +528,8 @@ function startEdit(i){
   document.getElementById('saddbtn').textContent='احفظ التعديل';
   document.getElementById('scancel').hidden=false;
   var m=document.getElementById('sdropM'),dd=document.getElementById('sdropD');
-  m.className='drop2 has';m.innerHTML='<img src="'+h(x.img)+'" alt=""><span>'+h(x.img.split('/').pop())+' — دوس تغيّرها</span>';
-  if(x.imgD){dd.className='drop2 has';dd.innerHTML='<img src="'+h(x.imgD)+'" alt=""><span>'+h(x.imgD.split('/').pop())+' — دوس تغيّرها</span>';}
+  m.className='drop2 has';setDropHtml(m,'<img src="'+h(x.img)+'" alt=""><span>'+h(x.img.split('/').pop())+' — دوس تغيّرها</span>');
+  if(x.imgD){dd.className='drop2 has';setDropHtml(dd,'<img src="'+h(x.imgD)+'" alt=""><span>'+h(x.imgD.split('/').pop())+' — دوس تغيّرها</span>');}
   document.getElementById('sform').scrollIntoView({block:'center'});
 }
 async function slideUpload(f){
@@ -535,13 +553,13 @@ function bindSlideFiles(){
     drop.addEventListener('click',function(){inp.click();});
     inp.addEventListener('change',async function(){
       var f=inp.files&&inp.files[0];if(!f)return;
-      drop.textContent='بجهّز الصورة...';
+      setDropText(drop,'بجهّز الصورة...');
       try{
         var up=await slideUpload(f);
         if(pp[2]==='M'){SL.imgM=up.path;SL.wM=up.w;SL.hM=up.h;}else{SL.imgD=up.path;SL.wD=up.w;SL.hD=up.h;}
         drop.className='drop2 has';
-        drop.innerHTML='<img src="'+h(up.path)+'" alt=""><span>'+h(up.path.split('/').pop())+' — دوس تغيّرها</span>';
-      }catch(e){drop.className='drop2';drop.textContent='الصورة مش مقروءة، جرّب غيرها';}
+        setDropHtml(drop,'<img src="'+h(up.path)+'" alt=""><span>'+h(up.path.split('/').pop())+' — دوس تغيّرها</span>');
+      }catch(e){drop.className='drop2';setDropText(drop,'الصورة مش مقروءة، جرّب غيرها');}
     });
   });
 }
@@ -655,8 +673,8 @@ function gFormReset(){
   document.getElementById('gaddbtn').textContent='أضف البند';
   document.getElementById('gcancel').hidden=true;
   document.getElementById('gerr').textContent='';
-  var dd=document.getElementById('gdrop');dd.className='drop2';dd.textContent='دوس واختار صورة';
-  var dp=document.getElementById('gdropP');dp.className='drop2';dp.textContent='دوس واختار صورة الغلاف';
+  var dd=document.getElementById('gdrop');dd.className='drop2';setDropText(dd,'دوس واختار صورة');
+  var dp=document.getElementById('gdropP');dp.className='drop2';setDropText(dp,'دوس واختار صورة الغلاف');
   gTypeSync();bindGalleryFiles();
 }
 function gStartEdit(i){
@@ -672,7 +690,7 @@ function gStartEdit(i){
   document.getElementById('gcancel').hidden=false;
   gTypeSync();
   var th=gThumb(x);
-  if(th){var dd=document.getElementById('gdrop');dd.className='drop2 has';dd.innerHTML='<img src="'+h(th)+'" alt="">';}
+  if(th){var dd=document.getElementById('gdrop');dd.className='drop2 has';setDropHtml(dd,'<img src="'+h(th)+'" alt="">');}
   document.getElementById('gform').scrollIntoView({block:'center'});
 }
 async function gUpload(f){
@@ -696,14 +714,14 @@ function bindGalleryFiles(){
     drop.addEventListener('click',function(){inp.click();});
     inp.addEventListener('change',async function(){
       var f=inp.files&&inp.files[0];if(!f)return;
-      drop.textContent='بجهّز الصورة...';
+      setDropText(drop,'بجهّز الصورة...');
       try{
         var p=await gUpload(f);
         if(pp[2]==='src'){GA.src=p;if(document.getElementById('gtype').value==='photo')document.getElementById('gsrc').value=p;}
         else{GA.poster=p;}
         drop.className='drop2 has';
-        drop.innerHTML='<img src="'+h(p)+'" alt=""><span>'+h(p.split('/').pop())+'</span>';
-      }catch(e){drop.className='drop2';drop.textContent='الصورة مش مقروءة، جرّب غيرها';}
+        setDropHtml(drop,'<img src="'+h(p)+'" alt=""><span>'+h(p.split('/').pop())+'</span>');
+      }catch(e){drop.className='drop2';setDropText(drop,'الصورة مش مقروءة، جرّب غيرها');}
     });
   });
 }
@@ -875,7 +893,7 @@ document.getElementById('phdrop').addEventListener('click',function(){document.g
 document.getElementById('phfile').addEventListener('change',async function(){
   var f=this.files&&this.files[0];if(!f)return;
   var drop=document.getElementById('phdrop');
-  drop.textContent='بجهّز الصورة...';
+  setDropText(drop,'بجهّز الصورة...');
   try{
     var bmp=await createImageBitmap(f);
     var maxW=1600,sc=Math.min(1,maxW/bmp.width);
@@ -888,14 +906,14 @@ document.getElementById('phfile').addEventListener('change',async function(){
     if(!j.ok)throw new Error(j.error||'الرفع فشل');
     PH.file=j.path;PH.clear=false;
     drop.className='drop2 has';
-    drop.innerHTML='<img src="'+h(j.path)+'" alt=""><span>'+h(j.path.split('/').pop())+' — دوس تغيّرها</span>';
+    setDropHtml(drop,'<img src="'+h(j.path)+'" alt=""><span>'+h(j.path.split('/').pop())+' — دوس تغيّرها</span>');
     paintPhoto({interior:'',draft:null});
-  }catch(e){drop.className='drop2';drop.textContent='الصورة مش مقروءة، جرّب غيرها';}
+  }catch(e){drop.className='drop2';setDropText(drop,'الصورة مش مقروءة، جرّب غيرها');}
 });
 document.getElementById('phclear').addEventListener('click',function(){
   PH.file='';PH.clear=true;
   document.getElementById('phdrop').className='drop2';
-  document.getElementById('phdrop').textContent='دوس واختار صورة الصالون';
+  setDropText(document.getElementById('phdrop'),'دوس واختار صورة الصالون');
   paintPhoto({interior:'',draft:null});
 });
 document.getElementById('phback').addEventListener('click',function(){PH.file='';PH.clear=false;if(PH.sel)pickForPhoto(PH.sel);});
