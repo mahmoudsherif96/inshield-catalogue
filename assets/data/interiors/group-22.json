@@ -1,0 +1,34 @@
+{
+ "note": "First batch of the owner's hand-picked cabin photos for the 49 empty interior rows (17 Dec 2026, 18:23). Provenance was not recorded when he handed the files over, so license_class is owner-supplied and source_page is empty rather than a guessed URL. He confirmed he looked at all three and they are the right cars. Each file was already 3:2, so nothing was cropped; each was scaled to the house 1200x800.",
+ "count": 3,
+ "entries": [
+  {
+   "model": "bmw-x7-2019-2022",
+   "file": "assets/img/interiors/bmw-x7-2019-2022.jpg",
+   "title": "BMW X7 2019-2022 interior, front cabin head-on",
+   "artist": "",
+   "license": "supplied by the owner, source not recorded",
+   "license_class": "owner-supplied",
+   "source_page": ""
+  },
+  {
+   "model": "mercedes-benz-eqb-class-2020-2025",
+   "file": "assets/img/interiors/mercedes-benz-eqb-class-2020-2025.jpg",
+   "title": "Mercedes-Benz EQB 2020-2025 interior, front cabin from the driver's side",
+   "artist": "",
+   "license": "supplied by the owner, source not recorded",
+   "license_class": "owner-supplied",
+   "source_page": ""
+  },
+  {
+   "model": "byd-atto-3-2023-2025",
+   "file": "assets/img/interiors/byd-atto-3-2023-2025.jpg",
+   "title": "BYD Atto 3 2023-2025 interior, front cabin head-on",
+   "artist": "",
+   "license": "supplied by the owner, source not recorded",
+   "license_class": "owner-supplied",
+   "source_page": ""
+  }
+ ],
+ "superseded_entries": []
+}
