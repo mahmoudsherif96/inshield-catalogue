@@ -2616,6 +2616,24 @@
    "evidence": "editorial-gallery",
    "years_hit": [],
    "note": "BYD e2 cabin: floating centre screen, twin round vents, rotary selector on the gloss console, BYD badge legible on the wheel. 1920x1280, exactly the inset ratio, no crop needed. Parked cars and trees behind the glass, no people, no stickers. Model year confirmed as the 2023-on cabin against April 2023 Chinese launch photography."
+  },
+  {
+   "model": "avatr-07-2025-2027",
+   "file": "assets/img/interiors/avatr-07-2025-2027.jpg",
+   "title": "2026 Avatr 07 cabin, head-on from between the front seats: badge on the wheel, full dash, centre screen, console, both front seats and door cards",
+   "artist": "Autohome (汽车之家) interior gallery, 阿维塔07 2026款, series 7652 specid 74886",
+   "license": "© Autohome (汽车之家), not licensed for redistribution; gallery image used at the client's direction",
+   "license_class": "editorial",
+   "source_page": "https://car.autohome.com.cn/pic/series/7652-10.html",
+   "evidence": "gallery-site",
+   "years_hit": [
+    2026
+   ],
+   "note": "Studio frame from the autohome interior gallery at 3840x2880; the JSON API's 3840x3840 square files are renders and were not used. The year is pinned by specid 74886 = 2026款, inside the row's 2025-2027 span. Left-hand drive, Avatr badge on the wheel (own marque), factory warning label on the visor, no people, no dealer paper, no belongings, no watermark. Glass blown out to white with one blurred green sign that does not resolve at card size. Lockup stamped at x964-1091 y741-785.",
+   "md5": "07e2b71d60604f03cacbf977018dcbdf",
+   "bytes": 137216,
+   "date": "2026-12-17",
+   "serve_as": "assets/img/interiors/avatr-07-2025-2027.jpg?v=2"
   }
  ],
  "pulled": [

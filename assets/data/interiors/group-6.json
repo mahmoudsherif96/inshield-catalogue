@@ -133,14 +133,16 @@
   },
   {
    "model": "abarth-600e-2024-2027",
-   "file": "assets/img/interiors/alpine-abarth-600e-2024-2027.jpg",
+   "file": "assets/img/interiors/abarth-600e-2024-2027.jpg",
    "title": "Abarth 600e interior, Scorpionissima cabin",
    "artist": "Stellantis Media / Abarth press",
    "license": "press use",
    "license_class": "press",
    "source_page": "https://www.media.stellantis.com/uk-en/abarth/press/happy-birthday-abarth-the-scorpion-celebrates-75th-anniversary-with-exclusive-pictures-of-the-new-abarth-600e-the-most-powerful-abarth-ever",
    "evidence": "Abarth press image from the Stellantis Media release of the 75th-anniversary picture set for the new Abarth 600e. Cabin confirmed as the 600e and not the 500e: the 600e dash carries the ABARTH script across the passenger side of the dash face, the wide horizontal vent band and the 10.25-inch centre screen in its own rounded binnacle, with the scorpion steering wheel in yellow stitching. Manufacturer studio photography, no people, no plates, no dealer signage; the dash script and the screen showing the car are the car itself",
-   "years_hit": []
+   "years_hit": [],
+   "note": "File renamed from alpine-abarth-600e-2024-2027.jpg to the row id on 17 Dec: the 03:00 rename moved the id and left the file name behind, which is the shape the id-prefix gate now catches.",
+   "supersedes": true
   }
  ]
 }

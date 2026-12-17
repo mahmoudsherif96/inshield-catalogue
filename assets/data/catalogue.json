@@ -48820,7 +48820,7 @@
        "piecesFrom": "lane-acura-to-bestune.legends.json"
       }
      ],
-     "interior": null
+     "interior": "assets/img/interiors/avatr-07-2025-2027.jpg?v=2"
     },
     {
      "id": "avatr-12-2024-2025",
@@ -53433,7 +53433,7 @@
        "piecesFrom": "lane-acura-to-bestune.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/alpine-abarth-600e-2024-2027.jpg"
+     "interior": "assets/img/interiors/abarth-600e-2024-2027.jpg"
     }
    ]
   },

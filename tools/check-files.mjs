@@ -22,6 +22,26 @@ const catPath = path.join(dist, 'assets/data/catalogue.json');
 if (!fs.existsSync(catPath)) fail('no catalogue in ' + dist);
 const cat = JSON.parse(fs.readFileSync(catPath, 'utf8'));
 
+/* The interior file name is derived from the row id. A rename that moves the id and
+   leaves the file name behind is invisible to a file-existence check, because the data
+   and the build still agree with each other; it only shows up later, when someone reads
+   the old name as the row's identity and pulls a photograph for the wrong reason. So the
+   path has to start with the row's own id, after stripping the handle suffix some ids
+   carry. Shared cabins and deliberate exceptions are listed in the ledger entry, not here. */
+const idStem = (id) => String(id).replace(/-interior-protection-kit/g, '');
+const misnamed = [];
+for (const brand of cat.brands || []) {
+  for (const m of brand.models || []) {
+    if (!m.interior) continue;
+    const base = path.basename(strip(m.interior));
+    /* Some rows carry the handle suffix in their id and some do not, so either form of
+       the id is acceptable; what is not acceptable is a name belonging to a different row. */
+    if (!base.startsWith(m.id) && !base.startsWith(idStem(m.id))) {
+      misnamed.push(`${m.id}: interior ${m.interior} does not start with the row id`);
+    }
+  }
+}
+
 const missing = [];
 let checked = 0;
 for (const brand of cat.brands || []) {
@@ -51,10 +71,16 @@ for (const [id, entry] of brandEntries) {
   if (!exists(file)) missing.push(`brand ${id}: mark ${file}`);
 }
 
+if (misnamed.length) {
+  console.error(`::error::${misnamed.length} row(s) carry an interior named for a different id:`);
+  for (const m of misnamed.slice(0, 40)) console.error('  ' + m);
+  console.error('a rename renames the file in the same commit');
+  process.exit(1);
+}
 if (missing.length) {
   console.error(`::error::${missing.length} path(s) in the catalogue point at files that are not in the build:`);
   for (const m of missing.slice(0, 40)) console.error('  ' + m);
   if (missing.length > 40) console.error(`  ... and ${missing.length - 40} more`);
   process.exit(1);
 }
-console.log(`files-ok: ${checked} interior path(s) and ${logosChecked} brand mark(s) all present in ${dist}`);
+console.log(`files-ok: ${checked} interior path(s) and ${logosChecked} brand mark(s) all present in ${dist}, every interior named for its own row`);
