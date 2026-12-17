@@ -1,6 +1,6 @@
 {
  "note": "group 4 (cabin-batch-2): MG rows first; Soueast S06/S07 frames held back pending a photographic (non-studio) frame",
- "count": 20,
+ "count": 9,
  "entries": [
   {
    "model": "mg-rx9-2023-2027",
@@ -69,39 +69,6 @@
    "years_hit": []
   },
   {
-   "model": "aston-martin-db12-interior-protection-kit-2024-2025",
-   "file": "assets/img/interiors/aston-martin-db12-interior-protection-kit-2024-2025.jpg",
-   "title": "Aston Martin DB12 interior (media.astonmartin.com DB12 launch pack)",
-   "artist": "Aston Martin media site",
-   "license": "",
-   "license_class": "official",
-   "source_page": "https://media.astonmartin.com/introducing-the-aston-martin-db12the-worlds-first-super-tourer/?lang=eng",
-   "evidence": "manufacturer press pack for the DB12; winged Aston Martin badge on the wheel, dash, screen and console in frame, no people",
-   "years_hit": []
-  },
-  {
-   "model": "arcfox-alfa-t-2024",
-   "file": "assets/img/interiors/arcfox-alfa-t-2024.jpg",
-   "title": "ARCFOX Alpha T cabin (autohome interior gallery, series 5590)",
-   "artist": "autohome (汽车之家) user/press gallery",
-   "license": "",
-   "license_class": "unclear",
-   "source_page": "https://www.autohome.com.cn/cars/imgs-5590-x-10-x/0.html",
-   "evidence": "autohome interior gallery whose page title is 极狐 阿尔法T ARCFOX极狐; ARCFOX fox emblem on the wheel, dash, screens, console and front seats in frame, no people",
-   "years_hit": []
-  },
-  {
-   "model": "arcfox-alfa-s-2021-2027",
-   "file": "assets/img/interiors/arcfox-alfa-s-2021-2027.jpg",
-   "title": "ARCFOX Alpha S cabin (autohome interior gallery, series 5824)",
-   "artist": "autohome (汽车之家) gallery",
-   "license": "",
-   "license_class": "unclear",
-   "source_page": "https://www.autohome.com.cn/cars/imgs-5824-x-10-x/0.html",
-   "evidence": "autohome interior gallery whose page title is 极狐 阿尔法S ARCFOX极狐; ARCFOX fox emblem on the wheel, wide dash screen, console and front seats in frame, no people",
-   "years_hit": []
-  },
-  {
    "model": "cupra-ateca-interior-protection-kit-2021-2024",
    "file": "assets/img/interiors/cupra-ateca-2021-2024.jpg",
    "title": "Cupra Ateca cabin (autohome interior gallery, series 4707)",
@@ -111,98 +78,6 @@
    "source_page": "https://www.autohome.com.cn/cars/imgs-4707-x-10-x/0.html",
    "evidence": "autohome gallery whose page title is Cupra Ateca; copper Cupra badge on the wheel, dash with centre screen and climate panel, centre console with shifter and pedals in frame; motor-show frame cropped on all sides to remove bystanders and the autohome corner watermark",
    "years_hit": []
-  },
-  {
-   "model": "im-l6-2024-2025",
-   "file": "assets/img/interiors/im-l6-2024-2025.jpg",
-   "title": "IM L6 cabin (autohome interior gallery, series 7514)",
-   "artist": "autohome (汽车之家) gallery",
-   "license": "",
-   "license_class": "unclear",
-   "source_page": "https://car.autohome.com.cn/pic/series/7514-10.html",
-   "evidence": "autohome 中控方向盘 gallery for 智己L6; IM emblem on the wheel, full-width screen, dash, console and front seats in frame, studio shot, no people",
-   "years_hit": []
-  },
-  {
-   "model": "li-l6-2024",
-   "file": "assets/img/interiors/li-l6-2024.jpg",
-   "title": "Li L6 cabin (autohome interior gallery, series 6950)",
-   "artist": "autohome (汽车之家) gallery",
-   "license": "",
-   "license_class": "unclear",
-   "source_page": "https://car.autohome.com.cn/pic/series/6950-10.html",
-   "evidence": "autohome 中控方向盘 gallery for 理想L6; Li Auto badge on the wheel, centre screen and dash in frame, beige cabin; top edge cropped to remove a bystander outside the glass",
-   "years_hit": []
-  },
-  {
-   "model": "mercedes-benz-s-class-580-2023-2026",
-   "file": "assets/img/interiors/mercedes-benz-s-class-580-2023-2026.jpg",
-   "title": "Mercedes-Benz S-Class 580 cabin (autohome interior gallery, series 59)",
-   "artist": "autohome (汽车之家) gallery",
-   "license": "",
-   "license_class": "unclear",
-   "source_page": "https://car.autohome.com.cn/pic/series/59-10.html",
-   "evidence": "autohome 中控方向盘 gallery for 奔驰S级 (W223); Mercedes star on the wheel, twin screens, console and both front seats in frame, tan leather, no people",
-   "years_hit": []
-  },
-  {
-   "model": "mercedes-benz-s-class-2021-2026",
-   "file": "assets/img/interiors/mercedes-benz-s-class-2021-2026.jpg",
-   "title": "Mercedes-Benz S-Class cabin, dashboard view (autohome interior gallery, series 59)",
-   "artist": "autohome (汽车之家) gallery",
-   "license": "",
-   "license_class": "unclear",
-   "source_page": "https://car.autohome.com.cn/pic/series/59-10.html",
-   "evidence": "autohome 中控方向盘 gallery for 奔驰S级 (W223), a different frame from the same gallery than the 580 row; Mercedes star on the wheel, twin screens and console, tan leather, no people",
-   "years_hit": []
-  },
-  {
-   "model": "changan-uni-v-2022-2026",
-   "file": "assets/img/interiors/changan-uni-v-2022-2026.jpg",
-   "title": "Changan UNI-V cabin, full interior (autohome interior gallery, series 6335)",
-   "artist": "autohome (汽车之家) gallery",
-   "license": "",
-   "license_class": "unclear",
-   "source_page": "https://car.autohome.com.cn/pic/series/6335-10.html",
-   "evidence": "autohome 中控方向盘 gallery for 长安UNI-V; Changan V badge on the wheel, both screens, console and front seats in frame, no people",
-   "years_hit": []
-  },
-  {
-   "model": "changan-uni-v-2022-2026-pre-cut-film",
-   "file": "assets/img/interiors/changan-uni-v-2022-2026-pre-cut-film.jpg",
-   "title": "Changan UNI-V cabin, driver-side view (autohome interior gallery, series 6335)",
-   "artist": "autohome (汽车之家) gallery",
-   "license": "",
-   "license_class": "unclear",
-   "source_page": "https://car.autohome.com.cn/pic/series/6335-10.html",
-   "evidence": "autohome 中控方向盘 gallery for 长安UNI-V, a different frame from the same gallery than the other UNI-V rows; Changan V badge on the wheel, both screens and console in frame, no people",
-   "years_hit": []
-  },
-  {
-   "model": "baic-beijing-212-2024",
-   "file": "assets/img/interiors/baic-beijing-212-2024.jpg",
-   "title": "212 T01 2024款 2.0T 探险家 interior",
-   "artist": "BAIC / 212 (manufacturer press image via autohome)",
-   "license": "manufacturer press image",
-   "license_class": "press",
-   "source_page": "https://www.autohome.com.cn/cars/imgs-7798-x-10-x/0.html",
-   "evidence": "steering-wheel badge reads 212; T01 dash with portrait screen and console shift lever; page title names 212 T01 2024款 2.0T 探险家",
-   "years_hit": [
-    2024
-   ]
-  },
-  {
-   "model": "baic-beijing-bj60-2022-2027",
-   "file": "assets/img/interiors/baic-beijing-bj60-2022-2027.jpg",
-   "title": "北京越野BJ60 2023款 2.0T 千里版 五座 interior",
-   "artist": "BAIC (manufacturer press image via autohome)",
-   "license": "manufacturer press image",
-   "license_class": "press",
-   "source_page": "https://www.autohome.com.cn/cars/imgs-6590-x-10-x/0.html",
-   "evidence": "steering-wheel badge reads 北京; BJ60 dash with widescreen and wood-look band; page title names 北京越野BJ60 2023款 2.0T 千里版 五座",
-   "years_hit": [
-    2023
-   ]
   },
   {
    "model": "haval-xiolmax-interior-protection-kit-2023",
@@ -229,6 +104,166 @@
    "years_hit": [
     2024
    ]
+  }
+ ],
+ "superseded_entries": [
+  {
+   "model": "mercedes-benz-s-class-2021-2026",
+   "file": "assets/img/interiors/mercedes-benz-s-class-2021-2026.jpg",
+   "title": "Mercedes-Benz S-Class cabin, dashboard view (autohome interior gallery, series 59)",
+   "artist": "autohome (汽车之家) gallery",
+   "license": "",
+   "license_class": "unclear",
+   "source_page": "https://car.autohome.com.cn/pic/series/59-10.html",
+   "evidence": "autohome 中控方向盘 gallery for 奔驰S级 (W223), a different frame from the same gallery than the 580 row; Mercedes star on the wheel, twin screens and console, tan leather, no people",
+   "years_hit": [],
+   "duplicate_of_group": "group-1.json",
+   "duplicate_of_file": "assets/img/interiors/mercedes-benz-s-class-2021-2026.jpg",
+   "duplicate_note": "the same row was staged in more than one group file; this copy is kept as history and the copy in group-1.json is the one that wires the row"
+  },
+  {
+   "model": "mercedes-benz-s-class-580-2023-2026",
+   "file": "assets/img/interiors/mercedes-benz-s-class-580-2023-2026.jpg",
+   "title": "Mercedes-Benz S-Class 580 cabin (autohome interior gallery, series 59)",
+   "artist": "autohome (汽车之家) gallery",
+   "license": "",
+   "license_class": "unclear",
+   "source_page": "https://car.autohome.com.cn/pic/series/59-10.html",
+   "evidence": "autohome 中控方向盘 gallery for 奔驰S级 (W223); Mercedes star on the wheel, twin screens, console and both front seats in frame, tan leather, no people",
+   "years_hit": [],
+   "duplicate_of_group": "group-1.json",
+   "duplicate_of_file": "assets/img/interiors/mercedes-benz-s-class-580-2023-2026.jpg",
+   "duplicate_note": "the same row was staged in more than one group file; this copy is kept as history and the copy in group-1.json is the one that wires the row"
+  },
+  {
+   "model": "changan-uni-v-2022-2026",
+   "file": "assets/img/interiors/changan-uni-v-2022-2026.jpg",
+   "title": "Changan UNI-V cabin, full interior (autohome interior gallery, series 6335)",
+   "artist": "autohome (汽车之家) gallery",
+   "license": "",
+   "license_class": "unclear",
+   "source_page": "https://car.autohome.com.cn/pic/series/6335-10.html",
+   "evidence": "autohome 中控方向盘 gallery for 长安UNI-V; Changan V badge on the wheel, both screens, console and front seats in frame, no people",
+   "years_hit": [],
+   "duplicate_of_group": "group-2.json",
+   "duplicate_of_file": "assets/img/interiors/changan-uni-v-2022-2026.jpg",
+   "duplicate_note": "the same row was staged in more than one group file; this copy is kept as history and the copy in group-2.json is the one that wires the row"
+  },
+  {
+   "model": "changan-uni-v-2022-2026-pre-cut-film",
+   "file": "assets/img/interiors/changan-uni-v-2022-2026-pre-cut-film.jpg",
+   "title": "Changan UNI-V cabin, driver-side view (autohome interior gallery, series 6335)",
+   "artist": "autohome (汽车之家) gallery",
+   "license": "",
+   "license_class": "unclear",
+   "source_page": "https://car.autohome.com.cn/pic/series/6335-10.html",
+   "evidence": "autohome 中控方向盘 gallery for 长安UNI-V, a different frame from the same gallery than the other UNI-V rows; Changan V badge on the wheel, both screens and console in frame, no people",
+   "years_hit": [],
+   "duplicate_of_group": "group-2.json",
+   "duplicate_of_file": "assets/img/interiors/changan-uni-v-2022-2026-pre-cut-film.jpg",
+   "duplicate_note": "the same row was staged in more than one group file; this copy is kept as history and the copy in group-2.json is the one that wires the row"
+  },
+  {
+   "model": "im-l6-2024-2025",
+   "file": "assets/img/interiors/im-l6-2024-2025.jpg",
+   "title": "IM L6 cabin (autohome interior gallery, series 7514)",
+   "artist": "autohome (汽车之家) gallery",
+   "license": "",
+   "license_class": "unclear",
+   "source_page": "https://car.autohome.com.cn/pic/series/7514-10.html",
+   "evidence": "autohome 中控方向盘 gallery for 智己L6; IM emblem on the wheel, full-width screen, dash, console and front seats in frame, studio shot, no people",
+   "years_hit": [],
+   "duplicate_of_group": "group-3.json",
+   "duplicate_of_file": "assets/img/interiors/im-l6-2024-2025.jpg",
+   "duplicate_note": "the same row was staged in more than one group file; this copy is kept as history and the copy in group-3.json is the one that wires the row"
+  },
+  {
+   "model": "li-l6-2024",
+   "file": "assets/img/interiors/li-l6-2024.jpg",
+   "title": "Li L6 cabin (autohome interior gallery, series 6950)",
+   "artist": "autohome (汽车之家) gallery",
+   "license": "",
+   "license_class": "unclear",
+   "source_page": "https://car.autohome.com.cn/pic/series/6950-10.html",
+   "evidence": "autohome 中控方向盘 gallery for 理想L6; Li Auto badge on the wheel, centre screen and dash in frame, beige cabin; top edge cropped to remove a bystander outside the glass",
+   "years_hit": [],
+   "duplicate_of_group": "group-3.json",
+   "duplicate_of_file": "assets/img/interiors/li-l6-2024.jpg",
+   "duplicate_note": "the same row was staged in more than one group file; this copy is kept as history and the copy in group-3.json is the one that wires the row"
+  },
+  {
+   "model": "baic-beijing-bj60-2022-2027",
+   "file": "assets/img/interiors/baic-beijing-bj60-2022-2027.jpg",
+   "title": "北京越野BJ60 2023款 2.0T 千里版 五座 interior",
+   "artist": "BAIC (manufacturer press image via autohome)",
+   "license": "manufacturer press image",
+   "license_class": "press",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-6590-x-10-x/0.html",
+   "evidence": "steering-wheel badge reads 北京; BJ60 dash with widescreen and wood-look band; page title names 北京越野BJ60 2023款 2.0T 千里版 五座",
+   "years_hit": [
+    2023
+   ],
+   "duplicate_of_group": "group-3.json",
+   "duplicate_of_file": "assets/img/interiors/baic-beijing-bj60-2022-2027.jpg",
+   "duplicate_note": "the same row was staged in more than one group file; this copy is kept as history and the copy in group-3.json is the one that wires the row"
+  },
+  {
+   "model": "aston-martin-db12-interior-protection-kit-2024-2025",
+   "file": "assets/img/interiors/aston-martin-db12-interior-protection-kit-2024-2025.jpg",
+   "title": "Aston Martin DB12 interior (media.astonmartin.com DB12 launch pack)",
+   "artist": "Aston Martin media site",
+   "license": "",
+   "license_class": "official",
+   "source_page": "https://media.astonmartin.com/introducing-the-aston-martin-db12the-worlds-first-super-tourer/?lang=eng",
+   "evidence": "manufacturer press pack for the DB12; winged Aston Martin badge on the wheel, dash, screen and console in frame, no people",
+   "years_hit": [],
+   "duplicate_of_group": "group-3.json",
+   "duplicate_of_file": "assets/img/interiors/aston-martin-db12-interior-protection-kit-2024-2025.jpg",
+   "duplicate_note": "the same row was staged in more than one group file; this copy is kept as history and the copy in group-3.json is the one that wires the row"
+  },
+  {
+   "model": "arcfox-alfa-s-2021-2027",
+   "file": "assets/img/interiors/arcfox-alfa-s-2021-2027.jpg",
+   "title": "ARCFOX Alpha S cabin (autohome interior gallery, series 5824)",
+   "artist": "autohome (汽车之家) gallery",
+   "license": "",
+   "license_class": "unclear",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-5824-x-10-x/0.html",
+   "evidence": "autohome interior gallery whose page title is 极狐 阿尔法S ARCFOX极狐; ARCFOX fox emblem on the wheel, wide dash screen, console and front seats in frame, no people",
+   "years_hit": [],
+   "duplicate_of_group": "group-3.json",
+   "duplicate_of_file": "assets/img/interiors/arcfox-alfa-s-2021-2027.jpg",
+   "duplicate_note": "the same row was staged in more than one group file; this copy is kept as history and the copy in group-3.json is the one that wires the row"
+  },
+  {
+   "model": "arcfox-alfa-t-2024",
+   "file": "assets/img/interiors/arcfox-alfa-t-2024.jpg",
+   "title": "ARCFOX Alpha T cabin (autohome interior gallery, series 5590)",
+   "artist": "autohome (汽车之家) user/press gallery",
+   "license": "",
+   "license_class": "unclear",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-5590-x-10-x/0.html",
+   "evidence": "autohome interior gallery whose page title is 极狐 阿尔法T ARCFOX极狐; ARCFOX fox emblem on the wheel, dash, screens, console and front seats in frame, no people",
+   "years_hit": [],
+   "duplicate_of_group": "group-3.json",
+   "duplicate_of_file": "assets/img/interiors/arcfox-alfa-t-2024.jpg",
+   "duplicate_note": "the same row was staged in more than one group file; this copy is kept as history and the copy in group-3.json is the one that wires the row"
+  },
+  {
+   "model": "baic-beijing-212-2024",
+   "file": "assets/img/interiors/baic-beijing-212-2024.jpg",
+   "title": "212 T01 2024款 2.0T 探险家 interior",
+   "artist": "BAIC / 212 (manufacturer press image via autohome)",
+   "license": "manufacturer press image",
+   "license_class": "press",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-7798-x-10-x/0.html",
+   "evidence": "steering-wheel badge reads 212; T01 dash with portrait screen and console shift lever; page title names 212 T01 2024款 2.0T 探险家",
+   "years_hit": [
+    2024
+   ],
+   "duplicate_of_group": "group-3.json",
+   "duplicate_of_file": "assets/img/interiors/baic-beijing-212-2024.jpg",
+   "duplicate_note": "the same row was staged in more than one group file; this copy is kept as history and the copy in group-3.json is the one that wires the row"
   }
  ]
 }

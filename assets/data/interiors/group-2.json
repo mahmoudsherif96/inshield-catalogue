@@ -1,6 +1,6 @@
 {
  "note": "group-2 interiors: sourced by brand group (Cadillac, Volkswagen, Haval, Changan, Kia, Geely, Land Rover, BAIC, Chevrolet, Porsche, Skoda, Zeekr, Citroen, GAC, Peugeot, Toyota, Bentley, Deepal). One photo may serve several catalogue rows of the same generation; shares_cabin_with records which. Sources are Wikimedia Commons plus, where marked evidence=official-importer, the Egyptian importer gallery; every photo was inspected by eye.",
- "count": 140,
+ "count": 139,
  "entries": [
   {
    "model": "bentley-bentayga-2021-2024",
@@ -1193,19 +1193,6 @@
    "note": "new-generation 5008 cabin, 21-inch panoramic curved display, i-Toggles strip, compact wheel with the new shield badge; replaces the previous-generation cabin this row was serving; third-row and seven-seat boot frames from the same shoot confirm the 5008 rather than the 3008"
   },
   {
-   "model": "audi-a5-2025-2027",
-   "file": "assets/img/interiors/audi-a5-2025-2027.jpg",
-   "title": "2024 Audi A5 Saloon interior - B10 generation cabin",
-   "artist": "Carwow",
-   "license": "editorial gallery photo",
-   "license_class": "editorial",
-   "source_page": "https://www.carwow.co.uk/audi/a5",
-   "source_url": "https://images.prismic.io/carwow/Z1CM95bqstJ98CZR_2024AudiA5Salooninterior.jpg",
-   "evidence": "editorial-gallery",
-   "years_hit": [],
-   "note": "B10 A5 cabin with the curved dual-screen dash and flat-bottom wheel; replaces the frame with the showroom crowd and a red car behind the glass; windscreen shows open moorland, no people, plates or lettering."
-  },
-  {
    "model": "volvo-ex30-2025-2027",
    "file": "assets/img/interiors/volvo-ex30-2025-2027.jpg",
    "title": "2025 Volvo EX30 interior",
@@ -1910,6 +1897,24 @@
    "md5": "b2d583ef6e9132758cb7dd3761a48353",
    "date": "2026-12-17",
    "why": "badge: the wheel carries the Roewe R, which is not the badge of the marque on the row. Sister product sold under a different badge in Egypt; the cabin matches, the badge does not."
+  }
+ ],
+ "superseded_entries": [
+  {
+   "model": "audi-a5-2025-2027",
+   "file": "assets/img/interiors/audi-a5-2025-2027.jpg",
+   "title": "2024 Audi A5 Saloon interior - B10 generation cabin",
+   "artist": "Carwow",
+   "license": "editorial gallery photo",
+   "license_class": "editorial",
+   "source_page": "https://www.carwow.co.uk/audi/a5",
+   "source_url": "https://images.prismic.io/carwow/Z1CM95bqstJ98CZR_2024AudiA5Salooninterior.jpg",
+   "evidence": "editorial-gallery",
+   "years_hit": [],
+   "note": "B10 A5 cabin with the curved dual-screen dash and flat-bottom wheel; replaces the frame with the showroom crowd and a red car behind the glass; windscreen shows open moorland, no people, plates or lettering.",
+   "duplicate_of_group": "group-1.json",
+   "duplicate_of_file": "assets/img/interiors/audi-a5-2025-2027.jpg",
+   "duplicate_note": "the same row was staged in more than one group file; this copy is kept as history and the copy in group-1.json is the one that wires the row"
   }
  ]
 }

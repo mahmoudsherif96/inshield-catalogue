@@ -39,6 +39,30 @@ const groups = fs.existsSync(GROUPS)
   ? fs.readdirSync(GROUPS).filter(f => /^group-.*\.json$/.test(f)).sort()
   : [];
 
+/* صف واحد، ملف واحد: نفس الموديل ما يتكررش في أكتر من ملف جروب.
+   التكرار مش بيبان في أي حتة - آخر ملف بيكسب في صمت، والصف بيغيّر صورته
+   حسب ترتيب قراية الملفات. 37 نسخة مكررة اتلمّت في 17 ديسمبر واتحفظت في
+   superseded_entries؛ القاعدة من هنا ورايح: التكرار بيفشل البناء. */
+const seenIn = new Map();
+for (const name of groups) {
+  const data = JSON.parse(fs.readFileSync(path.join(GROUPS, name), 'utf8'));
+  const entries = Array.isArray(data) ? data : (data.entries || []);
+  for (const entry of entries) {
+    const id = String(entry.model || '').trim();
+    if (!id) continue;
+    if (!seenIn.has(id)) seenIn.set(id, []);
+    if (!seenIn.get(id).includes(name)) seenIn.get(id).push(name);
+  }
+}
+const dupes = [...seenIn.entries()].filter(([, files]) => files.length > 1);
+if (dupes.length) {
+  console.error(`::error::${dupes.length} row(s) staged in more than one group file, so the last file would silently win:`);
+  for (const [id, files] of dupes.slice(0, 40)) console.error(`  ${id}: ${files.join(', ')}`);
+  if (dupes.length > 40) console.error(`  ... and ${dupes.length - 40} more`);
+  console.error('keep one entry, and move the rest into superseded_entries in the file they came from');
+  process.exit(1);
+}
+
 let totalWired = 0;
 let totalChanged = 0;
 const summary = [];

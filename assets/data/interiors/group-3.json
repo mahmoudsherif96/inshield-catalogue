@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 216,
+ "count": 194,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -53,17 +53,6 @@
    ]
   },
   {
-   "model": "aion-s-max-2024",
-   "file": "assets/img/interiors/aion-s-max-2024.jpg",
-   "title": "Aion S Max interior (user-supplied photo)",
-   "artist": "InShield (user photo)",
-   "license": "User-supplied",
-   "license_class": "own",
-   "source_page": "",
-   "evidence": "Photo supplied by the user for this row; AION badge on the wheel, centre screen, light grey cabin",
-   "years_hit": []
-  },
-  {
    "model": "alfa-romeo-tonale-2023-2024",
    "file": "assets/img/interiors/alfa-romeo-tonale-2023-2024.jpg",
    "title": "Alfa Romeo Tonale PLUG-IN HYBRID Q4 VELOCE (3LA-AV113 0001) interior.jpg",
@@ -110,18 +99,6 @@
    "evidence": "manufacturer-model-page",
    "years_hit": [],
    "note": "manufacturer render, not a photograph"
-  },
-  {
-   "model": "bmw-x1-2019-2022",
-   "file": "assets/img/interiors/bmw-x1-2019-2022.jpg",
-   "title": "BMW X1 xDrive25d (F48) interior",
-   "artist": "ThomasGigold",
-   "license": "CC BY-SA 4.0",
-   "license_class": "free-license",
-   "source_page": "https://commons.wikimedia.org/wiki/File:BMW_X1_xDrive25d_(F48)_-_Innenraum.jpg",
-   "evidence": "commons-file-search",
-   "years_hit": [],
-   "note": "F48 generation, matches 2019-2022"
   },
   {
    "model": "ds-7-2019-2025",
@@ -364,18 +341,6 @@
    "evidence": "manufacturer-site",
    "years_hit": [],
    "note": "manufacturer render, not a photograph"
-  },
-  {
-   "model": "kia-sportage-2026-2027",
-   "file": "assets/img/interiors/kia-sportage-2026-2027.jpg",
-   "title": "Kia Sportage Noblesse NQ5 PE Black (5).jpg",
-   "artist": "Damian B Oh",
-   "license": "CC BY-SA 4.0",
-   "license_class": "free-license",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Kia_Sportage_Noblesse_NQ5_PE_Black_(5).jpg",
-   "evidence": "commons-file-search",
-   "years_hit": [],
-   "note": "NQ5 facelift (PE)"
   },
   {
    "model": "lexus-es-2025",
@@ -713,29 +678,6 @@
    "years_hit": []
   },
   {
-   "model": "toyota-corolla-2023-2027",
-   "file": "assets/img/interiors/toyota-corolla-2023-2027.jpg",
-   "title": "Toyota Corolla 2026 interior.jpg",
-   "artist": "Nissangeniss",
-   "license": "CC BY-SA 4.0",
-   "license_class": "free-license",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Toyota_Corolla_2026_interior.jpg",
-   "evidence": "commons-file-search",
-   "years_hit": [],
-   "note": "E210 generation"
-  },
-  {
-   "model": "volvo-ex30-2025-2027",
-   "file": "assets/img/interiors/volvo-ex30-2025-2027.jpg",
-   "title": "Volvo EX30 Extended Range Cloud Blue interior view.jpg",
-   "artist": "Ethan Llamas",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "source_page": "https://commons.wikimedia.org/wiki/File%3AVolvo_EX30_Extended_Range_Cloud_Blue_interior_view.jpg",
-   "evidence": "commons-category-title",
-   "years_hit": []
-  },
-  {
    "model": "volvo-s90-2023-2024",
    "file": "assets/img/interiors/volvo-s90-2023-2024.jpg",
    "title": "VOLVO S90 INTERIOR.jpg",
@@ -868,18 +810,6 @@
    "note": "photograph from Wikimedia Commons"
   },
   {
-   "model": "haval-f7-interior-protection-kit-2019-2021",
-   "file": "assets/img/interiors/haval-f7-interior-protection-kit-2019-2021.jpg",
-   "title": "2025 Haval F7 Elite 4WD interior",
-   "artist": "Throwawayacc222",
-   "license": "CC0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:2025_Haval_F7_Elite_4WD_interior.jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
    "model": "im-l6-2024-2025",
    "file": "assets/img/interiors/im-l6-2024-2025.jpg",
    "title": "2026 Lepas L6 EV (Thailand) interior",
@@ -940,18 +870,6 @@
    "note": "photograph from Wikimedia Commons"
   },
   {
-   "model": "peugeot-3008-interior-protection-kit-2024",
-   "file": "assets/img/interiors/peugeot-3008-interior-protection-kit-2024.jpg",
-   "title": "2021 Peugeot 3008 facelift Interior",
-   "artist": "Vauxford",
-   "license": "CC BY-SA 4.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:2021_Peugeot_3008_facelift_Interior.jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
    "model": "renault-koleos-2020-2024",
    "file": "assets/img/interiors/renault-koleos-2020-2024.jpg",
    "title": "KOLEOS INTERIOR",
@@ -995,18 +913,6 @@
    "license": "CC0",
    "license_class": "commons",
    "source_page": "https://commons.wikimedia.org/wiki/File:2024_%C5%A0koda_Superb_Combi_L%26K_Interior.jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
-   "model": "volkswagen-id-4-corzz-interior-protection-kit-2021-2024",
-   "file": "assets/img/interiors/volkswagen-id-4-corzz-interior-protection-kit-2021-2024.jpg",
-   "title": "VOLKSWAGEN ID.4 CROZZ INTERIOR (2)",
-   "artist": "Dinkun Chen",
-   "license": "CC BY-SA 4.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:VOLKSWAGEN_ID.4_CROZZ_INTERIOR_(2).jpg",
    "evidence": "commons-file",
    "years_hit": [],
    "note": "photograph from Wikimedia Commons"
@@ -1134,18 +1040,6 @@
    "note": "manufacturer official interior photograph, via autohome.com.cn; current-generation gallery"
   },
   {
-   "model": "bentley-flying-spur-type2-interior-protection-kit-2020-2024",
-   "file": "assets/img/interiors/bentley-flying-spur-type2-interior-protection-kit-2020-2024.jpg",
-   "title": "flying-spur interior (autohome official gallery)",
-   "artist": "Manufacturer",
-   "license": "Manufacturer press image",
-   "license_class": "official-press",
-   "source_page": "https://www.autohome.com.cn/cars/imgs-3014-x-10-x/0.html",
-   "evidence": "manufacturer-press-gallery",
-   "years_hit": [],
-   "note": "manufacturer official interior photograph, via autohome.com.cn; current-generation gallery"
-  },
-  {
    "model": "volkswagen-golf-gti-type2-interior-protection-kit-2021-2022",
    "file": "assets/img/interiors/volkswagen-golf-gti-type2-interior-protection-kit-2021-2022.jpg",
    "title": "golf-gti interior (autohome official gallery)",
@@ -1156,18 +1050,6 @@
    "evidence": "manufacturer-press-gallery",
    "years_hit": [],
    "note": "manufacturer official interior photograph, via autohome.com.cn; current-generation gallery"
-  },
-  {
-   "model": "cadillac-xt6-2020-2024",
-   "file": "assets/img/interiors/cadillac-xt6-2020-2024.jpg",
-   "title": "Cadillac Xt6 2020 2024 interior",
-   "artist": "Manufacturer",
-   "license": "Manufacturer press image",
-   "license_class": "official-press",
-   "source_page": "https://www.netcarshow.com/cadillac/2020-xt6/",
-   "evidence": "manufacturer-press-gallery",
-   "years_hit": [],
-   "note": "manufacturer press photograph (interior), via netcarshow.com"
   },
   {
    "model": "cadillac-escalade-v-2023",
@@ -1327,18 +1209,6 @@
    "note": "photograph from Wikimedia Commons"
   },
   {
-   "model": "cadillac-escalade-esv-2025",
-   "file": "assets/img/interiors/cadillac-escalade-esv-2025.jpg",
-   "title": "Cadillac Escalade ESV Sport Platinum GMTT1YL FL Sheer Gray with Jet Black (1)",
-   "artist": "Damian B Oh",
-   "license": "CC BY-SA 4.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:Cadillac_Escalade_ESV_Sport_Platinum_GMTT1YL_FL_Sheer_Gray_with_Jet_Black_(1).jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
    "model": "haval-h3-2024",
    "file": "assets/img/interiors/haval-h3-2024.jpg",
    "title": "Haval H3 Ситидрайв в Москве панель приборов",
@@ -1387,18 +1257,6 @@
    "note": "photograph from Wikimedia Commons"
   },
   {
-   "model": "cadillac-ct6-2023",
-   "file": "assets/img/interiors/cadillac-ct6-2023.jpg",
-   "title": "CADILLAC CT6 SECOND GENERATION CHINA VERSION INTERIOR (2)",
-   "artist": "Dinkun Chen",
-   "license": "CC BY-SA 4.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:CADILLAC_CT6_SECOND_GENERATION_CHINA_VERSION_INTERIOR_(2).jpg",
-   "evidence": "commons-file",
-   "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
-  },
-  {
    "model": "kia-seltos-2024-2026",
    "file": "assets/img/interiors/kia-seltos-2024-2026.jpg",
    "title": "Kia Seltos Gravity SP2 PE Midnight Green (3)",
@@ -1435,18 +1293,6 @@
    "note": "manufacturer official interior photograph, via autohome.com.cn"
   },
   {
-   "model": "baic-bj40-2024",
-   "file": "assets/img/interiors/baic-bj40-2024.jpg",
-   "title": "北京越野BJ40 interior (autohome official gallery)",
-   "artist": "Manufacturer",
-   "license": "Manufacturer press image",
-   "license_class": "official-press",
-   "source_page": "https://www.autohome.com.cn/cars/imgs-623-x-10-x/0.html",
-   "evidence": "manufacturer-press-gallery",
-   "years_hit": [],
-   "note": "manufacturer official interior photograph, via autohome.com.cn"
-  },
-  {
    "model": "baic-x7-2023-2027",
    "file": "assets/img/interiors/baic-x7-2023-2027.jpg",
    "title": "北京X7 interior (autohome official gallery)",
@@ -1478,30 +1324,6 @@
    "license": "Manufacturer press image",
    "license_class": "official-press",
    "source_page": "https://www.autohome.com.cn/cars/imgs-5060-x-10-x/0.html",
-   "evidence": "manufacturer-press-gallery",
-   "years_hit": [],
-   "note": "manufacturer official interior photograph, via autohome.com.cn"
-  },
-  {
-   "model": "cadillac-ct4-2020-2024",
-   "file": "assets/img/interiors/cadillac-ct4-2020-2024.jpg",
-   "title": "凯迪拉克CT4 interior (autohome official gallery)",
-   "artist": "Manufacturer",
-   "license": "Manufacturer press image",
-   "license_class": "official-press",
-   "source_page": "https://www.autohome.com.cn/cars/imgs-5593-x-10-x/0.html",
-   "evidence": "manufacturer-press-gallery",
-   "years_hit": [],
-   "note": "manufacturer official interior photograph, via autohome.com.cn"
-  },
-  {
-   "model": "cadillac-xt6-2020-2025",
-   "file": "assets/img/interiors/cadillac-xt6-2020-2025.jpg",
-   "title": "凯迪拉克XT6 interior (autohome official gallery)",
-   "artist": "Manufacturer",
-   "license": "Manufacturer press image",
-   "license_class": "official-press",
-   "source_page": "https://www.autohome.com.cn/cars/imgs-5102-x-10-x/0.html",
    "evidence": "manufacturer-press-gallery",
    "years_hit": [],
    "note": "manufacturer official interior photograph, via autohome.com.cn"
@@ -1879,30 +1701,6 @@
    "note": "manufacturer official interior photograph, via autohome.com.cn"
   },
   {
-   "model": "changan-qiyuan-a06-2026-2027",
-   "file": "assets/img/interiors/changan-qiyuan-a06-2026-2027.jpg",
-   "title": "长安启源A06 interior (autohome official gallery)",
-   "artist": "Manufacturer",
-   "license": "Manufacturer press image",
-   "license_class": "official-press",
-   "source_page": "https://www.autohome.com.cn/cars/imgs-8140-x-10-x/0.html",
-   "evidence": "manufacturer-press-gallery",
-   "years_hit": [],
-   "note": "manufacturer official interior photograph, via autohome.com.cn"
-  },
-  {
-   "model": "changan-qiyuan-a07-2023",
-   "file": "assets/img/interiors/changan-qiyuan-a07-2023.jpg",
-   "title": "长安启源A07 interior (autohome official gallery)",
-   "artist": "Manufacturer",
-   "license": "Manufacturer press image",
-   "license_class": "official-press",
-   "source_page": "https://www.autohome.com.cn/cars/imgs-7209-x-10-x/0.html",
-   "evidence": "manufacturer-press-gallery",
-   "years_hit": [],
-   "note": "manufacturer official interior photograph, via autohome.com.cn"
-  },
-  {
    "model": "changan-qiyuan-e07-2024",
    "file": "assets/img/interiors/changan-qiyuan-e07-2024.jpg",
    "title": "长安启源E07 interior (autohome official gallery)",
@@ -1939,18 +1737,6 @@
    "note": "manufacturer official interior photograph, via autohome.com.cn"
   },
   {
-   "model": "gac-emzoom-gs3-2023-2027",
-   "file": "assets/img/interiors/gac-emzoom-gs3-2023-2027.jpg",
-   "title": "传祺GS3 interior (autohome official gallery)",
-   "artist": "Manufacturer",
-   "license": "Manufacturer press image",
-   "license_class": "official-press",
-   "source_page": "https://www.autohome.com.cn/cars/imgs-3495-x-10-x/0.html",
-   "evidence": "manufacturer-press-gallery",
-   "years_hit": [],
-   "note": "manufacturer official interior photograph, via autohome.com.cn"
-  },
-  {
    "model": "gac-gs4-max-2024-2027",
    "file": "assets/img/interiors/gac-gs4-max-2024-2027.jpg",
    "title": "传祺GS4 interior (autohome official gallery)",
@@ -1958,42 +1744,6 @@
    "license": "Manufacturer press image",
    "license_class": "official-press",
    "source_page": "https://www.autohome.com.cn/cars/imgs-3691-x-10-x/0.html",
-   "evidence": "manufacturer-press-gallery",
-   "years_hit": [],
-   "note": "manufacturer official interior photograph, via autohome.com.cn"
-  },
-  {
-   "model": "geely-ex5-em-i-interior-protection-kit-2025-2027",
-   "file": "assets/img/interiors/geely-ex5-em-i-interior-protection-kit-2025-2027.jpg",
-   "title": "银河E5 interior (autohome official gallery)",
-   "artist": "Manufacturer",
-   "license": "Manufacturer press image",
-   "license_class": "official-press",
-   "source_page": "https://www.autohome.com.cn/cars/imgs-7650-x-10-x/0.html",
-   "evidence": "manufacturer-press-gallery",
-   "years_hit": [],
-   "note": "manufacturer official interior photograph, via autohome.com.cn"
-  },
-  {
-   "model": "haval-chitu-interior-protection-kit-2021",
-   "file": "assets/img/interiors/haval-chitu-interior-protection-kit-2021.jpg",
-   "title": "哈弗赤兔 interior (autohome official gallery)",
-   "artist": "Manufacturer",
-   "license": "Manufacturer press image",
-   "license_class": "official-press",
-   "source_page": "https://www.autohome.com.cn/cars/imgs-6048-x-10-x/0.html",
-   "evidence": "manufacturer-press-gallery",
-   "years_hit": [],
-   "note": "manufacturer official interior photograph, via autohome.com.cn"
-  },
-  {
-   "model": "haval-menglong-2023",
-   "file": "assets/img/interiors/haval-menglong-2023.jpg",
-   "title": "哈弗猛龙新能源 interior (autohome official gallery)",
-   "artist": "Manufacturer",
-   "license": "Manufacturer press image",
-   "license_class": "official-press",
-   "source_page": "https://www.autohome.com.cn/cars/imgs-7298-x-10-x/0.html",
    "evidence": "manufacturer-press-gallery",
    "years_hit": [],
    "note": "manufacturer official interior photograph, via autohome.com.cn"
@@ -2252,18 +2002,6 @@
    "note": "manufacturer official interior photograph, via autohome.com.cn"
   },
   {
-   "model": "land-rover-range-rover-sport-2023-2027",
-   "file": "assets/img/interiors/land-rover-range-rover-sport-2023-2027.jpg",
-   "title": "揽胜运动 interior (autohome official gallery)",
-   "artist": "Manufacturer",
-   "license": "Manufacturer press image",
-   "license_class": "official-press",
-   "source_page": "https://www.autohome.com.cn/cars/imgs-850-x-10-x/0.html",
-   "evidence": "manufacturer-press-gallery",
-   "years_hit": [],
-   "note": "manufacturer official interior photograph, via autohome.com.cn"
-  },
-  {
    "model": "maserati-quattroporte-2022-2023",
    "file": "assets/img/interiors/maserati-quattroporte-2022-2023.jpg",
    "title": "总裁 interior (autohome official gallery)",
@@ -2331,18 +2069,6 @@
    "license": "Manufacturer press image",
    "license_class": "official-press",
    "source_page": "https://www.autohome.com.cn/cars/imgs-519-x-10-x/0.html",
-   "evidence": "manufacturer-press-gallery",
-   "years_hit": [],
-   "note": "manufacturer official interior photograph, via autohome.com.cn"
-  },
-  {
-   "model": "volkswagen-id6-interior-protection-kit-2021",
-   "file": "assets/img/interiors/volkswagen-id6-interior-protection-kit-2021.jpg",
-   "title": "ID.6 CROZZ interior (autohome official gallery)",
-   "artist": "Manufacturer",
-   "license": "Manufacturer press image",
-   "license_class": "official-press",
-   "source_page": "https://www.autohome.com.cn/cars/imgs-6055-x-10-x/0.html",
    "evidence": "manufacturer-press-gallery",
    "years_hit": [],
    "note": "manufacturer official interior photograph, via autohome.com.cn"
@@ -2785,6 +2511,351 @@
    "pulled_reason": "The frame is a Citroen C4L, a China-only sedan: the record names a C4L and the cabin is that car, not the C4 the row names for 2025-2027",
    "pulled_at": "2026-12-17",
    "why": "The frame is a Citroen C4L, a China-only sedan: the record names a C4L and the cabin is that car, not the C4 the row names for 2025-2027"
+  }
+ ],
+ "superseded_entries": [
+  {
+   "model": "aion-s-max-2024",
+   "file": "assets/img/interiors/aion-s-max-2024.jpg",
+   "title": "Aion S Max interior (user-supplied photo)",
+   "artist": "InShield (user photo)",
+   "license": "User-supplied",
+   "license_class": "own",
+   "source_page": "",
+   "evidence": "Photo supplied by the user for this row; AION badge on the wheel, centre screen, light grey cabin",
+   "years_hit": [],
+   "duplicate_of_group": "group-1.json",
+   "duplicate_of_file": "assets/img/interiors/aion-s-max-2024.jpg",
+   "duplicate_note": "the same row was staged in more than one group file; this copy is kept as history and the copy in group-1.json is the one that wires the row"
+  },
+  {
+   "model": "bmw-x1-2019-2022",
+   "file": "assets/img/interiors/bmw-x1-2019-2022.jpg",
+   "title": "BMW X1 xDrive25d (F48) interior",
+   "artist": "ThomasGigold",
+   "license": "CC BY-SA 4.0",
+   "license_class": "free-license",
+   "source_page": "https://commons.wikimedia.org/wiki/File:BMW_X1_xDrive25d_(F48)_-_Innenraum.jpg",
+   "evidence": "commons-file-search",
+   "years_hit": [],
+   "note": "F48 generation, matches 2019-2022",
+   "duplicate_of_group": "group-1.json",
+   "duplicate_of_file": "assets/img/interiors/bmw-x1-2019-2022.jpg",
+   "duplicate_note": "the same row was staged in more than one group file; this copy is kept as history and the copy in group-1.json is the one that wires the row"
+  },
+  {
+   "model": "cadillac-escalade-esv-2025",
+   "file": "assets/img/interiors/cadillac-escalade-esv-2025.jpg",
+   "title": "Cadillac Escalade ESV Sport Platinum GMTT1YL FL Sheer Gray with Jet Black (1)",
+   "artist": "Damian B Oh",
+   "license": "CC BY-SA 4.0",
+   "license_class": "commons",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Cadillac_Escalade_ESV_Sport_Platinum_GMTT1YL_FL_Sheer_Gray_with_Jet_Black_(1).jpg",
+   "evidence": "commons-file",
+   "years_hit": [],
+   "note": "photograph from Wikimedia Commons",
+   "duplicate_of_group": "group-1.json",
+   "duplicate_of_file": "assets/img/interiors/cadillac-escalade-esv-2025.jpg",
+   "duplicate_note": "the same row was staged in more than one group file; this copy is kept as history and the copy in group-1.json is the one that wires the row"
+  },
+  {
+   "model": "kia-sportage-2026-2027",
+   "file": "assets/img/interiors/kia-sportage-2026-2027.jpg",
+   "title": "Kia Sportage Noblesse NQ5 PE Black (5).jpg",
+   "artist": "Damian B Oh",
+   "license": "CC BY-SA 4.0",
+   "license_class": "free-license",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Kia_Sportage_Noblesse_NQ5_PE_Black_(5).jpg",
+   "evidence": "commons-file-search",
+   "years_hit": [],
+   "note": "NQ5 facelift (PE)",
+   "duplicate_of_group": "group-2.json",
+   "duplicate_of_file": "assets/img/interiors/kia-sportage-2026-2027.jpg",
+   "duplicate_note": "the same row was staged in more than one group file; this copy is kept as history and the copy in group-2.json is the one that wires the row"
+  },
+  {
+   "model": "peugeot-3008-interior-protection-kit-2024",
+   "file": "assets/img/interiors/peugeot-3008-interior-protection-kit-2024.jpg",
+   "title": "2021 Peugeot 3008 facelift Interior",
+   "artist": "Vauxford",
+   "license": "CC BY-SA 4.0",
+   "license_class": "commons",
+   "source_page": "https://commons.wikimedia.org/wiki/File:2021_Peugeot_3008_facelift_Interior.jpg",
+   "evidence": "commons-file",
+   "years_hit": [],
+   "note": "photograph from Wikimedia Commons",
+   "duplicate_of_group": "group-2.json",
+   "duplicate_of_file": "assets/img/interiors/peugeot-3008-interior-protection-kit-2024.jpg",
+   "duplicate_note": "the same row was staged in more than one group file; this copy is kept as history and the copy in group-2.json is the one that wires the row"
+  },
+  {
+   "model": "toyota-corolla-2023-2027",
+   "file": "assets/img/interiors/toyota-corolla-2023-2027.jpg",
+   "title": "Toyota Corolla 2026 interior.jpg",
+   "artist": "Nissangeniss",
+   "license": "CC BY-SA 4.0",
+   "license_class": "free-license",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Toyota_Corolla_2026_interior.jpg",
+   "evidence": "commons-file-search",
+   "years_hit": [],
+   "note": "E210 generation",
+   "duplicate_of_group": "group-2.json",
+   "duplicate_of_file": "assets/img/interiors/toyota-corolla-2023-2027.jpg",
+   "duplicate_note": "the same row was staged in more than one group file; this copy is kept as history and the copy in group-2.json is the one that wires the row"
+  },
+  {
+   "model": "cadillac-xt6-2020-2024",
+   "file": "assets/img/interiors/cadillac-xt6-2020-2024.jpg",
+   "title": "Cadillac Xt6 2020 2024 interior",
+   "artist": "Manufacturer",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://www.netcarshow.com/cadillac/2020-xt6/",
+   "evidence": "manufacturer-press-gallery",
+   "years_hit": [],
+   "note": "manufacturer press photograph (interior), via netcarshow.com",
+   "duplicate_of_group": "group-2.json",
+   "duplicate_of_file": "assets/img/interiors/cadillac-xt6-2020-2024.jpg",
+   "duplicate_note": "the same row was staged in more than one group file; this copy is kept as history and the copy in group-2.json is the one that wires the row"
+  },
+  {
+   "model": "cadillac-xt6-2020-2025",
+   "file": "assets/img/interiors/cadillac-xt6-2020-2025.jpg",
+   "title": "凯迪拉克XT6 interior (autohome official gallery)",
+   "artist": "Manufacturer",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-5102-x-10-x/0.html",
+   "evidence": "manufacturer-press-gallery",
+   "years_hit": [],
+   "note": "manufacturer official interior photograph, via autohome.com.cn",
+   "duplicate_of_group": "group-2.json",
+   "duplicate_of_file": "assets/img/interiors/cadillac-xt6-2020-2025.jpg",
+   "duplicate_note": "the same row was staged in more than one group file; this copy is kept as history and the copy in group-2.json is the one that wires the row"
+  },
+  {
+   "model": "haval-f7-interior-protection-kit-2019-2021",
+   "file": "assets/img/interiors/haval-f7-interior-protection-kit-2019-2021.jpg",
+   "title": "2025 Haval F7 Elite 4WD interior",
+   "artist": "Throwawayacc222",
+   "license": "CC0",
+   "license_class": "commons",
+   "source_page": "https://commons.wikimedia.org/wiki/File:2025_Haval_F7_Elite_4WD_interior.jpg",
+   "evidence": "commons-file",
+   "years_hit": [],
+   "note": "photograph from Wikimedia Commons",
+   "duplicate_of_group": "group-2.json",
+   "duplicate_of_file": "assets/img/interiors/haval-f7-interior-protection-kit-2019-2021.jpg",
+   "duplicate_note": "the same row was staged in more than one group file; this copy is kept as history and the copy in group-2.json is the one that wires the row"
+  },
+  {
+   "model": "baic-bj40-2024",
+   "file": "assets/img/interiors/baic-bj40-2024.jpg",
+   "title": "北京越野BJ40 interior (autohome official gallery)",
+   "artist": "Manufacturer",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-623-x-10-x/0.html",
+   "evidence": "manufacturer-press-gallery",
+   "years_hit": [],
+   "note": "manufacturer official interior photograph, via autohome.com.cn",
+   "duplicate_of_group": "group-2.json",
+   "duplicate_of_file": "assets/img/interiors/baic-bj40-2024.jpg",
+   "duplicate_note": "the same row was staged in more than one group file; this copy is kept as history and the copy in group-2.json is the one that wires the row"
+  },
+  {
+   "model": "cadillac-ct4-2020-2024",
+   "file": "assets/img/interiors/cadillac-ct4-2020-2024.jpg",
+   "title": "凯迪拉克CT4 interior (autohome official gallery)",
+   "artist": "Manufacturer",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-5593-x-10-x/0.html",
+   "evidence": "manufacturer-press-gallery",
+   "years_hit": [],
+   "note": "manufacturer official interior photograph, via autohome.com.cn",
+   "duplicate_of_group": "group-2.json",
+   "duplicate_of_file": "assets/img/interiors/cadillac-ct4-2020-2024.jpg",
+   "duplicate_note": "the same row was staged in more than one group file; this copy is kept as history and the copy in group-2.json is the one that wires the row"
+  },
+  {
+   "model": "cadillac-ct6-2023",
+   "file": "assets/img/interiors/cadillac-ct6-2023.jpg",
+   "title": "CADILLAC CT6 SECOND GENERATION CHINA VERSION INTERIOR (2)",
+   "artist": "Dinkun Chen",
+   "license": "CC BY-SA 4.0",
+   "license_class": "commons",
+   "source_page": "https://commons.wikimedia.org/wiki/File:CADILLAC_CT6_SECOND_GENERATION_CHINA_VERSION_INTERIOR_(2).jpg",
+   "evidence": "commons-file",
+   "years_hit": [],
+   "note": "photograph from Wikimedia Commons",
+   "duplicate_of_group": "group-2.json",
+   "duplicate_of_file": "assets/img/interiors/cadillac-ct6-2023.jpg",
+   "duplicate_note": "the same row was staged in more than one group file; this copy is kept as history and the copy in group-2.json is the one that wires the row"
+  },
+  {
+   "model": "volkswagen-id-4-corzz-interior-protection-kit-2021-2024",
+   "file": "assets/img/interiors/volkswagen-id-4-corzz-interior-protection-kit-2021-2024.jpg",
+   "title": "VOLKSWAGEN ID.4 CROZZ INTERIOR (2)",
+   "artist": "Dinkun Chen",
+   "license": "CC BY-SA 4.0",
+   "license_class": "commons",
+   "source_page": "https://commons.wikimedia.org/wiki/File:VOLKSWAGEN_ID.4_CROZZ_INTERIOR_(2).jpg",
+   "evidence": "commons-file",
+   "years_hit": [],
+   "note": "photograph from Wikimedia Commons",
+   "duplicate_of_group": "group-2.json",
+   "duplicate_of_file": "assets/img/interiors/volkswagen-id-4-corzz-interior-protection-kit-2021-2024.jpg",
+   "duplicate_note": "the same row was staged in more than one group file; this copy is kept as history and the copy in group-2.json is the one that wires the row"
+  },
+  {
+   "model": "haval-chitu-interior-protection-kit-2021",
+   "file": "assets/img/interiors/haval-chitu-interior-protection-kit-2021.jpg",
+   "title": "哈弗赤兔 interior (autohome official gallery)",
+   "artist": "Manufacturer",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-6048-x-10-x/0.html",
+   "evidence": "manufacturer-press-gallery",
+   "years_hit": [],
+   "note": "manufacturer official interior photograph, via autohome.com.cn",
+   "duplicate_of_group": "group-2.json",
+   "duplicate_of_file": "assets/img/interiors/haval-chitu-interior-protection-kit-2021.jpg",
+   "duplicate_note": "the same row was staged in more than one group file; this copy is kept as history and the copy in group-2.json is the one that wires the row"
+  },
+  {
+   "model": "haval-menglong-2023",
+   "file": "assets/img/interiors/haval-menglong-2023.jpg",
+   "title": "哈弗猛龙新能源 interior (autohome official gallery)",
+   "artist": "Manufacturer",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-7298-x-10-x/0.html",
+   "evidence": "manufacturer-press-gallery",
+   "years_hit": [],
+   "note": "manufacturer official interior photograph, via autohome.com.cn",
+   "duplicate_of_group": "group-2.json",
+   "duplicate_of_file": "assets/img/interiors/haval-menglong-2023.jpg",
+   "duplicate_note": "the same row was staged in more than one group file; this copy is kept as history and the copy in group-2.json is the one that wires the row"
+  },
+  {
+   "model": "volkswagen-id6-interior-protection-kit-2021",
+   "file": "assets/img/interiors/volkswagen-id6-interior-protection-kit-2021.jpg",
+   "title": "ID.6 CROZZ interior (autohome official gallery)",
+   "artist": "Manufacturer",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-6055-x-10-x/0.html",
+   "evidence": "manufacturer-press-gallery",
+   "years_hit": [],
+   "note": "manufacturer official interior photograph, via autohome.com.cn",
+   "duplicate_of_group": "group-2.json",
+   "duplicate_of_file": "assets/img/interiors/volkswagen-id6-interior-protection-kit-2021.jpg",
+   "duplicate_note": "the same row was staged in more than one group file; this copy is kept as history and the copy in group-2.json is the one that wires the row"
+  },
+  {
+   "model": "changan-qiyuan-a07-2023",
+   "file": "assets/img/interiors/changan-qiyuan-a07-2023.jpg",
+   "title": "长安启源A07 interior (autohome official gallery)",
+   "artist": "Manufacturer",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-7209-x-10-x/0.html",
+   "evidence": "manufacturer-press-gallery",
+   "years_hit": [],
+   "note": "manufacturer official interior photograph, via autohome.com.cn",
+   "duplicate_of_group": "group-2.json",
+   "duplicate_of_file": "assets/img/interiors/changan-qiyuan-a07-2023.jpg",
+   "duplicate_note": "the same row was staged in more than one group file; this copy is kept as history and the copy in group-2.json is the one that wires the row"
+  },
+  {
+   "model": "geely-ex5-em-i-interior-protection-kit-2025-2027",
+   "file": "assets/img/interiors/geely-ex5-em-i-interior-protection-kit-2025-2027.jpg",
+   "title": "银河E5 interior (autohome official gallery)",
+   "artist": "Manufacturer",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-7650-x-10-x/0.html",
+   "evidence": "manufacturer-press-gallery",
+   "years_hit": [],
+   "note": "manufacturer official interior photograph, via autohome.com.cn",
+   "duplicate_of_group": "group-2.json",
+   "duplicate_of_file": "assets/img/interiors/geely-ex5-em-i-interior-protection-kit-2025-2027.jpg",
+   "duplicate_note": "the same row was staged in more than one group file; this copy is kept as history and the copy in group-2.json is the one that wires the row"
+  },
+  {
+   "model": "land-rover-range-rover-sport-2023-2027",
+   "file": "assets/img/interiors/land-rover-range-rover-sport-2023-2027.jpg",
+   "title": "揽胜运动 interior (autohome official gallery)",
+   "artist": "Manufacturer",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-850-x-10-x/0.html",
+   "evidence": "manufacturer-press-gallery",
+   "years_hit": [],
+   "note": "manufacturer official interior photograph, via autohome.com.cn",
+   "duplicate_of_group": "group-2.json",
+   "duplicate_of_file": "assets/img/interiors/land-rover-range-rover-sport-2023-2027.jpg",
+   "duplicate_note": "the same row was staged in more than one group file; this copy is kept as history and the copy in group-2.json is the one that wires the row"
+  },
+  {
+   "model": "gac-emzoom-gs3-2023-2027",
+   "file": "assets/img/interiors/gac-emzoom-gs3-2023-2027.jpg",
+   "title": "传祺GS3 interior (autohome official gallery)",
+   "artist": "Manufacturer",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-3495-x-10-x/0.html",
+   "evidence": "manufacturer-press-gallery",
+   "years_hit": [],
+   "note": "manufacturer official interior photograph, via autohome.com.cn",
+   "duplicate_of_group": "group-2.json",
+   "duplicate_of_file": "assets/img/interiors/gac-emzoom-gs3-2023-2027.jpg",
+   "duplicate_note": "the same row was staged in more than one group file; this copy is kept as history and the copy in group-2.json is the one that wires the row"
+  },
+  {
+   "model": "changan-qiyuan-a06-2026-2027",
+   "file": "assets/img/interiors/changan-qiyuan-a06-2026-2027.jpg",
+   "title": "长安启源A06 interior (autohome official gallery)",
+   "artist": "Manufacturer",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-8140-x-10-x/0.html",
+   "evidence": "manufacturer-press-gallery",
+   "years_hit": [],
+   "note": "manufacturer official interior photograph, via autohome.com.cn",
+   "duplicate_of_group": "group-2.json",
+   "duplicate_of_file": "assets/img/interiors/changan-qiyuan-a06-2026-2027.jpg",
+   "duplicate_note": "the same row was staged in more than one group file; this copy is kept as history and the copy in group-2.json is the one that wires the row"
+  },
+  {
+   "model": "bentley-flying-spur-type2-interior-protection-kit-2020-2024",
+   "file": "assets/img/interiors/bentley-flying-spur-type2-interior-protection-kit-2020-2024.jpg",
+   "title": "flying-spur interior (autohome official gallery)",
+   "artist": "Manufacturer",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-3014-x-10-x/0.html",
+   "evidence": "manufacturer-press-gallery",
+   "years_hit": [],
+   "note": "manufacturer official interior photograph, via autohome.com.cn; current-generation gallery",
+   "duplicate_of_group": "group-2.json",
+   "duplicate_of_file": "assets/img/interiors/bentley-flying-spur-type2-interior-protection-kit-2020-2024.jpg",
+   "duplicate_note": "the same row was staged in more than one group file; this copy is kept as history and the copy in group-2.json is the one that wires the row"
+  },
+  {
+   "model": "volvo-ex30-2025-2027",
+   "file": "assets/img/interiors/volvo-ex30-2025-2027.jpg",
+   "title": "Volvo EX30 Extended Range Cloud Blue interior view.jpg",
+   "artist": "Ethan Llamas",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AVolvo_EX30_Extended_Range_Cloud_Blue_interior_view.jpg",
+   "evidence": "commons-category-title",
+   "years_hit": [],
+   "duplicate_of_group": "group-2.json",
+   "duplicate_of_file": "assets/img/interiors/volvo-ex30-2025-2027.jpg",
+   "duplicate_note": "the same row was staged in more than one group file; this copy is kept as history and the copy in group-2.json is the one that wires the row"
   }
  ]
 }
