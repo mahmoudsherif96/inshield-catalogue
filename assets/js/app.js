@@ -4428,6 +4428,10 @@
     if (p === '/material') return '#/material' + q;
     if (p === '/work') return '#/work' + q;
     if (p === '/search') return '#/search' + q;
+    /* /credits صفحة بيبنيها السيرفر، والعميل مالوش نسخة منها. من غير السطر
+       ده كان أي مسار مش معروف بيرجع '#/models'، فصفحة الحقوق كانت بتتبدل
+       بقايمة الموديلات (677 موديل) قبل ما الزائر يقراها. */
+    if (p === '/credits') return '';
     var m = p.match(/^\/years\/(\d{4})$/);
     if (m) return '#/models/' + m[1] + q;
     var b = p.match(/^\/brands\/([^\/]+)$/);
@@ -4461,6 +4465,9 @@
     bindContactLinks(document.querySelector('.mobile-bar'));
     var h = (location.hash && location.hash.indexOf('#/') === 0) ? location.hash
       : hashForPath(location.pathname, location.search);
+    /* مسار السيرفر بيعرضه لوحده (زي /credits): مفيش hash، فنسيب الصفحة
+       اللي جاية من السيرفر زي ما هي بدل ما نستبدلها بصفحة تانية. */
+    if (!h) { setPageMeta(); return; }
     urlState = parseHashState();
     if (h.indexOf('#/') === 0) {
       var parts = h.split('?')[0].slice(2).split('/').filter(Boolean);
