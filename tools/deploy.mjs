@@ -63,6 +63,7 @@ run('every catalogue path resolves', 'node', ['tools/check-files.mjs', DIST]);
 run('slider matches its data', 'node', ['tools/check-slides.mjs']);
 run('gallery matches its data', 'node', ['tools/check-gallery.mjs']);
 run('every plate present', 'node', ['tools/check-plates.mjs', DIST]);
+run('piece copies agree', 'node', ['tools/check-piece-copies.mjs', DIST]);
 run('no pulled row serves a photo', 'node', ['tools/check-pulled.mjs', DIST]);
 run('asset versions', 'node', ['tools/check-asset-versions.mjs']);
 

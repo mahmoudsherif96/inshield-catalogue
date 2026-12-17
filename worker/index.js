@@ -10,6 +10,7 @@
 import { loginPage, panelPage } from './ui.js';
 import { validateSlides, replaceSlider, KINDS as SLIDE_KINDS, MAX_SLIDES } from './slides.js';
 import { validateItems, MAX_ITEMS } from './gallery.js';
+import { findModel, rowsForPicker, piecesOf, validatePieces, writePieces, photoEntry, readLedger, upsertLedger, removeFromLedger, PHOTO_LEDGER } from './cars.js';
 export { ViewCounter } from './views.js';
 
 const COOKIE = 'inshield_admin';
@@ -133,7 +134,7 @@ export const ROUTE_PERMS = {
   'POST username': ['team.manage'],
   'GET models': ['cars.add', 'cars.edit', 'cars.media', 'cars.pieces'],
   'POST models': ['cars.add'],
-  'POST upload': ['cars.add', 'cars.media', 'slider.edit', 'gallery.edit'],
+  'POST upload': ['cars.add', 'cars.media', 'cars.pieces', 'slider.edit', 'gallery.edit'],
   'POST delete': ['cars.add', 'cars.remove'],
   'POST publish': ['cars.publish'],
   'POST unpublish': ['cars.publish'],
@@ -153,6 +154,13 @@ export const ROUTE_PERMS = {
   'POST gallery/reset': ['gallery.edit'],
   'POST gallery/discard': ['gallery.edit'],
   'POST gallery/publish': ['gallery.publish'],
+  'GET cars/rows': ['cars.edit', 'cars.pieces', 'cars.media'],
+  'GET cars/pieces': ['cars.pieces', 'cars.edit'],
+  'POST cars/pieces/draft': ['cars.pieces'],
+  'POST cars/pieces/publish': ['cars.publish'],
+  'GET cars/photo': ['cars.media', 'cars.edit'],
+  'POST cars/photo/draft': ['cars.media'],
+  'POST cars/photo/publish': ['cars.publish'],
   'GET users': ['team.manage'],
   'POST users/add': ['team.manage'],
   'POST users/update': ['team.manage'],
@@ -349,6 +357,18 @@ function ghHeaders(env) {
     'user-agent': 'inshield-admin-panel',
     'content-type': 'application/json'
   };
+}
+
+/* قراءة ملف من الريبو نفسه (مش من النسخة المنشورة)، عشان التعديل يتكتب فوق
+   اللي في الريبو مش فوق نسخة ممكن تكون قديمة. */
+async function readRepoFile(env, file) {
+  const repo = env.GITHUB_REPO || 'mahmoudsherif96/inshield-catalogue';
+  const r = await fetch('https://api.github.com/repos/' + repo + '/contents/' + file + '?ref=main', { headers: ghHeaders(env) });
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error('github contents ' + r.status);
+  const j = await r.json();
+  if (!j || typeof j.content !== 'string') return null;
+  return atob(j.content.replace(/\n/g, ''));
 }
 
 /* One atomic commit for every file the panel touches, against the live head.
@@ -1182,13 +1202,13 @@ async function api(request, env, url) {
     const okSvg = String.fromCharCode(...head.slice(0, 5)).toLowerCase().includes('<svg') || String.fromCharCode(...head.slice(0, 5)).includes('<?xml');
     if (!(okPng || okJpg || okWebp || okSvg)) return jsonResp({ ok: false, error: 'الملف مش صورة صالحة' }, 415);
     const destParam = url.searchParams.get('dest');
-    const dest = destParam === 'hero' ? 'hero' : destParam === 'gallery' ? 'gallery' : 'pages';
+    const dest = destParam === 'hero' ? 'hero' : destParam === 'gallery' ? 'gallery' : destParam === 'interior' ? 'interior' : 'pages';
     const file = 'admin-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7) + '.' + ext;
     await env.CATALOGUE_KV.put('img:' + file, buf);
     return jsonResp({
       ok: true, file: file, bytes: buf.byteLength,
-      url: dest === 'hero' ? '/assets/img/hero/' + file : dest === 'gallery' ? '/assets/media/' + file : '/assets/img/pages/' + file,
-      path: dest === 'hero' ? 'assets/img/hero/' + file : dest === 'gallery' ? 'assets/media/' + file : 'assets/img/pages/' + file
+      url: dest === 'hero' ? '/assets/img/hero/' + file : dest === 'gallery' ? '/assets/media/' + file : dest === 'interior' ? '/assets/img/interiors/' + file : '/assets/img/pages/' + file,
+      path: dest === 'hero' ? 'assets/img/hero/' + file : dest === 'gallery' ? 'assets/media/' + file : dest === 'interior' ? 'assets/img/interiors/' + file : 'assets/img/pages/' + file
     });
   }
 
@@ -1544,6 +1564,173 @@ async function api(request, env, url) {
     const commit = await commitFiles(env, 'InShield admin: سابقة الأعمال من اللوحة', files);
     if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('gallery:draft');
     return jsonResp({ ok: true, commit: commit, items: items, publishedAt: doc.updated });
+  }
+
+  /* ---- العربيات: قطع الكيت وصورة الصالون ---- */
+  if (path === 'cars/rows' && method === 'GET') {
+    const cat = await assetJson(env, request, '/assets/data/catalogue.json');
+    const q = String(url.searchParams.get('q') || '').trim().toLowerCase();
+    let rows = rowsForPicker(cat);
+    if (q) {
+      rows = rows.filter((r) => (r.id + ' ' + r.handle + ' ' + r.name + ' ' + r.ar + ' ' + r.brand + ' ' + r.brandAr).toLowerCase().indexOf(q) !== -1);
+    }
+    const total = rows.length;
+    return jsonResp({ ok: true, total: total, rows: rows.slice(0, 40) });
+  }
+
+  if (path === 'cars/pieces' && method === 'GET') {
+    const cat = await assetJson(env, request, '/assets/data/catalogue.json');
+    const hit = findModel(cat, String(url.searchParams.get('id') || ''));
+    if (!hit) return jsonResp({ ok: false, error: 'العربية مش موجودة' }, 404);
+    const draftDoc = await kvJson(env, 'pieces:draft');
+    const draft = draftDoc && draftDoc.items ? draftDoc.items.filter((x) => x.id === hit.model.id)[0] : null;
+    return jsonResp({
+      ok: true,
+      id: hit.model.id,
+      brand: hit.brand.ar || hit.brand.name,
+      ar: hit.model.ar,
+      handle: hit.model.handle || '',
+      pieces: draft ? draft.pieces : piecesOf(hit.model),
+      saved: piecesOf(hit.model),
+      fromDraft: !!draft,
+      editedAt: hit.model.piecesEditedAt || null
+    });
+  }
+
+  if (path === 'cars/pieces/draft' && method === 'POST') {
+    let body = {};
+    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات غير مقروءة' }, 400); }
+    const id = String(body.id || '');
+    const v = validatePieces(body.pieces);
+    if (!v.ok) return jsonResp({ ok: false, error: v.error }, 400);
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    const doc = (await kvJson(env, 'pieces:draft')) || { items: [] };
+    doc.items = (doc.items || []).filter((x) => x.id !== id);
+    doc.items.push({ id: id, pieces: v.pieces });
+    doc.updatedAt = new Date().toISOString();
+    await env.CATALOGUE_KV.put('pieces:draft', JSON.stringify(doc));
+    return jsonResp({ ok: true, id: id, pieces: v.pieces, updatedAt: doc.updatedAt });
+  }
+
+  if (path === 'cars/pieces/publish' && method === 'POST') {
+    if (!env.GITHUB_TOKEN) return jsonResp({ ok: false, error: 'النشر للسيرفر مش متظبط (توكن GitHub ناقص)' }, 503);
+    let body = {};
+    try { body = await request.json(); } catch (e) {}
+    let items = null;
+    if (body && Array.isArray(body.items)) {
+      items = body.items;
+    } else {
+      const doc = await kvJson(env, 'pieces:draft');
+      items = (doc && doc.items) || [];
+    }
+    if (!items.length) return jsonResp({ ok: false, error: 'مفيش حاجة في المسودة تنشرها' }, 400);
+    for (const it of items) {
+      const v = validatePieces(it.pieces);
+      if (!v.ok) return jsonResp({ ok: false, error: v.error }, 400);
+      it.pieces = v.pieces;
+    }
+    let raw = null;
+    try { raw = await readRepoFile(env, 'assets/data/catalogue.json'); } catch (e) { return jsonResp({ ok: false, error: 'مش عارف أقرا الكتالوج من الريبو' }, 502); }
+    if (!raw) return jsonResp({ ok: false, error: 'الكتالوج مش موجود في الريبو' }, 502);
+    let cat = null;
+    try { cat = JSON.parse(raw); } catch (e) { return jsonResp({ ok: false, error: 'الكتالوج في الريبو مش مقروء' }, 502); }
+    const when = new Date().toISOString();
+    const done = [];
+    for (const it of items) {
+      const hit = findModel(cat, String(it.id || ''));
+      if (!hit) return jsonResp({ ok: false, error: 'عربية مش موجودة: ' + it.id }, 400);
+      writePieces(hit.model, it.pieces, when);
+      done.push({ id: hit.model.id, ar: hit.model.ar, pieces: it.pieces.length });
+    }
+    const content = JSON.stringify(cat, null, 1) + '\n';
+    const commit = await commitFiles(env, 'InShield admin: قطع الكيت من اللوحة (' + done.length + ')', [
+      { path: 'assets/data/catalogue.json', content: content }
+    ]);
+    if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('pieces:draft');
+    return jsonResp({ ok: true, commit: commit, rows: done, publishedAt: when });
+  }
+
+  if (path === 'cars/photo' && method === 'GET') {
+    const cat = await assetJson(env, request, '/assets/data/catalogue.json');
+    const hit = findModel(cat, String(url.searchParams.get('id') || ''));
+    if (!hit) return jsonResp({ ok: false, error: 'العربية مش موجودة' }, 404);
+    const draftDoc = await kvJson(env, 'photo:draft');
+    const draft = draftDoc && draftDoc.items ? draftDoc.items.filter((x) => x.id === hit.model.id)[0] : null;
+    return jsonResp({
+      ok: true, id: hit.model.id, brand: hit.brand.ar || hit.brand.name, ar: hit.model.ar,
+      interior: hit.model.interior || '',
+      draft: draft || null
+    });
+  }
+
+  if (path === 'cars/photo/draft' && method === 'POST') {
+    let body = {};
+    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات غير مقروءة' }, 400); }
+    const id = String(body.id || '');
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    const clear = !!body.clear;
+    const file = String(body.file || '').trim();
+    if (!clear && !/^assets\/img\/interiors\/[A-Za-z0-9._-]+\.(?:jpg|jpeg|png|webp)$/i.test(file)) {
+      return jsonResp({ ok: false, error: 'الصورة لازم تكون تحت assets/img/interiors/' }, 400);
+    }
+    const doc = (await kvJson(env, 'photo:draft')) || { items: [] };
+    doc.items = (doc.items || []).filter((x) => x.id !== id);
+    doc.items.push({ id: id, clear: clear, file: clear ? '' : file });
+    doc.updatedAt = new Date().toISOString();
+    await env.CATALOGUE_KV.put('photo:draft', JSON.stringify(doc));
+    return jsonResp({ ok: true, id: id, clear: clear, file: clear ? '' : file, updatedAt: doc.updatedAt });
+  }
+
+  if (path === 'cars/photo/publish' && method === 'POST') {
+    if (!env.GITHUB_TOKEN) return jsonResp({ ok: false, error: 'النشر للسيرفر مش متظبط (توكن GitHub ناقص)' }, 503);
+    let body = {};
+    try { body = await request.json(); } catch (e) {}
+    let items = null;
+    if (body && Array.isArray(body.items)) items = body.items;
+    else {
+      const doc = await kvJson(env, 'photo:draft');
+      items = (doc && doc.items) || [];
+    }
+    if (!items.length) return jsonResp({ ok: false, error: 'مفيش حاجة في المسودة تنشرها' }, 400);
+    let ledgerRaw = null;
+    try { ledgerRaw = await readRepoFile(env, PHOTO_LEDGER); } catch (e) { return jsonResp({ ok: false, error: 'مش عارف أقرا ملف الصور من الريبو' }, 502); }
+    const ledger = readLedger(ledgerRaw);
+    const cat = await assetJson(env, request, '/assets/data/catalogue.json');
+    const when = new Date().toISOString();
+    const files = [];
+    const done = [];
+    for (const it of items) {
+      const hit = findModel(cat, String(it.id || ''));
+      if (!hit) return jsonResp({ ok: false, error: 'عربية مش موجودة: ' + it.id }, 400);
+      if (it.clear) {
+        const cur = String(hit.model.interior || '').split('?')[0];
+        removeFromLedger(ledger, hit.model.id);
+        if (cur) {
+          let shared = false;
+          for (const b of cat.brands || []) for (const m of b.models || []) {
+            if (m.id !== hit.model.id && String(m.interior || '').split('?')[0] === cur) shared = true;
+          }
+          if (shared) return jsonResp({ ok: false, error: 'الصورة دي مستعملة في عربية تانية، مش هشيلها' }, 400);
+          files.push({ path: cur, content: null });
+        }
+        done.push({ id: hit.model.id, ar: hit.model.ar, clear: true });
+      } else {
+        const file = String(it.file || '').trim();
+        if (!/^assets\/img\/interiors\/[A-Za-z0-9._-]+\.(?:jpg|jpeg|png|webp)$/i.test(file)) {
+          return jsonResp({ ok: false, error: 'صورة مش مظبوطة: ' + file }, 400);
+        }
+        const base = file.split('/').pop();
+        const buf = await env.CATALOGUE_KV.get('img:' + base, 'arrayBuffer');
+        if (!buf) return jsonResp({ ok: false, error: 'صورة ' + base + ' مش موجودة، ارفعها تاني' }, 400);
+        files.push({ path: file, content: new Uint8Array(buf) });
+        upsertLedger(ledger, photoEntry(hit.model.id, file, when));
+        done.push({ id: hit.model.id, ar: hit.model.ar, file: file });
+      }
+    }
+    files.push({ path: PHOTO_LEDGER, content: JSON.stringify(ledger, null, 2) + '\n' });
+    const commit = await commitFiles(env, 'InShield admin: صور صالون من اللوحة (' + done.length + ')', files);
+    if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('photo:draft');
+    return jsonResp({ ok: true, commit: commit, rows: done, publishedAt: when });
   }
 
   /* ---- المستخدمين والصلاحيات ---- */
