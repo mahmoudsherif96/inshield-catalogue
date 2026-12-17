@@ -5193,7 +5193,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/byd-ti7-2025-2027.jpg"
+     "interior": "assets/img/interiors/byd-ti7-2025-2027.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "byd-yuan-up-2024",
@@ -5308,7 +5309,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/byd-yuan-up-2024.jpg"
+     "interior": "assets/img/interiors/byd-yuan-up-2024.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "byd-yuan-pro-2026-2027",
@@ -5360,7 +5362,8 @@
        "ar": "العدادات"
       }
      ],
-     "interior": "assets/img/interiors/byd-yuan-pro-2026-2027.jpg"
+     "interior": "assets/img/interiors/byd-yuan-pro-2026-2027.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "byd-yangwang-u8-2023",
@@ -5590,7 +5593,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/byd-ultra-ev-2026-2027.jpg"
+     "interior": "assets/img/interiors/byd-ultra-ev-2026-2027.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "byd-tang-l-interior-protection-kit-2025",
@@ -5832,7 +5836,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/byd-song-pro-2024.jpg"
+     "interior": "assets/img/interiors/byd-song-pro-2024.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "byd-shark-2025",
@@ -6078,7 +6083,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/byd-sealion-05-ev-2025.jpg"
+     "interior": "assets/img/interiors/byd-sealion-05-ev-2025.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "byd-seal-ev-2025",
@@ -6181,7 +6187,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/byd-seal-ev-2025.jpg"
+     "interior": "assets/img/interiors/byd-seal-ev-2025.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "byd-seal-06-gt-ev-2024",
@@ -6272,7 +6279,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/byd-seal-06-gt-ev-2024.jpg"
+     "interior": "assets/img/interiors/byd-seal-06-gt-ev-2024.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "byd-seal-06-dm-i-2024",
@@ -6399,7 +6407,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/byd-seal-06-dm-i-2024.jpg"
+     "interior": "assets/img/interiors/byd-seal-06-dm-i-2024.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "byd-seal-05-2025",
@@ -6605,7 +6614,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/byd-qin-l-ev-2025.jpg"
+     "interior": "assets/img/interiors/byd-qin-l-ev-2025.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "byd-qin-l-dm-i-2026-2027",
@@ -6709,7 +6719,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/byd-qin-l-dm-i-2026-2027.jpg"
+     "interior": "assets/img/interiors/byd-qin-l-dm-i-2026-2027.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "byd-qin-l-dm-i-2024",
@@ -6857,7 +6868,8 @@
        "ar": "الشاشة الرئيسية"
       }
      ],
-     "interior": "assets/img/interiors/byd-m9-2025.jpg"
+     "interior": "assets/img/interiors/byd-m9-2025.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "byd-han-l-interior-protection-kit-2025",
@@ -7050,7 +7062,7 @@
       {
        "n": "2",
        "en": "Dashboard",
-       "ar": "العدادت"
+       "ar": "العدادات"
       },
       {
        "n": "3",
@@ -7065,7 +7077,7 @@
       {
        "n": "7",
        "en": "Steering Wheel Trim",
-       "ar": "عجلة القيادة"
+       "ar": "تريم الطارة"
       },
       {
        "n": "8",
@@ -7180,7 +7192,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/byd-e9-2023.jpg"
+     "interior": "assets/img/interiors/byd-e9-2023.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "byd-e2-2023",
@@ -7272,7 +7285,8 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/interiors/byd-dolphin-surf-2025-2027.jpg"
+     "interior": "assets/img/interiors/byd-dolphin-surf-2025-2027.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "byd-destroyer-05-2022",
@@ -7327,7 +7341,8 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/interiors/byd-destroyer-05-2022.jpg"
+     "interior": "assets/img/interiors/byd-destroyer-05-2022.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "byd-atto-8-2025",
@@ -7448,7 +7463,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/byd-atto-8-2025.jpg"
+     "interior": "assets/img/interiors/byd-atto-8-2025.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "byd-atto-2-2026-2027",
@@ -7485,7 +7501,8 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/interiors/byd-atto-2-2026-2027.jpg"
+     "interior": "assets/img/interiors/byd-atto-2-2026-2027.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "byd-sealion-7-i-2024-2025",
@@ -7588,7 +7605,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/byd-sealion-7-i-2024-2025.jpg"
+     "interior": "assets/img/interiors/byd-sealion-7-i-2024-2025.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "byd-seal-u-dm-i-2024-2025",
@@ -7872,7 +7890,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/byd-seagull-2023-2025.jpg"
+     "interior": "assets/img/interiors/byd-seagull-2023-2025.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "byd-dolphin-2025",
@@ -8075,7 +8094,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/byd-song-l-2024-2025.jpg"
+     "interior": "assets/img/interiors/byd-song-l-2024-2025.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "byd-song-ev-plus-interior-protection-kit-2023-2025",
@@ -8190,7 +8210,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/byd-song-ev-plus-2023-2025.jpg"
+     "interior": "assets/img/interiors/byd-song-ev-plus-2023-2025.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "byd-leopard-8-interior-protection-kit-2024-2025",
@@ -8281,7 +8302,8 @@
        "ar": "الأبواب"
       }
      ],
-     "interior": "assets/img/interiors/byd-leopard-8-2024-2025.jpg"
+     "interior": "assets/img/interiors/byd-leopard-8-2024-2025.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "byd-song-plus-interior-protection-kit-2020-2022",
@@ -8389,7 +8411,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/byd-song-plus-2020-2022.jpg"
+     "interior": "assets/img/interiors/byd-song-plus-2020-2022.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "byd-tang-ev-interior-protection-kit-2022-2025",
@@ -10108,7 +10131,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/chery-omoda-5-ev-2023.jpg"
+     "interior": "assets/img/interiors/chery-omoda-5-ev-2023.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "chery-fulwin-t8-2025",
@@ -10235,7 +10259,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/chery-fulwin-t8-2025.jpg"
+     "interior": "assets/img/interiors/chery-fulwin-t8-2025.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "chery-fulwin-t6-2024",
@@ -10446,7 +10471,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/chery-fulwin-t11-2026-2027.jpg"
+     "interior": "assets/img/interiors/chery-fulwin-t11-2026-2027.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "chery-fulwin-t10-2024",
@@ -10664,7 +10690,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/chery-fulwin-a9l-2025.jpg"
+     "interior": "assets/img/interiors/chery-fulwin-a9l-2025.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "chery-fulwin-a8l-2025",
@@ -10767,7 +10794,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/chery-fulwin-a8l-2025.jpg"
+     "interior": "assets/img/interiors/chery-fulwin-a8l-2025.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "chery-fulwin-a8-2024",
@@ -11215,7 +11243,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/chery-arrizo-8-pro-2025.jpg"
+     "interior": "assets/img/interiors/chery-arrizo-8-pro-2025.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "chery-arrizo-5-2023-2027",
@@ -11849,7 +11878,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/chery-tiggo-8-pro-2025-2027.jpg"
+     "interior": "assets/img/interiors/chery-tiggo-8-pro-2025-2027.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "chery-tiggo-8-pro-max-2025-2027",
@@ -12292,7 +12322,8 @@
        "ar": "الأبواب",
        "canonical": "Door Trim"
       }
-     ]
+     ],
+     "interiorKind": "studio"
     },
     {
      "id": "chery-tiggo-8-2024-2027",
@@ -12595,7 +12626,8 @@
        "canonical": "Frame Of Console"
       }
      ],
-     "interior": "assets/img/interiors/chery-tiggo-8-2022-2023.jpg"
+     "interior": "assets/img/interiors/chery-tiggo-8-2022-2023.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "chery-tiggo-4-2019-2023",
@@ -12753,7 +12785,8 @@
        "canonical": "Center Console"
       }
      ],
-     "interior": "assets/img/interiors/chery-arrizo-6-2022-2027.jpg"
+     "interior": "assets/img/interiors/chery-arrizo-6-2022-2027.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "chery-arrizo-8-2022-2027",
@@ -12951,7 +12984,8 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/interiors/mercedes-benz-gle-class-2027.jpg"
+     "interior": "assets/img/interiors/mercedes-benz-gle-class-2027.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "mercedes-benz-glc-class-electric-ev-hyperscreen-2027",
@@ -13358,8 +13392,7 @@
        "ar": "الشاشة الرئيسية"
       }
      ],
-     "interior": "assets/img/interiors/mercedes-benz-vito-2024-2025.jpg",
-     "interiorKind": "studio"
+     "interior": "assets/img/interiors/mercedes-benz-vito-2024-2025.jpg"
     },
     {
      "id": "mercedes-benz-x-2018",
@@ -14188,7 +14221,8 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/interiors/mercedes-benz-eqs-class-2024-2026.jpg"
+     "interior": "assets/img/interiors/mercedes-benz-eqs-class-2024-2026.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "mercedes-benz-gt-class-2019-2023",
@@ -17646,8 +17680,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/mg-whales-2022.jpg",
-     "interiorKind": "studio"
+     "interior": "assets/img/interiors/mg-whales-2022.jpg"
     },
     {
      "id": "mg-rx5-max-2022",
@@ -17805,7 +17838,8 @@
        "canonical": "Center Console"
       }
      ],
-     "interior": "assets/img/interiors/mg-pilot-2021.jpg"
+     "interior": "assets/img/interiors/mg-pilot-2021.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "mg-mulan-2023",
@@ -17908,7 +17942,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/mg-mulan-2023.jpg"
+     "interior": "assets/img/interiors/mg-mulan-2023.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "mg-mgs5-ev-2025-2027",
@@ -18190,7 +18225,8 @@
        "ar": "شاشة الكونسول",
        "canonical": "Center Console Screen"
       }
-     ]
+     ],
+     "interiorKind": "studio"
     },
     {
      "id": "mg-3-2026-2027",
@@ -18233,7 +18269,8 @@
        "canonical": "Display Screen"
       }
      ],
-     "interior": "assets/img/interiors/mg-3-2026-2027.jpg"
+     "interior": "assets/img/interiors/mg-3-2026-2027.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "mg-rx9-2023-2027",
@@ -23546,7 +23583,8 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/haval-v7-2026-2027.jpg"
+     "interior": "assets/img/interiors/haval-v7-2026-2027.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "haval-chitu-interior-protection-kit-2021",
@@ -23708,8 +23746,7 @@
        "ar": "الشاشة الرئيسية"
       }
      ],
-     "interior": "assets/img/interiors/haval-f7-interior-protection-kit-2024.jpg?v=3",
-     "interiorKind": "studio"
+     "interior": "assets/img/interiors/haval-f7-interior-protection-kit-2024.jpg?v=3"
     },
     {
      "id": "haval-f7x-interior-protection-kit-2022",
@@ -23754,8 +23791,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/haval-f7x-interior-protection-kit-2022.jpg?v=2",
-     "interiorKind": "studio"
+     "interior": "assets/img/interiors/haval-f7x-interior-protection-kit-2022.jpg?v=2"
     },
     {
      "id": "haval-h3-2024",
@@ -24087,7 +24123,8 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/haval-h9-interior-protection-kit-2024.jpg"
+     "interior": "assets/img/interiors/haval-h9-interior-protection-kit-2024.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "haval-m6-interior-protection-kit-2023",
@@ -25289,7 +25326,8 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/changan-cs75-plus-2024-2027.jpg"
+     "interior": "assets/img/interiors/changan-cs75-plus-2024-2027.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "changan-cs75-plus-2023",
@@ -27568,7 +27606,8 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/geely-ex5-2024-2027.jpg?v=2"
+     "interior": "assets/img/interiors/geely-ex5-2024-2027.jpg?v=2",
+     "interiorKind": "studio"
     },
     {
      "id": "geely-ex5-em-i-interior-protection-kit-2025-2027",
@@ -27941,7 +27980,8 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/geely-starray-interior-protection-kit-2023-2025.jpg"
+     "interior": "assets/img/interiors/geely-starray-interior-protection-kit-2023-2025.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "geely-emgrand-interior-protection-kit-2021-2027",
@@ -28001,7 +28041,8 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/geely-emgrand-interior-protection-kit-2021-2027.jpg"
+     "interior": "assets/img/interiors/geely-emgrand-interior-protection-kit-2021-2027.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "geely-coolray-2023-2026",
@@ -30683,8 +30724,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/baic-x55-2023-2027.jpg?v=2",
-     "interiorKind": "studio"
+     "interior": "assets/img/interiors/baic-x55-2023-2027.jpg?v=2"
     },
     {
      "id": "baic-x7-2023-2027",
@@ -30992,7 +31032,8 @@
        "ar": "العدادات",
        "canonical": "Dashboard"
       }
-     ]
+     ],
+     "interiorKind": "studio"
     },
     {
      "id": "chevrolet-corvette-interior-protection-kit-2026",
@@ -31636,8 +31677,7 @@
        "canonical": "Rear Console"
       }
      ],
-     "interior": "assets/img/interiors/chevrolet-tahoe-interior-protection-kit-2014.jpg",
-     "interiorKind": "studio"
+     "interior": "assets/img/interiors/chevrolet-tahoe-interior-protection-kit-2014.jpg"
     },
     {
      "id": "chevrolet-volt-interior-protection-kit-2015",
@@ -38835,8 +38875,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/bentley-mulsanne-interior-protection-kit-2020-2022.jpg?v=2",
-     "interiorKind": "studio"
+     "interior": "assets/img/interiors/bentley-mulsanne-interior-protection-kit-2020-2022.jpg?v=2"
     },
     {
      "id": "bentley-continental-gt-type2-2020-2027",
@@ -39431,7 +39470,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/deepal-s09-2025.jpg?v=2"
+     "interior": "assets/img/interiors/deepal-s09-2025.jpg?v=2",
+     "interiorKind": "studio"
     },
     {
      "id": "deepal-s07-2026-2027",
@@ -40350,7 +40390,8 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/hongqi-hs5-2020.jpg"
+     "interior": "assets/img/interiors/hongqi-hs5-2020.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "hongqi-eh7-2024",
@@ -40484,7 +40525,8 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/hongqi-hs3-2024-2027.jpg"
+     "interior": "assets/img/interiors/hongqi-hs3-2024-2027.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "hongqi-e-hs9-2020",
@@ -40678,7 +40720,8 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/jetour-x50-2024.jpg"
+     "interior": "assets/img/interiors/jetour-x50-2024.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "jetour-x70-plus-2022-2027",
@@ -40743,7 +40786,8 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/jetour-x70-plus-2022-2027.jpg"
+     "interior": "assets/img/interiors/jetour-x70-plus-2022-2027.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "jetour-t1-2025-2026",
@@ -40806,7 +40850,8 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/jetour-t1-2025-2026.jpg"
+     "interior": "assets/img/interiors/jetour-t1-2025-2026.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "jetour-t2-2023-2027",
@@ -40861,7 +40906,8 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/jetour-t2-2023-2027.jpg"
+     "interior": "assets/img/interiors/jetour-t2-2023-2027.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "jetour-dashing-2023-2027",
@@ -40929,7 +40975,8 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/jetour-dashing-2023-2027.jpg"
+     "interior": "assets/img/interiors/jetour-dashing-2023-2027.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "jetour-x70-2022-2024",
@@ -41182,7 +41229,8 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/lynk-co-03-2023-2027.jpg"
+     "interior": "assets/img/interiors/lynk-co-03-2023-2027.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "lynk-co-z20-2025",
@@ -41297,7 +41345,8 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/lynk-co-07-2024.jpg?v=2"
+     "interior": "assets/img/interiors/lynk-co-07-2024.jpg?v=2",
+     "interiorKind": "studio"
     },
     {
      "id": "lynk-co-06-2024",
@@ -41352,7 +41401,8 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/lynk-co-06-2024.jpg"
+     "interior": "assets/img/interiors/lynk-co-06-2024.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "lynk-co-08-2024-2027",
@@ -41412,7 +41462,8 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/lynk-co-08-2024-2027.jpg"
+     "interior": "assets/img/interiors/lynk-co-08-2024-2027.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "lynk-co-900-2025-2027",
@@ -47680,7 +47731,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/soueast-s08-2026-2027.jpg"
+     "interior": "assets/img/interiors/soueast-s08-2026-2027.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "soueast-s05-2024-2027",
@@ -47919,7 +47971,8 @@
        "canonical": "Center Console"
       }
      ],
-     "interior": "assets/img/interiors/soueast-s06-2024-2027.jpg"
+     "interior": "assets/img/interiors/soueast-s06-2024-2027.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "soueast-dx8s-2023-2025",
@@ -48116,7 +48169,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/soueast-s07-2024-2027.jpg"
+     "interior": "assets/img/interiors/soueast-s07-2024-2027.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "soueast-s09-2025-2027",
@@ -48382,7 +48436,8 @@
        "canonical": "Display Screen"
       }
      ],
-     "interior": "assets/img/interiors/xpeng-g6-2025.jpg"
+     "interior": "assets/img/interiors/xpeng-g6-2025.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "xpeng-g7-2025-2027",
@@ -48966,7 +49021,8 @@
        "piecesFrom": "lane-acura-to-bestune.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/exeed-vx-2024-2027.jpg"
+     "interior": "assets/img/interiors/exeed-vx-2024-2027.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "exeed-lx-2022-2023",
@@ -49383,8 +49439,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/jac-s8-2026-2027.jpg?v=2",
-     "interiorKind": "studio"
+     "interior": "assets/img/interiors/jac-s8-2026-2027.jpg?v=2"
     },
     {
      "id": "jac-j7-2020-2025",
@@ -49506,7 +49561,8 @@
        "piecesFrom": "lane-acura-to-bestune.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/jac-js6-2020-2026.jpg"
+     "interior": "assets/img/interiors/jac-js6-2020-2026.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "jac-js4-2020-2025",
@@ -51596,7 +51652,8 @@
        "piecesFrom": "lane-acura-to-bestune.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/avatr-11-2023-2025.jpg"
+     "interior": "assets/img/interiors/avatr-11-2023-2025.jpg",
+     "interiorKind": "studio"
     }
    ]
   },
@@ -58099,8 +58156,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/roewe-d7-2023.jpg?v=2",
-     "interiorKind": "studio"
+     "interior": "assets/img/interiors/roewe-d7-2023.jpg?v=2"
     },
     {
      "id": "roewe-d5x-2024",
@@ -58375,8 +58431,7 @@
        "ar": "الأبواب"
       }
      ],
-     "interior": "assets/img/interiors/baojun-xiangjing-2025.jpg?v=2",
-     "interiorKind": "studio"
+     "interior": "assets/img/interiors/baojun-xiangjing-2025.jpg?v=2"
     },
     {
      "id": "baojun-yep-2023",
@@ -58491,7 +58546,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/baojun-yep-2023.jpg"
+     "interior": "assets/img/interiors/baojun-yep-2023.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "baojun-yep-plus-2024",
@@ -58570,7 +58626,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/baojun-yep-plus-2024.jpg"
+     "interior": "assets/img/interiors/baojun-yep-plus-2024.jpg",
+     "interiorKind": "studio"
     }
    ]
   },
