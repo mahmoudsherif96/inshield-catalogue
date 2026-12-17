@@ -213,14 +213,47 @@
   /* هل الزرار واقف على العنوان؟ لو أيوة بيختفي (visibility + aria-hidden +
      مش قابل للفوكس)، ولو لأ بيرجع. بيشتغل على أي صفحة فيها الزرار، مش على
      صفحة الموديل بس. */
-  function guardTitle(b) {
+  /* الزرار عايم فوق الصفحة، فحاجتين لازم يتوقفوا:
+     1) ما يقفش على أي عنصر بيتلمس (لينك أو زرار) تحته - روابط الفوتر كانت
+        بتتقص و«دخول الإدارة» كان مغطى.
+     2) ما يقفش على عنوان الصفحة.
+     بنعمل ده بقياس: نخفي الزرار لحظة، نسأل المتصفح إيه اللي تحت النقط بتاعته،
+     ولو لقينا عنصر بيتلمس نسيبه مخفي. مفيش تحريك لأي حاجة في الصفحة.
+     كمان اللابل بيتبع لغة الصفحة الحالية، مش اللغة اللي كانت وقت الإنشاء. */
+  function guard(b) {
+    var labelAr = 'احفظ الرسمة', labelEn = 'Save the drawing';
+    var lastLang = null;
+    function setLabel() {
+      var lang = (document.documentElement.lang || 'ar') === 'en' ? 'en' : 'ar';
+      if (lang === lastLang) return;
+      lastLang = lang;
+      b.textContent = lang === 'en' ? labelEn : labelAr;
+      b.setAttribute('aria-label', lang === 'en' ? 'Save the drawing to your phone' : 'احفظ الرسمة على تليفونك');
+    }
     function sync() {
+      setLabel();
+      var br = b.getBoundingClientRect();
+      if (!br.width || !br.height) return;
       var t = document.querySelector('.ap-name') || document.querySelector('#view-app h1') ||
               document.querySelector('.page-head h1') || document.querySelector('h1');
-      if (!t) return;
-      var br = b.getBoundingClientRect(), tr = t.getBoundingClientRect();
-      if (!br.width || !tr.width) return;
-      var hit = !(tr.right <= br.left || tr.left >= br.right || tr.bottom <= br.top || tr.top >= br.bottom);
+      var hit = false;
+      if (t) {
+        var tr = t.getBoundingClientRect();
+        hit = !(tr.right <= br.left || tr.left >= br.right || tr.bottom <= br.top || tr.top >= br.bottom);
+      }
+      if (!hit && document.elementsFromPoint) {
+        b.style.visibility = 'hidden';
+        var pts = [[br.left + 6, br.top + br.height / 2], [br.left + br.width / 2, br.top + br.height / 2], [br.right - 6, br.top + br.height / 2]];
+        for (var i = 0; i < pts.length && !hit; i++) {
+          var els = document.elementsFromPoint(pts[i][0], pts[i][1]) || [];
+          for (var j = 0; j < els.length; j++) {
+            var el = els[j];
+            if (!el || el === b || (el.contains && el.contains(b))) continue;
+            if (el.closest && el.closest('a[href],button,input,select,textarea,label')) { hit = true; break; }
+          }
+        }
+        b.style.visibility = '';
+      }
       if (hit) {
         b.style.visibility = 'hidden';
         b.setAttribute('aria-hidden', 'true');
@@ -231,15 +264,16 @@
         b.removeAttribute('tabindex');
       }
     }
-    function queue() { sync(); }   /* مباشر: rAF ممكن يتأجل في تاب مش ظاهر */
+    function queue() { sync(); }
     window.addEventListener('scroll', queue, { passive: true });
     window.addEventListener('resize', queue);
     if (window.ResizeObserver) { try { new ResizeObserver(queue).observe(document.body); } catch (e) {} }
+    /* مبدّل اللغة بيغيّر lang على <html> من غير أي حدث، فبنراقب العنصر ده */
+    if (window.MutationObserver) {
+      try { new MutationObserver(queue).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'dir', 'class'] }); } catch (e) {}
+    }
     sync();
-    /* الخطوط والصور بتغيّر الارتفاعات بعد أول رسم، فبنعيد الفحص بعدهم */
-    setTimeout(sync, 400);
-    setTimeout(sync, 1200);
-    setTimeout(sync, 2500);
+    setTimeout(sync, 400); setTimeout(sync, 1200); setTimeout(sync, 2500);
   }
 
   function makeButton(img) {
@@ -263,7 +297,7 @@
        نفس الشريط أول ما الصفحة تفتح على الموبايل (الرسم فوقه فبينزل لتحت).
        الحل: الزرار يختفي وقت ما يكون العنوان تحته بالظبط، ويرجع أول ما يفضى
        المكان. مفيش تحريك للعنوان، ومفيش تدخّل في تخطيط الصفحة. */
-    guardTitle(b);
+    guard(b);
     b.addEventListener('click', function () {
       var label = b.textContent;
       b.disabled = true;
