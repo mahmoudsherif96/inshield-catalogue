@@ -32,10 +32,17 @@ for (const f of fs.readdirSync(dir)) {
 }
 const rows = new Map();
 for (const b of cat.brands || []) for (const m of b.models || []) rows.set(m.id, m);
+/* صف متقاعد مش في brands، ساكن في unpublished[] ورا تحويل. ده مش صف ضايع:
+   مش بيتعرض أصلاً، فمش ممكن يخدم صورة، والحارس ماينفعش يفشل عليه. */
+const retired = new Set((cat.unpublished || []).map((m) => m && m.id).filter(Boolean));
 const bad = [];
 for (const [id, p] of pulled) {
   const m = rows.get(id);
-  if (!m) { bad.push(`${id}: pulled (${p.file}) but no catalogue row`); continue; }
+  if (!m) {
+    if (retired.has(id)) continue;
+    bad.push(`${id}: pulled (${p.file}) but no catalogue row`);
+    continue;
+  }
   if (!m.interior) continue;
   /* A record that names the file it pulled only forbids that file, not the row:
      a re-photographed row is fine, the same bad bytes are not. */

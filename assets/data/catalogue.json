@@ -32634,61 +32634,6 @@
      "interior": null
     },
     {
-     "id": "citroen-c4-max-2025-2027",
-     "name": "C4 Max",
-     "ar": "طقم الحماية الداخلية لسيارة سيتروين جراند سي 4 ماكس موديلات 2025-2027",
-     "years": [
-      [
-       2025,
-       2027
-      ]
-     ],
-     "trims": [],
-     "handle": "citroen-c4-max-2027-2025-interior-protection-kit-pre-cut-film",
-     "status": "has_diagram",
-     "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/CitroenC4Max2224WMap02.png?v=1784032324",
-     "gap": "",
-     "kitRows": [
-      {
-       "v": "",
-       "yf": 2025,
-       "yt": 2027,
-       "draw": [],
-       "conf": [],
-       "handle": "citroen-c4-max-2027-2025-interior-protection-kit-pre-cut-film",
-       "pieces": [
-        {
-         "n": "1",
-         "en": "Display Screen",
-         "ar": "الشاشة الرئيسية"
-        },
-        {
-         "n": "2",
-         "en": "Dashboard",
-         "ar": "العدادات"
-        },
-        {
-         "n": "3",
-         "en": "Center Console",
-         "ar": "الكونسول الوسطي"
-        },
-        {
-         "n": "4",
-         "en": "Steering Wheel Trim",
-         "ar": "تريم الطارة"
-        },
-        {
-         "n": "5",
-         "en": "LED Trim",
-         "ar": "الإضاءة"
-        }
-       ],
-       "piecesFrom": "legends-index.json"
-      }
-     ],
-     "interior": null
-    },
-    {
      "id": "citroen-berlingo-2024-2025",
      "name": "Berlingo",
      "ar": "طقم الحماية الداخلية لسيارة ستروين بيرلينجو موديلات 2024-2025",
@@ -32940,7 +32885,7 @@
     },
     {
      "id": "citroen-grand-c4-2022-2027",
-     "name": "Grand C4",
+     "name": "C4",
      "ar": "طقم الحماية الداخلية لسيارة ستروين C4 موديلات 2022-2027",
      "years": [
       [
@@ -55321,6 +55266,64 @@
    "interior": "assets/img/interiors/porsche-panamera-protection-kit-2018-2023.jpg?v=2",
    "redirectTo": "porsche-panamera-type-2-protection-kit-2017-2023",
    "reason": "the Type 2 kit sold twice: one label differs out of fifteen, its sheet is 1.2% of pixels from Type 2 against 3.8% for Type 1, and the supplier's own photo on it is named Type2KIT02. It was the dearer listing at EGP 6,500 against 6,000, which changes nothing here because the site shows no price and carries no buy link"
+  },
+  {
+   "id": "citroen-c4-max-2025-2027",
+   "name": "C4 Max",
+   "ar": "طقم الحماية الداخلية لسيارة سيتروين جراند سي 4 ماكس موديلات 2025-2027",
+   "years": [
+    [
+     2025,
+     2027
+    ]
+   ],
+   "trims": [],
+   "handle": "citroen-c4-max-2027-2025-interior-protection-kit-pre-cut-film",
+   "status": "has_diagram",
+   "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/CitroenC4Max2224WMap02.png?v=1784032324",
+   "gap": "",
+   "kitRows": [
+    {
+     "v": "",
+     "yf": 2025,
+     "yt": 2027,
+     "draw": [],
+     "conf": [],
+     "handle": "citroen-c4-max-2027-2025-interior-protection-kit-pre-cut-film",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "4",
+       "en": "Steering Wheel Trim",
+       "ar": "تريم الطارة"
+      },
+      {
+       "n": "5",
+       "en": "LED Trim",
+       "ar": "الإضاءة"
+      }
+     ],
+     "piecesFrom": "legends-index.json"
+    }
+   ],
+   "interior": null,
+   "redirectTo": "citroen-grand-c4-2022-2027",
+   "retired_at": "2026-12-17",
+   "retired_why": "the same supplier kit sold twice: same 2,200 EGP price, same five pieces, drawings 0.53% of pixels apart with the difference all in the header, and sheet file names CitroenC42224WMap02, CitroenC4Max2224WMap02 and CitroenC4X2224WMap02 from one upload pass. The C4 row survives; this one redirects to it."
   }
  ]
 }
