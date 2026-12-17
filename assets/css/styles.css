@@ -4485,7 +4485,7 @@ body.has-pagebg { background: transparent; }
   touch-action: pan-x pan-y pinch-zoom; }
 .lightbox.is-zoom .lb-body img { width: 280%; min-width: 900px; max-width: none; height: auto;
   border-radius: 0; margin: 0; display: block; cursor: grab; }
-.lightbox.is-zoom .lb-close { position: fixed; z-index: 2; background: rgba(11, 15, 12, .82); }
+.lightbox.is-zoom .lb-close { position: fixed; z-index: 2; background: rgba(var(--sf-rgb-dark-06, 11, 15, 12), .82); }
 @media (max-width: 700px) {
   .lightbox.is-zoom .lb-body img { width: 280%; min-width: 0; }
 }
