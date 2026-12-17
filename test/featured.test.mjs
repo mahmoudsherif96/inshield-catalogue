@@ -106,6 +106,12 @@ const deadJson = await r.json();
 check('a dead electric key is refused and named in Arabic', r.status === 400 && /كاديلاك/.test(deadJson.error) && /Lyriq/.test(deadJson.error) && /2023-2024/.test(deadJson.error), deadJson.error);
 check('a dead key is never rewritten to a live row', deadJson.ok === false && !('repaired' in deadJson), deadJson);
 check('the draft is cleared', !store.has('featured:draft'));
+/* اللوحة لازم تقرا اللي الموقع بيقراه، مش نسخة الملف: بعد النشر الشريط اللي في اللوحة
+   لازم يكون هو اللي اتنشر، وإلا اللوحة بتعرض 17 والموقع بيعرض 20 وحد يضغط انشر يمسح شغله. */
+r = await owner('/api/admin/featured');
+const afterPub = await r.json();
+check('the panel reads the published strip, not the file', afterPub.featured.length === newList.length && afterPub.electric.length === 1, { f: afterPub.featured.length, e: afterPub.electric.length });
+check('the panel read carries the published order', afterPub.featured.map((x) => x.key).join(',') === newList.join(','), afterPub.featured.map((x) => x.key));
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
 if (fail) process.exit(1);

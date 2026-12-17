@@ -1025,6 +1025,16 @@ async function mergedCatalogue(env, request) {
   return jsonResp(data);
 }
 
+/* اللوحة لازم تقرا نفس اللي الموقع بيقراه: الملف بعد دمج اللي اتنشر في التخزين.
+   من غير كده اللوحة بتعرض نسخة الريبو والموقع بيعرض النسخة المنشورة، والاتنين بيختلفوا. */
+async function mergedCatalogueDoc(env, request) {
+  try {
+    const res = await mergedCatalogue(env, request);
+    if (res && typeof res.json === 'function') return await res.json();
+  } catch (e) {}
+  return (await assetJson(env, request, '/assets/data/catalogue.json')) || {};
+}
+
 /* سابقة الأعمال والتقييمات: الموقع بيقرا الملفين من غير توكن، فبنخدمهم من
    العامل لو اللوحة نشرت نسخة في التخزين، وإلا الملف زي ما هو. */
 async function mergedPublished(env, request, key) {
@@ -1769,7 +1779,7 @@ async function api(request, env, url) {
   }
 
   if (path === 'cars/pieces' && method === 'GET') {
-    const cat = await assetJson(env, request, '/assets/data/catalogue.json');
+    const cat = await mergedCatalogueDoc(env, request);
     const hit = findModel(cat, String(url.searchParams.get('id') || ''));
     if (!hit) return jsonResp({ ok: false, error: 'العربية مش موجودة' }, 404);
     const draftDoc = await kvJson(env, 'pieces:draft');
@@ -2029,7 +2039,7 @@ async function api(request, env, url) {
 
   /* ---- الأكثر مبيعاً وقسم الكهربا ---- */
   if (path === 'featured' && method === 'GET') {
-    const cat = (await assetJson(env, request, '/assets/data/catalogue.json')) || {};
+    const cat = (await mergedCatalogueDoc(env, request)) || {};
     const shipped = {
       featured: (cat.featured || []).slice(),
       title: Object.assign({ ar: 'الأكثر مبيعاً', en: 'Best sellers' }, cat.featuredTitle || {}),
