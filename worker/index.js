@@ -389,9 +389,22 @@ function ghHeaders(env) {
 
 /* قراءة ملف من الريبو نفسه (مش من النسخة المنشورة)، عشان التعديل يتكتب فوق
    اللي في الريبو مش فوق نسخة ممكن تكون قديمة. */
+/* الريبو عام، فالقراءة مش محتاجة توكن أصلاً. التوكن بيتحط في الطلب لو موجود،
+   ولو رجع 401 أو 403 (توكن بايظ أو منتهي أو مش من غير صلاحية) بنقرا الملف من
+   غير توكن بدل ما اللوحة تقول «مش عارف اقرا الكتالوج». الكتابة لسه محتاجة
+   توكن شغال؛ ده بيفصل القراءة عن الكتابة عشان عطل في التوكن ما يوقفش الاتنين. */
 async function readRepoFile(env, file) {
   const repo = env.GITHUB_REPO || 'mahmoudsherif96/inshield-catalogue';
-  const r = await fetch('https://api.github.com/repos/' + repo + '/contents/' + file + '?ref=main', { headers: ghHeaders(env) });
+  let r = null;
+  if (env.GITHUB_TOKEN) {
+    try { r = await fetch('https://api.github.com/repos/' + repo + '/contents/' + file + '?ref=main', { headers: ghHeaders(env) }); }
+    catch (e) { r = null; }
+  }
+  if (!r || r.status === 401 || r.status === 403) {
+    const pub = await fetch('https://raw.githubusercontent.com/' + repo + '/main/' + file, { headers: { 'user-agent': 'inshield-admin-panel' } });
+    if (!pub.ok) return null;
+    return await pub.text();
+  }
   if (r.status === 404) return null;
   if (!r.ok) throw new Error('github contents ' + r.status);
   const j = await r.json();
