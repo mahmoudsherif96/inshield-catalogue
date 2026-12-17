@@ -306,7 +306,7 @@
  ],
  "electric": {
   "note": "battery-electric rows only. A row is here when the nameplate itself is electric, or when the row name marks the EV version (\"Seal EV\", \"SeaLion 06 EV\"). Nameplates that also sell a petrol or range-extender engine under the same name (BYD DM-i, Seal U, Han L, Tang L, Song L, Leopard 8, Shark, Yangwang U8; Deepal; AITO; IM; Avatr 06/07; Zeekr 9X/8X; iCar; Exeed ET; Lynk 08/900/07/06; Dongfeng 008) are left out on purpose: a petrol car on this page is worse than a missing electric one. Reviewed row by row on 16 Dec 2026.",
-  "count": 98,
+  "count": 95,
   "models": [
    "tesla/tesla-model-s-plaid-protection-kit-2021-2023",
    "tesla/tesla-model-s-protection-kit-2016-2021",
@@ -402,10 +402,7 @@
    "byd/byd-atto-2-2026-2027",
    "byd/byd-dolphin-2025",
    "byd/byd-dolphin-surf-2025-2027",
-   "byd/byd-seagull-2023-2025",
-   "haval/haval-v7-2026-2027",
-   "kia/kia-xceed-2021-2025",
-   "changan/changan-cs55-plus-2023-2027"
+   "byd/byd-seagull-2023-2025"
   ]
  },
  "featuredNote": "قايمة مختارة بإيد العميل، بالترتيب اللي كتبها بيه، 15 ديسمبر. سطر واحد لكل عربية بشكل brand/model. Jolione و Reev مستنيين تأكيد الاسم منه، فمكانهم فاضي دلوقتي. مفيش سعر على الكارت، والتواصل أيقونات بس.",
@@ -470,7 +467,7 @@
         {
          "n": "7",
          "en": "Steering Wheel Trim",
-         "ar": "عجلة القيادة",
+         "ar": "تريم الطارة",
          "canonical": "Steering Wheel Trim"
         },
         {
@@ -517,7 +514,7 @@
       {
        "n": "7",
        "en": "Steering Wheel Trim",
-       "ar": "عجلة القيادة",
+       "ar": "تريم الطارة",
        "canonical": "Steering Wheel Trim"
       },
       {
@@ -32637,7 +32634,7 @@
        "ar": "الشاشة الرئيسية"
       }
      ],
-     "interior": null
+     "interior": ""
     },
     {
      "id": "citroen-berlingo-2024-2025",

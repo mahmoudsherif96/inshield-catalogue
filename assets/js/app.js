@@ -3590,8 +3590,8 @@
     /* الطقم الكامل فوق القايمة في كل صفحة: تحديده بيحدد كل القطع، وأي قطعة
        تتشال بتشيله هو. مش حالة تالتة مستقلة. */
     var fullSetRow = '<li class="kp-row is-full"><span class="kp-num" dir="ltr"></span>' +
-      '<span class="kp-names"><span class="kp-ar">' + esc(fullSet.ar) + '</span>' +
-      '<span class="kp-en" dir="ltr">' + esc(fullSet.en) + '</span></span>' +
+      '<span class="kp-names">' + (LANG === 'en' ? '' : '<span class="kp-ar">' + esc(fullSet.ar) + '</span>') +
+      '<span class="kp-en" dir="ltr">' + esc(fullSet.en || fullSet.ar) + '</span></span>' +
       '<input class="kp-check" type="checkbox" checked data-slot="full-set" aria-label="' + esc(fullSet.ar) + '"></li>';
     var piecesBlock = noPieceRecord ? '' :
       '<ul class="kp-list" id="kpList">' + fullSetRow + rows + '</ul>' +
