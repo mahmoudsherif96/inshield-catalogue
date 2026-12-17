@@ -2815,9 +2815,13 @@
      على الملف الكبير لأنها بتتعرض بحجم أكبر. */
   function cardPhoto(src) {
     if (!src) return '';
-    var m = /^assets\/img\/interiors\/([^\/]+)\.(?:jpe?g|png|webp)$/i.exec(src);
+    /* الرابط ممكن ييجي بـ?v=N عشان الكاش. النسخة تفضل على المصغّرة كمان،
+       وإلا الكارت بيرجع للصورة الكبيرة وبيتقل. */
+    var q = '', base = src, qi = src.indexOf('?');
+    if (qi > -1) { q = src.slice(qi); base = src.slice(0, qi); }
+    var m = /^assets\/img\/interiors\/([^\/]+)\.(?:jpe?g|png|webp)$/i.exec(base);
     if (!m) return src;
-    return 'assets/img/interiors/s/' + m[1] + '.webp';
+    return 'assets/img/interiors/s/' + m[1] + '.webp' + q;
   }
   var CARD_SEQ = 0;
 
