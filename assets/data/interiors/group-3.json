@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 215,
+ "count": 216,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -2749,6 +2749,23 @@
    "resolution_note": "2783x1196 source, house card window 984x656 at (108,72)",
    "serve_as": "assets/img/interiors/kia-sorento-prime-2018-2021.jpg",
    "supersedes": true
+  },
+  {
+   "model": "mercedes-benz-vito-2024-2025",
+   "file": "assets/img/interiors/mercedes-benz-vito-2024-2025.jpg",
+   "md5": "6e48d1aca9dfb515ec30c6a396e781f5",
+   "title": "Mercedes-Benz Vito Tourer fleet brochure, page 8 (Irish dealer group)",
+   "artist": "Mercedes-Benz (manufacturer brochure)",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "Mercedes-Benz Vito Tourer fleet brochure, page 8",
+   "evidence": "manufacturer-brochure",
+   "years_hit": [],
+   "kind": "manufacturer studio image",
+   "note": "manufacturer studio image, LHD facelift cabin, unoccupied: the single 10.25-inch centre screen plus the 5.5-inch cluster. That single screen is the point - it is the shape the supplier's Vito kit is cut for, 2.64:1, and it is not the V-Class's continuous dual 12.3-inch panel, which is what the supplier's marketing photo showed. Only mark in frame is the car's own star on the wheel. Photo 984x656 at (108,72) on the 44,47,54 ground, lockup bottom right. The supplier's Vito kit is one display piece and their V-Class kit is a separate nine-piece product, so the row is the right car and only their marketing photo was wrong - nothing in the data changes.",
+   "placed_at": "2026-12-17",
+   "resolution_note": "house card, photo 984x656 at (108,72)",
+   "serve_as": "assets/img/interiors/mercedes-benz-vito-2024-2025.jpg"
   }
  ],
  "pulled": [

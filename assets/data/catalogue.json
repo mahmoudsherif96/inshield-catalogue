@@ -12612,7 +12612,8 @@
        "ar": "الشاشة الرئيسية"
       }
      ],
-     "interior": null
+     "interior": "assets/img/interiors/mercedes-benz-vito-2024-2025.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "mercedes-benz-x-2018",
