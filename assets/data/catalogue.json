@@ -1171,7 +1171,7 @@
         {
          "n": "7",
          "en": "Steering Wheel Trim",
-         "ar": "عجلة القيادة"
+         "ar": "تريم الطارة"
         },
         {
          "n": "8",
@@ -11975,11 +11975,11 @@
     {
      "id": "chery-arrizo-6-2022-2027",
      "name": "Arrizo 6",
-     "ar": "طقم حماية داخلية لسيارة Chery Arrizo 6 موديلات 2021-2026",
+     "ar": "طقم حماية داخلية لسيارة Chery Arrizo 6 موديلات 2022-2027",
      "years": [
       [
-       2021,
-       2026
+       2022,
+       2027
       ]
      ],
      "trims": [],
@@ -11990,8 +11990,8 @@
      "kitRows": [
       {
        "v": "",
-       "yf": 2021,
-       "yt": 2026,
+       "yf": 2022,
+       "yt": 2027,
        "draw": [],
        "conf": [],
        "handle": "chery-arrizo-6-interior-protection-kit-2027-2022",
@@ -49863,11 +49863,11 @@
     {
      "id": "mitsubishi-outlander-sport-2025-2026",
      "name": "Outlander Sport",
-     "ar": "طقم الحماية الداخلية لسيارة ميتسوبيشي Outlander Sport موديلات 2025-2026",
+     "ar": "طقم الحماية الداخلية لسيارة ميتسوبيشي Outlander Sport موديلات 2025-2027",
      "years": [
       [
        2025,
-       2026
+       2027
       ]
      ],
      "trims": [],
@@ -49880,7 +49880,7 @@
       {
        "v": "",
        "yf": 2025,
-       "yt": 2026,
+       "yt": 2027,
        "draw": [],
        "conf": [],
        "handle": "mitsubishi-outlander-sport-2025-2026-interior-protection-kit",
