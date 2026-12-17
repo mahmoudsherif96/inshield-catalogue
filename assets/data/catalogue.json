@@ -18787,7 +18787,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": null
+     "interior": "assets/img/interiors/cadillac-escalade-2021-2024.jpg?v=2"
     },
     {
      "id": "cadillac-xt4-2019-2023",
@@ -52482,7 +52482,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": null
+     "interior": "assets/img/interiors/lexus-ls-2022-2023.jpg?v=2"
     },
     {
      "id": "lexus-lx-2022-2024",

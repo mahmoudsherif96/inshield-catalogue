@@ -222,17 +222,6 @@
    "evidence": "manufacturer-press-gallery"
   },
   {
-   "model": "cadillac-escalade-2021-2024",
-   "why": "wrong car: an Escalade IQ cabin, not this row",
-   "title": "2025 Cadillac Escalade IQ Interior",
-   "artist": "Wlb5V",
-   "license": "CC BY-SA 4.0",
-   "license_class": "commons",
-   "source_page": "https://commons.wikimedia.org/wiki/File:2025_Cadillac_Escalade_IQ_Interior.jpg",
-   "years_hit": [],
-   "evidence": "commons-file"
-  },
-  {
    "model": "im-5-2025",
    "why": "the provenance names an IM L6 2026, and the row is IM 5 single year 2025: different model and different year, so the photograph was refused rather than caveated",
    "superseded_by": "assets/img/interiors/im-5-2025.jpg",

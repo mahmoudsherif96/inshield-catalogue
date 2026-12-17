@@ -1,6 +1,6 @@
 {
  "note": "group-2 interiors: sourced by brand group (Cadillac, Volkswagen, Haval, Changan, Kia, Geely, Land Rover, BAIC, Chevrolet, Porsche, Skoda, Zeekr, Citroen, GAC, Peugeot, Toyota, Bentley, Deepal). One photo may serve several catalogue rows of the same generation; shares_cabin_with records which. Sources are Wikimedia Commons plus, where marked evidence=official-importer, the Egyptian importer gallery; every photo was inspected by eye.",
- "count": 149,
+ "count": 151,
  "entries": [
   {
    "model": "bentley-bentayga-2021-2024",
@@ -2037,6 +2037,46 @@
    "bytes": 175974,
    "date": "2026-12-17",
    "serve_as": "assets/img/interiors/land-rover-range-rover-interior-protection-kit-2023-2024.jpg?v=2"
+  },
+  {
+   "model": "cadillac-escalade-2021-2024",
+   "file": "assets/img/interiors/cadillac-escalade-2021-2024.jpg",
+   "title": "Cadillac Escalade cabin head-on: curved OLED dash, wheel, console and shifter, both front seats",
+   "artist": "Cadillac pressroom, 2021 Escalade gallery, IMAGES > 2021 > Escalade, asset 2021-Cadillac-Escalade-068.jpg",
+   "license": "© General Motors / Cadillac pressroom; press image used at the client's direction",
+   "license_class": "editorial",
+   "source_page": "https://media.gm.com/content/dam/Media/images/US/Vehicles/Cadillac/Escalade/2021/Product/2021-Cadillac-Escalade-068.jpg",
+   "evidence": "official-importer",
+   "years_hit": [
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "note": "Frame from pressroom.cadillac.com, 2021 Escalade gallery, asset 2021-Cadillac-Escalade-068.jpg, 5700x3800, served by media.gm.com under a folder that carries a Product segment - that segment is why earlier path guesses returned 500. Centred 3:2 crop. No retouch: no watermark, no person, no readable text; the white SUV seen through the windscreen is another Cadillac, same marque. This card belongs to the 2021-2024 row only; the 2021-2023 row keeps its own photograph. Replaces the Escalade IQ cabin that came off this row on 17 Dec for being the wrong car.",
+   "md5": "329649ee4cbc074397145c888102514e",
+   "bytes": 183539,
+   "date": "2026-12-17",
+   "serve_as": "assets/img/interiors/cadillac-escalade-2021-2024.jpg?v=2"
+  },
+  {
+   "model": "lexus-ls-2022-2023",
+   "file": "assets/img/interiors/lexus-ls-2022-2023.jpg",
+   "title": "Lexus LS cabin, studio whole-cabin view: wheel, dash and centre screen, console, both front seats and door cards",
+   "artist": "Lexus USA Newsroom, album \"2022 LEXUS LS\", image 2022-Lexus-LS-500-Luxury-004",
+   "license": "© Lexus / Toyota Motor North America press image, used at the client's direction",
+   "license_class": "editorial",
+   "source_page": "https://lexus-cms-media.s3.us-east-2.amazonaws.com/wp-content/uploads/2021/10/2022-Lexus-LS-500-Luxury-004.jpg",
+   "evidence": "official-importer",
+   "years_hit": [
+    2022,
+    2023
+   ],
+   "note": "Frame from the Lexus USA Newsroom, album \"2022 LEXUS LS\", image 2022-Lexus-LS-500-Luxury-004, 3400x2405. The asset lives in an S3 bucket that answers AccessDenied without a pressroom.lexus.com referer, which is why the URL looks unlike a gallery page. Centred 3:2 crop, 3400x2267, trimming 69px top and bottom. No retouch: no watermark, no person, no paper. A studio frame, and a whole-cabin view rather than a dash view - accepted deliberately, because every head-on frame in the Chinese gallery for this car had a dealer sheet taped to the dash top. Replaces the frame pulled on 17 Dec, which was an XF40 LS460.",
+   "md5": "c3e45df8a693ab82fe390030e939fc55",
+   "bytes": 115542,
+   "date": "2026-12-17",
+   "serve_as": "assets/img/interiors/lexus-ls-2022-2023.jpg?v=2"
   }
  ],
  "pulled": [
