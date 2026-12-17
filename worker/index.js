@@ -2563,18 +2563,20 @@ async function sitemapXml(env, request, url) {
    الHTML نفسه قبل ما يوصل للمتصفح. يعني crawler أو بوت واتساب بيقرا عنوان
    العربية من غير ما يشغّل جافاسكريبت. الجسم لسه بيترسم في المتصفح زي ما هو. */
 
-let ROUTE_CACHE = { at: 0, index: null };
+let ROUTE_CACHE = { at: 0, cat: null };
 
-async function routeIndex(env, request) {
+/* الكتالوج المدمج، محفوظ في الisolate لمدة دقيقة: كل صفحات الموقع بتقرا
+   نفس الملف، وقراءته لكل طلب كانت بتضاعف زمن أول بايت. */
+async function routeCatalogue(env, request) {
   const now = Date.now();
-  if (ROUTE_CACHE.index && now - ROUTE_CACHE.at < 60000) return ROUTE_CACHE.index;
+  if (ROUTE_CACHE.cat && now - ROUTE_CACHE.at < 60000) return ROUTE_CACHE.cat;
   let data = {};
   try {
     const res = await mergedCatalogue(env, request);
     data = await res.json();
   } catch (e) { data = {}; }
-  ROUTE_CACHE = { at: now, index: buildIndex(data) };
-  return ROUTE_CACHE.index;
+  ROUTE_CACHE = { at: now, cat: data };
+  return data;
 }
 
 function findRow(cat, brandId, modelId) {
@@ -2693,10 +2695,11 @@ async function serveRoute(env, request, url) {
   if (canonPath !== path) {
     return new Response(null, { status: 301, headers: { location: canonPath + url.search, 'cache-control': 'public, max-age=3600' } });
   }
-  const index = await routeIndex(env, request);
+  /* الكتالوج بيتقرا مرة واحدة للصفحة: الفهرس والعنوان من نفس القراءة،
+     بدل تلات قراءات ودمج في كل طلب. */
+  const cat = await routeCatalogue(env, request);
+  const index = buildIndex(cat);
   const kind = resolvePath(index, path);
-  let cat = {};
-  try { cat = await (await mergedCatalogue(env, request)).json(); } catch (e) { cat = {}; }
   let hit = null;
   if (kind && (kind.kind === 'model' || kind.kind === 'brand')) {
     for (const b of cat.brands || []) {

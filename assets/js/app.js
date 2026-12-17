@@ -5020,7 +5020,7 @@
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var v = (document.getElementById('heroSearch').value || '').trim();
-      goPath('/search?q=' + encodeURIComponent(v));
+      location.href = '/search?q=' + encodeURIComponent(v);
     });
   })();
 
