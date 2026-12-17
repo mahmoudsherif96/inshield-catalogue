@@ -1322,7 +1322,15 @@ function paintUsers(){
       (isMe&&!u.owner?' <span class="badge">انت</span>':'')+
       (u.mustChange?' <span class="badge">لسه ما غيّرش كلمة المرور</span>':'')+
       '<div class="uchips">'+chips+'</div></div>';
-    if(u.owner)return '<div class="urow">'+bits+'</div>';
+    /* صاحب حساب تاني: بيتشالش من هنا. انت ما تقدرش تشيل نفسك، وآخر صاحب حساب
+       في اللوحة ما بيتشالش — السيرفر بيرفض الحالتين. من غير الزرار ده مفيش
+       طريقة تشيل صاحب حساب زيادة غير إنك تدخل بحسابه. */
+    if(u.owner){
+      if(isMe)return '<div class="urow">'+bits+'</div>';
+      return '<div class="urow" data-uid="'+h(u.id)+'">'+bits+
+        '<div class="ubtns"><button class="ghost" data-rm="'+h(u.id)+'">شيله</button></div>'+
+        '<div class="uout"></div></div>';
+    }
     return '<div class="urow" data-uid="'+h(u.id)+'">'+bits+
       '<div class="ubtns">'+
         '<button class="ghost" data-edit="'+h(u.id)+'">الصلاحيات</button>'+
@@ -1367,12 +1375,27 @@ function paintUsers(){
   });
   [].forEach.call(d.querySelectorAll('[data-rm]'),function(b){
     b.addEventListener('click',async function(){
-      if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='متأكد؟';setTimeout(function(){if(b.isConnected){b.dataset.armed='0';b.textContent='شيله';}},4000);return;}
-      var row=b.closest('.urow'),uid=b.getAttribute('data-rm');
+      var uid=b.getAttribute('data-rm');
+      var who=(U.users.filter(function(x){return x.id===uid;})[0]||{}).user||uid;
+      /* الشيل بيسأل الأول وباسم الحساب. الدوسة التانية هي اللي بتنفّذ، ومفيش
+         دوسة افتراضية بـ«أيوه»: لو ما دُستش تاني في ٤ ثواني بيرجع زي ما كان. */
+      if(b.dataset.armed!=='1'){
+        b.dataset.armed='1';b.textContent='متأكد؟ شيل '+who;
+        setTimeout(function(){if(b.isConnected){b.dataset.armed='0';b.textContent='شيله';}},4000);
+        return;
+      }
       b.disabled=true;
       var j=await api('users/remove',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:uid})});
-      if(j&&j.ok){toast('اتشال، ومبقاش يدخل');loadUsers();}
-      else{toast((j&&j.error)||'مش عارف أشيله');b.disabled=false;}
+      var msg=document.getElementById('umsg');
+      if(j&&j.ok){
+        if(msg){msg.className='tstate';msg.textContent='اتشال حساب '+who+' خلاص. مبقاش يقدر يدخل اللوحة، ومبقى ليه أي صلاحية.';}
+        toast('اتشال حساب '+who);
+        loadUsers();
+      }else{
+        if(msg){msg.className='tstate';msg.textContent='ما اتحذفش حساب '+who+': '+((j&&j.error)||'حصلت مشكلة')+'. لسه زي ما هو.';}
+        toast((j&&j.error)||'مش عارف أشيله');
+        b.disabled=false;b.dataset.armed='0';b.textContent='شيله';
+      }
     });
   });
 }
@@ -1910,6 +1933,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
       <h2>المستخدمين والصلاحيات</h2>
       <p class="muted" style="margin:0 0 12px">كل حد بتضيفه بياخد الأقسام اللي تعلّم عليها بس، والباقي مش بيشوفه. حسابك انت فيه كل حاجة، والنشر مقفول عليك انت بس.</p>
       <div class="list" id="ulist"></div>
+      <p class="tstate" id="umsg" role="status"></p>
       <h2 style="margin-top:20px">ضيف حد</h2>
       <form id="uadd" class="row">
         <div class="row g2">
