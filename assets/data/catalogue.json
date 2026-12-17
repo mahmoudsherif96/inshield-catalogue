@@ -25083,6 +25083,65 @@
       }
      ],
      "interior": null
+    },
+    {
+     "id": "changan-uni-v-2022-2026",
+     "name": "UNI-V",
+     "ar": "طقم حماية المقصورة الداخلية لسيارة شانجان UNI-V موديلات 2022-2026",
+     "years": [
+      [
+       2022,
+       2026
+      ]
+     ],
+     "trims": [],
+     "handle": "changan-uni-v-interior-protection-kit-2022-2026",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [
+      {
+       "v": "",
+       "yf": "2022",
+       "yt": "2026",
+       "draw": [],
+       "conf": [],
+       "handle": "changan-uni-v-interior-protection-kit-2022-2026",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "4-5",
+         "en": "Dashboard Trim",
+         "ar": ""
+        },
+        {
+         "n": "6",
+         "en": "Steering Wheel Trim",
+         "ar": "تريم الطارة"
+        },
+        {
+         "n": "7-10",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ],
+       "piecesFrom": "LANE-AUDI-MAHMOUD.legends.json"
+      }
+     ],
+     "interior": "assets/img/interiors/changan-uni-v-2022-2026.jpg"
     }
    ]
   },
@@ -55214,73 +55273,5 @@
   "rows_without_drawing": 60,
   "source": "catalogue-full.json filtered by pages-manifest.json"
  },
- "unpublished": [
-  {
-   "id": "changan-uni-v-2022-2026",
-   "brand": "changan",
-   "unpublishedAt": "2026-12-17",
-   "reason": "duplicate of changan-uni-v-2022-2026-pre-cut-film, which carries the Flagship trim and the supplier sheet; unpublished not deleted on Mahmoud's decision of 2026-12-17",
-   "model": {
-    "id": "changan-uni-v-2022-2026",
-    "name": "UNI-V",
-    "ar": "طقم حماية المقصورة الداخلية لسيارة شانجان UNI-V موديلات 2022-2026",
-    "years": [
-     [
-      2022,
-      2026
-     ]
-    ],
-    "trims": [],
-    "handle": "changan-uni-v-interior-protection-kit-2022-2026",
-    "status": "has_diagram",
-    "sheet": "",
-    "gap": "",
-    "kitRows": [
-     {
-      "v": "",
-      "yf": "2022",
-      "yt": "2026",
-      "draw": [],
-      "conf": [],
-      "handle": "changan-uni-v-interior-protection-kit-2022-2026",
-      "pieces": [
-       {
-        "n": "1",
-        "en": "Display Screen",
-        "ar": "الشاشة الرئيسية"
-       },
-       {
-        "n": "2",
-        "en": "Dashboard",
-        "ar": "العدادات"
-       },
-       {
-        "n": "3",
-        "en": "Center Console",
-        "ar": "الكونسول الوسطي"
-       },
-       {
-        "n": "4-5",
-        "en": "Dashboard Trim",
-        "ar": ""
-       },
-       {
-        "n": "6",
-        "en": "Steering Wheel Trim",
-        "ar": "تريم الطارة"
-       },
-       {
-        "n": "7-10",
-        "en": "Door Trim",
-        "ar": "الأبواب"
-       }
-      ],
-      "piecesFrom": "LANE-AUDI-MAHMOUD.legends.json"
-     }
-    ],
-    "interior": "assets/img/interiors/changan-uni-v-2022-2026.jpg"
-   },
-   "interior": "assets/img/interiors/changan-uni-v-2022-2026.jpg"
-  }
- ]
+ "unpublished": []
 }
