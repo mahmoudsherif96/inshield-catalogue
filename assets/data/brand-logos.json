@@ -3,491 +3,491 @@
  "note": "Brand marks shown beside the brand name in the search. One mark per marque, taken from the file recorded in \"source\" and re-rendered to a 192x192 canvas with equal padding. \"plate\" is the tile the mark needs behind it to stay legible: dark for light-ink marks, light for the rest.",
  "brands": {
   "abarth": {
-   "file": "assets/img/brands/brand-abarth.png",
+   "file": "assets/img/brands/brand-abarth.webp",
    "plate": "light",
    "source": "https://en.wikipedia.org/wiki/File:New_Fiat_Abarth_Logo.png",
    "source_file": "New Fiat Abarth Logo.png"
   },
   "acura": {
-   "file": "assets/img/brands/brand-acura.png",
+   "file": "assets/img/brands/brand-acura.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:Acura_logo.svg",
    "source_file": "Acura logo.svg"
   },
   "aion": {
-   "file": "assets/img/brands/brand-aion.png",
+   "file": "assets/img/brands/brand-aion.webp",
    "plate": "dark",
    "source": "https://commons.wikimedia.org/wiki/File:AION_Auto_UK_simple_logo.svg",
    "source_file": "AION Auto UK simple logo.svg"
   },
   "aito": {
-   "file": "assets/img/brands/brand-aito.png",
+   "file": "assets/img/brands/brand-aito.webp",
    "plate": "dark",
    "source": "https://commons.wikimedia.org/wiki/File:AITO_logo.svg",
    "source_file": "AITO logo.svg"
   },
   "alfa-romeo": {
-   "file": "assets/img/brands/brand-alfa-romeo.png",
+   "file": "assets/img/brands/brand-alfa-romeo.webp",
    "plate": "light",
    "source": "https://en.wikipedia.org/wiki/File:Alfa_Romeo_logo.png",
    "source_file": "Alfa Romeo logo.png"
   },
   "alpine": {
-   "file": "assets/img/brands/brand-alpine.png",
+   "file": "assets/img/brands/brand-alpine.webp",
    "plate": "dark",
    "source": "https://www.alpinecars.com/assets/images/logo-june-2024.png",
    "source_file": "logo-june-2024.png"
   },
   "arcfox": {
-   "file": "assets/img/brands/brand-arcfox.png",
+   "file": "assets/img/brands/brand-arcfox.webp",
    "plate": "light",
    "source": "https://en.wikipedia.org/wiki/File:Arcfox_logo.svg",
    "source_file": "Arcfox logo.svg"
   },
   "aston-martin": {
-   "file": "assets/img/brands/brand-aston-martin.png",
+   "file": "assets/img/brands/brand-aston-martin.webp",
    "plate": "light",
    "source": "https://en.wikipedia.org/wiki/File:Aston_Martin_Lagonda_brand_logo.svg",
    "source_file": "Aston Martin Lagonda brand logo.svg"
   },
   "audi": {
-   "file": "assets/img/brands/brand-audi.png",
+   "file": "assets/img/brands/brand-audi.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:Audi-Logo_2016.svg",
    "source_file": "Audi-Logo 2016.svg"
   },
   "avatr": {
-   "file": "assets/img/brands/brand-avatr.png",
+   "file": "assets/img/brands/brand-avatr.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:Avatr_Technology_logo.svg",
    "source_file": "Avatr Technology logo.svg"
   },
   "baic": {
-   "file": "assets/img/brands/brand-baic.png",
+   "file": "assets/img/brands/brand-baic.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:BAIC_logo_(2024).png",
    "source_file": "BAIC logo (2024).png"
   },
   "baojun": {
-   "file": "assets/img/brands/brand-baojun.png",
+   "file": "assets/img/brands/brand-baojun.webp",
    "plate": "light",
    "source": "https://en.wikipedia.org/wiki/File:Baojun_brand_logo.png",
    "source_file": "Baojun brand logo.png"
   },
   "bentley": {
-   "file": "assets/img/brands/brand-bentley.png",
+   "file": "assets/img/brands/brand-bentley.webp",
    "plate": "light",
    "source": "https://en.wikipedia.org/wiki/File:Bentley_(Logo_2025).svg",
    "source_file": "Bentley (Logo 2025).svg"
   },
   "bestune": {
-   "file": "assets/img/brands/brand-bestune.png",
+   "file": "assets/img/brands/brand-bestune.webp",
    "plate": "light",
    "source": "https://en.wikipedia.org/wiki/File:Bestune_logo.png",
    "source_file": "Bestune logo.png"
   },
   "bmw": {
-   "file": "assets/img/brands/brand-bmw.png",
+   "file": "assets/img/brands/brand-bmw.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:BMW.svg",
    "source_file": "BMW.svg"
   },
   "bugatti": {
-   "file": "assets/img/brands/brand-bugatti.png",
+   "file": "assets/img/brands/brand-bugatti.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:2022_Bugatti_wordmark.svg",
    "source_file": "2022 Bugatti wordmark.svg"
   },
   "buick": {
-   "file": "assets/img/brands/brand-buick.png",
+   "file": "assets/img/brands/brand-buick.webp",
    "plate": "light",
    "source": "https://en.wikipedia.org/wiki/File:Buick_logo_2023.svg",
    "source_file": "Buick logo 2023.svg"
   },
   "byd": {
-   "file": "assets/img/brands/brand-byd.png",
+   "file": "assets/img/brands/brand-byd.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:BYD_Auto_2022_logo.svg",
    "source_file": "BYD Auto 2022 logo.svg"
   },
   "cadillac": {
-   "file": "assets/img/brands/brand-cadillac.png",
+   "file": "assets/img/brands/brand-cadillac.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:Cadillac_Logo_2021.svg",
    "source_file": "Cadillac Logo 2021.svg"
   },
   "changan": {
-   "file": "assets/img/brands/brand-changan.png",
+   "file": "assets/img/brands/brand-changan.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:Changan_icon.svg",
    "source_file": "Changan icon.svg"
   },
   "chery": {
-   "file": "assets/img/brands/brand-chery.png",
+   "file": "assets/img/brands/brand-chery.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:Chery_logo.svg",
    "source_file": "Chery logo.svg"
   },
   "chevrolet": {
-   "file": "assets/img/brands/brand-chevrolet.png",
+   "file": "assets/img/brands/brand-chevrolet.webp",
    "plate": "light",
    "source": "https://en.wikipedia.org/wiki/File:Chevrolet_(logo).svg",
    "source_file": "Chevrolet_(logo).svg"
   },
   "citroen": {
-   "file": "assets/img/brands/brand-citroen.png",
+   "file": "assets/img/brands/brand-citroen.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:Citroen_2022.svg",
    "source_file": "Citroen 2022.svg"
   },
   "cupra": {
-   "file": "assets/img/brands/brand-cupra.png",
+   "file": "assets/img/brands/brand-cupra.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:Cupra.svg",
    "source_file": "Cupra.svg"
   },
   "deepal": {
-   "file": "assets/img/brands/brand-deepal.png",
+   "file": "assets/img/brands/brand-deepal.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:Deepal_global_logo.svg",
    "source_file": "Deepal global logo.svg"
   },
   "dfsk": {
-   "file": "assets/img/brands/brand-dfsk.png",
+   "file": "assets/img/brands/brand-dfsk.webp",
    "plate": "light",
    "source": "https://en.wikipedia.org/wiki/File:Dongfeng_Sokon_(DFSK)_logo.svg",
    "source_file": "Dongfeng Sokon (DFSK) logo.svg"
   },
   "dongfeng": {
-   "file": "assets/img/brands/brand-dongfeng.png",
+   "file": "assets/img/brands/brand-dongfeng.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:Dongfeng_Motor_logo.svg",
    "source_file": "Dongfeng Motor logo.svg"
   },
   "ds": {
-   "file": "assets/img/brands/brand-ds.png",
+   "file": "assets/img/brands/brand-ds.webp",
    "plate": "light",
    "source": "https://en.wikipedia.org/wiki/File:DS_Automobiles_logo.svg",
    "source_file": "DS Automobiles logo.svg"
   },
   "exeed": {
-   "file": "assets/img/brands/brand-exeed.png",
+   "file": "assets/img/brands/brand-exeed.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:Exeed_logo.png",
    "source_file": "Exeed logo.png"
   },
   "ferrari": {
-   "file": "assets/img/brands/brand-ferrari.png",
+   "file": "assets/img/brands/brand-ferrari.webp",
    "plate": "light",
    "source": "https://en.wikipedia.org/wiki/File:Prancing_horse.svg",
    "source_file": "Prancing horse.svg"
   },
   "fiat": {
-   "file": "assets/img/brands/brand-fiat.png",
+   "file": "assets/img/brands/brand-fiat.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:FIAT_logo_coloured.svg",
    "source_file": "FIAT logo coloured.svg"
   },
   "ford": {
-   "file": "assets/img/brands/brand-ford.png",
+   "file": "assets/img/brands/brand-ford.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:Ford_logo_flat.svg",
    "source_file": "Ford logo flat.svg"
   },
   "forthing": {
-   "file": "assets/img/brands/brand-forthing.png",
+   "file": "assets/img/brands/brand-forthing.webp",
    "plate": "light",
    "source": "https://www.dongfengforthing.com/ (header logo, captured 2026-12-17)",
    "source_file": "logo1-2.png",
    "crop": "emblem only, wordmark left out"
   },
   "gac": {
-   "file": "assets/img/brands/brand-gac.png",
+   "file": "assets/img/brands/brand-gac.webp",
    "plate": "light",
    "source": "https://en.wikipedia.org/wiki/File:GAC_Group_Logo.png",
    "source_file": "GAC Group Logo.png"
   },
   "geely": {
-   "file": "assets/img/brands/brand-geely.png",
+   "file": "assets/img/brands/brand-geely.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:Geely_Logo_2022.svg",
    "source_file": "Geely Logo 2022.svg"
   },
   "great-wall": {
-   "file": "assets/img/brands/brand-great-wall.png",
+   "file": "assets/img/brands/brand-great-wall.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:GWM_2025_logo.svg",
    "source_file": "GWM 2025 logo.svg"
   },
   "haval": {
-   "file": "assets/img/brands/brand-haval.png",
+   "file": "assets/img/brands/brand-haval.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:Haval_2023_logo.svg",
    "source_file": "Haval 2023 logo.svg"
   },
   "honda": {
-   "file": "assets/img/brands/brand-honda.png",
+   "file": "assets/img/brands/brand-honda.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:Honda.svg",
    "source_file": "Honda.svg"
   },
   "hongqi": {
-   "file": "assets/img/brands/brand-hongqi.png",
+   "file": "assets/img/brands/brand-hongqi.webp",
    "plate": "light",
    "source": "https://en.wikipedia.org/wiki/File:Hongqi_logo.svg",
    "source_file": "Hongqi logo.svg"
   },
   "hyundai": {
-   "file": "assets/img/brands/brand-hyundai.png",
+   "file": "assets/img/brands/brand-hyundai.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:Hyundai_Motor_Company_logo.svg",
    "source_file": "Hyundai Motor Company logo.svg"
   },
   "icar": {
-   "file": "assets/img/brands/brand-icar.png",
+   "file": "assets/img/brands/brand-icar.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:ICar_2025_logo.svg",
    "source_file": "ICar 2025 logo.svg"
   },
   "im": {
-   "file": "assets/img/brands/brand-im.png",
+   "file": "assets/img/brands/brand-im.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:IM_Motors_2025.svg",
    "source_file": "IM Motors 2025.svg"
   },
   "infiniti": {
-   "file": "assets/img/brands/brand-infiniti.png",
+   "file": "assets/img/brands/brand-infiniti.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:Infiniti_logo_2023.svg",
    "source_file": "Infiniti logo 2023.svg"
   },
   "jac": {
-   "file": "assets/img/brands/brand-jac.png",
+   "file": "assets/img/brands/brand-jac.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:Jac_motors_textlogo.png",
    "source_file": "Jac motors textlogo.png"
   },
   "jaecoo": {
-   "file": "assets/img/brands/brand-jaecoo.png",
+   "file": "assets/img/brands/brand-jaecoo.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:Jaecoo_wordmark.svg",
    "source_file": "Jaecoo_wordmark.svg"
   },
   "jaguar": {
-   "file": "assets/img/brands/brand-jaguar.png",
+   "file": "assets/img/brands/brand-jaguar.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:Jaguar-Logo.svg",
    "source_file": "Jaguar-Logo.svg"
   },
   "jeep": {
-   "file": "assets/img/brands/brand-jeep.png",
+   "file": "assets/img/brands/brand-jeep.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:Jeep.svg",
    "source_file": "Jeep.svg"
   },
   "jetour": {
-   "file": "assets/img/brands/brand-jetour.png",
+   "file": "assets/img/brands/brand-jetour.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:Jetour_logo.svg",
    "source_file": "Jetour logo.svg"
   },
   "kaiyi": {
-   "file": "assets/img/brands/brand-kaiyi.png",
+   "file": "assets/img/brands/brand-kaiyi.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:Kaiyi_logo.png",
    "source_file": "Kaiyi logo.png",
    "crop": "emblem only, wordmark left out"
   },
   "kgm": {
-   "file": "assets/img/brands/brand-kgm.png",
+   "file": "assets/img/brands/brand-kgm.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:KG_Mobility_brand_logo.svg",
    "source_file": "KG Mobility brand logo.svg"
   },
   "kia": {
-   "file": "assets/img/brands/brand-kia.png",
+   "file": "assets/img/brands/brand-kia.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:KIA_logo3.svg",
    "source_file": "KIA logo3.svg"
   },
   "lamborghini": {
-   "file": "assets/img/brands/brand-lamborghini.png",
+   "file": "assets/img/brands/brand-lamborghini.webp",
    "plate": "light",
    "source": "https://en.wikipedia.org/wiki/File:Lamborghini_Logo.svg",
    "source_file": "Lamborghini Logo.svg"
   },
   "land-rover": {
-   "file": "assets/img/brands/brand-land-rover.png",
+   "file": "assets/img/brands/brand-land-rover.webp",
    "plate": "light",
    "source": "https://en.wikipedia.org/wiki/File:Land_Rover_logo_black.svg",
    "source_file": "Land Rover logo black.svg"
   },
   "lexus": {
-   "file": "assets/img/brands/brand-lexus.png",
+   "file": "assets/img/brands/brand-lexus.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:Lexus.svg",
    "source_file": "Lexus.svg"
   },
   "li": {
-   "file": "assets/img/brands/brand-li.png",
+   "file": "assets/img/brands/brand-li.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:Li_Auto_English_logo.svg",
    "source_file": "Li Auto English logo.svg"
   },
   "lynk-co": {
-   "file": "assets/img/brands/brand-lynk-co.png",
+   "file": "assets/img/brands/brand-lynk-co.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:Lynk_&_Co_2016_logo.svg",
    "source_file": "Lynk & Co 2016 logo.svg"
   },
   "maserati": {
-   "file": "assets/img/brands/brand-maserati.png",
+   "file": "assets/img/brands/brand-maserati.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:Maserati_logo_2.svg",
    "source_file": "Maserati logo 2.svg"
   },
   "mazda": {
-   "file": "assets/img/brands/brand-mazda.png",
+   "file": "assets/img/brands/brand-mazda.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:Mazda_logo_2024_(vertical).svg",
    "source_file": "Mazda logo 2024 (vertical).svg"
   },
   "mercedes-benz": {
-   "file": "assets/img/brands/brand-mercedes-benz.png",
+   "file": "assets/img/brands/brand-mercedes-benz.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Star_(1969-1986,_2025-).svg",
    "source_file": "Mercedes-Benz Star (1969-1986, 2025-).svg"
   },
   "mg": {
-   "file": "assets/img/brands/brand-mg.png",
+   "file": "assets/img/brands/brand-mg.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:MG_Motor_2021_logo.svg",
    "source_file": "MG Motor 2021 logo.svg"
   },
   "mitsubishi": {
-   "file": "assets/img/brands/brand-mitsubishi.png",
+   "file": "assets/img/brands/brand-mitsubishi.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:Mitsubishi_motors_new_logo.svg",
    "source_file": "Mitsubishi motors new logo.svg"
   },
   "nissan": {
-   "file": "assets/img/brands/brand-nissan.png",
+   "file": "assets/img/brands/brand-nissan.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:Nissan_brand_wordmark.svg",
    "source_file": "Nissan brand wordmark.svg"
   },
   "opel": {
-   "file": "assets/img/brands/brand-opel.png",
+   "file": "assets/img/brands/brand-opel.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:Opel_logo_2023.svg",
    "source_file": "Opel logo 2023.svg"
   },
   "peugeot": {
-   "file": "assets/img/brands/brand-peugeot.png",
+   "file": "assets/img/brands/brand-peugeot.webp",
    "plate": "light",
    "source": "https://en.wikipedia.org/wiki/File:Peugeot_2021_Logo.svg",
    "source_file": "Peugeot 2021 Logo.svg"
   },
   "porsche": {
-   "file": "assets/img/brands/brand-porsche.png",
+   "file": "assets/img/brands/brand-porsche.webp",
    "plate": "light",
    "source": "https://en.wikipedia.org/wiki/File:Porsche_Logo_2024.png",
    "source_file": "Porsche Logo 2024.png"
   },
   "renault": {
-   "file": "assets/img/brands/brand-renault.png",
+   "file": "assets/img/brands/brand-renault.webp",
    "plate": "light",
    "source": "https://www.renault.fr/ (site header, inline SVG, captured 2026-12-17)",
    "source_file": "renault-diamond.svg"
   },
   "rising": {
-   "file": "assets/img/brands/brand-rising.png",
+   "file": "assets/img/brands/brand-rising.webp",
    "plate": "light",
    "source": "https://www.saicmotor.com/english/ brand wall, logo alt=\"飞凡汽车\" linking to risingauto.com, captured 2026-12-17",
    "source_file": "3.png",
    "note": "source asset is only 45x39 pixels and there is no vector published - the .svg path 404s and SAIC's own asset folder holds only white lockups. Sharp at the 26px tile and adequate at 36px in the page header, soft if anyone ever blows it up. The delivered PNG is 192x192, an upscale of that 45x39 source; the file is 10575 bytes because the tile padding is included."
   },
   "roewe": {
-   "file": "assets/img/brands/brand-roewe.png",
+   "file": "assets/img/brands/brand-roewe.webp",
    "plate": "light",
    "source": "https://en.wikipedia.org/wiki/File:Roewe_logo.png",
    "source_file": "Roewe logo.png"
   },
   "rolls-royce": {
-   "file": "assets/img/brands/brand-rolls-royce.png",
+   "file": "assets/img/brands/brand-rolls-royce.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:Rolls-Royce_Motor_Cars_logo.svg",
    "source_file": "Rolls-Royce Motor Cars logo.svg"
   },
   "rox": {
-   "file": "assets/img/brands/brand-rox.png",
+   "file": "assets/img/brands/brand-rox.webp",
    "plate": "light",
    "source": "https://www.roxmotor.com/ (site header logo.svg, captured 2026-12-17)",
    "source_file": "logo.svg",
    "note": "vector source (roxmotor.com logo.svg), no resolution caveat."
   },
   "seat": {
-   "file": "assets/img/brands/brand-seat.png",
+   "file": "assets/img/brands/brand-seat.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:SEAT_Logo_from_2017.svg",
    "source_file": "SEAT Logo from 2017.svg"
   },
   "skoda": {
-   "file": "assets/img/brands/brand-skoda.png",
+   "file": "assets/img/brands/brand-skoda.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:Škoda_nieuw.png",
    "source_file": "Škoda_nieuw.png"
   },
   "soueast": {
-   "file": "assets/img/brands/brand-soueast.png",
+   "file": "assets/img/brands/brand-soueast.webp",
    "plate": "dark",
    "source": "https://commons.wikimedia.org/wiki/File:Soueast_Logo.png",
    "source_file": "Soueast Logo.png"
   },
   "ssangyong": {
-   "file": "assets/img/brands/brand-ssangyong.png",
+   "file": "assets/img/brands/brand-ssangyong.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:Ssangyong_logo.svg",
    "source_file": "Ssangyong logo.svg"
   },
   "subaru": {
-   "file": "assets/img/brands/brand-subaru.png",
+   "file": "assets/img/brands/brand-subaru.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:Subaru_logo_(transparent).svg",
    "source_file": "Subaru logo (transparent).svg"
   },
   "tesla": {
-   "file": "assets/img/brands/brand-tesla.png",
+   "file": "assets/img/brands/brand-tesla.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:Tesla_Motors.svg",
    "source_file": "Tesla Motors.svg"
   },
   "toyota": {
-   "file": "assets/img/brands/brand-toyota.png",
+   "file": "assets/img/brands/brand-toyota.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:Toyota_Symbol.svg",
    "source_file": "Toyota Symbol.svg"
   },
   "volkswagen": {
-   "file": "assets/img/brands/brand-volkswagen.png",
+   "file": "assets/img/brands/brand-volkswagen.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_logo_2019.svg",
    "source_file": "Volkswagen logo 2019.svg"
   },
   "volvo": {
-   "file": "assets/img/brands/brand-volvo.png",
+   "file": "assets/img/brands/brand-volvo.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:Volvo-Iron-Mark-Black.svg",
    "source_file": "Volvo-Iron-Mark-Black.svg"
   },
   "xpeng": {
-   "file": "assets/img/brands/brand-xpeng.png",
+   "file": "assets/img/brands/brand-xpeng.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:XPeng_logo.svg",
    "source_file": "XPeng logo.svg"
   },
   "zeekr": {
-   "file": "assets/img/brands/brand-zeekr.png",
+   "file": "assets/img/brands/brand-zeekr.webp",
    "plate": "light",
    "source": "https://commons.wikimedia.org/wiki/File:Zeekr_logo.svg",
    "source_file": "Zeekr logo.svg"
