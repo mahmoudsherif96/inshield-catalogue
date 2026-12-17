@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 201,
+ "count": 206,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -2515,6 +2515,81 @@
    "placed_at": "2026-12-17",
    "crop": "5000x4140 original, 3:2 at y403, served 1200x800",
    "serve_as": "assets/img/interiors/toyota-land-cruiser-prado-2021-2023.jpg?v=2"
+  },
+  {
+   "model": "haval-f7-interior-protection-kit-2024",
+   "file": "assets/img/interiors/haval-f7-interior-protection-kit-2024.jpg",
+   "md5": "31c754322a5312788f93f6d73ddd52c2",
+   "title": "Haval F7 2024 - interior (second generation)",
+   "artist": "Haval (Belarus importer brochure, produced 18 Sep 2024)",
+   "license": "Manufacturer brochure image",
+   "license_class": "official-press",
+   "source_page": "https://haval.by/storage/car-models/October2024/RC24oPX3Jm9cycYFQyGA.pdf",
+   "evidence": "manufacturer-brochure",
+   "years_hit": [],
+   "note": "manufacturer studio image on a painted city backdrop, not a photograph of a car. PDF page 6, image object 25 (1703x938). Cropped (215,130)-(1427,938) rather than the rectangle supplied, because at y=90 the sun-visor airbag label sat inside the top edge; moving the top to y130 clears it and keeps 3:2.",
+   "placed_at": "2026-12-17",
+   "serve_as": "assets/img/interiors/haval-f7-interior-protection-kit-2024.jpg?v=2"
+  },
+  {
+   "model": "honda-stepwgn-2022-2027",
+   "file": "assets/img/interiors/honda-stepwgn-2022-2027.jpg",
+   "md5": "9fcee8b3c2ca0ecb61f4b7c332cc9277",
+   "title": "Honda Step WGN 2022-2027 - interior",
+   "artist": "Honda factbook, 2022.05.26 launch",
+   "license": "Manufacturer factbook image",
+   "license_class": "official-press",
+   "source_page": "https://www.honda.co.jp/factbook/auto/STEPWGN/220526/4220526-stepwgn.pdf",
+   "evidence": "manufacturer-factbook",
+   "years_hit": [],
+   "note": "manufacturer studio image, white background, not a photograph. PDF page 15, image object 445 (2669x1780). Cropped (180,240)-(2490,1780): the 240 off the top removes the airbag label and the headliner.",
+   "placed_at": "2026-12-17",
+   "serve_as": "assets/img/interiors/honda-stepwgn-2022-2027.jpg?v=2"
+  },
+  {
+   "model": "soueast-s05-2024-2027",
+   "file": "assets/img/interiors/soueast-s05-2024-2027.jpg",
+   "md5": "fb678a2d346a7a5e179b1c9ad4873248",
+   "title": "Soueast S05 2024-2027 - interior",
+   "artist": "Soueast Egypt importer, model page",
+   "license": "Manufacturer studio image",
+   "license_class": "official-press",
+   "source_page": "https://soueast.cloudhosta.com/uploads/S05_Wide_Angle_Interior_Shot_copy_2_884d04781a.jpg",
+   "evidence": "manufacturer-site",
+   "years_hit": [],
+   "note": "manufacturer studio image on a flat grey backdrop, not a photograph. 6000x4000 source, cropped (720,960)-(5280,4000) to remove the sun-visor airbag label; dash, both screens, wheel, console and both front seats intact. SOUEAST wordmark on the wheel, the row's own marque.",
+   "placed_at": "2026-12-17",
+   "serve_as": "assets/img/interiors/soueast-s05-2024-2027.jpg?v=2"
+  },
+  {
+   "model": "kaiyi-x7-2025-2027",
+   "file": "assets/img/interiors/kaiyi-x7-2025-2027.jpg",
+   "md5": "57f53831f291a88e8b9dc7d5e6d99c44",
+   "title": "Kaiyi X7 2025-2027 - interior (PHEV brochure)",
+   "artist": "Kaiyi Motor Egypt importer brochure",
+   "license": "Manufacturer brochure image",
+   "license_class": "official-press",
+   "source_page": "https://kaiyimotorsegypt.com/wp-content/uploads/2026/08/X7-PHEV-Brochure1.pdf",
+   "evidence": "manufacturer-brochure",
+   "years_hit": [],
+   "note": "manufacturer studio image, not a photograph. Placed as supplied: full 2235x1258 file as the page asset, the finder's composed card as the card. The brochure is the PHEV and the row is the petrol X7; the Bahrain importer's petrol catalogue was used as a control and shows the same dash, screen, wheel and console, and its own version of the frame is sepia-treated at 996x567 so it could not be used.",
+   "placed_at": "2026-12-17",
+   "serve_as": "assets/img/interiors/kaiyi-x7-2025-2027.jpg"
+  },
+  {
+   "model": "haval-f7x-interior-protection-kit-2022",
+   "file": "assets/img/interiors/haval-f7x-interior-protection-kit-2022.jpg",
+   "md5": "ed11165ba01ad095343fe9099def8309",
+   "title": "Haval F7x 2022 - interior",
+   "artist": "Haval (Russian importer catalogue, 2022 model year)",
+   "license": "Manufacturer catalogue image",
+   "license_class": "official-press",
+   "source_page": null,
+   "evidence": "supplied by the finding lane as the 2022 model-year Russian importer catalogue; no URL supplied with it, so none is recorded",
+   "years_hit": [],
+   "note": "manufacturer studio image on a painted sunset backdrop, not a photograph. Placed as supplied: full 1376x757 file as the page asset, the finder's composed card as the card. It is the 2022 catalogue, not the 2023 one: the dash changed between 2021 and 2022, not between 2022 and 2023, so this is the cabin the 2022 row sells.",
+   "placed_at": "2026-12-17",
+   "serve_as": "assets/img/interiors/haval-f7x-interior-protection-kit-2022.jpg?v=2"
   }
  ],
  "pulled": [
@@ -2609,7 +2684,9 @@
    "note": "photograph from Wikimedia Commons",
    "pulled_reason": "The steering wheel carries a Rising Auto R badge, another marque, not Haval",
    "pulled_at": "2026-12-17",
-   "why": "The steering wheel carries a Rising Auto R badge, another marque, not Haval"
+   "why": "The steering wheel carries a Rising Auto R badge, another marque, not Haval",
+   "superseded_by": "assets/img/interiors/haval-f7-interior-protection-kit-2024.jpg?v=2",
+   "superseded_note": "the 2023 Rising F7 interior (Rising badge on the wheel) no longer forbids a photo on this row"
   },
   {
    "model": "citroen-c3-2027",

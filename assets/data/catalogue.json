@@ -22892,7 +22892,7 @@
        "ar": "الشاشة الرئيسية"
       }
      ],
-     "interior": null
+     "interior": "assets/img/interiors/haval-f7-interior-protection-kit-2024.jpg?v=2"
     },
     {
      "id": "haval-f7x-interior-protection-kit-2022",
@@ -22937,7 +22937,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": null
+     "interior": "assets/img/interiors/haval-f7x-interior-protection-kit-2022.jpg?v=2"
     },
     {
      "id": "haval-h3-2024",
@@ -39938,7 +39938,7 @@
        "canonical": "Steering Wheel Trim"
       }
      ],
-     "interior": null
+     "interior": "assets/img/interiors/honda-stepwgn-2022-2027.jpg?v=2"
     },
     {
      "id": "honda-hr-v-type1-2023-2024",
@@ -44874,7 +44874,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": null
+     "interior": "assets/img/interiors/soueast-s05-2024-2027.jpg?v=2"
     },
     {
      "id": "soueast-s06-2024-2027",
@@ -51004,7 +51004,7 @@
        "piecesFrom": "lane-acura-to-bestune.legends.json"
       }
      ],
-     "interior": null
+     "interior": "assets/img/interiors/kaiyi-x7-2025-2027.jpg"
     },
     {
      "id": "kaiyi-x3-pro-2023-2027",

@@ -183,7 +183,9 @@
    "license_class": "commons",
    "source_page": "https://commons.wikimedia.org/wiki/File:Honda_STEPWGN_SPADA%E3%83%BBCool_Spirit_Honda_SENSING_(DBA-RP3)_interior.jpg",
    "years_hit": [],
-   "evidence": "commons-file"
+   "evidence": "commons-file",
+   "superseded_by": "assets/img/interiors/honda-stepwgn-2022-2027.jpg?v=2",
+   "superseded_note": "the earlier frame (a crowd filling the windscreen) no longer forbids a photo on this row"
   },
   {
    "model": "baic-x55-2023-2027",

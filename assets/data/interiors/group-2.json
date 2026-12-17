@@ -2168,7 +2168,9 @@
    "md5": "0245fec216bfa0446b5c04b1dd71cf0c",
    "date": "2026-12-17",
    "why": "wrong generation: the frame is a 2025 Haval F7x on a row that is 2022 only, so it shows a later car's cabin than the row sells.",
-   "now_shows": "drawing, 3 pieces, no photograph; the jpg and the card thumbnail both 404"
+   "now_shows": "drawing, 3 pieces, no photograph; the jpg and the card thumbnail both 404",
+   "superseded_by": "assets/img/interiors/haval-f7x-interior-protection-kit-2022.jpg?v=2",
+   "superseded_note": "the 2025 F7x frame pulled today no longer forbids a photo on this row"
   }
  ],
  "superseded_entries": [
