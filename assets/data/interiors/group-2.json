@@ -2120,8 +2120,8 @@
   {
    "model": "bentley-mulsanne-interior-protection-kit-2020-2022",
    "file": "assets/img/interiors/bentley-mulsanne-interior-protection-kit-2020-2022.jpg",
-   "md5": "5a68d449264a6544bc5d724a9112122b",
-   "title": "Bentley Mulsanne 6.75 Edition interior, console view (Crewe newsroom release, 14 January 2020)",
+   "md5": "0a7069842b51627a65ebe160e7b3b323",
+   "title": "Bentley Mulsanne interior, 2020 Mulsanne Range brochure, page 43 embedded layer",
    "artist": "Bentley Motors (Bentley Media newsroom)",
    "license": "Manufacturer press image",
    "license_class": "official-press",
@@ -2129,10 +2129,11 @@
    "evidence": "manufacturer-press-gallery",
    "years_hit": [],
    "kind": "manufacturer studio image, render, console view",
-   "note": "manufacturer studio image and a render, not a photograph. A console view rather than a head-on dash: the centre console, the rotary shifter, the veneer and the 6.75 Edition plaque, with the driver's seat and door in the left of the frame. Bentley's own newsroom asset for the 6.75 Edition release of 14 January 2020 - LHD, metric units, English UI, the global Crewe release, and the 6.75 Edition was one run of thirty cars, so there is no market variant to be wrong about. Accepted as best available on the same standard as the other studio images placed on 17 Dec, and labelled a studio image rather than a photograph. Composed on the house card before it arrived here: window x108-1091 y72-727 on the 44,47,54 ground with the InShield mark bottom right.",
+   "note": "manufacturer studio image, full dash straight on: centre screen, both front door trims, steering wheel, cluster, console with shifter, front seats; unoccupied, LHD, plain white studio behind the glass, only the car's own Bentley badges. Replaces the 6.75 Edition console crop that was live. 1464x785 source, card 984x656 at (108,72) on the 44,47,54 ground with the lockup bottom right. The limit, accepted and not to be 'fixed': the frame covers the front of the kit, so the rear screens and rear door trim are behind the camera even though the row claims 21 pieces. A full dash under a 21-piece claim is a fair picture; a console crop was not.",
    "placed_at": "2026-12-17",
    "resolution_note": "1200x800 house card, window x108-1091 y72-727",
-   "serve_as": "assets/img/interiors/bentley-mulsanne-interior-protection-kit-2020-2022.jpg"
+   "serve_as": "assets/img/interiors/bentley-mulsanne-interior-protection-kit-2020-2022.jpg?v=2",
+   "supersedes": true
   }
  ],
  "pulled": [
