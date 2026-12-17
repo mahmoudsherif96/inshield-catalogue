@@ -2766,6 +2766,10 @@ async function serveRoute(env, request, url) {
   const block = buildSsr({ kind, cat, hit, cards: await cardSet(env, request), wa: await waDigits(env, request) });
   if (block) {
     html = html.replace('<section id="view-home">', '<section id="view-home" hidden>');
+    /* عنوان h1 واحد في الصفحة: عنوان العربية. عنوان الرئيسية في الهوم شل
+       بيتحول لـdiv على مسارات المحتوى، عشان أول h1 اللي جوجل بيقراه في
+       صفحة عربية يبقى اسم العربية مش شعار الموقع. */
+    html = html.replace(/<h1(\s[^>]*data-i18n-html="hero\.h1"[^>]*)>([\s\S]*?)<\/h1>/, '<div$1>$2</div>');
     html = html.replace('<section id="view-app" hidden></section>', '<section id="view-app">' + block + '</section>');
   }
   const canonical = url.origin + path;

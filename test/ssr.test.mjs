@@ -69,6 +69,8 @@ check('links to sibling models of the same brand', brandModelLinks.length >= 3, 
 check('link to a year page', /<a href="\/years\/\d{4}">/.test(r1.html));
 check('link to /models', r1.html.includes('href="/models"'));
 check('no hash route links anywhere in the served page', !/href="#\//.test(r1.html), (r1.html.match(/href="#\/[^"]*"/g) || []).slice(0, 5));
+const firstH1 = (r1.html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || ['', ''])[1].replace(/<[^>]+>/g, '');
+check('the first h1 in the page is the car, not the home slogan', firstH1.includes(one.m.name) && !firstH1.includes('حماية مش بتبان'), firstH1.slice(0, 80));
 check('breadcrumb json-ld', /application\/ld\+json/.test(r1.html) && /BreadcrumbList/.test(r1.html));
 
 /* ---------- موديل من غير قطع: «اسألنا» بس، من غير اختراع ---------- */
