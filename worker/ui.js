@@ -151,6 +151,26 @@ th{color:var(--muted);font-weight:600;position:sticky;top:0;background:#08170f}
 .tcontrast .note{color:var(--muted);font-size:11px;margin-top:8px;line-height:1.6}
 .tstate{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--muted)}
 .tstate.dirty{color:#ffd479;border-color:#7a5c1e}
+.pchecks{display:flex;flex-wrap:wrap;gap:8px}
+.pchecks label{display:flex;align-items:center;gap:6px;font-size:12.5px;white-space:nowrap;color:var(--txt);
+border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:rgba(255,255,255,.02);cursor:pointer}
+.pchecks input{accent-color:var(--green);margin:0}
+.uchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.uchip{font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--txt)}
+.uchip.own{background:rgba(149,203,115,.16);color:var(--green);border-color:transparent}
+.urow{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--panel);display:grid;gap:10px}
+.urow .un b{font-size:14px;color:#fff}
+.urow .ubtns{display:flex;gap:8px;flex-wrap:wrap}
+.urow .uout .ok{color:var(--green);margin:0}
+.urow .uout{font-size:13px}
+.banner{border-color:#7a5c1e;background:linear-gradient(180deg,#1d1608,#141006)}
+.banner b{color:#ffd479}
+.anav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 6px}
+.anav button{font:inherit;font-size:13px;padding:8px 14px;border-radius:999px;border:1px solid var(--line2);
+background:transparent;color:var(--muted);cursor:pointer}
+.anav button.on{background:linear-gradient(160deg,var(--green),var(--green-deep));color:#04120b;border-color:transparent;font-weight:700}
+.area{display:none}
+.area.on{display:block}
 </style></head><body>
 <header class="top"><div class="wrap">
   <div class="brand"><span class="mark">IS</span><div><b>InShield</b><i>لوحة الإدارة</i></div></div>
@@ -161,118 +181,157 @@ th{color:var(--muted);font-weight:600;position:sticky;top:0;background:#08170f}
 </div></header>
 
 <div class="wrap">
+  <div class="card banner" id="mcbanner" hidden>
+    <h2><b>كلمة المرور اللي معاك مؤقتة</b></h2>
+    <p class="muted" style="margin:8px 0 0">لازم تغيّرها قبل ما تقدر تستعمل أي قسم تاني. الفورم تحت في «بيانات الدخول».</p>
+  </div>
+  <div class="card" id="noperm" hidden>
+    <h2>القسم ده مش من صلاحياتك</h2>
+    <p class="muted" style="margin:8px 0 10px">انت داخل، بس القسم اللي فتحته مش من الأقسام اللي عليك. دي الأقسام اللي تقدر تدخلها:</p>
+    <div class="uchips" id="npmine"></div>
+    <p class="muted" style="margin:12px 0 0">لو محتاج قسم تاني، كلّم صاحب الحساب.</p>
+  </div>
   <div class="stats">
-    <div class="stat"><b id="s1">—</b><span>موديل في الكتالوج</span></div>
+    <div class="stat"><b id="s1">—</b><span>موديل على الموقع</span></div>
     <div class="stat"><b id="s2">—</b><span>مضاف من اللوحة (لايف)</span></div>
     <div class="stat"><b id="s3">—</b><span>آخر نشر</span></div>
   </div>
-
-  <section class="card">
-    <h2>أضف موديل</h2>
-    <form id="add" class="row">
-      <div class="row g2">
-        <div><label for="brand">الماركة</label><select id="brand"></select></div>
-        <div><label for="model">اسم الموديل (إنجليزي)</label><input id="model" placeholder="X3" dir="ltr"></div>
+  <nav class="anav" id="anav" hidden></nav>
+  <div class="area" data-area="cars">
+    <section class="card" data-perm="cars.add">
+      <h2>أضف موديل</h2>
+      <form id="add" class="row">
+        <div class="row g2">
+          <div><label for="brand">الماركة</label><select id="brand"></select></div>
+          <div><label for="model">اسم الموديل (إنجليزي)</label><input id="model" placeholder="X3" dir="ltr"></div>
+        </div>
+        <div id="newbrand" class="row g2" hidden>
+          <div><label for="bn">اسم الماركة (إنجليزي)</label><input id="bn" dir="ltr" placeholder="BMW"></div>
+          <div><label for="ba">اسم الماركة (عربي)</label><input id="ba" placeholder="بي إم دبليو"></div>
+        </div>
+        <div><label for="ar">عنوان الكارت بالعربي</label><input id="ar" placeholder="طقم الحماية الداخلي BMW X3 2025"></div>
+        <div class="row g3">
+          <div><label for="yf">من سنة</label><input id="yf" type="number" inputmode="numeric" min="1990" max="2100" dir="ltr"></div>
+          <div><label for="yt">إلى سنة</label><input id="yt" type="number" inputmode="numeric" min="1990" max="2100" dir="ltr"></div>
+          <div><label>&nbsp;</label><div class="muted" id="yhint" style="padding-top:11px">السنين تتحط زي ما هي على الكارت</div></div>
+        </div>
+        <div>
+          <label>رسمة الكيت</label>
+          <div class="drop" id="drop">دوس هنا واختار صورة الرسمة (PNG / JPG / WebP)<input id="file" type="file" accept="image/*" hidden></div>
+        </div>
+        <p class="err" id="ae"></p>
+        <div><button class="primary" id="addbtn" type="submit">أضف للمسودة</button></div>
+      </form>
+    </section>
+    <section class="card" data-perm="cars.add">
+      <h2>المسودة (لسه مش على الموقع)</h2>
+      <p class="muted" id="dnote">مفيش حاجة في المسودة.</p>
+      <div class="list" id="dlist"></div>
+      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="primary" id="pub" data-need-perm="cars.publish" disabled>انشر على الموقع</button>
+        <span class="muted" id="pubbusy"></span>
       </div>
-      <div id="newbrand" class="row g2" hidden>
-        <div><label for="bn">اسم الماركة (إنجليزي)</label><input id="bn" dir="ltr" placeholder="BMW"></div>
-        <div><label for="ba">اسم الماركة (عربي)</label><input id="ba" placeholder="بي إم دبليو"></div>
+      <div class="pub" id="pubout"></div>
+    </section>
+    <section class="card" data-perm="cars.publish">
+      <h2>المنشور من اللوحة</h2>
+      <p class="muted" id="lnote">مفيش موديلات مضافة من اللوحة.</p>
+      <div class="list" id="llist"></div>
+    </section>
+    <section class="card" data-perm="cars.add,cars.edit,cars.media,cars.pieces">
+      <h2>الموديلات على الموقع <span class="badge" id="mtotal"></span></h2>
+      <input id="q" placeholder="دوّر باسم الماركة أو الموديل" style="margin-top:6px">
+      <div class="tbox"><table><thead><tr><th>الماركة</th><th>الموديل</th><th>السنين</th><th>رسمة</th></tr></thead><tbody id="mtb"></tbody></table></div>
+    </section>
+  </div>
+  <div class="area" data-area="theme">
+    <section class="card" data-perm="theme.edit,theme.publish">
+      <h2>ألوان الموقع</h2>
+      <p class="muted" style="margin:0 0 12px">دي ألوان الموقع كلها، مقسّمة: الألوان الأساسية، وخلفيات فاتحة وغامقة، ودرجات الأخضر. بتتعدل هنا، وبتتحفظ في مسودة الأول — الموقع ما بيتغيرش غير لما تدوس «انشر على الموقع».</p>
+      <div id="tgroups"></div>
+      <div class="tcontrast" id="tcontrast"></div>
+      <div class="tprev" id="tprev">
+        <div class="pcard">
+          <b>شكل الكارت على الموقع</b>
+          <p>ده مثال صغير بيتغير معاك وانت بتختار، من غير ما تنشر حاجة.</p>
+          <span class="pchip">اختيار</span><span class="plink">لينك أخضر</span>
+        </div>
+        <div class="pmeta">الخط الفاصل، الكلام الثانوي، والخلفية بيتغيروا كلهم مع نفس الألوان دي.</div>
       </div>
-      <div><label for="ar">عنوان الكارت بالعربي</label><input id="ar" placeholder="طقم الحماية الداخلي BMW X3 2025"></div>
-      <div class="row g3">
-        <div><label for="yf">من سنة</label><input id="yf" type="number" inputmode="numeric" min="1990" max="2100" dir="ltr"></div>
-        <div><label for="yt">إلى سنة</label><input id="yt" type="number" inputmode="numeric" min="1990" max="2100" dir="ltr"></div>
-        <div><label>&nbsp;</label><div class="muted" id="yhint" style="padding-top:11px">السنين تتحط زي ما هي على الكارت</div></div>
+      <p class="err" id="terr"></p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px">
+        <button class="primary" id="tsave" type="button">احفظ في المسودة</button>
+        <button id="tpublish" data-need-perm="theme.publish" type="button">انشر على الموقع</button>
+        <button class="ghost" id="treset" data-need-perm="theme.edit" type="button">رجّع الألوان الأصلية</button>
+        <button class="ghost" id="tdiscard" type="button">امسح تعديلاتي</button>
+        <span class="tstate" id="tstate">—</span>
       </div>
-      <div>
-        <label>رسمة الكيت</label>
-        <div class="drop" id="drop">دوس هنا واختار صورة الرسمة (PNG / JPG / WebP)<input id="file" type="file" accept="image/*" hidden></div>
+      <div class="pub" id="tpubout"></div>
+    </section>
+  </div>
+  <div class="area" data-area="views">
+    <section class="card" data-perm="views.read">
+      <h2>السيارات الأكتر فتحاً</h2>
+      <p class="muted" style="margin:0 0 10px">دي عدد مرات فتح صفحة العربية. كل مرة حد يفتح صفحة عربية بتتحسب مرة واحدة، سواء وصلها من كارت على الموقع أو من لينك حد بعتهوله. مش عدد الزوار، ومش عدد مرات الظهور.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center">
+        <button class="primary" id="vw7" type="button">آخر ٧ أيام</button>
+        <button class="ghost" id="vw30" type="button">آخر ٣٠ يوم</button>
+        <span class="muted" id="vwtotal"></span>
       </div>
-      <p class="err" id="ae"></p>
-      <div><button class="primary" id="addbtn" type="submit">أضف للمسودة</button></div>
-    </form>
-  </section>
-
-  <section class="card">
-    <h2>المسودة (لسه مش على الموقع)</h2>
-    <p class="muted" id="dnote">مفيش حاجة في المسودة.</p>
-    <div class="list" id="dlist"></div>
-    <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
-      <button class="primary" id="pub" disabled>انشر على الموقع</button>
-      <span class="muted" id="pubbusy"></span>
-    </div>
-    <div class="pub" id="pubout"></div>
-  </section>
-
-  <section class="card">
-    <h2>المنشور من اللوحة</h2>
-    <p class="muted" id="lnote">مفيش موديلات مضافة من اللوحة.</p>
-    <div class="list" id="llist"></div>
-  </section>
-
-  <section class="card">
-    <h2>ألوان الموقع</h2>
-    <p class="muted" style="margin:0 0 12px">دي ألوان الموقع كلها، مقسّمة: الألوان الأساسية، وخلفيات فاتحة وغامقة، ودرجات الأخضر. بتتعدل هنا، وبتتحفظ في مسودة الأول — الموقع ما بيتغيرش غير لما تدوس «انشر على الموقع».</p>
-    <div id="tgroups"></div>
-    <div class="tcontrast" id="tcontrast"></div>
-    <div class="tprev" id="tprev">
-      <div class="pcard">
-        <b>شكل الكارت على الموقع</b>
-        <p>ده مثال صغير بيتغير معاك وانت بتختار، من غير ما تنشر حاجة.</p>
-        <span class="pchip">اختيار</span><span class="plink">لينك أخضر</span>
+      <div class="tbox"><table><thead><tr><th>#</th><th>العربية</th><th>مرات الفتح</th></tr></thead><tbody id="vwtb"><tr><td colspan="3" class="muted">…</td></tr></tbody></table></div>
+      <p class="muted" id="vwnote" style="margin-top:8px"></p>
+    </section>
+  </div>
+  <div class="area" data-area="account">
+    <section class="card" id="credcard">
+      <h2>بيانات الدخول</h2>
+      <p class="muted" style="margin:0 0 10px">اسم المستخدم الحالي: <b id="cuser" dir="ltr" style="color:#fff">—</b></p>
+      <div data-need-perm="team.manage">
+      <form id="unf" class="row" style="margin-bottom:18px">
+        <div><label for="un">اسم المستخدم الجديد</label><input id="un" dir="ltr" autocapitalize="none" spellcheck="false" placeholder="admin"></div>
+        <div><label for="unc">كلمة المرور الحالية للتأكيد</label><input id="unc" type="password" dir="ltr" autocapitalize="none" spellcheck="false"></div>
+        <p class="err" id="une"></p>
+        <div><button class="primary" id="unbtn" type="submit">غيّر اسم المستخدم</button></div>
+      </form>
       </div>
-      <div class="pmeta">الخط الفاصل، الكلام الثانوي، والخلفية بيتغيروا كلهم مع نفس الألوان دي.</div>
-    </div>
-    <p class="err" id="terr"></p>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px">
-      <button class="primary" id="tsave" type="button">احفظ في المسودة</button>
-      <button id="tpublish" type="button">انشر على الموقع</button>
-      <button class="ghost" id="treset" type="button">رجّع الألوان الأصلية</button>
-      <button class="ghost" id="tdiscard" type="button">امسح تعديلاتي</button>
-      <span class="tstate" id="tstate">—</span>
-    </div>
-    <div class="pub" id="tpubout"></div>
-  </section>
+      <h2>تغيير كلمة المرور</h2>
+      <form id="pwf" class="row">
+        <div><label for="pwc">كلمة المرور الحالية</label><input id="pwc" type="password" dir="ltr" autocomplete="current-password" autocapitalize="none" spellcheck="false"></div>
+        <div class="row g2">
+          <div><label for="pwn">الجديدة</label><input id="pwn" type="password" dir="ltr" autocomplete="new-password" autocapitalize="none" spellcheck="false"></div>
+          <div><label for="pwn2">الجديدة تاني</label><input id="pwn2" type="password" dir="ltr" autocomplete="new-password" autocapitalize="none" spellcheck="false"></div>
+        </div>
+        <p class="muted" style="margin:0">٨ حروف على الأقل. بعد التغيير، أي جهاز تاني كان داخل بيتشال.</p>
+        <p class="err" id="pwe"></p>
+        <div><button class="primary" id="pwbtn" type="submit">غيّر كلمة المرور</button></div>
+      </form>
+    </section>
+  </div>
+  <div class="area" data-area="team">
+    <section class="card" data-perm="team.manage">
+      <h2>المستخدمين والصلاحيات</h2>
+      <p class="muted" style="margin:0 0 12px">كل حد بتضيفه بياخد الأقسام اللي تعلّم عليها بس، والباقي مش بيشوفه. حسابك انت فيه كل حاجة، والنشر مقفول عليك انت بس.</p>
+      <div class="list" id="ulist"></div>
+      <h2 style="margin-top:20px">ضيف حد</h2>
+      <form id="uadd" class="row">
+        <div class="row g2">
+          <div><label for="unu">اسم المستخدم</label><input id="unu" dir="ltr" autocapitalize="none" spellcheck="false" placeholder="ahmed"></div>
+          <div><label for="unp">كلمة مرور مؤقتة</label><input id="unp" dir="ltr" autocapitalize="none" spellcheck="false" placeholder="٨ حروف على الأقل"></div>
+        </div>
+        <div>
+          <label>الأقسام اللي يشوفها</label>
+          <div class="pchecks" id="unperm"></div>
+        </div>
+        <p class="err" id="uadderr"></p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="primary" id="uaddbtn" type="submit">ضيفه</button>
+          <button class="ghost" id="ugen" type="button">ولّد كلمة مرور</button>
+        </div>
+        <div class="pub" id="uaddout"></div>
+      </form>
+    </section>
+  </div>
 
-  <section class="card">
-    <h2>السيارات الأكتر فتحاً</h2>
-    <p class="muted" style="margin:0 0 10px">دي عدد مرات فتح صفحة العربية. كل مرة حد يفتح صفحة عربية بتتحسب مرة واحدة، سواء وصلها من كارت على الموقع أو من لينك حد بعتهوله. مش عدد الزوار، ومش عدد مرات الظهور.</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center">
-      <button class="primary" id="vw7" type="button">آخر ٧ أيام</button>
-      <button class="ghost" id="vw30" type="button">آخر ٣٠ يوم</button>
-      <span class="muted" id="vwtotal"></span>
-    </div>
-    <div class="tbox"><table><thead><tr><th>#</th><th>العربية</th><th>مرات الفتح</th></tr></thead><tbody id="vwtb"><tr><td colspan="3" class="muted">…</td></tr></tbody></table></div>
-    <p class="muted" id="vwnote" style="margin-top:8px"></p>
-  </section>
-
-  <section class="card">
-    <h2>بيانات الدخول</h2>
-    <p class="muted" style="margin:0 0 10px">اسم المستخدم الحالي: <b id="cuser" dir="ltr" style="color:#fff">—</b></p>
-    <form id="unf" class="row" style="margin-bottom:18px">
-      <div><label for="un">اسم المستخدم الجديد</label><input id="un" dir="ltr" autocapitalize="none" spellcheck="false" placeholder="admin"></div>
-      <div><label for="unc">كلمة المرور الحالية للتأكيد</label><input id="unc" type="password" dir="ltr" autocapitalize="none" spellcheck="false"></div>
-      <p class="err" id="une"></p>
-      <div><button class="primary" id="unbtn" type="submit">غيّر اسم المستخدم</button></div>
-    </form>
-    <h2>تغيير كلمة المرور</h2>
-    <form id="pwf" class="row">
-      <div><label for="pwc">كلمة المرور الحالية</label><input id="pwc" type="password" dir="ltr" autocomplete="current-password" autocapitalize="none" spellcheck="false"></div>
-      <div class="row g2">
-        <div><label for="pwn">الجديدة</label><input id="pwn" type="password" dir="ltr" autocomplete="new-password" autocapitalize="none" spellcheck="false"></div>
-        <div><label for="pwn2">الجديدة تاني</label><input id="pwn2" type="password" dir="ltr" autocomplete="new-password" autocapitalize="none" spellcheck="false"></div>
-      </div>
-      <p class="muted" style="margin:0">٨ حروف على الأقل. بعد التغيير، أي جهاز تاني كان داخل بيتشال.</p>
-      <p class="err" id="pwe"></p>
-      <div><button class="primary" id="pwbtn" type="submit">غيّر كلمة المرور</button></div>
-    </form>
-  </section>
-
-  <section class="card">
-    <h2>الموديلات على الموقع <span class="badge" id="mtotal"></span></h2>
-    <input id="q" placeholder="دوّر باسم الماركة أو الموديل" style="margin-top:6px">
-    <div class="tbox"><table><thead><tr><th>الماركة</th><th>الموديل</th><th>السنين</th><th>رسمة</th></tr></thead><tbody id="mtb"></tbody></table></div>
-  </section>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -283,10 +342,13 @@ function toast(m){var t=document.getElementById('toast');t.innerHTML='<div>'+h(m
 async function api(p,o){o=o||{};o.headers=Object.assign({'x-inshield':'1'},o.headers||{});
   var r=await fetch('/api/admin/'+p,o);var j={};try{j=await r.json();}catch(e){}
   if(r.status===401){location.replace('/admin');throw new Error('401');}
+  if(r.status===403&&j.code==='no_perm'){showNoPerm();throw new Error('403');}
+  if(r.status===403&&j.code==='must_change'){showForceChange();throw new Error('403');}
   return j;}
 
 async function load(){
   var s=await api('state');
+  if(!s||!s.ok){return null;}
   S.state=s;
   document.getElementById('s1').textContent=(s.staticCount+s.liveCount);
   document.getElementById('s2').textContent=s.liveCount;
@@ -298,7 +360,9 @@ async function load(){
   var cu=document.getElementById('cuser'); if(cu) cu.textContent=s.user||'—';
   renderDraft(s.draft);
   renderLive(s.live);
-  document.getElementById('pub').disabled=!s.draftCount;
+  var pb=document.getElementById('pub');
+  if(pb)pb.disabled=!s.draftCount;
+  return s;
 }
 function renderDraft(rows){
   var d=document.getElementById('dlist'),n=document.getElementById('dnote');
@@ -650,6 +714,205 @@ document.getElementById('out').addEventListener('click',async function(){
   await api('logout',{method:'POST',headers:{'content-type':'application/json'},body:'{}'});
   location.replace('/admin');
 });
-load();loadModels();loadTheme();loadViews(7);
+/* ---- الصلاحيات ---- */
+function myPerms(){return (S.state&&S.state.me&&S.state.me.perms)||[];}
+function isOwner(){return myPerms().indexOf('*')>-1;}
+function has(p){return isOwner()||myPerms().indexOf(p)>-1;}
+function permLabel(id){
+  var list=(S.state&&S.state.perms)||[];
+  for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i].ar;
+  return id;
+}
+var AREA_LABEL={cars:'العربيات',theme:'ألوان الموقع',views:'العدّاد',account:'حسابي',team:'الفريق'};
+function showArea(id){
+  [].forEach.call(document.querySelectorAll('.area'),function(a){a.classList.toggle('on',a.getAttribute('data-area')===id);});
+  [].forEach.call(document.querySelectorAll('#anav [data-go]'),function(b){b.classList.toggle('on',b.getAttribute('data-go')===id);});
+}
+function buildNav(){
+  var nav=document.getElementById('anav');
+  if(!nav)return;
+  var areas=[].filter.call(document.querySelectorAll('.area'),function(a){
+    return !!a.querySelector('section.card[data-perm]:not([hidden]), #credcard:not([hidden])');
+  });
+  nav.innerHTML=areas.map(function(a){
+    var id=a.getAttribute('data-area');
+    return '<button type="button" data-go="'+id+'">'+h(AREA_LABEL[id]||id)+'</button>';
+  }).join('');
+  [].forEach.call(nav.querySelectorAll('[data-go]'),function(b){
+    b.addEventListener('click',function(){showArea(b.getAttribute('data-go'));window.scrollTo(0,0);});
+  });
+  nav.hidden=!areas.length;
+  if(areas.length)showArea(areas[0].getAttribute('data-area'));
+}
+function applyPerms(){
+  var cards=document.querySelectorAll('section.card[data-perm]');
+  [].forEach.call(cards,function(c){
+    var need=String(c.getAttribute('data-perm')||'').split(',').filter(Boolean);
+    c.hidden=!(need.length&&need.some(has));
+  });
+  var gates=document.querySelectorAll('[data-need-perm]');
+  [].forEach.call(gates,function(el){
+    var need=String(el.getAttribute('data-need-perm')||'').split(',').filter(Boolean);
+    el.hidden=!(need.length&&need.some(has));
+  });
+  buildNav();
+  var any=document.querySelector('.area.on section.card:not([hidden])');
+  if(!any)showNoPerm();
+}
+function showNoPerm(){
+  var box=document.getElementById('noperm');
+  if(!box)return;
+  box.hidden=false;
+  var mine=document.getElementById('npmine');
+  var list=myPerms().filter(function(p){return p!=='*';});
+  mine.innerHTML=list.length?list.map(function(p){return '<span class="uchip">'+h(permLabel(p))+'</span>';}).join(''):'<span class="muted">مفيش ولا قسم.</span>';
+  window.scrollTo(0,0);
+}
+function showForceChange(){
+  var b=document.getElementById('mcbanner');
+  if(b)b.hidden=false;
+  [].forEach.call(document.querySelectorAll('section.card[data-perm]'),function(c){c.hidden=true;});
+  [].forEach.call(document.querySelectorAll('.area'),function(a){a.classList.remove('on');});
+  var nv=document.getElementById('anav');
+  if(nv)nv.hidden=true;
+  var c=document.getElementById('credcard');
+  var ac=document.querySelector('.area[data-area="account"]');
+  if(ac)ac.classList.add('on');
+  if(c){c.hidden=false;c.scrollIntoView({block:'start'});}
+}
+
+/* ---- المستخدمين والصلاحيات ---- */
+var U={users:[],perms:[]};
+function genTemp(){
+  var a=new Uint8Array(9);crypto.getRandomValues(a);
+  var t='';for(var i=0;i<a.length;i++)t+=('0'+a[i].toString(36)).slice(-2);
+  return t.slice(0,12);
+}
+function permBoxes(host,selected){
+  var list=(S.state&&S.state.perms)||[];
+  host.innerHTML=list.filter(function(p){return !p.ownerOnly;}).map(function(p){
+    return '<label title="'+h(p.desc||'')+'"><input type="checkbox" data-pid="'+h(p.id)+'"'+
+      ((selected||[]).indexOf(p.id)>-1?' checked':'')+'> '+h(p.ar)+'</label>';
+  }).join('');
+}
+function checkedPerms(host){
+  return [].map.call(host.querySelectorAll('input[data-pid]:checked'),function(i){return i.getAttribute('data-pid');});
+}
+async function loadUsers(){
+  var j=await api('users');
+  if(!j||!j.ok)return;
+  U.users=j.users||[];U.perms=j.perms||[];
+  if(S.state)S.state.perms=j.perms||S.state.perms;
+  var add=document.getElementById('unperm');
+  if(add&&!add.children.length)permBoxes(add,[]);
+  paintUsers();
+}
+function paintUsers(){
+  var d=document.getElementById('ulist');
+  if(!d)return;
+  var byId={};
+  U.perms.forEach(function(p){byId[p.id]=p.ar;});
+  d.innerHTML=U.users.map(function(u){
+    var chips=(u.perms.indexOf('*')>-1)?'<span class="uchip own">كل الصلاحيات</span>':
+      u.perms.map(function(id){return '<span class="uchip">'+h(byId[id]||id)+'</span>';}).join('');
+    var isMe=!!(S.state&&S.state.me&&S.state.me.id===u.id);
+    var bits='<div class="un"><b dir="ltr">'+h(u.user)+'</b>'+
+      (u.owner?' <span class="badge">صاحب الحساب</span>':'')+
+      (isMe&&!u.owner?' <span class="badge">انت</span>':'')+
+      (u.mustChange?' <span class="badge">لسه ما غيّرش كلمة المرور</span>':'')+
+      '<div class="uchips">'+chips+'</div></div>';
+    if(u.owner)return '<div class="urow">'+bits+'</div>';
+    return '<div class="urow" data-uid="'+h(u.id)+'">'+bits+
+      '<div class="ubtns">'+
+        '<button class="ghost" data-edit="'+h(u.id)+'">الصلاحيات</button>'+
+        '<button class="ghost" data-temp="'+h(u.id)+'">كلمة مرور مؤقتة</button>'+
+        '<button class="ghost" data-rm="'+h(u.id)+'">شيله</button>'+
+      '</div>'+
+      '<div class="uedit" hidden><div class="pchecks"></div>'+
+        '<div style="margin-top:10px"><button class="primary" data-save="'+h(u.id)+'">احفظ الصلاحيات</button></div></div>'+
+      '<div class="uout"></div></div>';
+  }).join('')||'<p class="muted">مفيش حد غيرك.</p>';
+  [].forEach.call(d.querySelectorAll('[data-edit]'),function(b){
+    b.addEventListener('click',function(){
+      var row=b.closest('.urow'),box=row.querySelector('.uedit'),uid=b.getAttribute('data-edit');
+      var u=U.users.filter(function(x){return x.id===uid;})[0];
+      if(box.hidden){permBoxes(box.querySelector('.pchecks'),u?u.perms:[]);box.hidden=false;}
+      else box.hidden=true;
+    });
+  });
+  [].forEach.call(d.querySelectorAll('[data-save]'),function(b){
+    b.addEventListener('click',async function(){
+      var row=b.closest('.urow'),uid=b.getAttribute('data-save');
+      var perms=checkedPerms(row.querySelector('.uedit'));
+      b.disabled=true;
+      var j=await api('users/update',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:uid,perms:perms})});
+      b.disabled=false;
+      if(j&&j.ok){toast('الصلاحيات اتغيرت');loadUsers();}
+      else toast((j&&j.error)||'مش عارف أحفظ');
+    });
+  });
+  [].forEach.call(d.querySelectorAll('[data-temp]'),function(b){
+    b.addEventListener('click',async function(){
+      var row=b.closest('.urow'),uid=b.getAttribute('data-temp'),out=row.querySelector('.uout');
+      var t=genTemp();
+      b.disabled=true;
+      var j=await api('users/password',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:uid,temp:t})});
+      b.disabled=false;
+      if(!j||!j.ok){toast((j&&j.error)||'مش عارف أعمل كلمة مرور');return;}
+      out.innerHTML='<p class="ok">كلمة المرور المؤقتة: <b dir="ltr">'+h(t)+'</b></p>'+
+        '<p class="muted" style="margin:6px 0 0">دي بتظهر مرة واحدة ومش بتتخزن في أي حتة تقدر تشوفها تاني. ابعتها له، وأول ما يدخل هيطلب منه يغيّرها. وأي جهاز كان داخل بحسابه خرج.</p>';
+      loadUsers();
+    });
+  });
+  [].forEach.call(d.querySelectorAll('[data-rm]'),function(b){
+    b.addEventListener('click',async function(){
+      if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='متأكد؟';setTimeout(function(){if(b.isConnected){b.dataset.armed='0';b.textContent='شيله';}},4000);return;}
+      var row=b.closest('.urow'),uid=b.getAttribute('data-rm');
+      b.disabled=true;
+      var j=await api('users/remove',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:uid})});
+      if(j&&j.ok){toast('اتشال، ومبقاش يدخل');loadUsers();}
+      else{toast((j&&j.error)||'مش عارف أشيله');b.disabled=false;}
+    });
+  });
+}
+document.getElementById('ugen').addEventListener('click',function(){
+  document.getElementById('unp').value=genTemp();
+});
+document.getElementById('uadd').addEventListener('submit',async function(ev){
+  ev.preventDefault();
+  var e=document.getElementById('uadderr'),b=document.getElementById('uaddbtn'),out=document.getElementById('uaddout');
+  e.textContent='';out.className='pub';out.innerHTML='';
+  var user=document.getElementById('unu').value.trim();
+  var temp=document.getElementById('unp').value;
+  var perms=checkedPerms(document.getElementById('unperm'));
+  if(!user){e.textContent='اكتب اسم المستخدم';return;}
+  if(temp.length<8){e.textContent='كلمة المرور المؤقتة ٨ حروف على الأقل';return;}
+  if(!perms.length){e.textContent='اختار له قسم واحد على الأقل';return;}
+  b.disabled=true;
+  var j=await api('users/add',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({user:user,temp:temp,perms:perms})});
+  b.disabled=false;
+  if(!j||!j.ok){e.textContent=(j&&j.error)||'مش عارف أضيفه';return;}
+  out.className='pub on';
+  out.innerHTML='<p class="ok">اتضاف. كلمة المرور المؤقتة: <b dir="ltr">'+h(temp)+'</b></p>'+
+    '<p class="muted" style="margin:6px 0 0">دي بتظهر مرة واحدة. ابعتها له، وأول ما يدخل هيطلب منه يغيّرها.</p>';
+  document.getElementById('uadd').reset();
+  permBoxes(document.getElementById('unperm'),[]);
+  loadUsers();
+});
+
+/* ---- التشغيل ---- */
+(async function boot(){
+  var s=null;
+  try{s=await load();}catch(err){return;}
+  if(!s)return;
+  /* الصلاحيات الأول حتى في حالة كلمة المرور المؤقتة: الفورم اللي مش من صلاحياته
+     ما يظهرش، وإلا بيبقى فيه زرار بيترفض لما تدوسه. */
+  applyPerms();
+  if(s.mustChange){showForceChange();return;}
+  if(has('cars.add')||has('cars.edit')||has('cars.media')||has('cars.pieces'))loadModels();
+  if(has('theme.edit')||has('theme.publish'))loadTheme();
+  if(has('views.read'))loadViews(7);
+  if(has('team.manage'))loadUsers();
+})();
 </script></body></html>`;
 }

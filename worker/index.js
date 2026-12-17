@@ -91,6 +91,129 @@ async function sessionEpoch(env) {
   return 0;
 }
 
+/* ================= الصلاحيات والمستخدمين =================
+   كل قسم في اللوحة له صلاحية، وكل مسار على السيرفر بيعلن الصلاحية اللي بيحتاجها
+   في ROUTE_PERMS تحت. مسار مش معلن = مسار مش بيتنفذ.
+   الصلاحيات بتتقرا من التخزين مع كل طلب، مش من الكوكي: الكوكي بيقول «مين»،
+   والتخزين بيقول «ليه إيه». عشان كده سحب صلاحية من حد بيمشي من أول طلب بعده. */
+export const PERMS = [
+  { id: 'cars.add', ar: 'إضافة عربية أو ماركة', desc: 'يضيف عربية جديدة أو ماركة جديدة، وتفضل مسودة لحد ما حد ينشرها.' },
+  { id: 'cars.edit', ar: 'تعديل بيانات عربية أو ماركة', desc: 'يغيّر اسم عربية موجودة أو ماركة موجودة، وعنوانها وسنينها وفئاتها.' },
+  { id: 'cars.remove', ar: 'شيل عربية أو ماركة', desc: 'يشيل عربية أو ماركة من الموقع. الشيل بيفضل في المسودة الأول، والرجوع عنه دوسة واحدة.' },
+  { id: 'cars.media', ar: 'صور ورسومات العربيات', desc: 'يغيّر رسمة الكيت وصورة الصالون، ويحطها أو يشيلها.' },
+  { id: 'cars.pieces', ar: 'قطع الكيت', desc: 'يعدّل قايمة القطع اللي بتظهر على صفحة العربية.' },
+  { id: 'cars.publish', ar: 'نشر العربيات على الموقع', desc: 'ينشر اللي في المسودة على الموقع، ويشيل عربية منه.', ownerOnly: true },
+  { id: 'theme.edit', ar: 'ألوان الموقع', desc: 'يغيّر ألوان الموقع ويحفظها في مسودة، من غير ما حد يشوفها.' },
+  { id: 'theme.publish', ar: 'نشر الألوان', desc: 'ينشر الألوان على الموقع.', ownerOnly: true },
+  { id: 'slider.edit', ar: 'السلايدر', desc: 'يضيف شريحة ويعدّل صورتها ونصها ويرتّبها ويشيلها.' },
+  { id: 'slider.publish', ar: 'نشر السلايدر', desc: 'ينشر السلايدر على الموقع.', ownerOnly: true },
+  { id: 'gallery.edit', ar: 'سابقة الأعمال', desc: 'يضيف شغل جديد بصورته ولينكه، ويرتّبه، ويشيله.' },
+  { id: 'gallery.publish', ar: 'نشر سابقة الأعمال', desc: 'ينشر سابقة الأعمال على الموقع.', ownerOnly: true },
+  { id: 'reviews.edit', ar: 'التقييمات', desc: 'يعدّل كروت آراء العملاء، ورقم التقييم وعدده اللي من جوجل.' },
+  { id: 'featured.edit', ar: 'الأكثر مبيعاً وقسم الكهربا', desc: 'يغيّر شريط الأكثر مبيعاً وترتيبه، وقايمة قسم الكهربا.' },
+  { id: 'views.read', ar: 'عدّاد فتح العربيات', desc: 'يشوف عدّاد فتح صفحات العربيات. قراءة بس.' },
+  { id: 'team.manage', ar: 'المستخدمين والصلاحيات', desc: 'يضيف حد ويحدد هو يشوف إيه، ويغيّر صلاحياته، ويشيله.' }
+];
+export const PERM_IDS = PERMS.map(function (p) { return p.id; });
+const OWNER = '*';
+/* النشر مقفول على صاحب الحساب. مش بيتوهب من اللوحة لأي حد، والسيرفر بيرفضه
+   حتى لو الطلب جه من مكان تاني. لو اتقرر يوم إن حد ياخد نشر، ده سطر واحد هنا. */
+export const OWNER_ONLY = PERMS.filter(function (p) { return p.ownerOnly; }).map(function (p) { return p.id; });
+
+/* المسارات وصلاحياتها. null = مفتوح (الدخول بس)، [] = أي حد داخل،
+   ['a','b'] = واحد منهم على الأقل. */
+export const ROUTE_PERMS = {
+  'POST login': null,
+  /* الخروج مفتوح: بيمسح الكوكي وبس، ومحتاجه يشتغل حتى لو الجلسة بقت باطلة */
+  'POST logout': null,
+  'GET state': [],
+  'POST password': [],
+  'POST username': ['team.manage'],
+  'GET models': ['cars.add', 'cars.edit', 'cars.media', 'cars.pieces'],
+  'POST models': ['cars.add'],
+  'POST upload': ['cars.add', 'cars.media'],
+  'POST delete': ['cars.add', 'cars.remove'],
+  'POST publish': ['cars.publish'],
+  'POST unpublish': ['cars.publish'],
+  'GET theme': ['theme.edit', 'theme.publish'],
+  'POST theme': ['theme.edit'],
+  'POST theme/reset': ['theme.edit'],
+  'POST theme/discard': ['theme.edit'],
+  'POST theme/publish': ['theme.publish'],
+  'GET views': ['views.read'],
+  'GET users': ['team.manage'],
+  'POST users/add': ['team.manage'],
+  'POST users/update': ['team.manage'],
+  'POST users/password': ['team.manage'],
+  'POST users/remove': ['team.manage']
+};
+
+/* المسارات اللي لازم تشتغل قبل ما الشخص يغيّر كلمة مروره المؤقتة. */
+const MUST_CHANGE_OK = { 'POST password': 1, 'POST logout': 1, 'GET state': 1 };
+
+const USERS_KEY = 'admin:users';
+
+function normPerms(list) {
+  const out = [];
+  (Array.isArray(list) ? list : []).forEach(function (p) {
+    const v = String(p == null ? '' : p).trim();
+    if (v === OWNER) { out.length = 0; out.push(OWNER); return; }
+    if (PERM_IDS.indexOf(v) !== -1 && out.indexOf(v) === -1) out.push(v);
+  });
+  return out;
+}
+
+function hasPerm(user, need) {
+  if (!user) return false;
+  const perms = user.perms || [];
+  if (perms.indexOf(OWNER) !== -1) return true;
+  if (!need || !need.length) return true;
+  for (let i = 0; i < need.length; i++) if (perms.indexOf(need[i]) !== -1) return true;
+  return false;
+}
+
+/* اللي بيطلع للوحة: من غير الهاش أبداً. */
+function publicUser(u) {
+  return {
+    id: u.id, user: u.user, perms: u.perms || [], owner: !!u.owner,
+    mustChange: !!u.mustChange, createdAt: u.createdAt || null
+  };
+}
+
+async function readUsersDoc(env) {
+  if (!env.CATALOGUE_KV) return null;
+  try {
+    const raw = await env.CATALOGUE_KV.get(USERS_KEY);
+    if (!raw) return null;
+    const d = JSON.parse(raw);
+    if (d && Array.isArray(d.users) && d.users.length) return d;
+  } catch (e) {}
+  return null;
+}
+
+/* الحساب القديم (اسم + هاش في KV) قبل ما يبقى فيه ملف مستخدمين. */
+async function legacyOwner(env) {
+  const hash = await effectiveHash(env);
+  if (!hash) return null;
+  return {
+    id: 'u1', user: await effectiveUser(env), hash: hash,
+    perms: [OWNER], epoch: await sessionEpoch(env), owner: true,
+    mustChange: false, createdAt: null
+  };
+}
+
+async function listUsers(env) {
+  const doc = await readUsersDoc(env);
+  if (doc) return doc.users;
+  const owner = await legacyOwner(env);
+  return owner ? [owner] : [];
+}
+
+async function writeUsersDoc(env, users) {
+  if (!env.CATALOGUE_KV) throw new Error('no kv');
+  await env.CATALOGUE_KV.put(USERS_KEY, JSON.stringify({ version: 1, updated: new Date().toISOString(), users: users }));
+}
+
 async function hashPassword(pw) {
   const salt = crypto.getRandomValues(new Uint8Array(16));
   const iterations = 100000;
@@ -122,25 +245,33 @@ function cookieValue(req, name) {
   return '';
 }
 
+/* الجلسة بقت بتقول مين كمان، مش بس امتى تخلص: exp.uid.epoch.sig.
+   الـepoch بقى لكل مستخدم لوحده، فتغيير صلاحيات حد بيعمل خروج له هو بس. */
 async function sessionFrom(req, env) {
   if (!env.SESSION_SECRET) return null;
   const raw = cookieValue(req, COOKIE);
   const parts = raw.split('.');
-  if (parts.length !== 3) return null;
+  if (parts.length !== 4) return null;
   const exp = parseInt(parts[0], 10);
-  const ep = parseInt(parts[1], 10);
+  const uid = parts[1];
+  const ep = parseInt(parts[2], 10);
   if (!exp || exp < Math.floor(Date.now() / 1000)) return null;
+  if (!/^u[a-z0-9]{1,20}$/.test(uid)) return null;
   if (!Number.isFinite(ep)) return null;
-  const want = await sign(env.SESSION_SECRET, 'v2.' + exp + '.' + ep);
-  if (!eqBytes(enc.encode(want), enc.encode(parts[2]))) return null;
-  if (ep !== (await sessionEpoch(env))) return null;
-  return { exp, ep };
+  const want = await sign(env.SESSION_SECRET, 'v3.' + exp + '.' + uid + '.' + ep);
+  if (!eqBytes(enc.encode(want), enc.encode(parts[3]))) return null;
+  const users = await listUsers(env);
+  let user = null;
+  for (let i = 0; i < users.length; i++) if (users[i].id === uid) user = users[i];
+  if (!user) return null;
+  if (ep !== Number(user.epoch || 0)) return null;
+  return { exp: exp, uid: uid, ep: ep, user: user };
 }
 
-async function issueSession(env, res) {
+async function issueSession(env, res, user) {
   const exp = Math.floor(Date.now() / 1000) + SESSION_SECONDS;
-  const ep = await sessionEpoch(env);
-  const token = exp + '.' + ep + '.' + (await sign(env.SESSION_SECRET, 'v2.' + exp + '.' + ep));
+  const ep = Number(user.epoch || 0);
+  const token = exp + '.' + user.id + '.' + ep + '.' + (await sign(env.SESSION_SECRET, 'v3.' + exp + '.' + user.id + '.' + ep));
   return jsonResp(res, 200, { 'set-cookie': `${COOKIE}=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${SESSION_SECONDS}` });
 }
 
@@ -820,12 +951,19 @@ async function api(request, env, url) {
     try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات غير مقروءة' }, 400); }
     const user = String(body.u || '').trim();
     const pass = normPass(body.p);
-    if (!env.ADMIN_USER || !env.SESSION_SECRET || !(await effectiveHash(env))) {
+    if (!env.SESSION_SECRET) {
       return jsonResp({ ok: false, error: 'إعداد الأكونت لسه ما اكتملش على السيرفر' }, 503);
     }
-    const userOk = eqBytes(enc.encode(user), enc.encode(await effectiveUser(env)));
-    const passOk = await verifyPassword(pass, await effectiveHash(env));
-    if (!userOk || !passOk) {
+    const users = await listUsers(env);
+    if (!users.length) {
+      return jsonResp({ ok: false, error: 'إعداد الأكونت لسه ما اكتملش على السيرفر' }, 503);
+    }
+    let found = null;
+    for (let i = 0; i < users.length; i++) if (users[i].user === user) found = users[i];
+    /* الاسم الغلط بيحسب هاش برضه، عشان الرد ما يبانش أسرع لما الاسم مش موجود */
+    const stored = found ? found.hash : (users[0] && users[0].hash) || '';
+    const passOk = stored ? await verifyPassword(pass, stored) : false;
+    if (!found || !passOk) {
       noteFail(ip);
       noteGlobalFail();
       await new Promise((r) => setTimeout(r, 350));
@@ -833,7 +971,9 @@ async function api(request, env, url) {
     }
     fails.delete(ip);
     globalFails = { n: 0, at: 0, lockedUntil: 0 };
-    return issueSession(env, { ok: true, user: await effectiveUser(env) });
+    /* أول دخول بيحوّل الحساب القديم لملف مستخدمين، عشان الصلاحيات تبقى في مكان واحد */
+    if (!(await readUsersDoc(env))) await writeUsersDoc(env, [found]);
+    return issueSession(env, { ok: true, user: found.user, perms: found.perms, mustChange: !!found.mustChange }, found);
   }
 
   if (path === 'logout' && method === 'POST') {
@@ -846,18 +986,46 @@ async function api(request, env, url) {
     return jsonResp({ ok: false, error: 'طلب مرفوض' }, 403);
   }
 
+  /* بوابة الصلاحيات. كل مسار بيعلن اللي بيحتاجه فوق في ROUTE_PERMS، والفحص هنا
+     على السيرفر قبل ما أي كود مسار يشتغل. إخفاء زرار في اللوحة مش تأمين؛ ده التأمين. */
+  const routeKey = method + ' ' + path;
+  if (!Object.prototype.hasOwnProperty.call(ROUTE_PERMS, routeKey)) {
+    return jsonResp({ ok: false, error: 'مسار غير معروف' }, 404);
+  }
+  /* كلمة المرور المؤقتة الأول: حد لسه ما غيّرش كلمة مروره بيتقاله كده على أي
+     مسار، مش «مش من صلاحياتك» وهو أصلاً معندوش صلاحيات لسه. */
+  if (session.user.mustChange && !MUST_CHANGE_OK[routeKey]) {
+    return jsonResp({ ok: false, code: 'must_change', error: 'لازم تغيّر كلمة المرور المؤقتة الأول' }, 403);
+  }
+  const needPerm = ROUTE_PERMS[routeKey];
+  if (needPerm && needPerm.length && !hasPerm(session.user, needPerm)) {
+    return jsonResp({ ok: false, code: 'no_perm', need: needPerm, error: 'القسم ده مش من صلاحياتك' }, 403);
+  }
+
   if (path === 'username' && method === 'POST') {
     let body = {};
     try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات غير مقروءة' }, 400); }
     const current = normPass(body.current);
     const user = String(body.user || '').trim();
-    if (!(await verifyPassword(current, await effectiveHash(env)))) return jsonResp({ ok: false, error: 'كلمة المرور الحالية غلط' }, 401);
+    if (!(await verifyPassword(current, session.user.hash))) return jsonResp({ ok: false, error: 'كلمة المرور الحالية غلط' }, 401);
     if (user.length < 3) return jsonResp({ ok: false, error: 'اسم المستخدم لازم ٣ حروف على الأقل' }, 400);
     if (!/^[A-Za-z0-9._@-]+$/.test(user)) return jsonResp({ ok: false, error: 'حروف إنجليزي وأرقام ونقطة أو شرطة بس' }, 400);
     if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
-    await env.CATALOGUE_KV.put('admin:user', user);
-    await env.CATALOGUE_KV.put('admin:epoch', String(Date.now()));
-    return issueSession(env, { ok: true, changed: true, user });
+    const users = await listUsers(env);
+    for (const u of users) {
+      if (u.id !== session.uid && String(u.user).toLowerCase() === user.toLowerCase()) {
+        return jsonResp({ ok: false, error: 'الاسم ده مستخدم عند حد تاني' }, 409);
+      }
+    }
+    const me = users.filter((u) => u.id === session.uid)[0];
+    /* نفس الاسم مش تغيير: ما بيعملش خروج للأجهزة التانية */
+    if (me.user !== user) {
+      me.user = user;
+      me.epoch = Date.now();
+      await writeUsersDoc(env, users);
+      if (me.owner) await env.CATALOGUE_KV.put('admin:user', user);
+    }
+    return issueSession(env, { ok: true, changed: true, user: user }, me);
   }
 
   if (path === 'password' && method === 'POST') {
@@ -866,14 +1034,19 @@ async function api(request, env, url) {
     const current = normPass(body.current);
     const next = normPass(body.next);
     const again = normPass(body.again);
-    if (!(await verifyPassword(current, await effectiveHash(env)))) return jsonResp({ ok: false, error: 'كلمة المرور الحالية غلط' }, 401);
+    if (!(await verifyPassword(current, session.user.hash))) return jsonResp({ ok: false, error: 'كلمة المرور الحالية غلط' }, 401);
     if (next.length < 8) return jsonResp({ ok: false, error: 'الجديدة لازم ٨ حروف على الأقل' }, 400);
     if (next !== again) return jsonResp({ ok: false, error: 'الجديدة مش متطابقة في الخانتين' }, 400);
     if (next === current) return jsonResp({ ok: false, error: 'الجديدة هي هي القديمة' }, 400);
     if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
-    await env.CATALOGUE_KV.put('admin:pass', await hashPassword(next));
-    await env.CATALOGUE_KV.put('admin:epoch', String(Date.now()));
-    return issueSession(env, { ok: true, changed: true });
+    const users = await listUsers(env);
+    const me = users.filter((u) => u.id === session.uid)[0];
+    me.hash = await hashPassword(next);
+    me.mustChange = false;
+    me.epoch = Date.now();
+    await writeUsersDoc(env, users);
+    if (me.owner) await env.CATALOGUE_KV.put('admin:pass', me.hash);
+    return issueSession(env, { ok: true, changed: true }, me);
   }
 
   if (path === 'state' && method === 'GET') {
@@ -886,14 +1059,23 @@ async function api(request, env, url) {
     });
     const seen = new Set(brands.map((b) => b.id));
     const repoRows = await readRepoModels(env, request);
-    const allRows = (repoRows.models || []).concat(live.models.filter((r) => !(repoRows.models || []).some((x) => x.handle === r.handle)));
+    /* صف موجود في الكتالوج وفي اللوحة في نفس الوقت بيتحسب مرة واحدة. من غير ده
+       الرقم على الداشبورد بيكبر لوحده لما نفس العربية تتحط من الاتنين. */
+    const catHandles = new Set();
+    (cat && cat.brands ? cat.brands : []).forEach((b) => (b.models || []).forEach((m) => catHandles.add(m.handle)));
+    const panelRows = (repoRows.models || []).filter((r) => !catHandles.has(r.handle))
+      .concat(live.models.filter((r) => !catHandles.has(r.handle) && !(repoRows.models || []).some((x) => x.handle === r.handle)));
+    const allRows = panelRows;
     allRows.forEach((r) => {
       if (!seen.has(r.brandId)) { seen.add(r.brandId); brands.push({ id: r.brandId, name: r.brandName, ar: r.brandAr || r.brandName }); }
     });
     brands.sort((a, b) => String(a.name).localeCompare(String(b.name), 'en'));
     return jsonResp({
       ok: true,
-      user: await effectiveUser(env),
+      user: session.user.user,
+      me: publicUser(session.user),
+      perms: PERMS,
+      mustChange: !!session.user.mustChange,
       liveCount: allRows.length,
       draftCount: draft.models.length,
       publishedAt: live.publishedAt || null,
@@ -1154,6 +1336,82 @@ async function api(request, env, url) {
       return { brand: row.brand, model: row.model, n: row.n, label: hit ? hit.ar : row.brand + ' / ' + row.model, known: !!hit };
     });
     return jsonResp({ ok: true, days: data.days, since: data.since, total: data.total, last: data.last || null, rows: rows });
+  }
+
+  /* ---- المستخدمين والصلاحيات ---- */
+  if (path === 'users' && method === 'GET') {
+    const users = await listUsers(env);
+    return jsonResp({ ok: true, me: publicUser(session.user), perms: PERMS, users: users.map((u) => publicUser(u)) });
+  }
+
+  if (path === 'users/add' && method === 'POST') {
+    let body = {};
+    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات غير مقروءة' }, 400); }
+    const users = await listUsers(env);
+    const user = String(body.user || '').trim();
+    const temp = normPass(body.temp);
+    const perms = normPerms(body.perms);
+    if (!/^[A-Za-z0-9._@-]{3,32}$/.test(user)) return jsonResp({ ok: false, error: 'اسم المستخدم ٣ حروف على الأقل، حروف إنجليزي وأرقام ونقطة أو شرطة بس' }, 400);
+    for (const u of users) if (String(u.user).toLowerCase() === user.toLowerCase()) return jsonResp({ ok: false, error: 'الاسم ده مستخدم' }, 409);
+    if (temp.length < 8) return jsonResp({ ok: false, error: 'كلمة المرور المؤقتة ٨ حروف على الأقل' }, 400);
+    if (!perms.length) return jsonResp({ ok: false, error: 'اختار له قسم واحد على الأقل' }, 400);
+    if (perms.indexOf(OWNER) !== -1) return jsonResp({ ok: false, error: 'مفيش حد بياخد كل الصلاحيات غير صاحب الحساب' }, 400);
+    for (const p of perms) if (OWNER_ONLY.indexOf(p) !== -1) return jsonResp({ ok: false, error: 'النشر مش بيتوهب. الصلاحية دي لصاحب الحساب بس.' }, 400);
+    const rec = {
+      id: 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+      user: user, hash: await hashPassword(temp), perms: perms,
+      epoch: Date.now(), mustChange: true, owner: false, createdAt: new Date().toISOString()
+    };
+    users.push(rec);
+    await writeUsersDoc(env, users);
+    return jsonResp({ ok: true, user: publicUser(rec) });
+  }
+
+  if (path === 'users/update' && method === 'POST') {
+    let body = {};
+    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات غير مقروءة' }, 400); }
+    const users = await listUsers(env);
+    const rec = users.filter((u) => u.id === String(body.id || ''))[0];
+    if (!rec) return jsonResp({ ok: false, error: 'المستخدم مش موجود' }, 404);
+    if (rec.owner) return jsonResp({ ok: false, error: 'صلاحيات صاحب الحساب ما بتتغيرش من هنا' }, 400);
+    const perms = normPerms(body.perms);
+    if (!perms.length) return jsonResp({ ok: false, error: 'سيب له قسم واحد على الأقل، أو اشيله' }, 400);
+    if (perms.indexOf(OWNER) !== -1) return jsonResp({ ok: false, error: 'مفيش حد بياخد كل الصلاحيات غير صاحب الحساب' }, 400);
+    for (const p of perms) if (OWNER_ONLY.indexOf(p) !== -1) return jsonResp({ ok: false, error: 'النشر مش بيتوهب. الصلاحية دي لصاحب الحساب بس.' }, 400);
+    const changed = perms.length !== rec.perms.length || perms.some((p) => rec.perms.indexOf(p) === -1);
+    rec.perms = perms;
+    if (changed) rec.epoch = Date.now();
+    await writeUsersDoc(env, users);
+    return jsonResp({ ok: true, user: publicUser(rec), changed: changed });
+  }
+
+  if (path === 'users/password' && method === 'POST') {
+    let body = {};
+    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات غير مقروءة' }, 400); }
+    const users = await listUsers(env);
+    const rec = users.filter((u) => u.id === String(body.id || ''))[0];
+    if (!rec) return jsonResp({ ok: false, error: 'المستخدم مش موجود' }, 404);
+    if (rec.owner) return jsonResp({ ok: false, error: 'كلمة مرور صاحب الحساب بتتغير من قسم بيانات الدخول' }, 400);
+    const temp = normPass(body.temp);
+    if (temp.length < 8) return jsonResp({ ok: false, error: 'كلمة المرور المؤقتة ٨ حروف على الأقل' }, 400);
+    rec.hash = await hashPassword(temp);
+    rec.mustChange = true;
+    rec.epoch = Date.now();
+    await writeUsersDoc(env, users);
+    return jsonResp({ ok: true, user: publicUser(rec) });
+  }
+
+  if (path === 'users/remove' && method === 'POST') {
+    let body = {};
+    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات غير مقروءة' }, 400); }
+    const users = await listUsers(env);
+    const rec = users.filter((u) => u.id === String(body.id || ''))[0];
+    if (!rec) return jsonResp({ ok: false, error: 'المستخدم مش موجود' }, 404);
+    if (rec.owner) return jsonResp({ ok: false, error: 'صاحب الحساب ما بيتشالش' }, 400);
+    if (rec.id === session.uid) return jsonResp({ ok: false, error: 'ما تقدرش تشيل نفسك' }, 400);
+    const kept = users.filter((u) => u.id !== rec.id);
+    await writeUsersDoc(env, kept);
+    return jsonResp({ ok: true, removed: rec.id });
   }
 
   return jsonResp({ ok: false, error: 'مسار غير معروف' }, 404);

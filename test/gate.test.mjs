@@ -50,9 +50,11 @@ let fails = 0;
 function ok(name, cond, extra) { console.log((cond ? 'PASS ' : 'FAIL ') + name + (cond ? '' : '  <<< ' + JSON.stringify(extra))); if (!cond) fails++; }
 
 function b64u(buf) { return Buffer.from(buf).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
-function sign(exp, ep, secret = SECRET) {
-  const mac = crypto.createHmac('sha256', secret).update('v2.' + exp + '.' + ep).digest();
-  return exp + '.' + ep + '.' + b64u(mac);
+/* الجلسة بقت exp.uid.epoch.sig — الكوكي بيقول مين كمان، والـepoch بقى لكل
+   مستخدم. التوقيع بيتحسب على v3.exp.uid.epoch. */
+function sign(exp, ep, uid = 'u1', secret = SECRET) {
+  const mac = crypto.createHmac('sha256', secret).update('v3.' + exp + '.' + uid + '.' + ep).digest();
+  return exp + '.' + uid + '.' + ep + '.' + b64u(mac);
 }
 const now = () => Math.floor(Date.now() / 1000);
 const live = sign(now() + 3600, 0);
@@ -75,7 +77,9 @@ ok('/admin without a session is the login form, 401', (await call('/admin')).sta
 const forged = [
   ['signed with the wrong secret', sign(now() + 3600, 0, 'not-the-secret')],
   ['expiry pushed out, old signature', sign(now() + 9999, 0).replace(/^\d+/, String(now() + 99999))],
-  ['epoch swapped', sign(now() + 3600, 0).replace(/\.\d+\./, '.7.')],
+  ['epoch swapped', sign(now() + 3600, 0).replace(/\.0\./, '.7.')],
+  ['user swapped for someone else', sign(now() + 3600, 0, 'u2')],
+  ['epoch pushed out on a real user', sign(now() + 3600, 999999)],
   ['expired but correctly signed', sign(now() - 10, 0)],
   ['unsigned garbage', 'abc.def'],
   ['empty', '']
