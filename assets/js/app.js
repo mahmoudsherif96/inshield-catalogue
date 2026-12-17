@@ -291,9 +291,21 @@
   /* العربي هو لغة الموقع، والإنجليزي بيظهر تحته دايماً. مفيش تبديل. */
   /* مسار واحد للعلامة: لو الملف اتغيّر، بيتغيّر من هنا وبس */
   var MARK_SRC = 'assets/img/mark-192.png';
+  /* اللغة بتتقرا من الكوكي الأول: الكوكي موجود في المستند من أول لحظة،
+     والتخزين المحلي في المتصفحات البطيئة بيرجع فاضي في أول قراءة بعد فتح
+     الصفحة، فالاختيار كان بيروح ويرجع عربي مع كل ريلود. */
+  function cookieLang() {
+    var m = ('; ' + document.cookie).match(/;\s*inshield_lang=(en|ar)(?:;|$)/);
+    return m ? m[1] : '';
+  }
+  function storedLang() {
+    try { var v = localStorage.getItem('inshield-lang'); return v === 'en' || v === 'ar' ? v : ''; }
+    catch (e) { return ''; }
+  }
   var LANG = (function () {
-    try { var v = localStorage.getItem('inshield-lang'); return v === 'en' ? 'en' : 'ar'; }
-    catch (e) { return 'ar'; }
+    var c = cookieLang();
+    if (c) return c;
+    return storedLang() === 'en' ? 'en' : 'ar';
   })();
 
   function t(key, vars) {
@@ -4301,6 +4313,8 @@
   function setLang(l) {
     LANG = (l === 'en') ? 'en' : 'ar';
     try { localStorage.setItem('inshield-lang', LANG); } catch (e) {}
+    /* الكوكي مرآة للتخزين، عشان القراءة الجاية تبقى من أول لحظة. */
+    try { document.cookie = 'inshield_lang=' + LANG + '; path=/; max-age=' + (365 * 24 * 3600) + '; samesite=lax'; } catch (e) {}
     applyLang();
     route();
     /* اللي بيتبني بالجافاسكريبت (الماتريال، الأكثر مبيعاً، الماركات، التواصل) لازم يتبني
@@ -4367,6 +4381,13 @@
     start();
   }
 
+  /* قراءة تانية بعد ما الصفحة تخلص: لو التخزين ما كانش جاهز في أول لحظة
+     وظهر فيه اختيار مختلف، الاختيار بيكسب. */
+  function resyncLang() {
+    var want = cookieLang() || storedLang();
+    if (want && want !== LANG) setLang(want);
+  }
+
   /* ---------------- init ---------------- */
   function init() {
     buildIndex();
@@ -4421,6 +4442,9 @@
     });
     window.addEventListener('hashchange', function () { route(); scheduleBi(); countCarView(); });
     countCarView();   /* لينك متشير على عربية معينة: أول فتحة بتتحسب من غير hashchange */
+    /* وقراءة اللغة تاني بعد ما كل حاجة جاهزة، لو التخزين كان لسه بيصحى */
+    resyncLang();
+    window.addEventListener('load', resyncLang);
 
     /* ---- عدّاد فتح صفحات العربيات ----
        نبضة واحدة كل ما المسار يبقى صفحة عربية. بتتبعت بعد ما الصفحة تبقى جاهزة،
