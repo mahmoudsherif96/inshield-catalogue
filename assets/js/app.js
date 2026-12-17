@@ -2886,6 +2886,32 @@
   }
 
   /* ---------------- brand page ---------------- */
+  /* صفحة الماركات: كل الماركات في كروت، وكل كارت فيه لوجو الماركة نفسها.
+     اللينك في الناف كان بيقفز لقسم في الصفحة الرئيسية، والقفزة كانت بتفشل
+     (بتتنفذ قبل الرسم) فالزائر ما كانش بيشوف حاجة. صفحة حقيقية مش محتاجة قفزة. */
+  function renderBrands() {
+    var host = document.getElementById('view-app');
+    var list = CAT.brands.slice().sort(function (x, y) {
+      return String(x.ar || x.name || '').localeCompare(String(y.ar || y.name || ''), 'ar');
+    });
+    host.innerHTML =
+      '<div class="wrap page">' +
+      '<nav class="crumb"><a href="#/">' + t('crumb.home') + '</a><span>›</span><span>' + esc(t('nav.brands')) + '</span></nav>' +
+      '<header class="page-head"><h1>' + esc(t('brands.h2')) + '</h1>' +
+      '<p class="page-sub">' + esc(t('brands.p')) + '</p></header>' +
+      '<div class="brand-grid">' + list.map(function (b) {
+        return '<a class="brand-card" href="#/brand/' + b.id + '">' +
+          brandMark(b.id) +
+          '<span class="ar">' + esc(b.ar) + '</span>' +
+          '<span class="en">' + esc(b.name) + '</span>' +
+          '<span class="cnt">' + b.models.length + ' ' + t('count.models') + '</span>' +
+          '</a>';
+      }).join('') + '</div>' +
+      '</div>';
+    document.title = t('nav.brands') + ' · InShield';
+    window.scrollTo(0, 0);
+  }
+
   function renderBrand(id) {
     var b = brandById[id];
     var host = document.getElementById('view-app');
@@ -2895,7 +2921,7 @@
     host.innerHTML =
       '<div class="wrap page">' +
       '<nav class="crumb"><a href="#/">' + t('crumb.home') + '</a><span>›</span>' +
-      (t('crumb.brands') ? '<a href="#brands">' + t('crumb.brands') + '</a><span>›</span>' : '') + '<span>' + esc(brandName(b)) + '</span></nav>' +
+      (t('crumb.brands') ? '<a href="#/brands">' + t('crumb.brands') + '</a><span>›</span>' : '') + '<span>' + esc(brandName(b)) + '</span></nav>' +
       /* 53 ماركة في التصدير اسمها العربي هو نفسه اللاتيني. لما يكونوا نفس الحاجة بنكتبه مرة واحدة. */
       '<header class="page-head is-brand-page"><div class="page-mark">' + brandMark(b.id) + '</div><h1>' + esc(b.ar) + (b.ar === b.name ? ''
         : ' <span style="color:#8ea79a;font-weight:700;font-size:.6em">' + esc(b.name) + '</span>') + '</h1>' +
@@ -3356,7 +3382,7 @@
     var pg = pageFor(b, m, null);
     return '<div class="wrap page kit-empty kit-solo">' +
       '<nav class="crumb"><a href="#/">' + t('crumb.home') + '</a><span>\u203a</span>' +
-      (t('crumb.brands') ? '<a href="#brands">' + t('crumb.brands') + '</a><span>\u203a</span>' : '') +
+      (t('crumb.brands') ? '<a href="#/brands">' + t('crumb.brands') + '</a><span>\u203a</span>' : '') +
       '<a href="#/brand/' + b.id + '">' + esc(brandName(b)) + '</a><span>\u203a</span>' +
       '<span dir="ltr">' + esc(m.name) + '</span></nav>' +
       '<div class="kit-head">' +
@@ -3842,7 +3868,7 @@
     host.innerHTML =
       '<div class="wrap page">' +
       '<nav class="crumb"><a href="#/">' + t('crumb.home') + '</a><span>›</span>' +
-      (t('crumb.brands') ? '<a href="#brands">' + t('crumb.brands') + '</a><span>›</span>' : '') + '<span>' + esc(pageTitle) + '</span></nav>' +
+      (t('crumb.brands') ? '<a href="#/brands">' + t('crumb.brands') + '</a><span>›</span>' : '') + '<span>' + esc(pageTitle) + '</span></nav>' +
       '<header class="page-head"><h1>' + esc(pageTitle) + '</h1>' +
       '<p class="sub">' + esc(CATALOGUE_STALE ? t('models.subStale') : t('models.sub', { n: modelsFlat.length })) + '</p></header>' +
       '<div class="models-bar">' +
@@ -4065,7 +4091,7 @@
     host.innerHTML =
       '<div class="wrap page">' +
       '<nav class="crumb"><a href="#/">' + t('crumb.home') + '</a><span>›</span>' +
-      (t('crumb.brands') ? '<a href="#brands">' + t('crumb.brands') + '</a><span>›</span>' : '') + '<span>' + y + '</span></nav>' +
+      (t('crumb.brands') ? '<a href="#/brands">' + t('crumb.brands') + '</a><span>›</span>' : '') + '<span>' + y + '</span></nav>' +
       /* سنة فاضية: سطر واحد بيقول الحقيقة. العدّاد "0 موديل" فوقه كان بيكرر نفس الكلام. */
       '<header class="page-head"><h1>' + esc(t('years.h1', { y: y })) + '</h1>' +
       (rows.length ? '<p class="sub">' + esc(t('years.sub', { n: rows.length, y: y })) + '</p>' : '') + '</header>' +
@@ -4173,7 +4199,8 @@
       var wk = document.getElementById('view-work');
       if (wk && parts[0] !== 'work') wk.hidden = true;
       appEl.hidden = false;
-      if (parts[0] === 'brand' && parts[1]) renderBrand(decodeURIComponent(parts[1]));
+      if (parts[0] === 'brands') renderBrands();
+      else if (parts[0] === 'brand' && parts[1]) renderBrand(decodeURIComponent(parts[1]));
       else if (parts[0] === 'search') { applyDeliveryParam(urlState.delivery); renderSearch(urlState.q || '', urlState); }
       /* قسم الكهربائية بقى نفس صفحة الكتالوج على قايمة electric.models:
          كروت بصورة الكابينة، ونفس السنين وشكل العرض والبحث. */
