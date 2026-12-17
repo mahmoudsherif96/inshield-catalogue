@@ -2504,6 +2504,55 @@ function plainPage(title, heading, line, extra) {
     '<a class="go" href="/">الرئيسية</a></div></body></html>';
 }
 
+/* ---------- robots.txt وsitemap.xml ----------
+   الموقع كله على hash routes دلوقتي، وجوجل مش بيفهرس الجزء اللي بعد #،
+   فالسايت ماب بيحط اللينك الأساسي لكل صفحة (اللي جوجل بيفهرسه فعلاً)
+   وكمان الـhash route نفسه، عشان لما الرحلات تتحول لمسارات حقيقية
+   تتغير دالة واحدة هنا وتفضل الخريطة صحيحة. */
+function robotsTxt(url) {
+  const base = url.origin;
+  return new Response(
+    'User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /admin/\nDisallow: /api/\n\nSitemap: ' + base + '/sitemap.xml\n',
+    { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=3600' } }
+  );
+}
+
+function xmlEscape(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+}
+
+/* كل صفحة في الموقع، من الكتالوج المدمج (الريبو + اللوحة). */
+function sitemapRoutes(data, base) {
+  const routes = ['/', '/#/models', '/#/brands', '/#/electric'];
+  for (const b of (data.brands || [])) {
+    if (!b || !b.id) continue;
+    routes.push('/#/brand/' + encodeURIComponent(b.id));
+    for (const m of (b.models || [])) {
+      if (m && m.id) routes.push('/#/kit/' + encodeURIComponent(b.id) + '/' + encodeURIComponent(m.id));
+    }
+  }
+  return routes.map((r) => base + r);
+}
+
+async function sitemapXml(env, request, url) {
+  const base = url.origin;
+  let data = {};
+  try {
+    const res = await mergedCatalogue(env, request);
+    data = await res.json();
+  } catch (e) { data = {}; }
+  const lastmod = (data && data.updated) ? String(data.updated) : new Date().toISOString().slice(0, 10);
+  const urls = sitemapRoutes(data, base);
+  const body = '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    urls.map((u) => '  <url><loc>' + xmlEscape(u) + '</loc><lastmod>' + xmlEscape(lastmod) + '</lastmod></url>\n').join('') +
+    '</urlset>\n';
+  return new Response(body, {
+    headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=3600' }
+  });
+}
+
 async function handleRequest(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname;
@@ -2581,6 +2630,10 @@ async function handleRequest(request, env, ctx) {
         });
       }
       if (path === '/theme.css') return await themeStyles(env, request);
+      /* robots وsitemap بيتولدوا من نفس الكتالوج اللي الموقع بيعرضه، فمستحيل
+         يفرقوا عنه: موديل يتضاف في اللوحة يظهر في الخريطة من غير ديبلوي. */
+      if (path === '/robots.txt') return robotsTxt(url);
+      if (path === '/sitemap.xml') return await sitemapXml(env, request, url);
       /* الرئيسية بتتبني من قايمة الأقسام، والفالباك جواها. */
       if (path === '/' || path === '/index.html') return await homePage(env, request, path);
       /* سجلات داخلية للشغل، مش للزوار: ما بتتخدمش على أي لينك حتى لو اتحطت في dist. */

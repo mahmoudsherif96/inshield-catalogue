@@ -4281,6 +4281,72 @@
     return null;
   }
 
+  /* ---------- عنوان الصفحة ووصفها من المسار ----------
+     كل مسار بياخد عنوان ووصف خاصين بيه، عربي افتراضي وإنجليزي مع التوجل.
+     الكلام مكتوب زي ما واحد بيدور عليه فعلاً: الماركة والموديل والسنين وكلمة
+     حماية، مش قايمة كلمات محشورة. نفس الدالة بتشتغل مع تغيير اللغة لأن
+     setLang بينده route(). */
+  var SITE_ORIGIN = 'https://inshield-catalogue.inshield-eg.workers.dev';
+  function setMetaName(name, val) {
+    var el = document.querySelector('meta[name="' + name + '"]');
+    if (el) el.setAttribute('content', val);
+  }
+  function setMetaProp(prop, val) {
+    var el = document.querySelector('meta[property="' + prop + '"]');
+    if (el) el.setAttribute('content', val);
+  }
+  function setPageMeta() {
+    var EN = LANG === 'en';
+    var h = (location.hash || '#/').split('?')[0];
+    var parts = h.replace(/^#\/?/, '').split('/').filter(Boolean);
+    var title = EN ? 'InShield — car interior protection film, cut to fit'
+                   : 'إن شيلد InShield — حماية سيارات بفيلم TPU مقصوص على المقاس';
+    var desc = EN ? 'Clear TPU interior protection film pre-cut for your exact car model. Choose your car and see every protected piece.'
+                  : 'فيلم حماية داخلي TPU شفاف مقصوص على مقاس عربيتك بالظبط. اختار عربيتك وشوف كل قطعة حماية بتتركب فين.';
+    var kind = parts[0] || '';
+    if (kind === 'kit' && parts[1] && parts[2]) {
+      var b = brandById[decodeURIComponent(parts[1])];
+      var m = b && (b.models || []).filter(function (x) { return x.id === decodeURIComponent(parts[2]); })[0];
+      if (b && m) {
+        var nm = EN ? (b.name + ' ' + m.name) : ((b.ar || b.name) + ' ' + m.name);
+        var yrs = windowLabel(m) || yearsLabel(m) || '';
+        var n = (m.pieces || []).length;
+        var some = (m.pieces || []).slice(0, 3).map(function (pc) { return pieceName(pc); }).filter(Boolean).join(EN ? ', ' : '، ');
+        title = EN ? ('Interior protection kit for ' + nm + (yrs ? ' ' + yrs : '') + ' — ' + n + ' pieces | InShield')
+                   : ('حماية ' + nm + (yrs ? ' ' + yrs : '') + ' — كيت ' + n + ' قطعة مقصوصة | إن شيلد');
+        desc = EN ? ('Pre-cut TPU interior protector for ' + nm + (yrs ? ' ' + yrs : '') + ': ' + n + ' pieces' + (some ? ' including ' + some : '') + '. Cut to fit, clear, no trimming.')
+                  : ('كيت حماية داخلية لـ ' + nm + (yrs ? ' ' + yrs : '') + ': ' + n + ' قطعة مقصوصة على المقاس' + (some ? ' زي ' + some : '') + '. فيلم TPU شفاف بيحمي من الخدوش.');
+      }
+    } else if (kind === 'brand' && parts[1]) {
+      var bb = brandById[decodeURIComponent(parts[1])];
+      if (bb) {
+        var bnm = EN ? bb.name : (bb.ar || bb.name);
+        var cnt = (bb.models || []).length;
+        title = EN ? ('Interior protection kits for ' + bnm + ' — ' + cnt + ' models | InShield')
+                   : ('حماية سيارات ' + bnm + ' — ' + cnt + ' موديل بكيتات مقصوصة | إن شيلد');
+        desc = EN ? ('Every ' + bnm + ' model we cut a TPU interior protection kit for, ' + cnt + ' models in all. Pick your model and see the pieces.')
+                  : ('كل موديلات ' + bnm + ' اللي بنقصّ لها كيت حماية داخلي، ' + cnt + ' موديل. اختار موديلك وشوف القطع.');
+      }
+    } else if (kind === 'brands') {
+      title = EN ? 'Car brands we cut protection kits for | InShield' : 'ماركات العربيات — كيتات حماية مقصوصة | إن شيلد';
+      desc = EN ? 'Browse every car brand we cut an interior protection kit for and find your model.' : 'اتفرج على كل ماركة بنقصّ لها كيت حماية داخلي، ووصل لموديل عربيتك.';
+    } else if (kind === 'models' || kind === 'electric' || kind === 'search') {
+      var label = kind === 'electric' ? (EN ? 'Electric cars' : 'العربيات الكهربائية')
+        : kind === 'search' ? (EN ? 'Search protection pieces' : 'بحث قطع الحماية')
+        : (EN ? 'All car models' : 'كل موديلات العربيات');
+      title = label + (EN ? ' — interior protection kits | InShield' : ' — كيتات حماية داخلية | إن شيلد');
+      desc = EN ? (label + ': pre-cut TPU interior protector for every model we cover. Search by car or piece.')
+                : (label + ': حماية داخلية TPU مقصوصة على المقاس لكل موديل عندنا. دوّر بالعربية أو بالقطعة.');
+    }
+    document.title = title;
+    setMetaName('description', desc);
+    setMetaProp('og:title', title);
+    setMetaProp('og:description', desc);
+    setMetaProp('og:url', SITE_ORIGIN + (h === '#/' ? '/' : h));
+    setMetaName('twitter:title', title);
+    setMetaName('twitter:description', desc);
+  }
+
   function route() {
     currentWaText = null;
     pendingVariant = null;
@@ -4339,6 +4405,8 @@
         });
       })();
     }
+    /* العنوان والوصف بيتحسبوا بعد الرسم، لأنهم بيقروا اسم العربية اللي اتفتحت. */
+    setPageMeta();
     /* أزرار الواتساب في الهيدر والفوتر بتاخد سطر الصفحة اللي الزائر واقف عليها.
        بعد الرسم، عشان السطر يبقى فيه اسم العربية اللي اتفتحت. */
     bindContactLinks(document);
