@@ -16823,7 +16823,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": null
+     "interior": "assets/img/interiors/mg-whales-2022.jpg",
+     "interiorKind": "studio"
     },
     {
      "id": "mg-rx5-max-2022",
@@ -25699,7 +25700,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": null
+     "interior": "assets/img/interiors/kia-sorento-prime-2018-2021.jpg"
     },
     {
      "id": "kia-ceed-2022-2025",

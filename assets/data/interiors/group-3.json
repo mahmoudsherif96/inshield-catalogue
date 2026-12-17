@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 213,
+ "count": 215,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -2714,6 +2714,41 @@
    "placed_at": "2026-12-17",
    "resolution_note": "984x656 window on the 1200x800 ground",
    "serve_as": "assets/img/interiors/honda-stepwgn-2022-2027.jpg"
+  },
+  {
+   "model": "mg-whales-2022",
+   "file": "assets/img/interiors/mg-whales-2022.jpg",
+   "md5": "7b95fd7c0e9e3fd02fbc02c7832e8531",
+   "title": "MG Whale interior, MG Gulf brochure, page image object 8",
+   "artist": "MG (Gulf brochure)",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://imgcdn.sayaratbay.com/brochures/67/2093/mg-whale-490227.pdf",
+   "evidence": "manufacturer-brochure",
+   "years_hit": [],
+   "kind": "manufacturer studio image",
+   "note": "manufacturer brochure art against a composited Doha backdrop, a studio image and not a photograph: the same class as the f7x, and the earlier outdoor-photograph caveat does not apply. MG octagon badge sharp on the hub, left-hand drive, the same cabin as the Roewe-badged version the row was built from - twin 12.3in screens under one glass, the blue dash, the floating tunnel - which is what MG's Gulf car is. No other brand mark, no people, no watermark, no legible printed material; the sun-visor airbag label was cut out by dropping the top 600px. 2907x1938 crop, composed on the house card with the lockup.",
+   "placed_at": "2026-12-17",
+   "resolution_note": "2907x1938 crop, house card window 984x656 at (108,72)",
+   "serve_as": "assets/img/interiors/mg-whales-2022.jpg"
+  },
+  {
+   "model": "kia-sorento-prime-2018-2021",
+   "file": "assets/img/interiors/kia-sorento-prime-2018-2021.jpg",
+   "md5": "112ae164abaa8ea27b489d94a5bc9d76",
+   "title": "Kia Sorento Prime interior, Kia Russia brochure, page 6, embedded image layer",
+   "artist": "Kia (manufacturer brochure)",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://cdn.kia.ru/aftersale-data/brochures/Kia_Sorento_Prime_pre.pdf",
+   "evidence": "manufacturer-brochure",
+   "years_hit": [],
+   "kind": "manufacturer studio photograph",
+   "note": "manufacturer studio photograph, not a render: no interiorKind on the row, so the figcaption prints only الصالون with the brand-model-year line. Embedded image layer on page 6 of Kia's own Sorento Prime brochure, 2783x1196, no upscaling and no retouching. The only mark is the Kia badge on the wheel, which is the car's own; the AIRBAG word on the horn pad is factory and ships with the car. Window 984x656 at (108,72), ground 44,47,54, lockup bottom right. UM Prime cabin; the row's 2018-2021 span is the supplier's own, and a 2021 buyer may have the MQ4 with a different dashboard.",
+   "placed_at": "2026-12-17",
+   "resolution_note": "2783x1196 source, house card window 984x656 at (108,72)",
+   "serve_as": "assets/img/interiors/kia-sorento-prime-2018-2021.jpg",
+   "supersedes": true
   }
  ],
  "pulled": [
@@ -2793,7 +2828,9 @@
    "note": "UM generation",
    "pulled_reason": "A white sheet lies over the dash inside the cabin; paperwork in the cabin fails the standard",
    "pulled_at": "2026-12-17",
-   "why": "A white sheet lies over the dash inside the cabin; paperwork in the cabin fails the standard"
+   "why": "A white sheet lies over the dash inside the cabin; paperwork in the cabin fails the standard",
+   "superseded_by": "assets/img/interiors/kia-sorento-prime-2018-2021.jpg",
+   "superseded_note": "a different frame of the same row was placed on 17 Dec: Kia's own Sorento Prime brochure page 6, embedded image layer, no sheet or paperwork anywhere in the frame - which is the reason this record was written. The record stays as history and no longer forbids a photo on the row."
   },
   {
    "model": "haval-f7-interior-protection-kit-2024",
