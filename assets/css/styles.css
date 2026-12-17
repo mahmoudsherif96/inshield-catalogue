@@ -4459,6 +4459,17 @@ body.has-pagebg { background: transparent; }
 .page-head.is-brand-page h1 { margin: 0; }
 .brand-card .bl { margin: 0 auto 4px; width: 30px; height: 30px; }
 .brand-card .bl img { width: 25px; height: 25px; }
+/* صفحة الماركات: كرتين في الصف على الموبايل، والماركة ٤٠ بكسل على الشاشتين.
+   الشبكة الافتراضية بتحط ٣ أعمدة على الموبايل والماركة ٣٠ بكسل، فالاسم
+   الطويل (BUICK, INFINITI, XPENG) بيطلع خط رفيع مش بيتقري. */
+.page-brands .brand-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.page-brands .brand-card { padding: 14px 8px; }
+.page-brands .brand-card .ar { font-size: var(--t2); }
+.page-brands .brand-card .bl { width: 40px; height: 40px; margin-bottom: 6px; }
+.page-brands .brand-card .bl img { width: 34px; height: 34px; }
+@media (min-width: 980px) {
+  .page-brands .brand-grid { grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); }
+}
 @media (max-width: 480px) {
   .page-mark .bl { width: 38px; height: 38px; }
   .page-mark .bl img { width: 31px; height: 31px; }

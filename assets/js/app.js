@@ -2895,7 +2895,7 @@
       return String(x.ar || x.name || '').localeCompare(String(y.ar || y.name || ''), 'ar');
     });
     host.innerHTML =
-      '<div class="wrap page">' +
+      '<div class="wrap page page-brands">' +
       '<nav class="crumb"><a href="#/">' + t('crumb.home') + '</a><span>›</span><span>' + esc(t('nav.brands')) + '</span></nav>' +
       '<header class="page-head"><h1>' + esc(t('brands.h2')) + '</h1>' +
       '<p class="page-sub">' + esc(t('brands.p')) + '</p></header>' +
