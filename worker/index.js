@@ -1202,6 +1202,10 @@ export default {
         });
       }
       if (path === '/theme.css') return await themeStyles(env, request);
+      /* سجلات داخلية للشغل، مش للزوار: ما بتتخدمش على أي لينك حتى لو اتحطت في dist. */
+      if (path === '/assets/data/year-spans-held.json' || path === '/assets/data/plate-rerender-queue.json') {
+        return new Response('Not found', { status: 404, headers: { 'cache-control': 'no-store' } });
+      }
       if (path.startsWith('/assets/img/pages/admin-')) return await serveKit(env, request, path);
       if (path === '/assets/data/catalogue.json') return await mergedCatalogue(env, request);
       if (path === '/assets/data/pages-manifest.json') return await mergedPages(env, request);
