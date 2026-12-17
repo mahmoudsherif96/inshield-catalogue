@@ -22954,7 +22954,7 @@
        ]
       }
      ],
-     "interior": "assets/img/interiors/volkswagen-tiguan-2020-2023.jpg",
+     "interior": "assets/img/interiors/volkswagen-tiguan-2020-2023.jpg?v=2",
      "pieces": [
       {
        "n": "1",
@@ -44575,7 +44575,7 @@
        "canonical": "Rear AC"
       }
      ],
-     "interior": "assets/img/interiors/im-5-2025.jpg"
+     "interior": "assets/img/interiors/im-5-2025-b.jpg?v=2"
     },
     {
      "id": "im-ls7-2023-2027",

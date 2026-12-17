@@ -1774,15 +1774,16 @@
   },
   {
    "model": "im-5-2025",
-   "file": "assets/img/interiors/im-5-2025.jpg",
+   "file": "assets/img/interiors/im-5-2025-b.jpg",
    "title": "stamped-im-5-2025.jpg",
    "artist": "pending: card batch arrived without source records",
    "license": "pending",
    "license_class": "pending",
    "source_page": "",
    "source_url": "",
-   "evidence": "card delivered by the interiors lane with the lockup area clear at x964-1091 y741-785, InShield lockup stamped by this lane from the identical region of the existing cards (pixel-identical across four of them); photograph read by eye at full size: no watermark, no third-party name or logo in frame, no person, left-hand drive. Source records not supplied with this batch.",
-   "years_hit": []
+   "evidence": "delivered with the 02:19 card batch, no source records. Read by eye at full size: light beige cabin, two-part screen with a separate driver display, IM badge on the wheel, no watermark, no third-party name, no dealer signage, no person, left-hand drive. Its cabin is visibly NOT the one on the im-l6-2024-2025 row (that photo is a black cabin with a single full-width screen), so the earlier note that this provenance named an L6 does not describe this frame. Whether the car is an IM 5 exactly is not established by the image alone and needs the reference.",
+   "years_hit": [],
+   "serve_as": "assets/img/interiors/im-5-2025-b.jpg?v=2"
   },
   {
    "model": "gac-empow-2024-2027",
