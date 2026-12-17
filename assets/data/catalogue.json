@@ -20869,7 +20869,7 @@
           ],
           "trims": [],
           "handle": "cadillac-xt4-2025-2024-interior-protection-kit-pre-cut-film",
-          "status": "no_diagram",
+          "status": "has_diagram",
           "gap": "",
           "kitRows": [
             {
@@ -20934,7 +20934,10 @@
               "canonical": "Door Trim"
             }
           ],
-          "interiorKind": "photo"
+          "interiorKind": "photo",
+          "plateBandStatus": "band_exact",
+          "plateSource": "redrawn from the supplier kit diagram for this row (batch E)",
+          "plateLegendSource": "OUR legend drawn in the reserved bottom band: the reference sheet carries no legend at all, and its art fills the sheet. Art scaled uniformly to 78% to sit above the band, no distortion, no crop."
         }
       ]
     },
@@ -31854,7 +31857,7 @@
           ],
           "trims": [],
           "handle": "chevrolet-captiva-interior-protection-kit-2019-2022",
-          "status": "no_diagram",
+          "status": "has_diagram",
           "gap": "",
           "kitRows": [
             {
@@ -31945,7 +31948,10 @@
           ],
           "exterior": "assets/img/exteriors/chevrolet-captiva-2019-2022.jpg",
           "exteriorKind": "photo",
-          "exteriorNote": "General Motors Middle East (GM Arabia) official media gallery for the 2020 Captiva Turbo - the facelift body this 2019-2022 row covers. Silver, front three-quarter on a road, no people in frame."
+          "exteriorNote": "General Motors Middle East (GM Arabia) official media gallery for the 2020 Captiva Turbo - the facelift body this 2019-2022 row covers. Silver, front three-quarter on a road, no people in frame.",
+          "plateBandStatus": "band_exact",
+          "plateSource": "redrawn from the supplier kit diagram for this row (batch E)",
+          "plateLegendSource": "OUR legend drawn in the reserved bottom band: the reference sheet carries no legend at all, and its art fills the sheet. Art scaled uniformly to 78% to sit above the band, no distortion, no crop."
         }
       ]
     },
@@ -43012,7 +43018,7 @@
           ],
           "trims": [],
           "handle": "honda-accord-interior-protection-kit-2019-2022",
-          "status": "no_diagram",
+          "status": "has_diagram",
           "gap": "",
           "kitRows": [
             {
@@ -43031,9 +43037,21 @@
                 },
                 {
                   "n": "2",
-                  "en": "Dashboard",
-                  "ar": "العدادات",
-                  "canonical": "Dashboard"
+                  "en": "AC Control",
+                  "ar": "كنترول التكييف",
+                  "canonical": "AC Control"
+                },
+                {
+                  "n": "3",
+                  "en": "Center Console",
+                  "ar": "الكونسول الوسطي",
+                  "canonical": "Center Console"
+                },
+                {
+                  "n": "4",
+                  "en": "Steering Wheel Trim",
+                  "ar": "عجلة القيادة",
+                  "canonical": "Steering Wheel Trim"
                 }
               ]
             }
@@ -43048,9 +43066,21 @@
             },
             {
               "n": "2",
-              "en": "Dashboard",
-              "ar": "العدادات",
-              "canonical": "Dashboard"
+              "en": "AC Control",
+              "ar": "كنترول التكييف",
+              "canonical": "AC Control"
+            },
+            {
+              "n": "3",
+              "en": "Center Console",
+              "ar": "الكونسول الوسطي",
+              "canonical": "Center Console"
+            },
+            {
+              "n": "4",
+              "en": "Steering Wheel Trim",
+              "ar": "عجلة القيادة",
+              "canonical": "Steering Wheel Trim"
             }
           ],
           "exterior": "assets/img/exteriors/honda-accord-2019-2022.jpg",
@@ -43059,7 +43089,10 @@
           "exteriorSize": [
             928,
             619
-          ]
+          ],
+          "plateBandStatus": "band_exact",
+          "plateBandNote": "the reference legend prints \"Streeing Wheel Trim\"; I used the correct spelling in the patch, the plate keeps their legend as their pixels",
+          "plateSource": "redrawn from the supplier kit diagram for this row (batch D)"
         }
       ]
     },
@@ -49305,7 +49338,7 @@
           ],
           "trims": [],
           "handle": "exceed-vx-interior-protection-kit-2020-2023",
-          "status": "no_diagram",
+          "status": "has_diagram",
           "gap": "",
           "kitRows": [
             {
@@ -49324,24 +49357,36 @@
                 },
                 {
                   "n": "2",
-                  "en": "AC Control",
-                  "ar": "كنترول المكيف",
-                  "canonical": "AC Control"
-                },
-                {
-                  "n": "3",
                   "en": "Center Console",
                   "ar": "الكونسول الوسطي",
                   "canonical": "Center Console"
                 },
                 {
-                  "n": "4",
+                  "n": "3",
+                  "en": "AC Control",
+                  "ar": "كنترول المكيف",
+                  "canonical": "AC Control"
+                },
+                {
+                  "n": "4-5",
                   "en": "Dashboard Trim",
                   "ar": "التابلو",
                   "canonical": "Dashboard Trim"
                 },
                 {
-                  "n": "5",
+                  "n": "6",
+                  "en": "Rear Console",
+                  "ar": "الكونسول الخلفي",
+                  "canonical": "Rear Console"
+                },
+                {
+                  "n": "7",
+                  "en": "Reading Light",
+                  "ar": "نور الصالون",
+                  "canonical": "Reading Light"
+                },
+                {
+                  "n": "8-15",
                   "en": "Door Trim",
                   "ar": "الابواب",
                   "canonical": "Door Trim"
@@ -49359,24 +49404,36 @@
             },
             {
               "n": "2",
-              "en": "AC Control",
-              "ar": "كنترول المكيف",
-              "canonical": "AC Control"
-            },
-            {
-              "n": "3",
               "en": "Center Console",
               "ar": "الكونسول الوسطي",
               "canonical": "Center Console"
             },
             {
-              "n": "4",
+              "n": "3",
+              "en": "AC Control",
+              "ar": "كنترول المكيف",
+              "canonical": "AC Control"
+            },
+            {
+              "n": "4-5",
               "en": "Dashboard Trim",
               "ar": "التابلو",
               "canonical": "Dashboard Trim"
             },
             {
-              "n": "5",
+              "n": "6",
+              "en": "Rear Console",
+              "ar": "الكونسول الخلفي",
+              "canonical": "Rear Console"
+            },
+            {
+              "n": "7",
+              "en": "Reading Light",
+              "ar": "نور الصالون",
+              "canonical": "Reading Light"
+            },
+            {
+              "n": "8-15",
               "en": "Door Trim",
               "ar": "الابواب",
               "canonical": "Door Trim"
@@ -49384,7 +49441,10 @@
           ],
           "exterior": "assets/img/exteriors/exeed-vx-2020-2023.jpg",
           "exteriorKind": "photo",
-          "exteriorNote": "Exeed official international model page imagery for the VX. Dark blue car, front three-quarter, city background, EXEED VX badge legible on the grille. Horizontal-slat grille of the 2020-2023 car, not the later facelift."
+          "exteriorNote": "Exeed official international model page imagery for the VX. Dark blue car, front three-quarter, city background, EXEED VX badge legible on the grille. Horizontal-slat grille of the 2020-2023 car, not the later facelift.",
+          "plateBandStatus": "band_exact",
+          "plateBandNote": "reference band reads \"Exeed VX\"; Exeed is the brand's correct spelling",
+          "plateSource": "redrawn from the supplier kit diagram for this row (batch D)"
         }
       ]
     },
@@ -54348,7 +54408,7 @@
           ],
           "trims": [],
           "handle": "jeep-compass-interior-protection-kit-2022-2024",
-          "status": "no_diagram",
+          "status": "has_diagram",
           "gap": "",
           "kitRows": [
             {
@@ -54364,18 +54424,6 @@
                   "en": "Display Screen",
                   "ar": "الشاشة الرئيسية",
                   "canonical": "Display Screen"
-                },
-                {
-                  "n": "2",
-                  "en": "Dashboard",
-                  "ar": "العدادات",
-                  "canonical": "Dashboard"
-                },
-                {
-                  "n": "3",
-                  "en": "Center Console",
-                  "ar": "الكونسول الوسطي",
-                  "canonical": "Center Console"
                 }
               ]
             }
@@ -54387,23 +54435,14 @@
               "en": "Display Screen",
               "ar": "الشاشة الرئيسية",
               "canonical": "Display Screen"
-            },
-            {
-              "n": "2",
-              "en": "Dashboard",
-              "ar": "العدادات",
-              "canonical": "Dashboard"
-            },
-            {
-              "n": "3",
-              "en": "Center Console",
-              "ar": "الكونسول الوسطي",
-              "canonical": "Center Console"
             }
           ],
           "exterior": "assets/img/exteriors/jeep-compass-2022-2024.jpg",
           "exteriorKind": "photo",
-          "exteriorNote": "Stellantis North America official media site, 2022 Jeep Compass press gallery - red Compass front three-quarter in a quarry. The 2022 facelift body this row covers."
+          "exteriorNote": "Stellantis North America official media site, 2022 Jeep Compass press gallery - red Compass front three-quarter in a quarry. The 2022 facelift body this row covers.",
+          "plateBandStatus": "band_exact",
+          "plateBandNote": "reference art and legend carry one piece only",
+          "plateSource": "redrawn from the supplier kit diagram for this row (batch D)"
         }
       ]
     },
@@ -58804,7 +58843,7 @@
           ],
           "trims": [],
           "handle": "dodge-ram1500-interior-protection-kit-2021-2023",
-          "status": "no_diagram",
+          "status": "has_diagram",
           "gap": "",
           "kitRows": [
             {
@@ -58823,9 +58862,27 @@
                 },
                 {
                   "n": "2",
-                  "en": "Dashboard",
-                  "ar": "العدادات",
-                  "canonical": "Dashboard"
+                  "en": "Screen Frame",
+                  "ar": "فريم الشاشة",
+                  "canonical": "Screen Frame"
+                },
+                {
+                  "n": "3",
+                  "en": "Center Console",
+                  "ar": "الكونسول الوسطي",
+                  "canonical": "Center Console"
+                },
+                {
+                  "n": "4-5",
+                  "en": "Dashboard Trim",
+                  "ar": "التابلو",
+                  "canonical": "Dashboard Trim"
+                },
+                {
+                  "n": "6-9",
+                  "en": "Door Trim",
+                  "ar": "الابواب",
+                  "canonical": "Door Trim"
                 }
               ]
             }
@@ -58840,14 +58897,35 @@
             },
             {
               "n": "2",
-              "en": "Dashboard",
-              "ar": "العدادات",
-              "canonical": "Dashboard"
+              "en": "Screen Frame",
+              "ar": "فريم الشاشة",
+              "canonical": "Screen Frame"
+            },
+            {
+              "n": "3",
+              "en": "Center Console",
+              "ar": "الكونسول الوسطي",
+              "canonical": "Center Console"
+            },
+            {
+              "n": "4-5",
+              "en": "Dashboard Trim",
+              "ar": "التابلو",
+              "canonical": "Dashboard Trim"
+            },
+            {
+              "n": "6-9",
+              "en": "Door Trim",
+              "ar": "الابواب",
+              "canonical": "Door Trim"
             }
           ],
           "exterior": "assets/img/exteriors/dodge-ram-1500-2021-2023.jpg",
           "exteriorKind": "photo",
-          "exteriorNote": "Stellantis North America official media site, 2021 Ram 1500 press gallery - white Ram 1500 front three-quarter on a suburban street. Fifth-generation DT truck, the body this 2021-2023 row covers."
+          "exteriorNote": "Stellantis North America official media site, 2021 Ram 1500 press gallery - white Ram 1500 front three-quarter on a suburban street. Fifth-generation DT truck, the body this 2021-2023 row covers.",
+          "plateBandStatus": "band_exact",
+          "plateBandNote": "reference band reads \"Ram 1500\"; our row is the Dodge Ram 1500, same car",
+          "plateSource": "redrawn from the supplier kit diagram for this row (batch D)"
         }
       ]
     },

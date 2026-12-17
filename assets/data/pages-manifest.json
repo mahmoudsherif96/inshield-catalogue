@@ -10104,6 +10104,66 @@
       "legend": "complete",
       "card": 1,
       "source": "plates lane, 17 Dec 2026"
+    },
+    {
+      "handle": "jeep-compass-interior-protection-kit-2022-2024",
+      "pageName": "jeep-compass-interior-protection-kit-2022-2024",
+      "png": "jeep-compass-interior-protection-kit-2022-2024.webp?v=20261217",
+      "model": "Compass",
+      "md5": "9c8a223456f4f8417bd5e26811c8021a",
+      "legend": "complete",
+      "card": 1,
+      "source": "plates lane, 17 Dec 2026, batch D"
+    },
+    {
+      "handle": "honda-accord-interior-protection-kit-2019-2022",
+      "pageName": "honda-accord-interior-protection-kit-2019-2022",
+      "png": "honda-accord-interior-protection-kit-2019-2022.webp?v=20261217",
+      "model": "Accord",
+      "md5": "efb07fd842599d02264d4c78f946e807",
+      "legend": "complete",
+      "card": 1,
+      "source": "plates lane, 17 Dec 2026, batch D"
+    },
+    {
+      "handle": "dodge-ram1500-interior-protection-kit-2021-2023",
+      "pageName": "dodge-ram1500-interior-protection-kit-2021-2023",
+      "png": "dodge-ram1500-interior-protection-kit-2021-2023.webp?v=20261217",
+      "model": "Ram 1500",
+      "md5": "b9a1595f212741f106c27b797cd4f9b3",
+      "legend": "complete",
+      "card": 1,
+      "source": "plates lane, 17 Dec 2026, batch D"
+    },
+    {
+      "handle": "exceed-vx-interior-protection-kit-2020-2023",
+      "pageName": "exceed-vx-interior-protection-kit-2020-2023",
+      "png": "exceed-vx-interior-protection-kit-2020-2023.webp?v=20261217",
+      "model": "VX",
+      "md5": "404fa992ea5f287e7725dce95b8e0750",
+      "legend": "complete",
+      "card": 1,
+      "source": "plates lane, 17 Dec 2026, batch D"
+    },
+    {
+      "handle": "cadillac-xt4-2025-2024-interior-protection-kit-pre-cut-film",
+      "pageName": "cadillac-xt4-2025-2024-interior-protection-kit-pre-cut-film",
+      "png": "cadillac-xt4-2025-2024-interior-protection-kit-pre-cut-film.webp?v=20261217",
+      "model": "XT4",
+      "md5": "fad7e8a9e0e5990246966b2337f25289",
+      "legend": "complete",
+      "card": 1,
+      "source": "plates lane, 17 Dec 2026, batch E"
+    },
+    {
+      "handle": "chevrolet-captiva-interior-protection-kit-2019-2022",
+      "pageName": "chevrolet-captiva-interior-protection-kit-2019-2022",
+      "png": "chevrolet-captiva-interior-protection-kit-2019-2022.webp?v=20261217",
+      "model": "Captiva",
+      "md5": "ffaf22b6fb25b66bee9d13104dd5edd6",
+      "legend": "complete",
+      "card": 1,
+      "source": "plates lane, 17 Dec 2026, batch E"
     }
   ],
   "sprite_note": "each page also carries a cell in a sprite sheet: sprite, cx, cy, cols, rows, cell. The preview host caps a deploy at ~100 files, so it ships sprites; the launch host ships the full-size png."
