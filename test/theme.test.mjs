@@ -200,10 +200,14 @@ for (const page of ['index.html', 'credits.html']) {
   ok(page + ' loads /theme.css after styles.css', iTheme > 0 && iTheme > iStyles, { iTheme, iStyles });
 }
 const wf = fs.readFileSync(path.join(ROOT, '.github/workflows/deploy-worker.yml'), 'utf8');
-ok('deploy seeds repo:theme', /seed repo:theme assets\/data\/theme\.json/.test(wf));
-/* النشر مابيمسحش theme:live: الموقع بيقرا منه في /theme.css، واللوحة بتكتبه الأول
-   وبعدين تحاول الكوميت كمرآة. الحارس ده هو اللي هيمسك ديبلوي يمسح المفتاح بالغلط. */
-ok('deploy leaves theme:live alone', !/theme:live/.test(wf));
+/* الاتجاه اتقلب. الموقع بيقرا الألوان من theme:live في التخزين، والملف اللي في
+   الريبو بقى مرآة بتتكتب بعد النشر. يعني الديبلوي ما ينفعش يمسح theme:live،
+   وإلا الألوان اللي اتنشرت من اللوحة تتمسح مع أول ديبلوي.
+   الشيك القديم كان بيطلب العكس، فبقى بيحرس الغلطة بدل ما يحرس الحاجة. */
+ok('deploy does not clear theme:live', !/theme:live/.test(wf));
+/* والملف اللي في الريبو مش شرط يتشحن على التخزين: العامل بيرجع لملف الموقع
+   نفسه لو repo:theme مش موجود، فالشيك بقى على الغياب ده مش على خطوة في الوركفلو. */
+ok('the worker falls back to the shipped theme file', /kvJson\(env, 'repo:theme'\)/.test(fs.readFileSync(path.join(ROOT, 'worker/index.js'), 'utf8')));
 
 console.log(fails ? '\n' + fails + ' FAILED' : '\nall theme checks passed');
 process.exit(fails ? 1 : 0);
