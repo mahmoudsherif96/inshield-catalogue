@@ -3776,7 +3776,11 @@
           ? bi('\u0627\u0644\u0639\u0631\u0628\u064a\u0629', 'The car')
           : bi('\u0627\u0644\u0635\u0627\u0644\u0648\u0646', 'The cabin') +
             (m.interiorKind === 'studio' ? ' \u00b7 ' + bi('\u0635\u0648\u0631\u0629 \u0627\u0633\u062a\u0648\u062f\u064a\u0648', 'studio image') : '')) +
-        ' <span class="km-cabin-m" dir="ltr">' + esc(latLine(b, m)) + '</span></figcaption></figure>' : '') +
+        ' <span class="km-cabin-m" dir="ltr">' + esc(latLine(b, m)) + '</span></figcaption>' +
+          /* سطر الكابشن: بيظهر بس لما الصف عنده كابشن، ومفيش أي مساحة محجوزة من غيره */
+          (m.interiorCaption && (m.interiorCaption.ar || m.interiorCaption.en)
+            ? '<span class="km-cabin-cap">' + esc(LANG === 'en' ? (m.interiorCaption.en || m.interiorCaption.ar) : (m.interiorCaption.ar || m.interiorCaption.en)) + '</span>'
+            : '') + '</figure>' : '') +
       ((page && page.png) ? '' : '<p class="km-note">' + (stagePins ? bi('\u0645\u0646 \u0641\u064a\u0644\u0645 \u0625\u0646 \u0634\u064a\u0644\u062f \u00b7 \u0627\u0644\u0631\u0633\u0645 \u0642\u064a\u062f \u0627\u0644\u062a\u062c\u0647\u064a\u0632', 'From the InShield film \u00b7 drawing in preparation') : bi('\u0627\u0644\u0631\u0633\u0645 \u0642\u064a\u062f \u0627\u0644\u062a\u062c\u0647\u064a\u0632', 'Drawing in preparation')) + '</p>') +
       '</div>' +
 

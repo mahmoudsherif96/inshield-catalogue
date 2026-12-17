@@ -102,6 +102,10 @@ for (const name of groups) {
         continue;
       }
       model.interior = serveRel;
+      /* الكابتن بيوصف الصورة نفسها: بتغطي إيه ومش بتغطي إيه. بيتكتب بس لما
+         يكون موجود في الليدجر، فالصفوف اللي مالهاش كابشن مابيتغيرش فيها حاجة. */
+      if (entry.caption && typeof entry.caption === 'object') model.interiorCaption = entry.caption;
+      else if (typeof entry.caption === 'string' && entry.caption.trim()) model.interiorCaption = { ar: entry.caption, en: entry.caption };
       stat.wired++;
       stat.changed++;
       totalChanged++;

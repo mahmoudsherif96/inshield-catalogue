@@ -1,0 +1,151 @@
+{
+ "group": "group-30",
+ "brands": [
+  "SEAT",
+  "Renault",
+  "XPeng"
+ ],
+ "note": "O-Z wave 3: five interior photos, all final. Captions carry each row's covers / not-covered line in the page copy, per the lane's README. Duster records pictured_in pt-BR (Brazilian car, Portuguese media screen, same P1311 physical cabin). XPeng X9 states no model year at source, recorded as the reason rather than an omission.",
+ "entries": [
+  {
+   "model": "seat-ateca-2021-2024",
+   "file": "assets/img/interiors/seat-ateca-2021-2024-facelift-9in.jpg",
+   "title": "SEAT Ateca",
+   "artist": "Manufacturer press (SEAT/CUPRA Media Center, Ateca 2020 press kit)",
+   "license": "manufacturer-press",
+   "license_class": "manufacturer-press",
+   "source_page": "https://www.seat-cupra-mediacenter.com/SEAT-Brand/presskits/SEAT-Ateca-2020",
+   "provenance_url": "https://www.seat-cupra-mediacenter.com/content/dam/seat-media-center/global_site/img/en/press-kit-ateca-2020/photos_2/SEAT-Ateca_12_HQ.jpg",
+   "evidence": "SEAT S badge on the wheel hub read at 1:1. Wheel left, pedals and driver-door switch bank in frame (LHD). Source 5000x3017.",
+   "covers": "the Ateca 2020 facelift cabin (MY2021 onward) as pictured, with the 9.2-inch screen",
+   "uncovered": "pre-facelift Ateca; facelift cars with the smaller standard head unit",
+   "pictured_in": "",
+   "caption": {
+    "ar": "صالون أتكا بعد الفيس ليفت (من موديل 2021) بالشاشة 9.2 بوصة. مش بيغطي الأتكا قبل الفيس ليفت، ولا نسخ الفيس ليفت بالشاشة الأصغر.",
+    "en": "The Ateca 2020 facelift cabin (MY2021 onward) as pictured, with the 9.2-inch screen. Not covered: pre-facelift Ateca, or facelift cars with the smaller standard head unit."
+   },
+   "pixels": [
+    2400,
+    1448
+   ],
+   "thumb_pixels": [
+    400,
+    241
+   ],
+   "thumb_sha256": "b04dd254ede82acc5984bf7580ecc8a9e6d5509967b53ecf15ab7fd634ecfb8e",
+   "years_hit": []
+  },
+  {
+   "model": "renault-kadjar-2020-2022",
+   "file": "assets/img/interiors/renault-kadjar-2020-2022-oem.jpg",
+   "title": "Renault Kadjar",
+   "artist": "Manufacturer press (Renault Deutschland Presse, Kadjar press photos)",
+   "license": "manufacturer-press",
+   "license_class": "manufacturer-press",
+   "source_page": "https://presse.renault.de/renault-kadjar-jetzt-noch-hochwertiger-und-komfortabler/?lang=deu",
+   "provenance_url": "https://presse.renault.de/renault-kadjar-jetzt-noch-hochwertiger-und-komfortabler/?lang=deu",
+   "evidence": "Renault diamond badge on the wheel hub legible at 1:1. Wheel left, manual lever right of driver, driver-door switch bank visible (LHD).",
+   "covers": "the Kadjar cabin as pictured, 2020-2022 cars",
+   "uncovered": "any Kadjar variant with a different head unit or console (not verified against the range)",
+   "pictured_in": "",
+   "caption": {
+    "ar": "صالون كادجار زي ما هو في الصورة، موديلات 2020-2022. أي نسخة بشاشة أو كونسول مختلف مش متأكدين منها.",
+    "en": "The Kadjar cabin as pictured, 2020-2022 cars. Any variant with a different head unit or console is not verified."
+   },
+   "pixels": [
+    2000,
+    1334
+   ],
+   "thumb_pixels": [
+    400,
+    267
+   ],
+   "thumb_sha256": "e8a7a2b11dfbcbec3d2afb6919625681f3198f98c1b38e4ba70d8648a4eb956a",
+   "years_hit": []
+  },
+  {
+   "model": "renault-megane-series-5-4-facelift-2020-2027",
+   "file": "assets/img/interiors/renault-megane-2020-2027-megane4-facelift-oem.jpg",
+   "title": "Renault Megane Series 5&4 Facelift",
+   "artist": "Manufacturer press (Renault Suisse media, New Megane press kit)",
+   "license": "manufacturer-press",
+   "license_class": "manufacturer-press",
+   "source_page": "https://media.renault.ch/__/133060.f9c26681.dl",
+   "provenance_url": "https://media.renault.ch/__/133060.f9c26681.dl",
+   "evidence": "Row spans two generations; this is the dominant one, labelled as such in the caption. Image i-005 extracted from the New Megane press kit PDF (media.renault.ch, 12-image set). Renault diamond badge legible at 1:1; wheel left, pedals in frame (LHD).",
+   "covers": "the Megane IV facelift cabin (2020-2023/24 cars)",
+   "uncovered": "Megane V (the later years of this row) - a different cabin, not pictured here",
+   "pictured_in": "",
+   "caption": {
+    "ar": "صالون ميجان IV بعد الفيس ليفت، 2020-2024؛ عربيات ميجان V في نفس المدى ليها تابلو مختلف.",
+    "en": "Megane IV facelift cabin, 2020-2024; Megane V cars in this range have a different dashboard."
+   },
+   "pixels": [
+    1250,
+    834
+   ],
+   "thumb_pixels": [
+    400,
+    267
+   ],
+   "thumb_sha256": "edb5e7d0e452a6997a315f39b04253e29a5db44e211bb1e21cf1c407557b20ce",
+   "years_hit": []
+  },
+  {
+   "model": "renault-duster-2022-2027",
+   "file": "assets/img/interiors/renault-duster-2022-2027-oem.jpg",
+   "title": "Renault Duster",
+   "artist": "Manufacturer site (Renault Brazil product-plan photography, cdn.group.renault.com)",
+   "license": "manufacturer-press",
+   "license_class": "manufacturer-press",
+   "source_page": "https://www.renault.com.br/veiculos-de-passeio/duster.html",
+   "provenance_url": "https://cdn.group.renault.com/ren/br/renault-new-cars/product-plans/2024/duster/agosto/duster-interno.jpg",
+   "evidence": "Renault diamond badge legible at 1:1. Wheel left, pedals and driver-door switches visible (LHD). Pictured unit is a Brazilian-market P1311; physical cabin matches the Egyptian car, screen language differs (pt-BR). Renault Egypt current Duster page: https://www.renault.com.eg/cars/duster-p1311-ph1-en/overview.html",
+   "covers": "the P1311 facelift cabin, the Duster Renault Egypt lists today (row car through 2027)",
+   "uncovered": "the all-new 2024 Duster (Duster III) if it enters this row; any automatic variant with a different console",
+   "pictured_in": "pt-BR (Brazilian-market car): the media screen is in Portuguese. Physical cabin matches the Egyptian P1311; recorded so the language is not later read as a missed check.",
+   "caption": {
+    "ar": "صالون P1311 بعد الفيس ليفت، نفس العربية اللي رينو مصر بتنزلها. الصورة لعربية برازيلية وشاشة الوسائط بالبرتغالية؛ الكابينة نفسها. مش بيغطي داستر 2024 الجديدة لو دخلت المدى.",
+    "en": "The P1311 facelift cabin, the car Renault Egypt lists today. Pictured car is Brazilian and its media screen is in Portuguese; the physical cabin is the same. Not covered: the all-new 2024 Duster if it enters this row."
+   },
+   "pixels": [
+    2400,
+    2400
+   ],
+   "thumb_pixels": [
+    400,
+    400
+   ],
+   "thumb_sha256": "a6253810e9aa97fb0638a4144bc19f1313a62a2964df4de597e17d41d8ca2cc9",
+   "years_hit": []
+  },
+  {
+   "model": "xpeng-x9-2024",
+   "file": "assets/img/interiors/xpeng-x9-2024-oem.jpg",
+   "title": "XPeng X9",
+   "artist": "Manufacturer site (XPeng X9 model page assets, s-cdn.xpeng.com)",
+   "license": "manufacturer-press",
+   "license_class": "manufacturer-press",
+   "source_page": "https://www.xpeng.com/model/x9",
+   "provenance_url": "https://s-cdn.xpeng.com/commoncms/prod/2026-03-19/c491d25f05d747efa47417b7b2ab669a.jpg",
+   "evidence": "XPeng badge on the wheel hub legible at 1:1. Wheel left (LHD). Photographic frame, not a render. Widest official cockpit frame: both door cards, dash, vent strip, centre screen and console lid in frame. XPeng has published no centred full-dash frame; audit trail of what was checked: all 141 assets on xpeng.com/model/x9, the XPeng pressroom image library, the XPeng PH brochure PDF, the XPeng Switzerland press media kit (37 originals). Chosen over the driver-shoulder crop (052) because it shows the console and both door trims.",
+   "covers": "the X9 cabin, LHD, as pictured across the full dash: passenger door card through vent strip and console lid to the driver door card",
+   "uncovered": "any interior change introduced after the pictured car; the source states no model year",
+   "pictured_in": "",
+   "caption": {
+    "ar": "صالون X9 (سواقة شمال) على التابلو بالكامل: كارت باب الراكب حتى شريط الفتحات وغطاء الكونسول لكارت باب السواقة. أي تغيير بعد العربية المصورة مش مغطى، والمصدر مش بيحدد سنة الموديل.",
+    "en": "The X9 cabin, LHD, across the full dash: passenger door card through vent strip and console lid to the driver door card. Not covered: any change after the pictured car; the source states no model year."
+   },
+   "pixels": [
+    2226,
+    1113
+   ],
+   "thumb_pixels": [
+    400,
+    200
+   ],
+   "thumb_sha256": "33197930def7e40568c215226e7fe948e1f91f41947f6022f86d6b6f2c68bdfa",
+   "years_hit": []
+  }
+ ]
+}

@@ -72,3 +72,27 @@ Until the panel writes `kitRows[].pieces` (or writes both and keeps them equal),
 the editor is decorative for any row that has a kit row. Whoever picks this up:
 write the pieces to the kit row, and make the deploy gate fail when a row's
 `pieces` and its single `kitRows[0].pieces` disagree on the same canonical part.
+
+## The published overlay: KV beats the repo, including by deleting a field
+
+The served `/assets/data/catalogue.json` is not the file in the repo. The worker
+merges a KV document (`published:v1`) over the repo catalogue at request time
+(`applyPublished` in `worker/index.js`), and that document carries three maps:
+`pieces` (per-row piece lists edited in the panel), `photos` (per-row cabin
+photo) and `featured` (keys and the electric list).
+
+The `photos` map has a destructive case: a **null** value means "the photo was
+removed in the panel", and the merge then does `delete m.interior`. So a row
+whose photo was cleared in the panel loses its interior on every request, no
+matter what the repo holds or what the deploy published. The repo copy, the
+deploy log and the staged ledger will all say the photo is wired while the
+served row has no `interior` field at all.
+
+Wiring a photo onto such a row therefore needs the panel, not a commit: upload
+the image through the admin photo control and publish, which writes
+`photos[<row>] = <path>` and the image bytes into KV together. Until then the
+file sits served and unused.
+
+Hit on 2026-12-17 with `citroen-c3-2027`, the only row carrying a null at that
+time: the C3L frame had been pulled in the panel, the replacement press frame
+was wired in the repo, and the served row still had no photo.

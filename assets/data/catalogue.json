@@ -48470,7 +48470,7 @@
        ]
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/renault-duster-2022-2027-oem.jpg",
      "pieces": [
       {
        "n": "1",
@@ -48493,7 +48493,11 @@
      ],
      "exterior": "assets/img/exteriors/renault-duster-2022-2027.jpg",
      "exteriorKind": "photo",
-     "exteriorNote": "Renault's own press site - the 2024 Duster (third generation) front three-quarter on a terrace. Covers the 2024-on part of this 2022-2027 row; the 2022-2024 Duster II facelift looks different and this is the later generation."
+     "exteriorNote": "Renault's own press site - the 2024 Duster (third generation) front three-quarter on a terrace. Covers the 2024-on part of this 2022-2027 row; the 2022-2024 Duster II facelift looks different and this is the later generation.",
+     "interiorCaption": {
+      "ar": "صالون P1311 بعد الفيس ليفت، نفس العربية اللي رينو مصر بتنزلها. الصورة لعربية برازيلية وشاشة الوسائط بالبرتغالية؛ الكابينة نفسها. مش بيغطي داستر 2024 الجديدة لو دخلت المدى.",
+      "en": "The P1311 facelift cabin, the car Renault Egypt lists today. Pictured car is Brazilian and its media screen is in Portuguese; the physical cabin is the same. Not covered: the all-new 2024 Duster if it enters this row."
+     }
     },
     {
      "id": "renault-kadjar-2020-2022",
@@ -48533,7 +48537,7 @@
        ]
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/renault-kadjar-2020-2022-oem.jpg",
      "pieces": [
       {
        "n": "1",
@@ -48550,7 +48554,11 @@
      ],
      "exterior": "assets/img/exteriors/renault-kadjar-2020-2022.jpg",
      "exteriorKind": "photo",
-     "exteriorNote": "Renault Group press material (Belgian Renault Group media site) from the September 2018 press release for the Kadjar's restyle. Blue Kadjar, front three-quarter, studio white background, whole car in frame, no people. Verified against the 2019-on facelift front (C-shaped LED DRLs in the bumper corners, restyled grille and lower bumper); that restyled body is the one sold through the 2020-2022 row, the Kadjar getting no further facelift before it was discontinued."
+     "exteriorNote": "Renault Group press material (Belgian Renault Group media site) from the September 2018 press release for the Kadjar's restyle. Blue Kadjar, front three-quarter, studio white background, whole car in frame, no people. Verified against the 2019-on facelift front (C-shaped LED DRLs in the bumper corners, restyled grille and lower bumper); that restyled body is the one sold through the 2020-2022 row, the Kadjar getting no further facelift before it was discontinued.",
+     "interiorCaption": {
+      "ar": "صالون كادجار زي ما هو في الصورة، موديلات 2020-2022. أي نسخة بشاشة أو كونسول مختلف مش متأكدين منها.",
+      "en": "The Kadjar cabin as pictured, 2020-2022 cars. Any variant with a different head unit or console is not verified."
+     }
     },
     {
      "id": "renault-megane-series-5-4-facelift-2020-2027",
@@ -48590,7 +48598,7 @@
        ]
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/renault-megane-2020-2027-megane4-facelift-oem.jpg",
      "pieces": [
       {
        "n": "1",
@@ -48607,7 +48615,11 @@
      ],
      "exterior": "assets/img/exteriors/renault-megane-series-5-4-facelift-2020-2027.jpg",
      "exteriorKind": "photo",
-     "exteriorNote": "Renault's own press release for the 2020 Megane facelift (Phase 2) - brown Megane hatch front three-quarter on a canyon road. This is the facelifted car the row covers."
+     "exteriorNote": "Renault's own press release for the 2020 Megane facelift (Phase 2) - brown Megane hatch front three-quarter on a canyon road. This is the facelifted car the row covers.",
+     "interiorCaption": {
+      "ar": "صالون ميجان IV بعد الفيس ليفت، 2020-2024؛ عربيات ميجان V في نفس المدى ليها تابلو مختلف.",
+      "en": "Megane IV facelift cabin, 2020-2024; Megane V cars in this range have a different dashboard."
+     }
     }
    ]
   },
@@ -49086,7 +49098,7 @@
        ]
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/seat-ateca-2021-2024-facelift-9in.jpg",
      "pieces": [
       {
        "n": "1",
@@ -49121,7 +49133,11 @@
      ],
      "exterior": "assets/img/exteriors/seat-ateca-2021-2024.jpg",
      "exteriorKind": "photo",
-     "exteriorNote": "SEAT official media centre press kit for the Ateca 2020 (the facelift that ran into 2024). Green Ateca, front three-quarter, static on a quay, no people, no legible plate. 5000x3333 original."
+     "exteriorNote": "SEAT official media centre press kit for the Ateca 2020 (the facelift that ran into 2024). Green Ateca, front three-quarter, static on a quay, no people, no legible plate. 5000x3333 original.",
+     "interiorCaption": {
+      "ar": "صالون أتكا بعد الفيس ليفت (من موديل 2021) بالشاشة 9.2 بوصة. مش بيغطي الأتكا قبل الفيس ليفت، ولا نسخ الفيس ليفت بالشاشة الأصغر.",
+      "en": "The Ateca 2020 facelift cabin (MY2021 onward) as pictured, with the 9.2-inch screen. Not covered: pre-facelift Ateca, or facelift cars with the smaller standard head unit."
+     }
     }
    ]
   },
@@ -54403,7 +54419,7 @@
        ]
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/xpeng-x9-2024-oem.jpg",
      "pieces": [
       {
        "n": "1",
@@ -54459,7 +54475,11 @@
      "exteriorNote": "XPeng global newsroom imagery for the X9 MPV. Silver X9, front three-quarter, moving past a glass office facade, German press plate M XP0123E, no people.",
      "plateBandStatus": "band_caveat",
      "plateBandNote": "OCR noise in the band phrase; the model name reads correctly",
-     "plateSource": "redrawn from the supplier kit diagram for this row (batch A)"
+     "plateSource": "redrawn from the supplier kit diagram for this row (batch A)",
+     "interiorCaption": {
+      "ar": "صالون X9 (سواقة شمال) على التابلو بالكامل: كارت باب الراكب حتى شريط الفتحات وغطاء الكونسول لكارت باب السواقة. أي تغيير بعد العربية المصورة مش مغطى، والمصدر مش بيحدد سنة الموديل.",
+      "en": "The X9 cabin, LHD, across the full dash: passenger door card through vent strip and console lid to the driver door card. Not covered: any change after the pictured car; the source states no model year."
+     }
     }
    ]
   },
