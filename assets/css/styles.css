@@ -2985,13 +2985,13 @@ html[lang="en"] .nm-lat { display: none; }
     grid-template-rows: auto auto auto; column-gap: 48px; align-items: center; }
   .kit-solo > .crumb { grid-column: 1 / -1; grid-row: 1; align-self: start; }
   /* الكلام في عمود، والدواير لازقة فيه تحته — مش مرمية في نص فراغ */
-  .kit-solo > .kit-head { grid-column: 1; grid-row: 1; align-self: end; }
+  .kit-solo > .kit-head { grid-column: 2; grid-row: 2; align-self: start; }
   .kit-solo > .ki-name, .kit-solo > .ki-note, .kit-solo > .ki-meta { grid-column: 1; }
   /* الدواير والاختيار كانوا في نفس الخانة من الجريد، فكانوا بيركبوا على
      بعض. كل واحد في صف لوحده، والرسمة جنبهم على طول الصفين. */
-  .kit-solo > .ki-contacts { grid-column: 1; grid-row: 2; align-self: start; justify-self: start; margin-top: 22px; }
-  .kit-solo > .kp-pick { grid-column: 1; grid-row: 3; align-self: start; margin-top: 18px; }
-  .kit-solo > .ki-stage { grid-column: 2; grid-row: 1 / span 3; margin: 0; align-self: center; }
+  .kit-solo > .ki-contacts { grid-column: 2; grid-row: 3; align-self: start; justify-self: start; margin-top: 22px; }
+  .kit-solo > .kp-pick { grid-column: 2; grid-row: 4; align-self: start; margin-top: 18px; }
+  .kit-solo > .ki-stage { grid-column: 1; grid-row: 2 / span 4; margin: 0; align-self: center; }
   .kit-solo > .ki-stage .kp-stage { margin: 0; }
   .kit-solo > .ki-stage .kp-stage-img { max-height: 520px; width: 100%; object-fit: contain; border-radius: 18px; }
   .kit-solo > .kp-break { grid-column: 1 / -1; margin-top: 40px; }
@@ -3017,18 +3017,18 @@ body:has(.ki-contacts) .mobile-bar { display: none; }
   .kit-solo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
     grid-template-rows: auto auto auto; column-gap: 48px; align-items: center; }
   .kit-solo > .crumb { grid-column: 1 / -1; grid-row: 1; align-self: start; }
-  .kit-solo > .kit-head { grid-column: 1; grid-row: 1; align-self: end; }
-  .kit-solo > .ki-stage { grid-column: 2; grid-row: 1 / span 3; margin: 0; align-self: center; }
+  .kit-solo > .kit-head { grid-column: 2; grid-row: 2; align-self: start; }
+  .kit-solo > .ki-stage { grid-column: 1; grid-row: 2 / span 4; margin: 0; align-self: center; }
   .kit-solo > .ki-stage .kp-stage-img { max-height: 480px; width: 100%; object-fit: contain; border-radius: 18px; }
-  .kit-solo > .kp-break { grid-column: 1 / -1; grid-row: 4; margin-top: 36px; }
+  .kit-solo > .kp-break { grid-column: 1 / -1; grid-row: 5; margin-top: 36px; }
   .kit-solo > .kp-break .kp-break-grid { gap: 18px; }
   .kit-solo > .kp-break .kp-piece { padding: 18px 14px; }
   .kit-solo > .kp-break .kp-piece-art { height: 150px; }
   .kit-solo > .kp-break .kp-piece-n { font-size: var(--t3); }
   /* الدواير تحت الكلام على طول في العمود، والاختيار تحتها: نفس الخانة
      كانت بتخلي الدواير تركب على أول شريحة. */
-  .kit-solo > .ki-contacts { grid-column: 1; grid-row: 2; align-self: start; justify-self: start; margin-top: 20px; }
-  .kit-solo > .kp-pick { grid-column: 1; grid-row: 3; align-self: start; }
+  .kit-solo > .ki-contacts { grid-column: 2; grid-row: 3; align-self: start; justify-self: start; margin-top: 20px; }
+  .kit-solo > .kp-pick { grid-column: 2; grid-row: 4; align-self: start; }
   .kit-head .ki-contacts { margin-top: 20px; }
 }
 
