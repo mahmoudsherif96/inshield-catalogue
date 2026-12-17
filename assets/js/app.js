@@ -290,7 +290,7 @@
 
   /* العربي هو لغة الموقع، والإنجليزي بيظهر تحته دايماً. مفيش تبديل. */
   /* مسار واحد للعلامة: لو الملف اتغيّر، بيتغيّر من هنا وبس */
-  var MARK_SRC = 'assets/img/mark-192.png';
+  var MARK_SRC = '/assets/img/mark-192.png';
   /* اللغة بتتقرا من الكوكي الأول: الكوكي موجود في المستند من أول لحظة،
      والتخزين المحلي في المتصفحات البطيئة بيرجع فاضي في أول قراءة بعد فتح
      الصفحة، فالاختيار كان بيروح ويرجع عربي مع كل ريلود. */
@@ -1199,14 +1199,14 @@
     if (!hit.png && (!items || !items.length)) return null;
     /* مكان صور الصفحات: ملفات محلية في الموقع (الافتراضي)، أو درايف لما
        الفولدر يكون متشارك بلينك. مفتاح واحد بيقلب الاتنين. */
-    var png = hit.png ? ('assets/img/pages/' + hit.png) : (hit.png_path || null);
+    var png = hit.png ? ('/assets/img/pages/' + hit.png) : (hit.png_path || null);
     if (PAGES_MODE === 'remote' && hit.file_id) {
       png = 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(hit.file_id) + '&sz=w1200';
     }
     var sprite = (PAGES_MODE === 'sprite' && hit.sprite)
       ? { file: hit.sprite, cx: hit.cx || 0, cy: hit.cy || 0, cols: hit.cols || 1, rows: hit.rows || 1 }
       : null;
-    if (sprite) png = 'assets/img/pages/' + sprite.file;
+    if (sprite) png = '/assets/img/pages/' + sprite.file;
     return { entry: hit, items: items, png: png, sprite: sprite };
   }
   function loadPages() {
@@ -1653,10 +1653,10 @@
     var lb = document.createElement('div');
     lb.className = 'pieces-lb'; lb.id = 'piecesLb';
     lb.innerHTML = '<div class="pieces-lb-bar">' +
-      '<a href="assets/img/pieces/interior-pieces.jpg?v=2" target="_blank" rel="noopener">' + bi('افتح الصورة بالحجم الكامل','Open the full-size picture') + '</a>' +
+      '<a href="/assets/img/pieces/interior-pieces.jpg?v=2" target="_blank" rel="noopener">' + bi('افتح الصورة بالحجم الكامل','Open the full-size picture') + '</a>' +
       '<button type="button" class="pieces-lb-x" data-pieces-close aria-label="' + (LANG === 'en' ? 'Close' : 'اقفل') + '">' + bi('اقفل','Close') + '</button>' +
       '</div>' +
-      '<img src="assets/img/pieces/interior-pieces.jpg?v=2" alt="" width="1072" height="960">';
+      '<img src="/assets/img/pieces/interior-pieces.jpg?v=2" alt="" width="1072" height="960">';
     document.body.appendChild(lb);
     document.documentElement.style.overflow = 'hidden';
     lb.addEventListener('click', function (e) {
@@ -1675,7 +1675,7 @@
       kitGrid.innerHTML =
         '<div class="pieces-ref-wrap">' +
         '<button type="button" class="pieces-ref-btn" data-pieces-open aria-label="' + (LANG === 'en' ? 'Tap to zoom' : 'دوس للتكبير') + '">' +
-        '<img class="pieces-ref" src="assets/img/pieces/interior-pieces.jpg?v=2" alt="" width="1072" height="960" decoding="async">' +
+        '<img class="pieces-ref" src="/assets/img/pieces/interior-pieces.jpg?v=2" alt="" width="1072" height="960" decoding="async">' +
         '<span class="pieces-zoom">' + bi('دوس للتكبير','Tap to zoom') + '</span>' +
         '</button>' +
         '</div>' +
@@ -2460,7 +2460,7 @@
        كانت هنا رسمة SVG بالعربي مرسومة بالإيد، وهي اللي كانت بتظهر في صفحة
        القطع بعد ما اتبدلت رسمة الرئيسية. */
     return '<figure class="kit-figure">' +
-      '<img src="assets/img/pieces/interior-pieces.jpg?v=2" width="1072" height="960"' +
+      '<img src="/assets/img/pieces/interior-pieces.jpg?v=2" width="1072" height="960"' +
         ' alt="' + (ar ? 'قطع الكيت السبعة في مكانها في العربية' : 'The seven kit pieces in place in the car') + '" decoding="async">' +
       '</figure>';
   }
@@ -2903,7 +2903,7 @@
     if (qi > -1) { q = src.slice(qi); base = src.slice(0, qi); }
     var m = /^assets\/img\/interiors\/([^\/]+)\.(?:jpe?g|png|webp)$/i.exec(base);
     if (!m) return src;
-    return 'assets/img/interiors/s/' + m[1] + '.webp' + q;
+    return '/assets/img/interiors/s/' + m[1] + '.webp' + q;
   }
   var CARD_SEQ = 0;
 
@@ -2943,7 +2943,7 @@
          الاسم والسنين وحالة واحدة صريحة: الرسم بيتجهز. */
       return '<div class="model-card is-drawing">' +
         '<a class="mc-hit" href="#/kit/' + r.b.id + '/' + r.m.id + '" aria-label="' + esc(r.b.ar + ' ' + r.m.name) + '"></a>' +
-        '<span class="mc-draw" aria-hidden="true"><img src="assets/img/hero/mark-96.png" alt=""></span>' +
+        '<span class="mc-draw" aria-hidden="true"><img src="/assets/img/hero/mark-96.png" alt=""></span>' +
         '<span class="mc-body">' +
         twoLine(r.b, r.m, 'mc-nm') +
         (lab ? '<span class="m-years">' + esc(lab) + '</span>' : '') +
@@ -3226,7 +3226,7 @@
       ['\u0628\u064a\u0627\u0646\u0648 \u0628\u0644\u0627\u0643', 'Piano black']
     ];
     return '<div class="kp-stage">' +
-      '<img class="kp-stage-img" src="assets/img/hero/car-1.jpg" alt="" width="1080" height="1920">' +
+      '<img class="kp-stage-img" src="/assets/img/hero/car-1.jpg" alt="" width="1080" height="1920">' +
       '</div>';
   }
 
@@ -3414,7 +3414,7 @@
     var ent = pg.entry || pg;
     var cardH = ent.handle || String(pg.png).replace(/\.webp$/i, '');
     if (!forceFull && ent.card && cardH) {
-      return '<img class="km-page is-full' + (extra ? ' ' + extra : '') + '" src="assets/img/cards/' + esc(cardH) +
+      return '<img class="km-page is-full' + (extra ? ' ' + extra : '') + '" src="/assets/img/cards/' + esc(cardH) +
         '.webp?v=2" alt="" loading="lazy" decoding="async" onerror="' + "this.style.display='none';var p=this.parentNode;if(p)p.classList.add('is-nofig')" + '">';
     }
     if (ent.cardFail) return '';
@@ -3626,7 +3626,7 @@
         ['\u0628\u064a\u0627\u0646\u0648 \u0628\u0644\u0627\u0643', 'Piano black']
       ];
       art = '<div class="kp-stage">' +
-        '<img class="kp-stage-img" src="assets/img/hero/car-1.jpg" alt="" width="1080" height="1920">' +
+        '<img class="kp-stage-img" src="/assets/img/hero/car-1.jpg" alt="" width="1080" height="1920">' +
         PIN(1, 68, 28) + PIN(2, 35, 25) + PIN(3, 55, 50) +
         '</div>' +
         '<ol class="kp-legend3">' +
@@ -4942,7 +4942,7 @@
   function catArt(p) {
     var f = p && CAT_PHOTO[p.id];
     if (f) {
-      return '<img class="cat-photo-art" src="assets/img/kit/' + f + '?v=1" width="700" height="405" alt="" loading="lazy" decoding="async">';
+      return '<img class="cat-photo-art" src="/assets/img/kit/' + f + '?v=1" width="700" height="405" alt="" loading="lazy" decoding="async">';
     }
     return pieceArt(p);
   }
@@ -4961,13 +4961,13 @@
      القطع التلاتة (الشاشات/العدادات/البيانو بلاك) مكانها صفحة القطع زي ما هي. */
   var SERVICES = [
     { ar: 'سيارات', en: 'nav.brands', href: '#/models',
-      m: 'assets/img/hero/car-1.jpg', d: 'assets/img/hero/car-1.jpg' },
+      m: '/assets/img/hero/car-1.jpg', d: '/assets/img/hero/car-1.jpg' },
     { ar: 'سيارات كهربائية', en: 'ev.h', href: '#/electric',
-      m: 'assets/img/hero/ev-m.jpg', d: 'assets/img/hero/ev-d.jpg' },
+      m: '/assets/img/hero/ev-m.jpg', d: '/assets/img/hero/ev-d.jpg' },
     { ar: 'شحن لجميع المحافظات', en: 'hs3.h', href: '#/models',
-      m: 'assets/img/hero/ship-m.jpg', d: 'assets/img/hero/ship-d.jpg' },
+      m: '/assets/img/hero/ship-m.jpg', d: '/assets/img/hero/ship-d.jpg' },
     { ar: 'التركيب عند المنزل', en: 'hs4.h', href: '#/models',
-      m: 'assets/img/hero/home-m.jpg', d: 'assets/img/hero/home-d.jpg' }
+      m: '/assets/img/hero/home-m.jpg', d: '/assets/img/hero/home-d.jpg' }
   ];
 
   function buildCats() {
