@@ -1,0 +1,45 @@
+# نسخة المصدر من .github/workflows/site-monitor.yml
+#
+# الملف ده بيتحط في .github/workflows/ عن طريق واجهة جيتهاب، لأن التوكن اللي
+# معانا مالوش صلاحية `workflow` — جيتهاب بيرفض أي push فيه ملف workflow.
+# المحتوى هنا هو نفس المحتوى اللي في الوركفلو، عشان يفضل مراجع في الريبو.
+#
+# ليه على جيتهاب ومش على كلاودفلير: ديبة غلط في الوركر أو حد على KV بيوقّف
+# الوركر نفسه، فأي فحص جواه بيموت مع اللي بيفحصه.
+name: site-monitor
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: 'عنوان تجربة (سيبه فاضي للفحص الحقيقي)'
+        required: false
+        default: ''
+permissions:
+  contents: read
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the site
+        id: check
+        run: |
+          set +e
+          bash tools/monitor.sh "${{ inputs.base_url }}" > /tmp/out.txt 2>&1
+          code=$?
+          cat /tmp/out.txt
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          exit 0
+      - name: Open an issue when it fails
+        if: steps.check.outputs.code != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create --title "الموقع مش سليم" --body-file /tmp/out.txt \
+            || gh issue comment "$(gh issue list --search 'الموقع مش سليم' --json number -q '.[0].number')" --body-file /tmp/out.txt
+      - name: Fail the job so GitHub emails the owner
+        if: steps.check.outputs.code != '0'
+        run: exit 1
