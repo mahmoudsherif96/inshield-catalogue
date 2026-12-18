@@ -7,7 +7,7 @@
    Secrets used: ADMIN_USER, ADMIN_PASS_HASH, SESSION_SECRET.
    Storage: KV namespace bound as CATALOGUE_KV (keys: live:v1, draft:v1, img:<file>).
 */
-import { loginPage, panelPage, LOGIN_JS, PANEL_JS, WARRANTY_JS } from './ui.js';
+import { loginPage, panelPage, LOGIN_JS, PANEL_JS, WARRANTY_JS, GARAGE_JS } from './ui.js';
 import { piecesPhrase, homeBlocks, fillHome } from './ssr.js';
 import { validateSlides, replaceSlider, KINDS as SLIDE_KINDS, MAX_SLIDES } from './slides.js';
 import { validateFaq, replaceFaq, MAX_FAQ } from './faq.js';
@@ -1359,7 +1359,7 @@ function injectBanners(html, path) {
    قاعدتين صارمتين: القسم المخفي أو اللي مفيش فيه أي محتوى مش بيظهر في القائمة
    وصفحته بترجع 404، ومفيش قسم بيطلع صفحة فاضية في المنيو. */
 let SECTION_DOC = null;
-const RESERVED_PATHS = ['brands', 'models', 'electric', 'material', 'work', 'search', 'credits', 'admin', 'api', 'assets', 'years', 'about', 'privacy', 'terms', 'guides', 'fonts', 'theme', 'warranty', 'favicon.ico', 'robots.txt', 'sitemap.xml'];
+const RESERVED_PATHS = ['brands', 'models', 'electric', 'material', 'work', 'search', 'credits', 'admin', 'api', 'assets', 'years', 'about', 'privacy', 'terms', 'guides', 'fonts', 'theme', 'warranty', 'garage', 'favicon.ico', 'robots.txt', 'sitemap.xml'];
 async function readSections(env) {
   try { const d = await kvJson(env, 'sections:v1'); return d && Array.isArray(d.items) ? d : { version: 1, items: [] }; }
   catch (e) { return { version: 1, items: [] }; }
@@ -4616,6 +4616,25 @@ async function handleRequest(request, env, ctx) {
           desc: 'اكتب رقم لوحتك أو تليفونك وشوف سجل ضمان كيت الحماية الداخلي بتاعك.',
           image: url.origin + '/assets/img/og/inshield-share-1200x630.jpg'
         }, url.origin + '/warranty', false), { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=0, must-revalidate' } });
+      }
+      if (path === '/garage' || path === '/garage/') {
+        const assetRes = await env.ASSETS.fetch(new Request(new URL('/index.html', request.url).toString(), { headers: request.headers }));
+        let html = await assetRes.text();
+        const before = html;
+        html = html.replace('<section id="view-home">', '<section id="view-home" hidden>');
+        html = html.replace('<section id="view-app" hidden></section>', '<section id="view-app" class="guide-page"><article class="guide"><h1>الجراج</h1><p>العربيات اللي حفظتها، محفوظة في المتصفح بتاعك انت. مفيش حساب ومفيش رفع، ولو مسحت بيانات المتصفح الجراج بيفضى.</p><div id="garageList" style="margin-top:16px"></div></article></section>');
+        html = html.replace(/<h1(\s[^>]*data-i18n-html="hero\.h1"[^>]*)>([\s\S]*?)<\/h1>/, '<div$1>$2</div>');
+        if (html === before) return new Response('garage shell mismatch', { status: 500, headers: { 'cache-control': 'no-store' } });
+        html = html.replace('<html', '<html data-static-page="1"');
+        html = html.replace('</body>', '<script src="/garage.js" defer></script></body>');
+        return new Response(injectHead(html, {
+          title: 'الجراج | InShield',
+          desc: 'العربيات اللي حفظتها في متصفحك، كل واحدة بلينك صفحة الكيت بتاعها.',
+          image: url.origin + '/assets/img/og/inshield-share-1200x630.jpg'
+        }, url.origin + '/garage', false), { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=0, must-revalidate' } });
+      }
+      if (path === '/garage.js') {
+        return new Response(GARAGE_JS, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'no-store' } });
       }
       if (path === '/warranty-check.js') {
         return new Response(WARRANTY_JS, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'no-store' } });

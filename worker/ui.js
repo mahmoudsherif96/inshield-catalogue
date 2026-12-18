@@ -2661,6 +2661,57 @@ document.getElementById('uadd').addEventListener('submit',async function(ev){
 
 /* سكربت فحص الضمان: نداء واحد، ونتيجة واحدة. مفيش أي تخمين ولا اقتراح قريب -
    الرد إما سجل العميل نفسه أو «مفيش». */
+/* الجراج: عربيات العميل محفوظة في متصفحه هو. مفيش حساب، مفيش رفع، ومفيش أي
+   بيانات بتسيب الجهاز. بنحفظ العنوان واللينك وقت الحفظ، فالصفحة بتشتغل من غير
+   ما تحتاج الكتالوج. وعلى صفحة أي عربية فيه زرار بيحفظها هنا. */
+export const GARAGE_JS = String.raw`(function(){
+  var KEY='inshield-garage';
+  function h(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function read(){try{var v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[];}catch(e){return [];}}
+  function write(a){try{localStorage.setItem(KEY,JSON.stringify(a));}catch(e){}}
+  function same(a,b){return a&&b&&a.href===b.href;}
+  function save(car){var a=read().filter(function(x){return !same(x,car);});a.unshift(car);write(a.slice(0,60));}
+  function remove(href){write(read().filter(function(x){return x.href!==href;}));}
+  function isCarPage(){return /^\/brands\/[^\/]+\/[^\/]+/.test(location.pathname);}
+  function carFromPage(){
+    var h1=document.querySelector('#view-app h1, .ap-name');
+    var t=h1?h1.textContent.trim():document.title;
+    return {href:location.pathname,title:t,at:new Date().toISOString()};
+  }
+  function addSaveButton(){
+    if(!isCarPage()||document.getElementById('garageSave'))return;
+    var host=document.querySelector('.ap-acts')||document.querySelector('#view-app h1');
+    if(!host)return;
+    var b=document.createElement('button');
+    b.type='button';b.id='garageSave';b.className='btn btn-ghost btn-sm';
+    b.style.marginInlineStart='8px';
+    b.textContent='احفظ العربية في الجراج';
+    b.addEventListener('click',function(){
+      var car=carFromPage();save(car);
+      b.textContent='محفوظة في الجراج ✓';
+      setTimeout(function(){b.textContent='احفظ العربية في الجراج';},2500);
+    });
+    host.appendChild(b);
+  }
+  function paintGarage(){
+    var box=document.getElementById('garageList');if(!box)return;
+    var a=read();
+    if(!a.length){box.innerHTML='<p class="muted">الجراج فاضي. افتح صفحة عربيتك ودوس «احفظ العربية في الجراج».</p>';return;}
+    box.innerHTML='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">'+
+      a.map(function(c){
+        return '<div style="border:1px solid #e3ece6;border-radius:14px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:10px">'+
+          '<a href="'+h(c.href)+'" style="font-weight:700;text-decoration:none;color:#12211a">'+h(c.title)+'</a>'+
+          '<div style="display:flex;gap:8px"><a class="btn btn-sm" href="'+h(c.href)+'">افتح صفحة الكيت</a>'+
+          '<button class="btn btn-ghost btn-sm" data-gdel="'+h(c.href)+'" type="button">شيل</button></div></div>';
+      }).join('')+'</div>';
+    [].forEach.call(box.querySelectorAll('[data-gdel]'),function(b){b.addEventListener('click',function(){
+      remove(b.getAttribute('data-gdel'));paintGarage();});});
+  }
+  function start(){addSaveButton();paintGarage();}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+  setTimeout(start,1200);
+})();`;
+
 export const WARRANTY_JS = String.raw`(function(){
   var f=document.getElementById('wc'),q=document.getElementById('wcq'),
       e=document.getElementById('wcerr'),r=document.getElementById('wcres'),b=document.getElementById('wcgo');
