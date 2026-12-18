@@ -1320,7 +1320,7 @@ async function readSections(env) {
 function sectionHasContent(s) {
   if (!s) return false;
   const b = s.body || {};
-  return !!(String(b.textAr || '').trim() || String(b.textEn || '').trim() || (b.images || []).length);
+  return !!(String(b.textAr || '').trim() || String(b.textEn || '').trim() || (b.images || []).length || (s.items || []).length);
 }
 function liveSections(doc) {
   return ((doc && doc.items) || [])
@@ -1353,10 +1353,38 @@ function sectionBodyHtml(s, en, wa) {
   const imgs = ((s.body && s.body.images) || []).map(function (im) {
     return '<img src="/assets/img/banners/' + e(im) + '" alt="" loading="lazy" style="width:100%;height:auto;border-radius:14px;margin:14px 0">';
   }).join('');
+  /* العناصر: مفيش فيها ولا حقل من حقول العربيات - عنوان، صورة، سطر، وسعر لو
+     اتكتب. الجريد بيتظبط لوحده: عنصر واحد بياخد عرضه الطبيعي ومش بيبان مقصوص،
+     وعنصرين بيقفوا جنب بعض على الديسكتوب وتحت بعض على الموبايل. */
+  const items = (s.items || []).map(function (it) {
+    const t = en ? (it.titleEn || it.titleAr) : (it.titleAr || it.titleEn);
+    const line = en ? (it.lineEn || it.lineAr) : (it.lineAr || it.lineEn);
+    const price = String(it.price || '').trim();
+    const img = it.image ? '<img src="/assets/img/banners/' + e(it.image) + '" alt="" loading="lazy" style="width:100%;height:190px;object-fit:cover;display:block">' : '';
+    const waLink = 'https://wa.me/' + e(wa || '') + '?text=' + encodeURIComponent((en ? 'Hello, I want to ask about ' : 'السلام عليكم، عايز أسأل عن ') + (t || ''));
+    return '<div style="border:1px solid #e3ece6;border-radius:14px;overflow:hidden;background:#fff;display:flex;flex-direction:column">' +
+      img +
+      '<div style="padding:12px 14px;display:flex;flex-direction:column;gap:6px;flex:1">' +
+      (t ? '<b style="font-size:16px">' + e(t) + '</b>' : '') +
+      (line ? '<span style="color:#4c6a58;font-size:13.5px;line-height:1.7">' + e(line) + '</span>' : '') +
+      (price ? '<span style="font-weight:700;font-size:15px;color:#12211a">' + e(price) + '</span>' : '') +
+      '<a class="btn btn-wa" href="' + waLink + '" rel="noopener" style="margin-top:auto;align-self:flex-start">' +
+      (en ? 'Ask on WhatsApp' : 'اسأل على واتساب') + '</a>' +
+      '</div></div>';
+  }).join('');
+  const grid = items
+    ? '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0">' + items + '</div>'
+    : '';
+  /* السعر سطر لوحده تحت الكروت وفوق أيقونات التواصل. فاضي = السطر مش موجود
+     خالص، مش مسافة ولا صفر. */
+  const price = String(s.price || '').trim();
+  const priceLine = price
+    ? '<p style="margin:14px 0 0;font-weight:700;font-size:16px">' + (en ? 'Price: ' : 'السعر: ') + e(price) + '</p>'
+    : '';
   const cta = s.wa === false ? '' :
     '<p style="margin-top:18px"><a class="btn btn-wa" href="https://wa.me/' + e(wa || '') + '" rel="noopener">' +
     (en ? 'Message us on WhatsApp' : 'كلمنا على واتساب') + '</a></p>';
-  return '<article class="guide"><h1>' + e(title) + '</h1>' + paras + imgs + cta + '</article>';
+  return '<article class="guide"><h1>' + e(title) + '</h1>' + paras + imgs + grid + priceLine + cta + '</article>';
 }
 
 async function bumpPublish(env, kind) {
@@ -2412,6 +2440,18 @@ async function api(request, env, url) {
       order: Number(it.order) || (items.length + 1),
       on: !!it.on,
       wa: it.wa !== false,
+      price: String(it.price || '').trim().slice(0, 60),
+      items: (it.items || []).map(function (x, k) {
+        return {
+          id: String(x.id || ('i' + k + Math.random().toString(36).slice(2, 5))),
+          titleAr: String(x.titleAr || '').slice(0, 120),
+          titleEn: String(x.titleEn || '').slice(0, 120),
+          lineAr: String(x.lineAr || '').slice(0, 300),
+          lineEn: String(x.lineEn || '').slice(0, 300),
+          image: String(x.image || ''),
+          price: String(x.price || '').trim().slice(0, 60)
+        };
+      }).filter(function (x) { return x.titleAr || x.titleEn || x.image; }).slice(0, 40),
       body: {
         textAr: String(b.textAr || '').slice(0, 4000),
         textEn: String(b.textEn || '').slice(0, 4000),

@@ -2295,6 +2295,9 @@ function paintSections(){
   [].forEach.call(l.querySelectorAll('[data-seedit]'),function(b){b.addEventListener('click',function(){
     var x=SE.items[+b.getAttribute('data-seedit')];if(!x)return;
     SE.edit=x;SE.imgs=((x.body&&x.body.images)||[]).slice();
+    SEI=(x.items||[]).map(function(v){return Object.assign({},v);});
+    document.getElementById('seprice').value=x.price||'';
+    paintSeItems();
     document.getElementById('setitle').textContent='تعديل: '+(x.titleAr||x.slug);
     document.getElementById('seta').value=x.titleAr||'';
     document.getElementById('sete').value=x.titleEn||'';
@@ -2329,6 +2332,44 @@ function paintSections(){
     loadSections();
   });});
 }
+
+/* عناصر القسم: كل عنصر عنوان + سطر + صورة + سعر اختياري. مفيش ماركة ولا موديل
+   ولا سنة - دي حاجات مش عربيات. */
+var SEI=[];
+function paintSeItems(){
+  var l=document.getElementById('seitems');if(!l)return;
+  if(!SEI.length){l.innerHTML='<p class="muted">مفيش عناصر. القسم ممكن يبقى نص وصور بس.</p>';return;}
+  l.innerHTML=SEI.map(function(it,i){
+    return '<div style="border:1px solid var(--line2);border-radius:10px;padding:10px;margin:8px 0">'+
+      '<div class="row g2"><div><label>العنوان</label><input data-sei="'+i+'" data-f="titleAr" maxlength="120" value="'+h(it.titleAr||'')+'"></div>'+
+      '<div><label>السطر</label><input data-sei="'+i+'" data-f="lineAr" maxlength="300" value="'+h(it.lineAr||'')+'"></div></div>'+
+      '<div class="row g2" style="margin-top:6px"><div><label>سعر العنصر (اختياري)</label><input data-sei="'+i+'" data-f="price" maxlength="60" value="'+h(it.price||'')+'"></div>'+
+      '<div><label>صورة العنصر</label><div class="drop2" data-seiimg="'+i+'">'+(it.image?'<img src="/assets/img/banners/'+h(it.image)+'" alt="">':'دوس واختار صورة')+'</div></div></div>'+
+      '<button class="ghost" data-seidel="'+i+'" type="button" style="margin-top:8px">شيل العنصر</button></div>';
+  }).join('');
+  [].forEach.call(l.querySelectorAll('[data-sei]'),function(inp){inp.addEventListener('input',function(){
+    var i=+inp.getAttribute('data-sei'),f=inp.getAttribute('data-f');
+    SEI[i][f]=inp.value;});});
+  [].forEach.call(l.querySelectorAll('[data-seidel]'),function(b){b.addEventListener('click',function(){
+    SEI.splice(+b.getAttribute('data-seidel'),1);paintSeItems();});});
+  [].forEach.call(l.querySelectorAll('[data-seiimg]'),function(b){b.addEventListener('click',function(){
+    var i=+b.getAttribute('data-seiimg');
+    var f=document.createElement('input');f.type='file';f.accept='image/*';
+    f.addEventListener('change',async function(){
+      var file=f.files&&f.files[0];if(!file)return;
+      var busy=document.getElementById('sebusy');busy.textContent='برفع صورة العنصر…';
+      var r,j;try{r=await fetch('/api/admin/upload?dest=banner',{method:'POST',headers:{'x-inshield':'1','content-type':file.type||'image/png'},body:file});j=await r.json();}catch(e){j=null;}
+      busy.textContent='';
+      if(!j||!j.ok){document.getElementById('seerr').textContent=(j&&j.error)||'الرفع فشل';return;}
+      SEI[i].image=j.file;paintSeItems();
+    });
+    f.click();
+  });});
+}
+document.getElementById('seadditem').addEventListener('click',function(){
+  SEI.push({titleAr:'',lineAr:'',price:'',image:''});paintSeItems();
+});
+
 function paintSeImgs(){
   var l=document.getElementById('seimgs');if(!l)return;
   l.innerHTML=SE.imgs.map(function(f,i){
@@ -2350,7 +2391,8 @@ document.getElementById('sefile').addEventListener('change',async function(){
   document.getElementById('seerr').textContent='';
 });
 document.getElementById('secancel').addEventListener('click',function(){
-  SE.edit=null;SE.imgs=[];
+  SE.edit=null;SE.imgs=[];SEI=[];paintSeItems();
+  document.getElementById('seprice').value='';
   ['seta','sete','seslug','seorder','setxta','setxte'].forEach(function(id){document.getElementById(id).value='';});
   document.getElementById('seon').checked=false;
   document.getElementById('sewa').checked=true;
@@ -2369,6 +2411,8 @@ document.getElementById('sesave').addEventListener('click',async function(){
     order:Number(document.getElementById('seorder').value)||undefined,
     on:document.getElementById('seon').checked,
     wa:document.getElementById('sewa').checked,
+    price:document.getElementById('seprice').value.trim(),
+    items:SEI.slice(),
     body:{textAr:document.getElementById('setxta').value,textEn:document.getElementById('setxte').value,images:SE.imgs.slice()}
   };
   busy.textContent='بحفظ…';
@@ -3250,6 +3294,12 @@ border-radius:12px;padding:10px;background:var(--panel)}
         <label>صور القسم</label>
         <div class="drop2" id="sedrop">دوس هنا واختار صورة<input id="sefile" type="file" accept="image/*" hidden></div>
         <div class="list" id="seimgs" style="margin-top:8px"></div>
+      </div>
+      <div style="margin-top:8px"><label for="seprice">سعر القسم (اختياري)</label><input id="seprice" maxlength="60" placeholder="سيبها فاضية ومفيش سطر سعر خالص"></div>
+      <div style="margin-top:16px">
+        <label>عناصر القسم <span class="muted">(شاشات، إكسسوارات… من غير أي حقول عربية)</span></label>
+        <div class="list" id="seitems"></div>
+        <button class="ghost" id="seadditem" type="button" style="margin-top:8px">＋ زوّد عنصر</button>
       </div>
       <label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input id="seon" type="checkbox" style="width:auto"> شغّل القسم (يظهر في القائمة)</label>
       <label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input id="sewa" type="checkbox" checked style="width:auto"> زرار واتساب في آخر الصفحة</label>
