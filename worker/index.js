@@ -3633,7 +3633,20 @@ function injectHead(html, head, canonical, noindex) {
   if (/<link rel="canonical"[^>]*>/.test(out)) out = out.replace(/<link rel="canonical"[^>]*>/, canonicalTag);
   const extra = '<meta property="og:url" content="' + esc(canonical) + '">' +
     (noindex ? '<meta name="robots" content="noindex,follow">' : '');
-  out = out.replace('</head>', (out.indexOf('rel="canonical"') > -1 ? '' : canonicalTag) + extra + '\n</head>');
+  /* اسم الموقع في نتايج جوجل: جوجل بياخده من WebSite schema على الرئيسية،
+     وبدونها بياخد اسم الدومين المشترك (workers.dev -> Cloudflare).
+     إضافة على الرئيسية بس - مش بنلمس أي صفحة تانية. */
+  const siteRoot = canonical.replace(/\/+$/, '');
+  const siteName = canonical === siteRoot + '/'
+    ? '<script type="application/ld+json">' + JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: 'InShield',
+        alternateName: ['إن شيلد', 'انشيلد', 'Inshield protection'],
+        url: siteRoot + '/'
+      }).replace(/</g, '\\u003c') + '</script>'
+    : '';
+  out = out.replace('</head>', (out.indexOf('rel="canonical"') > -1 ? '' : canonicalTag) + extra + siteName + '\n</head>');
   return out;
 }
 
