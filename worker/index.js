@@ -1327,7 +1327,14 @@ function bannerHtml(b) {
   const e = function (v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
   const x = b.crop && typeof b.crop.x === 'number' ? b.crop.x : 50;
   const y = b.crop && typeof b.crop.y === 'number' ? b.crop.y : 50;
-  const img = '<img src="/assets/img/banners/' + e(b.file) + '" alt="' + e(b.title || '') + '" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:' + x + '% ' + y + '%;display:block">';
+  const isVid = /\.(mp4|webm)$/i.test(String(b.file));
+  /* بانر فيديو: بيشتغل لوحده، من غير صوت، وبيلف. poster لو اتحط بيبان قبل ما يبدأ،
+     ولو المتصفح رفض التشغيل التلقائي بيفضل الـposter ظاهر - مفيش مربع أسود. */
+  const img = isVid
+    ? '<video src="/assets/img/banners/' + e(b.file) + '"' + (b.poster ? ' poster="/assets/img/banners/' + e(b.poster) + '"' : '') +
+      ' autoplay muted loop playsinline preload="metadata" aria-label="' + e(b.title || '') + '"' +
+      ' style="width:100%;height:100%;object-fit:cover;object-position:' + x + '% ' + y + '%;display:block"></video>'
+    : '<img src="/assets/img/banners/' + e(b.file) + '" alt="' + e(b.title || '') + '" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:' + x + '% ' + y + '%;display:block">';
   const inner = b.link
     ? '<a href="' + e(b.link) + '" style="display:block;text-decoration:none">' + img + '</a>'
     : img;
@@ -1912,7 +1919,9 @@ async function serveKit(env, request, path) {
   try { hit = env.CATALOGUE_KV ? await env.CATALOGUE_KV.get('img:' + file, 'arrayBuffer') : null; } catch (e) { hit = null; }
   if (!hit) return env.ASSETS.fetch(request);
   const ext = (file.split('.').pop() || '').toLowerCase();
-  const type = ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : ext === 'svg' ? 'image/svg+xml' : ext === 'jpg' || ext === 'jpeg' ? 'image/jpeg' : 'application/octet-stream';
+  const type = ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : ext === 'svg' ? 'image/svg+xml'
+    : ext === 'jpg' || ext === 'jpeg' ? 'image/jpeg'
+    : ext === 'mp4' ? 'video/mp4' : ext === 'webm' ? 'video/webm' : 'application/octet-stream';
   return new Response(hit, {
     headers: { 'content-type': type, 'cache-control': 'public, max-age=300', 'access-control-allow-origin': '*' }
   });
@@ -2164,17 +2173,25 @@ async function api(request, env, url) {
 
   if (path === 'upload' && method === 'POST') {
     const type = String(request.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
-    const ext = type === 'image/png' ? 'png' : type === 'image/jpeg' ? 'jpg' : type === 'image/svg+xml' ? 'svg' : type === 'image/webp' ? 'webp' : '';
-    if (!ext) return jsonResp({ ok: false, error: 'الملف لازم يكون صورة' }, 415);
+    const ext = type === 'image/png' ? 'png' : type === 'image/jpeg' ? 'jpg' : type === 'image/svg+xml' ? 'svg' : type === 'image/webp' ? 'webp'
+      : type === 'video/mp4' ? 'mp4' : type === 'video/webm' ? 'webm' : '';
+    if (!ext) return jsonResp({ ok: false, error: 'الملف لازم يكون صورة أو فيديو mp4/webm' }, 415);
+    const isVideo = ext === 'mp4' || ext === 'webm';
     const buf = await request.arrayBuffer();
     if (!buf.byteLength) return jsonResp({ ok: false, error: 'الملف فاضي' }, 400);
-    if (buf.byteLength > MAX_UPLOAD) return jsonResp({ ok: false, error: 'الصورة كبيرة، خليها أقل من ٦ ميجا' }, 413);
+    /* الفيديو سقفه أعلى: بانر فيديو ٦ ميجا صغير على أي كواليتي معقولة. */
+    const cap = isVideo ? 15 * 1024 * 1024 : MAX_UPLOAD;
+    if (buf.byteLength > cap) return jsonResp({ ok: false, error: isVideo ? 'الفيديو كبير، خليه أقل من ١٥ ميجا' : 'الصورة كبيرة، خليها أقل من ٦ ميجا' }, 413);
     const head = new Uint8Array(buf.slice(0, 16));
     const okPng = head[0] === 0x89 && head[1] === 0x50 && head[2] === 0x4e && head[3] === 0x47;
     const okJpg = head[0] === 0xff && head[1] === 0xd8 && head[2] === 0xff;
     const okWebp = String.fromCharCode(...head.slice(0, 4)) === 'RIFF' && String.fromCharCode(...head.slice(8, 12)) === 'WEBP';
     const okSvg = String.fromCharCode(...head.slice(0, 5)).toLowerCase().includes('<svg') || String.fromCharCode(...head.slice(0, 5)).includes('<?xml');
-    if (!(okPng || okJpg || okWebp || okSvg)) return jsonResp({ ok: false, error: 'الملف مش صورة صالحة' }, 415);
+    const okMp4 = String.fromCharCode(...head.slice(4, 8)) === 'ftyp';
+    const okWebm = head[0] === 0x1a && head[1] === 0x45 && head[2] === 0xdf && head[3] === 0xa3;
+    if (isVideo) {
+      if (!(ext === 'mp4' ? okMp4 : okWebm)) return jsonResp({ ok: false, error: 'ملف الفيديو مش صالح' }, 415);
+    } else if (!(okPng || okJpg || okWebp || okSvg)) return jsonResp({ ok: false, error: 'الملف مش صورة صالحة' }, 415);
     const destParam = url.searchParams.get('dest');
     const dest = destParam === 'hero' ? 'hero' : destParam === 'gallery' ? 'gallery' : destParam === 'interior' ? 'interior' : destParam === 'brand' ? 'brand' : destParam === 'banner' ? 'banner' : 'pages';
     const file = 'admin-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7) + '.' + ext;
@@ -2721,7 +2738,7 @@ async function api(request, env, url) {
     const id = String(it.id || ('b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)));
     const prev = items.filter(function (x) { return x.id === id; })[0];
     const rec = {
-      id: id, title: String(it.title || '').slice(0, 80), file: file, link: link, pos: pos, scope: scope, on: on,
+      id: id, title: String(it.title || '').slice(0, 80), file: file, poster: String(it.poster || '').replace(/[^A-Za-z0-9._-]/g, '').slice(0, 80), link: link, pos: pos, scope: scope, on: on,
       crop: { x: Math.max(0, Math.min(100, Number(it.crop && it.crop.x) || 50)), y: Math.max(0, Math.min(100, Number(it.crop && it.crop.y) || 50)) },
       at: (prev && prev.at) || new Date().toISOString(),
       onAt: on ? ((prev && prev.on) ? prev.onAt : new Date().toISOString()) : null

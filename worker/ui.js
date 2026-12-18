@@ -2294,14 +2294,27 @@ document.getElementById('bscope').addEventListener('change',function(){
 document.getElementById('bdrop').addEventListener('click',function(){document.getElementById('bfile').click();});
 document.getElementById('bfile').addEventListener('change',async function(){
   var f=this.files&&this.files[0];if(!f)return;
-  var busy=document.getElementById('bbusy');busy.textContent='برفع الصورة…';
+  var isVid=/^video\//.test(f.type||'');
+  var busy=document.getElementById('bbusy');busy.textContent=isVid?'برفع الفيديو…':'برفع الصورة…';
   var r,j;
   try{r=await fetch('/api/admin/upload?dest=banner',{method:'POST',headers:{'x-inshield':'1','content-type':f.type||'image/png'},body:f});j=await r.json();}catch(e){j=null;}
   busy.textContent='';
   if(!j||!j.ok){document.getElementById('berr').textContent=(j&&j.error)||'الرفع فشل';return;}
-  B.file=j.file;
-  document.getElementById('bcropimg').src=j.url;
-  document.getElementById('bcrop').hidden=false;
+  B.file=j.file;B.isVideo=isVid;
+  var vp=document.getElementById('bvidprev'),cr=document.getElementById('bcrop');
+  if(isVid){cr.hidden=true;if(vp){vp.hidden=false;vp.src=j.url;}}
+  else{if(vp){vp.hidden=true;vp.removeAttribute('src');}document.getElementById('bcropimg').src=j.url;cr.hidden=false;}
+  document.getElementById('berr').textContent='';
+});
+document.getElementById('bposterfile').addEventListener('change',async function(){
+  var f=this.files&&this.files[0];if(!f)return;
+  var busy=document.getElementById('bbusy');busy.textContent='برفع صورة الغلاف…';
+  var r,j;
+  try{r=await fetch('/api/admin/upload?dest=banner',{method:'POST',headers:{'x-inshield':'1','content-type':f.type||'image/png'},body:f});j=await r.json();}catch(e){j=null;}
+  busy.textContent='';
+  if(!j||!j.ok){document.getElementById('berr').textContent=(j&&j.error)||'رفع الغلاف فشل';return;}
+  B.poster=j.file;
+  var vp=document.getElementById('bvidprev');if(vp)vp.poster=j.url;
   document.getElementById('berr').textContent='';
 });
 document.getElementById('bcrop').addEventListener('click',function(ev){
@@ -2315,7 +2328,10 @@ document.getElementById('bcrop').addEventListener('click',function(ev){
 document.getElementById('bcancel').addEventListener('click',function(){
   B.edit=null;B.file=null;B.crop={x:50,y:50};
   document.getElementById('blink').value='';document.getElementById('btitle').value='';
+  B.poster=null;B.isVideo=false;
   document.getElementById('bcrop').hidden=true;document.getElementById('bfile').value='';
+  var vp0=document.getElementById('bvidprev');if(vp0){vp0.hidden=true;vp0.removeAttribute('src');vp0.removeAttribute('poster');}
+  var pf0=document.getElementById('bposterfile');if(pf0)pf0.value='';
   this.hidden=true;document.getElementById('berr').textContent='';
 });
 document.getElementById('bsave').addEventListener('click',async function(){
@@ -2326,7 +2342,7 @@ document.getElementById('bsave').addEventListener('click',async function(){
   if(sc.type==='one')sc.page=document.getElementById('bpage').value;
   if(sc.type==='some')sc.pages=[].slice.call(document.querySelectorAll('[data-bpage]')).filter(function(c){return c.checked;}).map(function(c){return c.getAttribute('data-bpage');});
   var item={id:B.edit?B.edit.id:undefined,title:document.getElementById('btitle').value.trim(),
-    file:B.file,link:document.getElementById('blink').value.trim(),
+    file:B.file,poster:B.poster||'',link:document.getElementById('blink').value.trim(),
     pos:document.getElementById('bpos').value,scope:sc,on:B.edit?!!B.edit.on:true,crop:B.crop};
   busy.textContent='بحفظ…';
   var j;try{j=await api('banners/save',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({item:item})});}catch(e){j=null;}
@@ -3626,7 +3642,9 @@ border-radius:12px;padding:10px;background:var(--panel)}
       </div>
       <div style="margin-top:8px">
         <label>الصورة</label>
-        <div class="drop2" id="bdrop">دوس هنا واختار صورة البانر<input id="bfile" type="file" accept="image/*" hidden></div>
+        <div class="drop2" id="bdrop">دوس هنا واختار صورة أو فيديو البانر (PNG / JPG / WebP / MP4 / WebM)<input id="bfile" type="file" accept="image/*,video/mp4,video/webm" hidden></div>
+      <div style="margin-top:8px"><label for="bposterfile">صورة الغلاف للفيديو (اختياري)</label><input id="bposterfile" type="file" accept="image/*"></div>
+        <video id="bvidprev" hidden controls muted playsinline style="width:100%;max-width:420px;border-radius:12px;display:block;margin:10px 0"></video>
         <div class="cropframe is-d" id="bcrop" hidden style="margin-top:10px"><img id="bcropimg" alt=""><div class="cropdot" id="bcropdot" style="left:50%;top:50%"></div></div>
         <p class="muted" style="margin:6px 0 0">دوس على الصورة عند النقطة اللي عايزها تفضل في النص لما تتقص على الموبايل.</p>
       </div>
