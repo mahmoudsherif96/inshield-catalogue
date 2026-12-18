@@ -158,25 +158,64 @@ export const CERT_BOOT_JS = String.raw`(function(){
     if(!id){fail(n,'مفيش سجل');return;}
     var cv=document.createElement('canvas');
     cv.width=A4W;cv.height=A4H;
-    fetch('/api/admin/warranty/cert-data?id='+encodeURIComponent(id),{headers:{'x-inshield':'1'}})
-      .then(function(r){return r.json();})
-      .then(function(j){
-        if(!j||!j.ok||!j.data) throw new Error((j&&j.error)||'مفيش بيانات');
-        draw(cv, j.data, document.querySelector('.band img'));
-        var jpeg=cv.toDataURL('image/jpeg',0.92).split(',')[1];
-        return fetch('/api/admin/warranty/cert-image?id='+encodeURIComponent(id),{method:'POST',headers:{'content-type':'application/json','x-inshield':'1'},body:JSON.stringify({jpeg:jpeg})}).then(function(r){return r.json();}).then(function(k){
-          if(!k||!k.ok) throw new Error((k&&k.error)||'التخزين فشل');
-          a.href='/api/cert.pdf?id='+encodeURIComponent(id)+'&t='+encodeURIComponent(j.token);
-          a.setAttribute('download','warranty-'+id+'.pdf');
-          a.hidden=false;
-          fail(n,'ملف PDF جاهز - دوس الزرار الغامق ينزّل على طول، أو اطبع من الزرار الأخضر.');
+    var logo=document.querySelector('.band img');
+    function go(logo){
+      fetch('/api/admin/warranty/cert-data?id='+encodeURIComponent(id),{headers:{'x-inshield':'1'}})
+        .then(function(r){return r.json();})
+        .then(function(j){
+          if(!j||!j.ok||!j.data) throw new Error((j&&j.error)||'مفيش بيانات');
+          draw(cv, j.data, logo);
+          var jpeg=cv.toDataURL('image/jpeg',0.92).split(',')[1];
+          return fetch('/api/admin/warranty/cert-image?id='+encodeURIComponent(id),{method:'POST',headers:{'content-type':'application/json','x-inshield':'1'},body:JSON.stringify({jpeg:jpeg})}).then(function(r){return r.json();}).then(function(k){
+            if(!k||!k.ok) throw new Error((k&&k.error)||'التخزين فشل');
+            a.href='/api/cert.pdf?id='+encodeURIComponent(id)+'&t='+encodeURIComponent(j.token);
+            a.setAttribute('download','warranty-'+id+'.pdf');
+            a.hidden=false;
+            fail(n,'ملف PDF جاهز - دوس الزرار الغامق ينزّل على طول، أو اطبع من الزرار الأخضر.');
+          });
+        })
+        .catch(function(e){
+          fail(n,'المتصفح ده مش قادر يجهّز الملف ('+((e&&e.message)||e)+'). استخدم زرار «حفظ الشهادة PDF» الأخضر - بيفتح شاشة الطباعة وتختار حفظ PDF.');
         });
-      })
-      .catch(function(e){
-        fail(n,'المتصفح ده مش قادر يجهّز الملف ('+((e&&e.message)||e)+'). استخدم زرار «حفظ الشهادة PDF» الأخضر - بيفتح شاشة الطباعة وتختار حفظ PDF.');
-      });
+    }
+    /* اللوجو لازم يكون اتحمّل قبل الرسم، وإلا الشريط يطلع فاضي */
+    if(!logo||logo.complete){go(logo&&logo.naturalWidth?logo:null);return;}
+    var done=false;
+    function once(v){if(done)return;done=true;go(v);}
+    logo.addEventListener('load',function(){once(logo);});
+    logo.addEventListener('error',function(){once(null);});
+    setTimeout(function(){once(logo&&logo.naturalWidth?logo:null);},1500);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();`;
 
 export const CERT_IMG_JS = CERT_BOOT_JS;
+
+export function buildPdfFromJpeg(jpeg, w, h) {
+  const out = [];
+  const off = [];
+  let pos = 0;
+  const u8 = (s) => { const a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i) & 255; return a; };
+  const push = (x) => { const b = typeof x === 'string' ? u8(x) : x; out.push(b); pos += b.length; };
+  push('%PDF-1.4\n');
+  off[1] = pos; push('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+  off[2] = pos; push('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+  off[3] = pos; push('3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.276 841.890] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n');
+  off[4] = pos;
+  push('4 0 obj\n<< /Type /XObject /Subtype /Image /Width ' + w + ' /Height ' + h + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jpeg.length + ' >>\nstream\n');
+  push(jpeg);
+  push('\nendstream\nendobj\n');
+  const content = 'q\n595.276 0 0 841.890 0 0 cm\n/Im0 Do\nQ\n';
+  off[5] = pos;
+  push('5 0 obj\n<< /Length ' + content.length + ' >>\nstream\n' + content + 'endstream\nendobj\n');
+  const xref = pos;
+  let head = 'xref\n0 6\n0000000000 65535 f \n';
+  for (let i = 1; i <= 5; i++) head += ('0000000000' + off[i]).slice(-10) + ' 00000 n \n';
+  push(head);
+  push('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF\n');
+  const n = out.reduce((s, b) => s + b.length, 0);
+  const all = new Uint8Array(n);
+  let o = 0;
+  for (const b of out) { all.set(b, o); o += b.length; }
+  return all;
+}

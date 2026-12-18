@@ -200,6 +200,7 @@ export const ROUTE_PERMS = {
   'POST warranty/delete': ['cars.edit'],
   'GET warranty/export': ['cars.edit'],
   'GET warranty/cert': ['cars.edit'],
+  'GET cert-data': ['cars.edit'],
   'POST cert-image': ['cars.edit'],
   'GET numbers': ['views.read'],
   'GET prices': ['cars.edit'],
