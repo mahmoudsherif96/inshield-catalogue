@@ -11,6 +11,7 @@ import { loginPage, panelPage, LOGIN_JS, PANEL_JS } from './ui.js';
 import { piecesPhrase, homeBlocks, fillHome } from './ssr.js';
 import { validateSlides, replaceSlider, KINDS as SLIDE_KINDS, MAX_SLIDES } from './slides.js';
 import { validateFaq, replaceFaq, MAX_FAQ } from './faq.js';
+import { shippedBrands, validateBrands, applyBrands, applyBrandMarks, validateMarks, isUploadedMark, MAX_BRAND_NAME } from './brands.js';
 import { FONT_FAMILIES, FONT_WEIGHTS, FONT_LINES, FONT_SCALE_MIN, FONT_SCALE_MAX, FONT_DEFAULT, normalizeFonts, fontsFromDoc, fontsCss } from './fonts.js';
 import { commitFiles, ghHeaders } from './commit.js';
 import { validateItems, MAX_ITEMS } from './gallery.js';
@@ -120,6 +121,8 @@ export const PERMS = [
   { id: 'fonts.publish', ar: 'نشر الخطوط', desc: 'ينشر الخطوط على الموقع.', ownerOnly: true },
   { id: 'faq.edit', ar: 'الأسئلة الشائعة', desc: 'يضيف سؤال ويعدّل جوابه ويرتّبهم ويشيلهم، ويحفظهم في مسودة.' },
   { id: 'faq.publish', ar: 'نشر الأسئلة الشائعة', desc: 'ينشر الأسئلة على الموقع.', ownerOnly: true },
+  { id: 'brands.edit', ar: 'الماركات', desc: 'يعدّل اسم الماركة بالعربي واللاتيني، ويرتّبهم، ويغيّر العلامة، ويحفظ في مسودة.' },
+  { id: 'brands.publish', ar: 'نشر الماركات', desc: 'ينشر تعديلات الماركات على الموقع.', ownerOnly: true },
   { id: 'slider.edit', ar: 'السلايدر', desc: 'يضيف شريحة ويعدّل صورتها ونصها ويرتّبها ويشيلها.' },
   { id: 'slider.publish', ar: 'نشر السلايدر', desc: 'ينشر السلايدر على الموقع.', ownerOnly: true },
   { id: 'gallery.edit', ar: 'سابقة الأعمال', desc: 'يضيف شغل جديد بصورته ولينكه، ويرتّبه، ويشيله.' },
@@ -150,7 +153,7 @@ export const ROUTE_PERMS = {
   'POST username': ['team.manage'],
   'GET models': ['cars.add', 'cars.edit', 'cars.media', 'cars.pieces'],
   'POST models': ['cars.add'],
-  'POST upload': ['cars.add', 'cars.media', 'cars.pieces', 'slider.edit', 'gallery.edit'],
+  'POST upload': ['cars.add', 'cars.media', 'cars.pieces', 'slider.edit', 'gallery.edit', 'brands.edit'],
   'POST delete': ['cars.add', 'cars.remove'],
   'POST publish': ['cars.publish'],
   'POST unpublish': ['cars.publish'],
@@ -175,6 +178,11 @@ export const ROUTE_PERMS = {
   'POST faq/reset': ['faq.edit'],
   'POST faq/discard': ['faq.edit'],
   'POST faq/publish': ['faq.publish'],
+  'GET brands': ['brands.edit', 'brands.publish'],
+  'POST brands/draft': ['brands.edit'],
+  'POST brands/reset': ['brands.edit'],
+  'POST brands/discard': ['brands.edit'],
+  'POST brands/publish': ['brands.publish'],
   'GET gallery': ['gallery.edit', 'gallery.publish'],
   'POST gallery/draft': ['gallery.edit'],
   'POST gallery/reset': ['gallery.edit'],
@@ -1128,7 +1136,7 @@ function stripSupplier(cat) {
    إشارة لعربية اتشالت ما تفضلش معلقة. */
 async function applyPublished(env, data, request, memo) {
   const pub = await readPublished(env, memo);
-  if (!pub || (!pub.pieces && !pub.featured)) return data;
+  if (!pub || (!pub.pieces && !pub.featured && !pub.brands)) return data;
   const byId = {};
   for (const b of data.brands || []) for (const m of b.models || []) byId[m.id] = m;
   /* الريبو لو اتغيّر تحت تعديل من اللوحة، التعديل ما بيتطبقش: التغيير الجديد
@@ -1160,8 +1168,22 @@ async function applyPublished(env, data, request, memo) {
       data.electric = Object.assign({}, data.electric || {}, { models: pub.featured.electric.filter(known), count: pub.featured.electric.filter(known).length });
     }
   }
+  /* أسماء الماركات وترتيبها: التعديل بيتطبق على الكتالوج نفسه، فالرئيسية
+     وصفحة الماركات وصفحات الماركة والموديلات كلهم بيقروا النسخة المعدّلة. */
+  if (pub.brands) applyBrands(data, pub.brands);
   data.adminOverlay = { count: (pub.models || []).length, publishedAt: pub.updatedAt || null };
   return data;
+}
+
+async function mergedBrandLogos(env, request, memo) {
+  const doc = await assetJson(env, request, '/assets/data/brand-logos.json');
+  if (!doc) return env.ASSETS.fetch(request);
+  const pub = await readPublished(env, memo);
+  if (pub && pub.brandMarks) {
+    applyBrandMarks(doc, pub.brandMarks);
+    return jsonResp(doc);
+  }
+  return env.ASSETS.fetch(request);
 }
 
 async function mergedCatalogue(env, request, memo) {
@@ -1435,8 +1457,13 @@ async function homePage(env, request, path, memo) {
     try {
       const cat = await assetJson(env, request, '/assets/data/catalogue.json');
       if (cat && cat.brands && cat.brands.length) {
+        /* اللي اتنشر من اللوحة لازم يبان في الرد نفسه كمان، وإلا الرئيسية
+           بتوصل بأسماء وترتيب الريبو والجافاسكريبت بيغيّرها بعدين. */
+        const pubHome = await readPublished(env, memo);
+        if (pubHome && pubHome.brands) applyBrands(cat, pubHome.brands);
         const gal = await assetJson(env, request, '/assets/data/gallery.json');
         const logoDoc = await assetJson(env, request, '/assets/data/brand-logos.json');
+        if (pubHome && pubHome.brandMarks && logoDoc) applyBrandMarks(logoDoc, pubHome.brandMarks);
         html = fillHome(html, homeBlocks({
           cat,
           cards: await cardSet(env, request, memo),
@@ -1724,13 +1751,13 @@ async function api(request, env, url) {
     const okSvg = String.fromCharCode(...head.slice(0, 5)).toLowerCase().includes('<svg') || String.fromCharCode(...head.slice(0, 5)).includes('<?xml');
     if (!(okPng || okJpg || okWebp || okSvg)) return jsonResp({ ok: false, error: 'الملف مش صورة صالحة' }, 415);
     const destParam = url.searchParams.get('dest');
-    const dest = destParam === 'hero' ? 'hero' : destParam === 'gallery' ? 'gallery' : destParam === 'interior' ? 'interior' : 'pages';
+    const dest = destParam === 'hero' ? 'hero' : destParam === 'gallery' ? 'gallery' : destParam === 'interior' ? 'interior' : destParam === 'brand' ? 'brand' : 'pages';
     const file = 'admin-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7) + '.' + ext;
     await env.CATALOGUE_KV.put('img:' + file, buf);
     return jsonResp({
       ok: true, file: file, bytes: buf.byteLength,
-      url: dest === 'hero' ? '/assets/img/hero/' + file : dest === 'gallery' ? '/assets/media/' + file : dest === 'interior' ? '/assets/img/interiors/' + file : '/assets/img/pages/' + file,
-      path: dest === 'hero' ? 'assets/img/hero/' + file : dest === 'gallery' ? 'assets/media/' + file : dest === 'interior' ? 'assets/img/interiors/' + file : 'assets/img/pages/' + file
+      url: dest === 'hero' ? '/assets/img/hero/' + file : dest === 'gallery' ? '/assets/media/' + file : dest === 'interior' ? '/assets/img/interiors/' + file : dest === 'brand' ? '/assets/img/brands/' + file : '/assets/img/pages/' + file,
+      path: dest === 'hero' ? 'assets/img/hero/' + file : dest === 'gallery' ? 'assets/media/' + file : dest === 'interior' ? 'assets/img/interiors/' + file : dest === 'brand' ? 'assets/img/brands/' + file : 'assets/img/pages/' + file
     });
   }
 
@@ -2261,6 +2288,167 @@ async function api(request, env, url) {
       commitError = 'توكن GitHub مش متظبط، فالنسخة في الريبو ما اتكتبتش';
     }
     return jsonResp({ ok: true, commit: commit, commitError: commitError, items: items, publishedAt: doc.updated });
+  }
+
+  /* ---- الماركات ----
+     ٨٤ ماركة، كل واحدة باسم عربي واسم لاتيني، وعلامة في brand-logos.json.
+     التعديل هنا: الاسمين، والترتيب، والعلامة. الـid ما بيتغيرش أبداً — المسارات
+     وصفحات الموديلات بتشاور عليه، فتغييره بيكسر الموقع. */
+  if (path === 'brands' && method === 'GET') {
+    const cat = await assetJson(env, request, '/assets/data/catalogue.json');
+    const shipped = shippedBrands(cat);
+    const ids = shipped.map((b) => b.id);
+    const pub = await readPublished(env);
+    let published = null;
+    if (pub && pub.brands) {
+      const pv = validateBrands(pub.brands, ids);
+      if (pv.ok) published = { names: pv.names, order: pv.order };
+    }
+    /* العلامات: الأصلية من الملف، والمنشورة فوقها، والمسودة فوق الاتنين. */
+    const origMarks = {};
+    const logoDoc = await assetJson(env, request, '/assets/data/brand-logos.json');
+    for (const id of Object.keys((logoDoc && logoDoc.brands) || {})) {
+      const row = logoDoc.brands[id];
+      if (row && row.file) origMarks[id] = String(row.file);
+    }
+    const liveMarks = Object.assign({}, origMarks);
+    if (pub && pub.brandMarks) {
+      const mv = validateMarks(pub.brandMarks);
+      if (mv.ok) for (const id of Object.keys(mv.marks)) if (mv.marks[id]) liveMarks[id] = mv.marks[id];
+    }
+    const liveRows = shipped.map((b) => ({ id: b.id, ar: b.ar, name: b.name }));
+    if (published) applyBrands({ brands: liveRows }, published);
+    const draftDoc = await kvJson(env, 'brands:draft');
+    let draft = null;
+    if (draftDoc) {
+      const dv = validateBrands({ names: draftDoc.names, order: draftDoc.order }, ids);
+      if (dv.ok) draft = { names: dv.names, order: dv.order };
+    }
+    const dmv = validateMarks((draftDoc && draftDoc.marks) || {});
+    const draftMarks = dmv.ok ? dmv.marks : {};
+    const rows = liveRows.map((b) => ({ id: b.id, ar: b.ar, name: b.name }));
+    if (draft) applyBrands({ brands: rows }, draft);
+    const marks = Object.assign({}, liveMarks);
+    for (const id of Object.keys(draftMarks)) {
+      if (draftMarks[id] === null) { if (origMarks[id]) marks[id] = origMarks[id]; else delete marks[id]; }
+      else marks[id] = draftMarks[id];
+    }
+    const sig = (r, m) => JSON.stringify({ rows: r, marks: m });
+    return jsonResp({
+      ok: true,
+      rows: rows,
+      live: liveRows,
+      shipped: shipped,
+      marks: marks,
+      origMarks: origMarks,
+      liveMarks: liveMarks,
+      hasDraft: !!draftDoc,
+      differs: sig(rows, marks) !== sig(liveRows, liveMarks),
+      draftUpdatedAt: (draftDoc && draftDoc.updatedAt) || null,
+      maxName: MAX_BRAND_NAME,
+      canPublish: !!env.GITHUB_TOKEN
+    });
+  }
+
+  if (path === 'brands/draft' && method === 'POST') {
+    let body = {};
+    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات مش مقروءة' }, 400); }
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    const cat = await assetJson(env, request, '/assets/data/catalogue.json');
+    const ids = shippedBrands(cat).map((b) => b.id);
+    const v = validateBrands(body, ids);
+    if (!v.ok) return jsonResp({ ok: false, error: v.error }, 400);
+    const mv = validateMarks(body.marks || {});
+    if (!mv.ok) return jsonResp({ ok: false, error: mv.error }, 400);
+    const doc = { names: v.names, order: v.order, marks: mv.marks, updatedAt: new Date().toISOString() };
+    await env.CATALOGUE_KV.put('brands:draft', JSON.stringify(doc));
+    return jsonResp({ ok: true, updatedAt: doc.updatedAt });
+  }
+
+  /* الرجوع بيرجّع اللي على الموقع فعلاً (المنشور)، مش اللي في الريبو. */
+  if (path === 'brands/reset' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    const cat = await assetJson(env, request, '/assets/data/catalogue.json');
+    const shipped = shippedBrands(cat);
+    const ids = shipped.map((b) => b.id);
+    const pub = await readPublished(env);
+    let names = {}, order = [];
+    if (pub && pub.brands) {
+      const pv = validateBrands(pub.brands, ids);
+      if (pv.ok) { names = pv.names; order = pv.order; }
+    }
+    const marks = {};
+    if (pub && pub.brandMarks) {
+      const mv = validateMarks(pub.brandMarks);
+      if (mv.ok) Object.assign(marks, mv.marks);
+    }
+    const doc = { names: names, order: order, marks: marks, updatedAt: new Date().toISOString() };
+    await env.CATALOGUE_KV.put('brands:draft', JSON.stringify(doc));
+    return jsonResp({ ok: true, updatedAt: doc.updatedAt });
+  }
+
+  if (path === 'brands/discard' && method === 'POST') {
+    if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('brands:draft');
+    return jsonResp({ ok: true });
+  }
+
+  if (path === 'brands/publish' && method === 'POST') {
+    let body = {};
+    try { body = await request.json(); } catch (e) {}
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    let src = body;
+    if (!src || (!src.names && !Array.isArray(src.order))) {
+      src = (await kvJson(env, 'brands:draft')) || {};
+      if (!src.names && !src.order) return jsonResp({ ok: false, error: 'مفيش تعديلات في المسودة تنشرها' }, 400);
+    }
+    const cat = await assetJson(env, request, '/assets/data/catalogue.json');
+    const shipped = shippedBrands(cat);
+    const ids = shipped.map((b) => b.id);
+    const v = validateBrands(src, ids);
+    if (!v.ok) return jsonResp({ ok: false, error: v.error }, 400);
+    const mv = validateMarks(src.marks || {});
+    if (!mv.ok) return jsonResp({ ok: false, error: mv.error }, 400);
+    /* بنخزّن التعديل بس: العلامة اللي هي هي الأصلية ما بتتخزنش، عشان الملف
+       يفضل هو المصدر لو الماركة رجعت لأصلها. */
+    const origMarks = {};
+    const logoDoc = await assetJson(env, request, '/assets/data/brand-logos.json');
+    for (const id of Object.keys((logoDoc && logoDoc.brands) || {})) {
+      const row = logoDoc.brands[id];
+      if (row && row.file) origMarks[id] = String(row.file);
+    }
+    const marks = {};
+    for (const id of Object.keys(mv.marks)) {
+      const file = mv.marks[id];
+      if (file && file !== origMarks[id]) marks[id] = file;
+    }
+    await writePublished(env, { brands: { names: v.names, order: v.order }, brandMarks: marks });
+    await env.CATALOGUE_KV.delete('brands:draft');
+    let commit = null, commitError = null;
+    if (env.GITHUB_TOKEN) {
+      try {
+        const repoDoc = await mergedCatalogue(env, request);
+        const repoCat = await repoDoc.json();
+        delete repoCat.adminOverlay;
+        delete repoCat.supplier;
+        commit = await commitFiles(env, 'InShield admin: أسماء الماركات وترتيبها من اللوحة', [
+          { path: 'assets/data/catalogue.json', content: JSON.stringify(repoCat, null, 1) + '\n' }
+        ]);
+      } catch (e) {
+        commitError = String((e && e.message) || e);
+      }
+    } else {
+      commitError = 'توكن GitHub مش متظبط، فالنسخة في الريبو ما اتكتبتش';
+    }
+    const pubNow = await readPublished(env);
+    return jsonResp({
+      ok: true,
+      publishedAt: (pubNow && pubNow.updatedAt) || new Date().toISOString(),
+      rows: v.order.length,
+      names: Object.keys(v.names).length,
+      marks: Object.keys(marks).length,
+      commit: commit,
+      commitError: commitError
+    });
   }
 
   /* ---- سابقة الأعمال ---- */
@@ -3067,13 +3255,18 @@ let ROUTE_CACHE = { at: 0, cat: null };
    نفس الملف، وقراءته لكل طلب كانت بتضاعف زمن أول بايت. */
 async function routeCatalogue(env, request, memo) {
   const now = Date.now();
-  if (ROUTE_CACHE.cat && now - ROUTE_CACHE.at < 60000) return ROUTE_CACHE.cat;
+  /* الكاش بيتبع اللي اتنشر: لو حد نشر من اللوحة، الصفحات بتقرا الجديد فوراً
+     بدل ما تستنى الدقيقة. قراءة المستند المنشور بتحصل أصلاً في كل طلب،
+     فالبصمة دي مش بتكلّف قراية زيادة. */
+  let stamp = 'none';
+  try { const pubNow = await readPublished(env, memo); stamp = (pubNow && pubNow.updatedAt) || 'none'; } catch (e) {}
+  if (ROUTE_CACHE.cat && ROUTE_CACHE.stamp === stamp && now - ROUTE_CACHE.at < 60000) return ROUTE_CACHE.cat;
   let data = {};
   try {
     const res = await mergedCatalogue(env, request, memo);
     data = await res.json();
   } catch (e) { data = {}; }
-  ROUTE_CACHE = { at: now, cat: data };
+  ROUTE_CACHE = { at: now, cat: data, stamp: stamp };
   return data;
 }
 
@@ -3404,7 +3597,9 @@ async function handleRequest(request, env, ctx) {
          للموقع مكسورة لحد ما حد يعمل ديبلوي. */
       if (path.startsWith('/assets/img/hero/admin-')) return await serveKit(env, request, path);
       if (path.startsWith('/assets/media/admin-')) return await serveKit(env, request, path);
+      if (path.startsWith('/assets/img/brands/admin-')) return await serveKit(env, request, path);
       if (path === '/assets/data/catalogue.json') return await mergedCatalogue(env, request, memo);
+      if (path === '/assets/data/brand-logos.json') return await mergedBrandLogos(env, request, memo);
       if (path === '/assets/data/gallery.json') return await mergedPublished(env, request, 'gallery', memo);
       if (path === '/assets/data/reviews.json') return await mergedPublished(env, request, 'reviews', memo);
       /* الكروت: نفس الحكاية، ملف تاني بيقراه السكربت في المتصفح. */

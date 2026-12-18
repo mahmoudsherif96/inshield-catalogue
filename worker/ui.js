@@ -812,6 +812,150 @@ document.getElementById('fqpublish').addEventListener('click',async function(){
   loadFaq();
 });
 
+/* ---- الماركات ----
+   BR.live هي اللي على الموقع، BR.rows هي اللي في الشاشة. الحفظ بيروح
+   للمسودة، والنشر هو اللي بيغيّر أسماء الماركات وترتيبها على الموقع.
+   الـid ما بيتبعتش للخادم كحاجة تتغير: الاسم والترتيب والعلامة بس. */
+var BR={rows:[],live:[],marks:{},orig:{},filter:''};
+function brLive(id){
+  for(var i=0;i<BR.live.length;i++)if(BR.live[i].id===id)return BR.live[i];
+  return null;
+}
+function brNames(){
+  var out={};
+  for(var i=0;i<BR.rows.length;i++){
+    var r=BR.rows[i],l=brLive(r.id);
+    if(!l)continue;
+    if(String(r.ar||'')!==String(l.ar||'')||String(r.name||'')!==String(l.name||''))
+      out[r.id]={ar:String(r.ar||'').trim(),name:String(r.name||'').trim()};
+  }
+  return out;
+}
+function brMarksDirty(){
+  var ids={},i;
+  for(i=0;i<BR.rows.length;i++)ids[BR.rows[i].id]=1;
+  var a=Object.keys(BR.marks).sort(),b=Object.keys(BR.orig).sort();
+  for(i=0;i<a.length;i++)if(String(BR.marks[a[i]]||'')!==String(BR.orig[a[i]]||''))return true;
+  for(i=0;i<b.length;i++)if(String(BR.marks[b[i]]||'')!==String(BR.orig[b[i]]||''))return true;
+  return false;
+}
+function brDirty(){
+  return Object.keys(brNames()).length>0||brMarksDirty();
+}
+function brState(){
+  var el=document.getElementById('brstate');if(!el)return;
+  var d=brDirty();
+  el.className='tstate'+(d?' dirty':'');
+  el.textContent=d?'فيه تغييرات لسه ما نزلتش على الموقع':'الماركات اللي على الموقع هي اللي شايفها';
+}
+function brMarkUrl(id){
+  var f=BR.marks[id]||BR.orig[id]||'';
+  return f?'/'+String(f).replace(/^\/+/,''):'';
+}
+function brMarkPrev(){
+  var d=document.getElementById('brmarkprev');if(!d)return;
+  var sel=document.getElementById('brmarksel');
+  var id=sel?sel.value:'';
+  if(!id){d.innerHTML='';return;}
+  var u=brMarkUrl(id);
+  var changed=String(BR.marks[id]||'')!==String(BR.orig[id]||'');
+  d.innerHTML=(u?'<img src="'+h(u)+'" alt="" style="width:44px;height:44px;object-fit:contain;border:1px solid var(--line);border-radius:8px;background:#fff">':'<span class="muted">مفيش علامة</span>')+
+    '<span class="muted">'+(changed?'علامة جديدة — لسه في المسودة':'العلامة الأصلية')+'</span>';
+}
+function paintBrands(){
+  var d=document.getElementById('brlist');if(!d)return;
+  var q=BR.filter.toLowerCase();
+  var html='';
+  for(var i=0;i<BR.rows.length;i++){
+    var r=BR.rows[i];
+    var hay=(String(r.ar||'')+' '+String(r.name||'')+' '+r.id).toLowerCase();
+    if(q&&hay.indexOf(q)===-1)continue;
+    html+='<div class="brrow">'+
+      '<span class="brn">'+(i+1)+'</span>'+
+      '<input data-ar="'+i+'" maxlength="60" value="'+h(r.ar||'')+'" aria-label="الاسم العربي">'+
+      '<input data-lat="'+i+'" maxlength="60" dir="ltr" value="'+h(r.name||'')+'" aria-label="الاسم اللاتيني">'+
+    '</div>';
+  }
+  d.innerHTML=html||'<p class="muted">مفيش ماركة بالاسم ده.</p>';
+  [].forEach.call(d.querySelectorAll('[data-ar]'),function(el){
+    el.addEventListener('input',function(){
+      var i=+el.getAttribute('data-ar');
+      if(BR.rows[i]){BR.rows[i].ar=el.value;brState();brFillMarkSel();}
+    });
+  });
+  [].forEach.call(d.querySelectorAll('[data-lat]'),function(el){
+    el.addEventListener('input',function(){
+      var i=+el.getAttribute('data-lat');
+      if(BR.rows[i]){BR.rows[i].name=el.value;brState();brFillMarkSel();}
+    });
+  });
+}
+function brFillMarkSel(){
+  var sel=document.getElementById('brmarksel');if(!sel)return;
+  var keep=sel.value;
+  sel.innerHTML=BR.rows.map(function(r){return '<option value="'+h(r.id)+'">'+h(r.ar||r.name||r.id)+'</option>';}).join('');
+  if(keep){for(var i=0;i<sel.options.length;i++)if(sel.options[i].value===keep){sel.value=keep;break;}}
+  brMarkPrev();
+}
+async function loadBrands(){
+  var j=await api('brands');
+  if(!j||!j.ok)return;
+  BR.live=(j.live||[]).map(function(x){return {id:x.id,ar:x.ar,name:x.name};});
+  BR.rows=(j.rows||[]).map(function(x){return {id:x.id,ar:x.ar,name:x.name};});
+  BR.marks=j.marks||{};
+  BR.orig=j.origMarks||{};
+  paintBrands();brFillMarkSel();brState();
+}
+document.getElementById('brsearch').addEventListener('input',function(){
+  BR.filter=this.value||'';paintBrands();
+});
+document.getElementById('brmarksel').addEventListener('change',brMarkPrev);
+document.getElementById('brmarkfile').addEventListener('change',async function(){
+  var f=this.files&&this.files[0];if(!f)return;
+  var sel=document.getElementById('brmarksel');var id=sel?sel.value:'';if(!id)return;
+  var err=document.getElementById('brerr');err.textContent='';
+  var r=await fetch('/api/admin/upload?dest=brand',{method:'POST',headers:{'content-type':f.type||'application/octet-stream','x-inshield':'1'},body:f});
+  var j=null;try{j=await r.json();}catch(e){}
+  if(j&&j.ok){BR.marks[id]=j.path;brMarkPrev();brState();toast('العلامة اترفعت — لسه في المسودة');}
+  else err.textContent=(j&&j.error)||'مش عارف أرفع الصورة';
+  this.value='';
+});
+document.getElementById('brmarkreset').addEventListener('click',function(){
+  var sel=document.getElementById('brmarksel');var id=sel?sel.value:'';if(!id)return;
+  if(BR.orig[id])BR.marks[id]=BR.orig[id];else delete BR.marks[id];
+  brMarkPrev();brState();
+  toast('رجعت للعلامة الأصلية — لسه في المسودة');
+});
+document.getElementById('brsave').addEventListener('click',async function(){
+  var b=this,err=document.getElementById('brerr');err.textContent='';b.disabled=true;
+  var j=await api('brands/draft',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({names:brNames(),order:[],marks:BR.marks})});
+  b.disabled=false;
+  if(j&&j.ok){toast('الماركات اتحفظت في المسودة');loadBrands();}
+  else err.textContent=(j&&j.error)||'مش عارف أحفظ';
+});
+document.getElementById('brreset').addEventListener('click',async function(){
+  var j=await api('brands/reset',{method:'POST',headers:{'content-type':'application/json'},body:'{}'});
+  if(j&&j.ok){toast('رجعت للماركات اللي على الموقع — لسه في المسودة، انشر لو عايز تثبتها');loadBrands();}
+  else toast((j&&j.error)||'مش عارف');
+});
+document.getElementById('brdiscard').addEventListener('click',async function(){
+  var j=await api('brands/discard',{method:'POST',headers:{'content-type':'application/json'},body:'{}'});
+  if(j&&j.ok){toast('اتمسحت التعديلات');loadBrands();}
+  else toast((j&&j.error)||'مش عارف');
+});
+document.getElementById('brpublish').addEventListener('click',async function(){
+  var b=this,e=document.getElementById('brpubout'),err=document.getElementById('brerr');
+  err.textContent='';b.disabled=true;
+  var body={names:brNames(),order:[],marks:BR.marks};
+  var j=await api('brands/publish',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+  b.disabled=false;
+  if(!j||!j.ok){e.className='pub on';e.innerHTML='<p class="err">'+h((j&&j.error)||'النشر فشل')+'</p>';return;}
+  e.className='pub on';
+  e.innerHTML=pubOk(j,'الماركات اتحفظت في الريبو واتنشرت.','الماركات اتنشرت على الموقع.')+
+    '<p class="muted" style="margin-top:8px">وقت النشر: '+new Date(j.publishedAt).toLocaleDateString('ar-EG',{dateStyle:'short'})+' · الموقع بيتغير بعد دقيقة، اعمل ريفريش.</p>';
+  loadBrands();
+});
+
 /* ---- الخطوط ----
    FN.local هي اللي في الشاشة، FN.effective هي اللي الموقع شايفها دلوقتي.
    الحفظ بيروح للمسودة، والنشر هو اللي بيغيّر /fonts.css على الموقع. */
@@ -1513,7 +1657,7 @@ function permLabel(id){
   for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i].ar;
   return id;
 }
-var AREA_LABEL={cars:'العربيات',pieces:'قطع الكيت',photos:'صور الداخلية',featured:'الأكثر مبيعاً',reviews:'التقييمات',home:'أقسام الرئيسية',theme:'ألوان الموقع',fonts:'الخطوط',faq:'الأسئلة الشائعة',slider:'السلايدر',gallery:'سابقة الأعمال',views:'العدّاد',account:'حسابي',team:'الفريق'};
+var AREA_LABEL={cars:'العربيات',pieces:'قطع الكيت',photos:'صور الداخلية',featured:'الأكثر مبيعاً',reviews:'التقييمات',home:'أقسام الرئيسية',theme:'ألوان الموقع',fonts:'الخطوط',faq:'الأسئلة الشائعة',brands:'الماركات',slider:'السلايدر',gallery:'سابقة الأعمال',views:'العدّاد',account:'حسابي',team:'الفريق'};
 function showArea(id){
   [].forEach.call(document.querySelectorAll('.area'),function(a){a.classList.toggle('on',a.getAttribute('data-area')===id);});
   [].forEach.call(document.querySelectorAll('#anav [data-go]'),function(b){b.classList.toggle('on',b.getAttribute('data-go')===id);});
@@ -1726,6 +1870,7 @@ document.getElementById('uadd').addEventListener('submit',async function(ev){
   if(has('theme.edit')||has('theme.publish'))loadTheme();
   if(has('fonts.edit')||has('fonts.publish'))loadFonts();
   if(has('faq.edit')||has('faq.publish'))loadFaq();
+  if(has('brands.edit')||has('brands.publish'))loadBrands();
   if(has('slider.edit')||has('slider.publish')){loadSlides();bindSlideFiles();}
   if(has('gallery.edit')||has('gallery.publish')){loadGalleryPanel();bindGalleryFiles();gTypeSync();}
   if(has('reviews.edit'))loadReviews();
@@ -1783,6 +1928,11 @@ section{margin:18px 0}
 .drop.has{border-style:solid;border-color:var(--green);color:var(--txt)}
 .drop img{max-width:100%;max-height:180px;border-radius:10px;display:block;margin:0 auto 8px}
 .fqrow{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-bottom:8px;overflow:hidden}
+#brlist{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--panel)}
+.brrow{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.brrow .brn{min-width:26px;text-align:center;color:var(--muted);font-size:12px}
+.brrow input{flex:1;min-width:0}
+.brrow .brbt{padding:2px 8px;min-width:0}
 .fqrow.on{border-color:var(--accent)}
 .fqhead{display:flex;align-items:center;gap:10px;width:100%;text-align:right;background:none;border:0;color:var(--txt);padding:12px 14px;font:inherit;cursor:pointer}
 .fqnum{flex:0 0 auto;width:24px;height:24px;border-radius:8px;background:rgba(47,180,90,.14);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
@@ -2122,10 +2272,40 @@ border-radius:12px;padding:10px;background:var(--panel)}
       <button id="fqpublish" data-need-perm="faq.publish" type="button">انشر على الموقع</button>
       <p class="muted" style="margin:8px 0 0">التغيير بيبان على الموقع خلال دقيقتين على الأكثر. استنى شوية واعمل ريفريش للصفحة، مش تدوس «انشر» تاني.</p>
       <button class="ghost" id="fqreset" data-need-perm="faq.edit" type="button">رجّع المنشور</button>
+      <p class="muted" style="margin:0;flex-basis:100%">«رجّع المنشور» بيرجّع اللي على الموقع دلوقتي، مش اللي في الريبو — وبيسيبه في المسودة لحد ما تنشر.</p>
       <button class="ghost" id="fqdiscard" type="button">امسح تعديلاتي</button>
       <span class="tstate" id="fqstate">—</span>
     </div>
     <div class="pub" id="fqpubout"></div>
+  </section>
+  </div>
+
+  <div class="area" data-area="brands">
+  <section class="card" data-perm="brands.edit,brands.publish">
+    <h2>الماركات</h2>
+    <p class="muted" style="margin:0 0 12px">اسم الماركة بالعربي واللاتيني. الموقع بيرتّب الماركات على الاسم العربي، فالاسم اللي بتصلحه هو اللي بيحدد مكانها. التعديل بيتحفظ في مسودة لحد ما تدوس «انشر على الموقع».</p>
+    <input id="brsearch" type="search" placeholder="دوّر على ماركة…" style="width:100%;margin-bottom:10px">
+    <div id="brlist"></div>
+    <p class="err" id="brerr"></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px">
+      <button class="primary" id="brsave" type="button">احفظ في المسودة</button>
+      <button id="brpublish" data-need-perm="brands.publish" type="button">انشر على الموقع</button>
+      <p class="muted" style="margin:8px 0 0">التغيير بيبان على الموقع خلال دقيقتين على الأكثر. استنى شوية واعمل ريفريش للصفحة، مش تدوس «انشر» تاني.</p>
+      <button class="ghost" id="brreset" data-need-perm="brands.edit" type="button">رجّع المنشور</button>
+      <p class="muted" style="margin:0;flex-basis:100%">«رجّع المنشور» بيرجّع اللي على الموقع دلوقتي، مش اللي في الريبو — وبيسيبه في المسودة لحد ما تنشر.</p>
+      <button class="ghost" id="brdiscard" type="button">امسح تعديلاتي</button>
+      <span class="tstate" id="brstate">—</span>
+    </div>
+    <div class="pub" id="brpubout"></div>
+    <details id="brmark" style="margin-top:14px">
+      <summary style="cursor:pointer">تغيير علامة ماركة (اختياري)</summary>
+      <div class="row g2" style="margin-top:10px">
+        <div><label for="brmarksel">الماركة</label><select id="brmarksel"></select></div>
+        <div><label for="brmarkfile">صورة العلامة</label><input id="brmarkfile" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"></div>
+      </div>
+      <div id="brmarkprev" style="margin-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap"></div>
+      <button class="ghost" id="brmarkreset" type="button" style="margin-top:8px">رجّع العلامة الأصلية</button>
+    </details>
   </section>
   </div>
 
