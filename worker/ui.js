@@ -2373,6 +2373,59 @@ document.getElementById('uadd').addEventListener('submit',async function(ev){
   if(has('team.manage'))loadUsers();
 })();`;
 
+/* صفحة إعداد كلمة المرور: بتفتح بالتوكن بس، وبتسأل اسم المستخدم وكلمة المرور
+   وبس. بعد الحفظ التوكن بيتمسح والصفحة بتبقى 404. */
+export function adminSetupPage(token) {
+  const t = String(token || '').replace(/[^a-f0-9]/gi, '');
+  return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>إعداد الدخول — InShield</title>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#0b1512;color:#eaf3ee;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:20px}
+.card{width:100%;max-width:420px;background:#11201a;border:1px solid #1e3a2e;border-radius:16px;padding:22px}
+h1{font-size:20px;margin:0 0 6px}p{color:#9fb3a8;font-size:13.5px;line-height:1.7;margin:0 0 16px}
+label{display:block;font-size:13px;margin:12px 0 6px;color:#cfe0d6}
+input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid #24402f;background:#0d1a15;color:#eaf3ee;font:inherit;box-sizing:border-box}
+button{margin-top:18px;width:100%;padding:13px;border-radius:10px;border:0;background:linear-gradient(160deg,#2fb45a,#1f8b45);color:#04120b;font:inherit;font-weight:700;cursor:pointer}
+button[disabled]{opacity:.6;cursor:default}
+.err{color:#ff9b9b;font-size:13px;margin-top:10px;min-height:18px}
+.ok{color:#8ef0b0;font-size:13px;margin-top:10px}
+</style></head><body>
+<div class="card">
+  <h1>إعداد الدخول للوحة</h1>
+  <p>اللينك ده بيشتغل مرة واحدة، وبيخلص بعد ٢٤ ساعة. اختار اسم مستخدم وكلمة مرور، وهما اللي هتفتح بيهم اللوحة من هنا ورايح.</p>
+  <form id="f" autocomplete="off">
+    <label for="u">اسم المستخدم</label>
+    <input id="u" name="u" type="text" dir="ltr" autocapitalize="off" autocomplete="username" required>
+    <label for="p">كلمة المرور</label>
+    <input id="p" name="p" type="password" dir="ltr" autocomplete="new-password" minlength="8" required>
+    <label for="p2">كلمة المرور تاني</label>
+    <input id="p2" name="p2" type="password" dir="ltr" autocomplete="new-password" minlength="8" required>
+    <button id="b" type="submit">احفظ</button>
+    <div class="err" id="e"></div>
+    <div class="ok" id="s"></div>
+  </form>
+</div>
+<script>
+var T=${JSON.stringify(t)};
+document.getElementById('f').addEventListener('submit',async function(ev){
+  ev.preventDefault();
+  var e=document.getElementById('e'),s=document.getElementById('s'),b=document.getElementById('b');
+  e.textContent='';s.textContent='';
+  var u=document.getElementById('u').value.trim(),p=document.getElementById('p').value,p2=document.getElementById('p2').value;
+  if(p!==p2){e.textContent='كلمتين المرور مش زي بعض.';return;}
+  if(p.length<8){e.textContent='كلمة المرور لازم ٨ حروف على الأقل.';return;}
+  b.disabled=true;
+  var r,j={};
+  try{r=await fetch('/api/admin/setup',{method:'POST',headers:{'content-type':'application/json','x-inshield':'1'},body:JSON.stringify({t:T,u:u,p:p})});j=await r.json();}catch(x){j={};}
+  b.disabled=false;
+  if(r&&r.ok&&j&&j.ok){s.textContent='اتحفظت. افتح /admin وادخل بيهم.';document.getElementById('f').reset();return;}
+  e.textContent=(j&&j.error)||'الحفظ فشل. جرّب تاني، ولو اللينك خلص اطلب واحد جديد.';
+});
+</script>
+</body></html>`;
+}
+
 export function loginPage() {
   return `<!doctype html><html lang="ar" dir="rtl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
