@@ -71,3 +71,25 @@ Auditing for it is mechanical: for every field the panel can publish, name the
 key in KV that carries it and the served URL that reads it. A field with no key
 is either served some other way on purpose (home sections keep their own key and
 a last-good render) or it is the bug.
+
+## 7. A truncated label is silent, and so is a page view
+
+Two things that cost nothing to get wrong and everything to miss.
+
+**A gate has to read the rendered text back.** A plate whose legend is cut
+mid-word - الكنسا for الكونسول, الشا for a longer word - looks finished to every
+check that confirms the text was written. The changan and so-interior plates both
+passed that way: the entries were drawn, the file was saved, and the last row was
+erased or clipped by a later stage. What caught it was reading the finished image
+back and comparing it to the entries it was supposed to carry. Any check that
+confirms an instruction rather than its result is a check that cannot fail.
+
+**A page view is not free.** One page view costs 17 KV reads on this worker - 13
+after the per-request memo and the 30-second edge cache - because the document,
+/theme.css, /fonts.css, catalogue.json, pages-manifest.json, gallery.json,
+reviews.json and google-reviews.json each read the published overlay, and some
+read it more than once. The free plan allows 100,000 KV reads a day, so a habit of
+re-fetching a page to watch for a change burns a day's headroom in an afternoon.
+Verify from the asset, not the page: a plate is proved by the served webp's hash,
+a row's pieces by the served catalogue.json, and a publish by the stamp moving.
+Open a page when the question is genuinely about the rendered page, and then once.
