@@ -1605,6 +1605,27 @@ async function api(request, env, url) {
   const path = url.pathname.slice('/api/admin/'.length).replace(/\/+$/, '');
   const method = request.method.toUpperCase();
 
+  /* مؤقت - ليلة 2026-12-18 فقط: باب واحد بيسحب ملف المستخدمين القديم بعد ما
+     كلمة السر في الڤولت بقت مرفوضة. بيحفظ نسخة من القيمة في التخزين قبل
+     الحذف، وبعد كده الدخول بيرجع للأسرار. الكود ده بيتشال في نشر تالي
+     ولازم يتأكد إنه اتشال من الوركر المخدوم. */
+  if (path === '_reset-users' && method === 'POST') {
+    if ((request.headers.get('x-reset-token') || '') !== 'w0p8WQuNEjFS-b5LXQE417Uey4xIYcX2') {
+      return jsonResp({ ok: false, error: 'not found' }, 404);
+    }
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'no kv' }, 503);
+    const raw = await env.CATALOGUE_KV.get('admin:users');
+    let backupKey = null;
+    if (raw) {
+      backupKey = 'admin:users.bak:' + new Date().toISOString().replace(/[:.]/g, '-');
+      await env.CATALOGUE_KV.put(backupKey, raw);
+      await env.CATALOGUE_KV.delete('admin:users');
+    }
+    let users = 0;
+    try { const d = JSON.parse(raw || '{}'); users = Array.isArray(d.users) ? d.users.length : 0; } catch (e) {}
+    return jsonResp({ ok: true, had: !!raw, bytes: raw ? raw.length : 0, users: users, backupKey: backupKey });
+  }
+
   if (path === 'login' && method === 'POST') {
     const ip = clientIp(request);
     if (globalLocked()) return jsonResp({ ok: false, error: 'الدخول مقفول مؤقتاً بعد محاولات كتير. جرّب بعد ساعة.' }, 429);
