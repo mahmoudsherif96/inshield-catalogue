@@ -168,6 +168,7 @@ export const ROUTE_PERMS = {
   'POST fonts/discard': ['fonts.edit'],
   'POST fonts/publish': ['fonts.publish'],
   'GET views': ['views.read'],
+  'GET quota': ['views.read'],
   'GET slides': ['slider.edit', 'slider.publish'],
   'POST slides/draft': ['slider.edit'],
   'POST slides/reset': ['slider.edit'],
@@ -2031,6 +2032,30 @@ async function api(request, env, url) {
     return jsonResp({ ok: true, commit: commit, commitError: commitError, fonts: fonts, publishedAt: doc.updated });
   }
 
+  /* لوحة الحد اليومي: الزيارات النهاردة، والحد اللي بيقف عنده الموقع، واستهلاكنا
+     إحنا. كل الأرقام من عدّادنا، وده مكتوب على الكارت نفسه. */
+  if (path === 'quota' && method === 'GET') {
+    if (!env.VIEWS) return jsonResp({ ok: false, error: 'العدّاد مش مربوط على السيرفر' }, 503);
+    const day = utcDay();
+    let opens = 0, last = null, busiestViews = null, days = [], usage = { worker: 0, kv_read: 0, kv_write: 0 }, busiestUsage = null;
+    try {
+      const stub = env.VIEWS.get(env.VIEWS.idFromName('v1'));
+      const [d1, d2, d3] = await Promise.all([
+        stub.fetch('https://views/day?d=' + day).then((r) => r.json()),
+        stub.fetch('https://views/days?n=14').then((r) => r.json()),
+        stub.fetch('https://views/usage?d=' + day).then((r) => r.json())
+      ]);
+      opens = (d1 && d1.opens) || 0; last = (d1 && d1.last) || null;
+      days = (d2 && d2.days) || []; busiestViews = (d2 && d2.busiest) || null;
+      usage = { worker: (d3 && d3.worker) || 0, kv_read: (d3 && d3.kv_read) || 0, kv_write: (d3 && d3.kv_write) || 0 };
+      busiestUsage = (d3 && d3.busiest) || null;
+    } catch (e) {
+      return jsonResp({ ok: false, error: 'العدّاد مش راضي يرد دلوقتي' }, 502);
+    }
+    return jsonResp({ ok: true, day: day, opens: opens, last: last, days: days, busiestViews: busiestViews,
+      usage: usage, busiestUsage: busiestUsage, limits: LIMITS, perView: PER_VIEW });
+  }
+
   /* قراءة العدّاد. بتتنادي من اللوحة بس، ورا الجلسة. */
   if (path === 'views' && method === 'GET') {
     if (!env.VIEWS) return jsonResp({ ok: false, error: 'العدّاد مش مربوط على السيرفر' }, 503);
@@ -3133,6 +3158,16 @@ async function api(request, env, url) {
 /* الكاش: الملف اللي بيتنادى بـ?v= رقم ثابت مايتغيرش، فبيتخزن سنة immutable.
    الصور اللي من غير نسخة بتتخزن أسبوع، والـjs/css من غير نسخة يوم، والـHTML
    نفسه مايتخزنش عشان أي نشر يبان فوراً. */
+/* الحدود المجانية اللي إحنا عايشين تحتها، من صفحات كلاودفلير نفسها،
+   وكل صفحة عربية بتكلّفنا كام طلب — من القياس اللي اتعمل على الموقع. */
+const LIMITS = {
+  worker_requests: { day: 100000, label: 'طلبات الوركر' },
+  kv_reads: { day: 100000, label: 'قرايات KV' },
+  kv_writes: { day: 1000, label: 'كتابات KV' },
+  do_requests: { day: 100000, label: 'طلبات الـDurable Object' }
+};
+const PER_VIEW = { worker: 11, kv_read: 4, do_request: 1 };
+
 function cacheControlFor(pathname, search) {
   if (/[?&]v=\d+/.test(search || '')) return 'public, max-age=31536000, immutable';
   if (/\.(?:webp|jpe?g|png|avif|gif|svg|ico)$/i.test(pathname)) return 'public, max-age=604800';
@@ -3492,9 +3527,54 @@ function isRoutePath(path) {
   return SECTIONS.indexOf(h) > -1 || h === 'years' || h === 'brands';
 }
 
+/* ---------------- عدّاد استهلاكنا ----------------
+   كلاودفلير مش بتدّي الوركر عدّاده، فبنعدّ بنفسنا: كل نداء بيتحسب هنا في
+   الذاكرة، وبيتجمّع ويتشحن للـDurable Object كل FLUSH_EVERY نداء بدل كل نداء،
+   عشان القياس نفسه ما يبقاش حمل. الرقم ده بيقيس اللي كودنا بيطلبه، مش فاتورة
+   كلاودفلير: قراية KV جوّه نافذة الـcacheTtl مش بتتحسب قراية عندهم، فعدّادنا
+   بيكبّرها. علاقته بالحقيقة: حد أقصى واتجاه، مش فاتورة. */
+const USAGE = { worker: 0, kv_read: 0, kv_write: 0, pending: 0 };
+let METERED = null;
+const FLUSH_EVERY = 25;
+
+function wrapKV(binding) {
+  if (!binding) return binding;
+  return new Proxy(binding, {
+    get(target, prop) {
+      const v = target[prop];
+      if (typeof v !== 'function') return v;
+      if (prop === 'get') return function (...a) { USAGE.kv_read++; return v.apply(target, a); };
+      if (prop === 'put') return function (...a) { USAGE.kv_write++; return v.apply(target, a); };
+      return v.bind(target);
+    }
+  });
+}
+
+function utcDay() { return new Date().toISOString().slice(0, 10); }
+
+function flushUsage(env, ctx) {
+  USAGE.pending++;
+  if (USAGE.pending < FLUSH_EVERY || !env.VIEWS) return;
+  const d = utcDay();
+  const body = JSON.stringify({ d: d, worker: USAGE.worker, kv_read: USAGE.kv_read, kv_write: USAGE.kv_write });
+  USAGE.worker = 0; USAGE.kv_read = 0; USAGE.kv_write = 0; USAGE.pending = 0;
+  /* أي فشل هنا بيتاكل بصمت: العدّاد عمره ما يكسر صفحة. */
+  try {
+    const p = env.VIEWS.get(env.VIEWS.idFromName('v1')).fetch('https://views/meter', { method: 'POST', body: body, headers: { 'content-type': 'application/json' } }).catch(function () {});
+    if (ctx && ctx.waitUntil) ctx.waitUntil(p);
+  } catch (e) { /* ignore */ }
+}
+
 async function handleRequest(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname;
+    /* كل نداء = طلب واحد عند كلاودفلير. بنعدّه هنا، والشحن بيتجمّع. */
+    USAGE.worker++;
+    if (env.CATALOGUE_KV) {
+      if (!METERED || METERED.raw !== env.CATALOGUE_KV) METERED = { raw: env.CATALOGUE_KV, wrapped: wrapKV(env.CATALOGUE_KV) };
+      env = Object.assign({}, env, { CATALOGUE_KV: METERED.wrapped });
+    }
+    try { flushUsage(env, ctx); } catch (e) { /* never break a page */ }
     /* ذاكرة الطلب الواحد: نفس المستند بيتقرا مرة واحدة مهما اتطلب كام مرة. */
     const memo = {};
     /* أي طلب جاي على http بيتحول لـhttps بـ308 دائم، بنفس المسار والاستعلام. */

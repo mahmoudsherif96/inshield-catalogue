@@ -468,6 +468,51 @@ async function loadViews(days){
   }
   note.textContent=line;
 }
+
+/* ---- الحد اليومي: الموقع هيقف ولا لأ، وإحنا فين من الحد ---- */
+function fmt(n){ return (n||0).toLocaleString('en-US'); }
+async function loadQuota(){
+  var box=document.getElementById('qbody');
+  if(!box) return;
+  box.innerHTML='<p class="muted">بقرا…</p>';
+  var j=await api('quota');
+  if(!j||!j.ok){ box.innerHTML='<p class="muted">'+h((j&&j.error)||'مش عارف أقرا الاستهلاك دلوقتي')+'</p>'; return; }
+  var lim=j.limits, pv=j.perView, u=j.usage||{};
+  var workerCap=lim.worker_requests.day;
+  var workerPct=workerCap? Math.min(100,(u.worker||0)/workerCap*100) : 0;
+  var viewsToday=j.opens||0;
+  var viewsCeiling=Math.floor(workerCap/(pv.worker||11));
+  var repeats=viewsToday>0? Math.floor(viewsCeiling/viewsToday) : null;
+  var kvPct=lim.kv_reads.day? Math.min(100,(u.kv_read||0)/lim.kv_reads.day*100):0;
+  var kvwPct=lim.kv_writes.day? Math.min(100,(u.kv_write||0)/lim.kv_writes.day*100):0;
+  var doPct=lim.do_requests.day? Math.min(100,viewsToday/lim.do_requests.day*100):0;
+  var busiest=j.busiestViews&&j.busiestViews.opens
+    ? '<p class="muted" style="margin:6px 0 0">أكتر يوم: '+h(j.busiestViews.day)+' بـ '+fmt(j.busiestViews.opens)+' فتحة.</p>'
+    : '';
+  var bar=function(pct,label,val,cap){
+    return '<div style="margin:10px 0 0">'
+      +'<div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline">'
+      +'<span>'+h(label)+'</span><span class="muted" dir="ltr">'+fmt(val)+' / '+fmt(cap)+' — '+pct.toFixed(1)+'%</span></div>'
+      +'<div style="height:10px;border-radius:6px;background:rgba(255,255,255,.10);overflow:hidden;margin-top:4px">'
+      +'<div style="height:100%;width:'+Math.max(1,pct).toFixed(2)+'%;background:'+(pct>=80?'#e0533d':pct>=50?'#e0a53d':'#95cb73')+'"></div></div>'
+      +'</div>';
+  };
+  var sentence='لو الزيارات فضلت بمعدل النهاردة، الموقع يقدر يستحمل نفس اليوم ده حوالي '
+    +(repeats===null?'—':fmt(repeats))+' مرة قبل ما يوصل للحد. ولو وصل، الموقع بيقف لحد ١٢ بالليل بتوقيت UTC وبيرجع لوحده — مفيش حاجة بتضيع، والكتالوج والصور مكانهم.';
+  box.innerHTML=
+     '<p style="margin:0 0 4px;font-size:15px">الزيارات النهاردة: <b>'+fmt(viewsToday)+'</b> فتحة صفحة عربية</p>'
+    +'<p class="muted" style="margin:0 0 10px">دي فتحات صفحات مش زوار: لو نفس الشخص فتح الصفحة خمس مرات بتتحسب خمسة. إحنا مش بنعدّ زوار ولا بنخزّن عنهم أي حاجة.</p>'
+    +'<h3 style="margin:14px 0 0;font-size:15px">أقرب حد بيقف عنده الموقع</h3>'
+    +bar(workerPct,'طلبات الوركر في اليوم',u.worker||0,workerCap)
+    +'<p class="muted" style="margin:6px 0 0">ده أول حد بيتمس: كل صفحة عربية بتكلّف حوالي '+(pv.worker||11)+' طلب، يعني الموقع يستحمل حوالي '+fmt(viewsCeiling)+' فتحة صفحة في اليوم.</p>'
+    +'<h3 style="margin:16px 0 0;font-size:15px">الحدود التانية — مش هتتمس قبل الأول</h3>'
+    +bar(kvPct,'قرايات قاعدة البيانات (KV)',u.kv_read||0,lim.kv_reads.day)
+    +bar(kvwPct,'كتابات قاعدة البيانات (KV)',u.kv_write||0,lim.kv_writes.day)
+    +bar(doPct,'طلبات العدّاد (Durable Object)',viewsToday,lim.do_requests.day)
+    +busiest
+    +'<p style="margin:14px 0 0">'+h(sentence)+'</p>'
+    +'<p class="muted" style="margin:10px 0 0">الرقم ده قياس بتاعنا إحنا مش فاتورة كلاودفلير: إحنا بنعدّ اللي الكود بيطلبه، وكلاودفلير بتحسب اللي بتتنفذه. ممكن رقمنا يطلع أعلى من الحقيقة، ومستحيل أقل — فخُده كحد أقصى واتجاه، مش كفاتورة.</p>';
+}
 document.getElementById('vw7').addEventListener('click',function(){loadViews(7);});
 document.getElementById('vw30').addEventListener('click',function(){loadViews(30);});
 
@@ -1878,7 +1923,7 @@ document.getElementById('uadd').addEventListener('submit',async function(ev){
   if(has('home.edit')||has('home.publish'))loadHome();
   if(has('cars.pieces')||has('cars.edit'))carSearch('','pcres',pickForPieces);
   if(has('cars.media')||has('cars.edit'))carSearch('','phres',pickForPhoto);
-  if(has('views.read'))loadViews(7);
+  if(has('views.read')){loadViews(7);loadQuota();}
   if(has('team.manage'))loadUsers();
 })();`;
 
@@ -2430,6 +2475,11 @@ border-radius:12px;padding:10px;background:var(--panel)}
   </div>
 
   <div class="area" data-area="views">
+    <section class="card" data-perm="views.read">
+      <h2>الحد اليومي</h2>
+      <p class="muted" style="margin:0 0 10px">الموقع بيقف لو تعدّى حد كلاودفلير المجاني في اليوم. الكارت ده بيقولك إحنا فين من الحد، والزيارات النهاردة.</p>
+      <div id="qbody"><p class="muted">بقرا…</p></div>
+    </section>
     <section class="card" data-perm="views.read">
       <h2>السيارات الأكثر فتحاً</h2>
       <p class="muted" style="margin:0 0 10px">دي عدد مرات فتح صفحة العربية. كل مرة حد يفتح صفحة عربية بتتحسب مرة واحدة، سواء وصلها من كارت على الموقع أو من لينك حد بعتهوله. مش عدد الزوار، ومش عدد مرات الظهور.</p>

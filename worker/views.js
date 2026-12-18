@@ -31,6 +31,38 @@ export class ViewCounter {
       this.sql.exec('INSERT INTO views (day, brand, model, n, last) VALUES (?, ?, ?, 1, ?) ON CONFLICT(day, brand, model) DO UPDATE SET n = n + 1, last = excluded.last', d, b, m, now);
       return new Response(null, { status: 204 });
     }
+    /* قراءة يوم واحد: كام صفحة عربية اتفتحت النهاردة. */
+    if (u.pathname === '/day') {
+      const d = u.searchParams.get('d');
+      if (!d) return new Response('bad', { status: 400 });
+      const r = [...this.sql.exec('SELECT COALESCE(SUM(n),0) AS n, MAX(last) AS last FROM views WHERE day = ?', d)][0];
+      return Response.json({ day: d, opens: r ? r.n : 0, last: r ? r.last : null });
+    }
+    /* أيام الفترة: عشان «أكتر يوم» يبقى رقم مقروء مش تخمين. */
+    if (u.pathname === '/days') {
+      const n = Math.min(90, Math.max(1, parseInt(u.searchParams.get('n') || '14', 10) || 14));
+      const rows = [...this.sql.exec('SELECT day, SUM(n) AS n FROM views GROUP BY day ORDER BY day DESC LIMIT ?', n)]
+        .map((r) => ({ day: r.day, opens: r.n }));
+      const best = [...this.sql.exec('SELECT day, SUM(n) AS n FROM views GROUP BY day ORDER BY n DESC, day ASC LIMIT 1')][0] || null;
+      return Response.json({ days: rows.reverse(), busiest: best ? { day: best.day, opens: best.n } : null });
+    }
+    /* عدّاد استهلاكنا إحنا: بيزوّد أرقام اليوم، مش بيستبدلها. */
+    if (u.pathname === '/meter' && request.method === 'POST') {
+      let body = {};
+      try { body = await request.json(); } catch (e) { return new Response('bad', { status: 400 }); }
+      const d = String(body.d || '');
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return new Response('bad', { status: 400 });
+      const n = (k) => Math.max(0, Math.min(1e7, Math.round(+body[k] || 0)));
+      this.sql.exec('CREATE TABLE IF NOT EXISTS usage (day TEXT PRIMARY KEY, worker INTEGER NOT NULL DEFAULT 0, kv_read INTEGER NOT NULL DEFAULT 0, kv_write INTEGER NOT NULL DEFAULT 0)');
+      this.sql.exec('INSERT INTO usage (day, worker, kv_read, kv_write) VALUES (?, ?, ?, ?) ON CONFLICT(day) DO UPDATE SET worker = worker + excluded.worker, kv_read = kv_read + excluded.kv_read, kv_write = kv_write + excluded.kv_write', d, n('worker'), n('kv_read'), n('kv_write'));
+      return new Response(null, { status: 204 });
+    }
+    if (u.pathname === '/usage') {
+      const d = u.searchParams.get('d') || '';
+      const row = [...this.sql.exec('SELECT worker, kv_read, kv_write FROM usage WHERE day = ?', d)][0] || { worker: 0, kv_read: 0, kv_write: 0 };
+      const best = [...this.sql.exec('SELECT day, worker FROM usage ORDER BY worker DESC, day ASC LIMIT 1')][0] || null;
+      return Response.json({ day: d, worker: row.worker, kv_read: row.kv_read, kv_write: row.kv_write, busiest: best ? { day: best.day, worker: best.worker } : null });
+    }
     if (u.pathname === '/top') {
       const days = u.searchParams.get('days') === '30' ? 30 : 7;
       const since = new Date(Date.now() - (days - 1) * 86400000).toISOString().slice(0, 10);
