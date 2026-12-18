@@ -2344,10 +2344,10 @@ function paintSeItems(){
     return '<div style="border:1px solid var(--line2);border-radius:10px;padding:10px;margin:8px 0">'+
       '<div class="row g2"><div><label>العنوان</label><input data-sei="'+i+'" data-f="titleAr" maxlength="120" value="'+h(it.titleAr||'')+'"></div>'+
       '<div><label>السطر</label><input data-sei="'+i+'" data-f="lineAr" maxlength="300" value="'+h(it.lineAr||'')+'"></div></div>'+
-      '<div style="margin-top:6px"><label>لينك العنصر (اختياري)</label><input data-sei="'+i+'" data-f="link" dir="ltr" maxlength="300" placeholder="https://… أو /brands" value="'+h(it.link||'')+'"></div>'+
       '<div class="row g2" style="margin-top:6px"><div><label>سعر العنصر (اختياري)</label><input data-sei="'+i+'" data-f="price" maxlength="60" value="'+h(it.price||'')+'">'+
       '<label style="display:flex;gap:8px;align-items:center;margin-top:6px"><input type="checkbox" data-sei="'+i+'" data-f="showPrice" '+(it.showPrice!==false?'checked':'')+' style="width:auto"> اعرض سعر العنصر</label></div>'+
       '<div><label>صورة العنصر</label><div class="drop2" data-seiimg="'+i+'">'+(it.image?'<img src="/assets/img/banners/'+h(it.image)+'" alt="">':'دوس واختار صورة')+'</div></div></div>'+
+      '<p class="muted" style="margin:6px 0 0;font-size:12px">صفحة العنصر: /'+(document.getElementById('seslug')&&document.getElementById('seslug').value||'…')+'/'+(it.slug||'…')+'</p>'+
       '<button class="ghost" data-seidel="'+i+'" type="button" style="margin-top:8px">شيل العنصر</button></div>';
   }).join('');
   [].forEach.call(l.querySelectorAll('[data-sei]'),function(inp){
@@ -2373,7 +2373,7 @@ function paintSeItems(){
   });});
 }
 document.getElementById('seadditem').addEventListener('click',function(){
-  SEI.push({titleAr:'',lineAr:'',price:'',image:'',link:''});paintSeItems();
+  SEI.push({titleAr:'',lineAr:'',price:'',image:''});paintSeItems();
 });
 
 function paintSeImgs(){

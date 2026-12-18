@@ -1407,6 +1407,30 @@ function warrantyCheckBody() {
     '</article>';
 }
 
+/* صفحة العنصر: زي صفحة العربية بالظبط في الفكرة - عنوان وصورة وسطر وسعر لو
+   مفتوح، وأيقونات التواصل. رسالة الواتساب بتحمل اسم العنصر ولينك صفحته. */
+function itemPageBody(s, it, en, wa, origin) {
+  const e = function (v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+  const t = en ? (it.titleEn || it.titleAr) : (it.titleAr || it.titleEn);
+  const line = en ? (it.lineEn || it.lineAr) : (it.lineAr || it.lineEn);
+  const price = (it.showPrice === false) ? '' : String(it.price || '').trim();
+  const url = origin + '/' + s.slug + '/' + (it.slug || it.id);
+  const msg = (s.waMsg || (en ? 'Hello, I want to ask about {item} from {section}' : 'السلام عليكم، عايز أسأل عن {item} من {section}'))
+    .replace(/\{item\}/g, t || '').replace(/\{section\}/g, en ? (s.titleEn || s.titleAr) : (s.titleAr || ''));
+  const waHref = 'https://wa.me/' + e(wa || '') + '?text=' + encodeURIComponent(msg + '\n' + url);
+  const img = it.image ? '<img src="/assets/img/banners/' + e(it.image) + '" alt="" style="width:100%;max-width:520px;height:auto;border-radius:14px;display:block;margin:0 0 14px">' : '';
+  return '<article class="guide">' +
+    '<p style="margin:0 0 6px"><a href="/' + e(s.slug) + '" style="color:#1f8b45;text-decoration:none;font-size:13.5px">' + e(en ? (s.titleEn || s.titleAr) : (s.titleAr || '')) + '</a></p>' +
+    '<h1>' + e(t) + '</h1>' + img +
+    (line ? '<p>' + e(line) + '</p>' : '') +
+    (price ? '<p style="font-weight:700;font-size:16px;margin:10px 0">' + (en ? 'Price: ' : 'السعر: ') + e(price) + '</p>' : '') +
+    '<div class="ap-acts" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">' +
+      '<a class="btn btn-wa" href="' + waHref + '" rel="noopener">' + (en ? 'Ask on WhatsApp' : 'اسأل على واتساب') + '</a>' +
+      '<a class="btn btn-ghost" href="https://www.facebook.com/inshield" rel="noopener" target="_blank">فيسبوك</a>' +
+      '<a class="btn btn-ghost" href="tel:01147020100">اتصل بنا</a>' +
+    '</div></article>';
+}
+
 function sectionBodyHtml(s, en, wa) {
   const e = function (v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
   const title = en ? (s.titleEn || s.titleAr) : (s.titleAr || s.titleEn);
@@ -1428,9 +1452,7 @@ function sectionBodyHtml(s, en, wa) {
     return '<div style="border:1px solid #e3ece6;border-radius:14px;overflow:hidden;background:#fff;display:flex;flex-direction:column">' +
       img +
       '<div style="padding:12px 14px;display:flex;flex-direction:column;gap:6px;flex:1">' +
-      (t ? (String(it.link || '').trim()
-          ? '<a href="' + e(String(it.link).trim()) + '" style="font-size:16px;font-weight:700;color:#12211a;text-decoration:none">' + e(t) + '</a>'
-          : '<b style="font-size:16px">' + e(t) + '</b>') : '') +
+      (t ? '<a href="/' + e(String(s.slug || '')) + '/' + e(String(it.slug || it.id || '')) + '" style="font-size:16px;font-weight:700;color:#12211a;text-decoration:none">' + e(t) + '</a>' : '') +
       (line ? '<span style="color:#4c6a58;font-size:13.5px;line-height:1.7">' + e(line) + '</span>' : '') +
       (price ? '<span style="font-weight:700;font-size:15px;color:#12211a">' + e(price) + '</span>' : '') +
       '<a class="btn btn-wa" href="' + waLink + '" rel="noopener" style="margin-top:auto;align-self:flex-start">' +
@@ -2517,7 +2539,7 @@ async function api(request, env, url) {
           lineAr: String(x.lineAr || '').slice(0, 300),
           lineEn: String(x.lineEn || '').slice(0, 300),
           image: String(x.image || ''),
-          link: String(x.link || '').trim().slice(0, 300),
+          slug: String(x.slug || '').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || String(x.id || ('it' + k)),
           price: String(x.price || '').trim().slice(0, 60),
           showPrice: x.showPrice !== false
         };
@@ -4645,6 +4667,32 @@ async function handleRequest(request, env, ctx) {
       /* قسم من اللوحة: /<slug>. بياخد أولوية على الملفات، ولو مفيش قسم بالاسم
          ده بنكمل عادي. القسم المخفي أو الفاضي مش بيتلاقى هنا، فبيرجع 404 من
          مسار الموقع العادي - مش صفحة فاضية. */
+      /* صفحة عنصر: /<قسم>/<عنصر>. */
+      {
+        const parts = path.replace(/^\//, '').split('/');
+        if (parts.length === 2 && parts[0] && parts[1]) {
+          const sdoc2 = await readSections(env);
+          const sec2 = liveSections(sdoc2).filter(function (x) { return String(x.slug).toLowerCase() === parts[0].toLowerCase(); })[0];
+          if (sec2) {
+            const it2 = (sec2.items || []).filter(function (x) { return String(x.slug || x.id).toLowerCase() === parts[1].toLowerCase(); })[0];
+            if (it2) {
+              const en2 = wantsEn(request);
+              const assetRes2 = await env.ASSETS.fetch(new Request(new URL('/index.html', request.url).toString(), { headers: request.headers }));
+              let h2 = await assetRes2.text();
+              const before2 = h2;
+              h2 = h2.replace('<section id="view-home">', '<section id="view-home" hidden>');
+              h2 = h2.replace('<section id="view-app" hidden></section>', '<section id="view-app" class="guide-page">' + itemPageBody(sec2, it2, en2, await waDigits(env, request).catch(function () { return ''; }), url.origin) + '</section>');
+              h2 = h2.replace(/<h1(\s[^>]*data-i18n-html="hero\.h1"[^>]*)>([\s\S]*?)<\/h1>/, '<div$1>$2</div>');
+              if (h2 !== before2) {
+                h2 = h2.replace('<html', '<html data-static-page="1"');
+                h2 = injectSectionNav(h2, sdoc2, en2);
+                const t2 = en2 ? (it2.titleEn || it2.titleAr) : (it2.titleAr || it2.titleEn);
+                return new Response(injectHead(h2, { title: t2 + ' | InShield', desc: String((en2 ? it2.lineEn : it2.lineAr) || '').slice(0, 155), image: url.origin + '/assets/img/og/inshield-share-1200x630.jpg' }, url.origin + path, false), { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=0, must-revalidate' } });
+              }
+            }
+          }
+        }
+      }
       const seg = path.replace(/^\//, '');
       if (seg && seg.indexOf('/') === -1 && RESERVED_PATHS.indexOf(seg.toLowerCase()) === -1) {
         const sdoc = await readSections(env);
