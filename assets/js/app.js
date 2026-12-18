@@ -4551,6 +4551,14 @@
     if (k === 'model' && parts[1] && parts[2]) return '/brands/' + parts[1] + '/' + parts[2] + q;
     return '/' + q;
   }
+  /* المسارات اللي السيرفر بيبنيها كاملة: /credits و/about و/privacy و/terms
+     وصفحات الأدلة. العميل مالوش نسخة منها، فأي تنقّل ليها لازم يبقى تنقّل
+     حقيقي في المتصفح، مش pushState. */
+  function isServerPath(p0) {
+    var p = String(p0 || '/').split('?')[0].split('#')[0].replace(/\/+$/, '') || '/';
+    return p === '/credits' || p === '/about' || p === '/privacy' || p === '/terms' || p.indexOf('/guides/') === 0;
+  }
+
   function hashForPath(path, search) {
     var p = String(path || '/').replace(/\/+$/, '') || '/';
     var q = search || '';
@@ -4566,7 +4574,7 @@
        بقايمة الموديلات (677 موديل) قبل ما الزائر يقراها. */
     /* نفس الحكاية لصفحات الأدلة والصفحات التعريفية: السيرفر بيبنيها كاملة،
        والعميل مالوش نسخة منها. من غير السطر ده كانت بتتبدل بقايمة الموديلات. */
-    if (p === '/credits' || p === '/about' || p === '/privacy' || p === '/terms' || p.indexOf('/guides/') === 0) return '';
+    if (isServerPath(p)) return '';
     var m = p.match(/^\/years\/(\d{4})$/);
     if (m) return '#/models/' + m[1] + q;
     var b = p.match(/^\/brands\/([^\/]+)$/);
@@ -4833,6 +4841,11 @@
       if (a.hasAttribute('download')) return;
       var href = a.getAttribute('href') || '';
       if (href.charAt(0) !== '/' || href.indexOf('//') === 0) return;
+      /* صفحة بيبنيها السيرفر: بنسيب المتصفح ينقل بنفسه. قبل كده كنا بنعمل
+         preventDefault وpushState، والـrouter مالوش نسخة من الصفحة، فالعنوان
+         في الشريط كان بيتغيّر والصفحة تفضل زي ما هي — لمسة تعمل صفر حاجة
+         والعنوان يقول إنها عملت. */
+      if (isServerPath(href)) return;
       e.preventDefault();
       goPath(href);
     });

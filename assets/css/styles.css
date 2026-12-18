@@ -747,7 +747,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .foot-brand img { height: 34px; width: auto; }
 .foot-brand p { font-size: var(--t2); color: var(--muted); margin-top: 8px; }
 .foot-nav { display: flex; flex-wrap: wrap; gap: 14px; font-size: var(--t2); color: var(--sf-other-05, #55635c); }
+@media (hover: hover) {
 .foot-nav a:hover { color: var(--green-soft); }
+}
 .copy { font-size: var(--t2); color: var(--sf-other-06, #6a7872); }
 
 /* mobile action bar */
@@ -1881,7 +1883,12 @@ html[dir="ltr"] .kp-legend .kp-dot { margin: 0 0 0 5px; }
 .foot-row:last-child { border-bottom: 0; }
 .fr-lab { display: block; font-size: var(--t1); font-weight: 700; color: var(--muted); }
 .foot-col .fr-val { display: block; padding: 1px 0 0; font-size: var(--t2); font-weight: 700; color: var(--sf-dark-33, #0f3d2a); overflow-wrap: anywhere; }
+/* الـhover على لمسة بيفضل معلّق على الموبايل: اللينك اللي اتلمس بيفضل أخضر
+   لحد ما حد يلمس حاجة تانية. القواعد دي للحاسوب بس، بشرط إن الجهاز بيعرف
+   يعمل hover فعلاً. */
+@media (hover: hover) {
 .foot-col .fr-val:hover { color: var(--green-soft); }
+}
 .foot-row .fr-val[data-fb] { font-size: var(--t1); font-weight: 700; word-break: break-all; }
 .rv-body { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
 .rv-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
@@ -1936,7 +1943,9 @@ html[dir="ltr"] .kp-legend .kp-dot { margin: 0 0 0 5px; }
 .foot-brand img { height: 30px; width: auto; }
 .foot-col h3 { font-size: var(--t2); font-weight: 700; margin-bottom: 8px; }
 .foot-col a { display: block; font-size: var(--t2); color: var(--sf-other-05, #55635c); padding: 4px 0; }
+@media (hover: hover) {
 .foot-col a:hover { color: var(--green-soft); }
+}
 .foot-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; border-top: 1px solid var(--line); }
 .foot-bottom .copy { margin-inline-end: auto; }
 .foot-social { display: flex; gap: 8px; }
