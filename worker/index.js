@@ -1623,20 +1623,6 @@ async function api(request, env, url) {
   const path = url.pathname.slice('/api/admin/'.length).replace(/\/+$/, '');
   const method = request.method.toUpperCase();
 
-  /* مؤقت: بيسأل إيه أسماء المستخدمين المخزنة، وبيرجّع بصمة SHA-256 لكل اسم
-     مش الاسم نفسه - عشان نعرف الاسم من غير ما نطلعه على الشبكة. بيتشال
-     بعد ما نستخدمه. */
-  if (path === '_diag9f3a2c' && method === 'GET') {
-    const us = await listUsers(env);
-    const enc = new TextEncoder();
-    const out = [];
-    for (const u of us) {
-      const d = await crypto.subtle.digest('SHA-256', enc.encode(String(u.user)));
-      out.push(Array.from(new Uint8Array(d)).map((b) => b.toString(16).padStart(2, '0')).join(''));
-    }
-    return jsonResp({ ok: true, n: us.length, h: out, created: (us[0] && us[0].created) || null, hashKind: String((us[0] && us[0].hash) || '').split('$').slice(0, 3).join('$') });
-  }
-
   if (path === 'login' && method === 'POST') {
     const ip = clientIp(request);
     if (globalLocked()) return jsonResp({ ok: false, error: 'الدخول مقفول مؤقتاً بعد محاولات كتير. جرّب بعد ساعة.' }, 429);
