@@ -1428,7 +1428,9 @@ function sectionBodyHtml(s, en, wa) {
     return '<div style="border:1px solid #e3ece6;border-radius:14px;overflow:hidden;background:#fff;display:flex;flex-direction:column">' +
       img +
       '<div style="padding:12px 14px;display:flex;flex-direction:column;gap:6px;flex:1">' +
-      (t ? '<b style="font-size:16px">' + e(t) + '</b>' : '') +
+      (t ? (String(it.link || '').trim()
+          ? '<a href="' + e(String(it.link).trim()) + '" style="font-size:16px;font-weight:700;color:#12211a;text-decoration:none">' + e(t) + '</a>'
+          : '<b style="font-size:16px">' + e(t) + '</b>') : '') +
       (line ? '<span style="color:#4c6a58;font-size:13.5px;line-height:1.7">' + e(line) + '</span>' : '') +
       (price ? '<span style="font-weight:700;font-size:15px;color:#12211a">' + e(price) + '</span>' : '') +
       '<a class="btn btn-wa" href="' + waLink + '" rel="noopener" style="margin-top:auto;align-self:flex-start">' +
@@ -2515,6 +2517,7 @@ async function api(request, env, url) {
           lineAr: String(x.lineAr || '').slice(0, 300),
           lineEn: String(x.lineEn || '').slice(0, 300),
           image: String(x.image || ''),
+          link: String(x.link || '').trim().slice(0, 300),
           price: String(x.price || '').trim().slice(0, 60),
           showPrice: x.showPrice !== false
         };
