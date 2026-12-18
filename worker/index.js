@@ -4842,12 +4842,6 @@ async function handleRequest(request, env, ctx) {
       if (path === '/garage.js') {
         return new Response(GARAGE_JS, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'no-store' } });
       }
-      /* صفحة اختبار للشهادة PDF: من غير تسجيل دخول ومن غير أي بيانات عملا -
-         سجل وهمي، والغرض إن حد يشوف الملف بيتعمل ولا لأ على المتصفح اللي معاه.
-         noindex، ومش متلينكة من أي حتة. */
-      if (path === '/cert-test') {
-        return new Response(certTestPage(), { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow' } });
-      }
       if (path === '/cert-pdf.js') {
         return new Response(CERT_PDF_JS, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
       }
@@ -5080,37 +5074,6 @@ function certPdfData(rec, num, rowsHtml, chips, left) {
   if (v(rec.plate)) rows.push(['رقم اللوحة', v(rec.plate), 'ltr']);
   if (at) rows.push(['تاريخ التركيب', fmt(at), 'ltr']);
   return { num: String(num || ''), rows: rows, chips: chips || [], left: left || null };
-}
-
-function certTestPage() {
-  const demo = {
-    num: '482913',
-    rows: [['الاسم', 'تجربة ديمو'], ['العربية', 'Mercedes-Benz G-Class 2025-2027'], ['رقم اللوحة', 'ABC 123', 'ltr'], ['تاريخ التركيب', '18 / 12 / 2026', 'ltr']],
-    chips: ['الشاشة الرئيسية', 'الكونسول الوسطي', 'التابلوه', 'تريم الطارة', 'إضاءة الصالون', 'المقاعد', 'الكونسول الخلفي', 'الابواب'],
-    left: { y: 4, m: 6, pct: 90 }
-  };
-  return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">' +
-    '<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">' +
-    '<title>اختبار شهادة PDF</title><style>body{font-family:system-ui,Tahoma,sans-serif;background:#eef2ef;color:#12211a;margin:0;padding:16px}' +
-    'h1{font-size:18px;margin:0 0 8px}.box{background:#fff;border-radius:14px;padding:14px;max-width:520px;margin:0 auto 14px}' +
-    'canvas{width:100%;height:auto;border:1px solid #dbe7df;border-radius:10px;display:block}' +
-    'button{font:inherit;padding:12px 18px;border-radius:12px;border:0;background:#1f8b45;color:#fff;font-weight:700;margin-top:10px}' +
-    '.out{font-size:14px;line-height:1.8}.err{color:#a11;white-space:pre-wrap;font-size:13px}</style></head><body>' +
-    '<div class="box"><h1>اختبار شهادة PDF</h1><p class="out" id="out">بيتجهز…</p>' +
-    '<button id="dl" type="button">نزّل الملف</button>' +
-    '<div style="margin-top:8px"><a id="tlink" hidden target="_blank" rel="noopener" style="color:#1f8b45;font-weight:700;font-size:13px">افتح الملف</a></div></div>' +
-    '<div class="box"><canvas id="cv"></canvas></div>' +
-    '<script src="/cert-pdf.js"></script><script>var D=' + JSON.stringify(demo) + ';' +
-    '(function(){var out=document.getElementById("out"),btn=document.getElementById("dl"),lk=document.getElementById("tlink");' +
-    'function run(){var bytes;' +
-    'try{bytes=window.inShieldCertPDFSync(D);}catch(e){out.className="err";out.textContent="خطأ في التجهيز: "+((e&&e.stack)||e);return null;}' +
-    'out.className="out";out.textContent="اتعمل ملف "+bytes.length+" بايت ("+Math.round(bytes.length/1024)+" كيلو).";return bytes;}' +
-    'var bytes=run();' +
-    'btn.addEventListener("click",function(){var b=bytes||run();if(!b)return;' +
-    'var blob=new Blob([b],{type:"application/pdf"});var url=URL.createObjectURL(blob);' +
-    'var a=document.createElement("a");a.href=url;a.download="warranty-test-"+D.num+".pdf";document.body.appendChild(a);a.click();' +
-    'setTimeout(function(){if(lk){lk.href=url;lk.hidden=false;}},700);});' +
-    '})();</script></body></html>';
 }
 
 async function warrantyList(env) {
