@@ -4458,6 +4458,17 @@
     var el = document.querySelector('meta[property="' + prop + '"]');
     if (el) el.setAttribute('content', val);
   }
+  /* نفس قواعد piecesPhrase في السيرفر: «قطعة واحدة»، «قطعتين»، «٣ إلى ١٠ قطع»،
+     وبعد كده «قطعة». الاتنين لازم يقولوا نفس الكلام، وإلا العنوان بيتغيّر
+     في المتصفح بعد ما السيرفر بعته. */
+  function piecesPhraseJs(n) {
+    var k = Number(n) || 0;
+    if (k === 1) return 'قطعة واحدة مقصوصة';
+    if (k === 2) return 'قطعتين مقصوصتين';
+    if (k >= 3 && k <= 10) return k + ' قطع مقصوصة';
+    return k + ' قطعة مقصوصة';
+  }
+
   function setPageMeta() {
     var EN = LANG === 'en';
     /* نفس الحقيقة اللي الراوتر بيمشي عليها: الـhash لو اللينك قديم،
@@ -4479,8 +4490,14 @@
         var yrs = windowLabel(m) || yearsLabel(m) || '';
         var n = pieceTotal(m.pieces);
         var some = (m.pieces || []).slice(0, 3).map(function (pc) { return pieceName(pc); }).filter(Boolean).join(EN ? ', ' : '، ');
-        title = EN ? ('Interior protection kit for ' + nm + (yrs ? ' ' + yrs : '') + ' — ' + n + ' pieces | InShield')
-                   : ('حماية ' + nm + (yrs ? ' ' + yrs : '') + ' — كيت من ' + n + ' قطع مقصوصة | إن شيلد');
+        /* نفس عنوان السيرفر بالحرف. قبل كده الكود ده كان بيرجّع الصيغة القديمة
+           («حماية … | إن شيلد») فوق العنوان الجديد اللي السيرفر بعته، وجوجل
+           بيشغّل الجافاسكريبت، فالتغيير كان بيضيع في القراءة اللي فيها JS. */
+        title = !n
+          ? (EN ? ('Interior protection film ' + nm + (yrs ? ' ' + yrs : '') + ' — pre-cut to fit')
+                : ('فيلم حماية داخلي ' + nm + (yrs ? ' ' + yrs : '') + ' — كيت مقصوص على المقاس'))
+          : (EN ? ('Interior protection film ' + nm + (yrs ? ' ' + yrs : '') + ' — kit of ' + n + ' pre-cut pieces')
+                : ('فيلم حماية داخلي ' + nm + (yrs ? ' ' + yrs : '') + ' — كيت من ' + piecesPhraseJs(n)));
         desc = EN ? ('Pre-cut TPU interior protector for ' + nm + (yrs ? ' ' + yrs : '') + ': ' + n + ' pieces' + (some ? ' including ' + some : '') + '. Cut to fit, clear, no trimming.')
                   : ('كيت حماية داخلية لـ ' + nm + (yrs ? ' ' + yrs : '') + ': كيت من ' + n + ' قطع مقصوصة على المقاس' + (some ? ' زي ' + some : '') + '. فيلم TPU شفاف بيحمي من الخدوش.');
       }
