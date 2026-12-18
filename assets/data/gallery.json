@@ -1,61 +1,53 @@
 {
- "items": [
-  {
-   "type": "video",
-   "src": "assets/video/work-1.mp4",
-   "poster": "assets/video/work-1.jpg",
-   "capAr": "",
-   "capEn": "",
-   "model": ""
-  },
-  {
-   "type": "video",
-   "src": "assets/video/work-2.mp4",
-   "poster": "assets/video/work-2.jpg",
-   "capAr": "",
-   "capEn": "",
-   "model": ""
-  },
-  {
-   "type": "video",
-   "src": "assets/video/work-3.mp4",
-   "poster": "assets/video/work-3.jpg",
-   "capAr": "",
-   "capEn": "",
-   "model": ""
-  },
-  {
-   "type": "video",
-   "src": "assets/video/work-4.mp4",
-   "poster": "assets/video/work-4.jpg",
-   "capAr": "",
-   "capEn": "",
-   "model": ""
-  },
-  {
-   "type": "video",
-   "src": "assets/video/work-5.mp4",
-   "poster": "assets/video/work-5.jpg",
-   "capAr": "",
-   "capEn": "",
-   "model": ""
-  },
-  {
-   "type": "video",
-   "src": "assets/media/inshield-film.mp4",
-   "poster": "assets/media/inshield-film-poster.jpg",
-   "capAr": "فيلم إن شيلد",
-   "capEn": "The InShield film",
-   "model": ""
-  },
-  {
-   "type": "photo",
-   "src": "assets/media/inshield-logo.jpg",
-   "capAr": "شعار إن شيلد",
-   "capEn": "The InShield logo",
-   "model": "",
-   "fit": "contain"
-  }
- ],
- "note": "سابقة الأعمال. كل عنصر: {type: photo|video|fb, src, poster, capAr, capEn, model}. type=fb هو فيديو من صفحة المحل على فيسبوك: بيتعرض بمشغّل فيسبوك نفسه من اللينك، من غير تحميل ولا رفع، والسكربت بيتحمّل بس لما القسم يقرب من الشاشة. إضافة فيديو جديد = سطر واحد هنا بلينك الفيديو نفسه (مش لينك الصفحة). الفيديو المحلي (type=video) لازم يكون معاه poster وإلا الصف بيتشال."
+  "items": [
+    {
+      "type": "video",
+      "src": "assets/video/work-1.mp4",
+      "poster": "assets/video/work-1.jpg",
+      "capAr": "",
+      "capEn": "",
+      "model": ""
+    },
+    {
+      "type": "video",
+      "src": "assets/video/work-2.mp4",
+      "poster": "assets/video/work-2.jpg",
+      "capAr": "",
+      "capEn": "",
+      "model": ""
+    },
+    {
+      "type": "video",
+      "src": "assets/video/work-3.mp4",
+      "poster": "assets/video/work-3.jpg",
+      "capAr": "",
+      "capEn": "",
+      "model": ""
+    },
+    {
+      "type": "video",
+      "src": "assets/video/work-5.mp4",
+      "poster": "assets/video/work-5.jpg",
+      "capAr": "",
+      "capEn": "",
+      "model": ""
+    },
+    {
+      "type": "video",
+      "src": "assets/media/inshield-film.mp4",
+      "poster": "assets/media/inshield-film-poster.jpg",
+      "capAr": "فيلم إن شيلد",
+      "capEn": "The InShield film",
+      "model": ""
+    },
+    {
+      "type": "photo",
+      "src": "assets/media/inshield-logo.jpg",
+      "capAr": "شعار إن شيلد",
+      "capEn": "The InShield logo",
+      "model": "",
+      "fit": "contain"
+    }
+  ],
+  "note": "سابقة الأعمال. كل عنصر: {type: photo|video|fb, src, poster, capAr, capEn, model}. type=fb هو فيديو من صفحة المحل على فيسبوك: بيتعرض بمشغّل فيسبوك نفسه من اللينك، من غير تحميل ولا رفع، والسكربت بيتحمّل بس لما القسم يقرب من الشاشة. إضافة فيديو جديد = سطر واحد هنا بلينك الفيديو نفسه (مش لينك الصفحة). الفيديو المحلي (type=video) لازم يكون معاه poster وإلا الصف بيتشال."
 }

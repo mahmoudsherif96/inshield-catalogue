@@ -3047,7 +3047,10 @@ html[lang="en"] .nm-lat { display: none; }
   border: 0 !important; padding: 0; }
 .ki-contacts { justify-content: flex-start; }
 /* صفحة الكيت عندها دوايرها، فالشريط اللاصق بيتشال عشان مايبقاش فيه تواصل مكرر */
-body:has(.ki-contacts) .mobile-bar { display: none; }
+/* الشريط السفلي كان بيتشال على صفحات الكيت لأن الصفحة فيها صف تواصل جوه البانل.
+   النتيجة إن الصفحة الوحيدة اللي الزائر فيها اختار الكيت بقت الوحيدة اللي مفيهاش
+   تواصل ثابت. الصف جوه البانل بيفضل، والشريط بيرجع. */
+body:has(.ki-contacts) .page { padding-bottom: 8px; }
 /* تفصيل الكيت أكبر عشان الرسمة تتقرا */
 .kp-piece-art { height: 92px; }
 @media (max-width: 420px) { .kp-break-grid { grid-template-columns: 1fr; }

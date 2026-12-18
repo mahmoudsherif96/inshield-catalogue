@@ -2962,7 +2962,13 @@
 
   /* آخر الكارت مش سعر: طرق التواصل الأربعة اللي صاحب المحل سمّاها.
      صغيرة وهادية، عشان الاسم والرسم يفضلوا هم اللي بيتقروا الأول. */
+  /* اتشالت من الكروت: كل كارت موديل كان بيكرر «WhatsApp · Facebook · الرقم» كنص
+     تحت الصورة، ٦٧٧ مرة في شبكة الموديلات. القاعدة اللي اتفقنا عليها: وسيلة
+     التواصل أيقونات بس، ومكانها ثابت في الشريط السفلي. الكارت بيرجّع فاضي،
+     والنداءات زي ما هي. */
   function contactRow() {
+    return '';
+    /* eslint-disable no-unreachable */
     var c = (window.INSHIELD_CONFIG && window.INSHIELD_CONFIG.contact) || {};
     var wa = c.whatsapp ? '<a class="mc-c" href="https://wa.me/' + esc(c.whatsapp) + '" target="_blank" rel="noopener" aria-label="WhatsApp">WhatsApp</a>' : '';
     var tel = c.phoneIntl ? '<a class="mc-c" href="tel:' + esc(c.phoneIntl) + '" aria-label="' + esc(c.phoneDisplay) + '" dir="ltr">' + esc(c.phoneDisplay) + '</a>' : '';
