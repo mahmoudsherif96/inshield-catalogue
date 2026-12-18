@@ -3724,7 +3724,15 @@ function pieceTotal(pieces) {
   return seen.size;
 }
 
-function headFor(kind, cat, hit, index) {
+/* لغة الصفحة من الكوكي: العنوان والوصف بيتكتبوا على السيرفر، فلو الزائر
+   مختار الإنجليزي لازم العنوان يوصله إنجليزي من أول بايت مش بعد ما الجافاسكريبت
+   يشتغل. الكوكي هي نفسها اللي app.js بيقراها (inshield_lang). */
+function wantsEn(request) {
+  const c = request.headers.get('cookie') || '';
+  return /(?:^|;\s*)inshield_lang=en(?:;|$)/.test(c);
+}
+
+function headFor(kind, cat, hit, index, en) {
   const ORIGIN = 'https://inshield-catalogue.inshield-eg.workers.dev';
   if (kind.kind === 'model' && hit) {
     const b = hit.brand, m = hit.model;
@@ -3777,7 +3785,17 @@ function headFor(kind, cat, hit, index) {
     search: ['بحث قطع الحماية — إن شيلد', 'دوّر على عربيتك أو على قطعة حماية معينة.'],
     credits: ['حقوق الصور — إن شيلد', 'مصادر صور الكابينة، ورسمات الكيت، وتقييمات العملاء، وأسماء الماركات وشعاراتها.']
   };
-  const pair = names[kind.kind === 'section' ? kind.name : 'models'] || names.models;
+  const namesEn = {
+    brands: ['Car makes - pre-cut protection kits | InShield', 'Browse every make we cut an interior protection kit for, and get to your model.'],
+    models: ['All car models - interior protection kits | InShield', 'Every car model: TPU interior protection cut to fit. Search by car or by piece.'],
+    electric: ['Electric cars - interior protection kits | InShield', 'TPU interior protection cut to fit for the electric cars we cover.'],
+    material: ['The film - InShield protection', 'The film we cut to your car: clear TPU that guards against scratches.'],
+    work: ['Our work | InShield', "Photos of InShield's work: interior protection kits on real cars."],
+    search: ['Search protection pieces | InShield', 'Find your car, or a specific protection piece.'],
+    credits: ['Image credits | InShield', 'Where the cabin photos, kit drawings, customer reviews and brand names and logos come from.']
+  };
+  const table = en ? namesEn : names;
+  const pair = table[kind.kind === 'section' ? kind.name : 'models'] || table.models;
   return { title: pair[0], desc: pair[1], image: ORIGIN + '/assets/img/og/inshield-share-1200x630.jpg', noindex: kind.kind === 'section' && kind.name === 'search' };
 }
 
@@ -3845,7 +3863,7 @@ async function serveRoute(env, request, url, memo) {
      المحتوى (script-src 'self') ما بتوقفش حاجة. */
   html = html.replace('</body>', routeMapTag(cat) + '\n</body>');
   const notFound = !kind || (kind.kind !== 'section' && kind.kind !== 'year' && !hit) || (kind.kind === 'brand' && !hit);
-  const head = headFor(kind || { kind: 'models' }, cat, hit, index);
+  const head = headFor(kind || { kind: 'models' }, cat, hit, index, wantsEn(request));
   if (notFound) {
     const body = injectHead(html, {
       title: 'الصفحة مش موجودة — إن شيلد',
@@ -3892,9 +3910,10 @@ async function guidePage(env, request, url, path) {
   if (html === before) {
     return new Response('guide shell mismatch', { status: 500, headers: { 'cache-control': 'no-store' } });
   }
+  const en = wantsEn(request);
   const head = {
-    title: g.title,
-    desc: g.desc,
+    title: (en && g.titleEn) || g.title,
+    desc: (en && g.descEn) || g.desc,
     image: url.origin + '/assets/img/og/inshield-share-1200x630.jpg'
   };
   return new Response(injectHead(html, head, url.origin + path, false), {

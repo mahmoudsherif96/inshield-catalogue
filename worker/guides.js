@@ -9,6 +9,8 @@ export const GUIDES = {
   'guides/interior-protection': {
     title: 'فيلم حماية داخلي — إيه اللي بيحميه في عربيتك | إن شيلد',
     desc: 'الفيلم بيحمي الشاشات والعدادات والبيانو بلاك من الخدوش اليومية. إيه اللي بيعمله، وإيه اللي مش بيعمله، وبيركب إزاي.',
+    titleEn: 'What the kit protects in your car | InShield',
+    descEn: 'The film protects the screens, the cluster and the piano black from everyday scratches. What it does, what it does not do, and how it fits.',
     body: `<article class="guide">
 <h1 data-i18n="guide.protect.h1">إيه اللي الكيت بيحميه في عربيتك؟</h1>
 <p data-i18n="guide.protect.p1">أول حاجة بتتخربش في العربية مش بابها. الشاشة. وبعدها العدّاد. وبعدهم الكونسول اللامع اللي بينوّر من أول يوم.</p>
@@ -35,6 +37,8 @@ export const GUIDES = {
   'guides/which-kit-fits': {
     title: 'إزاي تعرف الكيت اللي على مقاس عربيتك؟ | إن شيلد',
     desc: 'الماركة والموديل والسنة والفئة: إيه اللي بيحدد الكيت، وإيه اللي تبعته على واتساب لو مش متأكد.',
+    titleEn: 'How to find the kit that fits your car | InShield',
+    descEn: 'Make, model, year and trim: what decides the kit, and what to send us on WhatsApp if you are not sure.',
     body: `<article class="guide">
 <h1 data-i18n="guide.fit.h1">إزاي تعرف الكيت اللي على مقاس عربيتك؟</h1>
 <p data-i18n="guide.fit.p1">أربع حاجات بتحدد الكيت: الماركة، والموديل، والسنة، والفئة. تلاتة منهم سهلة، والرابعة هي اللي بتوقف الناس عندنا على واتساب.</p>
@@ -63,6 +67,8 @@ export const GUIDES = {
   about: {
     title: 'من نحن — إن شيلد',
     desc: 'إن شيلد بتعمل فيلم حماية داخلي للعربيات، مقصوص على مقاس الموديل بالظبط: الشاشة والعدادات والبيانو بلاك.',
+    titleEn: 'About us | InShield',
+    descEn: 'InShield makes interior protection film for cars, cut to fit the exact model: the screen, the instrument cluster and the piano black.',
     body: `<article class="guide">
 <h1 data-i18n="about.h1">إحنا مين</h1>
 <p data-i18n="about.p1">إن شيلد بتعمل حاجة واحدة: فيلم حماية داخلي للعربيات، مقصوص على مقاس الموديل بالظبط.</p>
@@ -78,6 +84,8 @@ export const GUIDES = {
   privacy: {
     title: 'سياسة الخصوصية — إن شيلد',
     desc: 'إيه اللي الموقع بيعرفه عنك وإيه اللي بيعدّه: مفيش حساب، مفيش كوكيز للزائر، وتحليلات مجمّعة بس.',
+    titleEn: 'Privacy policy | InShield',
+    descEn: 'What the site knows about you and what it counts: no account, no cookies for visitors, aggregate analytics only.',
     body: `<article class="guide">
 <h1 data-i18n="privacy.h1">سياسة الخصوصية</h1>
 <p data-i18n="privacy.p1">إحنا مش بنطلب منك تسجّل ولا تعمل حساب عشان تشوف الموقع. بتفتح، بتشوف، وبتمشي.</p>
@@ -100,6 +108,8 @@ export const GUIDES = {
   terms: {
     title: 'الشروط والأحكام — إن شيلد',
     desc: 'شروط التعامل مع إن شيلد: الضمان خمس سنين، والشحن لكل محافظات مصر، والأسعار بتتأكد على واتساب.',
+    titleEn: 'Terms & conditions | InShield',
+    descEn: 'The terms for dealing with InShield: a five-year warranty, shipping to every governorate in Egypt, and prices confirmed on WhatsApp.',
     body: `<article class="guide">
 <h1 data-i18n="terms.h1">الشروط والأحكام</h1>
 <p data-i18n="terms.p1">دي شروط التعامل مع إن شيلد: الضمان، والشحن، والأسعار.</p>
