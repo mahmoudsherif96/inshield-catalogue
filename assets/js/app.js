@@ -4666,6 +4666,21 @@
       title = label + (EN ? ' — interior protection kits | InShield' : ' — كيتات حماية داخلية | إن شيلد');
       desc = EN ? (label + ': pre-cut TPU interior protector for every model we cover. Search by car or piece.')
                 : (label + ': حماية داخلية TPU مقصوصة على المقاس لكل موديل عندنا. دوّر بالعربية أو بالقطعة.');
+    } else if (kind === 'work' || kind === 'credits' || kind === 'material') {
+      /* الصفحات دي السيرفر بيدّيها عنوانها الصح، وبعدين الأبلكيشن كان بيرجّع
+         عنوان الموقع العام عليها لما بياخد المسار. نفس عناوين السيرفر هنا. */
+      var sec = {
+        work: ['شغلنا — إن شيلد', 'Our work | InShield',
+               'صور من شغل إن شيلد: كيتات حماية داخلية على عربيات حقيقية.',
+               "Photos of InShield's work: interior protection kits on real cars."],
+        credits: ['حقوق الصور — إن شيلد', 'Image credits | InShield',
+                  'مصادر صور الكابينة، ورسمات الكيت، وتقييمات العملاء، وأسماء الماركات وشعاراتها.',
+                  'Where the cabin photos, kit drawings, customer reviews and brand names and logos come from.'],
+        material: ['الفيلم — حماية إن شيلد', 'The film | InShield',
+                   'الفيلم اللي بنقصّه على مقاس عربيتك: TPU شفاف بيحمي من الخدوش.',
+                   'The film we cut to your car: clear TPU that guards against scratches.']
+      }[kind];
+      if (sec) { title = EN ? sec[1] : sec[0]; desc = EN ? sec[3] : sec[2]; }
     }
     /* علامات العزل ثنائي الاتجاه اللي بتحطها windowLabel مش مكانها في عنوان
        جوجل ولا في الوصف؛ بتتشال هنا عشان العنوان يطلع نص نضيف. */
