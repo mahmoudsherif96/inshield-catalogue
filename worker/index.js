@@ -1434,7 +1434,35 @@ function injectSectionNav(html, doc, en) {
 }
 /* صفحة فحص الضمان: مربع واحد، زرار واحد، ونتيجة واحدة. مفيش قايمة ومفيش
    عدّاد ومفيش أي حاجة بتقول إن فيه سجل تاني بالاسم اللي اتكتب. */
-function warrantyCheckBody() {
+/* صفحة الجراج: نفس الحكاية، النص بيتكتب باللغة المختارة وقت الطلب. */
+function garageBody(en) {
+  if (en) {
+    return '<article class="guide"><h1>Your garage</h1>' +
+      '<p>The cars you saved are kept in this browser, on your own device. No account, no upload, and if you clear your browser data the garage empties.</p>' +
+      '<div id="garageList" style="margin-top:16px"></div></article>';
+  }
+  return '<article class="guide"><h1>الجراج</h1>' +
+    '<p>العربيات اللي حفظتها، محفوظة في المتصفح بتاعك انت. مفيش حساب ومفيش رفع، ولو مسحت بيانات المتصفح الجراج بيفضى.</p>' +
+    '<div id="garageList" style="margin-top:16px"></div></article>';
+}
+
+function warrantyCheckBody(en) {
+  /* النص بيتكتب باللغة اللي العميل اختارها وقت الطلب. الصفحة دي مبنيّة على
+     السيرفر، فلو النص عربي هنا وفيه data-i18n على القايمة بس، الصفحة بترجع
+     عربي في نص فيلم إنجليزي. */
+  if (en) {
+    return '<article class="guide">' +
+      '<h1>Warranty check</h1>' +
+      '<p>Type the car plate or the phone number the fitting was booked with, and we will show you the warranty record: the car, the pieces, the fitting date and how much of the five years is left.</p>' +
+      '<form id="wc" style="margin:18px 0;display:flex;gap:8px;flex-wrap:wrap">' +
+      '<input id="wcq" type="text" inputmode="text" autocomplete="off" placeholder="Plate or phone number" style="flex:1 1 240px;padding:12px 14px;border:1px solid #dbe7df;border-radius:10px;font:inherit">' +
+      '<button class="btn" type="submit" id="wcgo" style="padding:12px 20px">Check</button>' +
+      '</form>' +
+      '<p id="wcerr" class="err"></p>' +
+      '<div id="wcres"></div>' +
+      '<p class="muted" style="margin-top:18px">If nothing comes up, the number is not on our records or it is written differently. Message us on WhatsApp and we will look it up with you.</p>' +
+      '</article>';
+  }
   return '<article class="guide">' +
     '<h1>فحص الضمان</h1>' +
     '<p>اكتب رقم لوحة العربية أو رقم التليفون اللي اتعمل بيه التركيب، وهنقولك سجل الضمان بتاعك: العربية، والقطع، وتاريخ التركيب، وفاضل من الخمس سنين قد إيه.</p>' +
@@ -4892,7 +4920,7 @@ async function handleRequest(request, env, ctx) {
         let html = await assetRes.text();
         const before = html;
         html = html.replace('<section id="view-home">', '<section id="view-home" hidden>');
-        html = html.replace('<section id="view-app" hidden></section>', '<section id="view-app" class="guide-page"><article class="guide"><h1>الجراج</h1><p>العربيات اللي حفظتها، محفوظة في المتصفح بتاعك انت. مفيش حساب ومفيش رفع، ولو مسحت بيانات المتصفح الجراج بيفضى.</p><div id="garageList" style="margin-top:16px"></div></article></section>');
+        html = html.replace('<section id="view-app" hidden></section>', '<section id="view-app" class="guide-page">' + garageBody(wantsEn(request)) + '</section>');
         html = html.replace(/<h1(\s[^>]*data-i18n-html="hero\.h1"[^>]*)>([\s\S]*?)<\/h1>/, '<div$1>$2</div>');
         if (html === before) return new Response('garage shell mismatch', { status: 500, headers: { 'cache-control': 'no-store' } });
         html = html.replace('<html', '<html data-static-page="1"');
