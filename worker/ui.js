@@ -679,6 +679,139 @@ document.getElementById('spublish').addEventListener('click',async function(){
   loadSlides();
 });
 
+/* ---- الأسئلة الشائعة ----
+   صف واحد بيتفتح في المرة. السؤال بس هو اللي ظاهر في القايمة؛ الجواب جوه.
+   الصف الفاضي ما بيتحفظش: اللوحة بتقول إيه الناقص والسيرفر بيرفضه كمان. */
+var FQ={items:[],effective:null,shipped:null,published:null,open:null};
+function fqDirty(){
+  if(!FQ.effective)return false;
+  return JSON.stringify(FQ.items)!==JSON.stringify(FQ.effective);
+}
+function fqState(){
+  var el=document.getElementById('fqstate');if(!el)return;
+  var d=fqDirty();
+  el.className='tstate'+(d?' dirty':'');
+  el.textContent=d?'فيه تغييرات لسه ما نزلتش على الموقع':'الأسئلة اللي على الموقع هي اللي شايفها';
+}
+function fqEsc(v){return h(v==null?'':String(v));}
+function paintFaq(){
+  var d=document.getElementById('fqlist');if(!d)return;
+  if(!FQ.items.length){
+    d.innerHTML='<p class="muted">مفيش أسئلة. دوس «ضيف سؤال».</p>';
+  }else{
+    d.innerHTML=FQ.items.map(function(x,i){
+      var open=(FQ.open===i);
+      var q=String(x.q||'').trim();
+      return '<div class="fqrow'+(open?' on':'')+'">'+
+        '<button type="button" class="fqhead" data-toggle="'+i+'">'+
+          '<span class="fqnum">'+(i+1)+'</span>'+
+          '<span class="fqt">'+(q?fqEsc(q):'<em class="muted">سؤال من غير كلام</em>')+'</span>'+
+          '<span class="fqcar">'+(open?'▲':'▼')+'</span>'+
+        '</button>'+
+        (open?'<div class="fqbody">'+
+          '<label>السؤال</label><input data-q="'+i+'" maxlength="160" value="'+fqEsc(x.q)+'">'+
+          '<label style="margin-top:8px">الجواب</label><textarea data-a="'+i+'" rows="3" maxlength="700">'+fqEsc(x.a)+'</textarea>'+
+          '<div class="fqacts">'+
+            '<button type="button" class="ghost" data-up="'+i+'"'+(i===0?' disabled':'')+'>↑ فوق</button>'+
+            '<button type="button" class="ghost" data-down="'+i+'"'+(i===FQ.items.length-1?' disabled':'')+'>↓ تحت</button>'+
+            '<button type="button" class="danger" data-del="'+i+'">شيل السؤال</button>'+
+          '</div>'+
+        '</div>':'')+
+      '</div>';
+    }).join('');
+  }
+  var c=document.getElementById('fqcount');
+  if(c)c.textContent=FQ.items.length?('الأسئلة: '+FQ.items.length):'';
+  [].forEach.call(d.querySelectorAll('[data-toggle]'),function(b){
+    b.addEventListener('click',function(){
+      var i=+b.getAttribute('data-toggle');
+      FQ.open=(FQ.open===i?null:i);
+      paintFaq();
+    });
+  });
+  [].forEach.call(d.querySelectorAll('[data-q]'),function(el){
+    el.addEventListener('input',function(){
+      var i=+el.getAttribute('data-q');
+      if(FQ.items[i]){FQ.items[i].q=el.value;fqState();
+        var t=el.closest('.fqrow').querySelector('.fqt');
+        if(t)t.textContent=el.value.trim()||'سؤال من غير كلام';}
+    });
+  });
+  [].forEach.call(d.querySelectorAll('[data-a]'),function(el){
+    el.addEventListener('input',function(){
+      var i=+el.getAttribute('data-a');
+      if(FQ.items[i]){FQ.items[i].a=el.value;fqState();}
+    });
+  });
+  [].forEach.call(d.querySelectorAll('[data-up]'),function(b){
+    b.addEventListener('click',function(){
+      var i=+b.getAttribute('data-up');if(i<1)return;
+      var a=FQ.items.slice();var t=a[i-1];a[i-1]=a[i];a[i]=t;FQ.items=a;FQ.open=i-1;paintFaq();fqState();
+    });
+  });
+  [].forEach.call(d.querySelectorAll('[data-down]'),function(b){
+    b.addEventListener('click',function(){
+      var i=+b.getAttribute('data-down');if(i>=FQ.items.length-1)return;
+      var a=FQ.items.slice();var t=a[i+1];a[i+1]=a[i];a[i]=t;FQ.items=a;FQ.open=i+1;paintFaq();fqState();
+    });
+  });
+  [].forEach.call(d.querySelectorAll('[data-del]'),function(b){
+    b.addEventListener('click',function(){
+      var i=+b.getAttribute('data-del');
+      if(b.dataset.armed!=='1'){
+        b.dataset.armed='1';b.textContent='متأكد؟ شيل السؤال';
+        setTimeout(function(){if(b.isConnected){b.dataset.armed='0';b.textContent='شيل السؤال';}},4000);
+        return;
+      }
+      FQ.items.splice(i,1);FQ.open=null;paintFaq();fqState();
+      toast('اتشال من الشاشة — احفظ أو انشر عشان يتمسح من الموقع');
+    });
+  });
+  fqState();
+}
+async function loadFaq(){
+  var j=await api('faq');
+  if(!j||!j.ok)return;
+  FQ.shipped=j.shipped||[];FQ.published=j.published||null;
+  FQ.effective=j.published||j.shipped||[];
+  FQ.items=(j.draft||j.effective||j.shipped||[]).map(function(x){return {id:x.id,q:x.q,a:x.a};});
+  FQ.open=null;
+  paintFaq();
+}
+document.getElementById('fqadd').addEventListener('click',function(){
+  FQ.items.push({id:'faq-'+Date.now().toString(36),q:'',a:''});
+  FQ.open=FQ.items.length-1;
+  paintFaq();
+});
+document.getElementById('fqsave').addEventListener('click',async function(){
+  var b=this,err=document.getElementById('fqerr');err.textContent='';b.disabled=true;
+  var j=await api('faq/draft',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:FQ.items})});
+  b.disabled=false;
+  if(j&&j.ok){toast('الأسئلة اتحفظت في المسودة');loadFaq();}
+  else err.textContent=(j&&j.error)||'مش عارف أحفظ';
+});
+document.getElementById('fqreset').addEventListener('click',async function(){
+  var j=await api('faq/reset',{method:'POST',headers:{'content-type':'application/json'},body:'{}'});
+  if(j&&j.ok){toast('رجعت للأسئلة اللي على الموقع — لسه في المسودة، انشر لو عايز تثبتها');loadFaq();}
+  else toast((j&&j.error)||'مش عارف');
+});
+document.getElementById('fqdiscard').addEventListener('click',async function(){
+  var j=await api('faq/discard',{method:'POST',headers:{'content-type':'application/json'},body:'{}'});
+  if(j&&j.ok){toast('اتمسحت التعديلات');loadFaq();}
+  else toast((j&&j.error)||'مش عارف');
+});
+document.getElementById('fqpublish').addEventListener('click',async function(){
+  var b=this,e=document.getElementById('fqpubout'),err=document.getElementById('fqerr');
+  err.textContent='';b.disabled=true;
+  var j=await api('faq/publish',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:FQ.items})});
+  b.disabled=false;
+  if(!j||!j.ok){e.className='pub on';e.innerHTML='<p class="err">'+h((j&&j.error)||'النشر فشل')+'</p>';return;}
+  e.className='pub on';
+  e.innerHTML=pubOk(j,'الأسئلة اتحفظت في الريبو واتنشرت.','الأسئلة اتنشرت على الموقع.')+
+    '<p class="muted" style="margin-top:8px">وقت النشر: '+new Date(j.publishedAt).toLocaleDateString('ar-EG',{dateStyle:'short'})+' · الصفحة بتتغير بعد الديبلوي أو بعد دقيقة، اعمل ريفريش.</p>';
+  loadFaq();
+});
+
 /* ---- الخطوط ----
    FN.local هي اللي في الشاشة، FN.effective هي اللي الموقع شايفها دلوقتي.
    الحفظ بيروح للمسودة، والنشر هو اللي بيغيّر /fonts.css على الموقع. */
@@ -1380,7 +1513,7 @@ function permLabel(id){
   for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i].ar;
   return id;
 }
-var AREA_LABEL={cars:'العربيات',pieces:'قطع الكيت',photos:'صور الداخلية',featured:'الأكثر مبيعاً',reviews:'التقييمات',home:'أقسام الرئيسية',theme:'ألوان الموقع',fonts:'الخطوط',slider:'السلايدر',gallery:'سابقة الأعمال',views:'العدّاد',account:'حسابي',team:'الفريق'};
+var AREA_LABEL={cars:'العربيات',pieces:'قطع الكيت',photos:'صور الداخلية',featured:'الأكثر مبيعاً',reviews:'التقييمات',home:'أقسام الرئيسية',theme:'ألوان الموقع',fonts:'الخطوط',faq:'الأسئلة الشائعة',slider:'السلايدر',gallery:'سابقة الأعمال',views:'العدّاد',account:'حسابي',team:'الفريق'};
 function showArea(id){
   [].forEach.call(document.querySelectorAll('.area'),function(a){a.classList.toggle('on',a.getAttribute('data-area')===id);});
   [].forEach.call(document.querySelectorAll('#anav [data-go]'),function(b){b.classList.toggle('on',b.getAttribute('data-go')===id);});
@@ -1592,6 +1725,7 @@ document.getElementById('uadd').addEventListener('submit',async function(ev){
   if(has('cars.add')||has('cars.edit')||has('cars.media')||has('cars.pieces'))loadModels();
   if(has('theme.edit')||has('theme.publish'))loadTheme();
   if(has('fonts.edit')||has('fonts.publish'))loadFonts();
+  if(has('faq.edit')||has('faq.publish'))loadFaq();
   if(has('slider.edit')||has('slider.publish')){loadSlides();bindSlideFiles();}
   if(has('gallery.edit')||has('gallery.publish')){loadGalleryPanel();bindGalleryFiles();gTypeSync();}
   if(has('reviews.edit'))loadReviews();
@@ -1648,6 +1782,19 @@ section{margin:18px 0}
 .drop{border:1px dashed var(--line2);border-radius:14px;padding:16px;text-align:center;color:var(--muted);cursor:pointer;background:#07160e}
 .drop.has{border-style:solid;border-color:var(--green);color:var(--txt)}
 .drop img{max-width:100%;max-height:180px;border-radius:10px;display:block;margin:0 auto 8px}
+.fqrow{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-bottom:8px;overflow:hidden}
+.fqrow.on{border-color:var(--accent)}
+.fqhead{display:flex;align-items:center;gap:10px;width:100%;text-align:right;background:none;border:0;color:var(--txt);padding:12px 14px;font:inherit;cursor:pointer}
+.fqnum{flex:0 0 auto;width:24px;height:24px;border-radius:8px;background:rgba(47,180,90,.14);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.fqt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.fqcar{flex:0 0 auto;color:var(--muted);font-size:11px}
+.fqbody{padding:0 14px 14px;border-top:1px solid var(--line)}
+.fqbody label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
+.fqbody input,.fqbody textarea{width:100%;background:#04120b;border:1px solid var(--line);border-radius:8px;color:var(--txt);padding:8px 10px;font:inherit;font-size:14px}
+.fqbody textarea{resize:vertical}
+.fqacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.fqacts .danger{margin-inline-start:auto;background:rgba(255,86,86,.12);border:1px solid rgba(255,86,86,.45);color:#ff9b9b;border-radius:10px;padding:8px 14px;font:inherit;cursor:pointer}
+.fqacts .danger[data-armed="1"]{background:rgba(255,86,86,.24);color:#fff}
 .draft{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--panel)}
 .draft img{width:74px;height:52px;object-fit:cover;border-radius:8px;background:#000}
 .draft .n{flex:1;min-width:0}
@@ -1960,6 +2107,28 @@ border-radius:12px;padding:10px;background:var(--panel)}
       <div class="pub" id="tpubout"></div>
     </section>
   </div>
+  <div class="area" data-area="faq">
+  <section class="card" data-perm="faq.edit,faq.publish">
+    <h2>الأسئلة الشائعة</h2>
+    <p class="muted" style="margin:0 0 12px">الأسئلة اللي في آخر الصفحة الرئيسية، بالترتيب اللي تحت. السؤال بس هو اللي ظاهر على الموقع؛ الجواب بيتفتح لما حد يدوس عليه. التعديل بيتحفظ في مسودة الأول — الموقع ما بيتغيرش غير لما تدوس «انشر على الموقع».</p>
+    <div id="fqlist"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+      <button class="ghost" id="fqadd" type="button">ضيف سؤال</button>
+      <span class="muted" id="fqcount"></span>
+    </div>
+    <p class="err" id="fqerr"></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px">
+      <button class="primary" id="fqsave" type="button">احفظ في المسودة</button>
+      <button id="fqpublish" data-need-perm="faq.publish" type="button">انشر على الموقع</button>
+      <p class="muted" style="margin:8px 0 0">التغيير بيبان على الموقع خلال دقيقتين على الأكثر. استنى شوية واعمل ريفريش للصفحة، مش تدوس «انشر» تاني.</p>
+      <button class="ghost" id="fqreset" data-need-perm="faq.edit" type="button">رجّع المنشور</button>
+      <button class="ghost" id="fqdiscard" type="button">امسح تعديلاتي</button>
+      <span class="tstate" id="fqstate">—</span>
+    </div>
+    <div class="pub" id="fqpubout"></div>
+  </section>
+  </div>
+
   <div class="area" data-area="fonts">
   <section class="card" data-perm="fonts.edit,fonts.publish">
     <h2>الخطوط</h2>

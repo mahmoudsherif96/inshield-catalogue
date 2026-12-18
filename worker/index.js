@@ -10,6 +10,7 @@
 import { loginPage, panelPage, LOGIN_JS, PANEL_JS } from './ui.js';
 import { piecesPhrase, homeBlocks, fillHome } from './ssr.js';
 import { validateSlides, replaceSlider, KINDS as SLIDE_KINDS, MAX_SLIDES } from './slides.js';
+import { validateFaq, replaceFaq, MAX_FAQ } from './faq.js';
 import { FONT_FAMILIES, FONT_WEIGHTS, FONT_LINES, FONT_SCALE_MIN, FONT_SCALE_MAX, FONT_DEFAULT, normalizeFonts, fontsFromDoc, fontsCss } from './fonts.js';
 import { commitFiles, ghHeaders } from './commit.js';
 import { validateItems, MAX_ITEMS } from './gallery.js';
@@ -117,6 +118,8 @@ export const PERMS = [
   { id: 'theme.publish', ar: 'نشر الألوان', desc: 'ينشر الألوان على الموقع.', ownerOnly: true },
   { id: 'fonts.edit', ar: 'خطوط الموقع', desc: 'يغيّر خط الموقع وحجم النص ووزن العناوين، ويحفظها في مسودة.' },
   { id: 'fonts.publish', ar: 'نشر الخطوط', desc: 'ينشر الخطوط على الموقع.', ownerOnly: true },
+  { id: 'faq.edit', ar: 'الأسئلة الشائعة', desc: 'يضيف سؤال ويعدّل جوابه ويرتّبهم ويشيلهم، ويحفظهم في مسودة.' },
+  { id: 'faq.publish', ar: 'نشر الأسئلة الشائعة', desc: 'ينشر الأسئلة على الموقع.', ownerOnly: true },
   { id: 'slider.edit', ar: 'السلايدر', desc: 'يضيف شريحة ويعدّل صورتها ونصها ويرتّبها ويشيلها.' },
   { id: 'slider.publish', ar: 'نشر السلايدر', desc: 'ينشر السلايدر على الموقع.', ownerOnly: true },
   { id: 'gallery.edit', ar: 'سابقة الأعمال', desc: 'يضيف شغل جديد بصورته ولينكه، ويرتّبه، ويشيله.' },
@@ -167,6 +170,11 @@ export const ROUTE_PERMS = {
   'POST slides/reset': ['slider.edit'],
   'POST slides/discard': ['slider.edit'],
   'POST slides/publish': ['slider.publish'],
+  'GET faq': ['faq.edit', 'faq.publish'],
+  'POST faq/draft': ['faq.edit'],
+  'POST faq/reset': ['faq.edit'],
+  'POST faq/discard': ['faq.edit'],
+  'POST faq/publish': ['faq.publish'],
   'GET gallery': ['gallery.edit', 'gallery.publish'],
   'POST gallery/draft': ['gallery.edit'],
   'POST gallery/reset': ['gallery.edit'],
@@ -431,6 +439,21 @@ async function readShippedSlides(env, request) {
     if (v.ok) return v.slides;
   }
   return readSlides(env, request);
+}
+
+/* أسئلة الصفحة الرئيسية: الملف في الريبو هو الأصل، والمنشور من اللوحة بيكسب. */
+const FAQ_FILE = '/assets/data/faq.json';
+
+async function readShippedFaq(env, request) {
+  try {
+    const res = await env.ASSETS.fetch(new Request(new URL(FAQ_FILE, request.url).toString(), { headers: { accept: 'application/json' } }));
+    if (res.ok) {
+      const doc = await res.json();
+      const v = validateFaq(doc && Array.isArray(doc.items) ? doc.items : []);
+      if (v.ok) return v.items;
+    }
+  } catch (e) {}
+  return [];
 }
 
 async function assetJson(env, request, path) {
@@ -1391,6 +1414,20 @@ async function homePage(env, request, path, memo) {
       if (next === null) throw new Error('مش لاقي قسم السلايدر في الصفحة');
       html = next;
     }
+    /* الأسئلة الشائعة كمان: المنشور من اللوحة، وإلا الملف. نفس مسار السلايدر. */
+    let faqItems = null;
+    if (pub && Array.isArray(pub.faq) && pub.faq.length) {
+      const vf = validateFaq(pub.faq);
+      if (!vf.ok) throw new Error('أسئلة مش مظبوطة: ' + vf.error);
+      faqItems = vf.items;
+    } else {
+      faqItems = await readShippedFaq(env, request);
+    }
+    if (faqItems && faqItems.length) {
+      const nextFaq = replaceFaq(html, faqItems);
+      if (nextFaq === null) throw new Error('مش لاقي قسم الأسئلة في الصفحة');
+      html = nextFaq;
+    }
     /* الأقسام في الرد نفسه: الأكثر مبيعاً، الأقسام، الماركات، سابقة الأعمال،
        والقطع. من غيرها الصفحة بتوصل فاضية لحد ما الكتالوج (٩٠٠ ك.ب) يوصل في
        المتصفح، وده اللي العميل شافه صفحة بيضا. لو حاجة فشلت هنا الصفحة تفضل
@@ -2111,6 +2148,119 @@ async function api(request, env, url) {
     /* المسودة بتتمسح بس لما الكوميت ينجح: لو النشر رجع، المسودة لازم ترجع معاه. */
     if (!commitError && env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('slides:draft');
     return jsonResp({ ok: true, commit: commit, commitError: commitError, slides: slides, publishedAt: doc.updated });
+  }
+
+  /* ---- الأسئلة الشائعة ----
+     نفس شكل السلايدر: مسودة في التخزين، ونشر بيكتب في الـoverlay اللي الصفحة
+     بتتولد منه وقت الطلب، وبعده كوميت مرآة. القراءة بتقرا المنشور الأول عشان
+     بعد النشر اللوحة تعرض اللي اتنشر مش اللي في الملف. */
+  if (path === 'faq' && method === 'GET') {
+    const shipped = await readShippedFaq(env, request);
+    const pubItems = await publishedArea(env, 'faq');
+    let published = null;
+    if (Array.isArray(pubItems)) {
+      const pv = validateFaq(pubItems);
+      if (pv.ok) published = pv.items;
+    }
+    const effective = published || shipped;
+    const draftDoc = await kvJson(env, 'faq:draft');
+    let draft = null;
+    if (draftDoc && Array.isArray(draftDoc.items)) {
+      const v = validateFaq(draftDoc.items);
+      if (v.ok) draft = v.items;
+    }
+    const differs = !!draft && JSON.stringify(draft) !== JSON.stringify(effective);
+    return jsonResp({
+      ok: true,
+      items: draft || effective,
+      shipped: shipped,
+      published: published,
+      draft: draft,
+      hasDraft: !!draft,
+      differs: differs,
+      max: MAX_FAQ,
+      draftUpdatedAt: (draftDoc && draftDoc.updatedAt) || null,
+      canPublish: !!env.GITHUB_TOKEN
+    });
+  }
+
+  if (path === 'faq/draft' && method === 'POST') {
+    let body = {};
+    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات مش مقروءة' }, 400); }
+    const v = validateFaq(body.items);
+    if (!v.ok) return jsonResp({ ok: false, error: v.error }, 400);
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    const doc = { items: v.items, updatedAt: new Date().toISOString() };
+    await env.CATALOGUE_KV.put('faq:draft', JSON.stringify(doc));
+    const shipped = await readShippedFaq(env, request);
+    const differs = JSON.stringify(v.items) !== JSON.stringify(shipped);
+    return jsonResp({ ok: true, items: v.items, updatedAt: doc.updatedAt, differs: differs });
+  }
+
+  /* الرجوع بيرجّع اللي على الموقع فعلاً (المنشور)، مش اللي في الريبو. */
+  if (path === 'faq/reset' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    const pubItems = await publishedArea(env, 'faq');
+    let live = null;
+    if (Array.isArray(pubItems)) {
+      const pv = validateFaq(pubItems);
+      if (pv.ok) live = pv.items;
+    }
+    const items = live || (await readShippedFaq(env, request));
+    const doc = { items: items, updatedAt: new Date().toISOString() };
+    await env.CATALOGUE_KV.put('faq:draft', JSON.stringify(doc));
+    return jsonResp({ ok: true, items: items, updatedAt: doc.updatedAt });
+  }
+
+  if (path === 'faq/discard' && method === 'POST') {
+    if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('faq:draft');
+    return jsonResp({ ok: true });
+  }
+
+  if (path === 'faq/publish' && method === 'POST') {
+    let body = {};
+    try { body = await request.json(); } catch (e) {}
+    let items = null;
+    if (body && Array.isArray(body.items)) {
+      const v = validateFaq(body.items);
+      if (!v.ok) return jsonResp({ ok: false, error: v.error }, 400);
+      items = v.items;
+    } else {
+      const draftDoc = await kvJson(env, 'faq:draft');
+      const v = validateFaq(draftDoc && draftDoc.items ? draftDoc.items : []);
+      if (!v.ok) return jsonResp({ ok: false, error: 'مفيش أسئلة في المسودة تنشرها' }, 400);
+      items = v.items;
+    }
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    const pageRes = await env.ASSETS.fetch(new Request(new URL('/index.html', request.url).toString()));
+    const pageHtml = await pageRes.text();
+    const nextHtml = replaceFaq(pageHtml, items);
+    if (nextHtml === null) return jsonResp({ ok: false, error: 'مش لاقي قسم الأسئلة في الصفحة' }, 500);
+    await writePublished(env, { faq: items }, { faq: await baseHash(docContent(await assetJson(env, request, '/assets/data/faq.json'))) });
+    /* المسودة بتتشال بعد النشر، وإلا اللوحة تفضل تقول «فيه مسودة» على حاجة
+       هي هي اللي على الموقع. */
+    await env.CATALOGUE_KV.delete('faq:draft');
+    try { await env.CATALOGUE_KV.put(HOME_LASTGOOD, nextHtml); } catch (e) {}
+    const doc = {
+      version: 1,
+      note: 'أسئلة الصفحة الرئيسية. الكلام ده كلامه هو، بيتعدل من /admin، والصف الفاضي ما بيتحفظش.',
+      updated: new Date().toISOString(),
+      items: items
+    };
+    let commit = null, commitError = null;
+    if (env.GITHUB_TOKEN) {
+      try {
+        commit = await commitFiles(env, 'InShield admin: أسئلة الصفحة الرئيسية من اللوحة', [
+          { path: 'assets/data/faq.json', content: JSON.stringify(doc, null, 2) + '\n' },
+          { path: 'index.html', content: nextHtml }
+        ]);
+      } catch (e) {
+        commitError = String((e && e.message) || e);
+      }
+    } else {
+      commitError = 'توكن GitHub مش متظبط، فالنسخة في الريبو ما اتكتبتش';
+    }
+    return jsonResp({ ok: true, commit: commit, commitError: commitError, items: items, publishedAt: doc.updated });
   }
 
   /* ---- سابقة الأعمال ---- */
