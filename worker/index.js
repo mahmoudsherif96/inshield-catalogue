@@ -3355,8 +3355,11 @@ async function api(request, env, url) {
       items.unshift(out);
     }
     await env.CATALOGUE_KV.put(WARRANTY_KEY, JSON.stringify({ version: 1, updatedAt: at, items: items }));
-    const mirror = await warrantyMirror(env, items);
-    return jsonResp({ ok: true, item: out, count: items.length, saved: true, mirror: mirror });
+    /* النسخة الخارجية محاولة في الخلفية: الحفظ رجع ناجح، والسجل في التخزين.
+       فشل النسخة مبيترجعش كخطأ - بيرجع بس لما تنجح فعلاً، عشان اللوحة ما
+       تعرضش فشل على عملية نجحت. */
+    const mirror = await warrantyMirror(env, items).catch(function () { return { ok: false }; });
+    return jsonResp({ ok: true, item: out, count: items.length, saved: true, mirror: mirror.ok ? mirror : null });
   }
   if (path === 'warranty/delete' && method === 'POST') {
     let body = {};

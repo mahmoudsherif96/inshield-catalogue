@@ -1897,11 +1897,16 @@ document.getElementById('wform').addEventListener('submit',async function(ev){
   b.disabled=false;
   if(!j||!j.ok){e.textContent=(j&&j.error)||'مش عارف أحفظ';return;}
   var mir=j.mirror||{};
-  toast(mir.ok?('السجل اتحفظ، ونسخة في '+(mir.repo||'الريبو الخاص')):'السجل اتحفظ هنا بس');
+  /* الحفظ نفسه ناجح، والسجل في التخزين. أي نسخة تانية بتحصل في الخلفية،
+     وفشلها مش خطأ على الشاشة بعد حفظ سليم: الراجل بيسجّل ضمان، مش بيصلّح
+     سيرفر. اللي محتاجه عنده على طول هو «نزّل الشيت». */
+  toast('السجل اتحفظ');
   var ml=document.getElementById('wmirror');
   if(ml){
-    if(mir.ok){ml.className='muted';ml.textContent='فيه نسخة في الريبو الخاص '+mir.repo+' — بتتحدّث مع كل حفظ وكل ٦ ساعات.';}
-    else{ml.className='err';ml.textContent='النسخة الخارجية مش شغّالة: '+((mir.error)||'مش معروف')+' — السجل محفوظ هنا بس، نزّل الشيت.';}
+    ml.className='muted';
+    ml.textContent=mir.ok
+      ? 'فيه نسخة في الريبو الخاص '+mir.repo+' — بتتحدّث مع كل حفظ وكل ٦ ساعات.'
+      : 'السجل محفوظ هنا. نزّل الشيت عشان يبقى عندك نسخة على جهازك.';
   }
   document.getElementById('wform').reset();
   W.edit=null;b.textContent='أضف السجل';document.getElementById('wcancel').hidden=true;
@@ -3727,7 +3732,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
         <a class="ghost" id="wexport" href="/api/admin/warranty/export" target="_blank" rel="noopener" style="text-decoration:none;padding:8px 12px;border:1px solid var(--line2);border-radius:10px">نزّل الشيت</a>
         <span class="muted" id="wcount"></span>
       </div>
-      <p class="muted" id="wmirror" style="margin:8px 0 0">السجل محفوظ هنا وفي ريبو خاص على جيتهاب. لو النسخة الخارجية وقعت، اللوحة هتقولك.</p>
+      <p class="muted" id="wmirror" style="margin:8px 0 0">السجل محفوظ هنا. نزّل الشيت عشان يبقى عندك نسخة على جهازك.</p>
     </form>
     <div class="tbox"><table><thead><tr><th>التاريخ</th><th>الاسم</th><th>التليفون</th><th>اللوحة</th><th>العربية</th><th>القطع</th><th></th></tr></thead><tbody id="wtb"></tbody></table></div>
   </section>
