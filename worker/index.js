@@ -5084,14 +5084,15 @@ function certTestPage() {
     '<div style="margin-top:8px"><a id="tlink" hidden target="_blank" rel="noopener" style="color:#1f8b45;font-weight:700;font-size:13px">افتح الملف</a></div></div>' +
     '<div class="box"><canvas id="cv"></canvas></div>' +
     '<script src="/cert-pdf.js"></script><script>var D=' + JSON.stringify(demo) + ';' +
-    '(function(){var out=document.getElementById("out"),btn=document.getElementById("dl");' +
-    'function run(){var bytes;try{bytes=window.inShieldCertPDFSync(D);}catch(e){out.className="err";out.textContent="خطأ في التجهيز: "+(e&&e.stack||e);return null;}' +
+    '(function(){var out=document.getElementById("out"),btn=document.getElementById("dl"),lk=document.getElementById("tlink");' +
+    'function run(){var bytes;' +
+    'try{bytes=window.inShieldCertPDFSync(D);}catch(e){out.className="err";out.textContent="خطأ في التجهيز: "+((e&&e.stack)||e);return null;}' +
     'out.className="out";out.textContent="اتعمل ملف "+bytes.length+" بايت ("+Math.round(bytes.length/1024)+" كيلو).";return bytes;}' +
     'var bytes=run();' +
     'btn.addEventListener("click",function(){var b=bytes||run();if(!b)return;' +
     'var blob=new Blob([b],{type:"application/pdf"});var url=URL.createObjectURL(blob);' +
-    'setTimeout(function(){var lk=document.getElementById("tlink");if(lk){lk.href=url;lk.hidden=false;}},900);});' +
-    'setTimeout(function(){out.innerHTML=out.textContent+" <a href=\'"+url+"\' target=\'_blank\' rel=\'noopener\'>افتح الملف</a>";},900);});' +
+    'var a=document.createElement("a");a.href=url;a.download="warranty-test-"+D.num+".pdf";document.body.appendChild(a);a.click();' +
+    'setTimeout(function(){if(lk){lk.href=url;lk.hidden=false;}},700);});' +
     '})();</script></body></html>';
 }
 
