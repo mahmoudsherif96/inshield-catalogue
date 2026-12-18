@@ -33,7 +33,7 @@ function yearsText(m) {
   return f[0] === f[1] ? String(f[0]) : f[0] + '-' + f[1];
 }
 
-const nameAr = (b, m) => (((b && b.ar) || '') + ' ' + ((m && m.name) || '')).replace(/\s+/g, ' ').trim();
+const nameAr = (b, m) => (((b && b.ar) || '') + ' ' + ((m && (m.nameAr || m.name)) || '')).replace(/\s+/g, ' ').trim();
 const nameEn = (b, m) => (((b && b.name) || '') + ' ' + ((m && m.name) || '')).replace(/\s+/g, ' ').trim();
 
 function waHref(wa, text) {

@@ -20822,8 +20822,8 @@
     },
     {
      "id": "mg-cloud-2023-2027",
-     "name": "Cloud",
-     "ar": "طقم حماية المقصورة الداخلية لسيارة MG Cloud موديلات 2023-2027",
+     "name": "Windsor",
+     "ar": "طقم حماية المقصورة الداخلية لسيارة MG Windsor موديلات 2023-2027",
      "years": [
       [
        2023,
@@ -20933,7 +20933,11 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/mg-cloud-2023-2027.jpg"
+     "interior": "assets/img/interiors/mg-cloud-2023-2027.jpg",
+     "nameAr": "ويندسور",
+     "alias": [
+      "Cloud"
+     ]
     },
     {
      "id": "mg-gt-2025-2027",

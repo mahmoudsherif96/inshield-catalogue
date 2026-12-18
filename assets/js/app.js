@@ -3401,7 +3401,7 @@
     var yrs = yearsLabel(m);
     if (LANG === 'en') return 'Hello, I would like the interior protection kit\n' + b.name + ' ' + m.name + (yrs ? ' \u00b7 ' + yrs : '');
     return '\u0627\u0644\u0633\u0644\u0627\u0645 \u0639\u0644\u064a\u0643\u0645\u060c \u0639\u0627\u064a\u0632 \u0643\u064a\u062a \u062d\u0645\u0627\u064a\u0629 \u062f\u0627\u062e\u0644\u064a\u0629\n' +
-      (b.ar + ' ' + m.name).replace(/\s+/g, ' ').trim() + (yrs ? ' \u00b7 ' + yrs : '');
+      (b.ar + ' ' + (m.nameAr || m.name)).replace(/\s+/g, ' ').trim() + (yrs ? ' \u00b7 ' + yrs : '');
   }
 
   /* القطع اللي في الكيت ده بالتحديد، من تفصيل الشيت بتاعه.
@@ -3600,7 +3600,7 @@
   function cabinCardHTML(b, m) {
     if (!modelPhoto(m)) return '';
     return '<figure class="km-cabin-card">' +
-      '<img src="' + esc(modelPhoto(m)) + '" alt="' + esc((b.ar + ' ' + m.name).trim()) + '" loading="lazy" decoding="async">' +
+      '<img src="' + esc(modelPhoto(m)) + '" alt="' + esc((b.ar + ' ' + (m.nameAr || m.name)).trim()) + '" loading="lazy" decoding="async">' +
       '<figcaption>' + ((!m.interior && m.exterior) || m.interiorKind === 'car'
         ? bi('\u0627\u0644\u0639\u0631\u0628\u064a\u0629', 'The car')
         : bi('\u0627\u0644\u062f\u0627\u062e\u0644\u064a\u0629', 'The interior') +
@@ -3614,7 +3614,7 @@
 
   function kitNoSheetHTML(b, m) {
     var yrs = yearsLabel(m);
-    var nameAr = (b.ar + ' ' + m.name).replace(/\s+/g, ' ').trim();
+    var nameAr = (b.ar + ' ' + (m.nameAr || m.name)).replace(/\s+/g, ' ').trim();
     var hasSheet = m.status !== 'no_diagram';
     /* الصفحة بتقول اللي عندنا: اسم العربية، فئاتها، وحاجة واحدة يعملها العميل.
        غياب الرسم سطر تحتها، مش عنوان فوقها. */
@@ -3725,7 +3725,7 @@
     var trimSpansEn = (m.trims && m.trims.length && !(rowPick && rowPick.v))
       ? m.trims.map(function (t2) { return '<span class="trm">' + esc(t2) + '</span>'; }).join(' \u00b7 ')
       : esc(trimEn);
-    var nameAr = (b.ar + ' ' + m.name).replace(/\s+/g, ' ').trim();
+    var nameAr = (b.ar + ' ' + (m.nameAr || m.name)).replace(/\s+/g, ' ').trim();
     var fullSet = groupById['full-set'] || { ar: '\u0627\u0644\u0637\u0642\u0645 \u0627\u0644\u0643\u0627\u0645\u0644', en: 'Full set' };
     var photo = kit.interior || m.interior || '';
     var yearAr = yearsText ? yearsText.ar : '\u0627\u0644\u0633\u0646\u0629: \u0645\u0634 \u0645\u0648\u062b\u0642\u0629';
@@ -3789,7 +3789,7 @@
     var photoIsArt = false;
     if (!(page && page.png) && modelPhoto(m)) {
       art = '<img class="km-page is-full" src="' + esc(modelPhoto(m)) + '" alt="' +
-        esc((b.ar + ' ' + m.name).trim()) + '" width="1200" height="800" loading="lazy" decoding="async">';
+        esc((b.ar + ' ' + (m.nameAr || m.name)).trim()) + '" width="1200" height="800" loading="lazy" decoding="async">';
       photoIsArt = true;
     } else if (!(page && page.png)) {
       var PIN = function (n, x, y) {
