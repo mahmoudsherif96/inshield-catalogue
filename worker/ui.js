@@ -469,6 +469,17 @@ async function loadViews(days){
   note.textContent=line;
 }
 
+/* ---- أرقام كلاودفلير (Web Analytics) ---- */
+function analyticsList(title, rows, empty){
+  var list=(rows||[]).filter(function(r){ return r && r.n; });
+  var body = list.length
+    ? '<div class="tbox" style="margin-top:6px"><table><tbody>'
+      + list.map(function(r){ return '<tr><td>'+(r.k?h(r.k):'<span class="muted">مفيش مُحيل</span>')+'</td><td dir="ltr" style="text-align:left">'+fmt(r.n)+'</td></tr>'; }).join('')
+      + '</tbody></table></div>'
+    : '<p class="muted" style="margin:6px 0 0">'+h(empty)+'</p>';
+  return '<h3 style="margin:16px 0 0;font-size:15px">'+h(title)+'</h3>'+body;
+}
+
 /* ---- الحد اليومي: الموقع هيقف ولا لأ، وإحنا فين من الحد ---- */
 function fmt(n){ return (n||0).toLocaleString('en-US'); }
 async function loadQuota(){
@@ -476,6 +487,11 @@ async function loadQuota(){
   if(!box) return;
   box.innerHTML='<p class="muted">بقرا…</p>';
   var j=await api('quota');
+  /* أرقام كلاودفلير نفسها: بتيجي من البيكون. لو وقعت، الكارت بيقول كده
+     وبيستخدم عدّادنا كخط تاني — مش بيعرض صفر ولا رقم قديم على إنه حالي. */
+  var aToday=null, aWeek=null;
+  try { aToday=await api('analytics?days=1'); } catch(e) { aToday=null; }
+  try { aWeek=await api('analytics?days=7'); } catch(e) { aWeek=null; }
   if(!j||!j.ok){ box.innerHTML='<p class="muted">'+h((j&&j.error)||'مش عارف أقرا الاستهلاك دلوقتي')+'</p>'; return; }
   var lim=j.limits||{}, pv=j.perView||{}, u=j.usage||{};
   var cap=function(k){ return (lim[k]&&lim[k].day)||0; };
@@ -523,6 +539,29 @@ async function loadQuota(){
   var hosts=(src.hosts||[]).slice(0,5).map(function(x){ return h(x.host)+' ('+fmt(x.n)+')'; }).join(' · ');
   var workerCap=cap('worker_requests'), viewsCeiling=workerCap? Math.floor(workerCap/(pv.worker||11)) : 0;
   var viewsLeft=Math.max(0,viewsCeiling-opens);
+  var analyticsBlock = function(){
+    var a = (aToday && aToday.ok) ? aToday : null;
+    var w = (aWeek && aWeek.ok) ? aWeek : null;
+    var head = '<h3 style="margin:20px 0 0;font-size:15px">أرقام كلاودفلير (Web Analytics)</h3>';
+    if(!a){
+      return head
+        +'<p style="margin:6px 0 0;color:#e0a53d">التحليلات مش راجية ترد دلوقتي'
+        +(aToday && aToday.error ? ' ('+h(aToday.error)+')' : '')
+        +' — الأرقام اللي تحت من عدّادنا إحنا، مش من كلاودفلير.</p>';
+    }
+    var line = '<p style="margin:6px 0 0">زيارات النهاردة: <b dir="ltr">'+fmt(a.visits||0)+'</b>'
+      +' &nbsp;·&nbsp; صفحات اتفتحت: <b dir="ltr">'+fmt(a.pageViews||0)+'</b>'
+      +(w ? ' &nbsp;·&nbsp; آخر ٧ أيام: <b dir="ltr">'+fmt(w.visits||0)+'</b> زيارة و<b dir="ltr">'+fmt(w.pageViews||0)+'</b> صفحة' : '')
+      +'</p>'
+      +'<p class="muted" style="margin:4px 0 0">دي من البيكون بتاع كلاودفلير: متصفحات حقيقية بس والبوتس مستبعدة. اللي بيمنع البيكون مش بيتحسب هنا — والعدّاد بتاعنا تحت بيمسكه.</p>';
+    return head + line
+      +analyticsList('جه منين (المصادر)', a.referers, 'مفيش مصادر متسجلة النهاردة لسه.')
+      +analyticsList('أكتر الصفحات', a.paths, 'مفيش صفحات متسجلة النهاردة لسه.')
+      +analyticsList('الدول', a.countries, 'لسه مفيش دول.')
+      +analyticsList('الأجهزة', a.devices, 'لسه مفيش أجهزة.')
+      +analyticsList('المتصفحات', a.browsers, 'لسه مفيش متصفحات.')
+      +'<p class="muted" style="margin:6px 0 0">آخر قراءة من كلاودفلير: <bdi dir="ltr">'+h((a.asOf||'').slice(11,16))+'</bdi> UTC، وبتتأخر دقيقتين–خمسة عن اللحظة.</p>';
+  };
   box.innerHTML=
      '<div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap">'
       +'<div><div class="muted" style="font-size:13px">فاضل لك النهاردة</div>'
@@ -541,6 +580,7 @@ async function loadQuota(){
       +stat('نقرات واتساب النهاردة',taps)+stat('امبارح',y.opens||0)+stat('آخر '+fmt(w.days||7)+' يوم',w.opens||0)+stat('من أول ما العدّاد اشتغل',a.opens||0)
      +'</div>'
      +'<p class="muted" style="margin:6px 0 0">دي فتحات صفحات مش زوار: نفس الشخص لو فتح الصفحة خمس مرات بتتحسب خمسة. مفيش كوكيز ولا IP ولا أي حاجة عن الشخص بتتخزن.</p>'
+     +analyticsBlock()
      +'<h3 style="margin:18px 0 0;font-size:15px">جه منين النهاردة</h3>'
      +(srcTotal>0? '' : '<p class="muted" style="margin:6px 0 0;color:#e0a53d">لسه بيبدأ يتسجل من ١٨/١٢ — الأصفار دي معناها «مفيش تسجيل لسه»، مش «مفيش حد جه».</p>')
      +'<div class="tbox" style="margin-top:6px"><table><tbody>'
