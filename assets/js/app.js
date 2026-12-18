@@ -4494,9 +4494,9 @@
            («حماية … | إن شيلد») فوق العنوان الجديد اللي السيرفر بعته، وجوجل
            بيشغّل الجافاسكريبت، فالتغيير كان بيضيع في القراءة اللي فيها JS. */
         title = !n
-          ? (EN ? ('Interior protection film ' + nm + (yrs ? ' ' + yrs : '') + ' — pre-cut to fit')
+          ? (EN ? ('Interior protection kit for ' + nm + (yrs ? ' ' + yrs : '') + ' — pre-cut to fit')
                 : ('فيلم حماية داخلي ' + nm + (yrs ? ' ' + yrs : '') + ' — كيت مقصوص على المقاس'))
-          : (EN ? ('Interior protection film ' + nm + (yrs ? ' ' + yrs : '') + ' — kit of ' + n + ' pre-cut pieces')
+          : (EN ? ('Interior protection kit for ' + nm + (yrs ? ' ' + yrs : '') + ' — ' + n + ' pieces')
                 : ('فيلم حماية داخلي ' + nm + (yrs ? ' ' + yrs : '') + ' — كيت من ' + piecesPhraseJs(n)));
         desc = EN ? ('Pre-cut TPU interior protector for ' + nm + (yrs ? ' ' + yrs : '') + ': ' + n + ' pieces' + (some ? ' including ' + some : '') + '. Cut to fit, clear, no trimming.')
                   : ('كيت حماية داخلية لـ ' + nm + (yrs ? ' ' + yrs : '') + ': كيت من ' + n + ' قطع مقصوصة على المقاس' + (some ? ' زي ' + some : '') + '. فيلم TPU شفاف بيحمي من الخدوش.');
