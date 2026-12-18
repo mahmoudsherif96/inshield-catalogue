@@ -29,8 +29,11 @@ function b64(bytes) {
    الكوميت كله، والتخزين بيفضل مكتوب فالتغيير شغّال على الموقع ومش محفوظ، وده
    اللي اللوحة بتقوله له. الملفات اللي بقت أصغر بكتير بطبيعتها (حذف مقصود)
    بتعدي بـ force: true. */
-const SHRINK_MIN_LINES = 40;
-const SHRINK_KEEP = 0.7;
+/* الحارس بيقيس الفقد النسبي في ملف كبير: ٦٦٦ سطر بقوا ١٠ في 085ba80. عشان ما
+   نرفضش تعديل مشروع (مثلاً بنشيل ٣ صور من ٦ في جاليري)، الشرط اتنين مع بعض:
+   الملف الأصلي ١٢٠ سطر أو أكتر، والجديد أقل من ٤٠٪ منه. */
+const SHRINK_MIN_LINES = 120;
+const SHRINK_KEEP = 0.4;
 
 async function headText(env, repo, path, ref) {
   const r = await fetch('https://api.github.com/repos/' + repo + '/contents/' + path + '?ref=' + ref, { headers: ghHeaders(env) });
