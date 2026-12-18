@@ -5421,6 +5421,9 @@
   }
 
   function boot() {
+    /* صفحة بيبنيها السيرفر بالكامل (قسم من اللوحة): الأبلكيشن ميفتحهاش وميبدلش
+       محتواها. لو دخل هنا كان بيمسح القسم ويحط «مش موجود». */
+    if (document.documentElement.getAttribute('data-static-page') === '1') return;
     showBootState();
     cloneNavIntoPanel();
     loadGallery().then(function () { renderWorkStrip(); });

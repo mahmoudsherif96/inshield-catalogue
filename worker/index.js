@@ -1359,7 +1359,7 @@ function sectionBodyHtml(s, en, wa) {
   const items = (s.items || []).map(function (it) {
     const t = en ? (it.titleEn || it.titleAr) : (it.titleAr || it.titleEn);
     const line = en ? (it.lineEn || it.lineAr) : (it.lineAr || it.lineEn);
-    const price = String(it.price || '').trim();
+    const price = (it.showPrice === false) ? '' : String(it.price || '').trim();
     const img = it.image ? '<img src="/assets/img/banners/' + e(it.image) + '" alt="" loading="lazy" style="width:100%;height:190px;object-fit:cover;display:block">' : '';
     const waLink = 'https://wa.me/' + e(wa || '') + '?text=' + encodeURIComponent((en ? 'Hello, I want to ask about ' : 'السلام عليكم، عايز أسأل عن ') + (t || ''));
     return '<div style="border:1px solid #e3ece6;border-radius:14px;overflow:hidden;background:#fff;display:flex;flex-direction:column">' +
@@ -1377,7 +1377,9 @@ function sectionBodyHtml(s, en, wa) {
     : '';
   /* السعر سطر لوحده تحت الكروت وفوق أيقونات التواصل. فاضي = السطر مش موجود
      خالص، مش مسافة ولا صفر. */
-  const price = String(s.price || '').trim();
+  /* السعر بيظهر لو مكتوب ومفتاحه مفتوح. المفتاح مقفول = السطر مش موجود
+     خالص، والقيمة بتفضل متخزنة عشان ترجع زي ما هي. */
+  const price = (s.showPrice === false) ? '' : String(s.price || '').trim();
   const priceLine = price
     ? '<p style="margin:14px 0 0;font-weight:700;font-size:16px">' + (en ? 'Price: ' : 'السعر: ') + e(price) + '</p>'
     : '';
@@ -2441,6 +2443,7 @@ async function api(request, env, url) {
       on: !!it.on,
       wa: it.wa !== false,
       price: String(it.price || '').trim().slice(0, 60),
+      showPrice: it.showPrice !== false,
       items: (it.items || []).map(function (x, k) {
         return {
           id: String(x.id || ('i' + k + Math.random().toString(36).slice(2, 5))),
@@ -2449,7 +2452,8 @@ async function api(request, env, url) {
           lineAr: String(x.lineAr || '').slice(0, 300),
           lineEn: String(x.lineEn || '').slice(0, 300),
           image: String(x.image || ''),
-          price: String(x.price || '').trim().slice(0, 60)
+          price: String(x.price || '').trim().slice(0, 60),
+          showPrice: x.showPrice !== false
         };
       }).filter(function (x) { return x.titleAr || x.titleEn || x.image; }).slice(0, 40),
       body: {
@@ -4328,6 +4332,9 @@ async function sectionPage(env, request, url, path, sec) {
   html = html.replace('<section id="view-app" hidden></section>', '<section id="view-app" class="guide-page">' + body + '</section>');
   html = html.replace(/<h1(\s[^>]*data-i18n-html="hero\.h1"[^>]*)>([\s\S]*?)<\/h1>/, '<div$1>$2</div>');
   if (html === before) return new Response('section shell mismatch', { status: 500, headers: { 'cache-control': 'no-store' } });
+  /* علامة للعميل: الصفحة دي بيبنيها السيرفر كاملة، فالأبلكيشن ما ياخدهاش ويحط
+     مكانها «مش موجود» ولا الرئيسية. */
+  html = html.replace('<html', '<html data-static-page="1"');
   html = injectSectionNav(html, SECTION_DOC, en);
   const title = en ? (sec.titleEn || sec.titleAr) : (sec.titleAr || sec.titleEn);
   const raw = en ? (sec.body && (sec.body.textEn || sec.body.textAr)) : (sec.body && (sec.body.textAr || sec.body.textEn));
