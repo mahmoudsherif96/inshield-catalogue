@@ -937,9 +937,9 @@ async function readRepoModels(env, request) {
 }
 
 /* Rows the panel published that the last deploy has not picked up yet. */
-async function pendingRows(env) {
+async function pendingRows(env, memo) {
   try {
-    const pub = await readPublished(env);
+    const pub = await readPublished(env, memo);
     const live = await readLive(env);
     const out = [];
     const seen = {};
@@ -965,11 +965,17 @@ async function readLive(env) {
    القراءة العامة بتدمجه فوق الكتالوج وقت الطلب. */
 const PUBLISHED_KEY = 'published:v1';
 
-async function readPublished(env) {
+/* الصفحة الواحدة بتقرا نفس المستند من أربع حتت مختلفة (applyPublished،
+   conflictSet، mergedPages، mergedPublished). الـmemo مربوط بالطلب نفسه،
+   فالقراية بتحصل مرة واحدة في الطلب وما بيفضلش أي نسخة قديمة بعده. */
+async function readPublished(env, memo) {
   if (!env.CATALOGUE_KV) return {};
+  if (memo && memo.pub) return memo.pub;
   try {
     const doc = await env.CATALOGUE_KV.get(PUBLISHED_KEY, { type: 'json', cacheTtl: KV_TTL });
-    return doc && typeof doc === 'object' ? doc : {};
+    const out = doc && typeof doc === 'object' ? doc : {};
+    if (memo) memo.pub = out;
+    return out;
   } catch (e) { return {}; }
 }
 
@@ -1050,8 +1056,8 @@ async function overridesReport(env, request) {
   }
   return out;
 }
-async function conflictSet(env, data, request) {
-  const pub = await readPublished(env);
+async function conflictSet(env, data, request, memo) {
+  const pub = await readPublished(env, memo);
   if (!pub.base) return null;
   const byId = {};
   for (const b of data.brands || []) for (const m of b.models || []) byId[m.id] = m;
@@ -1097,14 +1103,14 @@ function stripSupplier(cat) {
 /* دمج فروق اللوحة فوق الكتالوج: قوايم القطع والمفاتيح. الصفوف بتتدمج فوق
    قبل كده في نفس الدالة. المفتاح اللي مش موجود في الكتالوج بيتشال، عشان
    إشارة لعربية اتشالت ما تفضلش معلقة. */
-async function applyPublished(env, data, request) {
-  const pub = await readPublished(env);
+async function applyPublished(env, data, request, memo) {
+  const pub = await readPublished(env, memo);
   if (!pub || (!pub.pieces && !pub.featured)) return data;
   const byId = {};
   for (const b of data.brands || []) for (const m of b.models || []) byId[m.id] = m;
   /* الريبو لو اتغيّر تحت تعديل من اللوحة، التعديل ما بيتطبقش: التغيير الجديد
      بيكسب، واللوحة بتعرض التعارض. من غير ده كان تعديل قديم بيمسح شغل جديد. */
-  const bad = (await conflictSet(env, data, request)) || {};
+  const bad = (await conflictSet(env, data, request, memo)) || {};
   if (pub.pieces) {
     for (const id of Object.keys(pub.pieces)) {
       const m = byId[id];
@@ -1135,7 +1141,7 @@ async function applyPublished(env, data, request) {
   return data;
 }
 
-async function mergedCatalogue(env, request) {
+async function mergedCatalogue(env, request, memo) {
   const data = await assetJson(env, request, '/assets/data/catalogue.json');
   stripSupplier(data);
   if (!data) return env.ASSETS.fetch(request);
@@ -1143,12 +1149,12 @@ async function mergedCatalogue(env, request) {
   try {
     const repoRows = await readRepoModels(env, request);
     rows = rows.concat(repoRows.models || []);
-    const pend = await pendingRows(env);
+    const pend = await pendingRows(env, memo);
     rows = rows.concat(pend);
   } catch (e) { rows = []; }
   if (!rows.length) {
     data.adminOverlay = { count: 0, publishedAt: null };
-    await applyPublished(env, data, request);
+    await applyPublished(env, data, request, memo);
     return jsonResp(data);
   }
   try {
@@ -1177,23 +1183,23 @@ async function mergedCatalogue(env, request) {
   } catch (e) {
     /* never let the overlay break the catalogue: fall back to the static file */
   }
-  await applyPublished(env, data, request);
+  await applyPublished(env, data, request, memo);
   return jsonResp(data);
 }
 
 /* اللوحة لازم تقرا نفس اللي الموقع بيقراه: الملف بعد دمج اللي اتنشر في التخزين.
    من غير كده اللوحة بتعرض نسخة الريبو والموقع بيعرض النسخة المنشورة، والاتنين بيختلفوا.
    الدمج هنا من التخزين بس: مفيش أي نداء لجيتهاب، عشان اللوحة تفضل سريعة ومستقلة عن التوكن. */
-async function publishedCatalogueDoc(env, request) {
+async function publishedCatalogueDoc(env, request, memo) {
   const data = (await assetJson(env, request, '/assets/data/catalogue.json')) || {};
-  try { await applyPublished(env, data, request); } catch (e) {}
+  try { await applyPublished(env, data, request, memo); } catch (e) {}
   return data;
 }
 
 /* سابقة الأعمال والتقييمات: الموقع بيقرا الملفين من غير توكن، فبنخدمهم من
    العامل لو اللوحة نشرت نسخة في التخزين، وإلا الملف زي ما هو. */
-async function mergedPublished(env, request, key) {
-  const pub = await readPublished(env);
+async function mergedPublished(env, request, key, memo) {
+  const pub = await readPublished(env, memo);
   if (pub && pub[key]) {
     return new Response(JSON.stringify(pub[key]), {
       headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }
@@ -1202,12 +1208,12 @@ async function mergedPublished(env, request, key) {
   return env.ASSETS.fetch(request);
 }
 
-async function mergedPages(env, request) {
+async function mergedPages(env, request, memo) {
   const data = await assetJson(env, request, '/assets/data/pages-manifest.json');
   if (!data) return env.ASSETS.fetch(request);
   try {
     const repoRows = await readRepoModels(env, request);
-    const pend = await pendingRows(env);
+    const pend = await pendingRows(env, memo);
     const rows = (repoRows.models || []).concat(pend);
     if (rows.length) {
       if (!Array.isArray(data.pages)) data.pages = [];
@@ -1357,7 +1363,7 @@ async function logHomeFallback(env, reason, served, path) {
   } catch (e) { /* السجل ما يصحش يوقف الصفحة */ }
 }
 
-async function homePage(env, request, path) {
+async function homePage(env, request, path, memo) {
   const assetRes = await env.ASSETS.fetch(new Request(new URL('/index.html', request.url).toString()));
   const base = await assetRes.text();
   /* بنقرا النص الخام مش kvJson: لازم نفرّق بين «مفيش قايمة» و«قايمة مش مقروءة»،
@@ -1374,7 +1380,7 @@ async function homePage(env, request, path) {
     }
     /* السلايدر كمان بيتجاب من اللي اتنشر: الصور والكلام اللي فوقها.
        من غير كده تغيير شريحة كان محتاج كوميت وديبلوي، والتوكن هو اللي بيقف. */
-    const pub = await readPublished(env);
+    const pub = await readPublished(env, memo);
     if (pub && Array.isArray(pub.slides) && pub.slides.length) {
       const v = validateSlides(pub.slides);
       if (!v.ok) throw new Error('شرائح مش مظبوطة: ' + v.error);
@@ -1393,7 +1399,7 @@ async function homePage(env, request, path) {
         const logoDoc = await assetJson(env, request, '/assets/data/brand-logos.json');
         html = fillHome(html, homeBlocks({
           cat,
-          cards: await cardSet(env, request),
+          cards: await cardSet(env, request, memo),
           gallery: (gal && gal.items) || [],
           logos: (logoDoc && logoDoc.brands) || {}
         }));
@@ -2876,11 +2882,11 @@ function sitemapRoutes(data, base) {
   return routes.map((r) => base + r);
 }
 
-async function sitemapXml(env, request, url) {
+async function sitemapXml(env, request, url, memo) {
   const base = url.origin;
   let data = {};
   try {
-    const res = await mergedCatalogue(env, request);
+    const res = await mergedCatalogue(env, request, memo);
     data = await res.json();
   } catch (e) { data = {}; }
   const lastmod = (data && data.updated) ? String(data.updated) : new Date().toISOString().slice(0, 10);
@@ -2903,12 +2909,12 @@ let ROUTE_CACHE = { at: 0, cat: null };
 
 /* الكتالوج المدمج، محفوظ في الisolate لمدة دقيقة: كل صفحات الموقع بتقرا
    نفس الملف، وقراءته لكل طلب كانت بتضاعف زمن أول بايت. */
-async function routeCatalogue(env, request) {
+async function routeCatalogue(env, request, memo) {
   const now = Date.now();
   if (ROUTE_CACHE.cat && now - ROUTE_CACHE.at < 60000) return ROUTE_CACHE.cat;
   let data = {};
   try {
-    const res = await mergedCatalogue(env, request);
+    const res = await mergedCatalogue(env, request, memo);
     data = await res.json();
   } catch (e) { data = {}; }
   ROUTE_CACHE = { at: now, cat: data };
@@ -2919,12 +2925,12 @@ async function routeCatalogue(env, request) {
    فالـ<img> في الـHTML ما بيشاورش على ملف مش موجود. */
 let CARDS_CACHE = { at: 0, set: null };
 
-async function cardSet(env, request) {
+async function cardSet(env, request, memo) {
   const now = Date.now();
   if (CARDS_CACHE.set && now - CARDS_CACHE.at < 60000) return CARDS_CACHE.set;
   const set = new Set();
   try {
-    const res = await mergedPages(env, request);
+    const res = await mergedPages(env, request, memo);
     const man = await res.json();
     for (const p of (man && man.pages) || []) {
       if (p && p.handle && p.card && !p.missingFile) set.add(p.handle);
@@ -3073,7 +3079,7 @@ function routeMapTag(cat) {
     JSON.stringify({ models: map, brands: brands }).replace(/</g, '\\u003c') + '</script>';
 }
 
-async function serveRoute(env, request, url) {
+async function serveRoute(env, request, url, memo) {
   const path = url.pathname;
   /* مسار واحد لكل صفحة: شرطة زيادة أو حروف كبيرة بيتحوّلوا بـ301. */
   /* خطوة واحدة لكل تعديل: مسار واحد لكل صفحة، مش سلسلة تحويلات. */
@@ -3084,7 +3090,7 @@ async function serveRoute(env, request, url) {
   }
   /* الكتالوج بيتقرا مرة واحدة للصفحة: الفهرس والعنوان من نفس القراءة،
      بدل تلات قراءات ودمج في كل طلب. */
-  const cat = await routeCatalogue(env, request);
+  const cat = await routeCatalogue(env, request, memo);
   const index = buildIndex(cat);
   const kind = resolvePath(index, path);
   let hit = null;
@@ -3140,6 +3146,8 @@ function isRoutePath(path) {
 async function handleRequest(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname;
+    /* ذاكرة الطلب الواحد: نفس المستند بيتقرا مرة واحدة مهما اتطلب كام مرة. */
+    const memo = {};
     /* أي طلب جاي على http بيتحول لـhttps بـ308 دائم، بنفس المسار والاستعلام. */
     const proto = (request.headers.get('x-forwarded-proto') || url.protocol.replace(':', '')).toLowerCase();
     if (proto === 'http') {
@@ -3224,9 +3232,9 @@ async function handleRequest(request, env, ctx) {
       /* robots وsitemap بيتولدوا من نفس الكتالوج اللي الموقع بيعرضه، فمستحيل
          يفرقوا عنه: موديل يتضاف في اللوحة يظهر في الخريطة من غير ديبلوي. */
       if (path === '/robots.txt') return robotsTxt(url);
-      if (path === '/sitemap.xml') return await sitemapXml(env, request, url);
+      if (path === '/sitemap.xml') return await sitemapXml(env, request, url, memo);
       /* الرئيسية بتتبني من قايمة الأقسام، والفالباك جواها. */
-      if (path === '/' || path === '/index.html') return await homePage(env, request, path);
+      if (path === '/' || path === '/index.html') return await homePage(env, request, path, memo);
       /* سجلات داخلية للشغل، مش للزوار: ما بتتخدمش على أي لينك حتى لو اتحطت في dist. */
       if (path === '/assets/data/year-spans-held.json' || path === '/assets/data/plate-rerender-queue.json') {
         return new Response('Not found', { status: 404, headers: { 'cache-control': 'no-store' } });
@@ -3240,14 +3248,14 @@ async function handleRequest(request, env, ctx) {
          للموقع مكسورة لحد ما حد يعمل ديبلوي. */
       if (path.startsWith('/assets/img/hero/admin-')) return await serveKit(env, request, path);
       if (path.startsWith('/assets/media/admin-')) return await serveKit(env, request, path);
-      if (path === '/assets/data/catalogue.json') return await mergedCatalogue(env, request);
-      if (path === '/assets/data/gallery.json') return await mergedPublished(env, request, 'gallery');
-      if (path === '/assets/data/reviews.json') return await mergedPublished(env, request, 'reviews');
+      if (path === '/assets/data/catalogue.json') return await mergedCatalogue(env, request, memo);
+      if (path === '/assets/data/gallery.json') return await mergedPublished(env, request, 'gallery', memo);
+      if (path === '/assets/data/reviews.json') return await mergedPublished(env, request, 'reviews', memo);
       /* الكروت: نفس الحكاية، ملف تاني بيقراه السكربت في المتصفح. */
-      if (path === '/assets/data/google-reviews.json') return await mergedPublished(env, request, 'googleReviews');
-      if (path === '/assets/data/pages-manifest.json') return await mergedPages(env, request);
+      if (path === '/assets/data/google-reviews.json') return await mergedPublished(env, request, 'googleReviews', memo);
+      if (path === '/assets/data/pages-manifest.json') return await mergedPages(env, request, memo);
       /* الصفحات بقت مسارات حقيقية: نفس الـshell بعنوان ووصف مكتوبين في الHTML. */
-      if (request.method === 'GET' && isRoutePath(path)) return await serveRoute(env, request, url);
+      if (request.method === 'GET' && isRoutePath(path)) return await serveRoute(env, request, url, memo);
       const res = await env.ASSETS.fetch(request);
       /* لينك غلط: صفحة الموقع نفسها مش صفحة بيضا. الأصول (صور، css، js)
          بترجع 404 فاضي زي ما هي. */
