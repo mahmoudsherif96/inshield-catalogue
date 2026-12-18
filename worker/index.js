@@ -4668,6 +4668,35 @@ async function serveRoute(env, request, url, memo) {
    والعنوان صح. */
 /* صفحة قسم: نفس الـshell بتاع الموقع (هيدر وفوتر وخطوط)، والبودي بيتحط في
    #view-app زي صفحات الأدلة. مفيش قالب جديد ومفيش تنسيق جديد. */
+/* الهيدر والفوتر وزرار اللغة بلغة العميل على السيرفر.
+   الصفحات اللي السيرفر بيبنيها (الضمان، الجراج، الأقسام) الأبلكيشن ما بيدخلهاش،
+   فكانت القوايم والاتجاه وزرار اللغة بيفضلوا عربي والبودي إنجليزي: صفحة نص نص. */
+const SHELL_EN = [
+  ['الرئيسية', 'Home'], ['الماركات', 'Brands'], ['الموديلات', 'Models'],
+  ['سابقة الأعمال', 'Our work'], ['الكيتات', 'Kits'], ['القطع', 'Kits'],
+  ['الماتريال', 'Material'], ['الضمان', 'Warranty'], ['الجراج', 'Garage'],
+  ['ليه إن شيلد', 'Why InShield'], ['تواصل', 'Contact'], ['واتساب', 'WhatsApp'],
+  ['اللغة', 'Language'], ['تسوّق', 'Shop'], ['الكتالوج', 'Catalogue'],
+  ['ابحث عن عربيتك', 'Find your car'], ['الأسئلة الشائعة', 'FAQ'],
+  ['إيه اللي الكيت بيحميه', 'What the kit protects'],
+  ['إزاي تعرف كيت عربيتك', 'How to know your kit'],
+  ['من نحن', 'About us'], ['سياسة الخصوصية', 'Privacy policy'],
+  ['الشروط والأحكام', 'Terms'], ['اتصال وواتساب', 'Call and WhatsApp'],
+  ['فيسبوك', 'Facebook'], ['افتح صفحتنا', 'Open our page'],
+  ['اللوكيشن', 'Location'], ['افتح اللوكيشن على الخريطة', 'Open the location on the map'],
+  ['مصادر الصور', 'Image credits'], ['دخول الإدارة', 'Admin login']
+];
+
+function shellLang(html, en) {
+  if (!en) return html;
+  let out = html.replace('<html lang="ar" dir="rtl"', '<html lang="en" dir="ltr"');
+  out = out.replace('placeholder="دور على ماركة أو موديل…"', 'placeholder="Search a make or model…"');
+  out = out.replace(/(<button class="lang-btn" id="langToggle"[^>]*>)EN(<\/button>)/, '$1ع$2');
+  out = out.replace(/(<button class="lang-btn" id="langToggle2"[^>]*>)EN(<\/button>)/, '$1ع$2');
+  for (const pair of SHELL_EN) out = out.split('>' + pair[0] + '<').join('>' + pair[1] + '<');
+  return out;
+}
+
 async function sectionPage(env, request, url, path, sec) {
   SECTION_DOC = await readSections(env);
   const en = wantsEn(request);
@@ -4907,6 +4936,7 @@ async function handleRequest(request, env, ctx) {
         html = html.replace(/<h1(\s[^>]*data-i18n-html="hero\.h1"[^>]*)>([\s\S]*?)<\/h1>/, '<div$1>$2</div>');
         if (html === before) return new Response('warranty shell mismatch', { status: 500, headers: { 'cache-control': 'no-store' } });
         html = html.replace('<html', '<html data-static-page="1"');
+        html = shellLang(html, wantsEn(request));
         if (html.indexOf('/contact-links.js') < 0) html = html.replace('</body>', '<script src="/contact-links.js"></script></body>');
         html = html.replace('</body>', '<script src="/warranty-check.js" defer></script></body>');
         return new Response(injectHead(html, {
@@ -4924,6 +4954,7 @@ async function handleRequest(request, env, ctx) {
         html = html.replace(/<h1(\s[^>]*data-i18n-html="hero\.h1"[^>]*)>([\s\S]*?)<\/h1>/, '<div$1>$2</div>');
         if (html === before) return new Response('garage shell mismatch', { status: 500, headers: { 'cache-control': 'no-store' } });
         html = html.replace('<html', '<html data-static-page="1"');
+        html = shellLang(html, wantsEn(request));
         /* index.html بيحمّل garage.js أصلاً، فالسطر ده كان بيحمّله مرتين. */
         if (html.indexOf('/garage.js') < 0) html = html.replace('</body>', '<script src="/garage.js" defer></script></body>');
         if (html.indexOf('/contact-links.js') < 0) html = html.replace('</body>', '<script src="/contact-links.js"></script></body>');

@@ -187,6 +187,10 @@ function modelBlock(brand, model, cards, wa, price) {
   /* الرسم بيظهر هنا كمان (الصفحة دي أول حاجة الزائر والزحف بيشوفوها)، بس
      محتاج قاعدة عرض في CSS: من غيرها الصورة كانت بتترسم بعرضها الأصلي
      1116 والعمود بيقصّها، فالقطع الجانبية كانت بتختفي من الناحيتين. */
+  /* صفحة مفيش لها بلاطة مرسومة: الرسم مش موجود، والزائر مش عارف ليه. سطر
+     واحد بنفس نبرة «اسألنا» بيقول السبب، بدل صفحة ساكتة. */
+  const noArt = card ? '' : '<p class="ap-note">' +
+    esc('الرسم لسه مش منشور للموديل ده، اسألنا عليه على واتساب.') + '</p>';
   const art = card
     ? '<figure class="ap-art"><img src="' + esc(card) + '" alt="' + esc(imgAlt) + '" width="1116" height="1116" loading="lazy" decoding="async"></figure>'
     : (photo ? '<figure class="ap-photo"><img src="' + esc(photo) + '" alt="' + esc(imgAlt) + '" width="1200" height="800" loading="lazy" decoding="async"></figure>'
@@ -243,7 +247,7 @@ function modelBlock(brand, model, cards, wa, price) {
         '<div class="ap-acts">' + waButton(wa, waText, 'واتساب') + '</div>' +
         '<p class="ap-back">' + (yearsLinks(model) ? 'موديلات: ' + yearsLinks(model) + ' · ' : '') +
         '<a href="/models" data-i18n="work.allModels">كل الموديلات</a></p>' +
-      '</div>' + art +
+      '</div>' + art + noArt +
     '</section>' +
     (sibs.length ? '<section class="block"><div class="m-head"><h2>موديلات تانية من ' + esc(brand.ar || brand.name || '') + '</h2></div>' +
       grid(sibs) + '</section>' : '') +

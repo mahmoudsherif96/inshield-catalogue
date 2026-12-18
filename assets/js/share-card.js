@@ -276,7 +276,10 @@
           for (var j = 0; j < els.length; j++) {
             var el = els[j];
             if (!el || el === b || (el.contains && el.contains(b))) continue;
-            if (el.closest && el.closest('a[href],button,input,select,textarea,label')) { hit = true; break; }
+            /* الصور والرسومات كمان: الزرار كان بيقف على كارت صورة الصالون
+               عند 390 بكسل ويغطيها. أي عنصر مرئي بيتلمس أو بيتشاف (صورة،
+               رسمة، فيجور) الزرار بيتخبى فوقه. */
+            if (el.closest && el.closest('a[href],button,input,select,textarea,label,figure,img,svg,.km-main,.ap-photo,.ap-art,.mc-kit-art')) { hit = true; break; }
           }
         }
         b.style.visibility = '';

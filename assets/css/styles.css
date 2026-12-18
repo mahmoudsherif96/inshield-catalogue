@@ -1949,8 +1949,10 @@ html[dir="ltr"] .kp-legend .kp-dot { margin: 0 0 0 5px; }
 .foot-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; border-top: 1px solid var(--line); }
 .foot-bottom .copy { margin-inline-end: auto; }
 .foot-social { display: flex; gap: 8px; }
-.foot-social a { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line-2); display: grid; place-items: center; }
-.foot-social svg { width: 16px; height: 16px; fill: #22302a; }
+/* أيقونات التواصل في آخر الصفحة: مساحة اللمس 44 بكسل (الحد الأدنى المعتمد)،
+   والأيقونة نفسها بتفضل صغيرة. 34 كانت أصغر من صباع الإيد. */
+.foot-social a { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line-2); display: grid; place-items: center; }
+.foot-social svg { width: 20px; height: 20px; fill: #22302a; }
 @media (min-width: 760px) {
   .foot-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
   .foot-brand img { height: 42px; }
@@ -3623,7 +3625,10 @@ body.has-host-badge .kp-bar { bottom: calc(72px + env(safe-area-inset-bottom)); 
 .kp-list .kp-num:empty { visibility: hidden; }
 /* زرار «احفظ الرسمة» عايم في الآخر، فآخر الصفحة بتاخد مساحة بقده عشان ما يقفش
    على كروت القطع. الارتفاع 46px + 16px مسافة + 22px هامش = 84px. */
-.has-savebtn .kit-layout, .has-savebtn .wrap.page { padding-bottom: 84px; }
+/* الزرار العايم محتاج مساحة تحته مرة واحدة. المساحة كانت بتتحط على
+   .kit-layout و.wrap.page مع بعض، فبين الرسمة والفوتر كان بيقف شريط فاضي
+   168 بكسل على الديسكتوب. الحجز على الصفحة بس. */
+.has-savebtn .wrap.page { padding-bottom: 84px; }
 
 
 
@@ -4643,3 +4648,40 @@ body:has(#view-app.guide-page){background:var(--bg)}
 .ap-en-foot{margin:26px 0 8px;padding-top:16px;border-top:1px solid var(--line);max-width:62ch}
 .ap-en-foot h2{font-size:15px;color:#5b6b63;margin-bottom:6px}
 .ap-en-foot p{font-size:14px;color:#5b6b63;line-height:1.8;direction:ltr;text-align:left}
+
+/* ---- الرسم على الموبايل: ليجند مقروء + عارض مكبّر ----
+   البلاطة صورة 1116 بكسل وليجندها مطبوع جواها؛ عند 350 بكسل بيطلع 6 بكسل.
+   الرسم نفسه مش بتاعنا نعيد رسمه، فبنعرض نفس الليجند كنص مقروء تحت الرسمة
+   (أرقام وأسماء من سجل البلاطة نفسه)، والرسمة بتتفتح في عارض مكبّر. */
+.km-legend { display: none; }
+.km-main.is-zoomable { cursor: zoom-in; }
+.km-main.is-zoomable > img { display: block; width: 100%; height: auto; }
+.km-main.is-zoomable::after {
+  content: "\1F50D";
+  position: absolute; inset-inline-end: 10px; inset-block-end: 10px;
+  width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(13, 21, 18, .72); color: #fff; font-size: 16px; line-height: 1; pointer-events: none;
+}
+.km-main { position: relative; }
+@media (max-width: 788px) {
+  .km-legend {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px;
+    margin: 10px 0 0; padding: 12px 14px; list-style: none;
+    border: 1px solid var(--line-2); border-radius: 14px; background: var(--panel, #fff);
+  }
+  .km-legend li { display: flex; align-items: baseline; gap: 7px; font-size: 13px; line-height: 1.45; }
+  .km-legend .kml-n { flex: 0 0 auto; min-width: 20px; font-weight: 700; color: var(--green-deep, #0b7a37); }
+  .km-legend .kml-t { color: var(--text, #12211a); }
+}
+.km-zoom { position: fixed; inset: 0; z-index: 10000; background: rgba(8, 12, 10, .95); display: flex; flex-direction: column; }
+.km-zoom-bar { position: absolute; inset-block-start: 10px; inset-inline-end: 10px; display: flex; gap: 8px; z-index: 2; }
+.km-zoom-bar button {
+  width: 44px; height: 44px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, .22);
+  background: rgba(255, 255, 255, .14); color: #fff; font-size: 20px; line-height: 1;
+  display: grid; place-items: center; cursor: pointer;
+}
+.km-zoom-pan { flex: 1 1 auto; overflow: auto; -webkit-overflow-scrolling: touch; padding: 62px 12px 24px; }
+.km-zoom-pan img { display: block; max-width: none; height: auto; margin-inline: auto; }
+html.km-zoom-open, html.km-zoom-open body { overflow: hidden; }
+/* سطر «الرسم مش منشور» على صفحة مفيش فيها رسم ولا صورة */
+.ap-note { font-size: var(--t3); color: var(--muted); line-height: 1.6; margin: 12px 0 0; }

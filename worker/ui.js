@@ -2830,6 +2830,10 @@ document.getElementById('uadd').addEventListener('submit',async function(ev){
    ما تحتاج الكتالوج. وعلى صفحة أي عربية فيه زرار بيحفظها هنا. */
 export const GARAGE_JS = String.raw`(function(){
   var KEY='inshield-garage';
+  /* الصفحة نفسها بتتكتب بلغة العميل على السيرفر، والكروت بتتبني هنا، فلازم
+     نفس اللغة تتطبّق عليها كمان. */
+  var EN = document.documentElement.lang === 'en';
+  function L(ar,en){return EN?en:ar;}
   function h(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
   function read(){try{var v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[];}catch(e){return [];}}
   function write(a){try{localStorage.setItem(KEY,JSON.stringify(a));}catch(e){}}
@@ -2837,15 +2841,23 @@ export const GARAGE_JS = String.raw`(function(){
   function save(car){var a=read().filter(function(x){return !same(x,car);});a.unshift(car);write(a.slice(0,60));}
   function remove(href){write(read().filter(function(x){return x.href!==href;}));}
   function isCarPage(){return /^\/brands\/[^\/]+\/[^\/]+/.test(location.pathname);}
+  function tidy(s){return String(s==null?'':s).replace(/\s+/g,' ')
+    .replace(/([\u0600-\u06FF])([A-Za-z0-9])/g,'$1 $2')
+    .replace(/([A-Za-z0-9])([\u0600-\u06FF])/g,'$1 $2')
+    .replace(/\s+/g,' ').trim();}
   function carFromPage(){
-    /* العنوان بس: الزر بيتحط بعد كده، فلو قرينا h1 بعد ما الزر يتحط بنحفظ
-       نص الزر مع اسم العربية (حصل فعلًا). بنقرا العنصر اللي جوه العنوان. */
-    var el=document.querySelector('.ap-name .ap-ar')||document.querySelector('.ap-name')||document.querySelector('#view-app h1');
-    var t=el?(el.textContent||'').trim():document.title;
-    t=t.replace(/\s+/g,' ')
-       .replace(/([\u0600-\u06FF])([A-Za-z0-9])/g,'$1 $2')
-       .replace(/([A-Za-z0-9])([\u0600-\u06FF])/g,'$1 $2')
-       .replace(/\s+/g,' ').trim();
+    /* الاسم من جزئين: العربي واللاتيني. العنوان اللي فيهم الاتنين في عنصر
+       واحد كان بيتحفظ ملزوق «بي إم دبليو X3BMW X3» لأن مفيش مسافة بينهم في
+       الـHTML أصلاً. بنقرا الجزئين لوحدهم ونحط فاصل بينهم. */
+    var arEl=document.querySelector('.ki-ar')||document.querySelector('.ap-name .ap-ar');
+    var latEl=document.querySelector('.ki-lat')||document.querySelector('.ki-en')||document.querySelector('.ap-name .ap-en');
+    var ar=arEl?tidy(arEl.textContent):'';
+    var lat=latEl?tidy(latEl.textContent):'';
+    var t=(ar&&lat)?ar+' \u00b7 '+lat:(ar||lat);
+    if(!t){
+      var el=document.querySelector('.ap-name')||document.querySelector('#view-app h1');
+      t=tidy(el?el.textContent:document.title);
+    }
     return {href:location.pathname,title:t,at:new Date().toISOString()};
   }
   function addSaveButton(){
@@ -2862,24 +2874,24 @@ export const GARAGE_JS = String.raw`(function(){
     var b=document.createElement('button');
     b.type='button';b.id='garageSave';b.className='btn btn-ghost btn-sm';
     b.style.marginInlineStart='8px';
-    b.textContent='احفظ العربية في الجراج';
+    b.textContent=L('احفظ العربية في الجراج','Save this car to your garage');
     b.addEventListener('click',function(){
       var car=carFromPage();save(car);
-      b.textContent='محفوظة في الجراج ✓';
-      setTimeout(function(){b.textContent='احفظ العربية في الجراج';},2500);
+      b.textContent=L('محفوظة في الجراج ✓','Saved to your garage ✓');
+      setTimeout(function(){b.textContent=L('احفظ العربية في الجراج','Save this car to your garage');},2500);
     });
     host.appendChild(b);
   }
   function paintGarage(){
     var box=document.getElementById('garageList');if(!box)return;
     var a=read();
-    if(!a.length){box.innerHTML='<p class="muted">الجراج فاضي. افتح صفحة عربيتك ودوس «احفظ العربية في الجراج».</p>';return;}
+    if(!a.length){box.innerHTML='<p class="muted">'+L('الجراج فاضي. افتح صفحة عربيتك ودوس «احفظ العربية في الجراج».','Your garage is empty. Open your car\u2019s page and tap \u00abSave this car to your garage\u00bb.')+'</p>';return;}
     box.innerHTML='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">'+
       a.map(function(c){
         return '<div style="border:1px solid #e3ece6;border-radius:14px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:10px">'+
           '<a href="'+h(c.href)+'" style="font-weight:700;text-decoration:none;color:#12211a">'+h(c.title)+'</a>'+
-          '<div style="display:flex;gap:8px"><a class="btn btn-sm" href="'+h(c.href)+'">افتح صفحة الكيت</a>'+
-          '<button class="btn btn-ghost btn-sm" data-gdel="'+h(c.href)+'" type="button">شيل</button></div></div>';
+          '<div style="display:flex;gap:8px"><a class="btn btn-sm" href="'+h(c.href)+'">'+L('افتح صفحة الكيت','Open the kit page')+'</a>'+
+          '<button class="btn btn-ghost btn-sm" data-gdel="'+h(c.href)+'" type="button">'+L('شيل','Remove')+'</button></div></div>';
       }).join('')+'</div>';
     [].forEach.call(box.querySelectorAll('[data-gdel]'),function(b){b.addEventListener('click',function(){
       remove(b.getAttribute('data-gdel'));paintGarage();});});

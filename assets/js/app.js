@@ -23,7 +23,7 @@
   var I18N = {
     'nav.home': ['الرئيسية', 'Home'],
     'nav.brands': ['الماركات', 'Brands'],
-    'nav.kits': ['القطع', 'Pieces'],
+    'nav.kits': ['الكيتات', 'Kits'],
     'nav.material': ['الماتريال', 'Material'],
     'nav.warranty': ['الضمان', 'Warranty'],
     'nav.garage': ['الجراج', 'Garage'],
@@ -3423,7 +3423,8 @@
         : (drawModel(m)
             ? '<figure class="ap-art">' + kitTileArt(m) +
               '<figcaption>' + t('ask.artcap') + '</figcaption></figure>'
-            : '')) +
+            : '<p class="ap-note">' + bi('الرسم لسه مش منشور للموديل ده، اسألنا عليه على واتساب.',
+                'No drawing is published for this model yet. Ask us on WhatsApp.') + '</p>')) +
       '</section>' +
       (sibs.length
         ? '<section class="block"><div class="m-head"><h2>' + t('ask.more', { b: b.ar }) + '</h2></div>' +
@@ -3694,6 +3695,58 @@
 
   /* صورة الصفحة كاملة على الكارت: ملف الموديل نفسه، من غير أي قص من شبكة.
      الخلية كانت بتعرض عربية تانية باسم عربية تانية - الكارت مش مكانها. */
+  /* عارض الرسم: صورة البلاطة 1116 بكسل، وعرضها على الموبايل 350. التكبير هو
+     الطريقة الوحيدة إن العميل يقرا الأرقام والليجند المطبوع عليها من غير ما
+     نلمس رسم صاحب الموقع نفسه. الصورة بتتفتح بحجم مقروء، وتتزحلق وتتكبر. */
+  function openZoom(src, alt) {
+    if (!src || document.getElementById('kmZoom')) return;
+    var box = document.createElement('div');
+    box.id = 'kmZoom';
+    box.className = 'km-zoom';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.innerHTML = '<div class="km-zoom-bar">' +
+      '<button type="button" data-z="out" aria-label="' + (LANG === 'en' ? 'Zoom out' : 'تصغير') + '">−</button>' +
+      '<button type="button" data-z="in" aria-label="' + (LANG === 'en' ? 'Zoom in' : 'تكبير') + '">+</button>' +
+      '<button type="button" data-z="close" aria-label="' + (LANG === 'en' ? 'Close' : 'إغلاق') + '">✕</button>' +
+      '</div><div class="km-zoom-pan"><img src="' + esc(src) + '" alt="' + esc(alt || '') + '"></div>';
+    document.body.appendChild(box);
+    var pan = box.querySelector('.km-zoom-pan');
+    var im = box.querySelector('img');
+    var w = Math.max(760, Math.round((window.innerWidth || 390) * 2));
+    function setW(nw) {
+      w = Math.min(Math.max(320, nw), 2600);
+      im.style.width = w + 'px';
+    }
+    setW(w);
+    function close() {
+      box.remove();
+      document.documentElement.classList.remove('km-zoom-open');
+      document.removeEventListener('keydown', onKey);
+    }
+    function onKey(e) { if (e.key === 'Escape') close(); }
+    box.querySelector('[data-z=in]').addEventListener('click', function () { setW(w * 1.3); });
+    box.querySelector('[data-z=out]').addEventListener('click', function () { setW(w / 1.3); });
+    box.querySelector('[data-z=close]').addEventListener('click', close);
+    pan.addEventListener('click', function (e) { if (e.target === pan) close(); });
+    document.addEventListener('keydown', onKey);
+    document.documentElement.classList.add('km-zoom-open');
+  }
+
+  function bindZoom(host) {
+    var img = host.querySelector('img');
+    if (!img) return;
+    host.classList.add('is-zoomable');
+    host.setAttribute('role', 'button');
+    host.setAttribute('tabindex', '0');
+    host.setAttribute('aria-label', LANG === 'en' ? 'Open the drawing larger' : 'افتح الرسمة أكبر');
+    function open() { openZoom(img.getAttribute('src'), img.getAttribute('alt') || ''); }
+    host.addEventListener('click', open);
+    host.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+    });
+  }
+
   function pageFullImg(pg, extra, forceFull) {
     if (!pg || !pg.png) return '';
     /* كارت مقصوص وقت البناء: ملف منفصل فيه الرسم بس، من غير شريط الليجند
@@ -3891,6 +3944,14 @@
         '<input class="kp-check" type="checkbox" checked data-slot="' + esc(nums) + '" aria-label="' +
         esc(it.ar || it.en || '') + '"></li>';
     }).join('') : null;
+    /* ليجند البلاطة مطبوع جوه الصورة: على 350 بكسل بيطلع 6 بكسل ومش بيتقري.
+       الرسم نفسه مش بتاعنا نعيد رسمه، فبنحط نفس الليجند كنص مقروء تحت الرسمة
+       على الموبايل بس - نفس الأرقام ونفس الأسماء اللي على البلاطة. */
+    var legendHTML = (page && page.png && recItems) ? recItems.map(function (it) {
+      var nums = (it.nums && it.nums.length) ? it.nums.join('') : '';
+      return '<li><span class="kml-n" dir="ltr">' + esc(nums) + '</span>' +
+        '<span class="kml-t">' + esc(LANG === 'en' ? (it.en || it.ar || '') : (it.ar || it.en || '')) + '</span></li>';
+    }).join('') : '';
     var rows = slots.map(function (id) {
       var unc = slotState(m, id) === 'unconfirmed';
       var varies = kitRows && varyIds.indexOf(id) !== -1 && !kitRows.every(function (r) {
@@ -3992,6 +4053,7 @@
 
       '<div class="kit-media">' +
       '<div class="km-main' + (drawOff ? ' is-nodraw' : '') + '" id="kmMain">' + art + '</div>' +
+      (legendHTML ? '<ul class="km-legend" aria-label="' + (LANG === 'en' ? 'Pieces on the drawing' : 'القطع على الرسمة') + '">' + legendHTML + '</ul>' : '') +
       /* كارت الصالون تحت الرسمة بنفس العرض ونفس البلاطة، ومش بيظهر لو مفيش صورة */
       (photoIsArt ? '' : cabinCardHTML(b, m)) +
       ((page && page.png) ? '' : '<p class="km-note">' + (stagePins ? bi('\u0645\u0646 \u0641\u064a\u0644\u0645 \u0625\u0646 \u0634\u064a\u0644\u062f \u00b7 \u0627\u0644\u0631\u0633\u0645 \u0642\u064a\u062f \u0627\u0644\u062a\u062c\u0647\u064a\u0632', 'From the InShield film \u00b7 drawing in preparation') : bi('\u0627\u0644\u0631\u0633\u0645 \u0642\u064a\u062f \u0627\u0644\u062a\u062c\u0647\u064a\u0632', 'Drawing in preparation')) + '</p>') +
@@ -4042,6 +4104,7 @@
     var waBtn = document.getElementById('kiWa');
     if (waBtn) waBtn.setAttribute('data-wa-live', '1');
     var main = document.getElementById('kmMain');
+    if (main && page && page.png) bindZoom(main);
     var thumbs = document.getElementById('kmThumbs');
     var modes = bindModes(host, function () { paintCount(); });
 
@@ -5422,10 +5485,28 @@
       (LANG === 'en' ? 'Loading the page…' : 'بنجهّز الصفحة…') + '</p></div>';
   }
 
+  /* صفحة بيبنيها السيرفر (الضمان، الجراج، صفحات الأقسام): الأبلكيشن ما بيبدلش
+     محتواها، بس الهيدر والفوتر وزرار اللغة ليهم لغة العميل. السيرفر بيكتب
+     الاتجاه والقوايم، والزرار بيعيد تحميل الصفحة بالكوكي الجديد عشان البودي
+     كمان يتكتب باللغة الصح. */
+  function staticShell() {
+    applyLang();
+    ['langToggle', 'langToggle2'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('click', function () {
+        var next = LANG === 'en' ? 'ar' : 'en';
+        try { localStorage.setItem('inshield-lang', next); } catch (e) {}
+        try { document.cookie = 'inshield_lang=' + next + '; path=/; max-age=' + (365 * 24 * 3600) + '; samesite=lax'; } catch (e) {}
+        location.reload();
+      });
+    });
+  }
+
   function boot() {
     /* صفحة بيبنيها السيرفر بالكامل (قسم من اللوحة): الأبلكيشن ميفتحهاش وميبدلش
        محتواها. لو دخل هنا كان بيمسح القسم ويحط «مش موجود». */
-    if (document.documentElement.getAttribute('data-static-page') === '1') return;
+    if (document.documentElement.getAttribute('data-static-page') === '1') { staticShell(); return; }
     showBootState();
     cloneNavIntoPanel();
     loadGallery().then(function () { renderWorkStrip(); });
