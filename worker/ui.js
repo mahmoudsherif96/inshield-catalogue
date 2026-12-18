@@ -1889,9 +1889,11 @@ document.getElementById('wform').addEventListener('submit',async function(ev){
     model:document.getElementById('wmodel').value.trim(),
     pieces:document.getElementById('wpieces').value.trim()
   };
+  var atEl=document.getElementById('wat');
+  var atVal=atEl?atEl.value.trim():'';
   if(!item.name||!item.phone||!item.plate||!item.model){e.textContent='الاسم والتليفون واللوحة والعربية مطلوبين';return;}
   var b=document.getElementById('wadd');b.disabled=true;
-  var j=await api('warranty/save',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:W.edit||undefined,item:item})});
+  var j=await api('warranty/save',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:W.edit||undefined,item:item,at:atVal||undefined})});
   b.disabled=false;
   if(!j||!j.ok){e.textContent=(j&&j.error)||'مش عارف أحفظ';return;}
   var mir=j.mirror||{};
@@ -3714,7 +3716,10 @@ border-radius:12px;padding:10px;background:var(--panel)}
         <div><label for="wplate">رقم اللوحة <span class="muted">(اختياري)</span></label><input id="wplate" maxlength="20"></div>
         <div><label for="wmodel">العربية</label><input id="wmodel" maxlength="80" list="wmodels"><datalist id="wmodels"></datalist></div>
       </div>
-      <div><label for="wpieces">القطع اللي اتركبت <span class="muted">(اختياري)</span></label><input id="wpieces" maxlength="300" placeholder="الشاشة، الكنسول، العدادات…"></div>
+      <div class="row g2">
+        <div><label for="wpieces">القطع اللي اتركبت <span class="muted">(اختياري)</span></label><input id="wpieces" maxlength="300" placeholder="الشاشة، الكنسول، العدادات…"></div>
+        <div><label for="wat">تاريخ التركيب <span class="muted">(افتراضياً النهارده)</span></label><input id="wat" type="date"></div>
+      </div>
       <p class="err" id="werr"></p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
         <button class="primary" id="wadd" type="submit">أضف السجل</button>

@@ -3334,7 +3334,16 @@ async function api(request, env, url) {
     if (missing.length) return jsonResp({ ok: false, error: 'ناقص: ' + missing.join('، ') }, 400);
     const items = await warrantyList(env);
     const id = String((body && body.id) || '').trim();
-    const at = new Date().toISOString();
+    const now = new Date();
+    /* تاريخ التركيب: الضمان بيبدأ من يوم الفك، مش من يوم ما حد كتب السجل.
+       اللوحة بتبعت اليوم اللي اتركب فيه، ولو مش موجود بناخد اللحظة دي.
+       تاريخ في المستقبل أو مش مقروء بيترفض وبنرجع للنهارده. */
+    let at = now.toISOString();
+    const atRaw = String((body && body.at) || '').trim();
+    if (atRaw) {
+      const d = new Date(atRaw);
+      if (!isNaN(d.getTime()) && d.getTime() <= now.getTime()) at = d.toISOString();
+    }
     let out = null;
     if (id) {
       const i = items.findIndex(function (x) { return x.id === id; });
