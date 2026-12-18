@@ -3022,6 +3022,20 @@
     return !!(m && m.slots && m.slots.length);
   }
 
+  /* قص صورة الصالون لكل مقاس، بيتظبط من اللوحة. نفس متغيرات قص الجاليري. */
+  function photoCropOf(m) {
+    var c = m && m.interiorCrop;
+    if (!c || typeof c !== 'object') return null;
+    var n = function (v, d) { v = Number(v); return isFinite(v) ? v : d; };
+    var one = function (o) {
+      o = o && typeof o === 'object' ? o : {};
+      return { x: Math.max(0, Math.min(100, n(o.x, 50))), y: Math.max(0, Math.min(100, n(o.y, 50))), z: Math.max(1, Math.min(2.5, n(o.z, 1))) };
+    };
+    var a = one(c.m), b = one(c.d);
+    if (a.x === 50 && a.y === 50 && a.z === 1 && b.x === 50 && b.y === 50 && b.z === 1) return null;
+    return ' style="--cxm:' + a.x + '%;--cym:' + a.y + '%;--czm:' + a.z + ';--cxd:' + b.x + '%;--cyd:' + b.y + '%;--czd:' + b.z + '"';
+  }
+
   function modelPhoto(m) {
     /* photoUnusable حكم على الصورة نفسها: الكارت بيطيعه حتى لو الملف موجود،
        عشان أي حد يرفع الصورة تاني ما يلغيش الحكم من غير ما يعرف. */
@@ -3636,8 +3650,9 @@
      وفي صفحة «مفيش رسم»، عشان الصورة والكابشن يبانوا في الحالتين. */
   function cabinCardHTML(b, m) {
     if (!modelPhoto(m)) return '';
+    var pcs = photoCropOf(m);
     return '<figure class="km-cabin-card">' +
-      '<img src="' + esc(modelPhoto(m)) + '" alt="' + esc((b.ar + ' ' + (m.nameAr || m.name)).trim()) + '" loading="lazy" decoding="async">' +
+      '<img' + (pcs ? ' class="crop-img"' + pcs : '') + ' src="' + esc(modelPhoto(m)) + '" alt="' + esc((b.ar + ' ' + (m.nameAr || m.name)).trim()) + '" loading="lazy" decoding="async">' +
       '<figcaption>' + ((!m.interior && m.exterior) || m.interiorKind === 'car'
         ? bi('\u0627\u0644\u0639\u0631\u0628\u064a\u0629', 'The car')
         : bi('\u0627\u0644\u062f\u0627\u062e\u0644\u064a\u0629', 'The interior') +
@@ -3829,7 +3844,8 @@
        هي اللي بتقف في المكان، والمسرح بييجي آخر حاجة. */
     var photoIsArt = false;
     if (!(page && page.png) && modelPhoto(m)) {
-      art = '<img class="km-page is-full" src="' + esc(modelPhoto(m)) + '" alt="' +
+      var pcrop = photoCropOf(m);
+      art = '<img class="km-page is-full' + (pcrop ? ' crop-img' : '') + '"' + (pcrop || '') + ' src="' + esc(modelPhoto(m)) + '" alt="' +
         esc((b.ar + ' ' + (m.nameAr || m.name)).trim()) + '" width="1200" height="800" loading="lazy" decoding="async">';
       photoIsArt = true;
     } else if (!(page && page.png)) {

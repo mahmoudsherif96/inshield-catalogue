@@ -1536,11 +1536,13 @@ async function pickForPhoto(r){
   var j=await api('cars/photo?id='+encodeURIComponent(r.id));
   if(!j||!j.ok){toast((j&&j.error)||'مش عارف أقرا الصورة');return;}
   PH.sel=r;PH.file='';PH.clear=false;
+  PH.crop=(r&&r.crop)?JSON.parse(JSON.stringify(r.crop)):phCropDefault();
   document.getElementById('phedit').hidden=false;
   document.getElementById('phtitle').textContent=r.ar||r.name;
   document.getElementById('pherr').textContent='';
   document.getElementById('phpubout').className='pub';
   paintPhoto(j);
+  if(typeof phCropBind==='function'){phCropBind();phCropPaint();}
   document.getElementById('phedit').scrollIntoView({block:'start'});
 }
 document.getElementById('phq').addEventListener('input',function(){
@@ -1549,6 +1551,47 @@ document.getElementById('phq').addEventListener('input',function(){
   PH.t=setTimeout(function(){carSearch(q,'phres',pickForPhoto);},220);
 });
 document.getElementById('phdrop').addEventListener('click',function(){document.getElementById('phfile').click();});
+/* قص صورة الصالون لكل مقاس - نفس محرر الجاليري، على صورة العربية. */
+PH.crop=null;
+function phCropDefault(){return {m:{x:50,y:50,z:1},d:{x:50,y:50,z:1}};}
+function phCropPaint(){
+  var c=PH.crop||phCropDefault(),shot=PH.file||'';
+  ['m','d'].forEach(function(bp){
+    var fr=document.getElementById(bp==='m'?'phcropM':'phcropD');if(!fr)return;
+    var v=c[bp]||{x:50,y:50,z:1};
+    var img=fr.querySelector('img'),dot=fr.querySelector('.cropdot');
+    if(shot&&img.getAttribute('src')!==shot)img.src=shot;
+    img.style.objectPosition=v.x+'% '+v.y+'%';
+    img.style.transform='scale('+v.z+')';
+    img.style.transformOrigin=v.x+'% '+v.y+'%';
+    dot.style.left=v.x+'%';dot.style.top=v.y+'%';
+    var sl=document.getElementById(bp==='m'?'phzoomM':'phzoomD');if(sl)sl.value=v.z;
+  });
+}
+function phCropBind(){
+  ['phcropM','phcropD'].forEach(function(id){
+    var fr=document.getElementById(id);if(!fr||fr.dataset.bound==='1')return;
+    fr.dataset.bound='1';
+    var bp=fr.getAttribute('data-bp');
+    var set=function(ev){
+      var r=fr.getBoundingClientRect();if(!r.width||!r.height)return;
+      PH.crop=PH.crop||phCropDefault();
+      PH.crop[bp].x=Math.round(Math.max(0,Math.min(100,((ev.clientX-r.left)/r.width)*100)));
+      PH.crop[bp].y=Math.round(Math.max(0,Math.min(100,((ev.clientY-r.top)/r.height)*100)));
+      phCropPaint();
+    };
+    fr.addEventListener('pointerdown',function(ev){ev.preventDefault();try{fr.setPointerCapture(ev.pointerId);}catch(e){}set(ev);});
+    fr.addEventListener('pointermove',function(ev){if(fr.hasPointerCapture&&fr.hasPointerCapture(ev.pointerId))set(ev);});
+  });
+  ['phzoomM','phzoomD'].forEach(function(id){
+    var sl=document.getElementById(id);if(!sl||sl.dataset.bound==='1')return;
+    sl.dataset.bound='1';
+    var bp=id==='phzoomM'?'m':'d';
+    sl.addEventListener('input',function(){PH.crop=PH.crop||phCropDefault();PH.crop[bp].z=+sl.value;phCropPaint();});
+  });
+  var rb=document.getElementById('phcropReset');
+  if(rb&&rb.dataset.bound!=='1'){rb.dataset.bound='1';rb.addEventListener('click',function(){PH.crop=phCropDefault();phCropPaint();});}
+}
 document.getElementById('phfile').addEventListener('change',async function(){
   var f=this.files&&this.files[0];if(!f)return;
   var drop=document.getElementById('phdrop');
@@ -1563,7 +1606,7 @@ document.getElementById('phfile').addEventListener('change',async function(){
     var res=await fetch('/api/admin/upload?dest=interior',{method:'POST',headers:{'content-type':'image/webp','x-inshield':'1'},body:blob||f});
     var j=await res.json();
     if(!j.ok)throw new Error(j.error||'الرفع فشل');
-    PH.file=j.path;PH.clear=false;
+    PH.file=j.path;PH.clear=false;PH.crop=phCropDefault();
     drop.className='drop2 has';
     setDropHtml(drop,'<img src="'+h(j.path)+'" alt=""><span>'+h(j.path.split('/').pop())+' — دوس تغيّرها</span>');
     paintPhoto({interior:'',draft:null});
@@ -1610,6 +1653,9 @@ document.getElementById('phpublish').addEventListener('click',async function(){
   var b=this,out=document.getElementById('phpubout');b.disabled=true;
   var body=PH.clear?{id:PH.sel.id,clear:true}:{id:PH.sel.id,file:PH.file};
   if(!PH.clear&&!PH.file){document.getElementById('pherr').textContent='اختار صورة الأول';b.disabled=false;return;}
+  var pc=PH.crop||phCropDefault();
+  var pcDef=(pc.m.x===50&&pc.m.y===50&&pc.m.z===1&&pc.d.x===50&&pc.d.y===50&&pc.d.z===1);
+  if(!PH.clear&&!pcDef)body.crop={m:pc.m,d:pc.d};
   var j=await api('cars/photo/publish',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:[body]})});
   b.disabled=false;
   out.className='pub on';
@@ -2376,6 +2422,23 @@ border-radius:12px;padding:10px;background:var(--panel)}
       <h2 style="margin-top:20px" id="phtitle">—</h2>
       <div id="phcur" style="margin-bottom:12px"></div>
       <div class="drop2" id="phdrop">دوس واختار صورة الداخلية<input id="phfile" type="file" accept="image/*" hidden></div>
+      <div id="phcropBlock">
+        <label>شكل الصورة على الموبايل وعلى الديسكتوب</label>
+        <p class="muted" style="margin:0 0 8px">اسحب النقطة على الصورة تحدد الجزء اللي يفضل ظاهر، والشريط يكبّر ويصغّر. الضبط ده للصورة دي بس.</p>
+        <div class="row g2">
+          <div>
+            <div class="cropframe" id="phcropM" data-bp="m"><img alt=""><span class="cropdot"></span></div>
+            <label for="phzoomM">تكبير الموبايل</label>
+            <input id="phzoomM" type="range" min="1" max="2.5" step="0.05" value="1">
+          </div>
+          <div>
+            <div class="cropframe is-d" id="phcropD" data-bp="d"><img alt=""><span class="cropdot"></span></div>
+            <label for="phzoomD">تكبير الديسكتوب</label>
+            <input id="phzoomD" type="range" min="1" max="2.5" step="0.05" value="1">
+          </div>
+        </div>
+        <button class="ghost" id="phcropReset" type="button">رجّع الصورة زي ما هي</button>
+      </div>
       <p class="err" id="pherr"></p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
         <button class="primary" id="phsave" type="button">احفظ في المسودة</button>

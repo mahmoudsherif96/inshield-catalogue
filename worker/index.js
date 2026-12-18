@@ -1169,12 +1169,23 @@ async function applyPublished(env, data, request, memo) {
   }
   if (pub.photos && typeof pub.photos === 'object') {
     /* صورة الصالون: اللوحة بتحفظ الصورة في التخزين، والسطر هنا هو اللي بيوصلها
-       للموقع من غير ما نستنى ديبلوي. القيمة null معناها إن الصورة اتشالت. */
+       للموقع من غير ما نستنى ديبلوي. القيمة null معناها إن الصورة اتشالت.
+       القيمة إما نص (الشكل القديم) أو {file, crop} (الشكل الجديد اللي بيسمح
+       بقص مختلف للموبايل والديسكتوب). الشكلين مقبولين، والقديم بيفضل شغّال. */
     for (const id of Object.keys(pub.photos)) {
       const m = byId[id];
       if (!m || bad['photos:' + id]) continue;
-      const file = pub.photos[id];
-      if (file) m.interior = String(file); else delete m.interior;
+      const val = pub.photos[id];
+      let file = null;
+      let crop = null;
+      if (val && typeof val === 'object') {
+        file = val.file ? String(val.file) : null;
+        crop = val.crop && typeof val.crop === 'object' ? val.crop : null;
+      } else if (val) {
+        file = String(val);
+      }
+      if (file) m.interior = file; else delete m.interior;
+      if (crop) m.interiorCrop = crop; else delete m.interiorCrop;
     }
   }
   if (pub.featured && Array.isArray(pub.featured.keys) && !bad['featured']) {
@@ -3036,10 +3047,9 @@ async function api(request, env, url) {
           return jsonResp({ ok: false, error: 'صورة مش مظبوطة: ' + file }, 400);
         }
         const base = file.split('/').pop();
-        const buf = await env.CATALOGUE_KV.get('img:' + base, 'arrayBuffer');
-        if (!buf) return jsonResp({ ok: false, error: 'صورة ' + base + ' مش موجودة، ارفعها تاني' }, 400);
+        const buf = await env.CATALOGUE_KV.get('img:' + base, 'arrayBuffer');        if (!buf) return jsonResp({ ok: false, error: 'صورة ' + base + ' مش موجودة، ارفعها تاني' }, 400);
         files.push({ path: file, content: new Uint8Array(buf) });
-        photos[hit.model.id] = file;
+        photos[hit.model.id] = it.crop ? { file: file, crop: it.crop } : file;
         done.push({ id: hit.model.id, ar: hit.model.ar, file: file });
       }
     }
