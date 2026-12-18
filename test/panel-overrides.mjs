@@ -16,7 +16,7 @@ function makeKV(seed) {
   const map = new Map(Object.entries(seed || {}).map(([k, v]) => [k, enc.encode(v)]));
   return {
     map,
-    async get(k, t) { if (!map.has(k)) return null; const v = map.get(k); if (t === 'json') return JSON.parse(new TextDecoder().decode(v)); return new TextDecoder().decode(v); },
+    async get(k, t) { if (t && typeof t === "object") t = t.type; if (!map.has(k)) return null; const v = map.get(k); if (t === 'json') return JSON.parse(new TextDecoder().decode(v)); return new TextDecoder().decode(v); },
     async put(k, v) { map.set(k, typeof v === 'string' ? enc.encode(v) : new Uint8Array(v)); },
     async delete(k) { map.delete(k); },
     async list() { return { keys: [...map.keys()].map((name) => ({ name })), list_complete: true }; },

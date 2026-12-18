@@ -30,7 +30,7 @@ function makeKV() {
   const map = new Map();
   return {
     map,
-    async get(key, type) {
+    async get(key, type) { if (type && typeof type === "object") type = type.type;
       if (!map.has(key)) return null;
       const v = map.get(key);
       if (type === 'json') return JSON.parse(new TextDecoder().decode(v));

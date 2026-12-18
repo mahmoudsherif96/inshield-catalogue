@@ -22,7 +22,7 @@ const ASSETS = {
 };
 const store = new Map();
 const KV = {
-  async get(k, t) {
+  async get(k, t) { if (t && typeof t === "object") t = t.type;
     if (!store.has(k)) return null;
     const v = store.get(k);
     if (t === 'json') return JSON.parse(new TextDecoder().decode(v));

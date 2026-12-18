@@ -21,7 +21,7 @@ function makeKV(seed) {
   const map = new Map(Object.entries(seed || {}).map(([k, v]) => [k, enc.encode(v)]));
   return {
     map,
-    async get(k, t) {
+    async get(k, t) { if (t && typeof t === "object") t = t.type;
       if (!map.has(k)) return null;
       const v = map.get(k);
       if (t === 'json') return JSON.parse(new TextDecoder().decode(v));

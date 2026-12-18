@@ -833,8 +833,17 @@ function themeCss(theme) {
 }
 
 /* قراءة KV ما تكسرش اللوحة: قيمة تالفة بترجع null بدل ما ترمي استثناء. */
-async function kvJson(env, key) {
-  try { return env.CATALOGUE_KV ? await env.CATALOGUE_KV.get(key, 'json') : null; } catch (e) { return null; }
+/* مدة كاش القراءة من التخزين عند الحافة. أقل قيمة يقبلها Cloudflare هي ٣٠
+   ثانية، وهي نفس مدة تأخر النشر اللي بنتعامل بيها أصلاً، فمفيش حاجة بنخسرها.
+   من غيرها كل قراءة بتتحسب في حد القراءات اليومي، والصفحة الواحدة كانت بتقرا
+   نفس المفتاح ٨ مرات. */
+const KV_TTL = 30;
+
+async function kvJson(env, key, ttl) {
+  try {
+    if (!env.CATALOGUE_KV) return null;
+    return await env.CATALOGUE_KV.get(key, ttl ? { type: 'json', cacheTtl: ttl } : 'json');
+  } catch (e) { return null; }
 }
 
 /* القيم اللي في الريبو. دي الأصل، ولو الملف مش موجود الموقع بيرجع لقيم الـCSS. */
@@ -852,7 +861,7 @@ async function readShippedTheme(env, request) {
 /* اللي الموقع بيشتغل بيه دلوقتي: المنشور من اللوحة لو لسه الديبلوي ما لحقوش،
    وإلا اللي في الريبو. */
 async function effectiveTheme(env, request) {
-  const live = themeFromDoc(await kvJson(env, 'theme:live'));
+  const live = themeFromDoc(await kvJson(env, 'theme:live', KV_TTL));
   if (live) return { theme: live, source: 'published' };
   const shipped = await readShippedTheme(env, request);
   if (shipped) return { theme: shipped, source: 'repo' };
@@ -878,7 +887,7 @@ async function readShippedFonts(env, request) {
 }
 
 async function effectiveFonts(env, request) {
-  const live = fontsFromDoc(await kvJson(env, 'fonts:live'));
+  const live = fontsFromDoc(await kvJson(env, 'fonts:live', KV_TTL));
   if (live) return { fonts: live, source: 'published' };
   return { fonts: await readShippedFonts(env, request), source: 'repo' };
 }
@@ -945,7 +954,7 @@ async function pendingRows(env) {
 
 async function readLive(env) {
   if (!env.CATALOGUE_KV) return { models: [], publishedAt: null };
-  const live = await env.CATALOGUE_KV.get('live:v1', 'json');
+  const live = await env.CATALOGUE_KV.get('live:v1', { type: 'json', cacheTtl: KV_TTL });
   return live && Array.isArray(live.models) ? live : { models: [], publishedAt: null };
 }
 
@@ -959,7 +968,7 @@ const PUBLISHED_KEY = 'published:v1';
 async function readPublished(env) {
   if (!env.CATALOGUE_KV) return {};
   try {
-    const doc = await env.CATALOGUE_KV.get(PUBLISHED_KEY, 'json');
+    const doc = await env.CATALOGUE_KV.get(PUBLISHED_KEY, { type: 'json', cacheTtl: KV_TTL });
     return doc && typeof doc === 'object' ? doc : {};
   } catch (e) { return {}; }
 }
@@ -1353,7 +1362,7 @@ async function homePage(env, request, path) {
   const base = await assetRes.text();
   /* بنقرا النص الخام مش kvJson: لازم نفرّق بين «مفيش قايمة» و«قايمة مش مقروءة»،
      الأولى معناها الموقع زي ما هو، والتانية معناها الفالباك. */
-  const raw = env.CATALOGUE_KV ? await env.CATALOGUE_KV.get(HOME_KEY) : null;
+  const raw = env.CATALOGUE_KV ? await env.CATALOGUE_KV.get(HOME_KEY, { cacheTtl: KV_TTL }) : null;
   let html = null, reason = null;
   try {
     if (raw) {
