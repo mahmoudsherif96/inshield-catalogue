@@ -10,6 +10,7 @@
 import { loginPage, panelPage, LOGIN_JS, PANEL_JS } from './ui.js';
 import { piecesPhrase, homeBlocks, fillHome } from './ssr.js';
 import { validateSlides, replaceSlider, KINDS as SLIDE_KINDS, MAX_SLIDES } from './slides.js';
+import { FONT_FAMILIES, FONT_WEIGHTS, FONT_LINES, FONT_SCALE_MIN, FONT_SCALE_MAX, FONT_DEFAULT, normalizeFonts, fontsFromDoc, fontsCss } from './fonts.js';
 import { commitFiles, ghHeaders } from './commit.js';
 import { validateItems, MAX_ITEMS } from './gallery.js';
 import { pathFor, brandPath, buildIndex, resolve as resolvePath, SECTIONS } from './routes.js';
@@ -114,6 +115,8 @@ export const PERMS = [
   { id: 'cars.publish', ar: 'نشر العربيات على الموقع', desc: 'ينشر اللي في المسودة على الموقع، ويشيل عربية منه.', ownerOnly: true },
   { id: 'theme.edit', ar: 'ألوان الموقع', desc: 'يغيّر ألوان الموقع ويحفظها في مسودة، من غير ما حد يشوفها.' },
   { id: 'theme.publish', ar: 'نشر الألوان', desc: 'ينشر الألوان على الموقع.', ownerOnly: true },
+  { id: 'fonts.edit', ar: 'خطوط الموقع', desc: 'يغيّر خط الموقع وحجم النص ووزن العناوين، ويحفظها في مسودة.' },
+  { id: 'fonts.publish', ar: 'نشر الخطوط', desc: 'ينشر الخطوط على الموقع.', ownerOnly: true },
   { id: 'slider.edit', ar: 'السلايدر', desc: 'يضيف شريحة ويعدّل صورتها ونصها ويرتّبها ويشيلها.' },
   { id: 'slider.publish', ar: 'نشر السلايدر', desc: 'ينشر السلايدر على الموقع.', ownerOnly: true },
   { id: 'gallery.edit', ar: 'سابقة الأعمال', desc: 'يضيف شغل جديد بصورته ولينكه، ويرتّبه، ويشيله.' },
@@ -153,6 +156,11 @@ export const ROUTE_PERMS = {
   'POST theme/reset': ['theme.edit'],
   'POST theme/discard': ['theme.edit'],
   'POST theme/publish': ['theme.publish'],
+  'GET fonts': ['fonts.edit', 'fonts.publish'],
+  'POST fonts': ['fonts.edit'],
+  'POST fonts/reset': ['fonts.edit'],
+  'POST fonts/discard': ['fonts.edit'],
+  'POST fonts/publish': ['fonts.publish'],
   'GET views': ['views.read'],
   'GET slides': ['slider.edit', 'slider.publish'],
   'POST slides/draft': ['slider.edit'],
@@ -849,6 +857,41 @@ async function effectiveTheme(env, request) {
   const shipped = await readShippedTheme(env, request);
   if (shipped) return { theme: shipped, source: 'repo' };
   return { theme: null, source: 'none' };
+}
+
+/* ---------- خطوط الموقع ----------
+   نفس مسار الألوان: الملف في الريبو هو الأصل، وKV بيشيل المسودة والمنشور.
+   /fonts.css بيتولد من المنشور، ولو مفيش منشور بيرجع للملف، ولو الملف ناقص
+   بيرجع لقيم fonts.js الافتراضية — يعني الصفحة عمرها ما تطلع بلا خط. */
+const FONTS_FILE = '/assets/data/fonts.json';
+
+async function readShippedFonts(env, request) {
+  try {
+    const res = await env.ASSETS.fetch(new Request(new URL(FONTS_FILE, request.url).toString(), { headers: { accept: 'application/json' } }));
+    if (res.ok) {
+      const f = fontsFromDoc(await res.json());
+      if (f) return f;
+    }
+  } catch (e) {}
+  const cached = fontsFromDoc(await kvJson(env, 'repo:fonts'));
+  return cached || Object.assign({}, FONT_DEFAULT);
+}
+
+async function effectiveFonts(env, request) {
+  const live = fontsFromDoc(await kvJson(env, 'fonts:live'));
+  if (live) return { fonts: live, source: 'published' };
+  return { fonts: await readShippedFonts(env, request), source: 'repo' };
+}
+
+async function fontStyles(env, request) {
+  const { fonts } = await effectiveFonts(env, request);
+  return new Response(fontsCss(fonts), {
+    headers: {
+      'content-type': 'text/css; charset=utf-8',
+      'cache-control': 'public, max-age=60',
+      'x-content-type-options': 'nosniff'
+    }
+  });
 }
 
 /* The repo file the panel owns. The deploy copies it into KV as a cache; the
@@ -1795,6 +1838,103 @@ async function api(request, env, url) {
       commitError = 'توكن GitHub مش متظبط، فالنسخة في الريبو ما اتكتبتش';
     }
     return jsonResp({ ok: true, commit, commitError, tokens, publishedAt: doc.updated });
+  }
+
+  /* ---- خطوط الموقع ---- */
+  if (path === 'fonts' && method === 'GET') {
+    const shipped = await readShippedFonts(env, request);
+    const draftDoc = await kvJson(env, 'fonts:draft');
+    const liveDoc = await kvJson(env, 'fonts:live');
+    const draft = fontsFromDoc(draftDoc);
+    const live = fontsFromDoc(liveDoc);
+    const effective = live || shipped;
+    const keys = ['family', 'scale', 'headWeight', 'lineHeight'];
+    const differs = draft ? keys.some((k) => draft[k] !== effective[k]) : false;
+    return jsonResp({
+      ok: true,
+      families: FONT_FAMILIES,
+      weights: FONT_WEIGHTS,
+      lines: FONT_LINES,
+      scaleMin: FONT_SCALE_MIN,
+      scaleMax: FONT_SCALE_MAX,
+      defaults: shipped,
+      draft: draft,
+      published: live,
+      effective: effective,
+      draftUpdatedAt: (draftDoc && draftDoc.updatedAt) || null,
+      publishedAt: (liveDoc && liveDoc.publishedAt) || null,
+      hasDraft: !!draft,
+      differs: differs,
+      canPublish: !!env.GITHUB_TOKEN
+    });
+  }
+
+  /* حفظ المسودة. الموقع ما بيتلمسش لحد ما تنشر. */
+  if (path === 'fonts' && method === 'POST') {
+    let body = {};
+    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات مش مقروءة' }, 400); }
+    const src = body && typeof body.fonts === 'object' ? body.fonts : body;
+    const fam = String((src && src.family) || '');
+    if (!FONT_FAMILIES.some((f) => f.id === fam)) return jsonResp({ ok: false, error: 'الخط ده مش من الخطوط المتاحة' }, 400);
+    const sc = Number(src && src.scale);
+    if (!Number.isFinite(sc) || sc < FONT_SCALE_MIN || sc > FONT_SCALE_MAX) return jsonResp({ ok: false, error: 'حجم النص لازم يكون بين ' + FONT_SCALE_MIN + ' و' + FONT_SCALE_MAX }, 400);
+    const w = Number(src && src.headWeight);
+    if (FONT_WEIGHTS.indexOf(w) === -1) return jsonResp({ ok: false, error: 'وزن العناوين لازم يكون واحد من ' + FONT_WEIGHTS.join(' / ') }, 400);
+    const lh = Number(src && src.lineHeight);
+    if (FONT_LINES.indexOf(lh) === -1) return jsonResp({ ok: false, error: 'تباعد السطور لازم يكون واحد من ' + FONT_LINES.join(' / ') }, 400);
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    const fonts = normalizeFonts({ family: fam, scale: sc, headWeight: w, lineHeight: lh });
+    const doc = { fonts: fonts, updatedAt: new Date().toISOString() };
+    await env.CATALOGUE_KV.put('fonts:draft', JSON.stringify(doc));
+    const shipped = await readShippedFonts(env, request);
+    const differs = ['family', 'scale', 'headWeight', 'lineHeight'].some((k) => fonts[k] !== shipped[k]);
+    return jsonResp({ ok: true, fonts: fonts, updatedAt: doc.updatedAt, differs: differs });
+  }
+
+  /* رجّع المسودة لخطوط الموقع الأصلية. */
+  if (path === 'fonts/reset' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    const shipped = await readShippedFonts(env, request);
+    const doc = { fonts: shipped, updatedAt: new Date().toISOString() };
+    await env.CATALOGUE_KV.put('fonts:draft', JSON.stringify(doc));
+    return jsonResp({ ok: true, fonts: shipped, updatedAt: doc.updatedAt });
+  }
+
+  if (path === 'fonts/discard' && method === 'POST') {
+    if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('fonts:draft');
+    return jsonResp({ ok: true });
+  }
+
+  /* النشر: التخزين الأول (ده اللي /fonts.css بيقراه)، وبعده الكوميت كمرآة.
+     الكوميت لو فشل الخطوط بتبان على الموقع برضه، والرد بيقول إن المرآة فشلت. */
+  if (path === 'fonts/publish' && method === 'POST') {
+    let body = {};
+    try { body = await request.json(); } catch (e) {}
+    let fonts = body && typeof body.fonts === 'object' ? normalizeFonts(body.fonts) : null;
+    if (!fonts) fonts = fontsFromDoc(await kvJson(env, 'fonts:draft'));
+    if (!fonts) return jsonResp({ ok: false, error: 'مفيش خطوط مظبوطة تنشرها' }, 400);
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    const doc = {
+      version: 1,
+      updated: new Date().toISOString(),
+      note: 'خطوط الموقع. القيم دي هي اللي الموقع شغال بيها دلوقتي، وبتتعدل من /admin.',
+      fonts: fonts
+    };
+    await env.CATALOGUE_KV.put('fonts:live', JSON.stringify({ fonts: fonts, publishedAt: doc.updated }));
+    await env.CATALOGUE_KV.delete('fonts:draft');
+    let commit = null, commitError = null;
+    if (env.GITHUB_TOKEN) {
+      try {
+        commit = await commitFiles(env, 'InShield admin: خطوط الموقع من اللوحة', [
+          { path: 'assets/data/fonts.json', content: JSON.stringify(doc, null, 2) + '\n' }
+        ]);
+      } catch (e) {
+        commitError = String((e && e.message) || e);
+      }
+    } else {
+      commitError = 'توكن GitHub مش متظبط، فالنسخة في الريبو ما اتكتبتش';
+    }
+    return jsonResp({ ok: true, commit: commit, commitError: commitError, fonts: fonts, publishedAt: doc.updated });
   }
 
   /* قراءة العدّاد. بتتنادي من اللوحة بس، ورا الجلسة. */
@@ -3014,6 +3154,7 @@ async function handleRequest(request, env, ctx) {
         });
       }
       if (path === '/theme.css') return await themeStyles(env, request);
+      if (path === '/fonts.css') return await fontStyles(env, request);
       /* robots وsitemap بيتولدوا من نفس الكتالوج اللي الموقع بيعرضه، فمستحيل
          يفرقوا عنه: موديل يتضاف في اللوحة يظهر في الخريطة من غير ديبلوي. */
       if (path === '/robots.txt') return robotsTxt(url);

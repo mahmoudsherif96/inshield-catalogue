@@ -677,6 +677,117 @@ document.getElementById('spublish').addEventListener('click',async function(){
   loadSlides();
 });
 
+/* ---- الخطوط ----
+   FN.local هي اللي في الشاشة، FN.effective هي اللي الموقع شايفها دلوقتي.
+   الحفظ بيروح للمسودة، والنشر هو اللي بيغيّر /fonts.css على الموقع. */
+var FN={families:[],weights:[],lines:[],defaults:null,effective:null,local:null};
+function fnStack(id){
+  for(var i=0;i<FN.families.length;i++)if(FN.families[i].id===id)return FN.families[i].stack;
+  return FN.families[0]?FN.families[0].stack:'';
+}
+function fnDirty(){
+  if(!FN.local||!FN.effective)return false;
+  var k=['family','scale','headWeight','lineHeight'];
+  for(var i=0;i<k.length;i++)if(FN.local[k[i]]!==FN.effective[k[i]])return true;
+  return false;
+}
+function fnState(){
+  var el=document.getElementById('fnstate');if(!el)return;
+  var d=fnDirty();
+  el.className='tstate'+(d?' dirty':'');
+  el.textContent=d?'فيه تغييرات لسه ما نزلتش على الموقع':'الخطوط اللي على الموقع هي اللي شايفها';
+}
+function fnPreview(){
+  var f=FN.local;if(!f)return;
+  var stack=fnStack(f.family),scale=Number(f.scale)||1;
+  var box=document.getElementById('fnprev');
+  if(box)box.style.fontFamily=stack;
+  var head=document.getElementById('fnpvhead');
+  if(head){head.style.fontFamily=stack;head.style.fontWeight=String(f.headWeight||700);head.style.fontSize=(26*scale).toFixed(1)+'px';head.style.lineHeight=String(f.lineHeight||1.5);}
+  var body=document.getElementById('fnpvbody');
+  if(body){body.style.fontFamily=stack;body.style.fontSize=(16*scale).toFixed(1)+'px';body.style.lineHeight=String(f.lineHeight||1.5);}
+  var meta=document.getElementById('fnpvmeta');
+  if(meta){meta.style.fontFamily=stack;meta.style.fontSize=(12*scale).toFixed(1)+'px';}
+  var lab=document.getElementById('fnscalev');
+  if(lab)lab.textContent='(' + Math.round(scale*100) + '%)';
+}
+function paintFonts(){
+  var fam=document.getElementById('fnfam');
+  if(fam&&!fam.options.length){
+    fam.innerHTML=FN.families.map(function(x){return '<option value="'+h(x.id)+'">'+h(x.ar)+'</option>';}).join('');
+  }
+  var w=document.getElementById('fnw');
+  if(w&&!w.options.length){
+    w.innerHTML=FN.weights.map(function(x){return '<option value="'+x+'">'+x+'</option>';}).join('');
+  }
+  var ln=document.getElementById('fnline');
+  if(ln&&!ln.options.length){
+    ln.innerHTML=FN.lines.map(function(x){return '<option value="'+x+'">'+x+'</option>';}).join('');
+  }
+  var f=FN.local;if(!f)return;
+  if(fam)fam.value=f.family;
+  if(w)w.value=String(f.headWeight);
+  if(ln)ln.value=String(f.lineHeight);
+  var sc=document.getElementById('fnscale');
+  if(sc)sc.value=String(f.scale);
+  fnPreview();
+  fnState();
+}
+async function loadFonts(){
+  var j=await api('fonts');
+  if(!j||!j.ok)return;
+  FN.families=j.families||[];FN.weights=j.weights||[];FN.lines=j.lines||[];
+  FN.defaults=j.defaults;FN.effective=j.effective;
+  FN.local=Object.assign({},j.draft||j.effective||j.defaults);
+  paintFonts();
+}
+function fnRead(){
+  FN.local={
+    family:document.getElementById('fnfam').value,
+    scale:Number(document.getElementById('fnscale').value),
+    headWeight:Number(document.getElementById('fnw').value),
+    lineHeight:Number(document.getElementById('fnline').value)
+  };
+  fnPreview();fnState();
+}
+['fnfam','fnw','fnline'].forEach(function(id){
+  var el=document.getElementById(id);
+  if(el)el.addEventListener('change',fnRead);
+});
+(function(){
+  var sc=document.getElementById('fnscale');
+  if(sc)sc.addEventListener('input',fnRead);
+})();
+document.getElementById('fnsave').addEventListener('click',async function(){
+  var b=this,err=document.getElementById('fnerr');err.textContent='';
+  fnRead();b.disabled=true;
+  var j=await api('fonts',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({fonts:FN.local})});
+  b.disabled=false;
+  if(j&&j.ok){toast('الخطوط اتحفظت في المسودة');loadFonts();}
+  else err.textContent=(j&&j.error)||'مش عارف أحفظ';
+});
+document.getElementById('fnreset').addEventListener('click',async function(){
+  var j=await api('fonts/reset',{method:'POST',headers:{'content-type':'application/json'},body:'{}'});
+  if(j&&j.ok){toast('رجعت لخطوط الموقع الأصلية — لسه في المسودة، انشر لو عايز تثبتها');loadFonts();}
+  else toast((j&&j.error)||'مش عارف');
+});
+document.getElementById('fndiscard').addEventListener('click',async function(){
+  var j=await api('fonts/discard',{method:'POST',headers:{'content-type':'application/json'},body:'{}'});
+  if(j&&j.ok){toast('اتمسحت التعديلات');loadFonts();}
+  else toast((j&&j.error)||'مش عارف');
+});
+document.getElementById('fnpublish').addEventListener('click',async function(){
+  var b=this,e=document.getElementById('fnpubout'),err=document.getElementById('fnerr');
+  err.textContent='';fnRead();b.disabled=true;
+  var j=await api('fonts/publish',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({fonts:FN.local})});
+  b.disabled=false;
+  if(!j||!j.ok){e.className='pub on';e.innerHTML='<p class="err">'+h((j&&j.error)||'النشر فشل')+'</p>';return;}
+  e.className='pub on';
+  e.innerHTML=pubOk(j,'الخطوط اتحفظت في الريبو واتنشرت.','الخطوط اتنشرت على الموقع.')+
+    '<p class="muted" style="margin-top:8px">وقت النشر: '+new Date(j.publishedAt).toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'})+' · الصفحة بتتغير بعد الديبلوي أو بعد دقيقة، اعمل ريفريش.</p>';
+  loadFonts();
+});
+
 /* ---- سابقة الأعمال ---- */
 var GA={list:[],shipped:[],max:24,edit:null,src:'',poster:''};
 async function loadGalleryPanel(){
@@ -1267,7 +1378,7 @@ function permLabel(id){
   for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i].ar;
   return id;
 }
-var AREA_LABEL={cars:'العربيات',pieces:'قطع الكيت',photos:'صور الداخلية',featured:'الأكثر مبيعاً',reviews:'التقييمات',home:'أقسام الرئيسية',theme:'ألوان الموقع',slider:'السلايدر',gallery:'سابقة الأعمال',views:'العدّاد',account:'حسابي',team:'الفريق'};
+var AREA_LABEL={cars:'العربيات',pieces:'قطع الكيت',photos:'صور الداخلية',featured:'الأكثر مبيعاً',reviews:'التقييمات',home:'أقسام الرئيسية',theme:'ألوان الموقع',fonts:'الخطوط',slider:'السلايدر',gallery:'سابقة الأعمال',views:'العدّاد',account:'حسابي',team:'الفريق'};
 function showArea(id){
   [].forEach.call(document.querySelectorAll('.area'),function(a){a.classList.toggle('on',a.getAttribute('data-area')===id);});
   [].forEach.call(document.querySelectorAll('#anav [data-go]'),function(b){b.classList.toggle('on',b.getAttribute('data-go')===id);});
@@ -1478,6 +1589,7 @@ document.getElementById('uadd').addEventListener('submit',async function(ev){
   if(s.mustChange){showForceChange();return;}
   if(has('cars.add')||has('cars.edit')||has('cars.media')||has('cars.pieces'))loadModels();
   if(has('theme.edit')||has('theme.publish'))loadTheme();
+  if(has('fonts.edit')||has('fonts.publish'))loadFonts();
   if(has('slider.edit')||has('slider.publish')){loadSlides();bindSlideFiles();}
   if(has('gallery.edit')||has('gallery.publish')){loadGalleryPanel();bindGalleryFiles();gTypeSync();}
   if(has('reviews.edit'))loadReviews();
@@ -1846,6 +1958,38 @@ border-radius:12px;padding:10px;background:var(--panel)}
       <div class="pub" id="tpubout"></div>
     </section>
   </div>
+  <div class="area" data-area="fonts">
+  <section class="card" data-perm="fonts.edit,fonts.publish">
+    <h2>الخطوط</h2>
+    <p class="muted" style="margin:0 0 12px">خط الموقع كله، وحجم النص، ووزن العناوين، وتباعد السطور. بيتحفظ في مسودة الأول — الموقع ما بيتغيرش غير لما تدوس «انشر على الموقع».</p>
+    <div class="row g2">
+      <div><label for="fnfam">الخط</label><select id="fnfam"></select></div>
+      <div><label for="fnw">وزن العناوين</label><select id="fnw"></select></div>
+    </div>
+    <div class="row g2" style="margin-top:10px">
+      <div><label for="fnscale">حجم النص <span class="muted" id="fnscalev"></span></label><input id="fnscale" type="range" min="0.9" max="1.15" step="0.05" style="width:100%"></div>
+      <div><label for="fnline">تباعد السطور</label><select id="fnline"></select></div>
+    </div>
+    <div class="tprev" id="fnprev">
+      <div class="pcard">
+        <b id="fnpvhead">حماية مش بتبان. ولمعان بيفضل.</b>
+        <p id="fnpvbody">ده نص تجريبي بيتغير معاك وانت بتختار، من غير ما تنشر حاجة. نفس اللي هتشوفه على الموقع.</p>
+      </div>
+      <div class="pmeta" id="fnpvmeta">ده شكل النص الصغير: تفاصيل، أسعار، وسطور تحت الصور.</div>
+    </div>
+    <p class="err" id="fnerr"></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px">
+      <button class="primary" id="fnsave" type="button">احفظ في المسودة</button>
+      <button id="fnpublish" data-need-perm="fonts.publish" type="button">انشر على الموقع</button>
+      <p class="muted" style="margin:8px 0 0">التغيير بيبان على الموقع خلال دقيقتين على الأكثر. استنى شوية واعمل ريفريش للصفحة، مش تدوس «انشر» تاني.</p>
+      <button class="ghost" id="fnreset" data-need-perm="fonts.edit" type="button">رجّع الخطوط الأصلية</button>
+      <button class="ghost" id="fndiscard" type="button">امسح تعديلاتي</button>
+      <span class="tstate" id="fnstate">—</span>
+    </div>
+    <div class="pub" id="fnpubout"></div>
+  </section>
+  </div>
+
   <div class="area" data-area="slider">
   <section class="card" data-perm="slider.edit,slider.publish">
     <h2>السلايدر</h2>

@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "note": "خطوط الموقع. القيم دي هي اللي الموقع شغال بيها دلوقتي، وبتتعدل من /admin.",
+  "updated": "2026-12-18T00:00:00.000Z",
+  "fonts": {
+    "family": "plex",
+    "scale": 1,
+    "headWeight": 700,
+    "lineHeight": 1.5
+  }
+}
