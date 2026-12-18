@@ -110,6 +110,7 @@ async function sessionEpoch(env) {
    الصلاحيات بتتقرا من التخزين مع كل طلب، مش من الكوكي: الكوكي بيقول «مين»،
    والتخزين بيقول «ليه إيه». عشان كده سحب صلاحية من حد بيمشي من أول طلب بعده. */
 export const PERMS = [
+  { id: 'sections.edit', ar: 'الأقسام', desc: 'يضيف قسم جديد ويعدّل عنوانه ونصه وصوره وترتيبه، ويخفي قسم أو يظهره. القسم المخفي بيطلع من القائمة وصفحته بترجع 404.' },
   { id: 'banners.edit', ar: 'البانرات', desc: 'يضيف بانر، ويغيّر صورته ولينكه ومكانه ونطاقه، ويشغّله أو يوقفه.' },
   { id: 'banners.publish', ar: 'تشغيل وإيقاف كل البانرات', desc: 'المفتاح الواحد اللي بيطفي كل البانرات على الموقع مرة واحدة.' },
   { id: 'cars.add', ar: 'إضافة عربية أو ماركة', desc: 'يضيف عربية جديدة أو ماركة جديدة، وتفضل مسودة لحد ما حد ينشرها.' },
@@ -199,6 +200,10 @@ export const ROUTE_PERMS = {
   'GET warranty/export': ['cars.edit'],
   'GET warranty/cert': ['cars.edit'],
   'GET numbers': ['views.read'],
+  'GET sections': ['sections.edit'],
+  'POST sections/save': ['sections.edit'],
+  'POST sections/delete': ['sections.edit'],
+  'POST sections/order': ['sections.edit'],
   'GET banners': ['banners.edit', 'banners.publish'],
   'POST banners/save': ['banners.edit'],
   'POST banners/delete': ['banners.edit'],
@@ -1298,6 +1303,62 @@ function injectBanners(html, path) {
   return html;
 }
 
+/* ---------- الأقسام ----------
+   القسم بقى سجل في التخزين، مش سطر في لستة مكتوبة في الكود. السجل: عنوان
+   عربي وإنجليزي، slug، ترتيب، مفتاح تشغيل، ونص/صور/زرار واتساب. القسم بيطلع
+   في القائمة اللي فوق وفي القايمة اللي في المنيو، وبيفتح على صفحة بالشكل
+   بتاع الموقع نفسه - نفس الهيدر والفوتر والخطوط، مش قالب تاني.
+
+   قاعدتين صارمتين: القسم المخفي أو اللي مفيش فيه أي محتوى مش بيظهر في القائمة
+   وصفحته بترجع 404، ومفيش قسم بيطلع صفحة فاضية في المنيو. */
+let SECTION_DOC = null;
+const RESERVED_PATHS = ['brands', 'models', 'electric', 'material', 'work', 'search', 'credits', 'admin', 'api', 'assets', 'years', 'about', 'privacy', 'terms', 'guides', 'fonts', 'theme', 'favicon.ico', 'robots.txt', 'sitemap.xml'];
+async function readSections(env) {
+  try { const d = await kvJson(env, 'sections:v1'); return d && Array.isArray(d.items) ? d : { version: 1, items: [] }; }
+  catch (e) { return { version: 1, items: [] }; }
+}
+function sectionHasContent(s) {
+  if (!s) return false;
+  const b = s.body || {};
+  return !!(String(b.textAr || '').trim() || String(b.textEn || '').trim() || (b.images || []).length);
+}
+function liveSections(doc) {
+  return ((doc && doc.items) || [])
+    .filter(function (s) { return s && s.on && s.slug && sectionHasContent(s); })
+    .sort(function (a, b) { return (Number(a.order) || 0) - (Number(b.order) || 0); });
+}
+function sectionNavHtml(doc, en) {
+  const live = liveSections(doc);
+  if (!live.length) return '';
+  return live.map(function (s) {
+    const t = en ? (s.titleEn || s.titleAr) : (s.titleAr || s.titleEn);
+    return '<a href="/' + s.slug + '">' + String(t || '').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</a>';
+  }).join('');
+}
+/* القائمة بتتحقن في المكان اللي قبل لينكات الصفحة الواحدة (#why و#contact)،
+   في النسختين: قائمة الديسكتوب وقائمة الموبايل. */
+function injectSectionNav(html, doc, en) {
+  const links = sectionNavHtml(doc, en);
+  if (!links) return html;
+  html = html.replace(/(<nav class="nav"[\s\S]*?)(<a href="#why")/, function (m, a, b) { return a + links + b; });
+  html = html.replace(/(<nav class="nav-panel-in"[\s\S]*?)(<a href="#why")/, function (m, a, b) { return a + links + b; });
+  return html;
+}
+function sectionBodyHtml(s, en, wa) {
+  const e = function (v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+  const title = en ? (s.titleEn || s.titleAr) : (s.titleAr || s.titleEn);
+  const text = en ? (s.body && (s.body.textEn || s.body.textAr)) : (s.body && (s.body.textAr || s.body.textEn));
+  const paras = String(text || '').split(/\n{2,}/).map(function (p) { return p.trim(); }).filter(Boolean)
+    .map(function (p) { return '<p>' + e(p).replace(/\n/g, '<br>') + '</p>'; }).join('');
+  const imgs = ((s.body && s.body.images) || []).map(function (im) {
+    return '<img src="/assets/img/banners/' + e(im) + '" alt="" loading="lazy" style="width:100%;height:auto;border-radius:14px;margin:14px 0">';
+  }).join('');
+  const cta = s.wa === false ? '' :
+    '<p style="margin-top:18px"><a class="btn btn-wa" href="https://wa.me/' + e(wa || '') + '" rel="noopener">' +
+    (en ? 'Message us on WhatsApp' : 'كلمنا على واتساب') + '</a></p>';
+  return '<article class="guide"><h1>' + e(title) + '</h1>' + paras + imgs + cta + '</article>';
+}
+
 async function bumpPublish(env, kind) {
   const at = new Date().toISOString();
   try {
@@ -1605,6 +1666,7 @@ function withSiteName(html) {
 
 async function homePage(env, request, path, memo) {
   BANNER_DOC = await readBanners(env);
+  SECTION_DOC = await readSections(env);
   const assetRes = await env.ASSETS.fetch(new Request(new URL('/index.html', request.url).toString()));
   const base = await assetRes.text();
   /* بنقرا النص الخام مش kvJson: لازم نفرّق بين «مفيش قايمة» و«قايمة مش مقروءة»،
@@ -1673,13 +1735,13 @@ async function homePage(env, request, path, memo) {
     html = null;
   }
   if (html) {
-    return new Response(withSiteName(injectBanners(html, path)), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': cacheControlFor(path, '') } });
+    return new Response(withSiteName(injectBanners(injectSectionNav(html, SECTION_DOC, wantsEn(request)), path)), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': cacheControlFor(path, '') } });
   }
   let last = null;
   try { last = env.CATALOGUE_KV ? await env.CATALOGUE_KV.get(HOME_LASTGOOD) : null; } catch (e) { last = null; }
   const served = last ? 'last-good' : 'file';
   await logHomeFallback(env, reason || 'render failed', served, path);
-  return new Response(withSiteName(injectBanners(last || base, path)), {
+  return new Response(withSiteName(injectBanners(injectSectionNav(last || base, SECTION_DOC, wantsEn(request)), path)), {
     headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-inshield-fallback': served }
   });
 }
@@ -2322,6 +2384,70 @@ async function api(request, env, url) {
   /* صفحة الأرقام: الزيارات في ٧ و٣٠ يوم، وعدد الموديلات، وعدد سجلات الضمان.
      كل رقم من مصدره: الزيارات من عدّادنا، الموديلات من الكتالوج والمانيفست،
      والضمان من سجله. لو العدّاد مش مربوط بنقول كده، مش صفر. */
+  /* ---------- الأقسام ---------- */
+  if (path === 'sections' && method === 'GET') {
+    const doc = await readSections(env);
+    return jsonResp({ ok: true, items: doc.items || [], live: liveSections(doc).map(function (x) { return x.slug; }) });
+  }
+  if (path === 'sections/save' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    let body = {};
+    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات غير مقروءة' }, 400); }
+    const it = (body && body.item) || {};
+    const doc = await readSections(env);
+    const items = doc.items || [];
+    const slug = String(it.slug || '').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
+    if (!slug) return jsonResp({ ok: false, error: 'اكتب اسم اللينك بالإنجليزي (حروف وأرقام وشرطات)' }, 400);
+    if (RESERVED_PATHS.indexOf(slug) > -1) return jsonResp({ ok: false, error: 'الاسم ده محجوز للموقع. اختار اسم تاني.' }, 400);
+    const clash = items.filter(function (x) { return x.slug === slug && x.id !== it.id; })[0];
+    if (clash) return jsonResp({ ok: false, error: 'في قسم تاني بنفس اللينك ده' }, 400);
+    const titleAr = String(it.titleAr || '').trim().slice(0, 120);
+    if (!titleAr) return jsonResp({ ok: false, error: 'العنوان العربي مطلوب' }, 400);
+    const b = it.body || {};
+    const rec = {
+      id: String(it.id || ('s' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6))),
+      slug: slug,
+      titleAr: titleAr,
+      titleEn: String(it.titleEn || '').trim().slice(0, 120),
+      order: Number(it.order) || (items.length + 1),
+      on: !!it.on,
+      wa: it.wa !== false,
+      body: {
+        textAr: String(b.textAr || '').slice(0, 4000),
+        textEn: String(b.textEn || '').slice(0, 4000),
+        images: (b.images || []).map(String).slice(0, 8)
+      },
+      at: new Date().toISOString()
+    };
+    if (rec.on && !sectionHasContent(rec)) return jsonResp({ ok: false, error: 'القسم مفيهوش نص ولا صورة، فمش هينفع يتشغّل - القسم الفاضي مش بيظهر في القائمة' }, 400);
+    const next = items.filter(function (x) { return x.id !== rec.id; });
+    next.push(rec);
+    doc.version = 1; doc.items = next;
+    await env.CATALOGUE_KV.put('sections:v1', JSON.stringify(doc));
+    return jsonResp({ ok: true, item: rec, items: next });
+  }
+  if (path === 'sections/delete' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    let body = {};
+    try { body = await request.json(); } catch (e) {}
+    const doc = await readSections(env);
+    doc.items = (doc.items || []).filter(function (x) { return x.id !== String((body && body.id) || ''); });
+    await env.CATALOGUE_KV.put('sections:v1', JSON.stringify(doc));
+    return jsonResp({ ok: true, items: doc.items });
+  }
+  if (path === 'sections/order' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    let body = {};
+    try { body = await request.json(); } catch (e) {}
+    const ids = (body && body.ids) || [];
+    const doc = await readSections(env);
+    const pos = {};
+    ids.forEach(function (id, i) { pos[id] = i + 1; });
+    doc.items = (doc.items || []).map(function (x) { return pos[x.id] ? Object.assign({}, x, { order: pos[x.id] }) : x; });
+    await env.CATALOGUE_KV.put('sections:v1', JSON.stringify(doc));
+    return jsonResp({ ok: true, items: doc.items });
+  }
+
   /* ---------- البانرات ---------- */
   if (path === 'banners' && method === 'GET') {
     const doc = await readBanners(env);
@@ -4051,6 +4177,7 @@ function headFor(kind, cat, hit, index, en) {
 function injectHead(html, head, canonical, noindex) {
   /* البانرات بتتحقن هنا، في نقطة واحدة، عشان كل صفحة بيبنيها السيرفر تعدي عليها. */
   try { html = injectBanners(html, new URL(canonical).pathname); } catch (e) {}
+  try { html = injectSectionNav(html, SECTION_DOC, false); } catch (e) {}
   const esc = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   let out = html;
   out = out.replace(/<title>[\s\S]*?<\/title>/, '<title>' + esc(head.title) + '</title>');
@@ -4108,6 +4235,7 @@ async function serveRoute(env, request, url, memo) {
     }
   }
   BANNER_DOC = await readBanners(env);
+  SECTION_DOC = await readSections(env);
   const shell = await env.ASSETS.fetch(new Request(new URL('/index.html', url), { headers: request.headers }));
   let html = await shell.text();
   /* خريطة المسارات: المتصفح بيبني بيها لينكات الكروت والكروت من غير ما يبقى
@@ -4147,10 +4275,34 @@ async function serveRoute(env, request, url, memo) {
    لو أي واحد من الاتنين string match فشل، الصفحة بتطلع هوم بعنوان دليل —
    عشان كده الفحص بعد النشر بيبص على التلاتة: الهوم مش موجود، البودي موجود،
    والعنوان صح. */
+/* صفحة قسم: نفس الـshell بتاع الموقع (هيدر وفوتر وخطوط)، والبودي بيتحط في
+   #view-app زي صفحات الأدلة. مفيش قالب جديد ومفيش تنسيق جديد. */
+async function sectionPage(env, request, url, path, sec) {
+  SECTION_DOC = await readSections(env);
+  const en = wantsEn(request);
+  const assetRes = await env.ASSETS.fetch(new Request(new URL('/index.html', request.url).toString(), { headers: request.headers }));
+  let html = await assetRes.text();
+  const before = html;
+  html = html.replace('<section id="view-home">', '<section id="view-home" hidden>');
+  const body = sectionBodyHtml(sec, en, await waDigits(env, request).catch(function () { return ''; }));
+  html = html.replace('<section id="view-app" hidden></section>', '<section id="view-app" class="guide-page">' + body + '</section>');
+  html = html.replace(/<h1(\s[^>]*data-i18n-html="hero\.h1"[^>]*)>([\s\S]*?)<\/h1>/, '<div$1>$2</div>');
+  if (html === before) return new Response('section shell mismatch', { status: 500, headers: { 'cache-control': 'no-store' } });
+  html = injectSectionNav(html, SECTION_DOC, en);
+  const title = en ? (sec.titleEn || sec.titleAr) : (sec.titleAr || sec.titleEn);
+  const raw = en ? (sec.body && (sec.body.textEn || sec.body.textAr)) : (sec.body && (sec.body.textAr || sec.body.textEn));
+  const desc = String(raw || '').replace(/\s+/g, ' ').trim().slice(0, 155);
+  return new Response(injectHead(html, { title: title + ' | InShield', desc: desc, image: url.origin + '/assets/img/og/inshield-share-1200x630.jpg' }, url.origin + path, false), {
+    status: 200,
+    headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=0, must-revalidate' }
+  });
+}
+
 async function guidePage(env, request, url, path) {
   const g = GUIDES[path.replace(/^\//, '')];
   if (!g) return new Response('Not found', { status: 404 });
   BANNER_DOC = await readBanners(env);
+  SECTION_DOC = await readSections(env);
   const assetRes = await env.ASSETS.fetch(new Request(new URL('/index.html', request.url).toString(), { headers: request.headers }));
   let html = await assetRes.text();
   const before = html;
@@ -4337,6 +4489,15 @@ async function handleRequest(request, env, ctx) {
          وبودي ثابت. مفيش أي مسار موجود بيتغير. */
       if (GUIDE_PATHS.indexOf(path) > -1) return await guidePage(env, request, url, path);
       if (path === '/' || path === '/index.html') return await homePage(env, request, path, memo);
+      /* قسم من اللوحة: /<slug>. بياخد أولوية على الملفات، ولو مفيش قسم بالاسم
+         ده بنكمل عادي. القسم المخفي أو الفاضي مش بيتلاقى هنا، فبيرجع 404 من
+         مسار الموقع العادي - مش صفحة فاضية. */
+      const seg = path.replace(/^\//, '');
+      if (seg && seg.indexOf('/') === -1 && RESERVED_PATHS.indexOf(seg.toLowerCase()) === -1) {
+        const sdoc = await readSections(env);
+        const hitSec = liveSections(sdoc).filter(function (x) { return String(x.slug).toLowerCase() === seg.toLowerCase(); })[0];
+        if (hitSec) return await sectionPage(env, request, url, path, hitSec);
+      }
       /* سجلات داخلية للشغل، مش للزوار: ما بتتخدمش على أي لينك حتى لو اتحطت في dist. */
       if (path === '/assets/data/year-spans-held.json' || path === '/assets/data/plate-rerender-queue.json') {
         return new Response('Not found', { status: 404, headers: { 'cache-control': 'no-store' } });
