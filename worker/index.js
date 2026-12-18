@@ -8,6 +8,7 @@
    Storage: KV namespace bound as CATALOGUE_KV (keys: live:v1, draft:v1, img:<file>).
 */
 import { loginPage, panelPage, LOGIN_JS, PANEL_JS, WARRANTY_JS, GARAGE_JS } from './ui.js';
+import { CERT_IMG_JS, buildPdfFromJpeg } from './certpdf.js';
 import { piecesPhrase, homeBlocks, fillHome } from './ssr.js';
 import { validateSlides, replaceSlider, KINDS as SLIDE_KINDS, MAX_SLIDES } from './slides.js';
 import { validateFaq, replaceFaq, MAX_FAQ } from './faq.js';
@@ -199,6 +200,7 @@ export const ROUTE_PERMS = {
   'POST warranty/delete': ['cars.edit'],
   'GET warranty/export': ['cars.edit'],
   'GET warranty/cert': ['cars.edit'],
+  'POST cert-image': ['cars.edit'],
   'GET numbers': ['views.read'],
   'GET prices': ['cars.edit'],
   'POST prices/off': ['cars.edit'],
@@ -3244,11 +3246,30 @@ async function api(request, env, url) {
      ده بس - الاسم والتليفون واللوحة والعربية والقطع - ومفيش أي حاجة تانية:
      لا ملاحظات داخلية، ولا سجل تاني، ولا أرقام إدارية. */
   if (path === 'warranty/cert' && method === 'GET') {
+    const certTok = await certToken(env, String(url.searchParams.get('id') || ''));
     const id = String(url.searchParams.get('id') || '');
     const items = await warrantyList(env);
     const rec = items.filter(function (x) { return String(x.id) === id; })[0];
     if (!rec) return new Response(plainPage('مش موجود', 'السجل مش موجود', ''), { status: 404, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
-    return new Response(warrantyCertPage(rec, url.origin), { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow' } });
+    return new Response(warrantyCertPage(rec, url.origin, certTok), { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow' } });
+  }
+
+  /* الصورة اللي المتصفح رسمها بترجع هنا وتتخزن، واللينك بيخدم الـPDF منها. */
+  if (path === 'cert-image' && method === 'POST') {
+    const id = String(url.searchParams.get('id') || '');
+    const items = await warrantyList(env);
+    if (!items.some(function (x) { return String(x.id) === id; })) return jsonResp({ ok: false, error: 'السجل مش موجود' }, 404);
+    let body = {};
+    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات غير مقروءة' }, 400); }
+    const b64 = String((body && body.jpeg) || '');
+    if (b64.length < 1000) return jsonResp({ ok: false, error: 'الصورة مش صالحة' }, 400);
+    let bytes;
+    try { bytes = Uint8Array.from(atob(b64), function (c) { return c.charCodeAt(0); }); }
+    catch (e) { return jsonResp({ ok: false, error: 'الصورة مش صالحة' }, 400); }
+    if (bytes[0] !== 0xff || bytes[1] !== 0xd8) return jsonResp({ ok: false, error: 'الصورة مش JPEG' }, 415);
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    await env.CATALOGUE_KV.put('certimg:v1:' + id, bytes);
+    return jsonResp({ ok: true, bytes: bytes.length });
   }
 
   if (path === 'warranty/save' && method === 'POST') {
@@ -4716,6 +4737,10 @@ async function handleRequest(request, env, ctx) {
     }
     try {
       if (path === '/api/warranty/check') return await warrantyCheckApi(request, env);
+      if (path === '/api/cert.pdf') return await certPdfResponse(env, url);
+      if (path === '/cert-draw.js') {
+        return new Response(CERT_IMG_JS, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
+      }
       if (path === '/assets/data/prices.json') {
         const pd = await readPrices(env);
         return new Response(JSON.stringify({ handles: pd.handles || {}, allOff: !!pd.allOff }), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-cache' } });
@@ -4969,7 +4994,7 @@ const WARRANTY_KEY = 'warranty:v1';
    قاعدة واحدة فوق كل ده: الشهادة دي بتاعة العميل، فمفيش فيها غير سجله هو -
    مفيش ملاحظات داخلية، ولا سجل تاني، ولا رقم إداري. والخانة الفاضية بتختفي
    بسطرها مش بتطبع عنوان من غير قيمة. */
-function warrantyCertPage(rec, origin) {
+function warrantyCertPage(rec, origin, certTok) {
   const e = function (v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
   const v = function (x) { return String(x == null ? '' : x).trim(); };
   /* رقم الضمان: ثابت للسجل، مش بيتغير مع كل فتح. من الهاندل نفسه. */
@@ -5036,8 +5061,26 @@ function warrantyCertPage(rec, origin) {
     '<div class="foot"><b>InShield · إن شيلد</b><span>الضمان بيغطي عيب التركيب أو عيب الخامة. رقم العربية ورقم الضمان هما اللي بيتحققوا بيهم.</span></div>' +
     '</div><div class="noprint">' +
     '<button id="pdfbtn" type="button" onclick="window.print()" style="font:inherit;padding:12px 22px;border-radius:12px;border:0;background:#1f8b45;color:#fff;font-weight:700;cursor:pointer">حفظ الشهادة PDF</button>' +
-    '<p class="muted" style="font-size:12px;color:#4c6a58;margin-top:8px">هتفتح شاشة الطباعة: اختار «حفظ PDF» أو «طبع»، والورقة A4 وبس الشهادة اللي هتطلع.</p></div>' +
-    '</body></html>';
+    '<p class="muted" style="font-size:12px;color:#4c6a58;margin-top:8px">هتفتح شاشة الطباعة: اختار «حفظ PDF» أو «طبع»، والورقة A4 وبس الشهادة اللي هتطلع.</p>' +
+    '<a id="pdflink" hidden href="#" style="display:inline-block;margin-top:10px;padding:12px 22px;border-radius:12px;background:#12211a;color:#fff;font-weight:700;text-decoration:none">حفظ الشهادة PDF (ملف)</a>' +
+    '<p class="muted" id="pdfnote" style="font-size:12px;color:#4c6a58;margin-top:6px">بنجهز الملف…</p></div>' +
+    '<script src="/cert-draw.js"></script>' +
+    '<script>var CERT=' + JSON.stringify({ id: rec.id, t: certTok, data: certPdfData(rec, num, rows, chips, left) }).replace(/</g, '\\u003c') + ';' +
+    '(function(){' +
+    'var a=document.getElementById("pdflink"),n=document.getElementById("pdfnote");' +
+    'function prep(){' +
+    'try{' +
+    'var r=window.inShieldCertJpeg(CERT.data,document.querySelector(".band img"));' +
+    'fetch("/api/admin/cert-image?id="+encodeURIComponent(CERT.id),{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jpeg:r.dataUrl.split(",")[1]})})' +
+    '.then(function(x){return x.json();})' +
+    '.then(function(j){if(j&&j.ok&&a){a.href="/api/cert.pdf?id="+encodeURIComponent(CERT.id)+"&t="+encodeURIComponent(CERT.t);' +
+    'a.setAttribute("download","warranty-"+CERT.id+".pdf");a.hidden=false;if(n)n.textContent="ملف PDF جاهز - دوس الزرار الغامق ينزّل على طول، أو اطبع من الزرار الأخضر.";}})' +
+    '.catch(function(){if(n)n.textContent="مش عارف أجهّز الملف دلوقتي - استخدم زرار الطباعة.";});' +
+    '}catch(e){if(n)n.textContent="مش عارف أجهّز الملف على المتصفح ده - استخدم زرار الطباعة.";}' +
+    '}' +
+    'var img=document.querySelector(".band img");' +
+    'if(img&&!img.complete){img.addEventListener("load",prep);img.addEventListener("error",prep);}else{prep();}' +
+    '})();</script></body></html>';
 }
 
 /* رقم الضمان والمتبقي منه: مصدر واحد، الصفحة والقايمة بياخدوا منه. */
@@ -5072,6 +5115,47 @@ function certPdfData(rec, num, rowsHtml, chips, left) {
   if (v(rec.plate)) rows.push(['رقم اللوحة', v(rec.plate), 'ltr']);
   if (at) rows.push(['تاريخ التركيب', fmt(at), 'ltr']);
   return { num: String(num || ''), rows: rows, chips: chips || [], left: left || null };
+}
+
+/* لينك الشهادة: توقيع على السجل وصلاحيته أسبوع. اللينك بيتخدم من غير جلسة،
+   عشان الموبايل ينزّل الملف على طول - والتوقيع هو اللي بيمنع أي حد يخمّن سجل
+   حد تاني. */
+async function certToken(env, id, expMs) {
+  const exp = expMs || (Date.now() + 7 * 864e5);
+  const secret = String(env.SESSION_SECRET || 'inshield-cert');
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(secret + '|' + id + '|' + exp));
+  const hex = Array.from(new Uint8Array(buf)).map(function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+  return String(exp) + '.' + hex;
+}
+async function certTokenOk(env, id, token) {
+  const t = String(token || '');
+  const dot = t.indexOf('.');
+  if (dot < 1) return false;
+  const exp = Number(t.slice(0, dot));
+  if (!exp || exp < Date.now()) return false;
+  const want = await certToken(env, id, exp);
+  if (want.length !== t.length) return false;
+  let diff = 0;
+  for (let i = 0; i < want.length; i++) diff |= want.charCodeAt(i) ^ t.charCodeAt(i);
+  return diff === 0;
+}
+
+/* الشهادة كملف PDF من السيرفر: لينك عادي، الموبايل بينزّله على طول. الصورة
+   اللي جواه هي اللي المتصفح رَسمها (هو اللي بيشكّل العربي صح)، والسيرفر بيلفّها
+   في صفحة A4. مفيش خط ولا تشكيل هنا، فمفيش حرف بيطلع مربع. */
+async function certPdfResponse(env, url) {
+  const id = String(url.searchParams.get('id') || '');
+  if (!(await certTokenOk(env, id, url.searchParams.get('t')))) return new Response('اللينك مش صالح', { status: 403, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+  let img = null;
+  try { img = await env.CATALOGUE_KV.get('certimg:v1:' + id, 'arrayBuffer'); } catch (e) {}
+  if (!img || !img.byteLength) return new Response('الملف لسه بيتجهز', { status: 409, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+  const pdf = buildPdfFromJpeg(new Uint8Array(img), 1240, 1754);
+  return new Response(pdf, { status: 200, headers: {
+    'content-type': 'application/pdf',
+    'content-disposition': 'attachment; filename="warranty-' + id.replace(/[^A-Za-z0-9_-]/g, '') + '.pdf"',
+    'cache-control': 'private, max-age=60',
+    'x-robots-tag': 'noindex, nofollow'
+  } });
 }
 
 async function warrantyList(env) {
