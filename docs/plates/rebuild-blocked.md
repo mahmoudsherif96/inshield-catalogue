@@ -18,9 +18,14 @@ future run should trip over this file rather than rediscover it.
 | `arcfox-alfa-t-2024` | `assets/img/pages/arcfox-alfa-t-2024-interior-protection-kit-pre-cut-film.webp` | 20 | 21 |
 | `bmw-5-series-2024-2027` | `assets/img/pages/bmw-5-series-interior-protection-kit-2024-2027.webp` | 18 | 19 |
 | `bmw-m5-cs-2025` | `assets/img/pages/bmw-m5-cs-2025-interior-protection-kit.webp` | 12 | 13 |
-| `kia-stinger-2019-2020` | `assets/img/pages/kia-stinger-interior-protection-kit-2019-2020.webp` | 14 | 15 |
 | `rolls-royce-ghost-2018` | `assets/img/pages/rolls-royce-ghost-protection-kit-2018.webp` | 16 | 17 |
 | `skoda-octavia-a8-2021-2026` (handle `so-interior-protection-kit-2021-2026`) | `assets/img/pages/so-interior-protection-kit-2021-2026.webp` | not a map fault - see below | 7 |
+
+## Superseded: kia-stinger 2019-2020 (2026-12-18)
+
+The drawings lane sent a v2 plate for this row (`kia-stinger-interior-protection-kit-2019-2020-plate-1116.png`, supplied by the user, 20:29). It is not a rebuild through the badge finder - it is a new drawing whose badges read 1 to 15, with no orange and two legend words corrected. The live plate had four badges all numbered "1".
+
+So the row is off this list as a *plate* row. The catalogue badge map is still 14 components against 15 page pieces, so the numbered overlay built from the map can still come up short. That map is not fixed by a plate and stays a known defect.
 
 ## Why a short map is invisible until someone rebuilds
 
