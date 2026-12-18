@@ -2103,7 +2103,7 @@ async function api(request, env, url) {
     try {
       const vq = 'query($a:String!,$f:Date!,$t:Date!){ viewer { accounts(filter:{accountTag:$a}) {'
         + ' wv: rumWebVitalsEventsAdaptiveGroups(limit:1, filter:{date_geq:$f, date_leq:$t}) { count quantiles { largestContentfulPaintP75 interactionToNextPaintP75 cumulativeLayoutShiftP75 } }'
-        + ' pf: rumPerformanceEventsAdaptiveGroups(limit:1, filter:{date_geq:$f, date_leq:$t}) { quantiles { navigationTimingsLoadEventEndP75 } }'
+
         + ' } } }';
       const vr = await fetch('https://api.cloudflare.com/client/v4/graphql', {
         method: 'POST',
@@ -2115,13 +2115,14 @@ async function api(request, env, url) {
       if (vj && vj.errors && vj.errors.length) vitalsError = String(vj.errors[0].message || '').slice(0, 160);
       if (acc) {
         const wv = (acc.wv && acc.wv[0]) || null;
-        const pf = (acc.pf && acc.pf[0]) || null;
+        /* وقت التحميل الكامل مش في الداتا دي — أسماء الحقول في rumPerformance
+           مختلفة، وبدل ما نخمّن تاني الكارت بيقول إنه مش متاح. */
         vitals = {
           samples: wv ? wv.count : 0,
           lcp: wv && wv.quantiles ? wv.quantiles.largestContentfulPaintP75 : null,
           inp: wv && wv.quantiles ? wv.quantiles.interactionToNextPaintP75 : null,
           cls: wv && wv.quantiles ? wv.quantiles.cumulativeLayoutShiftP75 : null,
-          load: pf && pf.quantiles ? pf.quantiles.navigationTimingsLoadEventEndP75 : null
+          load: null
         };
       }
     } catch (e) { vitalsError = String((e && e.message) || e).slice(0, 120); }

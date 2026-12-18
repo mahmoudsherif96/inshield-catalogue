@@ -576,7 +576,7 @@ async function loadQuota(){
       +tr('أول رسم للمحتوى الأساسي (LCP)', ms(v.lcp))
       +tr('تأخير التفاعل (INP)', ms(v.inp))
       +tr('انزياح التصميم (CLS)', v.cls==null ? '—' : (Math.round(v.cls*1000)/1000))
-      +tr('وقت تحميل الصفحة كامل', ms(v.load))
+      +tr('وقت تحميل الصفحة كامل', v.load==null ? 'مش في الداتا دي' : ms(v.load))
       +'</tbody></table></div>'
       +'<p class="muted" style="margin:6px 0 0">الأرقام دي P75 — يعني ٧٥٪ من الزيارات كانت أسرع — على '+fmt(v.samples||0)+' قياس.</p>';
   };
