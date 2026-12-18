@@ -1822,6 +1822,10 @@ async function masterPrices(off,btn){
   if(btn&&btn.dataset.armed!=='1'){btn.dataset.armed='1';var t=btn.textContent;btn.textContent=msg;setTimeout(function(){if(btn.isConnected){btn.dataset.armed='0';btn.textContent=t;}},5000);return;}
   var j;try{j=await api('prices/off',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({allOff:off})});}catch(e){j=null;}
   if(!j||!j.ok){toast('مش عارف أغيّر الأسعار');return;}
+  if(j.prices){PR=j.prices;PRICE_OFF=!!j.allOff;paintModels();
+    var st=document.getElementById('pricesState');if(st)st.textContent=PRICE_OFF?'كل الأسعار مقفولة على الموقع':'الأسعار بتظهر حسب كل صف';
+    var st2=document.getElementById('spricesState');if(st2)st2.textContent=st?st.textContent:'';
+  }
   toast((off?'اتقفلت':'اتفتحت')+' · '+j.count+' موديل عليه سعر');
   loadPrices();
 }

@@ -2532,10 +2532,17 @@ async function api(request, env, url) {
     let body = {};
     try { body = await request.json(); } catch (e) {}
     const doc = await readPrices(env);
-    doc.allOff = !!(body && body.allOff);
-    await env.CATALOGUE_KV.put('prices:v1', JSON.stringify({ version: 1, updatedAt: new Date().toISOString(), handles: doc.handles || {}, allOff: doc.allOff }));
-    const withValue = Object.keys(doc.handles || {}).filter(function (k) { return String((doc.handles[k] || {}).v || '').trim(); }).length;
-    return jsonResp({ ok: true, allOff: doc.allOff, count: withValue });
+    const off = !!(body && body.allOff);
+    doc.allOff = off;
+    /* المفتاح الكبير بيكتب حالة العرض على كل صف كمان، مش بيغيّر علم عام وخلاص:
+       عشان الصناديق اللي على الشاشة تتغير فعلاً، وتفضل متغيرة بعد الريفريش،
+       والعدد اللي بيقول عليه يبقى عدد الصناديق اللي هو شايفها. */
+    const handles = doc.handles || {};
+    Object.keys(handles).forEach(function (k) { handles[k] = Object.assign({}, handles[k], { show: !off }); });
+    doc.handles = handles;
+    await env.CATALOGUE_KV.put('prices:v1', JSON.stringify({ version: 1, updatedAt: new Date().toISOString(), handles: handles, allOff: off }));
+    const changed = Object.keys(handles).filter(function (k) { return String((handles[k] || {}).v || '').trim(); }).length;
+    return jsonResp({ ok: true, allOff: off, count: changed, prices: handles });
   }
   if (path === 'prices/save' && method === 'POST') {
     if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
