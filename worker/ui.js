@@ -510,6 +510,25 @@ async function loadQuota(){
     +'وفي آخر أسبوع: '+fmt(j.days&&j.days.length?j.days.reduce(function(a,d){return a+(d.opens||0);},0):0)+' فتحة، و'+fmt(tapsWindow)+' نقرة واتساب.</p>'
     +'<p class="muted" style="margin:6px 0 0">النقرة بتتحسب لما حد يدوس زرار واتساب، ومفيش أي حاجة عن الشخص بتتخزن — لا اسم ولا رقم ولا محتوى رسالة. '
     +'والطلب نفسه بيتم على واتساب عندك، فده أقرب حاجة للطلب اللي الموقع يقدر يشوفها؛ الموقع مش بيعرف حصل طلب ولا لأ.</p>';
+  var src=j.sources||{tagged:0,whatsapp:0,direct:0,hosts:[]};
+  var srcTotal=(src.tagged||0)+(src.whatsapp||0)+(src.direct||0);
+  var srcRow=function(label,n){
+    var pct=srcTotal>0?(n/srcTotal*100):0;
+    return '<tr><td>'+h(label)+'</td><td dir="ltr" style="white-space:nowrap">'+fmt(n)
+      +(srcTotal>0?' <span class="muted">('+pct.toFixed(0)+'%)</span>':'')+'</td></tr>';
+  };
+  var hosts=(src.hosts||[]).slice(0,5).map(function(x){ return h(x.host)+' ('+fmt(x.n)+')'; }).join(' · ');
+  var sourceBlock=
+     '<h3 style="margin:16px 0 0;font-size:15px">جه منين النهاردة</h3>'
+    +'<div class="tbox" style="margin-top:6px"><table><tbody>'
+    +srcRow('فيسبوك / جوجل / الإعلانات',src.tagged||0)
+    +srcRow('واتساب',src.whatsapp||0)
+    +srcRow('مباشر',src.direct||0)
+    +'</tbody></table></div>'
+    +(hosts?'<p class="muted" style="margin:6px 0 0">المواقع اللي جم منها: '+hosts+'</p>':'')
+    +'<p class="muted" style="margin:6px 0 0">واتساب بيتحسب لما اللينك اللي بيتبعت عليه يكون فيه <bdi dir="ltr">?utm_source=whatsapp</bdi>، لأن متصفح واتساب بيمسح المُحيل. '
+    +'اللينك العادي من غير تاج بيتحسب مباشر — مش بنحسبه واتساب عشان الرقم يبان أكبر. '
+    +'مفيش أي حاجة عن الشخص بتتخزن: هوست الموقع اللي جم منه بس، من غير مسار ولا كويري، وتاجات اللينك لو موجودة.</p>';
   box.innerHTML=
      '<p style="margin:0 0 4px;font-size:15px">الزيارات النهاردة: <b>'+fmt(viewsToday)+'</b> فتحة صفحة عربية</p>'
     +'<p class="muted" style="margin:0 0 10px">دي فتحات صفحات مش زوار: لو نفس الشخص فتح الصفحة خمس مرات بتتحسب خمسة. إحنا مش بنعدّ زوار ولا بنخزّن عنهم أي حاجة.</p>'
@@ -522,6 +541,7 @@ async function loadQuota(){
     +bar(doPct,'طلبات العدّاد (Durable Object)',viewsToday,lim.do_requests.day)
     +busiest
     +funnel
+    +sourceBlock
     +'<p style="margin:14px 0 0">'+h(sentence)+'</p>'
     +'<p class="muted" style="margin:10px 0 0">الرقم ده قياس بتاعنا إحنا مش فاتورة كلاودفلير: إحنا بنعدّ اللي الكود بيطلبه، وكلاودفلير بتحسب اللي بتتنفذه. ممكن رقمنا يطلع أعلى من الحقيقة، ومستحيل أقل — فخُده كحد أقصى واتجاه، مش كفاتورة.</p>';
 }

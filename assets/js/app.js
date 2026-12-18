@@ -4889,6 +4889,19 @@
        نبضة واحدة كل ما المسار يبقى صفحة عربية. بتتبعت بعد ما الصفحة تبقى جاهزة،
        ولو فشلت مفيش حاجة على الصفحة بتحس. مش بتعد مرتين لنفس العربية في نفس
        الفتحة، ومش بتعد لمسة الصورة في الرئيسية لأنها مش بتغير المسار. */
+    /* مصدر الزيارة: بيتقرا مرة واحدة وقت التحميل، لأن الموقع بيغيّر اللينك بعد كده
+       والزيارة بتتنسسب للّي وصلت منه. المُحيل كامل بيتبعت والسيرفر بياخد الهوست بس. */
+    var LANDING = (function () {
+      var o = { r: '', us: '', um: '', uc: '' };
+      try { o.r = document.referrer || ''; } catch (e) {}
+      try {
+        var sp = new URLSearchParams(location.search || '');
+        o.us = sp.get('utm_source') || '';
+        o.um = sp.get('utm_medium') || '';
+        o.uc = sp.get('utm_campaign') || '';
+      } catch (e2) {}
+      return o;
+    })();
     var lastViewKey = '';
     function countCarView() {
       try {
@@ -4898,7 +4911,7 @@
         var key = m[1].toLowerCase() + '/' + m[2].toLowerCase();
         if (key === lastViewKey) return;
         lastViewKey = key;
-        var body = JSON.stringify({ b: m[1], m: m[2] });
+        var body = JSON.stringify({ b: m[1], m: m[2], r: LANDING.r, us: LANDING.us, um: LANDING.um, uc: LANDING.uc });
         var fire = function () {
           try {
             if (navigator.sendBeacon) {

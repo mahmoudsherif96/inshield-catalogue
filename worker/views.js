@@ -12,6 +12,9 @@ export class ViewCounter {
     this.sql.exec('CREATE TABLE IF NOT EXISTS days (day TEXT PRIMARY KEY, keys INTEGER NOT NULL DEFAULT 0)');
     this.sql.exec('CREATE TABLE IF NOT EXISTS taps (day TEXT NOT NULL, brand TEXT NOT NULL, model TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, last TEXT, PRIMARY KEY (day, brand, model))');
     this.sql.exec('CREATE TABLE IF NOT EXISTS usage (day TEXT PRIMARY KEY, worker INTEGER NOT NULL DEFAULT 0, kv_read INTEGER NOT NULL DEFAULT 0, kv_write INTEGER NOT NULL DEFAULT 0)');
+    /* مصدر الزيارة: تصنيف واحد + هوست المُحيل + تاجات اللينك. مفيش مسار ولا
+       كويري ولا أي حاجة عن الشخص — الهوست بس، زي ما الطلب نفسه طلب. */
+    this.sql.exec('CREATE TABLE IF NOT EXISTS sources (day TEXT NOT NULL, bucket TEXT NOT NULL, host TEXT NOT NULL DEFAULT \'\', usrc TEXT NOT NULL DEFAULT \'\', umed TEXT NOT NULL DEFAULT \'\', ucamp TEXT NOT NULL DEFAULT \'\', n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, bucket, host, usrc, umed, ucamp))');
   }
 
   async fetch(request) {
@@ -31,6 +34,13 @@ export class ViewCounter {
       }
       const now = new Date().toISOString();
       this.sql.exec('INSERT INTO views (day, brand, model, n, last) VALUES (?, ?, ?, 1, ?) ON CONFLICT(day, brand, model) DO UPDATE SET n = n + 1, last = excluded.last', d, b, m, now);
+      /* نفس الفتحة بتتكتب على صف المصدر كمان: تصنيف + هوست + تاجات. */
+      const sb = (u.searchParams.get('s') || 'direct').slice(0, 20);
+      const sh = (u.searchParams.get('r') || '').slice(0, 80);
+      const su = (u.searchParams.get('us') || '').slice(0, 40);
+      const sm = (u.searchParams.get('um') || '').slice(0, 40);
+      const sc = (u.searchParams.get('uc') || '').slice(0, 40);
+      this.sql.exec('INSERT INTO sources (day, bucket, host, usrc, umed, ucamp, n) VALUES (?, ?, ?, ?, ?, ?, 1) ON CONFLICT(day, bucket, host, usrc, umed, ucamp) DO UPDATE SET n = n + 1', d, sb, sh, su, sm, sc);
       return new Response(null, { status: 204 });
     }
     /* نقرة واتساب: رقم واحد بيتزوّد، مفيش أي حاجة عن الشخص. */
@@ -46,7 +56,17 @@ export class ViewCounter {
       if (!d) return new Response('bad', { status: 400 });
       const r = [...this.sql.exec('SELECT COALESCE(SUM(n),0) AS n, MAX(last) AS last FROM views WHERE day = ?', d)][0];
       const t = [...this.sql.exec('SELECT COALESCE(SUM(n),0) AS n FROM taps WHERE day = ?', d)][0];
-      return Response.json({ day: d, opens: r ? r.n : 0, last: r ? r.last : null, taps: t ? t.n : 0 });
+      /* المصدر: التصنيفات التلاتة اللي على الكارت، والهوستات اللي ورا التصنيف الأول. */
+      const src = { tagged: 0, whatsapp: 0, direct: 0, hosts: [] };
+      try {
+        for (const row of this.sql.exec('SELECT bucket, SUM(n) AS n FROM sources WHERE day = ? GROUP BY bucket', d)) {
+          if (row.bucket === 'tagged' || row.bucket === 'whatsapp' || row.bucket === 'direct') src[row.bucket] = row.n;
+        }
+        for (const row of this.sql.exec("SELECT host, SUM(n) AS n FROM sources WHERE day = ? AND host != '' GROUP BY host ORDER BY n DESC, host ASC LIMIT 5", d)) {
+          src.hosts.push({ host: row.host, n: row.n });
+        }
+      } catch (e) { /* لو الجدول لسه مش موجود، الأرقام تفصل على صفر بدل ما اليوم كله يقع */ }
+      return Response.json({ day: d, opens: r ? r.n : 0, last: r ? r.last : null, taps: t ? t.n : 0, sources: src });
     }
     /* أيام الفترة: عشان «أكتر يوم» يبقى رقم مقروء مش تخمين. */
     if (u.pathname === '/days') {

@@ -1312,6 +1312,28 @@ function viewAllowed(ip) {
   return true;
 }
 
+/* تصنيف مصدر الزيارة. تلات خانات بس: واتساب لما اللينك متوسّم utm_source=whatsapp،
+   وتاج تاني = إعلان/حملة، ومُحيل من غير تاج = مصدر معروف (فيسبوك/جوجل/غيره)،
+   ومفيش لا ده ولا ده = مباشر. الهوست بس اللي بيتخزن، مفيش مسار ولا كويري. */
+function sourceOf(j, selfUrl) {
+  const out = { bucket: 'direct', host: '', us: '', um: '', uc: '' };
+  try {
+    const tag = function (v) { return String(v == null ? '' : v).toLowerCase().replace(/[^a-z0-9._-]/g, '').slice(0, 40); };
+    out.us = tag(j.us); out.um = tag(j.um); out.uc = tag(j.uc);
+    let host = '';
+    try {
+      if (j.r) host = String(new URL(String(j.r)).hostname).toLowerCase().replace(/^www\./, '');
+    } catch (e) { host = ''; }
+    if (!/^[a-z0-9.-]{1,80}$/.test(host)) host = '';
+    try { if (host && selfUrl && host === new URL(selfUrl).hostname.toLowerCase()) host = ''; } catch (e) {}
+    out.host = host;
+    if (out.us) out.bucket = out.us === 'whatsapp' ? 'whatsapp' : 'tagged';
+    else if (host) out.bucket = 'tagged';
+    else out.bucket = 'direct';
+  } catch (e) { /* أي فشل = مباشر، مش رقم مخترع */ }
+  return out;
+}
+
 async function recordView(request, env, ctx) {
   if (!env.VIEWS) return new Response(null, { status: 204 });
   if (!viewAllowed(clientIp(request))) return new Response(null, { status: 429 });
@@ -1323,9 +1345,15 @@ async function recordView(request, env, ctx) {
   const b = String(j.b || '').toLowerCase();
   const m = String(j.m || '').toLowerCase();
   if (!/^[a-z0-9-]{1,64}$/.test(b) || !/^[a-z0-9-]{1,80}$/.test(m)) return new Response(null, { status: 400 });
+  /* المصدر: هوست المُحيل بس — المسار والكويري بيتشالوا، لأن لينك مُحيل ممكن
+     يشيل كلام بحث حد تاني. التاجات زي ما هي، مقصوصة. مفيش تصنيف مخترع:
+     اللي مفيهوش مُحيل ولا تاج اسمه «مباشر». */
+  const src = sourceOf(j, request.url);
   const d = new Date().toISOString().slice(0, 10);
   const call = env.VIEWS.get(env.VIEWS.idFromName('v1'))
-    .fetch('https://views/hit?d=' + d + '&b=' + encodeURIComponent(b) + '&m=' + encodeURIComponent(m), { method: 'POST' })
+    .fetch('https://views/hit?d=' + d + '&b=' + encodeURIComponent(b) + '&m=' + encodeURIComponent(m)
+      + '&s=' + encodeURIComponent(src.bucket) + '&r=' + encodeURIComponent(src.host)
+      + '&us=' + encodeURIComponent(src.us) + '&um=' + encodeURIComponent(src.um) + '&uc=' + encodeURIComponent(src.uc), { method: 'POST' })
     .catch(function () {});
   if (ctx && ctx.waitUntil) ctx.waitUntil(call);
   else await call;
@@ -2038,6 +2066,7 @@ async function api(request, env, url) {
     if (!env.VIEWS) return jsonResp({ ok: false, error: 'العدّاد مش مربوط على السيرفر' }, 503);
     const day = utcDay();
     let opens = 0, last = null, busiestViews = null, days = [], tapsToday = 0, tapsWindow = 0, usage = { worker: 0, kv_read: 0, kv_write: 0 }, busiestUsage = null;
+    let sources = { tagged: 0, whatsapp: 0, direct: 0, hosts: [] };
     try {
       const stub = env.VIEWS.get(env.VIEWS.idFromName('v1'));
       /* كل قراية لوحدها: لو واحدة فيهم وقعت، الباقي بيتعرض بدل ما الكارت يفضى. */
@@ -2045,6 +2074,7 @@ async function api(request, env, url) {
       const [d1, d2, d3] = await Promise.all([ask('https://views/day?d=' + day), ask('https://views/days?n=14'), ask('https://views/usage?d=' + day)]);
       if (!d1 && !d2) return jsonResp({ ok: false, error: 'العدّاد مش راضي يرد دلوقتي' }, 502);
       opens = (d1 && d1.opens) || 0; last = (d1 && d1.last) || null; tapsToday = (d1 && d1.taps) || 0;
+      sources = (d1 && d1.sources) || sources;
       tapsWindow = (d2 && d2.tapsTotal) || 0;
       days = (d2 && d2.days) || []; busiestViews = (d2 && d2.busiest) || null;
       usage = { worker: (d3 && d3.worker) || 0, kv_read: (d3 && d3.kv_read) || 0, kv_write: (d3 && d3.kv_write) || 0 };
@@ -2052,7 +2082,7 @@ async function api(request, env, url) {
     } catch (e) {
       return jsonResp({ ok: false, error: 'العدّاد مش راضي يرد دلوقتي' }, 502);
     }
-    return jsonResp({ ok: true, day: day, opens: opens, taps: tapsToday, tapsWindow: tapsWindow, last: last, days: days, busiestViews: busiestViews,
+    return jsonResp({ ok: true, day: day, opens: opens, taps: tapsToday, tapsWindow: tapsWindow, last: last, days: days, busiestViews: busiestViews, sources: sources,
       usage: usage, busiestUsage: busiestUsage, limits: LIMITS, perView: PER_VIEW });
   }
 
