@@ -55109,28 +55109,28 @@
      "interior": null
     },
     {
-     "id": "jac-s8-2026-2027",
+     "id": "jac-j8-2024-interior-protection-kit-pre-cut-film",
      "name": "J8",
-     "ar": "طقم الحماية الداخلية للمقصورة الداخلية لسيارة JAC J8 موديلات 2026-2027",
+     "ar": "طقم الحماية الداخلية للمقصورة الداخلية لسيارة JAC J8 موديلات 2024",
      "years": [
       [
-       2026,
-       2027
+       2024,
+       2024
       ]
      ],
      "trims": [],
-     "handle": "jac-s8-2026-2027-interior-protection-kit-pre-cut-film",
+     "handle": "jac-j8-2024-interior-protection-kit-pre-cut-film",
      "status": "has_diagram",
      "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/JACJ824WMAP02_979abc25-803c-4278-bd01-fd3bb0b20b49.jpg?v=1793384204",
      "gap": "",
      "kitRows": [
       {
        "v": "",
-       "yf": 2026,
-       "yt": 2027,
+       "yf": 2024,
+       "yt": 2024,
        "draw": [],
        "conf": [],
-       "handle": "jac-s8-2026-2027-interior-protection-kit-pre-cut-film",
+       "handle": "jac-j8-2024-interior-protection-kit-pre-cut-film",
        "pieces": [
         {
          "n": "1",
@@ -55209,16 +55209,16 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/jac-s8-2026-2027.jpg?v=2"
+     "interior": "assets/img/interiors/jac-j8-2024-pre-cut-film.jpg?v=2"
     },
     {
-     "id": "jac-j7-2020-2025",
+     "id": "jac-j7-2023-2024-interior-protection-kit-pre-cut-film",
      "name": "J7",
-     "ar": "طقم الحماية الداخلية لمقصورة سيارة Jac J7 2020-2025",
+     "ar": "طقم الحماية الداخلية لمقصورة سيارة Jac J7 2023-2024",
      "years": [
       [
-       2020,
-       2025
+       2023,
+       2024
       ]
      ],
      "trims": [
@@ -55226,18 +55226,18 @@
       "1.5 A/T Deluxe",
       "1.5 A/T ULTIMATE"
      ],
-     "handle": "jac-j7-interior-protection-kit-2023-2025",
+     "handle": "jac-j7-2023-2024-interior-protection-kit-pre-cut-film",
      "status": "has_diagram",
      "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/JACJ723-24WMAP02.png?v=1750089887",
      "gap": "",
      "kitRows": [
       {
        "v": "",
-       "yf": 2020,
-       "yt": 2025,
+       "yf": 2023,
+       "yt": 2024,
        "draw": [],
        "conf": [],
-       "handle": "jac-j7-interior-protection-kit-2023-2025",
+       "handle": "jac-j7-2023-2024-interior-protection-kit-pre-cut-film",
        "pieces": [
         {
          "n": "1",
@@ -55247,7 +55247,7 @@
         {
          "n": "2",
          "en": "Dashboard",
-         "ar": "التابلو"
+         "ar": "العدادات"
         },
         {
          "n": "3",
@@ -55257,12 +55257,12 @@
         {
          "n": "4-6",
          "en": "Dashboard Trim",
-         "ar": "التابلوه"
+         "ar": "التابلو"
         },
         {
          "n": "7",
          "en": "Steering Wheel Trim",
-         "ar": "تريم الطارة"
+         "ar": "عجلة القيادة"
         },
         {
          "n": "8-11",
@@ -55273,7 +55273,7 @@
        "piecesFrom": "lane-acura-to-bestune.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/jac-j7-2020-2025.jpg",
+     "interior": "assets/img/interiors/jac-j7-2023-2024-pre-cut-film.jpg",
      "pieces": [
       {
        "n": "1",
@@ -55283,7 +55283,7 @@
       {
        "n": "2",
        "en": "Dashboard",
-       "ar": "التابلو"
+       "ar": "العدادات"
       },
       {
        "n": "3",
@@ -55293,12 +55293,12 @@
       {
        "n": "4-6",
        "en": "Dashboard Trim",
-       "ar": ""
+       "ar": "التابلو"
       },
       {
        "n": "7",
        "en": "Steering Wheel Trim",
-       "ar": "تريم الطارة"
+       "ar": "عجلة القيادة"
       },
       {
        "n": "8-11",

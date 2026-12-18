@@ -2197,15 +2197,16 @@
    "note": "manufacturer official interior photograph, via autohome.com.cn"
   },
   {
-   "model": "jac-j7-2020-2025",
-   "file": "assets/img/interiors/jac-j7-2020-2025.jpg",
+   "model": "jac-j7-2023-2024-interior-protection-kit-pre-cut-film",
+   "file": "assets/img/interiors/jac-j7-2023-2024-pre-cut-film.jpg",
    "title": "JAC J7 (Jiayue A5) cabin",
    "artist": "interior lane card; gallery 汽车之家 autohome",
    "license": "press gallery, source page cited",
    "license_class": "press",
    "source_page": "https://car.autohome.com.cn/pic/series/5347-10.html",
    "evidence": "forwarded-card, band-walked at twice size: park and pale sky through the glass, no people, no legible text. Provenance checked 2026-12-16: autohome series 5347 is titled JAC Group Jiayue A5, the car exported as the J7.",
-   "years_hit": []
+   "years_hit": [],
+   "serve_as": "assets/img/interiors/jac-j7-2023-2024-pre-cut-film.jpg"
   },
   {
    "model": "dongfeng-shine-2025-2027",
@@ -2665,8 +2666,8 @@
    "kind": "manufacturer studio image, painted sunset backdrop"
   },
   {
-   "model": "jac-s8-2026-2027",
-   "file": "assets/img/interiors/jac-s8-2026-2027.jpg",
+   "model": "jac-j8-2024-interior-protection-kit-pre-cut-film",
+   "file": "assets/img/interiors/jac-j8-2024-pre-cut-film.jpg",
    "md5": "384215cff93612169ea5c249064ce4e9",
    "title": "JAC JS8 Pro interior, Kasrawy Group 2026 brochure, page 3, image object 10",
    "artist": "Kasrawy Group (JAC Egypt distributor) brochure",
@@ -2679,7 +2680,7 @@
    "note": "manufacturer studio image with a street backdrop through the glass, not a photograph. Head-on from between the seats, left-hand drive, JAC badge on the hub, twin 12.3in screens, the console with its rotary selector; no watermark, no people, no legible printed material. 1370x913 crop of image object 10 on page 3, card 984x656 at (108,72) on the 1200x800 ground. The distributor's brochure is titled JS8 PRO while dealer listings call the same seven-seater S8 Pro, so the row's S8 is this car; the naming question is logged for the owner and does not hold the photo.",
    "placed_at": "2026-12-17",
    "resolution_note": "1370x913 crop, card 984x656 on the 1200x800 ground",
-   "serve_as": "assets/img/interiors/jac-s8-2026-2027.jpg?v=2"
+   "serve_as": "assets/img/interiors/jac-j8-2024-pre-cut-film.jpg?v=2"
   },
   {
    "model": "chevrolet-tahoe-interior-protection-kit-2014",
