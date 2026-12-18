@@ -1117,7 +1117,16 @@ async function overridesReport(env, request) {
   for (const docKey of ['slides', 'gallery', 'reviews']) {
     if (pub[docKey] === undefined) continue;
     const shipped = await assetJson(env, request, '/assets/data/' + docKey + '.json');
-    await check(docKey, docKey, docContent(pub[docKey]), docContent(shipped));
+    const want = docContent(pub[docKey]), cur = docContent(shipped);
+    await check(docKey, docKey, want, cur);
+    /* النشرة نفسها بتكوميت الملف في الريبو، فالملف بيتغير بعد النشرة، والبصمة
+       القديمة بتبقى غلط من غير أي خلاف حقيقي. لو المحتوى نفسه، مفيش تعارض:
+       مفيش حاجة بتتخطى، لأن تطبيقه مش هيغيّر حرف. */
+    if (canonJson(want) === canonJson(cur)) {
+      out.conflicts = out.conflicts.filter(function (c) { return c.id !== docKey; });
+      for (const e of out.entries) if (e.id === docKey) e.unpushed = false;
+      out.unpushed = out.entries.filter(function (e) { return e.unpushed; }).length;
+    }
   }
   return out;
 }
@@ -1134,6 +1143,10 @@ async function conflictSet(env, data, request, memo) {
   for (const docKey of ['slides', 'gallery', 'reviews']) {
     if (pub[docKey] === undefined) continue;
     const shipped = request ? await assetJson(env, request, '/assets/data/' + docKey + '.json') : null;
+    /* لو المنشور هو نفسه اللي في الريبو، البصمة القديمة مش تعارض: مفيش حاجة
+       بتتخطى، وتطبيق المنشور مش بيغيّر حاجة. من غير السطر ده، كل نشرة من اللوحة
+       بتعمل تعارض وهمي مع نفسها ويفضل ظاهر له للأبد. */
+    if (canonJson(docContent(pub[docKey])) === canonJson(docContent(shipped))) continue;
     await test(docKey, docContent(shipped));
   }
   return bad;
