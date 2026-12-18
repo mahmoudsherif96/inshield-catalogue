@@ -3148,7 +3148,7 @@ function headFor(kind, cat, hit, index) {
   const ORIGIN = 'https://inshield-catalogue.inshield-eg.workers.dev';
   if (kind.kind === 'model' && hit) {
     const b = hit.brand, m = hit.model;
-    const nm = (b.ar || b.name) + ' ' + (m.name || '');
+    const nm = (b.ar || b.name) + ' ' + (m.nameAr || m.name || '');
     const yrs = yearsText(m);
     const n = pieceTotal(m.pieces);
     const some = (m.pieces || []).slice(0, 3).map((p) => p.ar).filter(Boolean).join('، ');

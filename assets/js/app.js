@@ -980,7 +980,7 @@
      العربي = اسم الماركة بالعربي + اسم الموديل زي ما هو في الشيت
      (مفيش اسم موديل عربي بيتألف). اللاتيني = الماركة والموديل بحروفهم. */
   function arLine(b, m) {
-    return (((b && b.ar) || '') + ' ' + (m ? m.name : '')).replace(/\s+/g, ' ').trim();
+    return (((b && b.ar) || '') + ' ' + (m ? (m.nameAr || m.name) : '')).replace(/\s+/g, ' ').trim();
   }
   function latLine(b, m) {
     return (((b && b.name) || '') + ' ' + (m ? m.name : '')).replace(/\s+/g, ' ').trim();
@@ -3067,7 +3067,7 @@
       /* في وضع الشبكة المضغوطة، png هو ملف الشبكة نفسه: الكارت لازم يعرض
          خليته هو، مش الصفحة كلها. pageMediaHTML بيعمل ده للصورة والخلية. */
       return '<div class="model-card is-kit">' +
-        '<a class="mc-hit" href="#/kit/' + r.b.id + '/' + r.m.id + '" aria-label="' + esc(r.b.ar + ' ' + r.m.name) + '"></a>' +
+        '<a class="mc-hit" href="#/kit/' + r.b.id + '/' + r.m.id + '" aria-label="' + esc(r.b.ar + ' ' + (r.m.nameAr || r.m.name)) + '"></a>' +
         '<span class="mc-photo is-pg">' + pageFullImg(pg) + '</span>' +
         typeBody(r, lab, '', true, noBrand) + contactRow() + '</div>';
     }
@@ -3077,7 +3077,7 @@
        الكارت بيقول حالته بدل ما يعرض رسم عام مش بتاعه. */
     var own = hasOwnDrawing(r.m);
     var art = cardSrc
-      ? '<img width="558" height="370" ' + (eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"') + ' decoding="async" src="' + esc(cardSrc) + '" data-full="' + esc(src) + '" alt="' + esc(r.b.ar + ' ' + r.m.name) + '">' +
+      ? '<img width="558" height="370" ' + (eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"') + ' decoding="async" src="' + esc(cardSrc) + '" data-full="' + esc(src) + '" alt="' + esc(r.b.ar + ' ' + (r.m.nameAr || r.m.name)) + '">' +
         (own ? '<span class="mc-draw" aria-hidden="true">' + kitTileArt(r.m) + '</span>' : '') +
         '<span class="ph-mark" aria-hidden="true"><img src="' + MARK_SRC + '" alt=""></span>'
       : (noBrand || !own ? '' : kitTileArt(r.m));
@@ -3086,7 +3086,7 @@
       /* مفيش رسم ومفيش صورة: كارت مقصود، مش سطر في جدول.
          الاسم والسنين وحالة واحدة صريحة: الرسم بيتجهز. */
       return '<div class="model-card is-drawing">' +
-        '<a class="mc-hit" href="#/kit/' + r.b.id + '/' + r.m.id + '" aria-label="' + esc(r.b.ar + ' ' + r.m.name) + '"></a>' +
+        '<a class="mc-hit" href="#/kit/' + r.b.id + '/' + r.m.id + '" aria-label="' + esc(r.b.ar + ' ' + (r.m.nameAr || r.m.name)) + '"></a>' +
         '<span class="mc-draw" aria-hidden="true"><img src="/assets/img/hero/mark-96.png" alt=""></span>' +
         '<span class="mc-body">' +
         twoLine(r.b, r.m, 'mc-nm') +
@@ -3095,7 +3095,7 @@
         '</span>' + contactRow() + '</div>';
     }
     return '<div class="model-card is-' + st + '">' +
-      '<a class="mc-hit" href="#/kit/' + r.b.id + '/' + r.m.id + '" aria-label="' + esc(r.b.ar + ' ' + r.m.name) + '"></a>' +
+      '<a class="mc-hit" href="#/kit/' + r.b.id + '/' + r.m.id + '" aria-label="' + esc(r.b.ar + ' ' + (r.m.nameAr || r.m.name)) + '"></a>' +
       '<span class="mc-photo' + (src ? (own ? ' has-swap' : '') : ' mc-kit') + '">' + art + '</span>' +
       '<span class="mc-body">' +
       twoLine(r.b, r.m, 'mc-nm') +
@@ -3249,7 +3249,7 @@
      مفيش رسم، ومفيش كيت، ومفيش وعد إننا بنعمل العربية دي. */
   function askMessage(b, m) {
     var lines = ['السلام عليكم، عايز أسأل على كيت حماية داخلية'];
-    lines.push(((b.ar || '') + ' ' + (m.ar || '')).replace(/\s+/g, ' ').trim() + ' ' + m.name);
+    lines.push(((b.ar || '') + ' ' + (m.ar || '')).replace(/\s+/g, ' ').trim() + ' ' + (m.nameAr || m.name));
     var ys = modelYearsOf(m);
     if (ys.length) lines.push('السنة: ' + rangesBi(ys).ar);
     return lines.join('\n');
