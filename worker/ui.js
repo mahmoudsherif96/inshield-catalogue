@@ -2117,7 +2117,7 @@ function permLabel(id){
   for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i].ar;
   return id;
 }
-var AREA_LABEL={cars:'العربيات',pieces:'قطع الكيت',photos:'صور الداخلية',featured:'الأكثر مبيعاً',reviews:'التقييمات',home:'أقسام الرئيسية',theme:'ألوان الموقع',fonts:'الخطوط',faq:'الأسئلة الشائعة',brands:'الماركات',slider:'السلايدر',gallery:'سابقة الأعمال',views:'العدّاد',numbers:'الأرقام',banners:'البانرات',account:'حسابي',team:'الفريق'};
+var AREA_LABEL={cars:'العربيات',pieces:'قطع الكيت',photos:'صور الداخلية',featured:'الأكثر مبيعاً',reviews:'التقييمات',home:'أقسام الرئيسية',theme:'ألوان الموقع',fonts:'الخطوط',faq:'الأسئلة الشائعة',brands:'الماركات',slider:'السلايدر',gallery:'سابقة الأعمال',views:'العدّاد',numbers:'الأرقام',banners:'البانرات',sections:'الأقسام',account:'حسابي',team:'الفريق'};
 
 /* صفحة الأرقام: نداء واحد بيجيب كل حاجة، وكل رقم بيتحط في مكانه. */
 var NUMBERS_LOADED=false;
@@ -2267,9 +2267,123 @@ document.getElementById('balloff').addEventListener('click',async function(){
   if(j&&j.ok)loadBanners();
 });
 
+
+/* ---------- الأقسام ---------- */
+var SE={items:[],edit:null,imgs:[]};
+async function loadSections(){
+  var j;try{j=await api('sections');}catch(e){j=null;}
+  if(!j||!j.ok)return;
+  SE.items=(j.items||[]).slice().sort(function(a,b){return (a.order||0)-(b.order||0);});
+  paintSections();
+}
+function paintSections(){
+  var l=document.getElementById('selist');if(!l)return;
+  if(!SE.items.length){l.innerHTML='<p class="muted">مفيش أقسام لسه. أول قسم بتضيفه هو اللي هيفتح الباب.</p>';return;}
+  l.innerHTML=SE.items.map(function(x,i){
+    var has=!!((x.body&&(String(x.body.textAr||'').trim()||(x.body.images||[]).length)));
+    var st=x.on?(has?'شغّال':'مقفول - مفيهوش محتوى'):'مقفول';
+    return '<div class="srow" style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line2)">'+
+      '<div style="min-width:0"><b style="display:block">'+h(x.titleAr||x.slug)+'</b>'+
+      '<span class="muted" style="font-size:12px" dir="ltr">/'+h(x.slug)+'</span> <span class="muted" style="font-size:12px"> · ترتيب '+h(String(x.order||''))+' · '+h(st)+'</span></div>'+
+      '<div style="display:flex;gap:6px;flex-wrap:wrap">'+
+      '<button class="ghost" data-semove="'+i+'" data-dir="-1" type="button">↑</button>'+
+      '<button class="ghost" data-semove="'+i+'" data-dir="1" type="button">↓</button>'+
+      '<button class="ghost" data-setoggle="'+i+'" type="button">'+(x.on?'اقفله':'شغّله')+'</button>'+
+      '<button class="ghost" data-seedit="'+i+'" type="button">تعديل</button>'+
+      '<button class="ghost" data-sedel="'+i+'" type="button">حذف</button></div></div>';
+  }).join('');
+  [].forEach.call(l.querySelectorAll('[data-seedit]'),function(b){b.addEventListener('click',function(){
+    var x=SE.items[+b.getAttribute('data-seedit')];if(!x)return;
+    SE.edit=x;SE.imgs=((x.body&&x.body.images)||[]).slice();
+    document.getElementById('setitle').textContent='تعديل: '+(x.titleAr||x.slug);
+    document.getElementById('seta').value=x.titleAr||'';
+    document.getElementById('sete').value=x.titleEn||'';
+    document.getElementById('seslug').value=x.slug||'';
+    document.getElementById('seorder').value=x.order||1;
+    document.getElementById('setxta').value=(x.body&&x.body.textAr)||'';
+    document.getElementById('setxte').value=(x.body&&x.body.textEn)||'';
+    document.getElementById('seon').checked=!!x.on;
+    document.getElementById('sewa').checked=x.wa!==false;
+    paintSeImgs();
+    document.getElementById('secancel').hidden=false;
+    document.getElementById('setitle').scrollIntoView({block:'center'});
+  });});
+  [].forEach.call(l.querySelectorAll('[data-setoggle]'),function(b){b.addEventListener('click',async function(){
+    var x=SE.items[+b.getAttribute('data-setoggle')];
+    var item=Object.assign({},x);item.on=!x.on;
+    var j;try{j=await api('sections/save',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({item:item})});}catch(e){j=null;}
+    if(!j||!j.ok){toast((j&&j.error)||'مش عارف أغيّر حالة القسم');return;}
+    loadSections();
+  });});
+  [].forEach.call(l.querySelectorAll('[data-sedel]'),function(b){b.addEventListener('click',async function(){
+    if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='متأكد؟';setTimeout(function(){if(b.isConnected){b.dataset.armed='0';b.textContent='حذف';}},4000);return;}
+    var x=SE.items[+b.getAttribute('data-sedel')];
+    await api('sections/delete',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:x.id})});
+    loadSections();
+  });});
+  [].forEach.call(l.querySelectorAll('[data-semove]'),function(b){b.addEventListener('click',async function(){
+    var i=+b.getAttribute('data-semove'),dir=+b.getAttribute('data-dir');
+    var j=i+dir;if(j<0||j>=SE.items.length)return;
+    var a=SE.items.slice();var t=a[i];a[i]=a[j];a[j]=t;
+    await api('sections/order',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({ids:a.map(function(x){return x.id;})})});
+    loadSections();
+  });});
+}
+function paintSeImgs(){
+  var l=document.getElementById('seimgs');if(!l)return;
+  l.innerHTML=SE.imgs.map(function(f,i){
+    return '<div style="display:flex;gap:8px;align-items:center;padding:6px 0"><img src="/assets/img/banners/'+h(f)+'" alt="" style="width:72px;height:44px;object-fit:cover;border-radius:6px">'+
+      '<button class="ghost" data-seimgdel="'+i+'" type="button">شيل</button></div>';
+  }).join('')||'<p class="muted">مفيش صور.</p>';
+  [].forEach.call(l.querySelectorAll('[data-seimgdel]'),function(b){b.addEventListener('click',function(){
+    SE.imgs.splice(+b.getAttribute('data-seimgdel'),1);paintSeImgs();});});
+}
+document.getElementById('sedrop').addEventListener('click',function(){document.getElementById('sefile').click();});
+document.getElementById('sefile').addEventListener('change',async function(){
+  var f=this.files&&this.files[0];if(!f)return;
+  var busy=document.getElementById('sebusy');busy.textContent='برفع الصورة…';
+  var r,j;
+  try{r=await fetch('/api/admin/upload?dest=banner',{method:'POST',headers:{'x-inshield':'1','content-type':f.type||'image/png'},body:f});j=await r.json();}catch(e){j=null;}
+  busy.textContent='';
+  if(!j||!j.ok){document.getElementById('seerr').textContent=(j&&j.error)||'الرفع فشل';return;}
+  SE.imgs.push(j.file);paintSeImgs();
+  document.getElementById('seerr').textContent='';
+});
+document.getElementById('secancel').addEventListener('click',function(){
+  SE.edit=null;SE.imgs=[];
+  ['seta','sete','seslug','seorder','setxta','setxte'].forEach(function(id){document.getElementById(id).value='';});
+  document.getElementById('seon').checked=false;
+  document.getElementById('sewa').checked=true;
+  document.getElementById('setitle').textContent='قسم جديد';
+  this.hidden=true;paintSeImgs();
+  document.getElementById('seerr').textContent='';
+});
+document.getElementById('sesave').addEventListener('click',async function(){
+  var err=document.getElementById('seerr'),busy=document.getElementById('sebusy');
+  err.textContent='';
+  var item={
+    id:SE.edit?SE.edit.id:undefined,
+    titleAr:document.getElementById('seta').value.trim(),
+    titleEn:document.getElementById('sete').value.trim(),
+    slug:document.getElementById('seslug').value.trim(),
+    order:Number(document.getElementById('seorder').value)||undefined,
+    on:document.getElementById('seon').checked,
+    wa:document.getElementById('sewa').checked,
+    body:{textAr:document.getElementById('setxta').value,textEn:document.getElementById('setxte').value,images:SE.imgs.slice()}
+  };
+  busy.textContent='بحفظ…';
+  var j;try{j=await api('sections/save',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({item:item})});}catch(e){j=null;}
+  busy.textContent='';
+  if(!j||!j.ok){err.textContent=(j&&j.error)||'الحفظ فشل';return;}
+  toast('القسم اتحفظ');
+  document.getElementById('secancel').click();
+  loadSections();
+});
+
 function showArea(id){
   if(id==='numbers')loadNumbers();
   if(id==='banners')loadBanners();
+  if(id==='sections')loadSections();
   [].forEach.call(document.querySelectorAll('.area'),function(a){a.classList.toggle('on',a.getAttribute('data-area')===id);});
   [].forEach.call(document.querySelectorAll('#anav [data-go]'),function(b){b.classList.toggle('on',b.getAttribute('data-go')===id);});
 }
@@ -3116,6 +3230,38 @@ border-radius:12px;padding:10px;background:var(--panel)}
   </section>
   </div>
 
+  <div class="area" data-area="sections">
+    <section class="card" data-perm="sections.edit">
+      <h2>الأقسام</h2>
+      <p class="muted" style="margin:0 0 12px">القسم بيطلع في القائمة اللي فوق وفي منيو الموبايل، وبيفتح على صفحة بالشكل بتاع الموقع. القسم المخفي أو اللي مفيش فيه نص ولا صورة مش بيظهر في القائمة وصفحته بترجع «مش موجود».</p>
+      <div class="list" id="selist"></div>
+      <h2 style="margin-top:22px" id="setitle">قسم جديد</h2>
+      <div class="row g2">
+        <div><label for="seta">العنوان بالعربي</label><input id="seta" maxlength="120"></div>
+        <div><label for="sete">العنوان بالإنجليزي (اختياري)</label><input id="sete" dir="ltr" maxlength="120"></div>
+      </div>
+      <div class="row g2" style="margin-top:8px">
+        <div><label for="seslug">اللينك (إنجليزي، حروف وأرقام وشرطات)</label><input id="seslug" dir="ltr" placeholder="hospital-screens"></div>
+        <div><label for="seorder">الترتيب في القائمة</label><input id="seorder" type="number" min="1" step="1" dir="ltr"></div>
+      </div>
+      <div style="margin-top:8px"><label for="setxta">النص بالعربي</label><textarea id="setxta" rows="4" maxlength="4000" style="width:100%"></textarea></div>
+      <div style="margin-top:8px"><label for="setxte">النص بالإنجليزي (اختياري)</label><textarea id="setxte" rows="3" maxlength="4000" dir="ltr" style="width:100%"></textarea></div>
+      <div style="margin-top:8px">
+        <label>صور القسم</label>
+        <div class="drop2" id="sedrop">دوس هنا واختار صورة<input id="sefile" type="file" accept="image/*" hidden></div>
+        <div class="list" id="seimgs" style="margin-top:8px"></div>
+      </div>
+      <label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input id="seon" type="checkbox" style="width:auto"> شغّل القسم (يظهر في القائمة)</label>
+      <label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input id="sewa" type="checkbox" checked style="width:auto"> زرار واتساب في آخر الصفحة</label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <button class="primary" id="sesave" type="button">احفظ القسم</button>
+        <button class="ghost" id="secancel" type="button" hidden>إلغاء التعديل</button>
+        <span class="muted" id="sebusy"></span>
+      </div>
+      <p class="err" id="seerr"></p>
+      <p class="muted" id="sehint" style="margin-top:10px"></p>
+    </section>
+  </div>
   <div class="area" data-area="banners">
     <section class="card" data-perm="banners.edit,banners.publish">
       <h2>البانرات</h2>
