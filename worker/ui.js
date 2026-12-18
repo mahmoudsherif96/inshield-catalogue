@@ -979,7 +979,14 @@ document.getElementById('phback').addEventListener('click',function(){PH.file=''
 document.getElementById('phrevert').addEventListener('click',async function(){
   if(!PH.sel)return;
   var out=document.getElementById('phpubout'),b=this;
-  if(!confirm('تمسح تعديل اللوحة على صورة '+PH.sel.name+' وترجّع اللي في الريبو؟'))return;
+  /* دوسة تأكيد بدل نافذة confirm: النافذة بتتقفل لوحدها في بعض المتصفحات،
+     والتأكيد هنا على الزرار نفسه أوضح. */
+  if(b.getAttribute('data-armed')!=='1'){
+    b.setAttribute('data-armed','1');b.textContent='متأكد؟ دوس تاني';
+    setTimeout(function(){b.removeAttribute('data-armed');b.textContent='رجّع نسخة الريبو';},6000);
+    return;
+  }
+  b.removeAttribute('data-armed');b.textContent='رجّع نسخة الريبو';
   b.disabled=true;
   var j=await api('cars/photo/publish',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:[{id:PH.sel.id,revert:true}]})});
   b.disabled=false;
