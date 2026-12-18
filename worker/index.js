@@ -964,6 +964,15 @@ async function readPublished(env) {
   } catch (e) { return {}; }
 }
 
+/* المنطقة دي من ناحية اللي الموقع بيخدمه فعلاً: اللي اللوحة نشرته لو موجود،
+   وإلا الملف اللي في الريبو. قبل كده اللوحة كانت بتقرا الملف بس، فبعد النشر
+   كانت بترجع تعرض القيمة القديمة وتقول «مفيش تعديلات»، والمنشور مايتشالش. */
+async function publishedArea(env, key) {
+  const pub = await readPublished(env);
+  const v = pub ? pub[key] : null;
+  return v === undefined ? null : v;
+}
+
 /* بصمة قيمة أساس: بنخزّن البصمة مش القيمة، عشان نعرف بعد كده هل الريبو اتغيّر
    تحت التعديل ولا لأ. مقارنة البصمة أرخص وأدق من مقارنة كائنات كبيرة. */
 function canonJson(v) { try { return JSON.stringify(v === undefined ? null : v); } catch (e) { return 'null'; } }
@@ -1963,17 +1972,26 @@ async function api(request, env, url) {
   /* ---- السلايدر ---- */
   if (path === 'slides' && method === 'GET') {
     const shipped = await readShippedSlides(env, request);
+    const pubSlides = await publishedArea(env, 'slides');
+    let published = null;
+    if (Array.isArray(pubSlides)) {
+      const pv = validateSlides(pubSlides);
+      if (pv.ok) published = pv.slides;
+    }
+    /* اللي على الموقع فعلاً: المنشور من اللوحة، وإلا الملف. */
+    const effective = published || shipped;
     const draftDoc = await kvJson(env, 'slides:draft');
     let draft = null;
     if (draftDoc && draftDoc.slides) {
       const v = validateSlides(draftDoc.slides);
       if (v.ok) draft = v.slides;
     }
-    const differs = !!draft && JSON.stringify(draft) !== JSON.stringify(shipped);
+    const differs = !!draft && JSON.stringify(draft) !== JSON.stringify(effective);
     return jsonResp({
       ok: true,
-      slides: draft || shipped,
+      slides: draft || effective,
       shipped: shipped,
+      published: published,
       draft: draft,
       hasDraft: !!draft,
       differs: differs,
@@ -1997,11 +2015,15 @@ async function api(request, env, url) {
 
   if (path === 'slides/reset' && method === 'POST') {
     const shipped = await readShippedSlides(env, request);
-    if (!shipped.length) return jsonResp({ ok: false, error: 'مفيش شرائح منشورة أقراها' }, 503);
+    const pubSlides = await publishedArea(env, 'slides');
+    const pv = Array.isArray(pubSlides) ? validateSlides(pubSlides) : { ok: false };
+    /* «رجّع الشرائح المنشورة» يعني اللي على الموقع، مش اللي في الريبو. */
+    const live = pv.ok ? pv.slides : shipped;
+    if (!live.length) return jsonResp({ ok: false, error: 'مفيش شرائح منشورة أقراها' }, 503);
     if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
-    const doc = { slides: shipped, updatedAt: new Date().toISOString() };
+    const doc = { slides: live, updatedAt: new Date().toISOString() };
     await env.CATALOGUE_KV.put('slides:draft', JSON.stringify(doc));
-    return jsonResp({ ok: true, slides: shipped, updatedAt: doc.updatedAt });
+    return jsonResp({ ok: true, slides: live, updatedAt: doc.updatedAt });
   }
 
   if (path === 'slides/discard' && method === 'POST') {
@@ -2074,6 +2096,14 @@ async function api(request, env, url) {
   if (path === 'gallery' && method === 'GET') {
     const shippedDoc = await assetJson(env, request, '/assets/data/gallery.json');
     const shipped = (shippedDoc && shippedDoc.items) || [];
+    const pubDoc = await publishedArea(env, 'gallery');
+    let published = null;
+    if (pubDoc && Array.isArray(pubDoc.items)) {
+      const pv = validateItems(pubDoc.items);
+      if (pv.ok) published = pv.items;
+    }
+    /* اللي على الموقع فعلاً: المنشور من اللوحة، وإلا الملف. */
+    const effective = published || shipped;
     const draftDoc = await kvJson(env, 'gallery:draft');
     let draft = null;
     if (draftDoc && draftDoc.items) {
@@ -2082,10 +2112,12 @@ async function api(request, env, url) {
     }
     return jsonResp({
       ok: true,
-      items: draft || shipped,
+      items: draft || effective,
       shipped: shipped,
+      published: published,
+      publishedAt: (pubDoc && pubDoc.updated) || null,
       hasDraft: !!draft,
-      differs: !!draft && JSON.stringify(draft) !== JSON.stringify(shipped),
+      differs: !!draft && JSON.stringify(draft) !== JSON.stringify(effective),
       draftUpdatedAt: (draftDoc && draftDoc.updatedAt) || null,
       max: MAX_ITEMS,
       canPublish: !!env.GITHUB_TOKEN
@@ -2106,10 +2138,14 @@ async function api(request, env, url) {
   if (path === 'gallery/reset' && method === 'POST') {
     const doc0 = await assetJson(env, request, '/assets/data/gallery.json');
     const shipped = (doc0 && doc0.items) || [];
+    const pubDoc = await publishedArea(env, 'gallery');
+    const pv = pubDoc && Array.isArray(pubDoc.items) ? validateItems(pubDoc.items) : { ok: false };
+    /* «رجّع المنشور» يعني اللي على الموقع، مش اللي في الريبو. */
+    const live = pv.ok ? pv.items : shipped;
     if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
-    const doc = { items: shipped, updatedAt: new Date().toISOString() };
+    const doc = { items: live, updatedAt: new Date().toISOString() };
     await env.CATALOGUE_KV.put('gallery:draft', JSON.stringify(doc));
-    return jsonResp({ ok: true, items: shipped, updatedAt: doc.updatedAt });
+    return jsonResp({ ok: true, items: live, updatedAt: doc.updatedAt });
   }
 
   if (path === 'gallery/discard' && method === 'POST') {
@@ -2443,15 +2479,22 @@ async function api(request, env, url) {
       aggregate: { rating: rj.rating, count: rj.count, listing: rj.listing || gj.listing || '', url: rj.url || '', readAt: rj.readAt || '' },
       cards: (gj.reviews || []).map((c) => ({ id: c.id || '', name: c.name || '', rating: c.rating, date: c.date || '', text: c.text == null ? '' : c.text }))
     };
+    /* الأرقام المنشورة من اللوحة بتيجي من التخزين؛ الكروت من ملف جوجل. */
+    const pubRev = await publishedArea(env, 'reviews');
+    const published = pubRev && pubRev.rating !== undefined
+      ? { rating: pubRev.rating, count: pubRev.count, listing: pubRev.listing || shipped.aggregate.listing, url: pubRev.url || '', readAt: pubRev.readAt || '' }
+      : null;
+    const effective = { aggregate: published || shipped.aggregate, cards: shipped.cards };
     const draftDoc = await kvJson(env, 'reviews:draft');
     const draft = draftDoc && draftDoc.aggregate ? draftDoc : null;
     return jsonResp({
       ok: true,
-      aggregate: draft ? draft.aggregate : shipped.aggregate,
-      cards: draft ? draft.cards : shipped.cards,
+      aggregate: draft ? draft.aggregate : effective.aggregate,
+      cards: draft ? draft.cards : effective.cards,
       shipped: shipped,
+      published: published,
       hasDraft: !!draft,
-      differs: !!draft && JSON.stringify({ a: draft.aggregate, c: draft.cards }) !== JSON.stringify({ a: shipped.aggregate, c: shipped.cards }),
+      differs: !!draft && JSON.stringify({ a: draft.aggregate, c: draft.cards }) !== JSON.stringify({ a: effective.aggregate, c: effective.cards }),
       draftUpdatedAt: (draftDoc && draftDoc.updatedAt) || null,
       reviewUrl: gj.url || '',
       canPublish: !!env.GITHUB_TOKEN
