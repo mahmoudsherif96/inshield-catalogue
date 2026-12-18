@@ -2701,51 +2701,7 @@ async function api(request, env, url) {
     const items = await warrantyList(env);
     const rec = items.filter(function (x) { return String(x.id) === id; })[0];
     if (!rec) return new Response(plainPage('مش موجود', 'السجل مش موجود', ''), { status: 404, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
-    const d = rec.at ? new Date(rec.at) : null;
-    const dateAr = d ? d.toLocaleDateString('ar-EG', { day: '2-digit', month: 'long', year: 'numeric' }) : '';
-    const e = function (v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
-    /* الخانة الفاضية مش بتطلع سطر فاضي ولا عنوان من غير قيمة - السطر بيختفي. */
-    const row = function (label, val, ltr) {
-      const v = String(val == null ? '' : val).trim();
-      if (!v) return '';
-      return '<tr><th>' + e(label) + '</th><td' + (ltr ? ' dir="ltr" style="text-align:end"' : '') + '>' + e(v) + '</td></tr>';
-    };
-    const html = '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">' +
-      '<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">' +
-      '<title>شهادة ضمان — ' + e(rec.name) + '</title><style>' +
-      '@page{size:A4;margin:14mm}' +
-      'body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:#12211a;background:#fff}' +
-      '.sheet{max-width:180mm;margin:0 auto;padding:8mm 0}' +
-      '.top{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #2fb45a;padding-bottom:10px}' +
-      '.brand{display:flex;align-items:center;gap:10px}.mark{width:38px;height:38px;border-radius:10px;background:linear-gradient(160deg,#2fb45a,#1f8b45);display:flex;align-items:center;justify-content:center;color:#04120b;font-weight:800}' +
-      '.brand b{font-size:19px;letter-spacing:.3px}.brand i{display:block;font-size:11.5px;color:#5d7a6b;font-style:normal}' +
-      'h1{font-size:22px;margin:22px 0 4px}.sub{color:#5d7a6b;font-size:12.5px;margin:0 0 18px}' +
-      'table{width:100%;border-collapse:collapse;font-size:14px}' +
-      'th,td{text-align:start;padding:11px 12px;border-bottom:1px solid #e4eee8;vertical-align:top}' +
-      'th{width:34%;color:#5d7a6b;font-weight:600;font-size:13px}' +
-      'td{font-weight:600}' +
-      '.terms{margin-top:20px;font-size:13px;line-height:1.9;color:#22392e}' +
-      '.terms b{color:#12211a}' +
-      '.foot{margin-top:26px;display:flex;justify-content:space-between;align-items:flex-end;font-size:12.5px;color:#5d7a6b;border-top:1px solid #e4eee8;padding-top:12px}' +
-      '.sign{border-top:1px solid #12211a;padding-top:6px;min-width:52mm;text-align:center;color:#22392e}' +
-      '@media print{.noprint{display:none}}' +
-      '.noprint{margin:18px auto;text-align:center}.noprint button{font:inherit;padding:11px 20px;border-radius:10px;border:0;background:linear-gradient(160deg,#2fb45a,#1f8b45);color:#04120b;font-weight:700;cursor:pointer}' +
-      '</style></head><body><div class="sheet">' +
-      '<div class="top"><div class="brand"><div class="mark">IS</div><div><b>InShield</b><i>حماية داخلية للعربيات</i></div></div>' +
-      '<div style="font-size:12px;color:#5d7a6b">' + e(dateAr) + '</div></div>' +
-      '<h1>شهادة ضمان</h1><p class="sub">ضمان خمس سنين على كيت الحماية الداخلي المركّب.</p>' +
-      '<table><tbody>' +
-      row('الاسم', rec.name, false) +
-      row('التليفون', rec.phone, true) +
-      row('رقم اللوحة', rec.plate, false) +
-      row('العربية', rec.model, false) +
-      row('القطع اللي اتركبت', rec.pieces, false) +
-      '</tbody></table>' +
-      '<div class="terms"><b>الضمان:</b> خمس سنين من تاريخ التركيب، وبيغطي عيوب الفيلم نفسه: التقشير، والفقاعات، وتغيّر اللون. مش بيغطي الخدوش اللي بتحصل بعد التركيب، ولا الفك أو إعادة التركيب عند حد تاني.' +
-      '<br><b>الصيانة:</b> نضّفه بقماشة ناعمة ومية، ومن غير أي مادة كاوية أو كحول.</div>' +
-      '<div class="foot"><div>InShield · 01147020100</div><div class="sign">توقيع المسؤول</div></div>' +
-      '</div><div class="noprint"><button onclick="window.print()">اطبع أو احفظ PDF</button></div></body></html>';
-    return new Response(html, { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow' } });
+    return new Response(warrantyCertPage(rec, url.origin), { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow' } });
   }
 
   if (path === 'warranty/save' && method === 'POST') {
@@ -4302,6 +4258,90 @@ const BACKUP_KEYS = ['published:v1', 'home:v1', 'home:lastgood', 'theme:live', '
 /* سجل الضمان بيتخزن في التخزين بس، ومش داخل BACKUP_KEYS بالعمد: النسخة
    الاحتياطية بتروح على فرع في ريبو عام، واسم عميل وتليفونه مش مكانهم هناك. */
 const WARRANTY_KEY = 'warranty:v1';
+
+/* شهادة الضمان بالشكل اللي اتراجع واتوافق عليه ١٨ ديسمبر ٢٠٢٦: شريط أسود
+   فيه الشعار، عنوان الشهادة، رقم الضمان في إطار متقطّع، بيانات العميل، قطع
+   كأقراص، وشريط أخضر فيه المتبقي من الخمس سنين.
+   قاعدة واحدة فوق كل ده: الشهادة دي بتاعة العميل، فمفيش فيها غير سجله هو -
+   مفيش ملاحظات داخلية، ولا سجل تاني، ولا رقم إداري. والخانة الفاضية بتختفي
+   بسطرها مش بتطبع عنوان من غير قيمة. */
+function warrantyCertPage(rec, origin) {
+  const e = function (v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+  const v = function (x) { return String(x == null ? '' : x).trim(); };
+  /* رقم الضمان: ثابت للسجل، مش بيتغير مع كل فتح. من الهاندل نفسه. */
+  const num = (function () {
+    let h = 0;
+    const str = String(rec.id || rec.name || '');
+    for (let k = 0; k < str.length; k++) h = (h * 31 + str.charCodeAt(k)) % 900000;
+    return String(100000 + h);
+  })();
+  const at = rec.at ? new Date(rec.at) : null;
+  const fmt = function (d) { return d ? (String(d.getDate()).padStart(2, '0') + ' / ' + String(d.getMonth() + 1).padStart(2, '0') + ' / ' + d.getFullYear()) : ''; };
+  /* المتبقي من الضمان: خمس سنين من تاريخ التركيب. */
+  let left = '';
+  if (at) {
+    const end = new Date(at.getTime());
+    end.setFullYear(end.getFullYear() + 5);
+    const ms = Math.max(0, end.getTime() - Date.now());
+    const months = Math.floor(ms / (30.44 * 864e5));
+    const y = Math.floor(months / 12), m = months % 12;
+    const pct = Math.max(0, Math.min(100, Math.round(ms / (5 * 365.25 * 864e5) * 100)));
+    left = { y: y, m: m, pct: pct };
+  }
+  const chips = v(rec.pieces).split(/[،,\n]/).map(function (x) { return x.trim(); }).filter(Boolean);
+  const chipsCount = chips.length;
+  const rows = [
+    ['الاسم', v(rec.name), ''],
+    ['العربية', v(rec.model), v(rec.model) ? '' : ''],
+    ['رقم اللوحة', v(rec.plate), 'ltr'],
+    ['تاريخ التركيب', fmt(at), 'ltr']
+  ].filter(function (r) { return r[1]; }).map(function (r) {
+    const extra = (r[0] === 'العربية' && chipsCount) ? '<i class="cnt">' + chipsCount + ' قطعة مقصوصة</i>' : '';
+    return '<div class="row"><span class="k">' + e(r[0]) + '</span><span style="text-align:start"><b' + (r[2] ? ' dir="ltr"' : '') + '>' + e(r[1]) + '</b>' + extra + '</span></div>';
+  }).join('');
+  return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">' +
+    '<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">' +
+    '<title>شهادة ضمان — ' + e(v(rec.name)) + '</title><style>' +
+    '*{box-sizing:border-box}body{margin:0;background:#eef2ef;font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:#12211a;padding:16px}' +
+    '.card{max-width:430px;margin:0 auto;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08)}' +
+    '.band{background:#0a0f0c;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}.band img{margin:0 auto}' +
+    '.band img{height:44px;width:auto;display:block}' +
+    '.pill{background:#17301f;color:#7ee2a1;border:1px solid #2b5c3c;border-radius:999px;font-size:12px;padding:6px 12px;white-space:nowrap}' +
+    '.body{padding:18px 16px 0}' +
+    'h1{font-size:25px;margin:0 0 6px;font-weight:800}' +
+    '.sub{color:#4c6a58;font-size:13.5px;margin:0 0 16px}' +
+    '.num{border:1.5px dashed #c9d9cf;border-radius:14px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}' +
+    '.num b{font-size:30px;color:#1f8b45;letter-spacing:1px;font-weight:800}' +
+    '.num span{color:#4c6a58;font-size:13px}' +
+    '.row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #e8efe9}' +
+    '.row .k{color:#4c6a58;font-size:13.5px}.row b{font-size:16px;font-weight:700}.row .cnt{display:block;font-style:normal;color:#7b9186;font-size:12px;margin-top:3px}' +
+    '.pieces{margin:16px 0;border:1px solid #e3ece6;border-radius:14px;padding:12px}' +
+    '.pieces h2{font-size:13px;margin:0 0 10px;color:#22392e;font-weight:700}' +
+    '.chips{display:flex;flex-wrap:wrap;gap:8px}' +
+    '.chip{border:1px solid #dbe7df;border-radius:999px;padding:7px 12px;font-size:13px;color:#1d3527;background:#fff}' +
+    '.left{background:#1f8b45;color:#fff;border-radius:14px;padding:16px;margin:16px 0 0}' +
+    '.left .top{display:flex;align-items:center;justify-content:space-between;gap:10px}' +
+    '.left .pct{font-size:30px;font-weight:800;line-height:1}' +
+    '.left .rest{font-size:19px;font-weight:800;text-align:start}' +
+    '.left .lbl{font-size:12.5px;opacity:.92;margin-top:4px}' +
+    '.foot{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px 16px 18px;font-size:12px;color:#4c6a58;line-height:1.8}' +
+    '.foot b{color:#12211a;font-size:13px;white-space:nowrap}' +
+    '.noprint{max-width:430px;margin:16px auto 0;text-align:center}.noprint button{font:inherit;padding:12px 22px;border-radius:12px;border:0;background:#1f8b45;color:#fff;font-weight:700;cursor:pointer}' +
+    '@media print{body{background:#fff;padding:0}.card{box-shadow:none;max-width:100%}.noprint{display:none}}' +
+    '</style></head><body>' +
+    '<div class="card">' +
+    '<div class="band"><span class="pill">ضمان 5 سنين</span><img src="' + e(origin) + '/assets/img/logo-lock.png" alt="InShield"><span style="width:' + '96' + 'px"></span></div>' +
+    '<div class="body">' +
+    '<h1>شهادة ضمان</h1><p class="sub">فيلم حماية داخلية — كيت مقصوص على مقاس العربية</p>' +
+    '<div class="num"><b dir="ltr">' + e(num) + '</b><span>رقم الضمان</span></div>' +
+    rows +
+    (chips.length ? '<div class="pieces"><h2>القطع اللي اتركبت</h2><div class="chips">' + chips.map(function (c) { return '<span class="chip">' + e(c) + '</span>'; }).join('') + '</div></div>' : '') +
+    (left ? '<div class="left"><div class="top"><div><div class="pct">' + left.pct + '%</div><div class="lbl">باقي من 5 سنين</div></div>' +
+      '<div style="text-align:start"><div class="lbl">فاضل من الضمان</div><div class="rest">' + left.y + ' سنين و ' + left.m + ' شهر</div></div></div></div>' : '') +
+    '</div>' +
+    '<div class="foot"><b>InShield · إن شيلد</b><span>الضمان بيغطي عيب التركيب أو عيب الخامة. رقم العربية ورقم الضمان هما اللي بيتحققوا بيهم.</span></div>' +
+    '</div><div class="noprint"><button onclick="window.print()">اطبع أو احفظ PDF</button></div></body></html>';
+}
 
 async function warrantyList(env) {
   const d = await kvJson(env, WARRANTY_KEY);
