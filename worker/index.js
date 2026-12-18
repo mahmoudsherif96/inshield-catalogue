@@ -203,6 +203,7 @@ export const ROUTE_PERMS = {
   'GET prices': ['cars.edit'],
   'POST prices/off': ['cars.edit'],
   'POST prices/save': ['cars.edit'],
+  'GET index': [],
   'GET sections': ['sections.edit'],
   'POST sections/save': ['sections.edit'],
   'POST sections/delete': ['sections.edit'],
@@ -2552,6 +2553,41 @@ async function api(request, env, url) {
     all[handle] = { v: String((body && body.value) || '').trim().slice(0, 60), show: (body && body.show) !== false };
     await env.CATALOGUE_KV.put('prices:v1', JSON.stringify({ version: 1, updatedAt: new Date().toISOString(), handles: all }));
     return jsonResp({ ok: true, prices: all });
+  }
+
+  /* فهرس الموقع: كل قسم حقيقي على الموقع في صف واحد، والصف بيفتح الشاشة اللي
+     بتعدّله. اللي مفيش له شاشة بيقول كده بالكلام - مفيش زرار بيفتح شاشة فاضية. */
+  if (path === 'index' && method === 'GET') {
+    const sec = await readSections(env);
+    const rows = [
+      { name: 'الرئيسية', path: '/', state: 'شغّال', go: 'home', edit: 'أقسام الرئيسية' },
+      { name: 'الكتالوج - كل الموديلات', path: '/models', state: 'شغّال', go: 'cars', edit: 'العربيات' },
+      { name: 'الماركات', path: '/brands', state: 'شغّال', go: 'brands', edit: 'الماركات' },
+      { name: 'العربيات الكهربائية', path: '/electric', state: 'شغّال', go: 'featured', edit: 'الأكثر مبيعاً' },
+      { name: 'سابقة الأعمال', path: '/work', state: 'شغّال', go: 'gallery', edit: 'سابقة الأعمال' },
+      { name: 'الضمان', path: '/warranty', state: 'شغّال', go: 'warranty', edit: 'سجل الضمان' },
+      { name: 'الأسئلة الشائعة', path: '/#faq', state: 'شغّال', go: 'faq', edit: 'الأسئلة الشائعة' },
+      { name: 'آراء العملاء', path: '/#reviews', state: 'شغّال', go: 'reviews', edit: 'التقييمات' },
+      { name: 'البانرات', path: '/', state: 'شغّال', go: 'banners', edit: 'البانرات' },
+      { name: 'ألوان الموقع', path: '/', state: 'شغّال', go: 'theme', edit: 'ألوان الموقع' },
+      { name: 'الخطوط', path: '/', state: 'شغّال', go: 'fonts', edit: 'الخطوط' },
+      { name: 'الأرقام والعدّاد', path: '/', state: 'شغّال', go: 'numbers', edit: 'الأرقام' },
+      { name: 'الخامات', path: '/material', state: 'شغّال', go: '', edit: '' },
+      { name: 'البحث', path: '/search', state: 'شغّال', go: '', edit: '' },
+      { name: 'الجراج', path: '/garage', state: 'شغّال', go: '', edit: '' },
+      { name: 'الأدلة', path: '/guides', state: 'شغّال', go: '', edit: '' },
+      { name: 'الخصوصية والشروط', path: '/privacy', state: 'شغّال', go: '', edit: '' },
+      { name: 'كروت المشاركة', path: '/credits', state: 'شغّال', go: '', edit: '' }
+    ];
+    for (const x of (sec.items || [])) {
+      rows.push({
+        name: x.titleAr || x.slug,
+        path: '/' + x.slug,
+        state: x.on ? (sectionHasContent(x) ? 'شغّال' : 'مقفول - مفيهوش محتوى') : 'مقفول',
+        go: 'sections', edit: 'الأقسام', slug: x.slug
+      });
+    }
+    return jsonResp({ ok: true, rows: rows });
   }
 
   /* ---------- الأقسام ---------- */

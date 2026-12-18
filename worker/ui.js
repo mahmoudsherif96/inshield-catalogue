@@ -2171,7 +2171,7 @@ function permLabel(id){
   for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i].ar;
   return id;
 }
-var AREA_LABEL={cars:'العربيات',pieces:'قطع الكيت',photos:'صور الداخلية',featured:'الأكثر مبيعاً',reviews:'التقييمات',home:'أقسام الرئيسية',theme:'ألوان الموقع',fonts:'الخطوط',faq:'الأسئلة الشائعة',brands:'الماركات',slider:'السلايدر',gallery:'سابقة الأعمال',views:'العدّاد',numbers:'الأرقام',banners:'البانرات',sections:'الأقسام',account:'حسابي',team:'الفريق'};
+var AREA_LABEL={index:'فهرس الموقع',cars:'العربيات',pieces:'قطع الكيت',photos:'صور الداخلية',featured:'الأكثر مبيعاً',reviews:'التقييمات',home:'أقسام الرئيسية',theme:'ألوان الموقع',fonts:'الخطوط',faq:'الأسئلة الشائعة',brands:'الماركات',slider:'السلايدر',gallery:'سابقة الأعمال',views:'العدّاد',numbers:'الأرقام',banners:'البانرات',sections:'الأقسام',account:'حسابي',team:'الفريق'};
 
 /* صفحة الأرقام: نداء واحد بيجيب كل حاجة، وكل رقم بيتحط في مكانه. */
 var NUMBERS_LOADED=false;
@@ -2324,6 +2324,31 @@ document.getElementById('balloff').addEventListener('click',async function(){
 
 /* ---------- الأقسام ---------- */
 var SE={items:[],edit:null,imgs:[]};
+/* فهرس الموقع: قايمة واحدة لكل قسم، والصف بيفتح شاشة تعديله. */
+var IX={rows:[]};
+async function loadIndex(){
+  var tb=document.getElementById('ixtb');if(!tb)return;
+  var j;try{j=await api('index');}catch(e){j=null;}
+  if(!j||!j.ok){tb.innerHTML='<tr><td colspan="4" class="muted">'+h((j&&j.error)||'مش عارف أقرا الفهرس')+'</td></tr>';return;}
+  IX.rows=j.rows||[];
+  tb.innerHTML=IX.rows.map(function(r,i){
+    var act=r.go?'<button class="ghost" data-ixgo="'+i+'" type="button">'+h(r.edit||AREA_LABEL[r.go]||'افتح')+'</button>':'<span class="muted">مفيش شاشة تعديل</span>';
+    return '<tr><td><b>'+h(r.name)+'</b></td><td dir="ltr">'+h(r.path)+'</td><td>'+h(r.state||'')+'</td><td>'+act+'</td></tr>';
+  }).join('');
+  var c=document.getElementById('ixcount');if(c)c.textContent=IX.rows.length+' قسم';
+  [].forEach.call(tb.querySelectorAll('[data-ixgo]'),function(b){b.addEventListener('click',function(){
+    var r=IX.rows[+b.getAttribute('data-ixgo')];if(!r||!r.go)return;
+    showArea(r.go);window.scrollTo(0,0);
+    if(r.slug)openSectionBySlug(r.slug);
+  });});
+}
+async function openSectionBySlug(slug){
+  if(!SE.items.length)await loadSections();
+  var i=-1;for(var k=0;k<SE.items.length;k++)if(SE.items[k].slug===slug)i=k;
+  if(i<0){toast('القسم مش موجود في القايمة');return;}
+  var b=document.querySelector('#selist [data-seedit="'+i+'"]');
+  if(b)b.click();
+}
 async function loadSections(){
   var j;try{j=await api('sections');}catch(e){j=null;}
   if(!j||!j.ok)return;
@@ -2514,6 +2539,7 @@ function applyPerms(){
   var cards=document.querySelectorAll('section.card[data-perm]');
   [].forEach.call(cards,function(c){
     var need=String(c.getAttribute('data-perm')||'').split(',').filter(Boolean);
+    if(need.indexOf('*')>-1){c.hidden=false;return;}
     c.hidden=!(need.length&&need.some(has));
   });
   var gates=document.querySelectorAll('[data-need-perm]');
@@ -2698,6 +2724,7 @@ document.getElementById('uadd').addEventListener('submit',async function(ev){
      ما يظهرش، وإلا بيبقى فيه زرار بيترفض لما تدوسه. */
   applyPerms();
   if(s.mustChange){showForceChange();return;}
+  loadIndex();
   if(has('cars.add')||has('cars.edit')||has('cars.media')||has('cars.pieces'))loadModels();
   if(has('theme.edit')||has('theme.publish'))loadTheme();
   if(has('fonts.edit')||has('fonts.publish'))loadFonts();
@@ -2994,6 +3021,14 @@ border-radius:12px;padding:10px;background:var(--panel)}
     <div class="stat"><b id="s3">—</b><span>مرة نشر من اللوحة<em id="s3b">بيعد كل أنواع النشر: الموديلات، الصور، سابقة الأعمال، الشرائح، الألوان، الخطوط</em></span></div>
   </div>
   <nav class="anav" id="anav" hidden></nav>
+  <div class="area" data-area="index">
+    <section class="card" data-perm="*">
+      <h2>فهرس الموقع</h2>
+      <p class="muted" style="margin:0 0 12px">كل قسم على الموقع في قايمة واحدة، من أول الرئيسية لآخر قسم ضفته انت. زرار الصف بيفتح الشاشة اللي بتعدّل القسم. اللي مكتوب جنبه «مفيش شاشة تعديل» ملوش شاشة في اللوحة دلوقتي.</p>
+      <div class="tbox"><table><thead><tr><th>القسم</th><th>اللينك</th><th>الحالة</th><th>التعديل</th></tr></thead><tbody id="ixtb"></tbody></table></div>
+      <p class="muted" id="ixcount" style="margin:10px 0 0">—</p>
+    </section>
+  </div>
   <div class="area" data-area="cars">
     <section class="card" data-perm="cars.add">
       <h2>أضف موديل</h2>
