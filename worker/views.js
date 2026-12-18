@@ -104,6 +104,15 @@ export class ViewCounter {
       const best = [...this.sql.exec('SELECT day, worker FROM usage ORDER BY worker DESC, day ASC LIMIT 1')][0] || null;
       return Response.json({ day: d, worker: row.worker, kv_read: row.kv_read, kv_write: row.kv_write, busiest: best ? { day: best.day, worker: best.worker } : null });
     }
+    /* صفوف يوم واحد: كام صفحة مختلفة اتفتحت وكام مرة، عشان شكل الزيارات يتقاس. */
+    if (u.pathname === '/day-rows') {
+      const d = u.searchParams.get('d');
+      if (!d) return new Response('bad', { status: 400 });
+      const rows = [...this.sql.exec('SELECT brand, model, n, last FROM views WHERE day = ? ORDER BY n DESC, brand ASC, model ASC LIMIT 1000', d)]
+        .map((r) => ({ brand: r.brand, model: r.model, n: r.n, last: r.last }));
+      const total = rows.reduce((a, x) => a + x.n, 0);
+      return Response.json({ day: d, total, pages: rows.length, rows });
+    }
     /* مسح نقرات يوم: للتنضيف بعد التجربة، بيرجع عدد الصفوف المتمسوحة. */
     if (u.pathname === '/taps-clear' && request.method === 'POST') {
       const d = u.searchParams.get('d');

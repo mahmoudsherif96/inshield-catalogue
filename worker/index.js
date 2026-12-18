@@ -169,6 +169,7 @@ export const ROUTE_PERMS = {
   'POST fonts/publish': ['fonts.publish'],
   'GET views': ['views.read'],
   'POST taps/clear': ['views.read'],
+  'GET day-rows': ['views.read'],
   'GET quota': ['views.read'],
   'GET slides': ['slider.edit', 'slider.publish'],
   'POST slides/draft': ['slider.edit'],
@@ -2126,6 +2127,17 @@ async function api(request, env, url) {
     return jsonResp({ ok: true, day: day, opens: opens, taps: tapsToday, tapsWindow: tapsWindow, last: last, days: days, busiestViews: busiestViews, sources: sources,
       yesterday: yesterday, week: week, allTime: allTime, topOpens: topOpens, topTaps: topTaps, todayKnown: todayKnown,
       usage: usage, busiestUsage: busiestUsage, limits: LIMITS, perView: PER_VIEW });
+  }
+
+  /* شكل الزيارات في يوم: كام صفحة مختلفة وكام مرة. قراءة بس. */
+  if (path === 'day-rows' && method === 'GET') {
+    if (!env.VIEWS) return jsonResp({ ok: false, error: 'العدّاد مش مربوط على السيرفر' }, 503);
+    const d = /^\d{4}-\d{2}-\d{2}$/.test(String(url.searchParams.get('d') || '')) ? String(url.searchParams.get('d')) : utcDay();
+    try {
+      const r = await env.VIEWS.get(env.VIEWS.idFromName('v1')).fetch('https://views/day-rows?d=' + d);
+      const j = await r.json();
+      return jsonResp({ ok: true, day: j.day, total: j.total, pages: j.pages, rows: j.rows });
+    } catch (e) { return jsonResp({ ok: false, error: 'العدّاد مش راضي يرد دلوقتي' }, 502); }
   }
 
   /* مسح نقرات يوم واحد. للتنضيف بس: الصفوف اللي كتبناها إحنا وقت التجربة.

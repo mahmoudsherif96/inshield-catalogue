@@ -522,24 +522,27 @@ async function loadQuota(){
   };
   var hosts=(src.hosts||[]).slice(0,5).map(function(x){ return h(x.host)+' ('+fmt(x.n)+')'; }).join(' · ');
   var workerCap=cap('worker_requests'), viewsCeiling=workerCap? Math.floor(workerCap/(pv.worker||11)) : 0;
+  var viewsLeft=Math.max(0,viewsCeiling-opens);
   box.innerHTML=
      '<div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap">'
-      +'<div><div class="muted" style="font-size:13px">نقرات واتساب النهاردة</div>'
+      +'<div><div class="muted" style="font-size:13px">فاضل لك النهاردة</div>'
       +(todayOk
-        ? '<div style="font-size:44px;font-weight:800;line-height:1.05" dir="ltr">'+fmt(taps)+'</div>'
+        ? '<div style="display:flex;align-items:baseline;gap:10px"><div style="font-size:44px;font-weight:800;line-height:1.05" dir="ltr">'+fmt(viewsLeft)+'</div>'
+          +'<div class="muted" style="font-size:13px">فتحة صفحة</div></div>'
         : '<div style="font-size:20px;font-weight:700;color:#e0a53d">مش عارف أقرا أرقام النهاردة</div>')
       +'</div>'
-      +(todayOk? '<div class="muted">'+(opens>0? 'من '+fmt(opens)+' فتحة صفحة عربية — '+rate.toFixed(1)+'%':'مفيش فتحات لسه النهاردة')+'</div>' : '')
+      +(todayOk? '<div class="muted">من حد '+fmt(viewsCeiling)+' فتحة في اليوم — استخدمت <bdi dir="ltr">'+fmt(opens)+'</bdi> ('+(viewsCeiling>0?(opens/viewsCeiling*100):0).toFixed(1)+'%)</div>' : '')
      +'</div>'
      +'<p class="muted" style="margin:4px 0 0">النقرة أقرب حاجة للطلب اللي الموقع يقدر يشوفها: الطلب نفسه بيتم على واتساب عندك، والموقع مش بيعرف حصل طلب ولا لأ.</p>'
      +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">'
       +'<div style="flex:1 1 40%;min-width:120px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:8px 10px">'
         +'<div class="muted" style="font-size:12px">فتحات النهاردة</div>'
         +'<div style="font-size:18px;font-weight:700" dir="ltr">'+(todayOk?fmt(opens):'—')+'</div></div>'
-      +stat('امبارح',y.opens||0)+stat('آخر '+fmt(w.days||7)+' يوم',w.opens||0)+stat('من أول ما العدّاد اشتغل',a.opens||0)
+      +stat('نقرات واتساب النهاردة',taps)+stat('امبارح',y.opens||0)+stat('آخر '+fmt(w.days||7)+' يوم',w.opens||0)+stat('من أول ما العدّاد اشتغل',a.opens||0)
      +'</div>'
      +'<p class="muted" style="margin:6px 0 0">دي فتحات صفحات مش زوار: نفس الشخص لو فتح الصفحة خمس مرات بتتحسب خمسة. مفيش كوكيز ولا IP ولا أي حاجة عن الشخص بتتخزن.</p>'
      +'<h3 style="margin:18px 0 0;font-size:15px">جه منين النهاردة</h3>'
+     +(srcTotal>0? '' : '<p class="muted" style="margin:6px 0 0;color:#e0a53d">لسه بيبدأ يتسجل من ١٨/١٢ — الأصفار دي معناها «مفيش تسجيل لسه»، مش «مفيش حد جه».</p>')
      +'<div class="tbox" style="margin-top:6px"><table><tbody>'
       +srcRow('فيسبوك',src.facebook||0)
       +srcRow('جوجل',src.google||0)
