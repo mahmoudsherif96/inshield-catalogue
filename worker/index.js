@@ -3749,6 +3749,10 @@ async function guidePage(env, request, url, path) {
   const before = html;
   html = html.replace('<section id="view-home">', '<section id="view-home" hidden>');
   html = html.replace('<section id="view-app" hidden></section>', '<section id="view-app">' + g.body + '</section>');
+  /* عنوان h1 واحد في الصفحة: الهوم بيتخفي، بس عنوانه البطل بيفضل في الـbytes.
+     بنحوّله لـdiv زي ما بنعمل في صفحات الموديل، عشان أول h1 اللي جوجل بيقراه
+     في صفحة الدليل يبقى عنوان الدليل مش شعار الموقع. */
+  html = html.replace(/<h1(\s[^>]*data-i18n-html="hero\.h1"[^>]*)>([\s\S]*?)<\/h1>/, '<div$1>$2</div>');
   if (html === before) {
     return new Response('guide shell mismatch', { status: 500, headers: { 'cache-control': 'no-store' } });
   }
