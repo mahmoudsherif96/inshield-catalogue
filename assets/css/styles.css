@@ -4611,3 +4611,9 @@ body:has(#view-app.guide-page){background:var(--bg)}
 .guide .guide-en-h{margin-top:28px;font-size:15px;color:#5b6b63}
 .guide .guide-en{font-size:14px;color:#5b6b63;line-height:1.8}
 @media(max-width:420px){.guide h1{font-size:22px}.guide{padding:16px 14px 28px}}
+
+/* بلوك الإنجليزي في آخر صفحة الموديل: نفس لغة بلوك «In English» في صفحات الأدلة،
+   بس مش جوه .guide، فالقاعدة مستقلة. */
+.ap-en-foot{margin:26px 0 8px;padding-top:16px;border-top:1px solid var(--line);max-width:62ch}
+.ap-en-foot h2{font-size:15px;color:#5b6b63;margin-bottom:6px}
+.ap-en-foot p{font-size:14px;color:#5b6b63;line-height:1.8;direction:ltr;text-align:left}

@@ -198,6 +198,26 @@ function modelBlock(brand, model, cards, wa) {
     : 'السلام عليكم، عايز أسأل على كيت حماية ' + ar + (yrs ? ' ' + yrs : '');
 
   const sibs = siblings(brand, model, 12);
+  /* العنوان الإنجليزي موجود في app.js من زمان، بس جوجل مش بيشوفه لأن التبديل
+     بيحصل في المتصفح. هنا بقى في الـHTML اللي السيرفر بيبعته، وفي نفس الوقت
+     كـalternateName في الـschema. العنوان الظاهر <title> بيفضل عربي: صفحة
+     واحدة، عنوان واحد. */
+  const enTitle = 'Interior protection kit for ' + en + (yrs ? ' ' + yrs : '') + (n ? ' — ' + n + ' pieces' : '');
+  const enPieces = pieces.map((p2) => (p2 && p2.en) || '').filter(Boolean).slice(0, 3).join(', ');
+  const enBlock = '<section class="ap-en-foot" lang="en"><h2>In English</h2><p>' +
+    esc(enTitle) + (enPieces ? ': ' + esc(enPieces) + '.' : '.') + ' ' +
+    'Pre-cut TPU film, clear and self-healing, cut to the exact model and year. Shipped across Egypt and fitted at your door. Ask for your kit on WhatsApp.</p></section>';
+  const arTitle = n
+    ? 'فيلم حماية داخلي ' + ar + (yrs ? ' ' + yrs : '') + ' — كيت من ' + piecesPhrase(n)
+    : 'فيلم حماية داخلي ' + ar + (yrs ? ' ' + yrs : '') + ' — كيت مقصوص على المقاس';
+  const webpageLd = '<script type="application/ld+json">' + JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: arTitle,
+    alternateName: enTitle,
+    inLanguage: 'ar',
+    url: 'https://inshield-catalogue.inshield-eg.workers.dev' + pathFor(brand.id, model.id)
+  }).replace(/</g, '\\u003c') + '</script>';
   const jsonld = '<script type="application/ld+json">' + JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -226,7 +246,8 @@ function modelBlock(brand, model, cards, wa) {
     '</section>' +
     (sibs.length ? '<section class="block"><div class="m-head"><h2>موديلات تانية من ' + esc(brand.ar || brand.name || '') + '</h2></div>' +
       grid(sibs) + '</section>' : '') +
-    jsonld
+    enBlock +
+    jsonld + webpageLd
   );
 }
 
