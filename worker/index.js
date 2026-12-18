@@ -4903,7 +4903,7 @@ async function handleRequest(request, env, ctx) {
         let html = await assetRes.text();
         const before = html;
         html = html.replace('<section id="view-home">', '<section id="view-home" hidden>');
-        html = html.replace('<section id="view-app" hidden></section>', '<section id="view-app" class="guide-page">' + warrantyCheckBody() + '</section>');
+        html = html.replace('<section id="view-app" hidden></section>', '<section id="view-app" class="guide-page">' + warrantyCheckBody(wantsEn(request)) + '</section>');
         html = html.replace(/<h1(\s[^>]*data-i18n-html="hero\.h1"[^>]*)>([\s\S]*?)<\/h1>/, '<div$1>$2</div>');
         if (html === before) return new Response('warranty shell mismatch', { status: 500, headers: { 'cache-control': 'no-store' } });
         html = html.replace('<html', '<html data-static-page="1"');
