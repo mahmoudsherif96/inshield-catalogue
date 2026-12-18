@@ -1,0 +1,16 @@
+{
+  "note": "المفاتيح اللي بتتنسخ. أي مفتاح مش مكتوب هنا ما بيتنسخش، وأي حد يوسّع القايمة لازم يسأل نفسه إذا كانت دي حاجة تصلح تتحفظ في جيت.",
+  "keys": [
+    "published:v1",
+    "home:v1",
+    "home:lastgood",
+    "theme:live",
+    "fonts:live"
+  ],
+  "never": [
+    "admin:users",
+    "admin:pass",
+    "admin:user",
+    "admin:epoch"
+  ]
+}

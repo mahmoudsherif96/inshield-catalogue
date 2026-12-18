@@ -1,0 +1,71 @@
+# نسخة احتياطية من حالة البانل في KV.
+#
+# الملف ده بيتحط في ريبو خاص لوحده (`.github/workflows/backup.yml`) ومش بيشتغل
+# من ريبو الموقع: النسخة اللي بتقع مع الأصل مش نسخة.
+#
+# اللي بيتنسخ: المفاتيح المكتوبة في allowlist.json وبس. مفاتيح المستخدمين
+# وكلمات المرور (`admin:users`, `admin:pass`, `admin:user`, `admin:epoch`)
+# مش في القايمة عن قصد، والجوب بيمتنع عن أي مفتاح مش مكتوب فيها.
+name: kv-backup
+on:
+  schedule:
+    - cron: '15 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch allowlisted KV keys
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ACCT: ${{ vars.CF_ACCOUNT_ID }}
+          NS: ${{ vars.CF_KV_NAMESPACE }}
+        run: |
+          set -euo pipefail
+          mkdir -p backups/img
+          mapfile -t KEYS < <(jq -r '.keys[]' tools/backup/allowlist.json)
+          for k in "${KEYS[@]}"; do
+            safe=$(printf '%s' "$k" | tr '/:' '__')
+            code=$(curl -sS -o "backups/$safe.json" -w '%{http_code}' \
+              -H "Authorization: Bearer $CF_TOKEN" \
+              "https://api.cloudflare.com/client/v4/accounts/$ACCT/storage/kv/namespaces/$NS/values/$k")
+            if [ "$code" = "200" ]; then
+              echo "saved $k"
+            elif [ "$code" = "404" ]; then
+              rm -f "backups/$safe.json"; echo "absent $k"
+            else
+              echo "::error::failed $k (HTTP $code)"; exit 1
+            fi
+          done
+      - name: Fetch uploaded images
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ACCT: ${{ vars.CF_ACCOUNT_ID }}
+          NS: ${{ vars.CF_KV_NAMESPACE }}
+        run: |
+          set -euo pipefail
+          curl -sS -H "Authorization: Bearer $CF_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$ACCT/storage/kv/namespaces/$NS/keys?prefix=img%3A&limit=1000" \
+            | jq -r '.result[].name' > /tmp/imgkeys.txt
+          while IFS= read -r k; do
+            [ -z "$k" ] && continue
+            name=${k#img:}
+            curl -sS -H "Authorization: Bearer $CF_TOKEN" \
+              "https://api.cloudflare.com/client/v4/accounts/$ACCT/storage/kv/namespaces/$NS/values/$k" \
+              -o "backups/img/$name"
+            echo "saved $k"
+          done < /tmp/imgkeys.txt
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "InShield backup"
+          git config user.email "backup@inshield-eg.local"
+          git add backups
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "backup: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push
