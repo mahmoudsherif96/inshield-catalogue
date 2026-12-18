@@ -3575,7 +3575,7 @@ function plainPage(title, heading, line, extra) {
     '</style></head><body><div class="w">' +
     '<img src="/assets/img/logo.webp" alt="InShield" width="386" height="138">' +
     '<h1>' + heading + '</h1><p>' + line + '</p>' + (extra || '') +
-    '<a class="go" href="/">الرئيسية</a></div></body></html>';
+    '<a class="go" href="/" data-i18n="work.crumbHome">الرئيسية</a></div></body></html>';
 }
 
 /* ---------- robots.txt وsitemap.xml ----------
