@@ -5321,16 +5321,34 @@ async function warrantyEnsureRepo(env, repo) {
 async function warrantyMirror(env, items) {
   if (!env.GITHUB_TOKEN) return { ok: false, error: 'توكن GitHub مش متظبط' };
   const repo = await warrantyRepo(env);
+  const stamp = new Date().toISOString().slice(0, 16).replace('T', ' ');
+  const msg = 'warranty: ' + stamp + ' (' + items.length + ')';
+  const files = [{ path: 'warranty.csv', content: warrantyCsv(items) }];
+  /* الترتيب هنا هو الإصلاح: بنكتب الأول، وبنسأل عن إنشاء الريبو بس لو
+     الكتابة قالت إن الريبو مش موجود (404). قبل كده كان بيسأل «الريبو موجود؟»
+     وبعدين ينشئه - وجيت هب بيرجّع 404 للتوكن اللي مش شايف الريبو، فكل حفظ
+     كان بيحاول ينشئ ريبو موجود بالفعل، وبيفشل بـ403، واللوايح بتقول للراجل
+     إن النسخة الخارجية وقعت وهو ملهاش ذنب.
+     لو الريبو موجود والتوكن مش مسموح له بيه، الكتابة نفسها هي اللي هتقول. */
   try {
-    await warrantyEnsureRepo(env, repo);
-    const csv = warrantyCsv(items);
-    const stamp = new Date().toISOString().slice(0, 16).replace('T', ' ');
-    const commit = await commitFiles(env, 'warranty: ' + stamp + ' (' + items.length + ')', [
-      { path: 'warranty.csv', content: csv }
-    ], { repo: repo, branch: 'main', attempts: 2 });
-    return { ok: true, repo: repo, commit: commit && commit.url };
+    try {
+      const commit = await commitFiles(env, msg, files, { repo: repo, branch: 'main', attempts: 2 });
+      return { ok: true, repo: repo, commit: commit && commit.url };
+    } catch (e) {
+      const m = String((e && e.message) || e);
+      if (!/ 404(\s|$)/.test(m)) throw e;
+      await warrantyEnsureRepo(env, repo);
+      const commit = await commitFiles(env, msg, files, { repo: repo, branch: 'main', attempts: 2 });
+      return { ok: true, repo: repo, commit: commit && commit.url };
+    }
   } catch (e) {
-    return { ok: false, repo: repo, error: String((e && e.message) || e) };
+    const m = String((e && e.message) || e);
+    /* رسالة بتقول السبب الحقيقي، مش رسالة إنشاء ريبو مش مفهومة */
+    let why = m;
+    if (/create repo 403/.test(m)) why = 'التوكن مش مسموح له بإنشاء ريبو';
+    else if (/ 404(\s|$)/.test(m)) why = 'الريبو الخاص ' + repo + ' مش ظاهر للتوكن (محتاج صلاحية عليه)';
+    else if (/ 401(\s|$)| 403(\s|$)/.test(m)) why = 'التوكن مش مسموح له بالكتابة في ' + repo;
+    return { ok: false, repo: repo, error: why };
   }
 }
 
