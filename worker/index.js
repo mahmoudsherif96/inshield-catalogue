@@ -7,7 +7,7 @@
    Secrets used: ADMIN_USER, ADMIN_PASS_HASH, SESSION_SECRET.
    Storage: KV namespace bound as CATALOGUE_KV (keys: live:v1, draft:v1, img:<file>).
 */
-import { loginPage, panelPage, LOGIN_JS, PANEL_JS } from './ui.js';
+import { loginPage, panelPage, LOGIN_JS, PANEL_JS, WARRANTY_JS } from './ui.js';
 import { piecesPhrase, homeBlocks, fillHome } from './ssr.js';
 import { validateSlides, replaceSlider, KINDS as SLIDE_KINDS, MAX_SLIDES } from './slides.js';
 import { validateFaq, replaceFaq, MAX_FAQ } from './faq.js';
@@ -1312,7 +1312,7 @@ function injectBanners(html, path) {
    قاعدتين صارمتين: القسم المخفي أو اللي مفيش فيه أي محتوى مش بيظهر في القائمة
    وصفحته بترجع 404، ومفيش قسم بيطلع صفحة فاضية في المنيو. */
 let SECTION_DOC = null;
-const RESERVED_PATHS = ['brands', 'models', 'electric', 'material', 'work', 'search', 'credits', 'admin', 'api', 'assets', 'years', 'about', 'privacy', 'terms', 'guides', 'fonts', 'theme', 'favicon.ico', 'robots.txt', 'sitemap.xml'];
+const RESERVED_PATHS = ['brands', 'models', 'electric', 'material', 'work', 'search', 'credits', 'admin', 'api', 'assets', 'years', 'about', 'privacy', 'terms', 'guides', 'fonts', 'theme', 'warranty', 'favicon.ico', 'robots.txt', 'sitemap.xml'];
 async function readSections(env) {
   try { const d = await kvJson(env, 'sections:v1'); return d && Array.isArray(d.items) ? d : { version: 1, items: [] }; }
   catch (e) { return { version: 1, items: [] }; }
@@ -1344,6 +1344,22 @@ function injectSectionNav(html, doc, en) {
   html = html.replace(/(<nav class="nav-panel-in"[\s\S]*?)(<a href="#why")/, function (m, a, b) { return a + links + b; });
   return html;
 }
+/* صفحة فحص الضمان: مربع واحد، زرار واحد، ونتيجة واحدة. مفيش قايمة ومفيش
+   عدّاد ومفيش أي حاجة بتقول إن فيه سجل تاني بالاسم اللي اتكتب. */
+function warrantyCheckBody() {
+  return '<article class="guide">' +
+    '<h1>فحص الضمان</h1>' +
+    '<p>اكتب رقم لوحة العربية أو رقم التليفون اللي اتعمل بيه التركيب، وهنقولك سجل الضمان بتاعك: العربية، والقطع، وتاريخ التركيب، وفاضل من الخمس سنين قد إيه.</p>' +
+    '<form id="wc" style="margin:18px 0;display:flex;gap:8px;flex-wrap:wrap">' +
+    '<input id="wcq" type="text" inputmode="text" autocomplete="off" placeholder="رقم اللوحة أو التليفون" style="flex:1 1 240px;padding:12px 14px;border:1px solid #dbe7df;border-radius:10px;font:inherit">' +
+    '<button class="btn" type="submit" id="wcgo" style="padding:12px 20px">افحص</button>' +
+    '</form>' +
+    '<p id="wcerr" class="err"></p>' +
+    '<div id="wcres"></div>' +
+    '<p class="muted" style="margin-top:18px">لو مفيش نتيجة، يبقى الرقم مش مسجل عندنا أو مكتوب بشكل تاني. كلّمنا على واتساب وإحنا نشوفه معاك.</p>' +
+    '</article>';
+}
+
 function sectionBodyHtml(s, en, wa) {
   const e = function (v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
   const title = en ? (s.titleEn || s.titleAr) : (s.titleAr || s.titleEn);
@@ -2414,6 +2430,53 @@ async function api(request, env, url) {
   /* صفحة الأرقام: الزيارات في ٧ و٣٠ يوم، وعدد الموديلات، وعدد سجلات الضمان.
      كل رقم من مصدره: الزيارات من عدّادنا، الموديلات من الكتالوج والمانيفست،
      والضمان من سجله. لو العدّاد مش مربوط بنقول كده، مش صفر. */
+  /* ---------- فحص الضمان للعميل ----------
+     العميل بيكتب رقم لوحته أو تليفونه، وبيشوف سجله هو بس. الشروط:
+     - مطابقة تامة: بعد تطبيع الأرقام والمسافات، مفيش أي «قريب من».
+     - مفيش أي فرق في الرد بين «مفيش» و«فيه بس مش بتاعك»: الرد واحد.
+     - مفيش قايمة ومفيش تصدير ومفيش عدّاد بيبان.
+     - كل محاولة بتتحسب على الآي بي، ولو زادت بيتقفل، عشان الصفحة ما تبقاش
+       أداة تخمين. */
+  if (path === 'warranty/check' && method === 'POST') {
+    const ip = clientIp(request);
+    const rk = 'wcheck:' + ip;
+    if (await sharedFailCount(env, rk) >= 12) {
+      return jsonResp({ ok: false, error: 'محاولات كتير. استنى ربع ساعة وجرّب تاني.' }, 429);
+    }
+    let body = {};
+    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'مفيش بيانات' }, 400); }
+    const raw = String((body && body.q) || '').trim();
+    if (raw.length < 4) return jsonResp({ ok: true, found: false });
+    const norm = function (v) { return String(v == null ? '' : v).replace(/[\s\-_.]/g, '').replace(/[٠-٩]/g, function (d) { return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); }); };
+    const q = norm(raw);
+    const digits = q.replace(/\D/g, '');
+    let items = [];
+    try { items = await warrantyList(env); } catch (e) { items = []; }
+    let rec = null;
+    for (let i = 0; i < items.length; i++) {
+      const r = items[i];
+      const plate = norm(r.plate), phone = norm(r.phone);
+      if (!q) continue;
+      if ((plate && plate === q) || (phone && (phone === q || (digits && phone === digits)))) { rec = r; break; }
+    }
+    if (!rec) {
+      await noteSharedFail(env, rk);
+      return jsonResp({ ok: true, found: false });
+    }
+    const at = rec.at ? new Date(rec.at) : null;
+    let end = null;
+    if (at) { end = new Date(at.getTime()); end.setFullYear(end.getFullYear() + 5); }
+    return jsonResp({
+      ok: true, found: true,
+      rec: {
+        name: String(rec.name || ''), model: String(rec.model || ''), plate: String(rec.plate || ''),
+        pieces: String(rec.pieces || ''),
+        at: at ? at.toISOString() : null,
+        end: end ? end.toISOString() : null
+      }
+    });
+  }
+
   /* ---------- الأقسام ---------- */
   if (path === 'sections' && method === 'GET') {
     const doc = await readSections(env);
@@ -4536,6 +4599,26 @@ async function handleRequest(request, env, ctx) {
          وبودي ثابت. مفيش أي مسار موجود بيتغير. */
       if (GUIDE_PATHS.indexOf(path) > -1) return await guidePage(env, request, url, path);
       if (path === '/' || path === '/index.html') return await homePage(env, request, path, memo);
+      /* صفحة فحص الضمان: صفحة عامة، بنفس الهيدر والفوتر. السكربت بتاعها ملف
+         منفصل عشان سياسة المحتوى ما بتسمحش بسكربت جوّه الصفحة. */
+      if (path === '/warranty') {
+        const assetRes = await env.ASSETS.fetch(new Request(new URL('/index.html', request.url).toString(), { headers: request.headers }));
+        let html = await assetRes.text();
+        const before = html;
+        html = html.replace('<section id="view-home">', '<section id="view-home" hidden>');
+        html = html.replace('<section id="view-app" hidden></section>', '<section id="view-app" class="guide-page">' + warrantyCheckBody() + '</section>');
+        html = html.replace(/<h1(\s[^>]*data-i18n-html="hero\.h1"[^>]*)>([\s\S]*?)<\/h1>/, '<div$1>$2</div>');
+        if (html === before) return new Response('warranty shell mismatch', { status: 500, headers: { 'cache-control': 'no-store' } });
+        html = html.replace('<html', '<html data-static-page="1"');
+        return new Response(injectHead(html, {
+          title: 'فحص الضمان | InShield',
+          desc: 'اكتب رقم لوحتك أو تليفونك وشوف سجل ضمان كيت الحماية الداخلي بتاعك.',
+          image: url.origin + '/assets/img/og/inshield-share-1200x630.jpg'
+        }, url.origin + '/warranty', false), { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=0, must-revalidate' } });
+      }
+      if (path === '/warranty-check.js') {
+        return new Response(WARRANTY_JS, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'no-store' } });
+      }
       /* قسم من اللوحة: /<slug>. بياخد أولوية على الملفات، ولو مفيش قسم بالاسم
          ده بنكمل عادي. القسم المخفي أو الفاضي مش بيتلاقى هنا، فبيرجع 404 من
          مسار الموقع العادي - مش صفحة فاضية. */

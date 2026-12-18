@@ -2659,6 +2659,44 @@ document.getElementById('uadd').addEventListener('submit',async function(ev){
   if(has('team.manage'))loadUsers();
 })();`;
 
+/* سكربت فحص الضمان: نداء واحد، ونتيجة واحدة. مفيش أي تخمين ولا اقتراح قريب -
+   الرد إما سجل العميل نفسه أو «مفيش». */
+export const WARRANTY_JS = String.raw`(function(){
+  var f=document.getElementById('wc'),q=document.getElementById('wcq'),
+      e=document.getElementById('wcerr'),r=document.getElementById('wcres'),b=document.getElementById('wcgo');
+  if(!f)return;
+  function h(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function d(x){if(!x)return '';var t=new Date(x);return t.toLocaleDateString('ar-EG',{day:'2-digit',month:'long',year:'numeric'});}
+  f.addEventListener('submit',async function(ev){
+    ev.preventDefault();
+    e.textContent='';r.innerHTML='';
+    var v=q.value.trim();
+    if(v.length<4){e.textContent='اكتب رقم اللوحة أو التليفون كامل.';return;}
+    b.disabled=true;
+    var j=null;
+    try{var res=await fetch('/api/warranty/check',{method:'POST',headers:{'content-type':'application/json','x-inshield':'1'},body:JSON.stringify({q:v})});j=await res.json();}catch(x){j=null;}
+    b.disabled=false;
+    if(!j||!j.ok){e.textContent=(j&&j.error)||'مش قادر أفحص دلوقتي. جرّب تاني بعد شوية.';return;}
+    if(!j.found){
+      r.innerHTML='<div style="border:1px solid #e3ece6;border-radius:14px;padding:16px;background:#fff"><b>مفيش سجل بالرقم ده</b>'+
+        '<p class="muted" style="margin:8px 0 0">اتأكد من الرقم، أو كلّمنا على واتساب وإحنا نشوفه معاك.</p></div>';
+      return;
+    }
+    var x=j.rec;
+    var rows='';
+    function row(k,v,ltr){if(!v)return '';return '<div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #e8efe9"><span style="color:#4c6a58;font-size:13.5px">'+h(k)+'</span><b'+(ltr?' dir="ltr"':'')+' style="font-size:15px">'+h(v)+'</b></div>';}
+    rows+=row('الاسم',x.name);
+    rows+=row('العربية',x.model);
+    rows+=row('رقم اللوحة',x.plate);
+    rows+=row('القطع اللي اتركبت',x.pieces);
+    rows+=row('تاريخ التركيب',d(x.at));
+    rows+=row('الضمان لحد',d(x.end));
+    r.innerHTML='<div style="border:1px solid #e3ece6;border-radius:14px;padding:16px;background:#fff">'+
+      '<b style="font-size:17px;display:block;margin-bottom:6px">سجل الضمان</b>'+rows+
+      '<p style="margin:14px 0 0;color:#4c6a58;font-size:13px">الضمان بيغطي عيب التركيب أو عيب الخامة، وخمس سنين من تاريخ التركيب.</p></div>';
+  });
+})();`;
+
 export function loginPage() {
   return `<!doctype html><html lang="ar" dir="rtl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
