@@ -4934,6 +4934,138 @@
        "canonical": "Dashboard"
       }
      ]
+    },
+    {
+     "id": "bmw-x7-2023-2027",
+     "name": "X7",
+     "ar": "طقم حماية المقصورة الداخلية لسيارة BMW X7 موديلات 2023-2027",
+     "years": [
+      [
+       2023,
+       2027
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-x7-interior-protection-kit-2023-2027",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [
+      {
+       "v": "",
+       "yf": 2023,
+       "yt": 2027,
+       "draw": [],
+       "conf": [],
+       "handle": "bmw-x7-interior-protection-kit-2023-2027",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "AC Control",
+         "ar": "كنترول المكيف",
+         "canonical": "AC Control"
+        },
+        {
+         "n": "3-5",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "6,7",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه",
+         "canonical": "Dashboard Trim"
+        },
+        {
+         "n": "8",
+         "en": "Rear Console",
+         "ar": "الكونسول الخلفي",
+         "canonical": "Rear Console"
+        },
+        {
+         "n": "9",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون",
+         "canonical": "LED Reading"
+        },
+        {
+         "n": "10-15",
+         "en": "Seats Trim",
+         "ar": "المقاعد",
+         "canonical": "Seats Trim"
+        },
+        {
+         "n": "16-19",
+         "en": "Door Trim",
+         "ar": "الابواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "interior": "assets/img/interiors/bmw-x7-2023-2027.jpg",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "AC Control",
+       "ar": "كنترول المكيف",
+       "canonical": "AC Control"
+      },
+      {
+       "n": "3-5",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "6,7",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه",
+       "canonical": "Dashboard Trim"
+      },
+      {
+       "n": "8",
+       "en": "Rear Console",
+       "ar": "الكونسول الخلفي",
+       "canonical": "Rear Console"
+      },
+      {
+       "n": "9",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون",
+       "canonical": "LED Reading"
+      },
+      {
+       "n": "10-15",
+       "en": "Seats Trim",
+       "ar": "المقاعد",
+       "canonical": "Seats Trim"
+      },
+      {
+       "n": "16-19",
+       "en": "Door Trim",
+       "ar": "الابواب",
+       "canonical": "Door Trim"
+      }
+     ],
+     "interiorKind": "photo",
+     "exterior": "assets/img/exteriors/bmw-x7-2023-2027.jpg",
+     "exteriorKind": "photo",
+     "exteriorNote": "BMW Group PressClub media assets for the new BMW X7, 04/2022 launch of the G07 LCI - the car sold 2023-2027. Blue car, front three-quarter, driving; split headlights and illuminated X7 dash lettering identify the LCI rather than the pre-facelift X7.",
+     "plateBandStatus": "band_exact",
+     "plateSource": "redrawn from the supplier kit diagram for this row (batch B)"
     }
    ]
   },
@@ -8573,6 +8705,451 @@
        "canonical": "Door Trim"
       }
      ]
+    },
+    {
+     "id": "byd-atto-3-2023-2025",
+     "name": "Atto 3",
+     "ar": "طقم حماية المقصورة الداخلية لسيارة BYD Atto 3 موديلات 2023-2025",
+     "years": [
+      [
+       2023,
+       2025
+      ]
+     ],
+     "trims": [],
+     "handle": "byd-atto-3-2025-2023-interior-protection-kit-pre-cut-film",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [
+      {
+       "v": "",
+       "yf": 2023,
+       "yt": 2025,
+       "draw": [],
+       "conf": [],
+       "handle": "byd-atto-3-2025-2023-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard Screen",
+         "ar": "شاشة التابلوه",
+         "canonical": "Dashboard Screen"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "4-6",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه",
+         "canonical": "Dashboard Trim"
+        },
+        {
+         "n": "7",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة",
+         "canonical": "Steering Wheel Trim"
+        },
+        {
+         "n": "8,9",
+         "en": "Seats Trim",
+         "ar": "المقاعد",
+         "canonical": "Seats Trim"
+        },
+        {
+         "n": "10",
+         "en": "LED Trim",
+         "ar": "الإضاءة",
+         "canonical": "LED Trim"
+        },
+        {
+         "n": "11-14",
+         "en": "Door Trim",
+         "ar": "الابواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "interior": "assets/img/interiors/byd-atto-3-2023-2025.jpg",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard Screen",
+       "ar": "شاشة التابلوه",
+       "canonical": "Dashboard Screen"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "4-6",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه",
+       "canonical": "Dashboard Trim"
+      },
+      {
+       "n": "7",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة",
+       "canonical": "Steering Wheel Trim"
+      },
+      {
+       "n": "8,9",
+       "en": "Seats Trim",
+       "ar": "المقاعد",
+       "canonical": "Seats Trim"
+      },
+      {
+       "n": "10",
+       "en": "LED Trim",
+       "ar": "الإضاءة",
+       "canonical": "LED Trim"
+      },
+      {
+       "n": "11-14",
+       "en": "Door Trim",
+       "ar": "الابواب",
+       "canonical": "Door Trim"
+      }
+     ],
+     "plateBandStatus": "band_exact",
+     "plateSource": "redrawn from the supplier kit diagram for this row (batch A)",
+     "nameAr": "أتو 3"
+    },
+    {
+     "id": "byd-qin-plus-2023-2025",
+     "name": "QIN Plus",
+     "ar": "طقم حماية المقصورة الداخلية لسيارة BYD QIN Plus موديلات 2023-2025",
+     "years": [
+      [
+       2023,
+       2025
+      ]
+     ],
+     "trims": [],
+     "handle": "byd-qin-plus-2025-2023-interior-protection-kit-pre-cut-film",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [
+      {
+       "v": "",
+       "yf": 2023,
+       "yt": 2025,
+       "draw": [],
+       "conf": [],
+       "handle": "byd-qin-plus-2025-2023-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard Screen",
+         "ar": "شاشة التابلوه",
+         "canonical": "Dashboard Screen"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "4-6",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه",
+         "canonical": "Dashboard Trim"
+        },
+        {
+         "n": "7,8",
+         "en": "Door Trim",
+         "ar": "الابواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "interior": "assets/img/interiors/byd-qin-plus-2023-2025.jpg",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard Screen",
+       "ar": "شاشة التابلوه",
+       "canonical": "Dashboard Screen"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "4-6",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه",
+       "canonical": "Dashboard Trim"
+      },
+      {
+       "n": "7,8",
+       "en": "Door Trim",
+       "ar": "الابواب",
+       "canonical": "Door Trim"
+      }
+     ],
+     "interiorKind": "manufacturer-cgi",
+     "plateBandStatus": "band_exact",
+     "plateSource": "redrawn from the supplier kit diagram for this row (batch A)"
+    },
+    {
+     "id": "byd-seal-07-2026-2027",
+     "name": "Seal 07",
+     "ar": "طقم حماية المقصورة الداخلية لسيارة BYD Seal 07 موديلات 2026-2027",
+     "years": [
+      [
+       2026,
+       2027
+      ]
+     ],
+     "trims": [],
+     "handle": "byd-seal-07-2026-2027-interior-protection-kit-pre-cut-film",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [
+      {
+       "v": "",
+       "yf": 2026,
+       "yt": 2027,
+       "draw": [],
+       "conf": [],
+       "handle": "byd-seal-07-2026-2027-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "3-6",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه",
+         "canonical": "Dashboard Trim"
+        },
+        {
+         "n": "7",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة",
+         "canonical": "Steering Wheel Trim"
+        },
+        {
+         "n": "8",
+         "en": "Rear AC",
+         "ar": "التكييف الخلفي",
+         "canonical": "Rear AC"
+        },
+        {
+         "n": "9-18",
+         "en": "Door Trim",
+         "ar": "الابواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "interior": "assets/img/interiors/byd-seal-07-2026-2027.jpg",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "3-6",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه",
+       "canonical": "Dashboard Trim"
+      },
+      {
+       "n": "7",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة",
+       "canonical": "Steering Wheel Trim"
+      },
+      {
+       "n": "8",
+       "en": "Rear AC",
+       "ar": "التكييف الخلفي",
+       "canonical": "Rear AC"
+      },
+      {
+       "n": "9-18",
+       "en": "Door Trim",
+       "ar": "الابواب",
+       "canonical": "Door Trim"
+      }
+     ],
+     "interiorKind": "photo",
+     "plateBandStatus": "band_caveat",
+     "plateBandNote": "their spelling of Seal in the band",
+     "plateSource": "redrawn from the supplier kit diagram for this row (batch A)"
+    },
+    {
+     "id": "byd-yuan-plus-2024-2025",
+     "name": "Yuan Plus",
+     "ar": "طقم حماية المقصورة الداخلية لسيارة BYD Yuan Plus موديلات 2024-2025",
+     "years": [
+      [
+       2024,
+       2025
+      ]
+     ],
+     "trims": [],
+     "handle": "byd-yuan-plus-2025-2024-interior-protection-kit-pre-cut-film",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [
+      {
+       "v": "",
+       "yf": 2024,
+       "yt": 2025,
+       "draw": [],
+       "conf": [],
+       "handle": "byd-yuan-plus-2025-2024-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        },
+        {
+         "n": "3-6",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "7-9",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه",
+         "canonical": "Dashboard Trim"
+        },
+        {
+         "n": "10",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة",
+         "canonical": "Steering Wheel Trim"
+        },
+        {
+         "n": "11",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون",
+         "canonical": "LED Reading"
+        },
+        {
+         "n": "12-19",
+         "en": "Door Trim",
+         "ar": "الابواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "interior": "assets/img/interiors/byd-yuan-plus-2024-2025.jpg",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
+      },
+      {
+       "n": "3-6",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "7-9",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه",
+       "canonical": "Dashboard Trim"
+      },
+      {
+       "n": "10",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة",
+       "canonical": "Steering Wheel Trim"
+      },
+      {
+       "n": "11",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون",
+       "canonical": "LED Reading"
+      },
+      {
+       "n": "12-19",
+       "en": "Door Trim",
+       "ar": "الابواب",
+       "canonical": "Door Trim"
+      }
+     ],
+     "interiorKind": "photo",
+     "plateBandStatus": "band_exact",
+     "plateSource": "redrawn from the supplier kit diagram for this row (batch A)"
     }
    ]
   },
@@ -13074,6 +13651,90 @@
       },
       {
        "n": "6-9",
+       "en": "Door Trim",
+       "ar": "الأبواب"
+      }
+     ]
+    },
+    {
+     "id": "mercedes-benz-eqa-class-2021-2026",
+     "name": "EQA-Class",
+     "ar": "مجموعة الحماية الداخلية لسيارة مرسيدس إي كيو إيه كلاس 2021-2026",
+     "years": [
+      [
+       2021,
+       2026
+      ]
+     ],
+     "trims": [
+      "Progressive"
+     ],
+     "handle": "mercedes-benz-eqa-class-2021-2026-interior-protection-kit-pre-cut-film",
+     "status": "has_diagram",
+     "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/mercedesEQA2022-2024WMap.png?v=1784119337",
+     "gap": "",
+     "kitRows": [
+      {
+       "v": "",
+       "yf": 2021,
+       "yt": 2026,
+       "draw": [],
+       "conf": [],
+       "handle": "mercedes-benz-eqa-class-2021-2026-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية"
+        },
+        {
+         "n": "2",
+         "en": "AC Control",
+         "ar": "لوحة التحكم بالتكييف"
+        },
+        {
+         "n": "3-4",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي"
+        },
+        {
+         "n": "5",
+         "en": "Dashboard Trim",
+         "ar": "تطعيمات لوحة العدادات"
+        },
+        {
+         "n": "6-11",
+         "en": "Door Trim",
+         "ar": "الأبواب"
+        }
+       ],
+       "piecesFrom": "legends-index.json"
+      }
+     ],
+     "interior": "assets/img/interiors/mercedes-benz-eqa-class-2021-2026.jpg",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية"
+      },
+      {
+       "n": "2",
+       "en": "AC Control",
+       "ar": "لوحة التحكم بالتكييف"
+      },
+      {
+       "n": "3-4",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي"
+      },
+      {
+       "n": "5",
+       "en": "Dashboard Trim",
+       "ar": "تطعيمات لوحة العدادات"
+      },
+      {
+       "n": "6-11",
        "en": "Door Trim",
        "ar": "الأبواب"
       }
@@ -19224,6 +19885,126 @@
      "exterior": "assets/img/exteriors/audi-a6-2025-2027.jpg",
      "exteriorKind": "photo",
      "exteriorNote": "Audi AG media release images for the new A6 Sedan (C9, 2025). Grey car, front three-quarter, static in desert location, no people. This is the combustion A6 sedan, not the A6 e-tron."
+    },
+    {
+     "id": "audi-s8-2020-2027",
+     "name": "S8",
+     "ar": "طقم حماية المقصورة الداخلية لسيارة Audi S8 موديلات 2020-2027",
+     "years": [
+      [
+       2020,
+       2027
+      ]
+     ],
+     "trims": [],
+     "handle": "audi-s8-interior-protection-kit-2020-2027",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [
+      {
+       "v": "",
+       "yf": 2020,
+       "yt": 2027,
+       "draw": [],
+       "conf": [],
+       "handle": "audi-s8-interior-protection-kit-2020-2027",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "3,4",
+         "en": "Frame Of Console",
+         "ar": "فريم الكونسول الوسطي",
+         "canonical": "Frame Of Console"
+        },
+        {
+         "n": "5-6",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه",
+         "canonical": "Dashboard Trim"
+        },
+        {
+         "n": "7",
+         "en": "Rear Console",
+         "ar": "الكونسول الخلفي",
+         "canonical": "Rear Console"
+        },
+        {
+         "n": "8",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون",
+         "canonical": "LED Reading"
+        },
+        {
+         "n": "9-12",
+         "en": "Door Trim",
+         "ar": "الابواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "interior": "assets/img/interiors/audi-s8-2020-2027.jpg",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "3,4",
+       "en": "Frame Of Console",
+       "ar": "فريم الكونسول الوسطي",
+       "canonical": "Frame Of Console"
+      },
+      {
+       "n": "5-6",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه",
+       "canonical": "Dashboard Trim"
+      },
+      {
+       "n": "7",
+       "en": "Rear Console",
+       "ar": "الكونسول الخلفي",
+       "canonical": "Rear Console"
+      },
+      {
+       "n": "8",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون",
+       "canonical": "LED Reading"
+      },
+      {
+       "n": "9-12",
+       "en": "Door Trim",
+       "ar": "الابواب",
+       "canonical": "Door Trim"
+      }
+     ],
+     "interiorKind": "photo",
+     "exterior": "assets/img/exteriors/audi-s8-2020-2027.jpg",
+     "exteriorKind": "photo",
+     "exteriorNote": "Audi AG photo detail (audi.com photos, id audi-s8-108007) for the S8 D5 facelift. Blue car on Ingolstadt S-plate IN S 8518, front three-quarter, driving. Row spans 2020-2027; this is the 2022 facelift, the later and longer part of the range.",
+     "plateBandStatus": "band_exact",
+     "plateSource": "redrawn from the supplier kit diagram for this row (batch A)"
     }
    ]
   },
@@ -19839,6 +20620,62 @@
        "canonical": "Door Trim"
       }
      ]
+    },
+    {
+     "id": "mg-4-ev-2025",
+     "name": "4 EV",
+     "ar": "طقم الحماية الداخلية لسيارة إم جي 4 EV موديل 2025",
+     "years": [
+      [
+       2025,
+       2025
+      ]
+     ],
+     "trims": [],
+     "handle": "mg4-ev-2025-interior-protection-kit-pre-cut-film",
+     "status": "has_diagram",
+     "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/MG4EV25WMAP02.png?v=1786000673",
+     "gap": "",
+     "kitRows": [
+      {
+       "v": "",
+       "yf": 2025,
+       "yt": 2025,
+       "draw": [],
+       "conf": [],
+       "handle": "mg4-ev-2025-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Console Screen",
+         "ar": "شاشة الكونسول",
+         "canonical": "Center Console Screen"
+        }
+       ]
+      }
+     ],
+     "interior": "assets/img/interiors/mg-4-ev-2025.jpg",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Console Screen",
+       "ar": "شاشة الكونسول",
+       "canonical": "Center Console Screen"
+      }
+     ],
+     "interiorKind": "studio"
     },
     {
      "id": "mg-3-2026-2027",
@@ -20790,6 +21627,86 @@
        "canonical": "Center Console"
       }
      ]
+    },
+    {
+     "id": "mg-hs-2020-2024",
+     "name": "HS",
+     "ar": "طقم حماية المقصورة الداخلية لسيارة MG HS موديلات 2020-2024",
+     "years": [
+      [
+       2020,
+       2024
+      ]
+     ],
+     "trims": [],
+     "handle": "mg-hs-interior-protection-kit-2020-2024",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [
+      {
+       "v": "",
+       "yf": 2020,
+       "yt": 2024,
+       "draw": [],
+       "conf": [],
+       "handle": "mg-hs-interior-protection-kit-2020-2024",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard Screen",
+         "ar": "شاشة التابلوه",
+         "canonical": "Dashboard Screen"
+        },
+        {
+         "n": "3",
+         "en": "AC Control",
+         "ar": "كنترول المكيف",
+         "canonical": "AC Control"
+        },
+        {
+         "n": "4",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        }
+       ]
+      }
+     ],
+     "interior": "assets/img/interiors/mg-hs-2020-2024.jpg",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard Screen",
+       "ar": "شاشة التابلوه",
+       "canonical": "Dashboard Screen"
+      },
+      {
+       "n": "3",
+       "en": "AC Control",
+       "ar": "كنترول المكيف",
+       "canonical": "AC Control"
+      },
+      {
+       "n": "4",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      }
+     ],
+     "plateBandStatus": "band_exact",
+     "plateSource": "redrawn from the supplier kit diagram for this row (batch A)"
     }
    ]
   },
@@ -22359,6 +23276,88 @@
       }
      ],
      "interior": "assets/img/interiors/cadillac-ct5-2025-2027.jpg"
+    },
+    {
+     "id": "cadillac-xt4-2024-2025",
+     "name": "XT4",
+     "ar": "طقم حماية المقصورة الداخلية لسيارة Cadillac XT4 موديلات 2024-2025",
+     "years": [
+      [
+       2024,
+       2025
+      ]
+     ],
+     "trims": [],
+     "handle": "cadillac-xt4-2025-2024-interior-protection-kit-pre-cut-film",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [
+      {
+       "v": "",
+       "yf": 2024,
+       "yt": 2025,
+       "draw": [],
+       "conf": [],
+       "handle": "cadillac-xt4-2025-2024-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "3",
+         "en": "AC Control",
+         "ar": "كنترول المكيف",
+         "canonical": "AC Control"
+        },
+        {
+         "n": "4-7",
+         "en": "Door Trim",
+         "ar": "الابواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "interior": "assets/img/interiors/cadillac-xt4-2024-2025.jpg",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "3",
+       "en": "AC Control",
+       "ar": "كنترول المكيف",
+       "canonical": "AC Control"
+      },
+      {
+       "n": "4-7",
+       "en": "Door Trim",
+       "ar": "الابواب",
+       "canonical": "Door Trim"
+      }
+     ],
+     "interiorKind": "photo",
+     "plateBandStatus": "band_exact",
+     "plateSource": "redrawn from the supplier kit diagram for this row (batch E)",
+     "plateLegendSource": "OUR legend drawn in the reserved bottom band: the reference sheet carries no legend at all, and its art fills the sheet. Art scaled uniformly to 78% to sit above the band, no distortion, no crop."
     }
    ]
   },
@@ -26543,6 +27542,208 @@
        "ar": "الابواب"
       }
      ]
+    },
+    {
+     "id": "haval-cool-dog-2023",
+     "name": "Cool Dog",
+     "ar": "طقم حماية المقصورة الداخلية لسيارة Haval Cool Dog 2023",
+     "years": [
+      [
+       2023,
+       2023
+      ]
+     ],
+     "trims": [],
+     "handle": "haval-cool-dog-interior-protection-kit-2023",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [
+      {
+       "v": "",
+       "yf": 2023,
+       "yt": 2023,
+       "draw": [],
+       "conf": [],
+       "handle": "haval-cool-dog-interior-protection-kit-2023",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "4,5",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه",
+         "canonical": "Dashboard Trim"
+        },
+        {
+         "n": "6,7",
+         "en": "Air Ventilation Trim",
+         "ar": "الهوايات",
+         "canonical": "Air Ventilation Trim"
+        },
+        {
+         "n": "8-15",
+         "en": "Door Trim",
+         "ar": "الابواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "interior": "",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "4,5",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه",
+       "canonical": "Dashboard Trim"
+      },
+      {
+       "n": "6,7",
+       "en": "Air Ventilation Trim",
+       "ar": "الهوايات",
+       "canonical": "Air Ventilation Trim"
+      },
+      {
+       "n": "8-15",
+       "en": "Door Trim",
+       "ar": "الابواب",
+       "canonical": "Door Trim"
+      }
+     ],
+     "plateBandStatus": "band_exact",
+     "plateSource": "redrawn from the supplier kit diagram for this row (batch A)"
+    },
+    {
+     "id": "haval-jolion-2021-2027",
+     "name": "Jolion",
+     "ar": "طقم حماية المقصورة الداخلية لسيارة Haval Jolion موديلات 2021-2027",
+     "years": [
+      [
+       2021,
+       2027
+      ]
+     ],
+     "trims": [],
+     "handle": "haval-jolion-interior-protection-kit-2021-2025",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [
+      {
+       "v": "",
+       "yf": 2021,
+       "yt": 2027,
+       "draw": [],
+       "conf": [],
+       "handle": "haval-jolion-interior-protection-kit-2021-2025",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        },
+        {
+         "n": "3",
+         "en": "AC Control",
+         "ar": "كنترول المكيف",
+         "canonical": "AC Control"
+        },
+        {
+         "n": "4,5",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "6-9",
+         "en": "Door Trim",
+         "ar": "الابواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "interior": "assets/img/interiors/haval-jolion-2021-2027.jpg",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
+      },
+      {
+       "n": "3",
+       "en": "AC Control",
+       "ar": "كنترول المكيف",
+       "canonical": "AC Control"
+      },
+      {
+       "n": "4,5",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "6-9",
+       "en": "Door Trim",
+       "ar": "الابواب",
+       "canonical": "Door Trim"
+      }
+     ],
+     "interiorKind": "studio",
+     "exterior": "assets/img/exteriors/haval-jolion-2021-2027.jpg",
+     "exteriorKind": "photo",
+     "exteriorNote": "GWM official German press kit imagery for the Haval Jolion. Teal car, near-side front three-quarter on a road, German press plate, no people. First-generation Jolion body, which is the car sold 2021-2025 in Egypt.",
+     "plateBandStatus": "band_caveat",
+     "plateBandNote": "reference product page years are 2021-2027; our row is 2021-2025, same model wider window",
+     "plateSource": "redrawn from the supplier kit diagram for this row (batch B)",
+     "nameAr": "جوليون"
     }
    ]
   },
@@ -28699,6 +29900,121 @@
      "nameAr": "سورينتو"
     },
     {
+     "id": "kia-stinger-gt-interior-protection-kit-2021-2023",
+     "name": "Stinger GT",
+     "ar": "طقم الحماية الداخلية لسيارة كيا ستينجر موديلات 2021-2023",
+     "years": [
+      [
+       2021,
+       2023
+      ]
+     ],
+     "trims": [],
+     "handle": "kia-stinger-interior-protection-kit-2021-2023",
+     "status": "has_diagram",
+     "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/KIAStingerGT21WMAP02.jpg?v=1786891520",
+     "gap": "",
+     "kitRows": [
+      {
+       "v": "",
+       "yf": 2021,
+       "yt": 2023,
+       "draw": [],
+       "conf": [],
+       "handle": "kia-stinger-interior-protection-kit-2021-2023",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        },
+        {
+         "n": "3",
+         "en": "AC Control",
+         "ar": "كنترول المكيف",
+         "canonical": "AC Control"
+        },
+        {
+         "n": "4",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "5-6",
+         "en": "Air Ventilation Trim",
+         "ar": "الهوايات",
+         "canonical": "Air Ventilation Trim"
+        },
+        {
+         "n": "7",
+         "en": "Steering Wheel Trim",
+         "ar": "تريم الطارة",
+         "canonical": "Steering Wheel Trim"
+        },
+        {
+         "n": "8-13",
+         "en": "Door Trim",
+         "ar": "الابواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
+      },
+      {
+       "n": "3",
+       "en": "AC Control",
+       "ar": "كنترول المكيف",
+       "canonical": "AC Control"
+      },
+      {
+       "n": "4",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "5-6",
+       "en": "Air Ventilation Trim",
+       "ar": "الهوايات",
+       "canonical": "Air Ventilation Trim"
+      },
+      {
+       "n": "7",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة",
+       "canonical": "Steering Wheel Trim"
+      },
+      {
+       "n": "8-13",
+       "en": "Door Trim",
+       "ar": "الابواب",
+       "canonical": "Door Trim"
+      }
+     ],
+     "interior": "assets/img/interiors/kia-stinger-gt-interior-protection-kit-2021-2023.jpg"
+    },
+    {
      "id": "kia-stinger-gt-interior-protection-kit-2018-2020",
      "name": "Stinger GT",
      "ar": "طقم الحماية الداخلية لسيارة كيا ستينجر جي تي موديلات 2018-2020",
@@ -29463,6 +30779,251 @@
        "canonical": "Door Trim"
       }
      ]
+    },
+    {
+     "id": "kia-seltos-2021-2023",
+     "name": "Seltos",
+     "ar": "طقم حماية المقصورة الداخلية لسيارة Kia Seltos موديلات 2021-2023",
+     "years": [
+      [
+       2021,
+       2023
+      ]
+     ],
+     "trims": [],
+     "handle": "kia-seltos-interior-protection-kit-2020-2023",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [
+      {
+       "v": "",
+       "yf": 2021,
+       "yt": 2023,
+       "draw": [],
+       "conf": [],
+       "handle": "kia-seltos-interior-protection-kit-2020-2023",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "4-7",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه",
+         "canonical": "Dashboard Trim"
+        },
+        {
+         "n": "8",
+         "en": "AC Control",
+         "ar": "كنترول المكيف",
+         "canonical": "AC Control"
+        },
+        {
+         "n": "9",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة",
+         "canonical": "Steering Wheel Trim"
+        },
+        {
+         "n": "10",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون",
+         "canonical": "LED Reading"
+        },
+        {
+         "n": "11-14",
+         "en": "Door Trim",
+         "ar": "الابواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "interior": "assets/img/interiors/kia-seltos-2021-2023.jpg",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "4-7",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه",
+       "canonical": "Dashboard Trim"
+      },
+      {
+       "n": "8",
+       "en": "AC Control",
+       "ar": "كنترول المكيف",
+       "canonical": "AC Control"
+      },
+      {
+       "n": "9",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة",
+       "canonical": "Steering Wheel Trim"
+      },
+      {
+       "n": "10",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون",
+       "canonical": "LED Reading"
+      },
+      {
+       "n": "11-14",
+       "en": "Door Trim",
+       "ar": "الابواب",
+       "canonical": "Door Trim"
+      }
+     ],
+     "plateBandStatus": "band_exact",
+     "plateSource": "redrawn from the supplier kit diagram for this row (batch C, replaces batch A)",
+     "plateSuppliedLabels": [
+      {
+       "n": "10",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون",
+       "note": "SUPPLIED NAME, not the reference's word. The reference art draws disc 10 but its legend and its product description both skip 10. Name supplied on main's instruction; the disc is untouched on the art."
+      }
+     ],
+     "nameAr": "سيلتوس"
+    },
+    {
+     "id": "kia-sportage-2022-2025",
+     "name": "Sportage",
+     "ar": "طقم حماية المقصورة الداخلية لسيارة Kia Sportage موديلات 2022-2025",
+     "years": [
+      [
+       2022,
+       2025
+      ]
+     ],
+     "trims": [],
+     "handle": "kia-sportage-interior-protection-kit-2023-2025",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [
+      {
+       "v": "",
+       "yf": 2022,
+       "yt": 2025,
+       "draw": [],
+       "conf": [],
+       "handle": "kia-sportage-interior-protection-kit-2023-2025",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "AC Control",
+         "ar": "كنترول المكيف",
+         "canonical": "AC Control"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "4-7",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه",
+         "canonical": "Dashboard Trim"
+        },
+        {
+         "n": "8",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة",
+         "canonical": "Steering Wheel Trim"
+        },
+        {
+         "n": "9-16",
+         "en": "Door Trim",
+         "ar": "الابواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "interior": "assets/img/interiors/kia-sportage-2022-2025.jpg",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "AC Control",
+       "ar": "كنترول المكيف",
+       "canonical": "AC Control"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "4-7",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه",
+       "canonical": "Dashboard Trim"
+      },
+      {
+       "n": "8",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة",
+       "canonical": "Steering Wheel Trim"
+      },
+      {
+       "n": "9-16",
+       "en": "Door Trim",
+       "ar": "الابواب",
+       "canonical": "Door Trim"
+      }
+     ],
+     "exterior": "assets/img/exteriors/kia-sportage-2022-2025.jpg",
+     "exteriorKind": "photo",
+     "exteriorNote": "Kia Egypt official showroom imagery for the Sportage (NQ5) GT-line. Note: this is the manufacturer studio render on black, not a location photograph - the only official exterior Kia publishes for this row on a retrievable source. Front three-quarter, no people, no plate text other than the model badge.",
+     "plateBandStatus": "band_exact",
+     "plateSource": "redrawn from the supplier kit diagram for this row (batch A)",
+     "nameAr": "سبورتاج"
     }
    ]
   },
@@ -34158,6 +35719,115 @@
       }
      ],
      "interior": "assets/img/interiors/chevrolet-volt-interior-protection-kit-2015.jpg?v=2"
+    },
+    {
+     "id": "chevrolet-captiva-2019-2022",
+     "name": "Captiva",
+     "ar": "طقم حماية المقصورة الداخلية لسيارة Chevrolet Captiva موديلات 2019-2022",
+     "years": [
+      [
+       2019,
+       2022
+      ]
+     ],
+     "trims": [],
+     "handle": "chevrolet-captiva-interior-protection-kit-2019-2022",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [
+      {
+       "v": "",
+       "yf": 2019,
+       "yt": 2022,
+       "draw": [],
+       "conf": [],
+       "handle": "chevrolet-captiva-interior-protection-kit-2019-2022",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        },
+        {
+         "n": "3",
+         "en": "AC Control",
+         "ar": "كنترول المكيف",
+         "canonical": "AC Control"
+        },
+        {
+         "n": "4",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "5",
+         "en": "Frame Of Console",
+         "ar": "فريم الكونسول الوسطي",
+         "canonical": "Frame Of Console"
+        },
+        {
+         "n": "6-9",
+         "en": "Door Trim",
+         "ar": "الابواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "interior": "assets/img/interiors/chevrolet-captiva-2019-2022.jpg",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
+      },
+      {
+       "n": "3",
+       "en": "AC Control",
+       "ar": "كنترول المكيف",
+       "canonical": "AC Control"
+      },
+      {
+       "n": "4",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "5",
+       "en": "Frame Of Console",
+       "ar": "فريم الكونسول الوسطي",
+       "canonical": "Frame Of Console"
+      },
+      {
+       "n": "6-9",
+       "en": "Door Trim",
+       "ar": "الابواب",
+       "canonical": "Door Trim"
+      }
+     ],
+     "exterior": "assets/img/exteriors/chevrolet-captiva-2019-2022.jpg",
+     "exteriorKind": "photo",
+     "exteriorNote": "General Motors Middle East (GM Arabia) official media gallery for the 2020 Captiva Turbo - the facelift body this 2019-2022 row covers. Silver, front three-quarter on a road, no people in frame.",
+     "plateBandStatus": "band_exact",
+     "plateSource": "redrawn from the supplier kit diagram for this row (batch E)",
+     "plateLegendSource": "OUR legend drawn in the reserved bottom band: the reference sheet carries no legend at all, and its art fills the sheet. Art scaled uniformly to 78% to sit above the band, no distortion, no crop.",
+     "nameAr": "كابيتفا"
     }
    ]
   },
@@ -37403,6 +39073,269 @@
        "ar": "التابلوه"
       }
      ]
+    },
+    {
+     "id": "zeekr-001-2025-2027",
+     "name": "001",
+     "ar": "طقم حماية المقصورة الداخلية لسيارة Zeekr 001 موديلات 2025-2027",
+     "years": [
+      [
+       2025,
+       2027
+      ]
+     ],
+     "trims": [],
+     "handle": "zeekr-001-2025-2027-interior-protection-kit-pre-cut-film",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [
+      {
+       "v": "",
+       "yf": 2025,
+       "yt": 2027,
+       "draw": [],
+       "conf": [],
+       "handle": "zeekr-001-2025-2027-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        },
+        {
+         "n": "3,4",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "5",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة",
+         "canonical": "Steering Wheel Trim"
+        },
+        {
+         "n": "6",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون",
+         "canonical": "LED Reading"
+        },
+        {
+         "n": "7,8",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه",
+         "canonical": "Dashboard Trim"
+        },
+        {
+         "n": "9-16",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه",
+         "canonical": "Dashboard Trim"
+        }
+       ]
+      }
+     ],
+     "interior": "assets/img/interiors/zeekr-001-2025-2027.jpg",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
+      },
+      {
+       "n": "3,4",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "5",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة",
+       "canonical": "Steering Wheel Trim"
+      },
+      {
+       "n": "6",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون",
+       "canonical": "LED Reading"
+      },
+      {
+       "n": "7,8",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه",
+       "canonical": "Dashboard Trim"
+      },
+      {
+       "n": "9-16",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه",
+       "canonical": "Dashboard Trim"
+      }
+     ],
+     "exterior": "assets/img/exteriors/zeekr-001-2025-2027.jpg",
+     "exteriorKind": "photo",
+     "exteriorNote": "Zeekr official press album for the 001 (Zeekr Europe press site). White car, front three-quarter, driving at dusk, no people. Album is the refreshed 001 sold from 2024 as the 2025-2027 car.",
+     "plateBandStatus": "band_caveat",
+     "plateBandNote": "OCR noise in the band phrase; the model name reads correctly",
+     "plateSource": "redrawn from the supplier kit diagram for this row (batch A)"
+    },
+    {
+     "id": "zeekr-009-2023",
+     "name": "009",
+     "ar": "طقم حماية المقصورة الداخلية لسيارة Zeekr 009 2023",
+     "years": [
+      [
+       2023,
+       2023
+      ]
+     ],
+     "trims": [],
+     "handle": "zeekr-009-2023-interior-protection-kit-pre-cut-film",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [
+      {
+       "v": "",
+       "yf": 2023,
+       "yt": 2023,
+       "draw": [],
+       "conf": [],
+       "handle": "zeekr-009-2023-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "4-6",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه",
+         "canonical": "Dashboard Trim"
+        },
+        {
+         "n": "7",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة",
+         "canonical": "Steering Wheel Trim"
+        },
+        {
+         "n": "8",
+         "en": "Rear Screen",
+         "ar": "الشاشة الخلفية",
+         "canonical": "Rear Screen"
+        },
+        {
+         "n": "9,10",
+         "en": "Seats Trim",
+         "ar": "المقاعد",
+         "canonical": "Seats Trim"
+        },
+        {
+         "n": "11",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون",
+         "canonical": "LED Reading"
+        },
+        {
+         "n": "12-17",
+         "en": "Door Trim",
+         "ar": "الابواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "interior": "assets/img/interiors/zeekr-009-2023.jpg",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "4-6",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه",
+       "canonical": "Dashboard Trim"
+      },
+      {
+       "n": "7",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة",
+       "canonical": "Steering Wheel Trim"
+      },
+      {
+       "n": "8",
+       "en": "Rear Screen",
+       "ar": "الشاشة الخلفية",
+       "canonical": "Rear Screen"
+      },
+      {
+       "n": "9,10",
+       "en": "Seats Trim",
+       "ar": "المقاعد",
+       "canonical": "Seats Trim"
+      },
+      {
+       "n": "11",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون",
+       "canonical": "LED Reading"
+      },
+      {
+       "n": "12-17",
+       "en": "Door Trim",
+       "ar": "الابواب",
+       "canonical": "Door Trim"
+      }
+     ],
+     "exterior": "assets/img/exteriors/zeekr-009-2023.jpg",
+     "exteriorKind": "photo",
+     "exteriorNote": "Zeekr global model page imagery for the 009 MPV. Black 009, front three-quarter studio render on the light backdrop the brand publishes. No people, no plate. Render rather than a location photograph, recorded as such.",
+     "plateBandStatus": "band_exact",
+     "plateSource": "redrawn from the supplier kit diagram for this row (batch A)"
     }
    ]
   },
@@ -39513,6 +41446,244 @@
       }
      ],
      "interior": "assets/img/interiors/peugeot-peugeot-2008-2021-2026-interior-protection-kit-pre-cut-film-2008-2026.jpg?v=2"
+    },
+    {
+     "id": "peugeot-3008-2019-2023",
+     "name": "3008",
+     "ar": "طقم حماية المقصورة الداخلية لسيارة Peugeot 3008 موديلات 2019-2023",
+     "years": [
+      [
+       2019,
+       2023
+      ]
+     ],
+     "trims": [],
+     "handle": "peugeot-3008-protection-kit-2019-2023",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [
+      {
+       "v": "",
+       "yf": 2019,
+       "yt": 2023,
+       "draw": [],
+       "conf": [],
+       "handle": "peugeot-3008-protection-kit-2019-2023",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "4",
+         "en": "Frame Of Console",
+         "ar": "فريم الكونسول الوسطي",
+         "canonical": "Frame Of Console"
+        },
+        {
+         "n": "5",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه",
+         "canonical": "Dashboard Trim"
+        },
+        {
+         "n": "6",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة",
+         "canonical": "Steering Wheel Trim"
+        },
+        {
+         "n": "7-9",
+         "en": "Door Trim",
+         "ar": "الابواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "interior": "assets/img/interiors/peugeot-3008-2019-2023.jpg",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "4",
+       "en": "Frame Of Console",
+       "ar": "فريم الكونسول الوسطي",
+       "canonical": "Frame Of Console"
+      },
+      {
+       "n": "5",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه",
+       "canonical": "Dashboard Trim"
+      },
+      {
+       "n": "6",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة",
+       "canonical": "Steering Wheel Trim"
+      },
+      {
+       "n": "7-9",
+       "en": "Door Trim",
+       "ar": "الابواب",
+       "canonical": "Door Trim"
+      }
+     ],
+     "exterior": "assets/img/exteriors/peugeot-3008-2019-2023.jpg",
+     "exteriorKind": "photo",
+     "exteriorNote": "Peugeot's own press album for the 2020 3008 facelift (NEW PEUGEOT 3008 SUV ARRIVES WITH NEW STYLE AND FEATURES) - white 3008 GT front three-quarter on a mountain road. Second-generation 3008 with the facelift grille and fang running lights, the body this 2019-2023 row covers.",
+     "plateBandStatus": "band_exact",
+     "plateSource": "redrawn from the supplier kit diagram for this row (batch A)"
+    },
+    {
+     "id": "peugeot-5008-2019-2023",
+     "name": "5008",
+     "ar": "طقم حماية المقصورة الداخلية لسيارة Peugeot 5008 موديلات 2019-2023",
+     "years": [
+      [
+       2019,
+       2023
+      ]
+     ],
+     "trims": [],
+     "handle": "peugeot-5008-protection-kit-2020-2023",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [
+      {
+       "v": "",
+       "yf": 2019,
+       "yt": 2023,
+       "draw": [],
+       "conf": [],
+       "handle": "peugeot-5008-protection-kit-2020-2023",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "4",
+         "en": "Frame Of Console",
+         "ar": "فريم الكونسول الوسطي",
+         "canonical": "Frame Of Console"
+        },
+        {
+         "n": "5",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه",
+         "canonical": "Dashboard Trim"
+        },
+        {
+         "n": "6",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة",
+         "canonical": "Steering Wheel Trim"
+        },
+        {
+         "n": "7-9",
+         "en": "Door Trim",
+         "ar": "الابواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "interior": "assets/img/interiors/peugeot-5008-2019-2023.jpg",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "4",
+       "en": "Frame Of Console",
+       "ar": "فريم الكونسول الوسطي",
+       "canonical": "Frame Of Console"
+      },
+      {
+       "n": "5",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه",
+       "canonical": "Dashboard Trim"
+      },
+      {
+       "n": "6",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة",
+       "canonical": "Steering Wheel Trim"
+      },
+      {
+       "n": "7-9",
+       "en": "Door Trim",
+       "ar": "الابواب",
+       "canonical": "Door Trim"
+      }
+     ],
+     "exterior": "assets/img/exteriors/peugeot-5008-2019-2023.jpg",
+     "exteriorKind": "photo",
+     "exteriorNote": "Peugeot's own press album for the 2020 5008 facelift (NEW PEUGEOT 5008 SUV ADDS BOLD NEW DESIGN) - blue 5008 front three-quarter on a cliff road. Facelifted second-generation 5008, the body this 2019-2023 row covers.",
+     "plateBandStatus": "band_exact",
+     "plateSource": "redrawn from the supplier kit diagram for this row (batch A)"
     },
     {
      "id": "peugeot-508-2020-2024",
@@ -43024,6 +45195,135 @@
        "ar": "الابواب"
       }
      ]
+    },
+    {
+     "id": "hongqi-e-hs9-2020",
+     "name": "E-HS9",
+     "ar": "طقم حماية المقصورة الداخلية لسيارة Hongqi E-HS9 2020",
+     "years": [
+      [
+       2020,
+       2020
+      ]
+     ],
+     "trims": [],
+     "handle": "hongqi-e-hs9-2020-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [
+      {
+       "v": "",
+       "yf": 2020,
+       "yt": 2020,
+       "draw": [],
+       "conf": [],
+       "handle": "hongqi-e-hs9-2020-interior-protection-kit",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "AC Control",
+         "ar": "كنترول المكيف",
+         "canonical": "AC Control"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "4",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة",
+         "canonical": "Steering Wheel Trim"
+        },
+        {
+         "n": "5",
+         "en": "Rear Console",
+         "ar": "الكونسول الخلفي",
+         "canonical": "Rear Console"
+        },
+        {
+         "n": "6",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون",
+         "canonical": "LED Reading"
+        },
+        {
+         "n": "7,8",
+         "en": "Seats Trim",
+         "ar": "المقاعد",
+         "canonical": "Seats Trim"
+        },
+        {
+         "n": "9-12",
+         "en": "Door Trim",
+         "ar": "الابواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "interior": "assets/img/interiors/hongqi-e-hs9-2020.jpg",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "AC Control",
+       "ar": "كنترول المكيف",
+       "canonical": "AC Control"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "4",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة",
+       "canonical": "Steering Wheel Trim"
+      },
+      {
+       "n": "5",
+       "en": "Rear Console",
+       "ar": "الكونسول الخلفي",
+       "canonical": "Rear Console"
+      },
+      {
+       "n": "6",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون",
+       "canonical": "LED Reading"
+      },
+      {
+       "n": "7,8",
+       "en": "Seats Trim",
+       "ar": "المقاعد",
+       "canonical": "Seats Trim"
+      },
+      {
+       "n": "9-12",
+       "en": "Door Trim",
+       "ar": "الابواب",
+       "canonical": "Door Trim"
+      }
+     ],
+     "plateBandStatus": "band_caveat",
+     "plateBandNote": "their spelling of Hongqi in the band",
+     "plateSource": "redrawn from the supplier kit diagram for this row (batch A)"
     }
    ]
   },
@@ -44349,6 +46649,242 @@
        "ar": "الابواب"
       }
      ]
+    },
+    {
+     "id": "lynk-co-02-2021",
+     "name": "02",
+     "ar": "طقم حماية المقصورة الداخلية لسيارة Lynk & Co 02 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [],
+     "handle": "lynk-co-02-2021-interior-protection-kit-pre-cut-film",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [
+      {
+       "v": "",
+       "yf": 2021,
+       "yt": 2021,
+       "draw": [],
+       "conf": [],
+       "handle": "lynk-co-02-2021-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "AC Control",
+         "ar": "كنترول المكيف",
+         "canonical": "AC Control"
+        },
+        {
+         "n": "3,4",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "5-7",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه",
+         "canonical": "Dashboard Trim"
+        },
+        {
+         "n": "8",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون",
+         "canonical": "LED Reading"
+        },
+        {
+         "n": "9-14",
+         "en": "Door Trim",
+         "ar": "الابواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "interior": "assets/img/interiors/lynk-co-02-2021.jpg",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "AC Control",
+       "ar": "كنترول المكيف",
+       "canonical": "AC Control"
+      },
+      {
+       "n": "3,4",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "5-7",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه",
+       "canonical": "Dashboard Trim"
+      },
+      {
+       "n": "8",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون",
+       "canonical": "LED Reading"
+      },
+      {
+       "n": "9-14",
+       "en": "Door Trim",
+       "ar": "الابواب",
+       "canonical": "Door Trim"
+      }
+     ],
+     "exterior": "assets/img/exteriors/lynk-co-02-2021.jpg",
+     "exteriorKind": "photo",
+     "exteriorNote": "Lynk & Co official press media kit for the 02. Pure side profile on the brand red studio backdrop - the kit has no clean front three-quarter of the 02, so this follows the side-on fallback. No people, no plate text.",
+     "plateBandStatus": "band_caveat",
+     "plateBandNote": "OCR noise in the band phrase; the model name reads correctly",
+     "plateSource": "redrawn from the supplier kit diagram for this row (batch A)"
+    },
+    {
+     "id": "lynk-co-z10-2024",
+     "name": "Z10",
+     "ar": "طقم حماية المقصورة الداخلية لسيارة Lynk & Co Z10 2024",
+     "years": [
+      [
+       2024,
+       2024
+      ]
+     ],
+     "trims": [],
+     "handle": "lynk-co-z10-2024-interior-protection-kit-pre-cut-film",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [
+      {
+       "v": "",
+       "yf": 2024,
+       "yt": 2024,
+       "draw": [],
+       "conf": [],
+       "handle": "lynk-co-z10-2024-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "4",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة",
+         "canonical": "Steering Wheel Trim"
+        },
+        {
+         "n": "5",
+         "en": "Rear Console",
+         "ar": "الكونسول الخلفي",
+         "canonical": "Rear Console"
+        },
+        {
+         "n": "6,7",
+         "en": "Seats Trim",
+         "ar": "المقاعد",
+         "canonical": "Seats Trim"
+        },
+        {
+         "n": "8,9",
+         "en": "Rear Screen",
+         "ar": "الشاشة الخلفية",
+         "canonical": "Rear Screen"
+        },
+        {
+         "n": "10-13",
+         "en": "Door Trim",
+         "ar": "الابواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "interior": "assets/img/interiors/lynk-co-z10-2024.jpg",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "4",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة",
+       "canonical": "Steering Wheel Trim"
+      },
+      {
+       "n": "5",
+       "en": "Rear Console",
+       "ar": "الكونسول الخلفي",
+       "canonical": "Rear Console"
+      },
+      {
+       "n": "6,7",
+       "en": "Seats Trim",
+       "ar": "المقاعد",
+       "canonical": "Seats Trim"
+      },
+      {
+       "n": "8,9",
+       "en": "Rear Screen",
+       "ar": "الشاشة الخلفية",
+       "canonical": "Rear Screen"
+      },
+      {
+       "n": "10-13",
+       "en": "Door Trim",
+       "ar": "الابواب",
+       "canonical": "Door Trim"
+      }
+     ],
+     "plateBandStatus": "band_exact",
+     "plateSource": "redrawn from the supplier kit diagram for this row (batch A)"
     }
    ]
   },
@@ -45469,6 +48005,95 @@
       }
      ],
      "interior": "assets/img/interiors/honda-e-ns1-2022-2024.jpg"
+    },
+    {
+     "id": "honda-accord-2019-2022",
+     "name": "Accord",
+     "ar": "طقم حماية المقصورة الداخلية لسيارة Honda Accord موديلات 2019-2022",
+     "years": [
+      [
+       2019,
+       2022
+      ]
+     ],
+     "trims": [],
+     "handle": "honda-accord-interior-protection-kit-2019-2022",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [
+      {
+       "v": "",
+       "yf": 2019,
+       "yt": 2022,
+       "draw": [],
+       "conf": [],
+       "handle": "honda-accord-interior-protection-kit-2019-2022",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "AC Control",
+         "ar": "كنترول التكييف",
+         "canonical": "AC Control"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "4",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة",
+         "canonical": "Steering Wheel Trim"
+        }
+       ]
+      }
+     ],
+     "interior": "assets/img/interiors/honda-accord-2019-2022.jpg",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "AC Control",
+       "ar": "كنترول التكييف",
+       "canonical": "AC Control"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "4",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة",
+       "canonical": "Steering Wheel Trim"
+      }
+     ],
+     "exterior": "assets/img/exteriors/honda-accord-2019-2022.jpg",
+     "exteriorKind": "photo",
+     "exteriorNote": "Honda US newsroom photography for the 2021 Accord refresh. Red Accord sedan, front three-quarter on a canyon road, no people. The 2021 facelift front only matches the 2021-2022 half of this row; 2019-2020 cars carry a different grille and fog-light area. Delivered at the native published size of 928x618 (3:2 centre crop of the 928x619 original) - deliberately not upscaled, so the page letterboxes it against the card background.",
+     "exteriorSize": [
+      928,
+      619
+     ],
+     "plateBandStatus": "band_exact",
+     "plateBandNote": "the reference legend prints \"Streeing Wheel Trim\"; I used the correct spelling in the patch, the plate keeps their legend as their pixels",
+     "plateSource": "redrawn from the supplier kit diagram for this row (batch D)",
+     "nameAr": "أكورد"
     }
    ]
   },
@@ -51677,6 +54302,142 @@
       }
      ],
      "interior": "assets/img/interiors/xpeng-mona-mo3-2024-2027.jpg"
+    },
+    {
+     "id": "xpeng-x9-2024",
+     "name": "X9",
+     "ar": "طقم حماية المقصورة الداخلية لسيارة Xpeng X9 2024",
+     "years": [
+      [
+       2024,
+       2024
+      ]
+     ],
+     "trims": [],
+     "handle": "xpeng-x9-2024-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [
+      {
+       "v": "",
+       "yf": 2024,
+       "yt": 2024,
+       "draw": [],
+       "conf": [],
+       "handle": "xpeng-x9-2024-interior-protection-kit",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "4-6",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه",
+         "canonical": "Dashboard Trim"
+        },
+        {
+         "n": "7",
+         "en": "Rear AC",
+         "ar": "التكييف الخلفي",
+         "canonical": "Rear AC"
+        },
+        {
+         "n": "8",
+         "en": "Rear Screen",
+         "ar": "الشاشة الخلفية",
+         "canonical": "Rear Screen"
+        },
+        {
+         "n": "9-12",
+         "en": "Seats Trim",
+         "ar": "المقاعد",
+         "canonical": "Seats Trim"
+        },
+        {
+         "n": "13-16",
+         "en": "Door Trim",
+         "ar": "الابواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "interior": "assets/img/interiors/xpeng-x9-2024-oem.jpg",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "4-6",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه",
+       "canonical": "Dashboard Trim"
+      },
+      {
+       "n": "7",
+       "en": "Rear AC",
+       "ar": "التكييف الخلفي",
+       "canonical": "Rear AC"
+      },
+      {
+       "n": "8",
+       "en": "Rear Screen",
+       "ar": "الشاشة الخلفية",
+       "canonical": "Rear Screen"
+      },
+      {
+       "n": "9-12",
+       "en": "Seats Trim",
+       "ar": "المقاعد",
+       "canonical": "Seats Trim"
+      },
+      {
+       "n": "13-16",
+       "en": "Door Trim",
+       "ar": "الابواب",
+       "canonical": "Door Trim"
+      }
+     ],
+     "exterior": "assets/img/exteriors/xpeng-x9-2024.jpg",
+     "exteriorKind": "photo",
+     "exteriorNote": "XPeng global newsroom imagery for the X9 MPV. Silver X9, front three-quarter, moving past a glass office facade, German press plate M XP0123E, no people.",
+     "plateBandStatus": "band_caveat",
+     "plateBandNote": "OCR noise in the band phrase; the model name reads correctly",
+     "plateSource": "redrawn from the supplier kit diagram for this row (batch A)",
+     "interiorCaption": {
+      "ar": "صالون X9 (سواقة شمال) على التابلوه بالكامل: كارت باب الراكب حتى شريط الفتحات وغطاء الكونسول لكارت باب السواقة. أي تغيير بعد العربية المصورة مش مغطى، والمصدر مش بيحدد سنة الموديل.",
+      "en": "The X9 cabin, LHD, across the full dash: passenger door card through vent strip and console lid to the driver door card. Not covered: any change after the pictured car; the source states no model year."
+     }
     }
    ]
   },
@@ -52085,6 +54846,126 @@
        "ar": "إضاءة الصالون"
       }
      ]
+    },
+    {
+     "id": "exeed-vx-2020-2023",
+     "name": "VX",
+     "ar": "طقم حماية المقصورة الداخلية لسيارة Exeed VX موديلات 2020-2023",
+     "years": [
+      [
+       2020,
+       2023
+      ]
+     ],
+     "trims": [],
+     "handle": "exceed-vx-interior-protection-kit-2020-2023",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [
+      {
+       "v": "",
+       "yf": 2020,
+       "yt": 2023,
+       "draw": [],
+       "conf": [],
+       "handle": "exceed-vx-interior-protection-kit-2020-2023",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "3",
+         "en": "AC Control",
+         "ar": "كنترول المكيف",
+         "canonical": "AC Control"
+        },
+        {
+         "n": "4-5",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه",
+         "canonical": "Dashboard Trim"
+        },
+        {
+         "n": "6",
+         "en": "Rear Console",
+         "ar": "الكونسول الخلفي",
+         "canonical": "Rear Console"
+        },
+        {
+         "n": "7",
+         "en": "Reading Light",
+         "ar": "نور الصالون",
+         "canonical": "Reading Light"
+        },
+        {
+         "n": "8-15",
+         "en": "Door Trim",
+         "ar": "الابواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "interior": "assets/img/interiors/exeed-vx-2020-2023.jpg",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "3",
+       "en": "AC Control",
+       "ar": "كنترول المكيف",
+       "canonical": "AC Control"
+      },
+      {
+       "n": "4-5",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه",
+       "canonical": "Dashboard Trim"
+      },
+      {
+       "n": "6",
+       "en": "Rear Console",
+       "ar": "الكونسول الخلفي",
+       "canonical": "Rear Console"
+      },
+      {
+       "n": "7",
+       "en": "Reading Light",
+       "ar": "نور الصالون",
+       "canonical": "Reading Light"
+      },
+      {
+       "n": "8-15",
+       "en": "Door Trim",
+       "ar": "الابواب",
+       "canonical": "Door Trim"
+      }
+     ],
+     "exterior": "assets/img/exteriors/exeed-vx-2020-2023.jpg",
+     "exteriorKind": "photo",
+     "exteriorNote": "Exeed official international model page imagery for the VX. Dark blue car, front three-quarter, city background, EXEED VX badge legible on the grille. Horizontal-slat grille of the 2020-2023 car, not the later facelift.",
+     "plateBandStatus": "band_exact",
+     "plateBandNote": "reference band reads \"Exeed VX\"; Exeed is the brand's correct spelling",
+     "plateSource": "redrawn from the supplier kit diagram for this row (batch D)"
     }
    ]
   },
@@ -61514,6 +64395,146 @@
       }
      ],
      "interior": "assets/img/interiors/lamborghini-aventador-2019-2023.jpg"
+    },
+    {
+     "id": "lamborghini-urus-2018-2023",
+     "name": "Urus",
+     "ar": "طقم حماية المقصورة الداخلية لسيارة Lamborghini Urus موديلات 2018-2023",
+     "years": [
+      [
+       2018,
+       2023
+      ]
+     ],
+     "trims": [],
+     "handle": "lamborghini-urus-interior-protection-kit-2019-2023",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [
+      {
+       "v": "",
+       "yf": 2018,
+       "yt": 2023,
+       "draw": [],
+       "conf": [],
+       "handle": "lamborghini-urus-interior-protection-kit-2019-2023",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        },
+        {
+         "n": "3",
+         "en": "AC Control",
+         "ar": "كنترول المكيف",
+         "canonical": "AC Control"
+        },
+        {
+         "n": "4",
+         "en": "Frame of Display Screen",
+         "ar": "فريم الشاشة الرئيسية",
+         "canonical": "Frame Screen"
+        },
+        {
+         "n": "5,6",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "7-12",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه",
+         "canonical": "Dashboard Trim"
+        },
+        {
+         "n": "13",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون",
+         "canonical": "LED Reading"
+        },
+        {
+         "n": "14,15",
+         "en": "Rear Screen",
+         "ar": "الشاشة الخلفية",
+         "canonical": "Rear Screen"
+        },
+        {
+         "n": "16-19",
+         "en": "Door Trim",
+         "ar": "الابواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "interior": "",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
+      },
+      {
+       "n": "3",
+       "en": "AC Control",
+       "ar": "كنترول المكيف",
+       "canonical": "AC Control"
+      },
+      {
+       "n": "4",
+       "en": "Frame of Display Screen",
+       "ar": "فريم الشاشة الرئيسية",
+       "canonical": "Frame Screen"
+      },
+      {
+       "n": "5,6",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "7-12",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه",
+       "canonical": "Dashboard Trim"
+      },
+      {
+       "n": "13",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون",
+       "canonical": "LED Reading"
+      },
+      {
+       "n": "14,15",
+       "en": "Rear Screen",
+       "ar": "الشاشة الخلفية",
+       "canonical": "Rear Screen"
+      },
+      {
+       "n": "16-19",
+       "en": "Door Trim",
+       "ar": "الابواب",
+       "canonical": "Door Trim"
+      }
+     ],
+     "plateBandStatus": "band_exact",
+     "plateSource": "redrawn from the supplier kit diagram for this row (batch A)"
     }
    ]
   },
@@ -63454,14 +66475,265 @@
    "name": "Dodge",
    "ar": "دودج",
    "popular": false,
-   "models": []
+   "models": [
+    {
+     "id": "dodge-ram-1500-2021-2023",
+     "name": "Ram 1500",
+     "ar": "طقم حماية المقصورة الداخلية لسيارة Dodge Ram 1500 موديلات 2021-2023",
+     "years": [
+      [
+       2021,
+       2023
+      ]
+     ],
+     "trims": [],
+     "handle": "dodge-ram1500-interior-protection-kit-2021-2023",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [
+      {
+       "v": "",
+       "yf": 2021,
+       "yt": 2023,
+       "draw": [],
+       "conf": [],
+       "handle": "dodge-ram1500-interior-protection-kit-2021-2023",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Screen Frame",
+         "ar": "فريم الشاشة",
+         "canonical": "Screen Frame"
+        },
+        {
+         "n": "3",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "4-5",
+         "en": "Dashboard Trim",
+         "ar": "التابلوه",
+         "canonical": "Dashboard Trim"
+        },
+        {
+         "n": "6-9",
+         "en": "Door Trim",
+         "ar": "الابواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "interior": "assets/img/interiors/dodge-ram-1500-2021-2023.jpg",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Screen Frame",
+       "ar": "فريم الشاشة",
+       "canonical": "Screen Frame"
+      },
+      {
+       "n": "3",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "4-5",
+       "en": "Dashboard Trim",
+       "ar": "التابلوه",
+       "canonical": "Dashboard Trim"
+      },
+      {
+       "n": "6-9",
+       "en": "Door Trim",
+       "ar": "الابواب",
+       "canonical": "Door Trim"
+      }
+     ],
+     "exterior": "assets/img/exteriors/dodge-ram-1500-2021-2023.jpg",
+     "exteriorKind": "photo",
+     "exteriorNote": "Stellantis North America official media site, 2021 Ram 1500 press gallery - white Ram 1500 front three-quarter on a suburban street. Fifth-generation DT truck, the body this 2021-2023 row covers.",
+     "plateBandStatus": "band_exact",
+     "plateBandNote": "reference band reads \"Ram 1500\"; our row is the Dodge Ram 1500, same car",
+     "plateSource": "redrawn from the supplier kit diagram for this row (batch D)"
+    }
+   ]
   },
   {
    "id": "lotus",
    "name": "Lotus",
    "ar": "لوتس",
    "popular": false,
-   "models": []
+   "models": [
+    {
+     "id": "lotus-eletre-2023-2027",
+     "name": "Eletre",
+     "ar": "طقم حماية المقصورة الداخلية لسيارة Lotus Eletre موديلات 2023-2027",
+     "years": [
+      [
+       2023,
+       2027
+      ]
+     ],
+     "trims": [],
+     "handle": "lotus-eletre-2023-2027-interior-protection-kit-pre-cut-film",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [
+      {
+       "v": "",
+       "yf": 2023,
+       "yt": 2027,
+       "draw": [],
+       "conf": [],
+       "handle": "lotus-eletre-2023-2027-interior-protection-kit-pre-cut-film",
+       "pieces": [
+        {
+         "n": "1",
+         "en": "Display Screen",
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
+        },
+        {
+         "n": "2",
+         "en": "Dashboard",
+         "ar": "العدادات",
+         "canonical": "Dashboard"
+        },
+        {
+         "n": "3-4",
+         "en": "Center Console",
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
+        },
+        {
+         "n": "5",
+         "en": "Frame of Display Screen",
+         "ar": "فريم الشاشة الرئيسية",
+         "canonical": "Frame Screen"
+        },
+        {
+         "n": "6",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة",
+         "canonical": "Steering Wheel Trim"
+        },
+        {
+         "n": "7",
+         "en": "Rear Screen",
+         "ar": "الشاشة الخلفية",
+         "canonical": "Rear Screen"
+        },
+        {
+         "n": "8-11",
+         "en": "Seats Trim",
+         "ar": "المقاعد",
+         "canonical": "Seats Trim"
+        },
+        {
+         "n": "12",
+         "en": "Cup Holder",
+         "ar": "حامل الأكواب",
+         "canonical": "Cup Holder"
+        },
+        {
+         "n": "13",
+         "en": "LED Reading",
+         "ar": "إضاءة الصالون",
+         "canonical": "LED Reading"
+        },
+        {
+         "n": "14-18",
+         "en": "Door Trim",
+         "ar": "الابواب",
+         "canonical": "Door Trim"
+        }
+       ]
+      }
+     ],
+     "interior": "assets/img/interiors/lotus-eletre-2023-2027.jpg",
+     "pieces": [
+      {
+       "n": "1",
+       "en": "Display Screen",
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
+      },
+      {
+       "n": "2",
+       "en": "Dashboard",
+       "ar": "العدادات",
+       "canonical": "Dashboard"
+      },
+      {
+       "n": "3-4",
+       "en": "Center Console",
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
+      },
+      {
+       "n": "5",
+       "en": "Frame of Display Screen",
+       "ar": "فريم الشاشة الرئيسية",
+       "canonical": "Frame Screen"
+      },
+      {
+       "n": "6",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة",
+       "canonical": "Steering Wheel Trim"
+      },
+      {
+       "n": "7",
+       "en": "Rear Screen",
+       "ar": "الشاشة الخلفية",
+       "canonical": "Rear Screen"
+      },
+      {
+       "n": "8-11",
+       "en": "Seats Trim",
+       "ar": "المقاعد",
+       "canonical": "Seats Trim"
+      },
+      {
+       "n": "12",
+       "en": "Cup Holder",
+       "ar": "حامل الأكواب",
+       "canonical": "Cup Holder"
+      },
+      {
+       "n": "13",
+       "en": "LED Reading",
+       "ar": "إضاءة الصالون",
+       "canonical": "LED Reading"
+      },
+      {
+       "n": "14-18",
+       "en": "Door Trim",
+       "ar": "الابواب",
+       "canonical": "Door Trim"
+      }
+     ],
+     "plateBandStatus": "band_caveat",
+     "plateBandNote": "their spelling of Lotus in the band",
+     "plateSource": "redrawn from the supplier kit diagram for this row (batch A)"
+    }
+   ]
   },
   {
    "id": "mini",
