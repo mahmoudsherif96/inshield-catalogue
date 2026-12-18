@@ -4613,7 +4613,9 @@
       : hashForPath(location.pathname, location.search);
     /* مسار السيرفر بيعرضه لوحده (زي /credits): مفيش hash، فنسيب الصفحة
        اللي جاية من السيرفر زي ما هي بدل ما نستبدلها بصفحة تانية. */
-    if (!h) { setPageMeta(); return; }
+    /* صفحة السيرفر: عنوانها ووصفها اتكتبوا في الهيد خلاص. setPageMeta هنا
+       كانت بترجّع عنوان الرئيسية على صفحة الدليل. */
+    if (!h) return;
     urlState = parseHashState();
     if (h.indexOf('#/') === 0) {
       var parts = h.split('?')[0].slice(2).split('/').filter(Boolean);

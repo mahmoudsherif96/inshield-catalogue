@@ -3462,7 +3462,7 @@ function xmlEscape(s) {
 
 /* كل صفحة في الموقع، من الكتالوج المدمج (الريبو + اللوحة). */
 function sitemapRoutes(data, base) {
-  const routes = ['/', '/brands', '/models', '/electric', '/material', '/work', '/about', '/privacy', '/guides/interior-protection', '/guides/which-kit-fits'];
+  const routes = ['/', '/brands', '/models', '/electric', '/material', '/work', '/about', '/privacy', '/terms', '/guides/interior-protection', '/guides/which-kit-fits'];
   const years = {};
   for (const b of (data.brands || [])) {
     if (!b || !b.id) continue;
@@ -3748,7 +3748,7 @@ async function guidePage(env, request, url, path) {
   let html = await assetRes.text();
   const before = html;
   html = html.replace('<section id="view-home">', '<section id="view-home" hidden>');
-  html = html.replace('<section id="view-app" hidden></section>', '<section id="view-app">' + g.body + '</section>');
+  html = html.replace('<section id="view-app" hidden></section>', '<section id="view-app" class="guide-page">' + g.body + '</section>');
   /* عنوان h1 واحد في الصفحة: الهوم بيتخفي، بس عنوانه البطل بيفضل في الـbytes.
      بنحوّله لـdiv زي ما بنعمل في صفحات الموديل، عشان أول h1 اللي جوجل بيقراه
      في صفحة الدليل يبقى عنوان الدليل مش شعار الموقع. */
