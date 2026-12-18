@@ -4528,28 +4528,6 @@ async function handleRequest(request, env, ctx) {
     }
     try {
       if (path === '/api/warranty/check') return await warrantyCheckApi(request, env);
-      /* بذرة سجل الديمو: مسار عشوائي بيتشال بعد أول استخدام. بيكتب سجل واحد
-         ثابت وبس (لوحته inshield)، ومش بيلمس أي سجل تاني، ومش بيعمل أي حاجة
-         لو السجل موجود. اتكتب لأن صاحب الموقع مش هيدخل اللوحة يضيفه بإيده. */
-      if (path === '/api/seed-7f3c1a9e2b-demo') {
-        if (!env.CATALOGUE_KV) return new Response('no kv', { status: 503 });
-        let items = [];
-        try { items = await warrantyList(env); } catch (e) { items = []; }
-        const exists = items.filter(function (x) { return String(x.plate || '').trim().toLowerCase() === 'inshield'; })[0];
-        if (!exists) {
-          items.push({
-            id: 'w' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-            name: 'تجربة ديمو',
-            phone: '01000000000',
-            plate: 'inshield',
-            model: 'Mercedes-Benz G-Class 2025-2027',
-            pieces: 'الطقم الكامل',
-            at: new Date().toISOString()
-          });
-          await env.CATALOGUE_KV.put('warranty:v1', JSON.stringify({ version: 1, updatedAt: new Date().toISOString(), items: items }));
-        }
-        return jsonResp({ ok: true, created: !exists, count: items.length });
-      }
       if (path.startsWith('/api/admin/')) return await api(request, env, url);
       if (path === '/api/view' && request.method === 'POST') return await recordView(request, env, ctx);
       /* نقرة على واتساب. مفيش أي بيانات عن الشخص: ماركة وموديل الصفحة وبس،
