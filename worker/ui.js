@@ -1809,6 +1809,7 @@ async function loadPrices(){
   var st=document.getElementById('pricesState');if(st)st.textContent=PRICE_OFF?'كل الأسعار مقفولة على الموقع':'الأسعار بتظهر حسب كل صف';
   var st2=document.getElementById('spricesState');if(st2)st2.textContent=st?st.textContent:'';
   paintModelTable();
+  if(document.getElementById('cxtb'))paintCatalogue();
 }
 async function savePrice(handle,value,show){
   if(!handle)return;
@@ -2324,6 +2325,58 @@ document.getElementById('balloff').addEventListener('click',async function(){
 
 /* ---------- الأقسام ---------- */
 var SE={items:[],edit:null,imgs:[]};
+/* الكتالوج: كل موديل في شاشة واحدة، بحث محلي فوري، سعر وحالة على الصف. */
+var CX={rows:[],cap:200};
+async function loadCatalogue(){
+  var tb=document.getElementById('cxtb');if(!tb)return;
+  var j;try{j=await api('catalogue');}catch(e){j=null;}
+  if(!j||!j.ok){tb.innerHTML='<tr><td colspan="6" class="muted">'+h((j&&j.error)||'مش عارف أقرا الكتالوج')+'</td></tr>';return;}
+  CX.rows=j.rows||[];
+  paintCatalogue();
+}
+function paintCatalogue(){
+  var tb=document.getElementById('cxtb');if(!tb)return;
+  var q=String((document.getElementById('cxq')||{}).value||'').trim().toLowerCase();
+  var all=CX.rows.filter(function(r){
+    if(!q)return true;
+    return (r.id+' '+r.name+' '+r.ar+' '+r.brand+' '+r.brandAr+' '+r.years).toLowerCase().indexOf(q)>-1;
+  });
+  var hid=CX.rows.filter(function(r){return r.hidden;}).length;
+  var cnt=document.getElementById('cxcount');if(cnt)cnt.textContent=all.length+' من '+CX.rows.length;
+  var note=document.getElementById('cxnote');
+  if(note)note.textContent=(hid?hid+' موديل مخفي · ':'')+(all.length>CX.cap?'بيبان أول '+CX.cap+' - ضيّق البحث':'كل النتايج بتبان');
+  var rows=all.slice(0,CX.cap);
+  if(!rows.length){tb.innerHTML='<tr><td colspan="6" class="muted">مفيش نتايج.</td></tr>';return;}
+  tb.innerHTML=rows.map(function(r,i){
+    return '<tr'+(r.hidden?' style="opacity:.55"':'')+'><td>'+h(r.brandAr||r.brand)+'</td><td><b>'+h(r.name)+'</b>'+
+      '<div class="muted" dir="ltr" style="font-size:11px">'+h(r.id)+'</div></td>'+
+      '<td dir="ltr">'+h(r.years||'—')+'</td><td>'+(r.plate?'✓':'<span class="muted">اسألنا</span>')+'</td>'+
+      '<td>'+priceCell(r.handle||r.id)+'</td>'+
+      '<td style="white-space:nowrap">'+(r.hidden?'<span class="muted">مخفي</span> ':'')+
+      '<button class="ghost" data-cxhide="'+i+'" type="button">'+(r.hidden?'رجّعه':'اخفيه')+'</button></td></tr>';
+  }).join('');
+  [].forEach.call(tb.querySelectorAll('input[data-price]'),function(inp){
+    inp.addEventListener('change',function(){savePrice(inp.getAttribute('data-price'),inp.value);});
+  });
+  [].forEach.call(tb.querySelectorAll('input[data-priceshow]'),function(cb){
+    cb.addEventListener('change',function(){var hh=cb.getAttribute('data-priceshow');savePrice(hh,(PR[hh]||{}).v||'',cb.checked);});
+  });
+  [].forEach.call(tb.querySelectorAll('[data-cxhide]'),function(b){b.addEventListener('click',async function(){
+    var r=rows[+b.getAttribute('data-cxhide')];if(!r)return;
+    b.disabled=true;
+    var j;try{j=await api('catalogue/hide',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:r.id,hidden:!r.hidden})});}catch(e){j=null;}
+    b.disabled=false;
+    if(!j||!j.ok){toast((j&&j.error)||'مش عارف أغيّر حالة الموديل');return;}
+    r.hidden=!!j.hidden;
+    toast(r.hidden?'اتشال من الكتالوج':'رجع للكتالوج');
+    paintCatalogue();
+  });});
+}
+document.getElementById('cxq').addEventListener('input',paintCatalogue);
+document.getElementById('cxadd').addEventListener('click',function(){
+  var f=document.getElementById('add');if(f){showArea('cars');f.scrollIntoView({block:'center'});var b=document.getElementById('brand');if(b)b.focus();}
+});
+
 /* فهرس الموقع: قايمة واحدة لكل قسم، والصف بيفتح شاشة تعديله. */
 var IX={rows:[]};
 async function loadIndex(){
@@ -2515,7 +2568,7 @@ function showArea(id){
   if(id==='numbers')loadNumbers();
   if(id==='banners')loadBanners();
   if(id==='sections')loadSections();
-  if(id==='cars')loadPrices();
+  if(id==='cars'){loadPrices();loadCatalogue();}
   [].forEach.call(document.querySelectorAll('.area'),function(a){a.classList.toggle('on',a.getAttribute('data-area')===id);});
   [].forEach.call(document.querySelectorAll('#anav [data-go]'),function(b){b.classList.toggle('on',b.getAttribute('data-go')===id);});
 }
@@ -2726,6 +2779,7 @@ document.getElementById('uadd').addEventListener('submit',async function(ev){
   if(s.mustChange){showForceChange();return;}
   loadIndex();
   if(has('cars.add')||has('cars.edit')||has('cars.media')||has('cars.pieces'))loadModels();
+  if(has('cars.edit'))loadCatalogue();
   if(has('theme.edit')||has('theme.publish'))loadTheme();
   if(has('fonts.edit')||has('fonts.publish'))loadFonts();
   if(has('faq.edit')||has('faq.publish'))loadFaq();
@@ -3030,6 +3084,16 @@ border-radius:12px;padding:10px;background:var(--panel)}
     </section>
   </div>
   <div class="area" data-area="cars">
+    <section class="card" data-perm="cars.edit">
+      <h2>الكتالوج <span class="badge" id="cxcount"></span></h2>
+      <p class="muted" style="margin:0 0 10px">كل موديل على الموقع في شاشة واحدة. ابحث بالماركة أو الموديل أو السنة، حدّد السعر، أو اخفي الموديل. الإخفاء بيشيل الصف من الكتالوج ومن البحث ومن السايت ماب، وصفحته بترجع «مش موجودة»، والرجوع بنفس الزرار - من غير كوميت ولا ديبلوي.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px">
+        <input id="cxq" placeholder="دوّر باسم الماركة أو الموديل أو السنة" style="flex:1;min-width:220px">
+        <button class="ghost" id="cxadd" data-need-perm="cars.add" type="button">＋ أضف موديل</button>
+      </div>
+      <p class="muted" id="cxnote" style="margin:0 0 8px">—</p>
+      <div class="tbox"><table><thead><tr><th>الماركة</th><th>الموديل</th><th>السنين</th><th>رسمة</th><th>السعر</th><th>الحالة</th></tr></thead><tbody id="cxtb"></tbody></table></div>
+    </section>
     <section class="card" data-perm="cars.add">
       <h2>أضف موديل</h2>
       <form id="add" class="row">

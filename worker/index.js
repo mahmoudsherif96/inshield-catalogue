@@ -219,6 +219,8 @@ export const ROUTE_PERMS = {
   'POST gallery/reset': ['gallery.edit'],
   'POST gallery/discard': ['gallery.edit'],
   'POST gallery/publish': ['gallery.publish'],
+  'GET catalogue': ['cars.edit'],
+  'POST catalogue/hide': ['cars.edit'],
   'GET cars/rows': ['cars.edit', 'cars.pieces', 'cars.media'],
   'GET cars/pieces': ['cars.pieces', 'cars.edit'],
   'POST cars/pieces/draft': ['cars.pieces'],
@@ -1517,6 +1519,24 @@ async function mergedBrandLogos(env, request, memo) {
   return env.ASSETS.fetch(request);
 }
 
+/* العربية المخفية: مفتاح في التخزين، مش كتابة في الريبو. الإخفاء بيشيل الصف من
+   الكتالوج اللي الموقع بيقراه، فصفحته بترجع مش موجودة، والرجوع بيتم بنفس الزرار
+   من غير كوميت ولا ديبلوي. */
+async function readHidden(env) {
+  try { const d = await kvJson(env, 'hidden:v1'); return (d && d.ids) || {}; }
+  catch (e) { return {}; }
+}
+function dropHidden(cat, ids) {
+  const keys = Object.keys(ids || {});
+  if (!cat || !keys.length) return cat;
+  for (const b of (cat.brands || [])) {
+    if (!Array.isArray(b.models)) continue;
+    b.models = b.models.filter(function (m) { return !ids[m && m.id]; });
+  }
+  cat.brands = (cat.brands || []).filter(function (b) { return (b.models || []).length; });
+  return cat;
+}
+
 async function mergedCatalogue(env, request, memo) {
   const data = await assetJson(env, request, '/assets/data/catalogue.json');
   stripSupplier(data);
@@ -1560,6 +1580,7 @@ async function mergedCatalogue(env, request, memo) {
     /* never let the overlay break the catalogue: fall back to the static file */
   }
   await applyPublished(env, data, request, memo);
+  dropHidden(data, await readHidden(env));
   return jsonResp(data);
 }
 
@@ -3507,6 +3528,44 @@ async function api(request, env, url) {
   }
 
   /* ---- العربيات: قطع الكيت وصورة الصالون ---- */
+  /* الكتالوج كله في نداء واحد: الصفوف اللي الموقع بيعرضها، بحالتها وسعرها.
+     اللوحة بتعرضه وبتبحث فيه محلياً، عشان البحث يبقى فوري على ٦٧٥ موديل. */
+  if (path === 'catalogue' && method === 'GET') {
+    const cat = await publishedCatalogueDoc(env, request);
+    const hidden = await readHidden(env);
+    const prices = await readPrices(env);
+    const rows = [];
+    for (const b of (cat.brands || [])) {
+      for (const m of (b.models || [])) {
+        if (!m || !m.id) continue;
+        rows.push({
+          id: m.id,
+          handle: m.handle || '',
+          brand: b.name || b.id || '',
+          brandAr: b.ar || '',
+          name: m.name || '',
+          ar: m.ar || '',
+          years: (m.years && m.years[0]) ? String(m.years[0][0]) + '-' + String(m.years[0][1]) : '',
+          plate: m.status === 'has_diagram',
+          hidden: !!hidden[m.id],
+          price: (prices.handles || {})[m.handle || ''] || null
+        });
+      }
+    }
+    return jsonResp({ ok: true, total: rows.length, hiddenCount: Object.keys(hidden).length, allOff: !!prices.allOff, rows: rows });
+  }
+  if (path === 'catalogue/hide' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    let body = {};
+    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات غير مقروءة' }, 400); }
+    const id = String((body && body.id) || '').trim();
+    if (!id) return jsonResp({ ok: false, error: 'مفيش موديل' }, 400);
+    const ids = await readHidden(env);
+    if (body && body.hidden) ids[id] = true; else delete ids[id];
+    await env.CATALOGUE_KV.put('hidden:v1', JSON.stringify({ version: 1, updatedAt: new Date().toISOString(), ids: ids }));
+    return jsonResp({ ok: true, hidden: !!(body && body.hidden), count: Object.keys(ids).length });
+  }
+
   if (path === 'cars/rows' && method === 'GET') {
     const cat = await assetJson(env, request, '/assets/data/catalogue.json');
     const q = String(url.searchParams.get('q') || '').trim().toLowerCase();
