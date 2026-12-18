@@ -1,0 +1,217 @@
+{
+ "group": "group-31",
+ "note": "The twelve cabin photos shipped in packs 1-7 on 18 December. Each had its file and its catalogue value but no ledger entry, so a ledger rebuild would have dropped them. Provenance comes from the fill.json each pack shipped with.",
+ "count": 12,
+ "entries": [
+  {
+   "model": "skoda-octavia-a8-2021-2026",
+   "file": "assets/img/interiors/skoda-octavia-a8-2021-2026.jpg",
+   "title": "Skoda Octavia Mk4 interior (OCTAVIA_060)",
+   "artist": "Skoda Auto press kit via Skoda Storyboard",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://www.skoda-storyboard.com/en/press-kits/skoda-octavia-press-kit-2/interior-new-design-improves-ergonomics-and-appearance/",
+   "evidence": "Manufacturer press photo from the Octavia Mk4 press kit, 1920x1280: two-spoke wheel, 10.25in cluster, 10in centre screen. LHD, unoccupied, no watermark. Covers the A8 generation the row names.",
+   "pixels": [
+    1200,
+    800
+   ],
+   "note": "Cabin pack 1 of 18 December; the entry is written from the provenance the pack shipped with (fill.json), not from memory."
+  },
+  {
+   "model": "zeekr-001-2025-2027",
+   "file": "assets/img/interiors/zeekr-001-2025-2027.jpg",
+   "title": "Zeekr 001 interior (2026 facelift cabin)",
+   "artist": "Zigwheels UAE gallery (publisher photography)",
+   "license": "editorial gallery photo",
+   "license_class": "editorial",
+   "source_page": "https://www.zigwheels.ae/new-cars/zeekr/001/images",
+   "evidence": "Zigwheels interior gallery; the page is the 2026 car, which is the 2024-on facelift cabin with a single landscape screen and no twin screens - the cabin the 2025-2027 row covers.",
+   "years_hit": [
+    2026
+   ],
+   "pixels": [
+    1200,
+    800
+   ],
+   "note": "Cabin pack 1 of 18 December; the entry is written from the provenance the pack shipped with (fill.json), not from memory."
+  },
+  {
+   "model": "zeekr-009-2023",
+   "file": "assets/img/interiors/zeekr-009-2023.jpg",
+   "title": "Zeekr 009 interior",
+   "artist": "Zigwheels UAE gallery (publisher photography)",
+   "license": "editorial gallery photo",
+   "license_class": "editorial",
+   "source_page": "https://www.zigwheels.ae/new-cars/zeekr/009/images",
+   "evidence": "Zigwheels interior gallery. The 009 cabin is unchanged since the 2023 launch: centred dash, LHD, no occupants.",
+   "years_hit": [
+    2023
+   ],
+   "pixels": [
+    1200,
+    800
+   ],
+   "note": "Cabin pack 1 of 18 December; the entry is written from the provenance the pack shipped with (fill.json), not from memory."
+  },
+  {
+   "model": "renault-arkana-2023-2024",
+   "file": "assets/img/interiors/renault-arkana-2023-2024.jpg",
+   "title": "Renault Arkana interior (2023 facelift)",
+   "artist": "Zigwheels UAE gallery (publisher photography)",
+   "license": "editorial gallery photo",
+   "license_class": "editorial",
+   "source_page": "https://www.zigwheels.ae/new-cars/renault/arkana/images",
+   "evidence": "Zigwheels interior gallery: vertical 9.3in screen and the 2023 facelift wheel, which is the cabin this row covers.",
+   "years_hit": [
+    2023
+   ],
+   "pixels": [
+    1200,
+    800
+   ],
+   "note": "Cabin pack 1 of 18 December; the entry is written from the provenance the pack shipped with (fill.json), not from memory."
+  },
+  {
+   "model": "peugeot-3008-2019-2023",
+   "file": "assets/img/interiors/peugeot-3008-2019-2023.jpg",
+   "title": "Peugeot 3008 facelift interior (i-Cockpit)",
+   "artist": "Stellantis/Peugeot media library",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://www.media.stellantis.com/uk-en/peugeot/media-library/press-images/504490?pr=3861",
+   "evidence": "Peugeot press album for the 2020 3008 facelift, the same album as this row's exterior: i-Cockpit, 10in centre screen, LHD, unoccupied. The 2019-2020 part of the row had the 8in screen; the dash and cabin are the same generation.",
+   "years_hit": [
+    2020
+   ],
+   "pixels": [
+    1200,
+    800
+   ],
+   "note": "Cabin pack 2 of 18 December; the entry is written from the provenance the pack shipped with (fill.json), not from memory."
+  },
+  {
+   "model": "peugeot-5008-2019-2023",
+   "file": "assets/img/interiors/peugeot-5008-2019-2023.jpg",
+   "title": "Peugeot 5008 facelift interior (i-Cockpit)",
+   "artist": "Stellantis/Peugeot media library",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://www.media.stellantis.com/uk-en/peugeot/media-library/press-images/504499?pr=3860",
+   "evidence": "Peugeot press album for the 2020 5008 facelift, the same album as this row's exterior: i-Cockpit with the wood trim, LHD, unoccupied.",
+   "years_hit": [
+    2020
+   ],
+   "pixels": [
+    1200,
+    800
+   ],
+   "note": "Cabin pack 2 of 18 December; the entry is written from the provenance the pack shipped with (fill.json), not from memory."
+  },
+  {
+   "model": "peugeot-508-2020-2024",
+   "file": "assets/img/interiors/peugeot-508-2020-2024.jpg",
+   "title": "Peugeot 508 Mk2 interior",
+   "artist": "Stellantis/Peugeot media library",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://www.media.stellantis.com/uk-en/peugeot/media-library/press-images/221269",
+   "evidence": "Peugeot press album for the 508 Mk2 (the 2018 508 and 508 SW set, same album as this row's exterior): centred dash, 8in screen with piano-key toggles, LHD, unoccupied. That is the pre-facelift cabin covering 2020-2022 of the row; the 2023 facelift changed the screen and the switches.",
+   "years_hit": [
+    2018
+   ],
+   "pixels": [
+    1200,
+    800
+   ],
+   "note": "Cabin pack 2 of 18 December; the entry is written from the provenance the pack shipped with (fill.json), not from memory."
+  },
+  {
+   "model": "exeed-vx-2020-2023",
+   "file": "assets/img/interiors/exeed-vx-2020-2023.jpg",
+   "title": "Exeed VX interior",
+   "artist": "Kolesa.ru press-drive photography",
+   "license": "editorial gallery photo",
+   "license_class": "editorial",
+   "source_page": "https://www.kolesa.ru/article/pokupaem-exeed-vx-tri-ekrana-sem-rezimov-vozdeniia-i-23-dinamika",
+   "evidence": "Exeed VX press-drive photography from a 2021 Russian test of the VX, the same years as the row: white leather cabin, LHD, unoccupied. Compared against the 2026 VX cabin - same dashboard architecture, twin screen, vents and wheel - so the cabin did not change across 2020-2023.",
+   "years_hit": [
+    2021
+   ],
+   "pixels": [
+    1200,
+    800
+   ],
+   "note": "Cabin pack 3 of 18 December; the entry is written from the provenance the pack shipped with (fill.json), not from memory."
+  },
+  {
+   "model": "mg-hs-2020-2024",
+   "file": "assets/img/interiors/mg-hs-2020-2024.jpg",
+   "title": "MG HS interior (official studio set)",
+   "artist": "MG (SAIC) official studio images via autohome album 4868",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "source_page": "https://www.autohome.com.cn/cars/imgs-4868-x-53-x/0.html",
+   "evidence": "Official MG studio cabin from the 4868 album (official-image set): LHD, unoccupied, plain sky through the glass, shot from between the rear seats. The spec shown is the 2019 Trophy; the HS cabin did not change before the second generation, so it covers the gen1 years of the row, not the 2024 tail.",
+   "years_hit": [
+    2019
+   ],
+   "pixels": [
+    1200,
+    800
+   ],
+   "note": "Cabin pack 4 of 18 December; the entry is written from the provenance the pack shipped with (fill.json), not from memory."
+  },
+  {
+   "model": "geely-atlas-pro-2021-2023",
+   "file": "assets/img/interiors/geely-atlas-pro-2021-2023.jpg",
+   "title": "Geely Atlas Pro interior",
+   "artist": "Kolesa.ru test-drive photography",
+   "license": "editorial gallery photo",
+   "license_class": "editorial",
+   "source_page": "https://www.kolesa.ru/test-drive/tri-tsilindra-ot-volvo-gibrid-i-slozhnosti-s-podklyucheniem-ayfona-test-geely-atlas-pro",
+   "evidence": "Kolesa test-drive frame of the Atlas Pro: full cabin from the driver's door, LHD, unoccupied, the wide integrated screen and the T-console with rotary selector of the 2020-2023 car. Lake and sky through the glass, no people, no showroom clutter.",
+   "provenance_url": "https://kolesa-uploads.ru/-/dd572be7-287e-4c98-a0e9-be131646a60e/gai-03.jpg",
+   "pixels": [
+    1200,
+    800
+   ],
+   "note": "Cabin pack 5 of 18 December; the entry is written from the provenance the pack shipped with (fill.json), not from memory."
+  },
+  {
+   "model": "lynk-co-02-2021",
+   "file": "assets/img/interiors/lynk-co-02-2021.jpg",
+   "title": "Lynk & Co 02 interior (launch press frame)",
+   "artist": "Kolesa.ru, Lynk & Co 02 launch press frame",
+   "license": "editorial gallery photo",
+   "license_class": "editorial",
+   "source_page": "https://www.kolesa.ru/news/krossover-lynk-co-02-predstavlen-ofitsialno",
+   "evidence": "Lynk & Co 02 launch press frame: driver's side, LHD, unoccupied, the 10.2in screen, the two vents above it and the console shifter. The photo is the 2018 launch car, compared against a 2022 02 cabin from autohome's gallery: same dash, vents, screen position and console, so the interior was carried through the 2021 update and covers the row.",
+   "provenance_url": "https://kolesa-uploads.ru/-/adbfe2e8-f4f1-4d61-b6b7-62870d54b569/lynk-co-02-40.jpg",
+   "years_hit": [
+    2018
+   ],
+   "pixels": [
+    1200,
+    800
+   ],
+   "note": "Cabin pack 6 of 18 December; the entry is written from the provenance the pack shipped with (fill.json), not from memory."
+  },
+  {
+   "model": "lynk-co-z10-2024",
+   "file": "assets/img/interiors/lynk-co-z10-2024.jpg",
+   "title": "Lynk & Co Z10 interior (studio frame)",
+   "artist": "Kolesa.ru studio photography",
+   "license": "editorial gallery photo",
+   "license_class": "editorial",
+   "source_page": "https://www.kolesa.ru/news/bolsoi-sedan-lynk-co-z10-ot-geely-i-volvo-predlozat-s-polnym-privodom",
+   "evidence": "Kolesa studio frame of the Z10 cabin: wide view from the rear seats, LHD, unoccupied, portrait-style centre screen showing the car's own UI, light leather. A real photograph rather than a render - a lighting stand is visible through the right of the windscreen and the sun-visor label is legible.",
+   "provenance_url": "https://kolesa-uploads.ru/-/79838748-28dd-4556-a204-6b90a6e14c15/lynk-z10-10.jpg",
+   "pixels": [
+    1200,
+    800
+   ],
+   "note": "Cabin pack 7 of 18 December; the entry is written from the provenance the pack shipped with (fill.json), not from memory."
+  }
+ ]
+}
