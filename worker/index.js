@@ -2040,11 +2040,10 @@ async function api(request, env, url) {
     let opens = 0, last = null, busiestViews = null, days = [], usage = { worker: 0, kv_read: 0, kv_write: 0 }, busiestUsage = null;
     try {
       const stub = env.VIEWS.get(env.VIEWS.idFromName('v1'));
-      const [d1, d2, d3] = await Promise.all([
-        stub.fetch('https://views/day?d=' + day).then((r) => r.json()),
-        stub.fetch('https://views/days?n=14').then((r) => r.json()),
-        stub.fetch('https://views/usage?d=' + day).then((r) => r.json())
-      ]);
+      /* كل قراية لوحدها: لو واحدة فيهم وقعت، الباقي بيتعرض بدل ما الكارت يفضى. */
+      const ask = (u) => stub.fetch(u).then((r) => r.json()).catch(function () { return null; });
+      const [d1, d2, d3] = await Promise.all([ask('https://views/day?d=' + day), ask('https://views/days?n=14'), ask('https://views/usage?d=' + day)]);
+      if (!d1 && !d2) return jsonResp({ ok: false, error: 'العدّاد مش راضي يرد دلوقتي' }, 502);
       opens = (d1 && d1.opens) || 0; last = (d1 && d1.last) || null;
       days = (d2 && d2.days) || []; busiestViews = (d2 && d2.busiest) || null;
       usage = { worker: (d3 && d3.worker) || 0, kv_read: (d3 && d3.kv_read) || 0, kv_write: (d3 && d3.kv_write) || 0 };

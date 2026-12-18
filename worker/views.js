@@ -10,6 +10,7 @@ export class ViewCounter {
     this.sql = state.storage.sql;
     this.sql.exec('CREATE TABLE IF NOT EXISTS views (day TEXT NOT NULL, brand TEXT NOT NULL, model TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, last TEXT, PRIMARY KEY (day, brand, model))');
     this.sql.exec('CREATE TABLE IF NOT EXISTS days (day TEXT PRIMARY KEY, keys INTEGER NOT NULL DEFAULT 0)');
+    this.sql.exec('CREATE TABLE IF NOT EXISTS usage (day TEXT PRIMARY KEY, worker INTEGER NOT NULL DEFAULT 0, kv_read INTEGER NOT NULL DEFAULT 0, kv_write INTEGER NOT NULL DEFAULT 0)');
   }
 
   async fetch(request) {
@@ -53,7 +54,6 @@ export class ViewCounter {
       const d = String(body.d || '');
       if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return new Response('bad', { status: 400 });
       const n = (k) => Math.max(0, Math.min(1e7, Math.round(+body[k] || 0)));
-      this.sql.exec('CREATE TABLE IF NOT EXISTS usage (day TEXT PRIMARY KEY, worker INTEGER NOT NULL DEFAULT 0, kv_read INTEGER NOT NULL DEFAULT 0, kv_write INTEGER NOT NULL DEFAULT 0)');
       this.sql.exec('INSERT INTO usage (day, worker, kv_read, kv_write) VALUES (?, ?, ?, ?) ON CONFLICT(day) DO UPDATE SET worker = worker + excluded.worker, kv_read = kv_read + excluded.kv_read, kv_write = kv_write + excluded.kv_write', d, n('worker'), n('kv_read'), n('kv_write'));
       return new Response(null, { status: 204 });
     }
