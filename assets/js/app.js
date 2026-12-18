@@ -3747,6 +3747,29 @@
     });
   }
 
+  /* خلفية الصفحة: عربية الصفحة نفسها، أو مفيش عربية خالص.
+     كانت صورة مرسيدس واحدة ورا كل الصفحات، فصفحة بي إم دبليو وصفحة شانجان
+     كان وراها مرسيدس. ممنوع عربية تتحط مكان عربية تانية، فبنستخدم صورة
+     الموديل نفسه لو عنده صورة، ولو مفيش بنشيل الصورة ونخلي الخلفية سادة. */
+  function setPageBg(m) {
+    var box = document.querySelector('.page-bg');
+    if (!box) return;
+    var pic = box.querySelector('picture');
+    var img = box.querySelector('.page-bg-photo');
+    var src = m ? modelPhoto(m) : '';
+    if (!src) {
+      if (pic) pic.style.display = 'none';
+      if (img) img.removeAttribute('src');
+      return;
+    }
+    if (pic) {
+      pic.style.display = '';
+      var so = pic.querySelector('source');
+      if (so) so.remove();          /* نسخة واحدة: صورة الموديل نفسه */
+    }
+    if (img && img.getAttribute('src') !== src) img.src = src;
+  }
+
   function pageFullImg(pg, extra, forceFull) {
     if (!pg || !pg.png) return '';
     /* كارت مقصوص وقت البناء: ملف منفصل فيه الرسم بس، من غير شريط الليجند
@@ -3862,6 +3885,7 @@
     var m = b && b.models.filter(function (x) { return x.id === modelId; })[0];
     if (!b || !m) { goPath('/models', true); return; }
 
+    setPageBg(m);
     var kits = orderableKits(m);
     /* مفيش كيت مسجل للفئة دي = مفيش صفحة كيت. الصفحة بترجع لباب «اسألنا». */
     if (!kits.length) { host.innerHTML = askPage(b, m); bindContactLinks(host); return; }
@@ -4889,6 +4913,8 @@
        كانت بترجّع عنوان الرئيسية على صفحة الدليل. */
     if (!h) return;
     urlState = parseHashState();
+    /* أي صفحة مش صفحة عربية: مفيش عربية في الخلفية */
+    setPageBg(null);
     if (h.indexOf('#/') === 0) {
       var parts = h.split('?')[0].slice(2).split('/').filter(Boolean);
       homeEl.hidden = true;
