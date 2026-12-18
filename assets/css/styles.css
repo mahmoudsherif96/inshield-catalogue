@@ -4579,5 +4579,7 @@ body.has-pagebg { background: transparent; }
 .cred-list li { position: relative; padding: 9px 0 9px 0; padding-inline-start: 18px;
   border-bottom: 1px solid rgba(255,255,255,.07); font-size: var(--t3); line-height: 1.65; color: var(--text); }
 .cred-list li:last-child { border-bottom: 0; }
+/* لينك الترخيص لازم يبان لينك: CC BY-SA بيطلب إن الترخيص نفسه يتعرف بلينك. */
+.cred-list a { text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
 .cred-list li::before { content: ""; position: absolute; inset-inline-start: 0; top: 17px;
   width: 6px; height: 6px; border-radius: 50%; background: var(--green-soft); }
