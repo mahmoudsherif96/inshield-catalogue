@@ -1615,6 +1615,17 @@ async function api(request, env, url) {
     }
     if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'no kv' }, 503);
     const raw = await env.CATALOGUE_KV.get('admin:users');
+    const restore = url.searchParams.get('restore') === '1';
+    if (restore) {
+      /* رجوع: بناخد أحدث نسخة محفوظة ونكتبها في مكانها. */
+      const list = await env.CATALOGUE_KV.list({ prefix: 'admin:users.bak:', limit: 20 });
+      const keys = (list.keys || []).map(function (k) { return k.name; }).sort();
+      const latest = keys[keys.length - 1];
+      if (!latest) return jsonResp({ ok: false, error: 'no backup' }, 404);
+      const val = await env.CATALOGUE_KV.get(latest);
+      await env.CATALOGUE_KV.put('admin:users', val);
+      return jsonResp({ ok: true, restoredFrom: latest, bytes: (val || '').length });
+    }
     let backupKey = null;
     if (raw) {
       backupKey = 'admin:users.bak:' + new Date().toISOString().replace(/[:.]/g, '-');
