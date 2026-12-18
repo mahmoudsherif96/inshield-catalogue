@@ -34,7 +34,17 @@ def card(plate_path, outdir):
     top = max(0, min(PLATE - BAND, (ys.min() + ys.max()) // 2 - BAND // 2))
     band_ink = mask[top:top + BAND].mean() * 100
     if band_ink < 0.5:
-        return handle, band_ink, "الحبر بره الشريط — البطاقة متكتبتش"
+        # بلاطة حبرها خفيف ومتفرّق: الشريط الموسّط بيقع في فراغ. نقلّب الشريط
+        # على مدى الحبر وبناخد أكتر موضع فيه حبر، بدل ما نرفض البطاقة.
+        rows = mask.mean(axis=1) * 100
+        cands = range(max(0, ys.min() - 40), min(PLATE - BAND, ys.max() - 40) + 1, 20)
+        best = max(cands, key=lambda t: rows[t:t + BAND].mean(), default=None)
+        if best is None:
+            return handle, band_ink, "الحبر بره الشريط — البطاقة متكتبتش"
+        alt = mask[best:best + BAND].mean() * 100
+        if alt < 0.5:
+            return handle, alt, "الحبر بره الشريط — البطاقة متكتبتش"
+        top, band_ink = best, alt
     im.crop((0, top, PLATE, top + BAND)).resize((CW, CH), Image.LANCZOS).save(
         os.path.join(outdir, handle + ".webp"), "WEBP", quality=80, method=6)
     return handle, round(float(band_ink), 1), None
