@@ -8,7 +8,8 @@
    Storage: KV namespace bound as CATALOGUE_KV (keys: live:v1, draft:v1, img:<file>).
 */
 import { loginPage, panelPage, LOGIN_JS, PANEL_JS, WARRANTY_JS, GARAGE_JS } from './ui.js';
-import { CERT_BOOT_JS, buildPdfFromJpeg } from './certpdf.js';
+import { buildPdfFromJpeg } from './certpdf.js';
+import { buildCertPdf } from './vendor/certpdf-bundle.js';
 import { piecesPhrase, homeBlocks, fillHome } from './ssr.js';
 import { validateSlides, replaceSlider, KINDS as SLIDE_KINDS, MAX_SLIDES } from './slides.js';
 import { validateFaq, replaceFaq, MAX_FAQ } from './faq.js';
@@ -4754,7 +4755,8 @@ async function handleRequest(request, env, ctx) {
     }
     try {
       if (path === '/api/warranty/check') return await warrantyCheckApi(request, env);
-      if (path === '/api/cert.pdf') return await certPdfResponse(env, url);
+      if (path === '/api/cert.pdf') return await certPdfResponse(env, url, request);
+      if (path === '/cert-sample.pdf') return await certSampleResponse(env, request);
       if (path === '/contact-links.js') {
         return new Response(CONTACT_LINKS_JS, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'public, max-age=600' } });
       }
@@ -5085,9 +5087,9 @@ function warrantyCertPage(rec, origin, certTok) {
     '</div><div class="noprint">' +
     '<button id="pdfbtn" type="button" onclick="window.print()" style="font:inherit;padding:12px 22px;border-radius:12px;border:0;background:#1f8b45;color:#fff;font-weight:700;cursor:pointer">حفظ الشهادة PDF</button>' +
     '<p class="muted" style="font-size:12px;color:#4c6a58;margin-top:8px">هتفتح شاشة الطباعة: اختار «حفظ PDF» أو «طبع»، والورقة A4 وبس الشهادة اللي هتطلع.</p>' +
-    '<a id="pdflink" data-cert-id="' + e(String(rec.id || '')) + '" hidden href="#" style="display:inline-block;margin-top:10px;padding:12px 22px;border-radius:12px;background:#12211a;color:#fff;font-weight:700;text-decoration:none">حفظ الشهادة PDF (ملف)</a>' +
-    '<p class="muted" id="pdfnote" style="font-size:12px;color:#4c6a58;margin-top:6px">لو الزرار الغامق ما ظهرش في ثانية، استخدم الزرار الأخضر: بيفتح شاشة الطباعة وتختار «حفظ PDF».</p></div>' +
-    '<script src="/cert-boot.js" defer></script></body></html>';
+    '<a id="pdflink" href="/api/cert.pdf?id=' + e(encodeURIComponent(String(rec.id || ''))) + '&t=' + e(certTok) + '" style="display:inline-block;margin-top:10px;padding:12px 22px;border-radius:12px;background:#12211a;color:#fff;font-weight:700;text-decoration:none">حفظ الشهادة PDF (ملف)</a>' +
+    '<p class="muted" id="pdfnote" style="font-size:12px;color:#4c6a58;margin-top:6px">الزرار الغامق بينزّل الملف على طول. الزرار الأخضر للطباعة لو الملف مش عايز ينزل.</p></div>' +
+    '</body></html>';
 }
 
 /* رقم الضمان والمتبقي منه: مصدر واحد، الصفحة والقايمة بياخدوا منه. */
@@ -5163,17 +5165,41 @@ const CONTACT_LINKS_JS = "(function(){var c=(window.INSHIELD_CONFIG||{}).contact
   "[].forEach.call(document.querySelectorAll('[data-phone]'),function(e){if(c.phoneDisplay)e.textContent=c.phoneDisplay;});" +
   "})();";
 
-async function certPdfResponse(env, url) {
+async function certPdfResponse(env, url, request) {
   const id = String(url.searchParams.get('id') || '');
   if (!(await certTokenOk(env, id, url.searchParams.get('t')))) return new Response('اللينك مش صالح', { status: 403, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+  const items = await warrantyList(env);
+  const rec = items.filter(function (x) { return String(x.id) === id; })[0];
+  const name = 'warranty-' + (rec ? warrantyNum(rec) : id).replace(/[^A-Za-z0-9_-]/g, '') + '.pdf';
+  const headers = {
+    'content-type': 'application/pdf',
+    'content-disposition': 'attachment; filename="' + name + '"',
+    'cache-control': 'private, max-age=60',
+    'x-robots-tag': 'noindex, nofollow'
+  };
+  /* الملف بيتكتب نص على السيرفر: عربي متشكّل صح، وحجم صغير، وبيتفتح على أي جهاز */
+  if (rec) {
+    try {
+      const pdf = await buildCertPdf(env, request, warrantyPdfData(rec));
+      return new Response(pdf, { status: 200, headers: headers });
+    } catch (e) { /* لو المكتبة وقعت، الصورة المخزّنة هي الخطة البديلة */ }
+  }
   let img = null;
   try { img = await env.CATALOGUE_KV.get('certimg:v1:' + id, 'arrayBuffer'); } catch (e) {}
   if (!img || !img.byteLength) return new Response('الملف لسه بيتجهز', { status: 409, headers: { 'content-type': 'text/plain; charset=utf-8' } });
-  const pdf = buildPdfFromJpeg(new Uint8Array(img), 1240, 1754);
+  return new Response(buildPdfFromJpeg(new Uint8Array(img), 1240, 1754), { status: 200, headers: headers });
+}
+
+/* شهادة نموذجية ببيانات مكتوبة، عشان نتأكد إن السيرفر بيرسم العربي صح
+   على الحقيقي. مفيش فيها بيانات عميل ولا سجل حقيقي. */
+async function certSampleResponse(env, request) {
+  const d = certPdfData({ name: 'اسم العميل', model: 'Mercedes-Benz G-Class', plate: 'ط ص ل 4821', at: Date.now() },
+    'INS-2026-0000', '', ['كابوت', 'سقف', 'شنطة', 'أبواب', 'رفارف'], { y: 4, m: 11, pct: 98 });
+  const pdf = await buildCertPdf(env, request, d);
   return new Response(pdf, { status: 200, headers: {
     'content-type': 'application/pdf',
-    'content-disposition': 'attachment; filename="warranty-' + id.replace(/[^A-Za-z0-9_-]/g, '') + '.pdf"',
-    'cache-control': 'private, max-age=60',
+    'content-disposition': 'inline; filename="inshield-certificate-sample.pdf"',
+    'cache-control': 'no-store',
     'x-robots-tag': 'noindex, nofollow'
   } });
 }

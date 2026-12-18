@@ -1,2 +1,3 @@
 .deploy-token
 dist/
+node_modules/
