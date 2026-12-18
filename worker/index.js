@@ -3623,14 +3623,14 @@ function headFor(kind, cat, hit, index) {
       /* العربية اللي قطعها لسه ما اترسمتش: الصفحة موجودة، بس الكلام بيقول
          الحقيقة بدل «كيت من ٠ قطعة». */
       return {
-        title: 'حماية ' + nm + (yrs ? ' ' + yrs : '') + ' — كيت مقصوص على المقاس | إن شيلد',
+        title: 'فيلم حماية داخلي ' + nm + (yrs ? ' ' + yrs : '') + ' — كيت مقصوص على المقاس',
         desc: 'بنقصّ كيت حماية داخلية لـ ' + nm + (yrs ? ' ' + yrs : '') + ' على المقاس. ابعتلنا صورة الكابينة على واتساب ونأكدلك القطع.',
         image: ORIGIN + '/assets/img/og/inshield-share-1200x630.jpg',
         noindex: false
       };
     }
     return {
-      title: 'حماية ' + nm + (yrs ? ' ' + yrs : '') + ' — كيت من ' + piecesPhrase(n) + ' | إن شيلد',
+      title: 'فيلم حماية داخلي ' + nm + (yrs ? ' ' + yrs : '') + ' — كيت من ' + piecesPhrase(n),
       desc: 'كيت حماية داخلية لـ ' + nm + (yrs ? ' ' + yrs : '') + ': كيت من ' + piecesPhrase(n) + ' على المقاس' + (some ? ' زي ' + some : '') + '. فيلم TPU شفاف بيحمي من الخدوش.',
       image: ORIGIN + '/assets/img/cards/' + (m.handle || m.id) + '.webp?v=5',
       noindex: false
