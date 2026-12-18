@@ -3283,12 +3283,14 @@ const SECURITY_HEADERS = {
   'permissions-policy': 'geolocation=(), microphone=(), camera=(), payment=()',
   'content-security-policy': [
     "default-src 'self'",
-    "script-src 'self' https://connect.facebook.net",
+    /* بيكن Cloudflare Web Analytics: سكربت من نطاقهم وبيبعت ليهم. الحاجات
+       دي بس اللي بتتفتح، والباقي زي ما هو. */
+    "script-src 'self' https://connect.facebook.net https://static.cloudflareinsights.com",
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https://www.facebook.com https://connect.facebook.net",
     "font-src 'self'",
     "media-src 'self'",
-    "connect-src 'self' https://connect.facebook.net https://www.facebook.com",
+    "connect-src 'self' https://connect.facebook.net https://www.facebook.com https://cloudflareinsights.com",
     "frame-src https://www.facebook.com https://web.facebook.com",
     "object-src 'none'",
     "base-uri 'self'",
