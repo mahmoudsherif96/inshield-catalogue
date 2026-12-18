@@ -2725,14 +2725,23 @@ export const GARAGE_JS = String.raw`(function(){
   function remove(href){write(read().filter(function(x){return x.href!==href;}));}
   function isCarPage(){return /^\/brands\/[^\/]+\/[^\/]+/.test(location.pathname);}
   function carFromPage(){
-    var h1=document.querySelector('#view-app h1, .ap-name');
-    var t=h1?h1.textContent.trim():document.title;
-    return {href:location.pathname,title:t,at:new Date().toISOString()};
+    /* العنوان بس: الزر بيتحط بعد كده، فلو قرينا h1 بعد ما الزر يتحط بنحفظ
+       نص الزر مع اسم العربية (حصل فعلًا). بنقرا العنصر اللي جوه العنوان. */
+    var el=document.querySelector('.ap-name .ap-ar')||document.querySelector('.ap-name')||document.querySelector('#view-app h1');
+    var t=el?(el.textContent||'').trim():document.title;
+    return {href:location.pathname,title:t.replace(/\s+/g,' '),at:new Date().toISOString()};
   }
   function addSaveButton(){
     if(!isCarPage()||document.getElementById('garageSave'))return;
-    var host=document.querySelector('.ap-acts')||document.querySelector('#view-app h1');
-    if(!host)return;
+    var host=document.querySelector('.ap-acts');
+    if(!host){
+      /* مفيش شريط أزرار في الصفحة: بنعمل حاوية تحت العنوان، مش جوه العنوان. */
+      var h1=document.querySelector('.ap-name')||document.querySelector('#view-app h1');
+      if(!h1||!h1.parentNode)return;
+      host=document.createElement('div');
+      host.className='ap-acts';
+      h1.parentNode.insertBefore(host,h1.nextSibling);
+    }
     var b=document.createElement('button');
     b.type='button';b.id='garageSave';b.className='btn btn-ghost btn-sm';
     b.style.marginInlineStart='8px';
