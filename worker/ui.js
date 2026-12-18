@@ -1542,6 +1542,53 @@ function paintPieces(){
     if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='متأكد؟';setTimeout(function(){if(b.isConnected){b.dataset.armed='0';b.textContent='حذف';}},4000);return;}
     CAR.pieces.splice(+b.getAttribute('data-pdel'),1);paintPieces();});});
 }
+
+/* شيت المورد: بنقرا حالة الشيت للعربية المفتوحة، وبعدين بنرفع الملف لو حب.
+   الرسالة بعد الرفع بالنص: الشيت وصل والبلاطة بتتجهز - مفيش وعد إن الرسمة
+   هتظهر لوحدها. */
+async function loadSheetState(id){
+  var st=document.getElementById('shstate');
+  var er=document.getElementById('sherr');
+  if(er)er.textContent='';
+  if(!st)return;
+  st.textContent='بقرا…';
+  var j;
+  try{j=await api('sheet?id='+encodeURIComponent(id));}catch(e){j=null;}
+  if(j&&j.ok&&j.sheet){
+    st.textContent='وصل شيت: '+j.sheet.filename+' · '+new Date(j.sheet.at).toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'})+' · البلاطة بتتجهز';
+  }else{
+    st.textContent='مفيش شيت مرفوع للعربية دي.';
+  }
+}
+document.getElementById('shsend').addEventListener('click',async function(){
+  var b=this;
+  var f=document.getElementById('shfile');
+  var busy=document.getElementById('shbusy');
+  var er=document.getElementById('sherr');
+  var st=document.getElementById('shstate');
+  er.textContent='';
+  if(!CAR.pending||!CAR.pending.id){er.textContent='اختار عربية الأول من البحث فوق.';return;}
+  if(!f||!f.files||!f.files[0]){er.textContent='اختار ملف الشيت الأول.';return;}
+  var file=f.files[0];
+  b.disabled=true;busy.textContent='برفع…';
+  var data;
+  try{
+    data=await new Promise(function(res,rej){
+      var rd=new FileReader();
+      rd.onload=function(){res(String(rd.result||'').split(',')[1]||'');};
+      rd.onerror=function(){rej(new Error('read'));};
+      rd.readAsDataURL(file);
+    });
+  }catch(e){b.disabled=false;busy.textContent='';er.textContent='مش قادر أقرا الملف ده.';return;}
+  var j;
+  try{j=await api('sheet',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:CAR.pending.id,filename:file.name,data:data})});}
+  catch(e){j=null;}
+  b.disabled=false;busy.textContent='';
+  if(!j||!j.ok){er.textContent=(j&&j.error)||'الرفع فشل. جرّب تاني.';return;}
+  st.textContent='الشيت وصل — البلاطة بتتجهز ('+file.name+')';
+  toast('الشيت وصل — البلاطة بتتجهز');
+});
+
 async function pickForPieces(r){
   var j=await api('cars/pieces?id='+encodeURIComponent(r.id));
   if(!j||!j.ok){toast((j&&j.error)||'مش عارف أقرا القطع');return;}
@@ -1552,6 +1599,7 @@ async function pickForPieces(r){
   document.getElementById('pcerr').textContent='';
   document.getElementById('pcpubout').className='pub';
   paintPieces();
+  loadSheetState(r.id);
   document.getElementById('pcedit').scrollIntoView({block:'start'});
 }
 document.getElementById('pcq').addEventListener('input',function(){
@@ -2069,8 +2117,38 @@ function permLabel(id){
   for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i].ar;
   return id;
 }
-var AREA_LABEL={cars:'العربيات',pieces:'قطع الكيت',photos:'صور الداخلية',featured:'الأكثر مبيعاً',reviews:'التقييمات',home:'أقسام الرئيسية',theme:'ألوان الموقع',fonts:'الخطوط',faq:'الأسئلة الشائعة',brands:'الماركات',slider:'السلايدر',gallery:'سابقة الأعمال',views:'العدّاد',account:'حسابي',team:'الفريق'};
+var AREA_LABEL={cars:'العربيات',pieces:'قطع الكيت',photos:'صور الداخلية',featured:'الأكثر مبيعاً',reviews:'التقييمات',home:'أقسام الرئيسية',theme:'ألوان الموقع',fonts:'الخطوط',faq:'الأسئلة الشائعة',brands:'الماركات',slider:'السلايدر',gallery:'سابقة الأعمال',views:'العدّاد',numbers:'الأرقام',account:'حسابي',team:'الفريق'};
+
+/* صفحة الأرقام: نداء واحد بيجيب كل حاجة، وكل رقم بيتحط في مكانه. */
+var NUMBERS_LOADED=false;
+async function loadNumbers(){
+  if(NUMBERS_LOADED)return;
+  NUMBERS_LOADED=true;
+  var set=function(id,v){var e=document.getElementById(id);if(e)e.textContent=v;};
+  var j;
+  try{j=await api('numbers');}catch(e){j=null;}
+  if(!j||!j.ok){
+    set('nnote','مش قادر أقرا الأرقام دلوقتي. جرّب تحديث الصفحة.');
+    ['n7','n30','nm','nw'].forEach(function(id){set(id,'—');});
+    return;
+  }
+  if(j.views){
+    set('n7',j.views.week.opens);
+    set('n30',j.views.month.opens);
+    set('n7d','على '+j.views.week.days+' يوم فيه بيانات');
+    set('n30d','على '+j.views.month.days+' يوم فيه بيانات');
+  }else{
+    set('n7','—');set('n30','—');
+    set('n7d',j.viewsError||'العدّاد مش متاح');
+  }
+  set('nm',j.models.catalogue);
+  set('nmb',(typeof j.models.plated==='number'?'منهم '+j.models.plated+' عليهم رسمة':'')+(j.models.panel?' · '+j.models.panel+' من اللوحة':''));
+  set('nw',(typeof j.warranty==='number'?j.warranty:'—'));
+  set('nnote','مرات النشر من اللوحة: '+(j.publish&&typeof j.publish.count==='number'?j.publish.count:'—')+' · النهاردة '+j.day);
+}
+
 function showArea(id){
+  if(id==='numbers')loadNumbers();
   [].forEach.call(document.querySelectorAll('.area'),function(a){a.classList.toggle('on',a.getAttribute('data-area')===id);});
   [].forEach.call(document.querySelectorAll('#anav [data-go]'),function(b){b.classList.toggle('on',b.getAttribute('data-go')===id);});
 }
@@ -2542,6 +2620,17 @@ border-radius:12px;padding:10px;background:var(--panel)}
       </div>
       <p class="err" id="pcerr"></p>
       <div class="pub" id="pcpubout"></div>
+      <div style="margin-top:22px;border-top:1px solid var(--line2);padding-top:16px">
+        <h2>شيت المورد</h2>
+        <p class="muted" style="margin:0 0 10px">لو الرسمة دي جاية من شيت المورد، ارفع الشيت هنا. بيتخزن مع العربية على السيرفر، ووصل إشعار إنه اتسلّم. البلاطة نفسها مش بتتعمل لوحدها — حد بياخد الشيت ويعملها، وبعدها بتظهر على الموقع.</p>
+        <input id="shfile" type="file" accept=".xlsx,.xls,.csv,.pdf,.png,.jpg,.jpeg" style="margin-bottom:8px">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <button class="primary" id="shsend" type="button">ارفع الشيت</button>
+          <span class="muted" id="shbusy"></span>
+        </div>
+        <p class="muted" id="shstate" style="margin-top:8px"></p>
+        <p class="err" id="sherr"></p>
+      </div>
     </div>
   </section>
   </div>
@@ -2906,6 +2995,19 @@ border-radius:12px;padding:10px;background:var(--panel)}
   </section>
   </div>
 
+  <div class="area" data-area="numbers">
+    <section class="card" data-perm="views.read">
+      <h2>الأرقام</h2>
+      <p class="muted" style="margin:0 0 12px">الزيارات في آخر ٧ أيام وآخر ٣٠ يوم، وعدد الموديلات، وعدد سجلات الضمان. كل رقم من مصدره، ولو مصدر مش مربوط بنقول مش عارف بدل ما نحط صفر.</p>
+      <div class="stats" id="nstats">
+        <div class="stat"><b id="n7">—</b><span>فتحة صفحة في ٧ أيام<em id="n7d"></em></span></div>
+        <div class="stat"><b id="n30">—</b><span>فتحة صفحة في ٣٠ يوم<em id="n30d"></em></span></div>
+        <div class="stat"><b id="nm">—</b><span>موديل في الكتالوج<em id="nmb"></em></span></div>
+        <div class="stat"><b id="nw">—</b><span>سجل ضمان<em>سجل العملاء، مش بيتنشر على الموقع</em></span></div>
+      </div>
+      <p class="muted" id="nnote" style="margin-top:10px"></p>
+    </section>
+  </div>
   <div class="area" data-area="views">
     <section class="card" data-perm="views.read">
       <h2>الحد اليومي</h2>

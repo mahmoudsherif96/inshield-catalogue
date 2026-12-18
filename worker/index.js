@@ -195,6 +195,9 @@ export const ROUTE_PERMS = {
   'POST warranty/save': ['cars.edit'],
   'POST warranty/delete': ['cars.edit'],
   'GET warranty/export': ['cars.edit'],
+  'GET numbers': ['views.read'],
+  'GET sheet': ['cars.pieces', 'cars.edit'],
+  'POST sheet': ['cars.pieces', 'cars.edit'],
   'GET gallery': ['gallery.edit', 'gallery.publish'],
   'POST gallery/draft': ['gallery.edit'],
   'POST gallery/reset': ['gallery.edit'],
@@ -2233,6 +2236,49 @@ async function api(request, env, url) {
 
   /* لوحة الحد اليومي: الزيارات النهاردة، والحد اللي بيقف عنده الموقع، واستهلاكنا
      إحنا. كل الأرقام من عدّادنا، وده مكتوب على الكارت نفسه. */
+  /* صفحة الأرقام: الزيارات في ٧ و٣٠ يوم، وعدد الموديلات، وعدد سجلات الضمان.
+     كل رقم من مصدره: الزيارات من عدّادنا، الموديلات من الكتالوج والمانيفست،
+     والضمان من سجله. لو العدّاد مش مربوط بنقول كده، مش صفر. */
+  if (path === 'numbers' && method === 'GET') {
+    const cat = await assetJson(env, request, '/assets/data/catalogue.json').catch(function () { return null; });
+    const manDoc = await assetJson(env, request, '/assets/data/pages-manifest.json').catch(function () { return null; });
+    let catalogue = 0;
+    ((cat && cat.brands) || []).forEach(function (b) { catalogue += (b.models || []).length; });
+    const plated = manDoc && manDoc.pages ? manDoc.pages.length : null;
+    const live = await readLive(env).catch(function () { return { models: [] }; });
+    const panelRows = (live.models || []).length;
+    let warranty = null;
+    try { warranty = (await warrantyList(env)).length; } catch (e) { warranty = null; }
+    let views = null, viewsError = null;
+    if (!env.VIEWS) {
+      viewsError = 'العدّاد مش مربوط على السيرفر';
+    } else {
+      try {
+        const stub = env.VIEWS.get(env.VIEWS.idFromName('v1'));
+        const d = await stub.fetch('https://views/days?n=30').then(function (r) { return r.json(); });
+        const days = (d && d.days) || [];
+        const sum = function (n) {
+          const tail = days.slice(-n);
+          return {
+            days: tail.length,
+            opens: tail.reduce(function (a, x) { return a + (x.opens || 0); }, 0),
+            taps: tail.reduce(function (a, x) { return a + (x.taps || 0); }, 0)
+          };
+        };
+        views = { week: sum(7), month: sum(30), busiest: (d && d.busiest) || null };
+      } catch (e) { viewsError = 'العدّاد مش راضي يرد دلوقتي'; }
+    }
+    return jsonResp({
+      ok: true,
+      models: { catalogue: catalogue, plated: plated, panel: panelRows },
+      warranty: warranty,
+      views: views,
+      viewsError: viewsError,
+      publish: { count: Number(await env.CATALOGUE_KV.get('admin:publish:count')) || 0, last: await kvJson(env, 'admin:publish:last').catch(function () { return null; }) },
+      day: utcDay()
+    });
+  }
+
   if (path === 'quota' && method === 'GET') {
     if (!env.VIEWS) return jsonResp({ ok: false, error: 'العدّاد مش مربوط على السيرفر' }, 503);
     const day = utcDay();
@@ -2984,6 +3030,33 @@ async function api(request, env, url) {
       fromDraft: !!draft,
       editedAt: hit.model.piecesEditedAt || null
     });
+  }
+
+  /* شيت المورد: بنستقبل الملف وبنحفظه مع العربية، وبنقول الحقيقة: الشيت وصل
+     والبلاطة بتتجهز. مفيش هنا تركيب تلقائي للرسمة - الكومبوزر مش شغال على
+     السيرفر، ولازم حد ياخد الشيت ويعمل البلاطة. الرسالة بتقول كده بالنص. */
+  if (path === 'sheet' && method === 'GET') {
+    const id = String(url.searchParams.get('id') || '');
+    if (!id) return jsonResp({ ok: false, error: 'مفيش عربية' }, 400);
+    const doc = await kvJson(env, 'sheet:' + id);
+    return jsonResp({ ok: true, sheet: doc || null });
+  }
+  if (path === 'sheet' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    let body = {};
+    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات غير مقروءة' }, 400); }
+    const id = String((body && body.id) || '').trim();
+    const filename = String((body && body.filename) || '').replace(/[^\w.\- ]/g, '').slice(0, 120);
+    const data = String((body && body.data) || '');
+    if (!id) return jsonResp({ ok: false, error: 'اختار العربية الأول' }, 400);
+    if (!filename) return jsonResp({ ok: false, error: 'اختار ملف الشيت' }, 400);
+    if (!data) return jsonResp({ ok: false, error: 'الملف فاضي' }, 400);
+    const bytes = Math.floor(data.length * 3 / 4);
+    if (bytes > 8 * 1024 * 1024) return jsonResp({ ok: false, error: 'الملف أكبر من ٨ ميجا. صغّره وارفع تاني.' }, 413);
+    const doc = { id: id, filename: filename, bytes: bytes, at: new Date().toISOString(), receivedBy: session.user.user };
+    await env.CATALOGUE_KV.put('sheet:' + id, JSON.stringify(doc));
+    await env.CATALOGUE_KV.put('sheetfile:' + id, data);
+    return jsonResp({ ok: true, sheet: doc, message: 'الشيت وصل — البلاطة بتتجهز' });
   }
 
   if (path === 'cars/pieces/draft' && method === 'POST') {
