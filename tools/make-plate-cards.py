@@ -81,7 +81,10 @@ def find_legend_top(mask):
 
 
 def card(plate_path, outdir):
-    handle = os.path.basename(plate_path).replace("-plate-1116.png", "").replace(".png", "")
+    handle = os.path.basename(plate_path).replace("-plate-1116.png", "").replace("-plate-1116.webp", "")
+    for ext in (".png", ".webp", ".jpg", ".jpeg"):
+        if handle.lower().endswith(ext):
+            handle = handle[: -len(ext)]
     im = Image.open(plate_path).convert("RGB")
     a = np.asarray(im).astype(np.int16)
     edge = np.concatenate([a[:6].reshape(-1, 3), a[-6:].reshape(-1, 3),
@@ -117,6 +120,16 @@ def card(plate_path, outdir):
     guard = 0
     while top < PLATE - BAND and guard < 40 and mask[top:top + 4].mean() * 100 > 0.8:
         top += 8
+        guard += 1
+    # الحافة اللي تحت: آخر ١٢ صف من البطاقة لازم يكونوا أرضية نضيفة. لو فيهم حبر
+    # (سطر ليجند بدأ جوّه الشريط) بنرفع الشريط لحد ما ينضفوا - عشان مفيش بطاقة
+    # تنتهي في نص كلمة، حتى لو الليجند طالع فوق شوية.
+    guard = 0
+    while top > 0 and guard < 60:
+        tail = mask[top + BAND - 12:top + BAND].mean() * 100
+        if tail < 0.05:
+            break
+        top -= 8
         guard += 1
     base = im.crop((0, top, PLATE, top + BAND)).resize((CW, CH), Image.LANCZOS)
     card = mark(base)
