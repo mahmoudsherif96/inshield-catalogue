@@ -2479,12 +2479,16 @@ async function api(request, env, url) {
       aggregate: { rating: rj.rating, count: rj.count, listing: rj.listing || gj.listing || '', url: rj.url || '', readAt: rj.readAt || '' },
       cards: (gj.reviews || []).map((c) => ({ id: c.id || '', name: c.name || '', rating: c.rating, date: c.date || '', text: c.text == null ? '' : c.text }))
     };
-    /* الأرقام المنشورة من اللوحة بتيجي من التخزين؛ الكروت من ملف جوجل. */
+    /* الأرقام والكروت المنشورين من اللوحة بتيجوا من التخزين، وإلا ملفات الريبو. */
     const pubRev = await publishedArea(env, 'reviews');
     const published = pubRev && pubRev.rating !== undefined
       ? { rating: pubRev.rating, count: pubRev.count, listing: pubRev.listing || shipped.aggregate.listing, url: pubRev.url || '', readAt: pubRev.readAt || '' }
       : null;
-    const effective = { aggregate: published || shipped.aggregate, cards: shipped.cards };
+    const pubG = await publishedArea(env, 'googleReviews');
+    const pubCards = pubG && Array.isArray(pubG.reviews)
+      ? pubG.reviews.map((c) => ({ id: c.id || '', name: c.name || '', rating: c.rating, date: c.date || '', text: c.text == null ? '' : c.text }))
+      : null;
+    const effective = { aggregate: published || shipped.aggregate, cards: pubCards || shipped.cards };
     const draftDoc = await kvJson(env, 'reviews:draft');
     const draft = draftDoc && draftDoc.aggregate ? draftDoc : null;
     return jsonResp({
@@ -2556,7 +2560,13 @@ async function api(request, env, url) {
       { path: 'assets/data/google-reviews.json', content: JSON.stringify(built.googleJson, null, 2) + '\n' }
     ];
     if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
-    await writePublished(env, { reviews: built.reviewsJson }, { reviews: await baseHash(docContent(await assetJson(env, request, '/assets/data/reviews.json'))) });
+    /* الكروت بتتحفظ في التخزين زي الأرقام. قبل كده كانت بتروح للريبو بس،
+       والكوميت بيفشل من غير توكن، فكان العميل بيعدّل كارت ويضغط انشر وما
+       بيحصلش حاجة ولا بيشوف خطأ — الأرقام بس اللي كانت بتتغير. */
+    await writePublished(env, { reviews: built.reviewsJson, googleReviews: built.googleJson }, {
+      reviews: await baseHash(docContent(await assetJson(env, request, '/assets/data/reviews.json'))),
+      googleReviews: await baseHash(docContent(await assetJson(env, request, '/assets/data/google-reviews.json')))
+    });
     let commit = null, commitError = null;
     try { commit = await commitFiles(env, 'InShield admin: التقييمات من اللوحة', files); }
     catch (e) { commitError = String((e && e.message) || e); }
@@ -3224,6 +3234,8 @@ async function handleRequest(request, env, ctx) {
       if (path === '/assets/data/catalogue.json') return await mergedCatalogue(env, request);
       if (path === '/assets/data/gallery.json') return await mergedPublished(env, request, 'gallery');
       if (path === '/assets/data/reviews.json') return await mergedPublished(env, request, 'reviews');
+      /* الكروت: نفس الحكاية، ملف تاني بيقراه السكربت في المتصفح. */
+      if (path === '/assets/data/google-reviews.json') return await mergedPublished(env, request, 'googleReviews');
       if (path === '/assets/data/pages-manifest.json') return await mergedPages(env, request);
       /* الصفحات بقت مسارات حقيقية: نفس الـshell بعنوان ووصف مكتوبين في الHTML. */
       if (request.method === 'GET' && isRoutePath(path)) return await serveRoute(env, request, url);
