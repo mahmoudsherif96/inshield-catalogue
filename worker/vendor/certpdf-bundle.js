@@ -4795,7 +4795,7 @@ var buildWordBreakRegex = function(wordBreaks) {
 };
 var breakTextIntoLines = function(text, wordBreaks, maxWidth, computeWidthOfText) {
   var regex2 = buildWordBreakRegex(wordBreaks);
-  var words = cleanText(text).match(regex2);
+  var words2 = cleanText(text).match(regex2);
   var currLine = "";
   var currWidth = 0;
   var lines = [];
@@ -4805,8 +4805,8 @@ var breakTextIntoLines = function(text, wordBreaks, maxWidth, computeWidthOfText
     currLine = "";
     currWidth = 0;
   };
-  for (var idx4 = 0, len5 = words.length; idx4 < len5; idx4++) {
-    var word = words[idx4];
+  for (var idx4 = 0, len5 = words2.length; idx4 < len5; idx4++) {
+    var word = words2[idx4];
     if (isNewlineChar(word)) {
       pushCurrLine();
     } else {
@@ -15990,11 +15990,11 @@ var computeFontSize = function(lines, font, bounds, multiline) {
     for (var lineIdx = 0, lineLen = lines.length; lineIdx < lineLen; lineIdx++) {
       linesUsed += 1;
       var line = lines[lineIdx];
-      var words = line.split(" ");
+      var words2 = line.split(" ");
       var spaceInLineRemaining = bounds.width;
-      for (var idx4 = 0, len5 = words.length; idx4 < len5; idx4++) {
+      for (var idx4 = 0, len5 = words2.length; idx4 < len5; idx4++) {
         var isLastWord = idx4 === len5 - 1;
-        var word = isLastWord ? words[idx4] : words[idx4] + " ";
+        var word = isLastWord ? words2[idx4] : words2[idx4] + " ";
         var widthOfWord = font.widthOfTextAtSize(word, fontSize);
         spaceInLineRemaining -= widthOfWord;
         if (spaceInLineRemaining <= 0) {
@@ -52361,7 +52361,6 @@ var GREEN = rgb(0.12, 0.55, 0.27);
 var LINE = rgb(0.91, 0.94, 0.92);
 var BAND = rgb(0.04, 0.06, 0.05);
 var AR = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
-var LAT = /[0-9A-Za-z\u00C0-\u024F]/;
 var fontCache2 = {};
 async function bytes(env2, request, name5) {
   if (fontCache2[name5]) return fontCache2[name5];
@@ -52371,62 +52370,54 @@ async function bytes(env2, request, name5) {
   fontCache2[name5] = b;
   return b;
 }
-function runs(text) {
-  const out = [];
-  let cur = "", cls = null, pending = "";
-  for (const ch of String(text == null ? "" : text)) {
-    const c = AR.test(ch) ? "ar" : LAT.test(ch) ? "la" : "nu";
-    if (c === "nu") {
-      pending += ch;
-      continue;
-    }
-    if (!cur) {
-      cls = c;
-      cur = pending + ch;
-      pending = "";
-      continue;
-    }
-    if (c === cls) {
-      cur += pending + ch;
-      pending = "";
-      continue;
-    }
-    out.push([cur, cls]);
-    cur = pending + ch;
-    cls = c;
-    pending = "";
-  }
-  if (cur) out.push([cur + pending, cls || "ar"]);
-  else if (pending) out.push([pending, "ar"]);
-  return out;
+function words(text) {
+  return String(text == null ? "" : text).split(/\s+/).filter(function(w) {
+    return w.length;
+  });
 }
 function makeKit(page, ar, arB, la, laB) {
   const font = (kind, bold) => kind === "ar" ? bold ? arB : ar : bold ? laB : la;
-  const width = (t2, kind, size, bold) => font(kind, bold).widthOfTextAtSize(t2, size);
+  const gap = (size) => ar.widthOfTextAtSize(" ", size);
   function rtl(text, xRight, y, size, opts) {
     const o = opts || {};
-    let x = xRight;
-    for (const [t2, kind] of runs(text)) {
-      const w = width(t2, kind, size, o.bold);
-      page.drawText(t2, { x: x - w, y, size, font: font(kind, o.bold), color: o.color || INK });
-      x -= w;
+    const color = o.color || INK;
+    const t2 = String(text == null ? "" : text);
+    if (!AR.test(t2)) {
+      const f = font("la", o.bold);
+      const w = f.widthOfTextAtSize(t2, size);
+      page.drawText(t2, { x: xRight - w, y, size, font: f, color });
+      return xRight - w;
     }
+    let x = xRight;
+    words(t2).forEach(function(w, i4) {
+      if (i4) x -= gap(size);
+      const f = font(AR.test(w) ? "ar" : "la", o.bold);
+      const wpx = f.widthOfTextAtSize(w, size);
+      page.drawText(w, { x: x - wpx, y, size, font: f, color });
+      x -= wpx;
+    });
     return x;
-  }
-  function rtlAt(text, xLeft, y, size, opts) {
-    return rtl(text, xLeft + rtlWidth(text, size, opts), y, size, opts);
   }
   function rtlWidth(text, size, opts) {
     const o = opts || {};
+    const t2 = String(text == null ? "" : text);
+    if (!AR.test(t2)) return font("la", o.bold).widthOfTextAtSize(t2, size);
+    const ws = words(t2);
     let w = 0;
-    for (const [t2, kind] of runs(text)) w += width(t2, kind, size, o.bold);
+    ws.forEach(function(x, i4) {
+      if (i4) w += gap(size);
+      w += font(AR.test(x) ? "ar" : "la", o.bold).widthOfTextAtSize(x, size);
+    });
     return w;
+  }
+  function rtlAt(text, xLeft, y, size, opts) {
+    return rtl(text, xLeft + rtlWidth(text, size, opts), y, size, opts);
   }
   function ltr(text, x, y, size, opts) {
     const o = opts || {};
     page.drawText(String(text), { x, y, size, font: font("la", o.bold), color: o.color || INK });
   }
-  return { rtl, rtlAt, ltr, rtlWidth, width };
+  return { rtl, rtlAt, ltr, rtlWidth, width: (t2, kind, size, bold) => font(kind, bold).widthOfTextAtSize(t2, size) };
 }
 async function buildCertPdf(env2, request, d) {
   const [ar, arB, la, laB] = await Promise.all([

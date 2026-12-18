@@ -33,55 +33,58 @@ async function bytes(env, request, name) {
 
 /* تقسيم السطر لِقطع عربي/لاتيني. علامات الترقيم والمسافات بتفضل مع القطعة
    اللي قبلها، عشان المسافة تتحسب في مكانها. */
-function runs(text) {
-  /* المسافات وعلامات الترقيم بتلزق في القطعة اللي بعدها، لأن السطر بيتقرا من
-     اليمين: مسافة قبل كلمة عربية لازم تتحسب على يمينها مش على شمال الكلمة اللي
-     قبلها، وإلا الكلمة ورقمها يلزقوا في بعض. */
-  const out = [];
-  let cur = '', cls = null, pending = '';
-  for (const ch of String(text == null ? '' : text)) {
-    const c = AR.test(ch) ? 'ar' : (LAT.test(ch) ? 'la' : 'nu');
-    if (c === 'nu') { pending += ch; continue; }
-    if (!cur) { cls = c; cur = pending + ch; pending = ''; continue; }
-    if (c === cls) { cur += pending + ch; pending = ''; continue; }
-    out.push([cur, cls]); cur = pending + ch; cls = c; pending = '';
-  }
-  if (cur) out.push([cur + pending, cls || 'ar']);
-  else if (pending) out.push([pending, 'ar']);
-  return out;
+/* المسافة بتتحسب بين الكلمات كمسافة حقيقية، مش كحرف جوّه سطر عربي: المتصفح
+   والخطوط بيقلموا المسافة اللي في آخر السطر، فكانت الكلمة ورقمها يلزقوا. */
+function words(text) {
+  return String(text == null ? '' : text).split(/\s+/).filter(function (w) { return w.length; });
 }
 
 function makeKit(page, ar, arB, la, laB) {
   const font = (kind, bold) => (kind === 'ar' ? (bold ? arB : ar) : (bold ? laB : la));
-  const width = (t, kind, size, bold) => font(kind, bold).widthOfTextAtSize(t, size);
+  const gap = (size) => ar.widthOfTextAtSize(' ', size);
 
-  /* سطر عربي بيبدأ من اليمين: القطع بتترص من اليمين للشمال */
+  /* سطر بيبدأ من اليمين: لو فيه عربي، كل كلمة بتترسم لوحدها من اليمين للشمال؛
+     ولو لاتيني بالكامل (تاريخ أو موديل) بيتكتب سطر واحد زي ما هو. */
   function rtl(text, xRight, y, size, opts) {
     const o = opts || {};
-    let x = xRight;
-    for (const [t, kind] of runs(text)) {
-      const w = width(t, kind, size, o.bold);
-      page.drawText(t, { x: x - w, y: y, size: size, font: font(kind, o.bold), color: o.color || INK });
-      x -= w;
+    const color = o.color || INK;
+    const t = String(text == null ? '' : text);
+    if (!AR.test(t)) {
+      const f = font('la', o.bold);
+      const w = f.widthOfTextAtSize(t, size);
+      page.drawText(t, { x: xRight - w, y: y, size: size, font: f, color: color });
+      return xRight - w;
     }
+    let x = xRight;
+    words(t).forEach(function (w, i) {
+      if (i) x -= gap(size);
+      const f = font(AR.test(w) ? 'ar' : 'la', o.bold);
+      const wpx = f.widthOfTextAtSize(w, size);
+      page.drawText(w, { x: x - wpx, y: y, size: size, font: f, color: color });
+      x -= wpx;
+    });
     return x;
-  }
-  /* عربي متسند على الشمال: بيتحسب عرضه وبعدين يترسم من اليمين */
-  function rtlAt(text, xLeft, y, size, opts) {
-    return rtl(text, xLeft + rtlWidth(text, size, opts), y, size, opts);
   }
   function rtlWidth(text, size, opts) {
     const o = opts || {};
+    const t = String(text == null ? '' : text);
+    if (!AR.test(t)) return font('la', o.bold).widthOfTextAtSize(t, size);
+    const ws = words(t);
     let w = 0;
-    for (const [t, kind] of runs(text)) w += width(t, kind, size, o.bold);
+    ws.forEach(function (x, i) {
+      if (i) w += gap(size);
+      w += font(AR.test(x) ? 'ar' : 'la', o.bold).widthOfTextAtSize(x, size);
+    });
     return w;
   }
-  /* سطر لاتيني من الشمال */
+  function rtlAt(text, xLeft, y, size, opts) {
+    return rtl(text, xLeft + rtlWidth(text, size, opts), y, size, opts);
+  }
   function ltr(text, x, y, size, opts) {
     const o = opts || {};
     page.drawText(String(text), { x: x, y: y, size: size, font: font('la', o.bold), color: o.color || INK });
   }
-  return { rtl, rtlAt, ltr, rtlWidth, width };
+  return { rtl, rtlAt, ltr, rtlWidth, width: (t, kind, size, bold) => font(kind, bold).widthOfTextAtSize(t, size) };
 }
 
 export async function buildCertPdf(env, request, d) {
