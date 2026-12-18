@@ -2153,6 +2153,10 @@ async function api(request, env, url) {
     /* النشر في التخزين الأول: الموقع بيقرا gallery.json من العامل، فالتغيير
        بيبان من غير كوميت. الكوميت بقى مرآة بتتحاول بعده. */
     if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    /* الملف اللي في الريبو وقت النشر: البصمة بتسجّل الحالة اللي الكوميت المفروض
+       يوصلها، فاللوحة تعرف تقول إن في تعديل لسه ما وصلش للريبو. لازم يتقرا هنا،
+       جوه نفس البلوك — اللي في قراءة السابقة كان في سكوب تاني وبيوقع بخطأ. */
+    const shippedDoc = await assetJson(env, request, '/assets/data/gallery.json');
     await writePublished(env, { gallery: doc }, { gallery: await baseHash(docContent(shippedDoc)) });
     let commit = null, commitError = null;
     try { commit = await commitFiles(env, 'InShield admin: سابقة الأعمال من اللوحة', files); }
