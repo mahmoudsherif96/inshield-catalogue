@@ -3657,6 +3657,10 @@
       '<a class="ki-act is-tel" data-tel href="#" aria-label="' + esc(t('cta.call')) + '">' + ICON.call + '</a>' +
       '<a class="ki-act is-fb" data-fb href="#" rel="noopener" target="_blank" aria-label="' + esc(t('cta.facebook')) + '">' + ICON.fb + '</a>' +
       '</div>' +
+      /* نفس بلوك الإنجليزي اللي السيرفر بيبعته. من غيره الصفحة اللي جوجل
+         بيرسمها بالجافاسكريبت بتفقد النص الإنجليزي، لأن الراوتر بيستبدل
+         صفحة السيرفر بالكامل بالـview ده. */
+      kitEnBlock(b, m, pieceTotal(m.pieces), yrs) +
       '</div>';
   }
 
@@ -4467,6 +4471,16 @@
     if (k === 2) return 'قطعتين مقصوصتين';
     if (k >= 3 && k <= 10) return k + ' قطع مقصوصة';
     return k + ' قطعة مقصوصة';
+  }
+
+  /* بلوك «In English» في آخر صفحة الكيت — نفس نص السيرفر بالحرف. */
+  function kitEnBlock(b, m, n, yrs) {
+    var nm = b.name + ' ' + m.name;
+    var title = 'Interior protection kit for ' + nm + (yrs ? ' ' + yrs : '') + (n ? ' — ' + n + ' pieces' : '');
+    var some = (m.pieces || []).slice(0, 3).map(function (pc) { return pc.en || ''; }).filter(Boolean).join(', ');
+    return '<section class="ap-en-foot" lang="en"><h2>In English</h2><p>' +
+      esc(title) + (some ? ': ' + esc(some) + '.' : '.') + ' ' +
+      'Pre-cut TPU film, clear and self-healing, cut to the exact model and year. Shipped across Egypt and fitted at your door. Ask for your kit on WhatsApp.</p></section>';
   }
 
   function setPageMeta() {
