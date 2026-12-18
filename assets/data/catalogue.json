@@ -60365,17 +60365,17 @@
      ]
     },
     {
-     "id": "mitsubishi-eclipse-cross-2020-2026",
+     "id": "mitsubishi-eclipse-cross-2020-2025",
      "name": "Eclipse Cross",
-     "ar": "طقم الحماية الداخلية ميتسوبيشي إكليبس كروس موديلات 2020-2026",
+     "ar": "طقم الحماية الداخلية ميتسوبيشي إكليبس كروس موديلات 2020-2025",
      "years": [
       [
        2020,
-       2026
+       2025
       ]
      ],
      "trims": [],
-     "handle": "mitsubishi-eclipse-cross-interior-protection-2020-2026",
+     "handle": "mitsubishi-eclipse-cross-interior-protection-2020-2025",
      "status": "has_diagram",
      "sheet": "https://cdn.shopify.com/s/files/1/0318/5737/7325/files/MitEclapce01.MAPwebver01.png?v=1704364040",
      "gap": "",
@@ -60383,56 +60383,88 @@
       {
        "v": "",
        "yf": 2020,
-       "yt": 2026,
+       "yt": 2025,
        "draw": [],
        "conf": [],
-       "handle": "mitsubishi-eclipse-cross-interior-protection-2020-2026",
+       "handle": "mitsubishi-eclipse-cross-interior-protection-2020-2025",
        "pieces": [
         {
          "n": "1",
          "en": "Display Screen",
-         "ar": "الشاشة الرئيسية"
+         "ar": "الشاشة الرئيسية",
+         "canonical": "Display Screen"
         },
         {
          "n": "2",
          "en": "Dashboard",
-         "ar": "العدادات"
+         "ar": "العدادات",
+         "canonical": "Dashboard"
         },
         {
-         "n": "3",
+         "n": "3-5",
          "en": "Center Console",
-         "ar": "الكونسول الوسطي"
+         "ar": "الكونسول الوسطي",
+         "canonical": "Center Console"
         },
         {
-         "n": "4-7",
+         "n": "6-8",
+         "en": "Dashboard Trim",
+         "ar": "التابلو",
+         "canonical": "Dashboard Trim"
+        },
+        {
+         "n": "9",
+         "en": "Steering Wheel Trim",
+         "ar": "عجلة القيادة",
+         "canonical": "Steering Wheel Trim"
+        },
+        {
+         "n": "10-13",
          "en": "Door Trim",
-         "ar": "الابواب"
+         "ar": "الابواب",
+         "canonical": "Door Trim"
         }
        ],
        "piecesFrom": "lane-f.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/mitsubishi-eclipse-cross-2020-2026.jpg",
+     "interior": "assets/img/interiors/mitsubishi-eclipse-cross-2020-2025.jpg",
      "pieces": [
       {
        "n": "1",
        "en": "Display Screen",
-       "ar": "الشاشة الرئيسية"
+       "ar": "الشاشة الرئيسية",
+       "canonical": "Display Screen"
       },
       {
        "n": "2",
        "en": "Dashboard",
-       "ar": "العدادات"
+       "ar": "العدادات",
+       "canonical": "Dashboard"
       },
       {
-       "n": "3",
+       "n": "3-5",
        "en": "Center Console",
-       "ar": "الكونسول الوسطي"
+       "ar": "الكونسول الوسطي",
+       "canonical": "Center Console"
       },
       {
-       "n": "4-7",
+       "n": "6-8",
+       "en": "Dashboard Trim",
+       "ar": "التابلو",
+       "canonical": "Dashboard Trim"
+      },
+      {
+       "n": "9",
+       "en": "Steering Wheel Trim",
+       "ar": "عجلة القيادة",
+       "canonical": "Steering Wheel Trim"
+      },
+      {
+       "n": "10-13",
        "en": "Door Trim",
-       "ar": "الابواب"
+       "ar": "الابواب",
+       "canonical": "Door Trim"
       }
      ]
     },
