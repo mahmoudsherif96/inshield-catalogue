@@ -1,9 +1,9 @@
 # Rows that must not be rebuilt
 
-Nine rows whose badge map carries fewer components than the page has pieces.
-Their live plates are **correct as served** and name every piece. They are
-listed here because rebuilding one of them with the current composer silently
-loses badges, and on the worst of them loses the whole legend as well.
+Ten rows whose live plates are **correct as served** and must not be rebuilt.
+Nine of them because their badge map carries fewer components than the page has
+pieces; the tenth because a stage of the composer erases ink after it has been
+drawn. Two different causes, one rule: do not rebuild any of them yet.
 
 **Do not rebuild any row on this list until the badge finder is fixed.** This is
 a standing constraint, not a task: nothing queues a rebuild of these rows, and a
@@ -20,6 +20,7 @@ future run should trip over this file rather than rediscover it.
 | `bmw-m5-cs-2025` | `assets/img/pages/bmw-m5-cs-2025-interior-protection-kit.webp` | 12 | 13 |
 | `kia-stinger-2019-2020` | `assets/img/pages/kia-stinger-interior-protection-kit-2019-2020.webp` | 14 | 15 |
 | `rolls-royce-ghost-2018` | `assets/img/pages/rolls-royce-ghost-protection-kit-2018.webp` | 16 | 17 |
+| `skoda-octavia-a8-2021-2026` (handle `so-interior-protection-kit-2021-2026`) | `assets/img/pages/so-interior-protection-kit-2021-2026.webp` | not a map fault - see below | 7 |
 
 ## Why a short map is invisible until someone rebuilds
 
@@ -51,6 +52,25 @@ committed, so there is no second image here to look at. If it is needed as a
 reference, ask for it from the drawings lane and add it beside this file rather
 than rebuilding the row to reproduce it.
 
+## The tenth row is a different fault: the recentre erased the legend
+
+`skoda-octavia-a8-2021-2026` (served as `so-interior-protection-kit-2021-2026`)
+is on this list for a reason that has nothing to do with the badge map. Its
+legend was drawn correctly - band y 876-1062 on a 1116 plate, seven entries, every
+box inside the band and inside the plate - and then the **vertical recentre**
+shifted the band and dropped the last two rows on the way out. Measured on that
+plate: 38,489 light pixels before the recentre, 33,474 after, so 4,991 pixels of
+legend lost in a single stage.
+
+The recentre had been running by default since it was backed out for the ID6 and
+Honda plates, so it may have been quietly damaging plates nobody looked at. The
+guard now in the composer states one rule - the shift may move ink, never lose
+it, and the recentre is reverted when the pixel count drops - but until that
+class fix has its read-back and width test, the row stays on this list.
+
+**Do not re-enable the recentre without that guard.** A stage that can silently
+delete a legend is not worth the centring it buys.
+
 ## What to do instead of rebuilding
 
 1. Look at the live plate at 1:1 before assuming anything is wrong with a row.
@@ -59,9 +79,22 @@ than rebuilding the row to reproduce it.
 3. If the finder cannot be fixed now, leave the row as it is. A plate missing a
    badge is a worse lie than a plate whose legend repeats an entry.
 
+## Rows that came off this list
+
+`changan-uni-v-2022-2026-pre-cut-film` was on it and is not any more. Its rebuild
+used to lose the whole 7-10 Door Trim row and clip entry 3's Arabic to الكنسا.
+That turned out to be the same recentre fault: with the guard reverting the
+shift, the rebuild now carries all six entries and entry 3 reads الكونسول
+الوسطي whole. The new plate is live.
+
 ## Not this file's business
 
 Eleven further rows have the opposite shape - a map with *more* components than
 the page has pieces - which shows as a duplicated numeral on the live plate.
 That is a different class with its own work; it is not a rebuild block and none
 of those rows are listed here.
+
+The two causes on this list are not the same fix. Nine rows are waiting on the
+badge finder; `skoda-octavia-a8` is waiting on the recentre guard plus the
+read-back and width test. Fixing one does not clear the other, and a future run
+that reads "badge map" as the only cause will rebuild a row it should not.
