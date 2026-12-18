@@ -124,12 +124,16 @@ def card(plate_path, outdir):
     # الحافة اللي تحت: آخر ١٢ صف من البطاقة لازم يكونوا أرضية نضيفة. لو فيهم حبر
     # (سطر ليجند بدأ جوّه الشريط) بنرفع الشريط لحد ما ينضفوا - عشان مفيش بطاقة
     # تنتهي في نص كلمة، حتى لو الليجند طالع فوق شوية.
+    # الحافة اللي تحت: البطاقة لازم تنتهي على أرضية نضيفة. بنشترط إن آخر ٢٤ صف
+    # جوّه الشريط يكونوا نضيفين، وإن أول ١٢ صف بعد نهاية الشريط برضه نضيفين -
+    # عشان سطر ليجند يبدأ بالظبط عند الحافة ما يتقصّش.
     guard = 0
-    while top > 0 and guard < 60:
-        tail = mask[top + BAND - 12:top + BAND].mean() * 100
-        if tail < 0.05:
+    while top > 0 and guard < 80:
+        tail = mask[top + BAND - 24:top + BAND].mean() * 100
+        after = mask[top + BAND:min(PLATE, top + BAND + 12)].mean() * 100 if top + BAND < PLATE else 0
+        if tail < 0.01 and after < 0.01:
             break
-        top -= 8
+        top -= 6
         guard += 1
     base = im.crop((0, top, PLATE, top + BAND)).resize((CW, CH), Image.LANCZOS)
     card = mark(base)
