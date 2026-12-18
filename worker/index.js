@@ -171,6 +171,7 @@ export const ROUTE_PERMS = {
   'POST taps/clear': ['views.read'],
   'GET day-rows': ['views.read'],
   'GET quota': ['views.read'],
+  'GET analytics': ['views.read'],
   'GET slides': ['slider.edit', 'slider.publish'],
   'POST slides/draft': ['slider.edit'],
   'POST slides/reset': ['slider.edit'],
@@ -2064,6 +2065,53 @@ async function api(request, env, url) {
       commitError = 'توكن GitHub مش متظبط، فالنسخة في الريبو ما اتكتبتش';
     }
     return jsonResp({ ok: true, commit: commit, commitError: commitError, fonts: fonts, publishedAt: doc.updated });
+  }
+
+  /* Web Analytics من كلاودفلير: الأرقام اللي البيكون بيبعتها، مش عدّادنا.
+     قراية بس من GraphQL، والتوكن مخزّن كسيكرت في الوركر. أي فشل بيرجع
+     ok:false مع السبب — الكارت بيقول مش عارف، مش صفر. */
+  if (path === 'analytics' && method === 'GET') {
+    if (!env.CF_ANALYTICS_TOKEN) return jsonResp({ ok: false, error: 'توكن التحليلات مش متظبط' }, 503);
+    const days = url.searchParams.get('days') === '7' ? 7 : 1;
+    const now = Date.now();
+    const from = new Date(now - (days - 1) * 864e5).toISOString().slice(0, 10);
+    const to = new Date(now).toISOString().slice(0, 10);
+    const acct = env.CF_ANALYTICS_ACCOUNT || '05c8b21915ac24240b44db40dc84da85';
+    const q = 'query($a:String!,$f:Date!,$t:Date!){ viewer { accounts(filter:{accountTag:$a}) {'
+      + ' all: rumPageloadEventsAdaptiveGroups(limit:1, filter:{date_geq:$f, date_leq:$t}) { count sum { visits } }'
+      + ' byReferer: rumPageloadEventsAdaptiveGroups(limit:8, filter:{date_geq:$f, date_leq:$t}, orderBy:[count_DESC]) { count dimensions { refererHost } }'
+      + ' byPath: rumPageloadEventsAdaptiveGroups(limit:8, filter:{date_geq:$f, date_leq:$t}, orderBy:[count_DESC]) { count dimensions { requestPath } }'
+      + ' byCountry: rumPageloadEventsAdaptiveGroups(limit:6, filter:{date_geq:$f, date_leq:$t}, orderBy:[count_DESC]) { count dimensions { countryName } }'
+      + ' byDevice: rumPageloadEventsAdaptiveGroups(limit:5, filter:{date_geq:$f, date_leq:$t}, orderBy:[count_DESC]) { count dimensions { deviceType } }'
+      + ' byBrowser: rumPageloadEventsAdaptiveGroups(limit:5, filter:{date_geq:$f, date_leq:$t}, orderBy:[count_DESC]) { count dimensions { userAgentBrowser } }'
+      + ' } } }';
+    let d = null, errText = null;
+    try {
+      const r = await fetch('https://api.cloudflare.com/client/v4/graphql', {
+        method: 'POST',
+        headers: { authorization: 'Bearer ' + env.CF_ANALYTICS_TOKEN, 'content-type': 'application/json' },
+        body: JSON.stringify({ query: q, variables: { a: acct, f: from, t: to } })
+      });
+      const j = await r.json();
+      if (!r.ok || !j || !j.data || !j.data.viewer || !j.data.viewer.accounts || !j.data.viewer.accounts[0]) {
+        errText = (j && j.errors && j.errors[0] && j.errors[0].message) || ('HTTP ' + r.status);
+      } else { d = j.data.viewer.accounts[0]; }
+    } catch (e) { errText = String((e && e.message) || e).slice(0, 120); }
+    if (!d) return jsonResp({ ok: false, error: 'التحليلات مش راضية ترد دلوقتي', detail: errText }, 502);
+    const all = (d.all && d.all[0]) || null;
+    const rows = function (arr, key) {
+      return (arr || []).map(function (x) { return { k: (x.dimensions && x.dimensions[key]) || '', n: x.count || 0 }; });
+    };
+    return jsonResp({
+      ok: true, days: days, from: from, to: to, asOf: new Date().toISOString(),
+      visits: all ? (all.sum && all.sum.visits) || 0 : 0,
+      pageViews: all ? all.count || 0 : 0,
+      referers: rows(d.byReferer, 'refererHost'),
+      paths: rows(d.byPath, 'requestPath'),
+      countries: rows(d.byCountry, 'countryName'),
+      devices: rows(d.byDevice, 'deviceType'),
+      browsers: rows(d.byBrowser, 'userAgentBrowser')
+    });
   }
 
   /* لوحة الحد اليومي: الزيارات النهاردة، والحد اللي بيقف عنده الموقع، واستهلاكنا
