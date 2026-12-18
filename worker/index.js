@@ -4855,6 +4855,25 @@ async function handleRequest(request, env, ctx) {
       if (path === '/garage.js') {
         return new Response(GARAGE_JS, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'no-store' } });
       }
+      /* صفحة اختبار مؤقتة: نفس طريقة صفحة الشهادة بالحرف - الملف بيتجهز وقت
+         التحميل والزرار رابط عادي - عشان تتجرب من غير تسجيل دخول. بتتشال بعد
+         الاختبار. */
+      if (path === '/cert-test') {
+        const demo = {
+          num: '482913',
+          rows: [['الاسم', 'تجربة ديمو'], ['العربية', 'Mercedes-Benz G-Class 2025-2027'], ['رقم اللوحة', 'ABC 123', 'ltr'], ['تاريخ التركيب', '18 / 12 / 2026', 'ltr']],
+          chips: ['الشاشة الرئيسية', 'الكونسول الوسطي', 'التابلوه', 'تريم الطارة', 'إضاءة الصالون', 'المقاعد'],
+          left: { y: 4, m: 6, pct: 90 }
+        };
+        const body = '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>اختبار</title>' +
+          '<style>body{font-family:system-ui,Tahoma;padding:20px}a{display:inline-block;padding:12px 22px;border-radius:12px;background:#1f8b45;color:#fff;text-decoration:none;font-weight:700}</style></head><body>' +
+          '<p id="note">بيتجهز…</p><a id="pdfbtn" href="#">حمّل الشهادة PDF</a>' +
+          '<script src="/cert-pdf.js"></script><script>var D=' + JSON.stringify(demo) + ';' +
+          '(function(){var a=document.getElementById("pdfbtn"),n=document.getElementById("note");' +
+          'try{var r=window.inShieldCertPdfUrl(D);a.href=r.url;a.setAttribute("download","warranty-"+D.num+".pdf");' +
+          'n.textContent="جاهز: "+r.bytes+" بايت";}catch(e){n.textContent="خطأ: "+((e&&e.stack)||e);}})();</script></body></html>';
+        return new Response(body, { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow' } });
+      }
       if (path === '/cert-pdf.js') {
         return new Response(CERT_PDF_JS, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
       }
@@ -5034,24 +5053,24 @@ function warrantyCertPage(rec, origin) {
       '<div style="text-align:start"><div class="lbl">فاضل من الضمان</div><div class="rest">' + left.y + ' سنين و ' + left.m + ' شهر</div></div></div></div>' : '') +
     '</div>' +
     '<div class="foot"><b>InShield · إن شيلد</b><span>الضمان بيغطي عيب التركيب أو عيب الخامة. رقم العربية ورقم الضمان هما اللي بيتحققوا بيهم.</span></div>' +
-    '</div><div class="noprint"><button id="pdfbtn" type="button">حمّل الشهادة PDF</button>' +
+    '</div><div class="noprint"><a id="pdfbtn" href="#" role="button" style="display:inline-block;padding:12px 22px;border-radius:12px;background:#1f8b45;color:#fff;font-weight:700;text-decoration:none">حمّل الشهادة PDF</a>' +
     '<p class="muted" id="pdfnote" style="font-size:12px;color:#4c6a58;margin-top:8px">ملف PDF صفحة واحدة A4، ينفع يتبعت أو يطبع زي ما هو.</p>' +
     '<button type="button" onclick="window.print()" style="background:none;border:0;color:#4c6a58;font:inherit;font-size:12px;margin-top:6px;cursor:pointer;text-decoration:underline">أو اطبع الصفحة</button>' +
     '<div style="margin-top:8px"><a id="pdflink" hidden target="_blank" rel="noopener" style="color:#1f8b45;font-weight:700;font-size:13px">افتح الملف</a></div></div>' +
     '<script src="/cert-pdf.js"></script>' +
     '<script>var CERT_DATA=' + JSON.stringify(certPdfData(rec, num, rows, chips, left)).replace(/</g, '\\u003c') + ';' +
-    '(function(){var b=document.getElementById("pdfbtn"),n=document.getElementById("pdfnote");' +
-    'if(!b||!window.inShieldCertPDF)return;' +
-    'b.addEventListener("click",function(){' +
-    'var bytes;try{bytes=window.inShieldCertPDFSync?window.inShieldCertPDFSync(CERT_DATA):null;}catch(e){if(n)n.textContent="مش عارف أجهّز الملف: "+(e&&e.message||e);return;}' +
-    'if(!bytes){if(n)n.textContent="سكربت الملف لسه بيحمّل، جرّب تاني بعد لحظة.";return;}' +
-    'try{var blob=new Blob([bytes],{type:"application/pdf"});var url=URL.createObjectURL(blob);' +
-    'var a=document.createElement("a");a.href=url;a.download="warranty-"+String(CERT_DATA.num||"")+".pdf";' +
-    'document.body.appendChild(a);a.click();setTimeout(function(){a.remove();},4000);' +
-    'var lk=document.getElementById("pdflink");if(lk){lk.href=url;lk.hidden=false;}if(n)n.textContent="الملف نزل ("+Math.round(bytes.length/1024)+" كيلو). لو مش لاقيه، اضغط «افتح الملف» تحت.";' +
-    '}catch(e2){if(n)n.textContent="المتصفح منع التنزيل. اطبع الصفحة كـPDF.";}' +
-    '});' +
-    'if(location.search.indexOf("auto=1")>-1)setTimeout(function(){b.click();},300);' +
+    '(function(){' +
+    'var a=document.getElementById("pdfbtn"),n=document.getElementById("pdfnote");' +
+    'if(!a)return;' +
+    'function prep(){' +
+    'try{var r=window.inShieldCertPdfUrl(CERT_DATA,document.querySelector(".band img"));' +
+    'a.href=r.url;a.setAttribute("download","warranty-"+String(CERT_DATA.num||"")+".pdf");a.dataset.bytes=r.bytes;' +
+    'if(n)n.textContent="الملف جاهز - "+Math.round(r.bytes/1024)+" كيلو، صفحة A4 واحدة.";' +
+    'if(location.search.indexOf("auto=1")>-1){setTimeout(function(){a.click();},150);}' +
+    '}catch(e){if(n)n.textContent="مش عارف أجهّز الملف على المتصفح ده: "+((e&&e.message)||e);}' +
+    '}' +
+    'var img=document.querySelector(".band img");' +
+    'if(img&&!img.complete){img.addEventListener("load",prep);img.addEventListener("error",prep);}else{prep();}' +
     '})();</script></body></html>';
 }
 

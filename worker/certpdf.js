@@ -182,6 +182,20 @@ export const CERT_PDF_JS = String.raw`(function(){
     return buildPdf(jpeg, A4W, A4H);
   };
   window.inShieldCertPDFReady = function(){ return LOGO_OK; };
+  /* رابط جاهز للملف: الصفحة بتحضّره وقت التحميل، فالضغطة بتبقى رابط عادي
+     بينزّل على طول - مفيش انتظار ولا سكربت بيتحمّل وقت الضغط. */
+  window.inShieldCertPdfUrl = function(data, logoEl){
+    var cv = document.createElement('canvas');
+    cv.width = A4W; cv.height = A4H;
+    draw(cv, data, (logoEl && logoEl.complete && logoEl.naturalWidth) ? logoEl : LOGO);
+    var b64 = cv.toDataURL('image/jpeg', 0.92).split(',')[1];
+    var bin = atob(b64);
+    var jpeg = new Uint8Array(bin.length);
+    for (var i=0;i<bin.length;i++) jpeg[i] = bin.charCodeAt(i);
+    var pdf = buildPdf(jpeg, A4W, A4H);
+    var blob = new Blob([pdf], {type:'application/pdf'});
+    return { url: URL.createObjectURL(blob), bytes: pdf.length };
+  };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', preload);
   else preload();
 
