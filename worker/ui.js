@@ -1793,7 +1793,7 @@ function paintWarranty(){
   tb.innerHTML=W.items.map(function(x,i){
     var d=x.at?new Date(x.at).toLocaleDateString('ar-EG'):'—';
     return '<tr><td dir="ltr">'+h(d)+'</td><td>'+h(x.name||'')+'</td><td dir="ltr">'+h(x.phone||'')+'</td><td>'+h(x.plate||'')+'</td><td>'+h(x.model||'')+'</td><td class="muted">'+h(x.pieces||'')+'</td>'+
-      '<td style="white-space:nowrap"><button class="ghost" data-wedit="'+i+'" type="button">تعديل</button> <button class="ghost" data-wdel="'+i+'" type="button">حذف</button></td></tr>';
+      '<td style="white-space:nowrap"><a class="ghost" href="/api/admin/warranty/cert?id='+encodeURIComponent(x.id)+'" target="_blank" rel="noopener" style="text-decoration:none;padding:6px 10px;border:1px solid var(--line2);border-radius:8px;font-size:12px">الشهادة</a> <button class="ghost" data-wedit="'+i+'" type="button">تعديل</button> <button class="ghost" data-wdel="'+i+'" type="button">حذف</button></td></tr>';
   }).join('');
   [].forEach.call(tb.querySelectorAll('[data-wedit]'),function(b){b.addEventListener('click',function(){
     var x=W.items[+b.getAttribute('data-wedit')];if(!x)return;

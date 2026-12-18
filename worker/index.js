@@ -195,6 +195,7 @@ export const ROUTE_PERMS = {
   'POST warranty/save': ['cars.edit'],
   'POST warranty/delete': ['cars.edit'],
   'GET warranty/export': ['cars.edit'],
+  'GET warranty/cert': ['cars.edit'],
   'GET numbers': ['views.read'],
   'GET sheet': ['cars.pieces', 'cars.edit'],
   'POST sheet': ['cars.pieces', 'cars.edit'],
@@ -2692,6 +2693,55 @@ async function api(request, env, url) {
     const items = await warrantyList(env);
     return jsonResp({ ok: true, items: items, count: items.length });
   }
+  /* شهادة ضمان لسجل واحد: صفحة جاهزة للطباعة/الحفظ PDF، فيها بيانات السجل
+     ده بس - الاسم والتليفون واللوحة والعربية والقطع - ومفيش أي حاجة تانية:
+     لا ملاحظات داخلية، ولا سجل تاني، ولا أرقام إدارية. */
+  if (path === 'warranty/cert' && method === 'GET') {
+    const id = String(url.searchParams.get('id') || '');
+    const items = await warrantyList(env);
+    const rec = items.filter(function (x) { return String(x.id) === id; })[0];
+    if (!rec) return new Response(plainPage('مش موجود', 'السجل مش موجود', ''), { status: 404, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
+    const d = rec.at ? new Date(rec.at) : null;
+    const dateAr = d ? d.toLocaleDateString('ar-EG', { day: '2-digit', month: 'long', year: 'numeric' }) : '';
+    const e = function (v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+    const html = '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">' +
+      '<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">' +
+      '<title>شهادة ضمان — ' + e(rec.name) + '</title><style>' +
+      '@page{size:A4;margin:14mm}' +
+      'body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:#12211a;background:#fff}' +
+      '.sheet{max-width:180mm;margin:0 auto;padding:8mm 0}' +
+      '.top{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #2fb45a;padding-bottom:10px}' +
+      '.brand{display:flex;align-items:center;gap:10px}.mark{width:38px;height:38px;border-radius:10px;background:linear-gradient(160deg,#2fb45a,#1f8b45);display:flex;align-items:center;justify-content:center;color:#04120b;font-weight:800}' +
+      '.brand b{font-size:19px;letter-spacing:.3px}.brand i{display:block;font-size:11.5px;color:#5d7a6b;font-style:normal}' +
+      'h1{font-size:22px;margin:22px 0 4px}.sub{color:#5d7a6b;font-size:12.5px;margin:0 0 18px}' +
+      'table{width:100%;border-collapse:collapse;font-size:14px}' +
+      'th,td{text-align:start;padding:11px 12px;border-bottom:1px solid #e4eee8;vertical-align:top}' +
+      'th{width:34%;color:#5d7a6b;font-weight:600;font-size:13px}' +
+      'td{font-weight:600}' +
+      '.terms{margin-top:20px;font-size:13px;line-height:1.9;color:#22392e}' +
+      '.terms b{color:#12211a}' +
+      '.foot{margin-top:26px;display:flex;justify-content:space-between;align-items:flex-end;font-size:12.5px;color:#5d7a6b;border-top:1px solid #e4eee8;padding-top:12px}' +
+      '.sign{border-top:1px solid #12211a;padding-top:6px;min-width:52mm;text-align:center;color:#22392e}' +
+      '@media print{.noprint{display:none}}' +
+      '.noprint{margin:18px auto;text-align:center}.noprint button{font:inherit;padding:11px 20px;border-radius:10px;border:0;background:linear-gradient(160deg,#2fb45a,#1f8b45);color:#04120b;font-weight:700;cursor:pointer}' +
+      '</style></head><body><div class="sheet">' +
+      '<div class="top"><div class="brand"><div class="mark">IS</div><div><b>InShield</b><i>حماية داخلية للعربيات</i></div></div>' +
+      '<div style="font-size:12px;color:#5d7a6b">' + e(dateAr) + '</div></div>' +
+      '<h1>شهادة ضمان</h1><p class="sub">ضمان خمس سنين على كيت الحماية الداخلي المركّب.</p>' +
+      '<table><tbody>' +
+      '<tr><th>الاسم</th><td>' + e(rec.name) + '</td></tr>' +
+      '<tr><th>التليفون</th><td dir="ltr" style="text-align:end">' + e(rec.phone) + '</td></tr>' +
+      '<tr><th>رقم اللوحة</th><td>' + e(rec.plate) + '</td></tr>' +
+      '<tr><th>العربية</th><td>' + e(rec.model) + '</td></tr>' +
+      '<tr><th>القطع اللي اتركبت</th><td>' + e(rec.pieces) + '</td></tr>' +
+      '</tbody></table>' +
+      '<div class="terms"><b>الضمان:</b> خمس سنين من تاريخ التركيب، وبيغطي عيوب الفيلم نفسه: التقشير، والفقاعات، وتغيّر اللون. مش بيغطي الخدوش اللي بتحصل بعد التركيب، ولا الفك أو إعادة التركيب عند حد تاني.' +
+      '<br><b>الصيانة:</b> نضّفه بقماشة ناعمة ومية، ومن غير أي مادة كاوية أو كحول.</div>' +
+      '<div class="foot"><div>InShield · 01147020100</div><div class="sign">توقيع المسؤول</div></div>' +
+      '</div><div class="noprint"><button onclick="window.print()">اطبع أو احفظ PDF</button></div></body></html>';
+    return new Response(html, { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow' } });
+  }
+
   if (path === 'warranty/save' && method === 'POST') {
     let body = {};
     try { body = await request.json(); } catch (e) {}
