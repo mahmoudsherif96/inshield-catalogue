@@ -64,6 +64,8 @@ f.addEventListener('submit',async function(ev){
 });`;
 
 export const PANEL_JS = String.raw`var S={state:null,models:[],file:null};
+/* سكربت الشهادة PDF: بيتحمّل مع اللوحة، عشان زرار الـPDF يبقى جاهز وقت الضغط. */
+(function(){var sc=document.createElement('script');sc.src='/cert-pdf.js';sc.async=true;document.head.appendChild(sc);})();
 function h(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 
 /* صناديق الصور فيها input[type=file] جواها. أي كتابة textContent على الصندوق
@@ -1848,7 +1850,7 @@ function paintWarranty(){
   tb.innerHTML=W.items.map(function(x,i){
     var d=x.at?new Date(x.at).toLocaleDateString('ar-EG'):'—';
     return '<tr><td dir="ltr">'+h(d)+'</td><td>'+h(x.name||'')+'</td><td dir="ltr">'+h(x.phone||'')+'</td><td>'+h(x.plate||'')+'</td><td>'+h(x.model||'')+'</td><td class="muted">'+h(x.pieces||'')+'</td>'+
-      '<td style="white-space:nowrap"><a class="ghost" href="/api/admin/warranty/cert?id='+encodeURIComponent(x.id)+'" target="_blank" rel="noopener" style="text-decoration:none;padding:6px 10px;border:1px solid var(--line2);border-radius:8px;font-size:12px">الشهادة</a> <a class="ghost" href="/api/admin/warranty/cert?id='+encodeURIComponent(x.id)+'&auto=1" target="_blank" rel="noopener" style="text-decoration:none;padding:6px 10px;border:1px solid var(--line2);border-radius:8px;font-size:12px">PDF</a> <button class="ghost" data-wedit="'+i+'" type="button">تعديل</button> <button class="ghost" data-wdel="'+i+'" type="button">حذف</button></td></tr>';
+      '<td style="white-space:nowrap"><a class="ghost" href="/api/admin/warranty/cert?id='+encodeURIComponent(x.id)+'" target="_blank" rel="noopener" style="text-decoration:none;padding:6px 10px;border:1px solid var(--line2);border-radius:8px;font-size:12px">الشهادة</a> <button class="ghost" data-wpdf="'+i+'" type="button">PDF</button> <button class="ghost" data-wedit="'+i+'" type="button">تعديل</button> <button class="ghost" data-wdel="'+i+'" type="button">حذف</button></td></tr>';
   }).join('');
   [].forEach.call(tb.querySelectorAll('[data-wedit]'),function(b){b.addEventListener('click',function(){
     var x=W.items[+b.getAttribute('data-wedit')];if(!x)return;
@@ -1860,6 +1862,23 @@ function paintWarranty(){
     document.getElementById('wpieces').value=x.pieces||'';
     document.getElementById('wadd').textContent='احفظ التعديل';
     document.getElementById('wcancel').hidden=false;
+  });});
+  [].forEach.call(tb.querySelectorAll('[data-wpdf]'),function(b){b.addEventListener('click',function(){
+    var x=W.items[+b.getAttribute('data-wpdf')];if(!x)return;
+    if(!x.pdf){toast('بيانات الشهادة مش جاهزة');return;}
+    if(!window.inShieldCertPDFSync){toast('سكربت الملف لسه بيحمّل، جرّب تاني بعد لحظة');return;}
+    var bytes;
+    try{bytes=window.inShieldCertPDFSync(x.pdf);}catch(e){toast('مش عارف أجهّز الملف: '+((e&&e.message)||e));return;}
+    try{
+      var blob=new Blob([bytes],{type:'application/pdf'});
+      var url=URL.createObjectURL(blob);
+      var a=document.createElement('a');a.href=url;a.download='warranty-'+String(x.pdf.num||'')+'.pdf';
+      document.body.appendChild(a);a.click();
+      setTimeout(function(){a.remove();URL.revokeObjectURL(url);},4000);
+      toast('الملف نزل — '+Math.round(bytes.length/1024)+' كيلو');
+    }catch(e2){
+      try{window.open('/api/admin/warranty/cert?id='+encodeURIComponent(x.id),'_blank','noopener');toast('المتصفح منع التنزيل، فتحت الشهادة في تاب');}catch(e3){toast('مش عارف أنزّل الملف على المتصفح ده');}
+    }
   });});
   [].forEach.call(tb.querySelectorAll('[data-wdel]'),function(b){b.addEventListener('click',async function(){
     var x=W.items[+b.getAttribute('data-wdel')];if(!x)return;

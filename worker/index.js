@@ -3203,7 +3203,13 @@ async function api(request, env, url) {
      الشيت اللي بينزّله من هنا. */
   if (path === 'warranty' && method === 'GET') {
     const items = await warrantyList(env);
-    return jsonResp({ ok: true, items: items, count: items.length });
+    /* نفس بيانات الشهادة بتتحسب هنا مرة واحدة، عشان زرار الـPDF في اللوحة
+       يبقى عنده كل حاجة جاهزة وقت الضغط - مفيش انتظار جوه الضغطة. */
+    const withPdf = items.map(function (x) {
+      try { return Object.assign({}, x, { pdf: warrantyPdfData(x) }); }
+      catch (e) { return x; }
+    });
+    return jsonResp({ ok: true, items: withPdf, count: withPdf.length });
   }
   /* شهادة ضمان لسجل واحد: صفحة جاهزة للطباعة/الحفظ PDF، فيها بيانات السجل
      ده بس - الاسم والتليفون واللوحة والعربية والقطع - ومفيش أي حاجة تانية:
@@ -4819,6 +4825,12 @@ async function handleRequest(request, env, ctx) {
       if (path === '/garage.js') {
         return new Response(GARAGE_JS, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'no-store' } });
       }
+      /* صفحة اختبار للشهادة PDF: من غير تسجيل دخول ومن غير أي بيانات عملا -
+         سجل وهمي، والغرض إن حد يشوف الملف بيتعمل ولا لأ على المتصفح اللي معاه.
+         noindex، ومش متلينكة من أي حتة. */
+      if (path === '/cert-test') {
+        return new Response(certTestPage(), { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow' } });
+      }
       if (path === '/cert-pdf.js') {
         return new Response(CERT_PDF_JS, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
       }
@@ -4941,25 +4953,11 @@ function warrantyCertPage(rec, origin) {
   const e = function (v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
   const v = function (x) { return String(x == null ? '' : x).trim(); };
   /* رقم الضمان: ثابت للسجل، مش بيتغير مع كل فتح. من الهاندل نفسه. */
-  const num = (function () {
-    let h = 0;
-    const str = String(rec.id || rec.name || '');
-    for (let k = 0; k < str.length; k++) h = (h * 31 + str.charCodeAt(k)) % 900000;
-    return String(100000 + h);
-  })();
+  const num = warrantyNum(rec);
   const at = rec.at ? new Date(rec.at) : null;
   const fmt = function (d) { return d ? (String(d.getDate()).padStart(2, '0') + ' / ' + String(d.getMonth() + 1).padStart(2, '0') + ' / ' + d.getFullYear()) : ''; };
   /* المتبقي من الضمان: خمس سنين من تاريخ التركيب. */
-  let left = '';
-  if (at) {
-    const end = new Date(at.getTime());
-    end.setFullYear(end.getFullYear() + 5);
-    const ms = Math.max(0, end.getTime() - Date.now());
-    const months = Math.floor(ms / (30.44 * 864e5));
-    const y = Math.floor(months / 12), m = months % 12;
-    const pct = Math.max(0, Math.min(100, Math.round(ms / (5 * 365.25 * 864e5) * 100)));
-    left = { y: y, m: m, pct: pct };
-  }
+  const left = warrantyLeft(rec) || '';
   const chips = v(rec.pieces).split(/[،,\n]/).map(function (x) { return x.trim(); }).filter(Boolean);
   const chipsCount = chips.length;
   const rows = [
@@ -5019,11 +5017,38 @@ function warrantyCertPage(rec, origin) {
     '<script>var CERT_DATA=' + JSON.stringify(certPdfData(rec, num, rows, chips, left)).replace(/</g, '\\u003c') + ';' +
     '(function(){var b=document.getElementById("pdfbtn"),n=document.getElementById("pdfnote");' +
     'if(!b||!window.inShieldCertPDF)return;' +
-    'b.addEventListener("click",function(){b.disabled=true;b.textContent="بنجهز الملف…";' +
-    'window.inShieldCertPDF(CERT_DATA).then(function(){b.disabled=false;b.textContent="حمّل الشهادة PDF";if(n)n.textContent="الملف نزل. لو مش لاقيه، شوف التنزيلات في المتصفح.";})' +
-    '.catch(function(){b.disabled=false;b.textContent="حمّل الشهادة PDF";if(n)n.textContent="مش عارف أجهّز الملف على المتصفح ده. اطبع الصفحة كـPDF.";});});' +
+    'b.addEventListener("click",function(){' +
+    'var bytes;try{bytes=window.inShieldCertPDFSync?window.inShieldCertPDFSync(CERT_DATA):null;}catch(e){if(n)n.textContent="مش عارف أجهّز الملف: "+(e&&e.message||e);return;}' +
+    'if(!bytes){if(n)n.textContent="سكربت الملف لسه بيحمّل، جرّب تاني بعد لحظة.";return;}' +
+    'try{var blob=new Blob([bytes],{type:"application/pdf"});var url=URL.createObjectURL(blob);' +
+    'var a=document.createElement("a");a.href=url;a.download="warranty-"+String(CERT_DATA.num||"")+".pdf";' +
+    'document.body.appendChild(a);a.click();setTimeout(function(){a.remove();},4000);' +
+    'if(n)n.innerHTML="الملف نزل ("+Math.round(bytes.length/1024)+" كيلو). لو مش لاقيه، <a href=\\'"+url+"\\' target=\\'_blank\\' rel=\\'noopener\\'>افتحه من هنا</a>.";' +
+    '}catch(e2){if(n)n.textContent="المتصفح منع التنزيل. اطبع الصفحة كـPDF.";}' +
+    '});' +
     'if(location.search.indexOf("auto=1")>-1)setTimeout(function(){b.click();},300);' +
     '})();</script></body></html>';
+}
+
+/* رقم الضمان والمتبقي منه: مصدر واحد، الصفحة والقايمة بياخدوا منه. */
+function warrantyNum(rec) {
+  let h = 0;
+  const str = String(rec.id || rec.name || '');
+  for (let k = 0; k < str.length; k++) h = (h * 31 + str.charCodeAt(k)) % 900000;
+  return String(100000 + h);
+}
+function warrantyLeft(rec) {
+  if (!rec.at) return null;
+  const at = new Date(rec.at);
+  const end = new Date(at.getTime());
+  end.setFullYear(end.getFullYear() + 5);
+  const ms = Math.max(0, end.getTime() - Date.now());
+  const months = Math.floor(ms / (30.44 * 864e5));
+  return { y: Math.floor(months / 12), m: months % 12, pct: Math.max(0, Math.min(100, Math.round(ms / (5 * 365.25 * 864e5) * 100))) };
+}
+function warrantyPdfData(rec) {
+  const chips = String(rec.pieces == null ? '' : rec.pieces).split(/[،,\n]/).map(function (x) { return x.trim(); }).filter(Boolean);
+  return certPdfData(rec, warrantyNum(rec), '', chips, warrantyLeft(rec));
 }
 
 /* نفس بيانات الشهادة، بس بالشكل اللي الـcanvas بيرسمه: صفوف نصّية وقطع ومتبقي. */
@@ -5037,6 +5062,35 @@ function certPdfData(rec, num, rowsHtml, chips, left) {
   if (v(rec.plate)) rows.push(['رقم اللوحة', v(rec.plate), 'ltr']);
   if (at) rows.push(['تاريخ التركيب', fmt(at), 'ltr']);
   return { num: String(num || ''), rows: rows, chips: chips || [], left: left || null };
+}
+
+function certTestPage() {
+  const demo = {
+    num: '482913',
+    rows: [['الاسم', 'تجربة ديمو'], ['العربية', 'Mercedes-Benz G-Class 2025-2027'], ['رقم اللوحة', 'ABC 123', 'ltr'], ['تاريخ التركيب', '18 / 12 / 2026', 'ltr']],
+    chips: ['الشاشة الرئيسية', 'الكونسول الوسطي', 'التابلوه', 'تريم الطارة', 'إضاءة الصالون', 'المقاعد', 'الكونسول الخلفي', 'الابواب'],
+    left: { y: 4, m: 6, pct: 90 }
+  };
+  return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">' +
+    '<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">' +
+    '<title>اختبار شهادة PDF</title><style>body{font-family:system-ui,Tahoma,sans-serif;background:#eef2ef;color:#12211a;margin:0;padding:16px}' +
+    'h1{font-size:18px;margin:0 0 8px}.box{background:#fff;border-radius:14px;padding:14px;max-width:520px;margin:0 auto 14px}' +
+    'canvas{width:100%;height:auto;border:1px solid #dbe7df;border-radius:10px;display:block}' +
+    'button{font:inherit;padding:12px 18px;border-radius:12px;border:0;background:#1f8b45;color:#fff;font-weight:700;margin-top:10px}' +
+    '.out{font-size:14px;line-height:1.8}.err{color:#a11;white-space:pre-wrap;font-size:13px}</style></head><body>' +
+    '<div class="box"><h1>اختبار شهادة PDF</h1><p class="out" id="out">بيتجهز…</p>' +
+    '<button id="dl" type="button">نزّل الملف</button></div>' +
+    '<div class="box"><canvas id="cv"></canvas></div>' +
+    '<script src="/cert-pdf.js"></script><script>var D=' + JSON.stringify(demo) + ';' +
+    '(function(){var out=document.getElementById("out"),btn=document.getElementById("dl");' +
+    'function run(){var bytes;try{bytes=window.inShieldCertPDFSync(D);}catch(e){out.className="err";out.textContent="خطأ في التجهيز: "+(e&&e.stack||e);return null;}' +
+    'out.className="out";out.textContent="اتعمل ملف "+bytes.length+" بايت ("+Math.round(bytes.length/1024)+" كيلو).";return bytes;}' +
+    'var bytes=run();' +
+    'btn.addEventListener("click",function(){var b=bytes||run();if(!b)return;' +
+    'var blob=new Blob([b],{type:"application/pdf"});var url=URL.createObjectURL(blob);' +
+    'var a=document.createElement("a");a.href=url;a.download="warranty-test-"+D.num+".pdf";document.body.appendChild(a);a.click();' +
+    'setTimeout(function(){out.innerHTML=out.textContent+" <a href=\'"+url+"\' target=\'_blank\' rel=\'noopener\'>افتح الملف</a>";},900);});' +
+    '})();</script></body></html>';
 }
 
 async function warrantyList(env) {

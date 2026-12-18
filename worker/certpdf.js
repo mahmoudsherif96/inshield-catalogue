@@ -161,6 +161,30 @@ export const CERT_PDF_JS = String.raw`(function(){
     setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 4000);
   }
 
+  /* اللوجو بيتحمّل مرة واحدة وقت فتح الصفحة، مش وقت الضغط: التنزيل لازم يحصل
+     جوه نفس الضغطة، لأن موبايلات كتير بتمنع أي تنزيل جاي بعد انتظار. */
+  var LOGO = null, LOGO_OK = false;
+  function preload(){
+    var i = new Image();
+    i.onload = function(){ LOGO = i; LOGO_OK = true; };
+    i.src = '/assets/img/logo-lock.png';
+  }
+
+  /* نسخة متزامنة: بترسم وتبني الـPDF وترجّع البايتات على طول، من غير أي انتظار. */
+  window.inShieldCertPDFSync = function(data){
+    var cv = document.createElement('canvas');
+    cv.width = A4W; cv.height = A4H;
+    draw(cv, data, LOGO);
+    var b64 = cv.toDataURL('image/jpeg', 0.92).split(',')[1];
+    var bin = atob(b64);
+    var jpeg = new Uint8Array(bin.length);
+    for (var i=0;i<bin.length;i++) jpeg[i] = bin.charCodeAt(i);
+    return buildPdf(jpeg, A4W, A4H);
+  };
+  window.inShieldCertPDFReady = function(){ return LOGO_OK; };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', preload);
+  else preload();
+
   /* نقطة الدخول: الصفحة بتبعت بيانات السجل، والدالة بترجّع وعد بينتهي لما الملف ينزل. */
   window.inShieldCertPDF = function(data, opts){
     opts = opts || {};
