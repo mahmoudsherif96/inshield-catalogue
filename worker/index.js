@@ -1312,11 +1312,10 @@ function viewAllowed(ip) {
   return true;
 }
 
-/* تصنيف مصدر الزيارة. تلات خانات بس: واتساب لما اللينك متوسّم utm_source=whatsapp،
-   وتاج تاني = إعلان/حملة، ومُحيل من غير تاج = مصدر معروف (فيسبوك/جوجل/غيره)،
-   ومفيش لا ده ولا ده = مباشر. الهوست بس اللي بيتخزن، مفيش مسار ولا كويري. */
+/* تصنيف مصدر الزيارة، على قاعدته هو: يا معروف (مُحيل أو لينك متوسّم)، يا واتساب.
+   الهوست بس اللي بيتخزن، مفيش مسار ولا كويري، والتاجات مقصوصة. */
 function sourceOf(j, selfUrl) {
-  const out = { bucket: 'direct', host: '', us: '', um: '', uc: '' };
+  const out = { bucket: 'whatsapp', host: '', us: '', um: '', uc: '' };
   try {
     const tag = function (v) { return String(v == null ? '' : v).toLowerCase().replace(/[^a-z0-9._-]/g, '').slice(0, 40); };
     out.us = tag(j.us); out.um = tag(j.um); out.uc = tag(j.uc);
@@ -1327,10 +1326,12 @@ function sourceOf(j, selfUrl) {
     if (!/^[a-z0-9.-]{1,80}$/.test(host)) host = '';
     try { if (host && selfUrl && host === new URL(selfUrl).hostname.toLowerCase()) host = ''; } catch (e) {}
     out.host = host;
-    if (out.us) out.bucket = out.us === 'whatsapp' ? 'whatsapp' : 'tagged';
-    else if (host) out.bucket = 'tagged';
-    else out.bucket = 'direct';
-  } catch (e) { /* أي فشل = مباشر، مش رقم مخترع */ }
+    /* قاعدته هو: اللي مجاش من فيسبوك/جوجل/إعلان يبقى واتساب. مفيش خانة
+       «مباشر» على الكارت، فاللي مفيش له مُحيل ولا تاج بيتحسب واتساب. */
+    if (out.us === 'whatsapp') out.bucket = 'whatsapp';
+    else if (out.us || host) out.bucket = 'tagged';
+    else out.bucket = 'whatsapp';
+  } catch (e) { /* أي فشل = واتساب (الباقي)، مش رقم مخترع */ }
   return out;
 }
 

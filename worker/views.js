@@ -57,10 +57,12 @@ export class ViewCounter {
       const r = [...this.sql.exec('SELECT COALESCE(SUM(n),0) AS n, MAX(last) AS last FROM views WHERE day = ?', d)][0];
       const t = [...this.sql.exec('SELECT COALESCE(SUM(n),0) AS n FROM taps WHERE day = ?', d)][0];
       /* المصدر: التصنيفات التلاتة اللي على الكارت، والهوستات اللي ورا التصنيف الأول. */
+      /* واتساب = الباقي، فصفوف «مباشر» اللي اتكتبت قبل ما تتغير القاعدة بتتجمّع معاه. */
       const src = { tagged: 0, whatsapp: 0, direct: 0, hosts: [] };
       try {
         for (const row of this.sql.exec('SELECT bucket, SUM(n) AS n FROM sources WHERE day = ? GROUP BY bucket', d)) {
-          if (row.bucket === 'tagged' || row.bucket === 'whatsapp' || row.bucket === 'direct') src[row.bucket] = row.n;
+          if (row.bucket === 'tagged') src.tagged = row.n;
+          else src.whatsapp += row.n;
         }
         for (const row of this.sql.exec("SELECT host, SUM(n) AS n FROM sources WHERE day = ? AND host != '' GROUP BY host ORDER BY n DESC, host ASC LIMIT 5", d)) {
           src.hosts.push({ host: row.host, n: row.n });
