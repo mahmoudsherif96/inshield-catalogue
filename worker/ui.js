@@ -175,7 +175,7 @@ function paintModels(){
   var q=document.getElementById('q').value.trim().toLowerCase();
   var rows=S.models.filter(function(r){return !q||(r.brand+' '+r.model+' '+r.brandAr+' '+r.ar).toLowerCase().indexOf(q)>-1;});
   document.getElementById('mtb').innerHTML=rows.slice(0,300).map(function(r){
-    return '<tr><td>'+h(r.brand)+'</td><td>'+h(r.model)+(r.admin?' <span class="badge">من اللوحة</span>':'')+'</td><td dir="ltr">'+h(r.years)+'</td><td>'+(r.img?'✓':'—')+'</td></tr>';
+    return '<tr><td>'+h(r.brand)+'</td><td>'+h(r.model)+(r.admin?' <span class="badge">من اللوحة</span>':'')+'</td><td dir="ltr" class="yr">'+h(r.years)+'</td><td>'+(r.img?'✓':'—')+'</td></tr>';
   }).join('')||'<tr><td colspan="4" class="muted">مفيش نتائج</td></tr>';
 }
 
@@ -2076,6 +2076,11 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .stat b{display:block;font-size:22px;color:#fff}
 .stat span{font-size:12px;color:var(--muted);display:block;line-height:1.6;overflow-wrap:anywhere}
 .stat span em{display:block;font-style:normal;font-size:11px;color:var(--muted);opacity:.8;margin-top:2px}
+/* السنوات عمود ضيق على الموبايل: لو اتكسرت عند الشَرطة كل صف يبقى "2026-" و"2027"
+   تحت بعض والجدول يبان مكسور. الفاصل غير القابل للكسر بيسيبها توكن واحد،
+   والخط بيصغر شوية على 360 عشان ما تطلعش بره العمود. */
+.yr{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:400px){.yr{font-size:11px}}
 section{margin:18px 0}
 .drop{border:1px dashed var(--line2);border-radius:14px;padding:16px;text-align:center;color:var(--muted);cursor:pointer;background:#07160e}
 .drop.has{border-style:solid;border-color:var(--green);color:var(--txt)}
