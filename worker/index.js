@@ -2649,7 +2649,8 @@ async function api(request, env, url) {
       items.unshift(out);
     }
     await env.CATALOGUE_KV.put(WARRANTY_KEY, JSON.stringify({ version: 1, updatedAt: at, items: items }));
-    return jsonResp({ ok: true, item: out, count: items.length, saved: true });
+    const mirror = await warrantyMirror(env, items);
+    return jsonResp({ ok: true, item: out, count: items.length, saved: true, mirror: mirror });
   }
   if (path === 'warranty/delete' && method === 'POST') {
     let body = {};
@@ -2658,7 +2659,8 @@ async function api(request, env, url) {
     if (!id) return jsonResp({ ok: false, error: 'مفيش سجل محدد' }, 400);
     const items = (await warrantyList(env)).filter(function (x) { return x.id !== id; });
     await env.CATALOGUE_KV.put(WARRANTY_KEY, JSON.stringify({ version: 1, updatedAt: new Date().toISOString(), items: items }));
-    return jsonResp({ ok: true, count: items.length });
+    const mirror = await warrantyMirror(env, items);
+    return jsonResp({ ok: true, count: items.length, mirror: mirror });
   }
   if (path === 'warranty/export' && method === 'GET') {
     const items = await warrantyList(env);
@@ -4137,6 +4139,58 @@ async function warrantyList(env) {
   return d && Array.isArray(d.items) ? d.items : [];
 }
 
+/* نسخة السجل في ريبو خاص على جيتهاب: ناقل تاني غير كلاودفلير، ومجاني.
+   الريبو العام (الكتالوج) ممنوع فيه بيانات عملا. لو التوكن مش مسموح له
+   بإنشاء ريبو أو الكتابة فيه، الدالة بترجع الخطأ والنسخة المحلية بتفضل شغّالة،
+   واللوحة بتقول الحقيقة بدل ما تدّعي إن فيه نسخة. */
+const WARRANTY_REPO_DEFAULT = 'inshield-warranty';
+
+function warrantyCsv(items) {
+  const q = function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
+  const head = ['التاريخ', 'الاسم', 'التليفون', 'اللوحة', 'العربية', 'القطع'].map(q).join(',');
+  const rows = items.map(function (x) {
+    return [x.at, x.name, x.phone, x.plate, x.model, x.pieces].map(q).join(',');
+  });
+  return '\ufeff' + [head].concat(rows).join('\r\n') + '\r\n';
+}
+
+async function warrantyRepo(env) {
+  const owner = String(env.GITHUB_OWNER || 'mahmoudsherif96');
+  return owner + '/' + String(env.WARRANTY_REPO || WARRANTY_REPO_DEFAULT);
+}
+
+async function warrantyEnsureRepo(env, repo) {
+  const r = await fetch('https://api.github.com/repos/' + repo, { headers: ghHeaders(env) });
+  if (r.ok) return;
+  if (r.status !== 404) throw new Error('github repo ' + r.status);
+  const name = repo.split('/')[1];
+  const made = await fetch('https://api.github.com/user/repos', {
+    method: 'POST', headers: ghHeaders(env),
+    body: JSON.stringify({ name: name, private: true, auto_init: true, description: 'InShield warranty register (private)' })
+  });
+  if (!made.ok) {
+    const j = await made.json().catch(function () { return {}; });
+    throw new Error('github create repo ' + made.status + ' ' + (j.message || ''));
+  }
+  await new Promise(function (res) { setTimeout(res, 1200); });
+}
+
+async function warrantyMirror(env, items) {
+  if (!env.GITHUB_TOKEN) return { ok: false, error: 'توكن GitHub مش متظبط' };
+  const repo = await warrantyRepo(env);
+  try {
+    await warrantyEnsureRepo(env, repo);
+    const csv = warrantyCsv(items);
+    const stamp = new Date().toISOString().slice(0, 16).replace('T', ' ');
+    const commit = await commitFiles(env, 'warranty: ' + stamp + ' (' + items.length + ')', [
+      { path: 'warranty.csv', content: csv }
+    ], { repo: repo, branch: 'main', attempts: 2 });
+    return { ok: true, repo: repo, commit: commit && commit.url };
+  } catch (e) {
+    return { ok: false, repo: repo, error: String((e && e.message) || e) };
+  }
+}
+
 function warrantyClean(raw) {
   const s = function (v, n) { return String(v == null ? '' : v).trim().slice(0, n); };
   const src = raw && typeof raw === 'object' ? raw : {};
@@ -4206,6 +4260,13 @@ export default {
   /* كرون كلاودفلير: نسخة احتياطية من حالة البانل. مش بتلمس الموقع. */
   async scheduled(event, env, ctx) {
     ctx.waitUntil(runKvBackup(env));
+    /* نسخة سجل الضمان في الريبو الخاص، كل ٦ ساعات، حتى لو محدش فتح اللوحة. */
+    ctx.waitUntil((async function () {
+      try {
+        const items = await warrantyList(env);
+        if (items.length) await warrantyMirror(env, items);
+      } catch (e) { /* النسخة الجاية تحاول تاني */ }
+    })());
   },
   async fetch(request, env, ctx) {
     return withSecurityHeaders(await handleRequest(request, env, ctx));
