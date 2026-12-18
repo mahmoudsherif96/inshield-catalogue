@@ -2097,10 +2097,10 @@ small, .copy, .foot-credits p { font-size: var(--t12); }
 .work-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
 /* قص الصورة لكل مقاس، بيتظبط من اللوحة: نقطة التركيز والزوم على الموبايل
    (تحت ٦٤٠) وعلى الديسكتوب. البند من غير ضبط بيفضل زي ما هو. */
-.work-tile.has-crop img { object-position: var(--cxd, 50%) var(--cyd, 50%);
+.work-tile.has-crop img, .work-tile.has-crop video { object-position: var(--cxd, 50%) var(--cyd, 50%);
   transform: scale(var(--czd, 1)); transform-origin: var(--cxd, 50%) var(--cyd, 50%); }
 @media (max-width: 640px) {
-  .work-tile.has-crop img { object-position: var(--cxm, 50%) var(--cym, 50%);
+  .work-tile.has-crop img, .work-tile.has-crop video { object-position: var(--cxm, 50%) var(--cym, 50%);
     transform: scale(var(--czm, 1)); transform-origin: var(--cxm, 50%) var(--cym, 50%); }
 }
 /* صورة مش بنسبة الكارت (الشعار مثلًا) بتتعرض كاملة على أسود بدل ما تتقص */
