@@ -2097,6 +2097,34 @@ async function api(request, env, url) {
         errText = (j && j.errors && j.errors[0] && j.errors[0].message) || ('HTTP ' + r.status);
       } else { d = j.data.viewer.accounts[0]; }
     } catch (e) { errText = String((e && e.message) || e).slice(0, 120); }
+    /* السرعة والـvitals من داتاست تاني. لو فشل، مش بيسقط الأرقام التانية —
+       بيرجع السبب وبس، والكارت بيقول السرعة مش متاحة بدل ما يبان ناقص. */
+    let vitals = null, vitalsError = null;
+    try {
+      const vq = 'query($a:String!,$f:Date!,$t:Date!){ viewer { accounts(filter:{accountTag:$a}) {'
+        + ' wv: rumWebVitalsEventsAdaptiveGroups(limit:1, filter:{date_geq:$f, date_leq:$t}) { count quantiles { largestContentfulPaintP75 interactionToNextPaintP75 cumulativeLayoutShiftP75 } }'
+        + ' pf: rumPerformanceEventsAdaptiveGroups(limit:1, filter:{date_geq:$f, date_leq:$t}) { quantiles { navigationTimingsLoadEventEndP75 } }'
+        + ' } } }';
+      const vr = await fetch('https://api.cloudflare.com/client/v4/graphql', {
+        method: 'POST',
+        headers: { authorization: 'Bearer ' + env.CF_ANALYTICS_TOKEN, 'content-type': 'application/json' },
+        body: JSON.stringify({ query: vq, variables: { a: acct, f: from, t: to } })
+      });
+      const vj = await vr.json();
+      const acc = vj && vj.data && vj.data.viewer && vj.data.viewer.accounts && vj.data.viewer.accounts[0];
+      if (vj && vj.errors && vj.errors.length) vitalsError = String(vj.errors[0].message || '').slice(0, 160);
+      if (acc) {
+        const wv = (acc.wv && acc.wv[0]) || null;
+        const pf = (acc.pf && acc.pf[0]) || null;
+        vitals = {
+          samples: wv ? wv.count : 0,
+          lcp: wv && wv.quantiles ? wv.quantiles.largestContentfulPaintP75 : null,
+          inp: wv && wv.quantiles ? wv.quantiles.interactionToNextPaintP75 : null,
+          cls: wv && wv.quantiles ? wv.quantiles.cumulativeLayoutShiftP75 : null,
+          load: pf && pf.quantiles ? pf.quantiles.navigationTimingsLoadEventEndP75 : null
+        };
+      }
+    } catch (e) { vitalsError = String((e && e.message) || e).slice(0, 120); }
     if (!d) return jsonResp({ ok: false, error: 'التحليلات مش راضية ترد دلوقتي', detail: errText }, 502);
     const all = (d.all && d.all[0]) || null;
     const rows = function (arr, key) {
@@ -2110,7 +2138,8 @@ async function api(request, env, url) {
       paths: rows(d.byPath, 'requestPath'),
       countries: rows(d.byCountry, 'countryName'),
       devices: rows(d.byDevice, 'deviceType'),
-      browsers: rows(d.byBrowser, 'userAgentBrowser')
+      browsers: rows(d.byBrowser, 'userAgentBrowser'),
+      vitals: vitals, vitalsError: vitalsError
     });
   }
 

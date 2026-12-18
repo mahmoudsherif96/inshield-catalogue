@@ -560,8 +560,27 @@ async function loadQuota(){
       +analyticsList('الدول', a.countries, 'لسه مفيش دول.')
       +analyticsList('الأجهزة', a.devices, 'لسه مفيش أجهزة.')
       +analyticsList('المتصفحات', a.browsers, 'لسه مفيش متصفحات.')
+      +vitalsBlock(a)
       +'<p class="muted" style="margin:6px 0 0">آخر قراءة من كلاودفلير: <bdi dir="ltr">'+h((a.asOf||'').slice(11,16))+'</bdi> UTC، وبتتأخر دقيقتين–خمسة عن اللحظة.</p>';
   };
+  var vitalsBlock = function(a){
+    var v = a && a.vitals;
+    var ms = function(x){ return (x==null) ? '—' : (Math.round(x)+' ms'); };
+    var tr = function(label,val){ return '<tr><td>'+h(label)+'</td><td dir="ltr" style="text-align:left">'+h(String(val))+'</td></tr>'; };
+    var head = '<h3 style="margin:16px 0 0;font-size:15px">السرعة والـWeb Vitals</h3>';
+    if(!v || !(v.samples>0)){
+      return head + '<p class="muted" style="margin:6px 0 0">لسه مفيش قياسات سرعة متسجلة من كلاودفلير في الفترة دي — ببتدي تظهر أول ما يبقى فيه زيارات كفاية من متصفحات حقيقية.</p>';
+    }
+    return head
+      +'<div class="tbox" style="margin-top:6px"><table><tbody>'
+      +tr('أول رسم للمحتوى الأساسي (LCP)', ms(v.lcp))
+      +tr('تأخير التفاعل (INP)', ms(v.inp))
+      +tr('انزياح التصميم (CLS)', v.cls==null ? '—' : (Math.round(v.cls*1000)/1000))
+      +tr('وقت تحميل الصفحة كامل', ms(v.load))
+      +'</tbody></table></div>'
+      +'<p class="muted" style="margin:6px 0 0">الأرقام دي P75 — يعني ٧٥٪ من الزيارات كانت أسرع — على '+fmt(v.samples||0)+' قياس.</p>';
+  };
+
   box.innerHTML=
      '<div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap">'
       +'<div><div class="muted" style="font-size:13px">فاضل لك النهاردة</div>'
@@ -581,16 +600,6 @@ async function loadQuota(){
      +'</div>'
      +'<p class="muted" style="margin:6px 0 0">دي فتحات صفحات مش زوار: نفس الشخص لو فتح الصفحة خمس مرات بتتحسب خمسة. مفيش كوكيز ولا IP ولا أي حاجة عن الشخص بتتخزن.</p>'
      +analyticsBlock()
-     +'<h3 style="margin:18px 0 0;font-size:15px">جه منين النهاردة</h3>'
-     +(srcTotal>0? '' : '<p class="muted" style="margin:6px 0 0;color:#e0a53d">لسه بيبدأ يتسجل من ١٨/١٢ — الأصفار دي معناها «مفيش تسجيل لسه»، مش «مفيش حد جه».</p>')
-     +'<div class="tbox" style="margin-top:6px"><table><tbody>'
-      +srcRow('فيسبوك',src.facebook||0)
-      +srcRow('جوجل',src.google||0)
-      +srcRow('الإعلانات',src.ads||0,'لينك عليه تاج utm')
-      +srcRow('واتساب',src.whatsapp||0)
-     +'</tbody></table></div>'
-     +(hosts?'<p class="muted" style="margin:6px 0 0">المواقع اللي جم منها: '+hosts+'</p>':'')
-     +'<p class="muted" style="margin:4px 0 0">واتساب هو الباقي: أي زيارة مجتش من فيسبوك أو جوجل أو لينك متوسّم بتتحسب فيه، ومعاهم أي حد كتب العنوان بإيده. متصفح واتساب بيمسح المُحيل، فده مكانهم الصح — بس يعني الرقم ده مش واتساب بس. بنخزّن هوست الموقع اللي جم منه بس، من غير مسار ولا كويري، وتاجات اللينك لو موجودة.</p>'
      +'<h3 style="margin:18px 0 0;font-size:15px">أكتر ١٠ عربيات بتتفتح</h3>'
      +list(j.topOpens,'مرات الفتح','مفيش فتحات في آخر أسبوع.')
      +'<h3 style="margin:18px 0 0;font-size:15px">أكتر ١٠ عربيات بتاخد نقرة واتساب</h3>'
