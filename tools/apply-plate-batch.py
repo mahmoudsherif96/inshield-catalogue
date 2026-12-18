@@ -17,6 +17,7 @@
     python3 tools/apply-plate-batch.py --plates /tmp/plates618 [--dry]
 """
 import argparse
+import datetime
 import hashlib
 import json
 import os
@@ -27,7 +28,7 @@ from multiprocessing import Pool
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-STAMP = '20261218'
+STAMP = '20261218e'
 
 
 def md5(path):
@@ -53,8 +54,15 @@ def main():
     man_path = os.path.join(ROOT, 'assets/data/pages-manifest.json')
     man = json.load(open(man_path))
     rows = {r['handle']: r for r in man['pages']}
-    blocked = set(re.findall(r'[a-z0-9][a-z0-9-]{6,}',
-                             open(os.path.join(ROOT, 'docs/plates/rebuild-blocked.md')).read()))
+    # البوابة بتقرا جدول الملف بس. الصفوف اللي اتشطبت من الجدول (Superseded)
+    # بتفضل مكتوبة تحت بأدلتها، وكانت الريجيكس القديمة بتلمّها من النص كله
+    # فتفضل محجوبة للأبد. الجدول هو الحاجز، والنص تحته هو السجل.
+    blocked = set()
+    for line in open(os.path.join(ROOT, 'docs/plates/rebuild-blocked.md')):
+        if line.startswith('## '):
+            break
+        if line.startswith('|'):
+            blocked.update(re.findall(r'[a-z0-9][a-z0-9-]{6,}', line))
 
     plan = {'apply': [], 'skipped_blocked': [], 'skipped_no_row': [], 'identical': []}
     jobs = []
@@ -81,7 +89,7 @@ def main():
         for _, dst, handle, base in jobs:
             rows[handle]['md5'] = md5(dst)
             rows[handle]['png'] = base + '?v=' + STAMP
-        man['generated'] = '2026-12-18T19:20'
+        man['generated'] = datetime.datetime.now().strftime('%Y-%m-%dT%H:%M')
         with open(man_path, 'w') as fh:
             json.dump(man, fh, ensure_ascii=False, separators=(',', ':'))
     json.dump(plan, open(a.plan, 'w'), ensure_ascii=False, indent=1)

@@ -4313,7 +4313,7 @@ function headFor(kind, cat, hit, index, en) {
     return {
       title: 'فيلم حماية داخلي ' + nm + (yrs ? ' ' + yrs : '') + ' — كيت من ' + piecesPhrase(n),
       desc: 'كيت حماية داخلية لـ ' + nm + (yrs ? ' ' + yrs : '') + ': كيت من ' + piecesPhrase(n) + ' على المقاس' + (some ? ' زي ' + some : '') + '. فيلم TPU شفاف بيحمي من الخدوش.',
-      image: ORIGIN + '/assets/img/cards/' + (m.handle || m.id) + '.webp?v=5',
+      image: ORIGIN + '/assets/img/cards/' + (m.handle || m.id) + '.webp?v=6',
       noindex: false
     };
   }

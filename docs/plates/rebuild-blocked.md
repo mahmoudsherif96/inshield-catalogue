@@ -1,9 +1,13 @@
 # Rows that must not be rebuilt
 
-Ten rows whose live plates are **correct as served** and must not be rebuilt.
-Nine of them because their badge map carries fewer components than the page has
-pieces; the tenth because a stage of the composer erases ink after it has been
+Three rows whose live plates are **correct as served** and must not be rebuilt.
+Two of them because their badge map carries fewer components than the page has
+pieces; the third because a stage of the composer erases ink after it has been
 drawn. Two different causes, one rule: do not rebuild any of them yet.
+
+Seven rows that were on this list on 18 December have left it: `kia-stinger-2019-2020`
+and six more, each because the drawings lane delivered a *new drawing* rather than a
+composer rebuild. They are recorded under Superseded below, with what was checked.
 
 **Do not rebuild any row on this list until the badge finder is fixed.** This is
 a standing constraint, not a task: nothing queues a rebuild of these rows, and a
@@ -12,14 +16,33 @@ future run should trip over this file rather than rediscover it.
 | row | plate file | map components | page pieces |
 | --- | --- | --- | --- |
 | `audi-rs5-sportback-2025` | `assets/img/pages/audi-rs5-sportback-2025-interior-protection-kit-pre-cut-film.webp` | 6 | 8 |
-| `chery-tiggo-5x-2019-2020` | `assets/img/pages/chery-tiggo-5x-interior-protection-kit-2019-2020.webp` | 1 | 3 |
-| `mercedes-benz-eqa-2021-2026` | `assets/img/pages/mercedes-benz-eqa-class-2021-2026-interior-protection-kit-pre-cut-film.webp` | 9 | 11 |
-| `zeekr-9x-2025-2027` | `assets/img/pages/zeekr-9x-2025-2027-interior-protection-kit.webp` | 21 | 23 |
 | `arcfox-alfa-t-2024` | `assets/img/pages/arcfox-alfa-t-2024-interior-protection-kit-pre-cut-film.webp` | 20 | 21 |
-| `bmw-5-series-2024-2027` | `assets/img/pages/bmw-5-series-interior-protection-kit-2024-2027.webp` | 18 | 19 |
-| `bmw-m5-cs-2025` | `assets/img/pages/bmw-m5-cs-2025-interior-protection-kit.webp` | 12 | 13 |
-| `rolls-royce-ghost-2018` | `assets/img/pages/rolls-royce-ghost-protection-kit-2018.webp` | 16 | 17 |
 | `skoda-octavia-a8-2021-2026` (handle `so-interior-protection-kit-2021-2026`) | `assets/img/pages/so-interior-protection-kit-2021-2026.webp` | not a map fault - see below | 7 |
+
+## Superseded: six rows by new drawings (2026-12-18, 22:05)
+
+The drawings lane sent new drawings, not composer rebuilds, for six rows that were
+on this list. Each was checked against the fault that put it here - the badge count
+against the row's own piece count - and against the plate rules: 1116x1116, no
+orange left from the supplier sheet, header lockup and title intact, and no
+readable SPHINX365 text anywhere (OCR, two passes, plus a full-size look).
+
+| row | plate | badges on the new drawing | page pieces |
+| --- | --- | --- | --- |
+| `bmw-5-series-2024-2027` | `bmw-5-series-interior-protection-kit-2024-2027.webp` | 1-19 | 19 |
+| `bmw-m5-cs-2025` | `bmw-m5-cs-2025-interior-protection-kit.webp` | 1-13 | 13 |
+| `chery-tiggo-5x-2019-2020` | `chery-tiggo-5x-interior-protection-kit-2019-2020.webp` | 1, 2.1, 2.2, 3.1-3.4 | 3 groups |
+| `mercedes-benz-eqa-2021-2026` | `mercedes-benz-eqa-class-2021-2026-interior-protection-kit-pre-cut-film.webp` | 1-11 | 11 |
+| `rolls-royce-ghost-2018` | `rolls-royce-ghost-protection-kit-2018.webp` | 1-17 | 17 |
+| `zeekr-9x-2025-2027` | `zeekr-9x-2025-2027-interior-protection-kit.webp` | 1-23 | 23 |
+
+The EQA drawing arrived carrying the supplier's own `WWW.SPHINX365.COM` line on empty
+ground at y1032-1050, x499-725. It was painted out with the plate's own ground colour
+(#535355) and nothing else in the file changed: the only differing pixels are that
+line's own 2,228, and OCR no longer finds it.
+
+The catalogue badge map for these rows is untouched, so a future composer rebuild
+would still come up short. What is fixed is the plate each of them serves.
 
 ## Superseded: kia-stinger 2019-2020 (2026-12-18)
 
