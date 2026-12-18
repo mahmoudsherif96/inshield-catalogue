@@ -6,7 +6,9 @@
    These checks pin that: a failed commit keeps the change, reports the error, and a
    working commit keeps it too.
 
-   Run: node test/publish-rollback.mjs      (no dist, no network, no credentials) */
+   Run: node test/publish-survives-failed-commit.mjs
+   Supersedes the 0f6c8fe rollback guard, which was removed in a1a432d: that guard restored
+   KV when the commit failed, which would undo exactly the publish the overlay is there to keep.      (no dist, no network, no credentials) */
 import worker from '../worker/index.js';
 const enc = new TextEncoder();
 let fails = 0;
