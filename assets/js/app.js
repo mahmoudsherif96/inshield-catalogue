@@ -3948,7 +3948,8 @@
        الرسم نفسه مش بتاعنا نعيد رسمه، فبنحط نفس الليجند كنص مقروء تحت الرسمة
        على الموبايل بس - نفس الأرقام ونفس الأسماء اللي على البلاطة. */
     var legendHTML = (page && page.png && recItems) ? recItems.map(function (it) {
-      var nums = (it.nums && it.nums.length) ? it.nums.join('') : '';
+      /* الأرقام زي ما هي على البلاطة، والمدى بشرطة زي اللي المكمّب بيكتبه */
+      var nums = ((it.nums && it.nums.length) ? it.nums.join('') : '').replace(/(\d)\s*,\s*(\d)/g, '$1-$2');
       return '<li><span class="kml-n" dir="ltr">' + esc(nums) + '</span>' +
         '<span class="kml-t">' + esc(LANG === 'en' ? (it.en || it.ar || '') : (it.ar || it.en || '')) + '</span></li>';
     }).join('') : '';
