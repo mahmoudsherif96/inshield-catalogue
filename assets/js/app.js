@@ -25,6 +25,7 @@
     'nav.brands': ['الماركات', 'Brands'],
     'nav.kits': ['القطع', 'Pieces'],
     'nav.material': ['الماتريال', 'Material'],
+    'nav.warranty': ['الضمان', 'Warranty'],
     'nav.why': ['ليه إن شيلد', 'Why InShield'],
     'nav.contact': ['تواصل', 'Contact'],
     'cta.whatsapp': ['واتساب', 'WhatsApp'],
