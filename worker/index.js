@@ -1249,6 +1249,53 @@ const BANNER_PAGES = [
   ['/guides/which-kit-fits', 'دليل: كيت عربيتك'], ['/privacy', 'سياسة الخصوصية'], ['/terms', 'الشروط والأحكام']
 ];
 let BANNER_DOC = null;
+  /* ---------- فحص الضمان للعميل ----------
+     العميل بيكتب رقم لوحته أو تليفونه، وبيشوف سجله هو بس. الشروط:
+     - مطابقة تامة: بعد تطبيع الأرقام والمسافات، مفيش أي «قريب من».
+     - مفيش أي فرق في الرد بين «مفيش» و«فيه بس مش بتاعك»: الرد واحد.
+     - مفيش قايمة ومفيش تصدير ومفيش عدّاد بيبان.
+     - كل محاولة بتتحسب على الآي بي، ولو زادت بيتقفل، عشان الصفحة ما تبقاش
+       أداة تخمين. */
+async function warrantyCheckApi(request, env) {
+    const ip = clientIp(request);
+    const rk = 'wcheck:' + ip;
+    if (await sharedFailCount(env, rk) >= 12) {
+      return jsonResp({ ok: false, error: 'محاولات كتير. استنى ربع ساعة وجرّب تاني.' }, 429);
+    }
+    let body = {};
+    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'مفيش بيانات' }, 400); }
+    const raw = String((body && body.q) || '').trim();
+    if (raw.length < 4) return jsonResp({ ok: true, found: false });
+    const norm = function (v) { return String(v == null ? '' : v).replace(/[\s\-_.]/g, '').replace(/[٠-٩]/g, function (d) { return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); }); };
+    const q = norm(raw);
+    const digits = q.replace(/\D/g, '');
+    let items = [];
+    try { items = await warrantyList(env); } catch (e) { items = []; }
+    let rec = null;
+    for (let i = 0; i < items.length; i++) {
+      const r = items[i];
+      const plate = norm(r.plate), phone = norm(r.phone);
+      if (!q) continue;
+      if ((plate && plate === q) || (phone && (phone === q || (digits && phone === digits)))) { rec = r; break; }
+    }
+    if (!rec) {
+      await noteSharedFail(env, rk);
+      return jsonResp({ ok: true, found: false });
+    }
+    const at = rec.at ? new Date(rec.at) : null;
+    let end = null;
+    if (at) { end = new Date(at.getTime()); end.setFullYear(end.getFullYear() + 5); }
+    return jsonResp({
+      ok: true, found: true,
+      rec: {
+        name: String(rec.name || ''), model: String(rec.model || ''), plate: String(rec.plate || ''),
+        pieces: String(rec.pieces || ''),
+        at: at ? at.toISOString() : null,
+        end: end ? end.toISOString() : null
+      }
+    });
+  }
+
 async function readBanners(env) {
   try { const d = await kvJson(env, 'banners:v1'); return d && Array.isArray(d.items) ? d : { version: 1, allOff: false, items: [] }; }
   catch (e) { return { version: 1, allOff: false, items: [] }; }
@@ -2430,53 +2477,6 @@ async function api(request, env, url) {
   /* صفحة الأرقام: الزيارات في ٧ و٣٠ يوم، وعدد الموديلات، وعدد سجلات الضمان.
      كل رقم من مصدره: الزيارات من عدّادنا، الموديلات من الكتالوج والمانيفست،
      والضمان من سجله. لو العدّاد مش مربوط بنقول كده، مش صفر. */
-  /* ---------- فحص الضمان للعميل ----------
-     العميل بيكتب رقم لوحته أو تليفونه، وبيشوف سجله هو بس. الشروط:
-     - مطابقة تامة: بعد تطبيع الأرقام والمسافات، مفيش أي «قريب من».
-     - مفيش أي فرق في الرد بين «مفيش» و«فيه بس مش بتاعك»: الرد واحد.
-     - مفيش قايمة ومفيش تصدير ومفيش عدّاد بيبان.
-     - كل محاولة بتتحسب على الآي بي، ولو زادت بيتقفل، عشان الصفحة ما تبقاش
-       أداة تخمين. */
-  if (path === 'warranty/check' && method === 'POST') {
-    const ip = clientIp(request);
-    const rk = 'wcheck:' + ip;
-    if (await sharedFailCount(env, rk) >= 12) {
-      return jsonResp({ ok: false, error: 'محاولات كتير. استنى ربع ساعة وجرّب تاني.' }, 429);
-    }
-    let body = {};
-    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'مفيش بيانات' }, 400); }
-    const raw = String((body && body.q) || '').trim();
-    if (raw.length < 4) return jsonResp({ ok: true, found: false });
-    const norm = function (v) { return String(v == null ? '' : v).replace(/[\s\-_.]/g, '').replace(/[٠-٩]/g, function (d) { return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); }); };
-    const q = norm(raw);
-    const digits = q.replace(/\D/g, '');
-    let items = [];
-    try { items = await warrantyList(env); } catch (e) { items = []; }
-    let rec = null;
-    for (let i = 0; i < items.length; i++) {
-      const r = items[i];
-      const plate = norm(r.plate), phone = norm(r.phone);
-      if (!q) continue;
-      if ((plate && plate === q) || (phone && (phone === q || (digits && phone === digits)))) { rec = r; break; }
-    }
-    if (!rec) {
-      await noteSharedFail(env, rk);
-      return jsonResp({ ok: true, found: false });
-    }
-    const at = rec.at ? new Date(rec.at) : null;
-    let end = null;
-    if (at) { end = new Date(at.getTime()); end.setFullYear(end.getFullYear() + 5); }
-    return jsonResp({
-      ok: true, found: true,
-      rec: {
-        name: String(rec.name || ''), model: String(rec.model || ''), plate: String(rec.plate || ''),
-        pieces: String(rec.pieces || ''),
-        at: at ? at.toISOString() : null,
-        end: end ? end.toISOString() : null
-      }
-    });
-  }
-
   /* ---------- الأقسام ---------- */
   if (path === 'sections' && method === 'GET') {
     const doc = await readSections(env);
@@ -4502,6 +4502,7 @@ async function handleRequest(request, env, ctx) {
       return new Response(null, { status: 308, headers: { location: httpsUrl.toString(), 'cache-control': 'public, max-age=3600' } });
     }
     try {
+      if (path === '/api/warranty/check') return await warrantyCheckApi(request, env);
       if (path.startsWith('/api/admin/')) return await api(request, env, url);
       if (path === '/api/view' && request.method === 'POST') return await recordView(request, env, ctx);
       /* نقرة على واتساب. مفيش أي بيانات عن الشخص: ماركة وموديل الصفحة وبس،
