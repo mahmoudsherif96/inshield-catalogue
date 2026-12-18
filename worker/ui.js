@@ -2921,6 +2921,7 @@ export const WARRANTY_JS = String.raw`(function(){
     rows+=row('الضمان لحد',d(x.end));
     r.innerHTML='<div style="border:1px solid #e3ece6;border-radius:14px;padding:16px;background:#fff">'+
       '<b style="font-size:17px;display:block;margin-bottom:6px">سجل الضمان</b>'+rows+
+      (j.cert?'<a href="'+h(j.cert)+'" download style="display:block;margin-top:14px;padding:13px 20px;border-radius:12px;background:#12211a;color:#fff;font-weight:700;text-align:center;text-decoration:none">نزّل شهادة الضمان PDF</a>':'')+
       '<p style="margin:14px 0 0;color:#4c6a58;font-size:13px">الضمان بيغطي عيب التركيب أو عيب الخامة، وخمس سنين من تاريخ التركيب.</p></div>';
   });
 })();`;

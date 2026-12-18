@@ -1315,8 +1315,12 @@ async function warrantyCheckApi(request, env) {
     const at = rec.at ? new Date(rec.at) : null;
     let end = null;
     if (at) { end = new Date(at.getTime()); end.setFullYear(end.getFullYear() + 5); }
+    /* لينك الشهادة بيتولّد هنا: العميل بيدوس عليه وينزل الملف على طول، من غير
+       أي حاجة تتنفّذ في صفحته. التوقيع هو اللي بيمنع حد يخمّن سجل حد تاني. */
+    const certUrl = '/api/cert.pdf?id=' + encodeURIComponent(String(rec.id || '')) + '&t=' + (await certToken(env, String(rec.id || '')));
     return jsonResp({
       ok: true, found: true,
+      cert: certUrl,
       rec: {
         name: String(rec.name || ''), model: String(rec.model || ''), plate: String(rec.plate || ''),
         pieces: String(rec.pieces || ''),
