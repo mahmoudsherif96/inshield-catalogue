@@ -13,6 +13,7 @@ import { validateSlides, replaceSlider, KINDS as SLIDE_KINDS, MAX_SLIDES } from 
 import { validateFaq, replaceFaq, MAX_FAQ } from './faq.js';
 import { shippedBrands, validateBrands, applyBrands, applyBrandMarks, validateMarks, isUploadedMark, MAX_BRAND_NAME } from './brands.js';
 import { FONT_FAMILIES, FONT_WEIGHTS, FONT_LINES, FONT_SCALE_MIN, FONT_SCALE_MAX, FONT_DEFAULT, normalizeFonts, fontsFromDoc, fontsCss } from './fonts.js';
+import { GUIDES, GUIDE_PATHS } from './guides.js';
 import { commitFiles, ghHeaders } from './commit.js';
 import { validateItems, MAX_ITEMS } from './gallery.js';
 import { pathFor, brandPath, buildIndex, resolve as resolvePath, SECTIONS } from './routes.js';
@@ -3461,7 +3462,7 @@ function xmlEscape(s) {
 
 /* كل صفحة في الموقع، من الكتالوج المدمج (الريبو + اللوحة). */
 function sitemapRoutes(data, base) {
-  const routes = ['/', '/brands', '/models', '/electric', '/material', '/work'];
+  const routes = ['/', '/brands', '/models', '/electric', '/material', '/work', '/about', '/privacy', '/guides/interior-protection', '/guides/which-kit-fits'];
   const years = {};
   for (const b of (data.brands || [])) {
     if (!b || !b.id) continue;
@@ -3687,24 +3688,6 @@ async function serveRoute(env, request, url, memo) {
   if (canonPath !== path) {
     return new Response(null, { status: 301, headers: { location: canonPath + url.search, 'cache-control': 'public, max-age=3600' } });
   }
-  /* صفحات الثقة: بتتقرا من assets/data/trust.json عشان تتعدّل من غير كود.
-     صفحة مستقلة بنفس هوية الموقع، مش جزء من التطبيق التفاعلي: مفيش جافاسكريبت،
-     وبتتحمل حتى لو التطبيق وقع. */
-  if (cleanPath === '/about' || cleanPath === '/privacy') {
-    const doc = await assetJson(env, request, '/assets/data/trust.json').catch(function () { return null; });
-    const key = cleanPath === '/about' ? 'about' : 'privacy';
-    if (doc && doc[key]) {
-      const head = {
-        title: doc[key].title + ' — إن شيلد',
-        desc: String(doc[key].lead || '').slice(0, 155),
-        image: 'https://inshield-catalogue.inshield-eg.workers.dev/assets/img/og/inshield-share-1200x630.jpg'
-      };
-      return new Response(trustPageHtml(doc, key, url.origin + cleanPath), {
-        status: 200,
-        headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=0, must-revalidate' }
-      });
-    }
-  }
   /* الكتالوج بيتقرا مرة واحدة للصفحة: الفهرس والعنوان من نفس القراءة،
      بدل تلات قراءات ودمج في كل طلب. */
   const cat = await routeCatalogue(env, request, memo);
@@ -3753,44 +3736,31 @@ async function serveRoute(env, request, url, memo) {
   });
 }
 
-/* صفحة ثقة: HTML مستقل، RTL، بالخط والألوان بتوع الموقع، ومفيش جافاسكريبت.
-   بتتبني من نفس ملف trust.json اللي اللوحة هتعدّله، فالصفحة واللوحة مصدر واحد. */
-function trustPageHtml(doc, key, canonical) {
-  const esc = (x) => String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  const page = doc[key] || {};
-  const body = (page.sections || []).map(function (s) {
-    return '<section><h2>' + esc(s.h) + '</h2><p>' + esc(s.p) + '</p></section>';
-  }).join('\n');
-  const title = esc(page.title || '');
-  const lead = esc(page.lead || '');
-  return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">' +
-    '<meta name="viewport" content="width=device-width,initial-scale=1">' +
-    '<title>' + title + ' — إن شيلد</title>' +
-    '<meta name="description" content="' + lead.slice(0, 155) + '">' +
-    '<link rel="canonical" href="' + esc(canonical) + '">' +
-    '<meta property="og:title" content="' + title + ' — إن شيلد">' +
-    '<meta property="og:url" content="' + esc(canonical) + '">' +
-    '<link rel="icon" href="/assets/img/favicon-96.png">' +
-    '<style>' +
-    ':root{--bg:#08120d;--panel:#0e1f17;--line:#1d3a2b;--txt:#e8f3ec;--muted:#9db5a8;--green:#31c46a}' +
-    '*{box-sizing:border-box}' +
-    'body{margin:0;background:var(--bg);color:var(--txt);font-family:"Plex Arabic","Segoe UI",Tahoma,sans-serif;line-height:1.9}' +
-    'header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg)}' +
-    'header img{height:34px;width:auto;display:block}' +
-    'header a.back{color:var(--muted);text-decoration:none;font-size:14px}' +
-    'main{max-width:760px;margin:0 auto;padding:22px 18px 60px}' +
-    'h1{font-size:26px;margin:10px 0 6px}' +
-    '.lead{color:var(--muted);font-size:15px;margin:0 0 22px}' +
-    'section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 12px}' +
-    'section h2{font-size:17px;margin:0 0 6px;color:#fff}' +
-    'section p{margin:0;color:var(--txt);font-size:15px}' +
-    'footer{border-top:1px solid var(--line);padding:16px 18px;color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:10px 18px}' +
-    'footer a{color:var(--muted)}' +
-    '</style></head><body>' +
-    '<header><a href="/"><img src="/assets/img/logo.webp" alt="InShield"></a><a class="back" href="/">الرئيسية ←</a></header>' +
-    '<main><h1>' + title + '</h1><p class="lead">' + lead + '</p>' + body + '</main>' +
-    '<footer><a href="/about">من نحن</a><a href="/privacy">سياسة الخصوصية</a><a href="/">كل الموديلات</a><span>آخر تحديث: ' + esc(doc.updated || '') + '</span></footer>' +
-    '</body></html>';
+/* صفحة دليل أو صفحة تعريفية: نفس الـshell بتاع الموقع، بس الهوم بيتخفي
+   والبودي الثابت بيتحط في #view-app، والعنوان والوصف بيتكتبوا في الهيد.
+   لو أي واحد من الاتنين string match فشل، الصفحة بتطلع هوم بعنوان دليل —
+   عشان كده الفحص بعد النشر بيبص على التلاتة: الهوم مش موجود، البودي موجود،
+   والعنوان صح. */
+async function guidePage(env, request, url, path) {
+  const g = GUIDES[path.replace(/^\//, '')];
+  if (!g) return new Response('Not found', { status: 404 });
+  const assetRes = await env.ASSETS.fetch(new Request(new URL('/index.html', request.url).toString(), { headers: request.headers }));
+  let html = await assetRes.text();
+  const before = html;
+  html = html.replace('<section id="view-home">', '<section id="view-home" hidden>');
+  html = html.replace('<section id="view-app" hidden></section>', '<section id="view-app">' + g.body + '</section>');
+  if (html === before) {
+    return new Response('guide shell mismatch', { status: 500, headers: { 'cache-control': 'no-store' } });
+  }
+  const head = {
+    title: g.title,
+    desc: g.desc,
+    image: url.origin + '/assets/img/og/inshield-share-1200x630.jpg'
+  };
+  return new Response(injectHead(html, head, url.origin + path, false), {
+    status: 200,
+    headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=0, must-revalidate' }
+  });
 }
 
 function isRoutePath(path) {
@@ -3951,6 +3921,9 @@ async function handleRequest(request, env, ctx) {
       if (path === '/robots.txt') return robotsTxt(url);
       if (path === '/sitemap.xml') return await sitemapXml(env, request, url, memo);
       /* الرئيسية بتتبني من قايمة الأقسام، والفالباك جواها. */
+      /* صفحات الأدلة والصفحات التعريفية: نفس الـshell، عنوان ووصف مكتوبين،
+         وبودي ثابت. مفيش أي مسار موجود بيتغير. */
+      if (GUIDE_PATHS.indexOf(path) > -1) return await guidePage(env, request, url, path);
       if (path === '/' || path === '/index.html') return await homePage(env, request, path, memo);
       /* سجلات داخلية للشغل، مش للزوار: ما بتتخدمش على أي لينك حتى لو اتحطت في dist. */
       if (path === '/assets/data/year-spans-held.json' || path === '/assets/data/plate-rerender-queue.json') {
