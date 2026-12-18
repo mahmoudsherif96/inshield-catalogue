@@ -6061,20 +6061,6 @@
    "card": 1
   },
   {
-   "handle": "kia-stinger-interior-protection-kit-2021-2023",
-   "pageName": "kia-stinger-interior-protection-kit-2021-2023",
-   "png": "kia-stinger-interior-protection-kit-2021-2023.webp?v=20261218",
-   "model": "Kia Stinger GT",
-   "file_id": "1xx3_Hp-7MpxAdd3ilOk2Hvj4mirAWB_m",
-   "md5": "8d76e04a0a72f814a9b31801dc4ed3be",
-   "legend": "complete",
-   "ab": [
-    0.0305,
-    0.6792
-   ],
-   "card": 1
-  },
-  {
    "handle": "kia-xceed-interior-protection-kit-2021-2024",
    "pageName": "kia-xceed-interior-protection-kit-2021-2024",
    "png": "kia-xceed-interior-protection-kit-2021-2024.webp?v=20261218",
@@ -6789,20 +6775,6 @@
    "ab": [
     0.0305,
     0.5797
-   ],
-   "card": 1
-  },
-  {
-   "handle": "mercedes-benz-eqa-class-2021-2026-interior-protection-kit-pre-cut-film",
-   "pageName": "mercedes-benz-eqa-class-2021-2026-interior-protection-kit-pre-cut-film",
-   "png": "mercedes-benz-eqa-class-2021-2026-interior-protection-kit-pre-cut-film.webp?v=20261217",
-   "model": "Mercedes-Benz EQA-Class",
-   "file_id": "1HO3GVexIlLUvCkeVangoVY8yyFZJis1d",
-   "md5": "a033f224f1240b4e1e9402f623534d2b",
-   "legend": "complete",
-   "ab": [
-    0.0305,
-    0.7294
    ],
    "card": 1
   },
@@ -7687,23 +7659,6 @@
    "ab": [
     0.0314,
     0.7787
-   ],
-   "card": 1
-  },
-  {
-   "handle": "mg4-ev-2025-interior-protection-kit-pre-cut-film",
-   "pageName": "mg4-ev-2025-interior-protection-kit-pre-cut-film",
-   "png": "mg4-ev-2025-interior-protection-kit-pre-cut-film.webp?v=20261218c",
-   "model": "MG 4 EV",
-   "file_id": "1bUscywZBjGqL3NOU1IYEh_u1PXTYPp-R",
-   "md5": "bc015589ba5edab54b9df630f5987f21",
-   "legend": "complete",
-   "droppedDuplicate": [
-    "1DuLKUh4YcJb515FhPNGAcp_mC6_y0fZt"
-   ],
-   "ab": [
-    0.0314,
-    0.8289
    ],
    "card": 1
   },
@@ -9731,191 +9686,11 @@
    "card": 1
   },
   {
-   "handle": "bmw-x7-interior-protection-kit-2023-2027",
-   "pageName": "bmw-x7-interior-protection-kit-2023-2027",
-   "png": "bmw-x7-interior-protection-kit-2023-2027.webp?v=20261217",
-   "model": "BMW X7",
-   "md5": "aa73cd8ddd9d3d2113d08ddb62945565",
-   "legend": "complete",
-   "card": 1,
-   "source": "plates lane, 17 Dec 2026"
-  },
-  {
-   "handle": "byd-atto-3-2025-2023-interior-protection-kit-pre-cut-film",
-   "pageName": "byd-atto-3-2025-2023-interior-protection-kit-pre-cut-film",
-   "png": "byd-atto-3-2025-2023-interior-protection-kit-pre-cut-film.webp?v=20261217",
-   "model": "BYD Atto 3",
-   "md5": "f63bb87c987b6c8197fbb74c4a600ab1",
-   "legend": "complete",
-   "card": 1,
-   "source": "plates lane, 17 Dec 2026"
-  },
-  {
-   "handle": "byd-qin-plus-2025-2023-interior-protection-kit-pre-cut-film",
-   "pageName": "byd-qin-plus-2025-2023-interior-protection-kit-pre-cut-film",
-   "png": "byd-qin-plus-2025-2023-interior-protection-kit-pre-cut-film.webp?v=20261217",
-   "model": "BYD QIN Plus",
-   "md5": "32852343296dfbaa2d2bfc1313cf0187",
-   "legend": "complete",
-   "card": 1,
-   "source": "plates lane, 17 Dec 2026"
-  },
-  {
-   "handle": "byd-seal-07-2026-2027-interior-protection-kit-pre-cut-film",
-   "pageName": "byd-seal-07-2026-2027-interior-protection-kit-pre-cut-film",
-   "png": "byd-seal-07-2026-2027-interior-protection-kit-pre-cut-film.webp?v=20261217",
-   "model": "BYD Seal 07",
-   "md5": "170681e353770deaa923149d3bdb04a0",
-   "legend": "complete",
-   "card": 1,
-   "source": "plates lane, 17 Dec 2026"
-  },
-  {
-   "handle": "byd-yuan-plus-2025-2024-interior-protection-kit-pre-cut-film",
-   "pageName": "byd-yuan-plus-2025-2024-interior-protection-kit-pre-cut-film",
-   "png": "byd-yuan-plus-2025-2024-interior-protection-kit-pre-cut-film.webp?v=20261217",
-   "model": "BYD Yuan Plus",
-   "md5": "ceba0520d0b3ce00010b1e2acbc80dbd",
-   "legend": "complete",
-   "card": 1,
-   "source": "plates lane, 17 Dec 2026"
-  },
-  {
-   "handle": "audi-s8-interior-protection-kit-2020-2027",
-   "pageName": "audi-s8-interior-protection-kit-2020-2027",
-   "png": "audi-s8-interior-protection-kit-2020-2027.webp?v=20261217",
-   "model": "Audi S8",
-   "md5": "7930ca18d7982389dc09dd96456102b0",
-   "legend": "complete",
-   "card": 1,
-   "source": "plates lane, 17 Dec 2026"
-  },
-  {
-   "handle": "mg-hs-interior-protection-kit-2020-2024",
-   "pageName": "mg-hs-interior-protection-kit-2020-2024",
-   "png": "mg-hs-interior-protection-kit-2020-2024.webp?v=20261217",
-   "model": "MG HS",
-   "md5": "7e29de2c80d0c5a5b5f85cdfa8c1b277",
-   "legend": "complete",
-   "card": 1,
-   "source": "plates lane, 17 Dec 2026"
-  },
-  {
-   "handle": "haval-cool-dog-interior-protection-kit-2023",
-   "pageName": "haval-cool-dog-interior-protection-kit-2023",
-   "png": "haval-cool-dog-interior-protection-kit-2023.webp?v=20261217",
-   "model": "Haval Cool Dog",
-   "md5": "adf4f162a91a4dd7d964d016daf07bb4",
-   "legend": "complete",
-   "card": 1,
-   "source": "plates lane, 17 Dec 2026"
-  },
-  {
-   "handle": "haval-jolion-interior-protection-kit-2021-2025",
-   "pageName": "haval-jolion-interior-protection-kit-2021-2025",
-   "png": "haval-jolion-interior-protection-kit-2021-2025.webp?v=20261217",
-   "model": "Haval Jolion",
-   "md5": "7c86304dd7983aebd2daaec7a56e458f",
-   "legend": "complete",
-   "card": 1,
-   "source": "plates lane, 17 Dec 2026"
-  },
-  {
-   "handle": "kia-seltos-interior-protection-kit-2020-2023",
-   "pageName": "kia-seltos-interior-protection-kit-2020-2023",
-   "png": "kia-seltos-interior-protection-kit-2020-2023.webp?v=20261217",
-   "model": "Kia Seltos",
-   "md5": "0c30515241daf945fe6baf70d9d4f5ca",
-   "legend": "complete",
-   "card": 1,
-   "source": "plates lane, 17 Dec 2026"
-  },
-  {
-   "handle": "kia-sportage-interior-protection-kit-2023-2025",
-   "pageName": "kia-sportage-interior-protection-kit-2023-2025",
-   "png": "kia-sportage-interior-protection-kit-2023-2025.webp?v=20261217",
-   "model": "Kia Sportage",
-   "md5": "69a7176e23cb42bcc4432b8834d64325",
-   "legend": "complete",
-   "card": 1,
-   "source": "plates lane, 17 Dec 2026"
-  },
-  {
    "handle": "so-interior-protection-kit-2021-2026",
    "pageName": "so-interior-protection-kit-2021-2026",
    "png": "so-interior-protection-kit-2021-2026.webp?v=20261218",
    "model": "Skoda Octavia A8",
    "md5": "fdd96ec085912e0bf11c377dd139eed0",
-   "legend": "complete",
-   "card": 1,
-   "source": "plates lane, 17 Dec 2026"
-  },
-  {
-   "handle": "zeekr-001-2025-2027-interior-protection-kit-pre-cut-film",
-   "pageName": "zeekr-001-2025-2027-interior-protection-kit-pre-cut-film",
-   "png": "zeekr-001-2025-2027-interior-protection-kit-pre-cut-film.webp?v=20261217",
-   "model": "Zeekr 001",
-   "md5": "05163f244732b4fd0b177d98c6c203d3",
-   "legend": "complete",
-   "card": 1,
-   "source": "plates lane, 17 Dec 2026"
-  },
-  {
-   "handle": "zeekr-009-2023-interior-protection-kit-pre-cut-film",
-   "pageName": "zeekr-009-2023-interior-protection-kit-pre-cut-film",
-   "png": "zeekr-009-2023-interior-protection-kit-pre-cut-film.webp?v=20261217",
-   "model": "Zeekr 009",
-   "md5": "da2931f5873004b6f1783cc03b0c57ab",
-   "legend": "complete",
-   "card": 1,
-   "source": "plates lane, 17 Dec 2026"
-  },
-  {
-   "handle": "peugeot-3008-protection-kit-2019-2023",
-   "pageName": "peugeot-3008-protection-kit-2019-2023",
-   "png": "peugeot-3008-protection-kit-2019-2023.webp?v=20261217",
-   "model": "Peugeot 3008",
-   "md5": "58ea1cad2cf917e915d5c73f293b60c1",
-   "legend": "complete",
-   "card": 1,
-   "source": "plates lane, 17 Dec 2026"
-  },
-  {
-   "handle": "peugeot-5008-protection-kit-2020-2023",
-   "pageName": "peugeot-5008-protection-kit-2020-2023",
-   "png": "peugeot-5008-protection-kit-2020-2023.webp?v=20261217",
-   "model": "Peugeot 5008",
-   "md5": "0de7403701ef78700a3d5a41d05e45ca",
-   "legend": "complete",
-   "card": 1,
-   "source": "plates lane, 17 Dec 2026"
-  },
-  {
-   "handle": "hongqi-e-hs9-2020-interior-protection-kit",
-   "pageName": "hongqi-e-hs9-2020-interior-protection-kit",
-   "png": "hongqi-e-hs9-2020-interior-protection-kit.webp?v=20261217",
-   "model": "Hongqi E-HS9",
-   "md5": "4bd331fa5ed72960dede5a914b77d372",
-   "legend": "complete",
-   "card": 1,
-   "source": "plates lane, 17 Dec 2026"
-  },
-  {
-   "handle": "lynk-co-02-2021-interior-protection-kit-pre-cut-film",
-   "pageName": "lynk-co-02-2021-interior-protection-kit-pre-cut-film",
-   "png": "lynk-co-02-2021-interior-protection-kit-pre-cut-film.webp?v=20261217",
-   "model": "Lynk & Co 02",
-   "md5": "2e2f7726fac9e313c98985d14ef8b138",
-   "legend": "complete",
-   "card": 1,
-   "source": "plates lane, 17 Dec 2026"
-  },
-  {
-   "handle": "lynk-co-z10-2024-interior-protection-kit-pre-cut-film",
-   "pageName": "lynk-co-z10-2024-interior-protection-kit-pre-cut-film",
-   "png": "lynk-co-z10-2024-interior-protection-kit-pre-cut-film.webp?v=20261217",
-   "model": "Lynk & Co Z10",
-   "md5": "946a3ce0e670e5e5a129d85662ade21d",
    "legend": "complete",
    "card": 1,
    "source": "plates lane, 17 Dec 2026"
@@ -9931,36 +9706,6 @@
    "source": "plates lane, 17 Dec 2026"
   },
   {
-   "handle": "xpeng-x9-2024-interior-protection-kit",
-   "pageName": "xpeng-x9-2024-interior-protection-kit",
-   "png": "xpeng-x9-2024-interior-protection-kit.webp?v=20261217",
-   "model": "Xpeng X9",
-   "md5": "709fb7c39a7198f4b3e63af3a5074747",
-   "legend": "complete",
-   "card": 1,
-   "source": "plates lane, 17 Dec 2026"
-  },
-  {
-   "handle": "lamborghini-urus-interior-protection-kit-2019-2023",
-   "pageName": "lamborghini-urus-interior-protection-kit-2019-2023",
-   "png": "lamborghini-urus-interior-protection-kit-2019-2023.webp?v=20261217",
-   "model": "Lamborghini Urus",
-   "md5": "505f655d6a0df2c20b45e940e9251607",
-   "legend": "complete",
-   "card": 1,
-   "source": "plates lane, 17 Dec 2026"
-  },
-  {
-   "handle": "lotus-eletre-2023-2027-interior-protection-kit-pre-cut-film",
-   "pageName": "lotus-eletre-2023-2027-interior-protection-kit-pre-cut-film",
-   "png": "lotus-eletre-2023-2027-interior-protection-kit-pre-cut-film.webp?v=20261217",
-   "model": "Lotus Eletre",
-   "md5": "7e1e68af7730fe236048dc74c94dd8d4",
-   "legend": "complete",
-   "card": 1,
-   "source": "plates lane, 17 Dec 2026"
-  },
-  {
    "handle": "jeep-compass-interior-protection-kit-2022-2024",
    "pageName": "jeep-compass-interior-protection-kit-2022-2024",
    "png": "jeep-compass-interior-protection-kit-2022-2024.webp?v=20261217",
@@ -9969,56 +9714,6 @@
    "legend": "complete",
    "card": 1,
    "source": "plates lane, 17 Dec 2026, batch D"
-  },
-  {
-   "handle": "honda-accord-interior-protection-kit-2019-2022",
-   "pageName": "honda-accord-interior-protection-kit-2019-2022",
-   "png": "honda-accord-interior-protection-kit-2019-2022.webp?v=20261217",
-   "model": "Accord",
-   "md5": "efb07fd842599d02264d4c78f946e807",
-   "legend": "complete",
-   "card": 1,
-   "source": "plates lane, 17 Dec 2026, batch D"
-  },
-  {
-   "handle": "dodge-ram1500-interior-protection-kit-2021-2023",
-   "pageName": "dodge-ram1500-interior-protection-kit-2021-2023",
-   "png": "dodge-ram1500-interior-protection-kit-2021-2023.webp?v=20261217",
-   "model": "Ram 1500",
-   "md5": "b9a1595f212741f106c27b797cd4f9b3",
-   "legend": "complete",
-   "card": 1,
-   "source": "plates lane, 17 Dec 2026, batch D"
-  },
-  {
-   "handle": "exceed-vx-interior-protection-kit-2020-2023",
-   "pageName": "exceed-vx-interior-protection-kit-2020-2023",
-   "png": "exceed-vx-interior-protection-kit-2020-2023.webp?v=20261217",
-   "model": "VX",
-   "md5": "404fa992ea5f287e7725dce95b8e0750",
-   "legend": "complete",
-   "card": 1,
-   "source": "plates lane, 17 Dec 2026, batch D"
-  },
-  {
-   "handle": "cadillac-xt4-2025-2024-interior-protection-kit-pre-cut-film",
-   "pageName": "cadillac-xt4-2025-2024-interior-protection-kit-pre-cut-film",
-   "png": "cadillac-xt4-2025-2024-interior-protection-kit-pre-cut-film.webp?v=20261217",
-   "model": "XT4",
-   "md5": "fad7e8a9e0e5990246966b2337f25289",
-   "legend": "complete",
-   "card": 1,
-   "source": "plates lane, 17 Dec 2026, batch E"
-  },
-  {
-   "handle": "chevrolet-captiva-interior-protection-kit-2019-2022",
-   "pageName": "chevrolet-captiva-interior-protection-kit-2019-2022",
-   "png": "chevrolet-captiva-interior-protection-kit-2019-2022.webp?v=20261217",
-   "model": "Captiva",
-   "md5": "ffaf22b6fb25b66bee9d13104dd5edd6",
-   "legend": "complete",
-   "card": 1,
-   "source": "plates lane, 17 Dec 2026, batch E"
   }
  ],
  "sprite_note": "each page also carries a cell in a sprite sheet: sprite, cx, cy, cols, rows, cell. The preview host caps a deploy at ~100 files, so it ships sprites; the launch host ships the full-size png."
