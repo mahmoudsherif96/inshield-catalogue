@@ -2893,36 +2893,40 @@ export const WARRANTY_JS = String.raw`(function(){
   var f=document.getElementById('wc'),q=document.getElementById('wcq'),
       e=document.getElementById('wcerr'),r=document.getElementById('wcres'),b=document.getElementById('wcgo');
   if(!f)return;
+  /* الصفحة نفسها بقت بتتكتب بلغة العميل على السيرفر، والنتيجة بتتبني هنا،
+     فلازم نفس اللغة تتطبّق على الكارت والزرار والرسايل. */
+  var EN = document.documentElement.lang === 'en';
+  function L(ar,en){return EN?en:ar;}
   function h(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
   function d(x){if(!x)return '';var t=new Date(x);return t.toLocaleDateString('ar-EG',{day:'2-digit',month:'long',year:'numeric'});}
   f.addEventListener('submit',async function(ev){
     ev.preventDefault();
     e.textContent='';r.innerHTML='';
     var v=q.value.trim();
-    if(v.length<4){e.textContent='اكتب رقم اللوحة أو التليفون كامل.';return;}
+    if(v.length<4){e.textContent=L('اكتب رقم اللوحة أو التليفون كامل.','Type the full plate or phone number.');return;}
     b.disabled=true;
     var j=null;
     try{var res=await fetch('/api/warranty/check',{method:'POST',headers:{'content-type':'application/json','x-inshield':'1'},body:JSON.stringify({q:v})});j=await res.json();}catch(x){j=null;}
     b.disabled=false;
-    if(!j||!j.ok){e.textContent=(j&&j.error)||'مش قادر أفحص دلوقتي. جرّب تاني بعد شوية.';return;}
+    if(!j||!j.ok){e.textContent=(j&&j.error)||L('مش قادر أفحص دلوقتي. جرّب تاني بعد شوية.','Cannot check right now. Try again in a moment.');return;}
     if(!j.found){
-      r.innerHTML='<div style="border:1px solid #e3ece6;border-radius:14px;padding:16px;background:#fff"><b>مفيش سجل بالرقم ده</b>'+
-        '<p class="muted" style="margin:8px 0 0">اتأكد من الرقم، أو كلّمنا على واتساب وإحنا نشوفه معاك.</p></div>';
+      r.innerHTML='<div style="border:1px solid #e3ece6;border-radius:14px;padding:16px;background:#fff"><b>'+L('مفيش سجل بالرقم ده','No record with this number')+'</b>'+
+        '<p class="muted" style="margin:8px 0 0">'+L('اتأكد من الرقم، أو كلّمنا على واتساب وإحنا نشوفه معاك.','Check the number, or message us on WhatsApp and we will look it up with you.')+'</p></div>';
       return;
     }
     var x=j.rec;
     var rows='';
     function row(k,v,ltr){if(!v)return '';return '<div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #e8efe9"><span style="color:#4c6a58;font-size:13.5px">'+h(k)+'</span><b'+(ltr?' dir="ltr"':'')+' style="font-size:15px">'+h(v)+'</b></div>';}
-    rows+=row('الاسم',x.name);
-    rows+=row('العربية',x.model);
-    rows+=row('رقم اللوحة',x.plate);
-    rows+=row('القطع اللي اتركبت',x.pieces);
-    rows+=row('تاريخ التركيب',d(x.at));
-    rows+=row('الضمان لحد',d(x.end));
+    rows+=row(L('الاسم','Name'),x.name);
+    rows+=row(L('العربية','Car'),x.model);
+    rows+=row(L('رقم اللوحة','Plate'),x.plate);
+    rows+=row(L('القطع اللي اتركبت','Pieces fitted'),x.pieces);
+    rows+=row(L('تاريخ التركيب','Fitted on'),d(x.at));
+    rows+=row(L('الضمان لحد','Warranty until'),d(x.end));
     r.innerHTML='<div style="border:1px solid #e3ece6;border-radius:14px;padding:16px;background:#fff">'+
-      '<b style="font-size:17px;display:block;margin-bottom:6px">سجل الضمان</b>'+rows+
-      (j.cert?'<a href="'+h(j.cert)+'" download style="display:block;margin-top:14px;padding:13px 20px;border-radius:12px;background:#12211a;color:#fff;font-weight:700;text-align:center;text-decoration:none">نزّل شهادة الضمان PDF</a>':'')+
-      '<p style="margin:14px 0 0;color:#4c6a58;font-size:13px">الضمان بيغطي عيب التركيب أو عيب الخامة، وخمس سنين من تاريخ التركيب.</p></div>';
+      '<b style="font-size:17px;display:block;margin-bottom:6px">'+L('سجل الضمان','Warranty record')+'</b>'+rows+
+      (j.cert?'<a href="'+h(j.cert)+'" download style="display:block;margin-top:14px;padding:13px 20px;border-radius:12px;background:#12211a;color:#fff;font-weight:700;text-align:center;text-decoration:none">'+L('نزّل شهادة الضمان PDF','Download the warranty PDF')+'</a>':'')+
+      '<p style="margin:14px 0 0;color:#4c6a58;font-size:13px">'+L('الضمان بيغطي عيب التركيب أو عيب الخامة، وخمس سنين من تاريخ التركيب.','The warranty covers a fitting fault or a material fault, for five years from the fitting date.')+'</p></div>';
   });
 })();`;
 
