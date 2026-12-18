@@ -477,72 +477,82 @@ async function loadQuota(){
   box.innerHTML='<p class="muted">بقرا…</p>';
   var j=await api('quota');
   if(!j||!j.ok){ box.innerHTML='<p class="muted">'+h((j&&j.error)||'مش عارف أقرا الاستهلاك دلوقتي')+'</p>'; return; }
-  var lim=j.limits, pv=j.perView, u=j.usage||{};
-  var workerCap=lim.worker_requests.day;
-  var workerPct=workerCap? Math.min(100,(u.worker||0)/workerCap*100) : 0;
-  var viewsToday=j.opens||0;
-  var viewsCeiling=Math.floor(workerCap/(pv.worker||11));
-  var repeats=viewsToday>0? Math.floor(viewsCeiling/viewsToday) : null;
-  var kvPct=lim.kv_reads.day? Math.min(100,(u.kv_read||0)/lim.kv_reads.day*100):0;
-  var kvwPct=lim.kv_writes.day? Math.min(100,(u.kv_write||0)/lim.kv_writes.day*100):0;
-  var doPct=lim.do_requests.day? Math.min(100,viewsToday/lim.do_requests.day*100):0;
-  var busiest=j.busiestViews&&j.busiestViews.opens
-    ? '<p class="muted" style="margin:6px 0 0">أكتر يوم: '+h(j.busiestViews.day)+' بـ '+fmt(j.busiestViews.opens)+' فتحة.</p>'
-    : '';
-  var bar=function(pct,label,val,cap){
-    return '<div style="margin:10px 0 0">'
-      +'<div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline">'
-      +'<span>'+h(label)+'</span><span class="muted" dir="ltr">'+fmt(val)+' / '+fmt(cap)+' — '+pct.toFixed(1)+'%</span></div>'
-      +'<div style="height:10px;border-radius:6px;background:rgba(255,255,255,.10);overflow:hidden;margin-top:4px">'
-      +'<div style="height:100%;width:'+Math.max(1,pct).toFixed(2)+'%;background:'+(pct>=80?'#e0533d':pct>=50?'#e0a53d':'#95cb73')+'"></div></div>'
-      +'</div>';
-  };
-  var sentence='لو الزيارات فضلت بمعدل النهاردة، الموقع يقدر يستحمل نفس اليوم ده حوالي '
-    +(repeats===null?'—':fmt(repeats))+' مرة قبل ما يوصل للحد. ولو وصل، الموقع بيقف لحد ١٢ بالليل بتوقيت UTC وبيرجع لوحده — مفيش حاجة بتضيع، والكتالوج والصور مكانهم.';
-  var tapsToday=j.taps||0, tapsWindow=j.tapsWindow||0;
-  var rate=viewsToday>0? (tapsToday/viewsToday*100) : 0;
-  var funnel=
-     '<h3 style="margin:16px 0 0;font-size:15px">الرحلة النهاردة</h3>'
-    +'<p style="margin:6px 0 0">وصلوا لصفحة عربية: <b>'+fmt(viewsToday)+'</b>'
-    +' &nbsp;→&nbsp; دوسوا واتساب: <b>'+fmt(tapsToday)+'</b>'
-    +(viewsToday>0? ' <span class="muted">('+rate.toFixed(1)+'% من اللي فتحوا)</span>':'')+'</p>'
-    +'<p class="muted" style="margin:6px 0 0">مفيش خطوة «فتح الكيت» لوحدها: صفحة العربية هي صفحة الكيت، فالرقمين مش رقمين. '
-    +'وفي آخر أسبوع: '+fmt(j.days&&j.days.length?j.days.reduce(function(a,d){return a+(d.opens||0);},0):0)+' فتحة، و'+fmt(tapsWindow)+' نقرة واتساب.</p>'
-    +'<p class="muted" style="margin:6px 0 0">النقرة بتتحسب لما حد يدوس زرار واتساب، ومفيش أي حاجة عن الشخص بتتخزن — لا اسم ولا رقم ولا محتوى رسالة. '
-    +'والطلب نفسه بيتم على واتساب عندك، فده أقرب حاجة للطلب اللي الموقع يقدر يشوفها؛ الموقع مش بيعرف حصل طلب ولا لأ.</p>';
-  var src=j.sources||{tagged:0,whatsapp:0,direct:0,hosts:[]};
-  var srcTotal=(src.tagged||0)+(src.whatsapp||0)+(src.direct||0);
-  var srcRow=function(label,n){
+  var lim=j.limits||{}, pv=j.perView||{}, u=j.usage||{};
+  var cap=function(k){ return (lim[k]&&lim[k].day)||0; };
+  var opens=j.opens||0, taps=j.taps||0;
+  var y=j.yesterday||{}, w=j.week||{}, a=j.allTime||{};
+  var rate=opens>0? (taps/opens*100) : 0;
+  var src=j.sources||{};
+  var srcTotal=(src.facebook||0)+(src.google||0)+(src.ads||0)+(src.whatsapp||0);
+  var srcRow=function(label,n,note){
     var pct=srcTotal>0?(n/srcTotal*100):0;
-    return '<tr><td>'+h(label)+'</td><td dir="ltr" style="white-space:nowrap">'+fmt(n)
+    return '<tr><td>'+h(label)+(note?' <span class="muted" style="font-size:11px">'+h(note)+'</span>':'')+'</td>'
+      +'<td dir="ltr" style="white-space:nowrap;text-align:left">'+fmt(n)
       +(srcTotal>0?' <span class="muted">('+pct.toFixed(0)+'%)</span>':'')+'</td></tr>';
   };
+  var list=function(rows,unit,empty){
+    if(!rows||!rows.length) return '<p class="muted" style="margin:6px 0 0">'+h(empty)+'</p>';
+    return '<div class="tbox" style="margin-top:6px"><table><thead><tr><th>#</th><th>العربية</th><th>'+h(unit)+'</th></tr></thead><tbody>'
+      +rows.map(function(r,i){ return '<tr><td class="muted">'+(i+1)+'</td><td>'+h(r.label||'—')+'</td><td dir="ltr">'+fmt(r.n||0)+'</td></tr>'; }).join('')
+      +'</tbody></table></div>';
+  };
+  var head=function(label,used,c){
+    var pct=c? Math.min(100,used/c*100):0;
+    var left=c? Math.max(0,c-used):0;
+    return '<div style="margin:12px 0 0">'
+      +'<div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline">'
+      +'<span>'+h(label)+'</span><span class="muted" dir="ltr">'+fmt(used)+' / '+fmt(c)+' — '+pct.toFixed(1)+'%</span></div>'
+      +'<div style="height:10px;border-radius:6px;background:rgba(255,255,255,.10);overflow:hidden;margin-top:4px">'
+      +'<div style="height:100%;width:'+Math.max(1,pct).toFixed(2)+'%;background:'+(pct>=80?'#e0533d':pct>=50?'#e0a53d':'#95cb73')+'"></div></div>'
+      +'<p class="muted" style="margin:4px 0 0">فاضل '+fmt(left)+'</p>'
+      +'</div>';
+  };
+  var lastTxt='—';
+  try {
+    if(j.last){
+      var d=new Date(j.last);
+      lastTxt=d.toLocaleString('ar-EG',{timeZone:'Africa/Cairo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+    }
+  } catch(e){}
+  var stat=function(label,val){
+    return '<div style="flex:1 1 40%;min-width:120px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:8px 10px">'
+      +'<div class="muted" style="font-size:12px">'+h(label)+'</div>'
+      +'<div style="font-size:18px;font-weight:700" dir="ltr">'+fmt(val)+'</div></div>';
+  };
   var hosts=(src.hosts||[]).slice(0,5).map(function(x){ return h(x.host)+' ('+fmt(x.n)+')'; }).join(' · ');
-  var sourceBlock=
-     '<h3 style="margin:16px 0 0;font-size:15px">جه منين النهاردة</h3>'
-    +'<div class="tbox" style="margin-top:6px"><table><tbody>'
-    +srcRow('فيسبوك / جوجل / الإعلانات',src.tagged||0)
-    +srcRow('واتساب',src.whatsapp||0)
-    +'</tbody></table></div>'
-    +(hosts?'<p class="muted" style="margin:6px 0 0">المواقع اللي جم منها: '+hosts+'</p>':'')
-    +'<p class="muted" style="margin:4px 0 0">رقم واتساب ده هو الباقي: أي زيارة مجتش من فيسبوك أو جوجل أو إعلان بتتحسب فيه، '
-    +'ومعاهم كمان أي حد كتب العنوان بإيده. متصفح واتساب بيمسح المُحيل، فده مكانهم الصح — بس يعني الرقم ده مش واتساب بس.</p>'
-    +'<p class="muted" style="margin:4px 0 0">مفيش أي حاجة عن الشخص بتتخزن: هوست الموقع اللي جم منه بس، من غير مسار ولا كويري، وتاجات اللينك لو موجودة.</p>';
+  var workerCap=cap('worker_requests'), viewsCeiling=workerCap? Math.floor(workerCap/(pv.worker||11)) : 0;
   box.innerHTML=
-     '<p style="margin:0 0 4px;font-size:15px">الزيارات النهاردة: <b>'+fmt(viewsToday)+'</b> فتحة صفحة عربية</p>'
-    +'<p class="muted" style="margin:0 0 10px">دي فتحات صفحات مش زوار: لو نفس الشخص فتح الصفحة خمس مرات بتتحسب خمسة. إحنا مش بنعدّ زوار ولا بنخزّن عنهم أي حاجة.</p>'
-    +'<h3 style="margin:14px 0 0;font-size:15px">أقرب حد بيقف عنده الموقع</h3>'
-    +bar(workerPct,'طلبات الوركر في اليوم',u.worker||0,workerCap)
-    +'<p class="muted" style="margin:6px 0 0">ده أول حد بيتمس: كل صفحة عربية بتكلّف حوالي '+(pv.worker||11)+' طلب، يعني الموقع يستحمل حوالي '+fmt(viewsCeiling)+' فتحة صفحة في اليوم.</p>'
-    +'<h3 style="margin:16px 0 0;font-size:15px">الحدود التانية — مش هتتمس قبل الأول</h3>'
-    +bar(kvPct,'قرايات قاعدة البيانات (KV)',u.kv_read||0,lim.kv_reads.day)
-    +bar(kvwPct,'كتابات قاعدة البيانات (KV)',u.kv_write||0,lim.kv_writes.day)
-    +bar(doPct,'طلبات العدّاد (Durable Object)',viewsToday,lim.do_requests.day)
-    +busiest
-    +funnel
-    +sourceBlock
-    +'<p style="margin:14px 0 0">'+h(sentence)+'</p>'
-    +'<p class="muted" style="margin:10px 0 0">الرقم ده قياس بتاعنا إحنا مش فاتورة كلاودفلير: إحنا بنعدّ اللي الكود بيطلبه، وكلاودفلير بتحسب اللي بتتنفذه. ممكن رقمنا يطلع أعلى من الحقيقة، ومستحيل أقل — فخُده كحد أقصى واتجاه، مش كفاتورة.</p>';
+     '<div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap">'
+      +'<div><div class="muted" style="font-size:13px">نقرات واتساب النهاردة</div>'
+      +'<div style="font-size:44px;font-weight:800;line-height:1.05" dir="ltr">'+fmt(taps)+'</div></div>'
+      +'<div class="muted">'+(opens>0? 'من '+fmt(opens)+' فتحة صفحة عربية — '+rate.toFixed(1)+'%':'مفيش فتحات لسه النهاردة')+'</div>'
+     +'</div>'
+     +'<p class="muted" style="margin:4px 0 0">النقرة أقرب حاجة للطلب اللي الموقع يقدر يشوفها: الطلب نفسه بيتم على واتساب عندك، والموقع مش بيعرف حصل طلب ولا لأ.</p>'
+     +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">'
+      +stat('فتحات النهاردة',opens)+stat('امبارح',y.opens||0)+stat('آخر '+fmt(w.days||7)+' يوم',w.opens||0)+stat('من أول ما العدّاد اشتغل',a.opens||0)
+     +'</div>'
+     +'<p class="muted" style="margin:6px 0 0">دي فتحات صفحات مش زوار: نفس الشخص لو فتح الصفحة خمس مرات بتتحسب خمسة. مفيش كوكيز ولا IP ولا أي حاجة عن الشخص بتتخزن.</p>'
+     +'<h3 style="margin:18px 0 0;font-size:15px">جه منين النهاردة</h3>'
+     +'<div class="tbox" style="margin-top:6px"><table><tbody>'
+      +srcRow('فيسبوك',src.facebook||0)
+      +srcRow('جوجل',src.google||0)
+      +srcRow('الإعلانات',src.ads||0,'لينك عليه تاج utm')
+      +srcRow('واتساب',src.whatsapp||0)
+     +'</tbody></table></div>'
+     +(hosts?'<p class="muted" style="margin:6px 0 0">المواقع اللي جم منها: '+hosts+'</p>':'')
+     +'<p class="muted" style="margin:4px 0 0">واتساب هو الباقي: أي زيارة مجتش من فيسبوك أو جوجل أو لينك متوسّم بتتحسب فيه، ومعاهم أي حد كتب العنوان بإيده. متصفح واتساب بيمسح المُحيل، فده مكانهم الصح — بس يعني الرقم ده مش واتساب بس. بنخزّن هوست الموقع اللي جم منه بس، من غير مسار ولا كويري، وتاجات اللينك لو موجودة.</p>'
+     +'<h3 style="margin:18px 0 0;font-size:15px">أكتر ١٠ عربيات بتتفتح</h3>'
+     +list(j.topOpens,'مرات الفتح','مفيش فتحات في آخر أسبوع.')
+     +'<h3 style="margin:18px 0 0;font-size:15px">أكتر ١٠ عربيات بتاخد نقرة واتساب</h3>'
+     +list(j.topTaps,'نقرات','مفيش نقرات واتساب في آخر أسبوع.')
+     +'<h3 style="margin:18px 0 0;font-size:15px">فاضل كام في الحد اليومي</h3>'
+     +'<p class="muted" style="margin:6px 0 0">الموقع بيقف لو تعدّى حد كلاودفلير المجاني في اليوم. أول حد بيتمس هو طلبات الوركر: كل صفحة عربية بتكلّف حوالي '+(pv.worker||11)+' طلب، يعني حوالي '+fmt(viewsCeiling)+' فتحة صفحة في اليوم.</p>'
+     +head('طلبات الوركر',u.worker||0,workerCap)
+     +head('قرايات قاعدة البيانات (KV)',u.kv_read||0,cap('kv_reads'))
+     +head('كتابات قاعدة البيانات (KV)',u.kv_write||0,cap('kv_writes'))
+     +head('طلبات العدّاد (Durable Object)',opens,cap('do_requests'))
+     +'<p class="muted" style="margin:10px 0 0">الرقم ده قياس بتاعنا إحنا مش فاتورة كلاودفلير: إحنا بنعدّ اللي الكود بيطلبه، وكلاودفلير بتحسب اللي بتتنفذه. ممكن رقمنا يطلع أعلى من الحقيقة، ومستحيل أقل — فخُده كحد أقصى واتجاه، مش كفاتورة.</p>'
+     +'<p class="muted" style="margin:10px 0 0">آخر تحديث للأرقام: <bdi dir="ltr">'+h(lastTxt)+'</bdi> (بتوقيت القاهرة). الكارت بيقرا من العدّاد كل ما تفتحه، فلو الرقم قديم يبقى مفيش زيارات جديدة من الوقت ده.</p>';
 }
 document.getElementById('vw7').addEventListener('click',function(){loadViews(7);});
 document.getElementById('vw30').addEventListener('click',function(){loadViews(30);});

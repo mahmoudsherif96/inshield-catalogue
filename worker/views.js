@@ -58,11 +58,17 @@ export class ViewCounter {
       const t = [...this.sql.exec('SELECT COALESCE(SUM(n),0) AS n FROM taps WHERE day = ?', d)][0];
       /* المصدر: التصنيفات التلاتة اللي على الكارت، والهوستات اللي ورا التصنيف الأول. */
       /* واتساب = الباقي، فصفوف «مباشر» اللي اتكتبت قبل ما تتغير القاعدة بتتجمّع معاه. */
-      const src = { tagged: 0, whatsapp: 0, direct: 0, hosts: [] };
+      /* المصدر بأربع خانات: فيسبوك، جوجل، إعلانات (لينك متوسّم)، وواتساب = الباقي.
+         التصنيف بيتحسب من الهوست والتاج المخزّنين، مش من عمود التصنيف، عشان
+         الصفوف القديمة تفضل مقروءة لو القاعدة اتغيرت. */
+      const src = { facebook: 0, google: 0, ads: 0, whatsapp: 0, hosts: [] };
       try {
-        for (const row of this.sql.exec('SELECT bucket, SUM(n) AS n FROM sources WHERE day = ? GROUP BY bucket', d)) {
-          if (row.bucket === 'tagged') src.tagged = row.n;
-          else src.whatsapp += row.n;
+        for (const row of this.sql.exec(
+          "SELECT CASE WHEN usrc != '' AND usrc != 'whatsapp' THEN 'ads' "
+          + "WHEN host LIKE '%facebook%' OR host LIKE 'fb.%' OR host LIKE '%fbcdn%' THEN 'facebook' "
+          + "WHEN host LIKE '%google%' THEN 'google' ELSE 'whatsapp' END AS b, SUM(n) AS n "
+          + 'FROM sources WHERE day = ? GROUP BY b', d)) {
+          if (Object.prototype.hasOwnProperty.call(src, row.b)) src[row.b] = row.n;
         }
         for (const row of this.sql.exec("SELECT host, SUM(n) AS n FROM sources WHERE day = ? AND host != '' GROUP BY host ORDER BY n DESC, host ASC LIMIT 5", d)) {
           src.hosts.push({ host: row.host, n: row.n });
@@ -97,6 +103,20 @@ export class ViewCounter {
       const row = [...this.sql.exec('SELECT worker, kv_read, kv_write FROM usage WHERE day = ?', d)][0] || { worker: 0, kv_read: 0, kv_write: 0 };
       const best = [...this.sql.exec('SELECT day, worker FROM usage ORDER BY worker DESC, day ASC LIMIT 1')][0] || null;
       return Response.json({ day: d, worker: row.worker, kv_read: row.kv_read, kv_write: row.kv_write, busiest: best ? { day: best.day, worker: best.worker } : null });
+    }
+    /* أعلى عربيات بنقرة واتساب: نفس شكل /top بس من جدول النقرات. */
+    if (u.pathname === '/top-taps') {
+      const days = u.searchParams.get('days') === '30' ? 30 : 7;
+      const since = new Date(Date.now() - (days - 1) * 86400000).toISOString().slice(0, 10);
+      const rows = [...this.sql.exec('SELECT brand, model, SUM(n) AS n FROM taps WHERE day >= ? GROUP BY brand, model ORDER BY n DESC, brand ASC, model ASC LIMIT 200', since)];
+      return Response.json({ days, since, rows });
+    }
+    /* من أول ما العدّاد اشتغل: مجموع كل الفتحات والنقرات، وأول يوم. */
+    if (u.pathname === '/total') {
+      const v = [...this.sql.exec('SELECT COALESCE(SUM(n),0) AS n, MIN(day) AS first, MAX(last) AS last FROM views')][0] || {};
+      const t = [...this.sql.exec('SELECT COALESCE(SUM(n),0) AS n, MAX(last) AS last FROM taps')][0] || {};
+      return Response.json({ opens: v.n || 0, firstDay: v.first || null, taps: t.n || 0,
+        last: [v.last, t.last].filter(Boolean).sort().pop() || null });
     }
     if (u.pathname === '/top') {
       const days = u.searchParams.get('days') === '30' ? 30 : 7;

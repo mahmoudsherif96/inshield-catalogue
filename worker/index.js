@@ -2067,15 +2067,48 @@ async function api(request, env, url) {
     if (!env.VIEWS) return jsonResp({ ok: false, error: 'العدّاد مش مربوط على السيرفر' }, 503);
     const day = utcDay();
     let opens = 0, last = null, busiestViews = null, days = [], tapsToday = 0, tapsWindow = 0, usage = { worker: 0, kv_read: 0, kv_write: 0 }, busiestUsage = null;
-    let sources = { tagged: 0, whatsapp: 0, direct: 0, hosts: [] };
+    let sources = { facebook: 0, google: 0, ads: 0, whatsapp: 0, hosts: [] };
+    let yesterday = { opens: 0, taps: 0 }, week = { days: 0, opens: 0, taps: 0 }, allTime = { opens: 0, taps: 0, firstDay: null };
+    let topOpens = [], topTaps = [];
     try {
       const stub = env.VIEWS.get(env.VIEWS.idFromName('v1'));
       /* كل قراية لوحدها: لو واحدة فيهم وقعت، الباقي بيتعرض بدل ما الكارت يفضى. */
       const ask = (u) => stub.fetch(u).then((r) => r.json()).catch(function () { return null; });
-      const [d1, d2, d3] = await Promise.all([ask('https://views/day?d=' + day), ask('https://views/days?n=14'), ask('https://views/usage?d=' + day)]);
+      const [d1, d2, d3, d4, d5, d6] = await Promise.all([
+        ask('https://views/day?d=' + day), ask('https://views/days?n=14'), ask('https://views/usage?d=' + day),
+        ask('https://views/top?days=7'), ask('https://views/top-taps?days=7'), ask('https://views/total')]);
       if (!d1 && !d2) return jsonResp({ ok: false, error: 'العدّاد مش راضي يرد دلوقتي' }, 502);
       opens = (d1 && d1.opens) || 0; last = (d1 && d1.last) || null; tapsToday = (d1 && d1.taps) || 0;
       sources = (d1 && d1.sources) || sources;
+      /* النهاردة/امبارح/الأسبوع/من الأول: التواريخ بتتحسب هنا بـ UTC، مش في المتصفح. */
+      const dayKey = function (back) { return new Date(Date.now() - back * 864e5).toISOString().slice(0, 10); };
+      const byDay = {};
+      ((d2 && d2.days) || []).forEach(function (x) { byDay[x.day] = x; });
+      const y = byDay[dayKey(1)];
+      yesterday = { day: dayKey(1), opens: (y && y.opens) || 0, taps: (y && y.taps) || 0 };
+      let wOpens = 0, wTaps = 0;
+      ((d2 && d2.days) || []).slice(-7).forEach(function (x) { wOpens += x.opens || 0; wTaps += x.taps || 0; });
+      week = { days: Math.min(7, ((d2 && d2.days) || []).length), opens: wOpens, taps: wTaps };
+      allTime = { opens: (d6 && d6.opens) || 0, taps: (d6 && d6.taps) || 0, firstDay: (d6 && d6.firstDay) || null };
+      topOpens = ((d4 && d4.rows) || []).slice(0, 10);
+      topTaps = ((d5 && d5.rows) || []).filter(function (r) { return (r.brand || '') !== '' || (r.model || '') !== ''; }).slice(0, 10);
+      /* الاسم العربي للعربية، عشان القوايم تتقري مش تتحل بالهاندل. */
+      try {
+        const cat = await assetJson(env, request, '/assets/data/catalogue.json');
+        const names = {};
+        ((cat && cat.brands) || []).forEach(function (bb) {
+          (bb.models || []).forEach(function (mm) { names[bb.id + '/' + mm.id] = { ar: mm.ar || mm.name, brand: bb.ar || bb.name }; });
+        });
+        const lab = function (row) {
+          const hit = names[row.brand + '/' + row.model];
+          return hit ? (hit.brand + ' ' + hit.ar) : (row.brand + ' / ' + row.model);
+        };
+        topOpens = topOpens.map(function (r) { return { n: r.n, label: lab(r) }; });
+        topTaps = topTaps.map(function (r) { return { n: r.n, label: lab(r) }; });
+      } catch (e) {
+        topOpens = topOpens.map(function (r) { return { n: r.n, label: r.brand + ' / ' + r.model }; });
+        topTaps = topTaps.map(function (r) { return { n: r.n, label: r.brand + ' / ' + r.model }; });
+      }
       tapsWindow = (d2 && d2.tapsTotal) || 0;
       days = (d2 && d2.days) || []; busiestViews = (d2 && d2.busiest) || null;
       usage = { worker: (d3 && d3.worker) || 0, kv_read: (d3 && d3.kv_read) || 0, kv_write: (d3 && d3.kv_write) || 0 };
@@ -2084,6 +2117,7 @@ async function api(request, env, url) {
       return jsonResp({ ok: false, error: 'العدّاد مش راضي يرد دلوقتي' }, 502);
     }
     return jsonResp({ ok: true, day: day, opens: opens, taps: tapsToday, tapsWindow: tapsWindow, last: last, days: days, busiestViews: busiestViews, sources: sources,
+      yesterday: yesterday, week: week, allTime: allTime, topOpens: topOpens, topTaps: topTaps,
       usage: usage, busiestUsage: busiestUsage, limits: LIMITS, perView: PER_VIEW });
   }
 
