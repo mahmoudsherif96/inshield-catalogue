@@ -53,6 +53,33 @@ def has_mark(card, base):
     return diff > 8
 
 
+def find_legend_top(mask):
+    """أول صف من الليجند (الكلام اللي تحت). بنمشي من تحت لفوق: بنتخطى الهامش
+    الفاضي، وأول بلوك متصل فيه حبر هو الليجند."""
+    rows = mask.mean(axis=1) * 100
+    h = len(rows)
+    i = h - 1
+    while i > 0 and rows[i] < 0.15:
+        i -= 1
+    if i <= 0:
+        return None
+    gap = 0
+    start = i
+    while i > 0:
+        if rows[i] < 0.15:
+            gap += 1
+            if gap > 14:
+                break
+        else:
+            gap = 0
+            start = i
+        i -= 1
+    # الليجند لازم يبقى في التلت التحتاني، وإلا يبقى ده حبر الرسمة نفسه
+    if start < h * 0.55:
+        return None
+    return start
+
+
 def card(plate_path, outdir):
     handle = os.path.basename(plate_path).replace("-plate-1116.png", "").replace(".png", "")
     im = Image.open(plate_path).convert("RGB")
@@ -79,6 +106,18 @@ def card(plate_path, outdir):
         if alt < 0.5:
             return handle, alt, "الحبر بره الشريط — البطاقة متكتبتش"
         top, band_ink = best, alt
+    # الليجند: البطاقة ما ينفعش تنتهي في نص كلمة ولا في نص قرص. بنلاقي أول سطر
+    # من الليجند من تحت، والبطاقة بتقف قبله بـ٢٤ بكسل، فالبطاقة بتنتهي على
+    # أرضية نضيفة بدل ما تقطع الكلام.
+    legend_top = find_legend_top(mask)
+    if legend_top is not None:
+        top = max(0, min(top, legend_top - 24 - BAND))
+    # الحافة اللي فوق: لو الشريط بيبدأ في نص شريط العنوان بتاع البلاطة، بننزّل
+    # بدايته لحد ما أول صف يبقى أرضية نضيفة - مفيش خيط أخضر مقصوص في أول الصورة.
+    guard = 0
+    while top < PLATE - BAND and guard < 40 and mask[top:top + 4].mean() * 100 > 0.8:
+        top += 8
+        guard += 1
     base = im.crop((0, top, PLATE, top + BAND)).resize((CW, CH), Image.LANCZOS)
     card = mark(base)
     out_path = os.path.join(outdir, handle + ".webp")
