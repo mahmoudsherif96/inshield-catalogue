@@ -1835,8 +1835,9 @@ document.getElementById('spricesOff').addEventListener('click',function(){master
 document.getElementById('spricesOn').addEventListener('click',function(){masterPrices(false,this);});
 function priceCell(handle){
   var p=PR[handle]||{};
+  var shown=PRICE_OFF?false:(p.show!==false);
   return '<input data-price="'+h(handle)+'" maxlength="60" value="'+h(p.v||'')+'" placeholder="—" style="width:90px;padding:5px 8px;font-size:12px">'+
-    '<label style="display:flex;gap:4px;align-items:center;margin-top:4px;font-size:11px" class="muted"><input type="checkbox" data-priceshow="'+h(handle)+'" '+(p.show!==false?'checked':'')+' style="width:auto"> اعرض';
+    '<label style="display:flex;gap:4px;align-items:center;margin-top:4px;font-size:11px" class="muted"><input type="checkbox" data-priceshow="'+h(handle)+'" '+(shown?'checked':'')+' style="width:auto"> اعرض';
 }
 
 function paintWarranty(){

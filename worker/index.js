@@ -2533,16 +2533,13 @@ async function api(request, env, url) {
     try { body = await request.json(); } catch (e) {}
     const doc = await readPrices(env);
     const off = !!(body && body.allOff);
+    /* المفتاح الكبير علم واحد على الموقع كله، مش كتابة على كل صف: القيم وحالة
+       كل صف بتفضل زي ما هي، والقفل بيمنع عرضها في كل مكان. لما يفتح، كل صف
+       بيرجع لحالته هو - مش كله مفتوح. */
     doc.allOff = off;
-    /* المفتاح الكبير بيكتب حالة العرض على كل صف كمان، مش بيغيّر علم عام وخلاص:
-       عشان الصناديق اللي على الشاشة تتغير فعلاً، وتفضل متغيرة بعد الريفريش،
-       والعدد اللي بيقول عليه يبقى عدد الصناديق اللي هو شايفها. */
-    const handles = doc.handles || {};
-    Object.keys(handles).forEach(function (k) { handles[k] = Object.assign({}, handles[k], { show: !off }); });
-    doc.handles = handles;
-    await env.CATALOGUE_KV.put('prices:v1', JSON.stringify({ version: 1, updatedAt: new Date().toISOString(), handles: handles, allOff: off }));
-    const changed = Object.keys(handles).filter(function (k) { return String((handles[k] || {}).v || '').trim(); }).length;
-    return jsonResp({ ok: true, allOff: off, count: changed, prices: handles });
+    await env.CATALOGUE_KV.put('prices:v1', JSON.stringify({ version: 1, updatedAt: new Date().toISOString(), handles: doc.handles || {}, allOff: off }));
+    const changed = Object.keys(doc.handles || {}).filter(function (k) { return String((doc.handles[k] || {}).v || '').trim(); }).length;
+    return jsonResp({ ok: true, allOff: off, count: changed, prices: doc.handles || {} });
   }
   if (path === 'prices/save' && method === 'POST') {
     if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
