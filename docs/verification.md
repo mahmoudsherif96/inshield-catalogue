@@ -37,3 +37,14 @@ laid on top, and the deltas win: `featured.electric` replaces the whole list,
 interior. A data change made only in the repo therefore deploys green and
 changes nothing a customer sees. Before claiming a data fix is live, read the
 served JSON, not the file.
+
+## 5. A publish is visible from another edge up to a minute later
+
+A panel publish writes to KV, and KV is eventually consistent: a request from a
+different edge can still be answered from the previous value for up to about
+sixty seconds. A fetch made from a script right after pressing publish is
+therefore not evidence that the publish failed - it is evidence that it has not
+arrived yet. The check that settles it is the stamp: the published document
+carries `updated` (or `publishedAt`), so read it again until the stamp moves,
+and only then judge the content. This looked exactly like a broken fix twice
+while the gallery and slides fixes were being verified; nothing was broken.
