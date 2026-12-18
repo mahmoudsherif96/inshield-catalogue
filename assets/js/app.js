@@ -1176,6 +1176,30 @@
       '&show_text=false&width=720&autoplay=1';
   }
 
+  /* قص الصورة لكل مقاس، بيتظبط من اللوحة. القيم نسبة مئوية جوه الإطار
+     (٠-١٠٠) وزوم من ١ لـ٢.٥. لو مش موجودة، الصورة زي ما هي. */
+  function normCrop(c) {
+    if (!c || typeof c !== 'object') return null;
+    var num = function (v, def, lo, hi) {
+      v = Number(v);
+      if (!isFinite(v)) return def;
+      return Math.max(lo, Math.min(hi, v));
+    };
+    var one = function (o) {
+      if (!o || typeof o !== 'object') return { x: 50, y: 50, z: 1 };
+      return { x: num(o.x, 50, 0, 100), y: num(o.y, 50, 0, 100), z: num(o.z, 1, 1, 2.5) };
+    };
+    var m = one(c.m), d = one(c.d);
+    if (m.x === 50 && m.y === 50 && m.z === 1 && d.x === 50 && d.y === 50 && d.z === 1) return null;
+    return { m: m, d: d };
+  }
+  function cropStyle(c) {
+    if (!c) return '';
+    var m = c.m, d = c.d;
+    return ' style="--cxm:' + m.x + '%;--cym:' + m.y + '%;--czm:' + m.z +
+      ';--cxd:' + d.x + '%;--cyd:' + d.y + '%;--czd:' + d.z + '"';
+  }
+
   function normItem(row) {
     if (!row) return null;
     var type = String(row.type || '').toLowerCase().trim();
@@ -1201,6 +1225,7 @@
       capAr: String(row.capAr || row.caption_ar || '').trim(),
       capEn: String(row.capEn || row.caption_en || '').trim(),
       fit: String(row.fit || '').trim().toLowerCase(),
+      crop: normCrop(row.crop),
       model: model,
       placeholder: (ph === true || String(ph).toLowerCase() === 'true')
     };
@@ -1481,7 +1506,7 @@
     var inner = shot
       ? '<img decoding="async" src="' + esc(shot) + '" alt="' + esc(it.capAr || it.capEn || '') + '">'
       : '<span class="wt-noimg"></span>';
-    return '<button type="button" class="work-tile ' + (isVid ? 'is-vid' : 'is-photo') + (it.fit === 'contain' ? ' is-contain' : '') + '" data-i="' + i + '" aria-label="' +
+    return '<button type="button" class="work-tile ' + (isVid ? 'is-vid' : 'is-photo') + (it.fit === 'contain' ? ' is-contain' : '') + (it.crop ? ' has-crop' : '') + '" data-i="' + i + '"' + (it.crop ? cropStyle(it.crop) : '') + ' aria-label="' +
       esc(isVid ? t('work.open') : (it.capAr || it.capEn || '')) + '">' + inner +
       (isVid ? '<span class="wt-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>' : '') +
       (cap ? '<span class="wt-cap">' + cap + '</span>' : '') + '</button>';

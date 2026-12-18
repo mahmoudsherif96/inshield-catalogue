@@ -1269,9 +1269,10 @@ function gTypeSync(){
   document.getElementById('gfileLabel').textContent=(t==='photo')?'الصورة':'صورة الغلاف';
   var src=document.getElementById('gsrc');
   src.placeholder=(t==='fb')?'https://www.facebook.com/.../videos/...':(t==='video'?'assets/video/work-6.mp4':'اتركه فاضي لو رفعت صورة');
+  if(typeof gCropPaint==='function')gCropPaint();
 }
 function gFormReset(){
-  GA.edit=null;GA.src='';GA.poster='';
+  GA.edit=null;GA.src='';GA.poster='';GA.crop=gCropDefault();
   document.getElementById('gform').reset();
   document.getElementById('gformtitle').textContent='بند جديد';
   document.getElementById('gaddbtn').textContent='أضف البند';
@@ -1280,10 +1281,12 @@ function gFormReset(){
   var dd=document.getElementById('gdrop');dd.className='drop2';setDropText(dd,'دوس واختار صورة');
   var dp=document.getElementById('gdropP');dp.className='drop2';setDropText(dp,'دوس واختار صورة الغلاف');
   gTypeSync();bindGalleryFiles();
+  if(typeof gCropBind==='function'){gCropBind();gCropPaint();}
 }
 function gStartEdit(i){
   var x=GA.list[i];if(!x)return;
   GA.edit=i;GA.src=x.src||'';GA.poster=x.poster||'';
+  GA.crop=x.crop?JSON.parse(JSON.stringify(x.crop)):gCropDefault();
   document.getElementById('gtype').value=x.type;
   document.getElementById('gsrc').value=x.src||'';
   document.getElementById('gcapar').value=x.capAr||'';
@@ -1295,6 +1298,7 @@ function gStartEdit(i){
   gTypeSync();
   var th=gThumb(x);
   if(th){var dd=document.getElementById('gdrop');dd.className='drop2 has';setDropHtml(dd,'<img src="'+h(th)+'" alt="">');}
+  gCropBind();gCropPaint();
   document.getElementById('gform').scrollIntoView({block:'center'});
 }
 async function gUpload(f){
@@ -1329,6 +1333,54 @@ function bindGalleryFiles(){
     });
   });
 }
+/* قص الصورة لكل مقاس. النقطة والزوم بيتحفظوا مع البند نفسه (crop) في
+   gallery.json، والموقع بيقريهم: موبايل تحت ٦٤٠px وديسكتوب فوقها. */
+GA.crop=null;
+function gCropDefault(){return {m:{x:50,y:50,z:1},d:{x:50,y:50,z:1}};}
+function gCropShot(){
+  var t=document.getElementById('gtype').value;
+  var src=(document.getElementById('gsrc').value||'').trim()||GA.src;
+  if(t==='video'||t==='fb')return GA.poster||'';
+  return GA.src||src||'';
+}
+function gCropPaint(){
+  var c=GA.crop||gCropDefault(),shot=gCropShot();
+  ['m','d'].forEach(function(bp){
+    var fr=document.getElementById(bp==='m'?'gcropM':'gcropD');if(!fr)return;
+    var v=c[bp]||{x:50,y:50,z:1};
+    var img=fr.querySelector('img'),dot=fr.querySelector('.cropdot');
+    if(shot){if(img.getAttribute('src')!==shot)img.src=shot;}
+    img.style.objectPosition=v.x+'% '+v.y+'%';
+    img.style.transform='scale('+v.z+')';
+    img.style.transformOrigin=v.x+'% '+v.y+'%';
+    dot.style.left=v.x+'%';dot.style.top=v.y+'%';
+    var sl=document.getElementById(bp==='m'?'gzoomM':'gzoomD');if(sl)sl.value=v.z;
+  });
+}
+function gCropBind(){
+  ['gcropM','gcropD'].forEach(function(id){
+    var fr=document.getElementById(id);if(!fr||fr.dataset.bound==='1')return;
+    fr.dataset.bound='1';
+    var bp=fr.getAttribute('data-bp');
+    var set=function(ev){
+      var r=fr.getBoundingClientRect();if(!r.width||!r.height)return;
+      GA.crop=GA.crop||gCropDefault();
+      GA.crop[bp].x=Math.round(Math.max(0,Math.min(100,((ev.clientX-r.left)/r.width)*100)));
+      GA.crop[bp].y=Math.round(Math.max(0,Math.min(100,((ev.clientY-r.top)/r.height)*100)));
+      gCropPaint();
+    };
+    fr.addEventListener('pointerdown',function(ev){ev.preventDefault();try{fr.setPointerCapture(ev.pointerId);}catch(e){}set(ev);});
+    fr.addEventListener('pointermove',function(ev){if(fr.hasPointerCapture&&fr.hasPointerCapture(ev.pointerId))set(ev);});
+  });
+  ['gzoomM','gzoomD'].forEach(function(id){
+    var sl=document.getElementById(id);if(!sl||sl.dataset.bound==='1')return;
+    sl.dataset.bound='1';
+    var bp=id==='gzoomM'?'m':'d';
+    sl.addEventListener('input',function(){GA.crop=GA.crop||gCropDefault();GA.crop[bp].z=+sl.value;gCropPaint();});
+  });
+  var rb=document.getElementById('gcropReset');
+  if(rb&&rb.dataset.bound!=='1'){rb.dataset.bound='1';rb.addEventListener('click',function(){GA.crop=gCropDefault();gCropPaint();});}
+}
 document.getElementById('gtype').addEventListener('change',gTypeSync);
 document.getElementById('gcancel').addEventListener('click',function(){gFormReset();});
 document.getElementById('gform').addEventListener('submit',function(ev){
@@ -1343,6 +1395,9 @@ document.getElementById('gform').addEventListener('submit',function(ev){
   var x={type:type,src:src,capAr:document.getElementById('gcapar').value.trim(),capEn:document.getElementById('gcapen').value.trim()};
   if(type==='video')x.poster=poster;
   var m=document.getElementById('gmodel').value.trim();if(m)x.model=m;
+  var cr=GA.crop||gCropDefault();
+  var isDef=(cr.m.x===50&&cr.m.y===50&&cr.m.z===1&&cr.d.x===50&&cr.d.y===50&&cr.d.z===1);
+  if(!isDef)x.crop={m:{x:cr.m.x,y:cr.m.y,z:cr.m.z},d:{x:cr.d.x,y:cr.d.y,z:cr.d.z}};
   if(GA.edit!==null)GA.list[GA.edit]=x;else GA.list.push(x);
   gFormReset();paintGallery();
   toast('اتحفظ في الشاشة — دوس «احفظ في المسودة»');
@@ -2204,6 +2259,13 @@ border-radius:12px;padding:10px;background:var(--panel)}
 .srow .sb{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .srow button{font:inherit;font-size:12px;padding:5px 9px}
 .drop2{border:1px dashed var(--line2);border-radius:10px;padding:10px;text-align:center;color:var(--muted);font-size:12.5px;cursor:pointer}
+/* إطار القص: كل إطار بنفس مقاس العرض الحقيقي (موبايل 9:16، ديسكتوب 16:9)
+   عشان اللي يشوفه هنا هو اللي هيشوفه العميل، مش تقريب. */
+.cropframe{position:relative;overflow:hidden;border:1px solid var(--line2);border-radius:10px;background:#111;cursor:crosshair;touch-action:none;aspect-ratio:9/16;max-height:320px;margin-inline:auto}
+.cropframe.is-d{aspect-ratio:16/9;max-height:220px}
+.cropframe img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.cropframe .cropdot{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.35);box-shadow:0 0 0 1px rgba(0,0,0,.6);pointer-events:none}
+.cropframe::after{content:'';position:absolute;inset:0;border:1px solid rgba(255,255,255,.14);border-radius:10px;pointer-events:none}
 .drop2.has{color:var(--txt);border-style:solid}
 .drop2 img{width:100%;height:64px;object-fit:cover;border-radius:6px;margin-top:6px}
 .area{display:none}
@@ -2603,6 +2665,23 @@ border-radius:12px;padding:10px;background:var(--panel)}
       <div id="gposterRow" hidden>
         <label>صورة الغلاف (لازم للفيديو)</label>
         <div class="drop2" id="gdropP">دوس واختار صورة الغلاف<input id="gfileP" type="file" accept="image/*" hidden></div>
+      </div>
+      <div id="gcropBlock">
+        <label>شكل الصورة على الموبايل وعلى الديسكتوب</label>
+        <p class="muted" style="margin:0 0 8px">اسحب النقطة على الصورة تحدد الجزء اللي يفضل ظاهر، والشريط اللي تحتها يكبّر ويصغّر. كل مقاس ليه ضبطه لوحده، والتغيير بيبان على الموقع بعد النشر.</p>
+        <div class="row g2">
+          <div>
+            <div class="cropframe" id="gcropM" data-bp="m"><img alt=""><span class="cropdot"></span></div>
+            <label for="gzoomM">تكبير الموبايل</label>
+            <input id="gzoomM" type="range" min="1" max="2.5" step="0.05" value="1">
+          </div>
+          <div>
+            <div class="cropframe is-d" id="gcropD" data-bp="d"><img alt=""><span class="cropdot"></span></div>
+            <label for="gzoomD">تكبير الديسكتوب</label>
+            <input id="gzoomD" type="range" min="1" max="2.5" step="0.05" value="1">
+          </div>
+        </div>
+        <button class="ghost" id="gcropReset" type="button">رجّع الصورة زي ما هي</button>
       </div>
       <p class="err" id="gerr"></p>
       <div style="display:flex;gap:8px;flex-wrap:wrap">

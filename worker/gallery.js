@@ -8,6 +8,20 @@ const IMG_RE = /^assets\/(?:media|video|img)\/[A-Za-z0-9._\/-]+\.(?:jpg|jpeg|png
 const VID_RE = /^assets\/(?:media|video)\/[A-Za-z0-9._\/-]+\.(?:mp4|webm)$/i;
 const FB_RE = /^https:\/\/(?:www\.)?(?:facebook\.com|fb\.watch)\/[A-Za-z0-9._\/?=&%-]+$/i;
 
+/* قص الصورة لكل مقاس: نقطة التركيز نسبة مئوية جوه الإطار، والزوم من ١ لـ٢.٥.
+   بيتحفظ مع البند في gallery.json والموقع بيقريه. الضبط الافتراضي بيتشال. */
+function normCrop(c) {
+  if (!c || typeof c !== 'object') return null;
+  const n = (v, d, lo, hi) => { const q = Number(v); return isFinite(q) ? Math.max(lo, Math.min(hi, q)) : d; };
+  const one = (o) => {
+    if (!o || typeof o !== 'object') return { x: 50, y: 50, z: 1 };
+    return { x: Math.round(n(o.x, 50, 0, 100)), y: Math.round(n(o.y, 50, 0, 100)), z: Math.round(n(o.z, 1, 1, 2.5) * 100) / 100 };
+  };
+  const m = one(c.m), d = one(c.d);
+  if (m.x === 50 && m.y === 50 && m.z === 1 && d.x === 50 && d.y === 50 && d.z === 1) return null;
+  return { m: m, d: d };
+}
+
 export function validateItems(list) {
   if (!Array.isArray(list)) return { ok: false, error: 'البنود مش مقروءة' };
   if (list.length > MAX_ITEMS) return { ok: false, error: 'أقصى عدد ' + MAX_ITEMS + ' بند' };
@@ -36,6 +50,8 @@ export function validateItems(list) {
     const item = { type: type, src: src };
     if (type === 'video') item.poster = poster;
     if (type === 'photo' && fit) item.fit = fit;
+    const crop = normCrop(raw.crop);
+    if (crop) item.crop = crop;
     item.capAr = capAr;
     item.capEn = capEn;
     if (model) item.model = model;
