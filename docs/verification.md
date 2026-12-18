@@ -48,3 +48,26 @@ arrived yet. The check that settles it is the stamp: the published document
 carries `updated` (or `publishedAt`), so read it again until the stamp moves,
 and only then judge the content. This looked exactly like a broken fix twice
 while the gallery and slides fixes were being verified; nothing was broken.
+
+## 6. A silent failure is the one to go looking for
+
+The panel had three faults of the same family in one morning, and the order of
+their danger is not the order of their noise. A publish that returns 500 gets
+reported within minutes. A publish that returns 200, writes half of what it
+promised, and shows no error - the reviews aggregate moving while the review
+cards did not - can run for days with the owner believing it works, because
+nothing complains and the page looks fine. When a fix makes a silent failure
+visible, or removes one, that is worth more than making a loud failure quiet.
+
+The practical rule that follows: when one instance of a fault turns up, assume
+the shape repeats and go looking before reporting. The gallery read returned the
+repo file and never the published overlay; the same three lines were in slides
+and in the reviews aggregate, and a fourth area - the reviews cards - sent data
+to the repo only, so it never reached the store at all. One report covering all
+four took two commits. Four separate discoveries would have taken four, and
+three of them would have been found by him rather than by us.
+
+Auditing for it is mechanical: for every field the panel can publish, name the
+key in KV that carries it and the served URL that reads it. A field with no key
+is either served some other way on purpose (home sections keep their own key and
+a last-good render) or it is the bug.
