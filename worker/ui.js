@@ -189,8 +189,20 @@ function paintModels(){
   var q=document.getElementById('q').value.trim().toLowerCase();
   var rows=S.models.filter(function(r){return !q||(r.brand+' '+r.model+' '+r.brandAr+' '+r.ar).toLowerCase().indexOf(q)>-1;});
   document.getElementById('mtb').innerHTML=rows.slice(0,300).map(function(r){
-    return '<tr><td>'+h(r.brand)+'</td><td>'+h(r.model)+(r.admin?' <span class="badge">من اللوحة</span>':'')+'</td><td dir="ltr" class="yr">'+h(r.years)+'</td><td>'+(r.img?'✓':'—')+'</td></tr>';
-  }).join('')||'<tr><td colspan="4" class="muted">مفيش نتائج</td></tr>';
+    return '<tr><td>'+h(r.brand)+'</td><td>'+h(r.model)+(r.admin?' <span class="badge">من اللوحة</span>':'')+'</td><td dir="ltr" class="yr">'+h(r.years)+'</td><td>'+(r.img?'✓':'—')+'</td><td>'+priceCell(r.handle||'')+'</td></tr>';
+  }).join('')||'<tr><td colspan="5" class="muted">مفيش نتائج</td></tr>';
+  [].forEach.call(document.querySelectorAll('[data-price]'),function(inp){
+    inp.addEventListener('change',function(){
+      savePrice(inp.getAttribute('data-price'),inp.value);
+    });
+  });
+  [].forEach.call(document.querySelectorAll('[data-priceshow]'),function(c){
+    c.addEventListener('change',function(){
+      var hd=c.getAttribute('data-priceshow');
+      var v=(document.querySelector('[data-price="'+hd+'"]')||{}).value||'';
+      savePrice(hd,v,c.checked);
+    });
+  });
 }
 
 document.getElementById('brand').addEventListener('change',function(){
@@ -1786,6 +1798,28 @@ async function loadWarranty(){
   W.items=j.items||[];
   paintWarranty();
 }
+
+/* أسعار الموديلات في شاشة العربيات: كل صف فيه خانة سعر ومفتاح عرض. السعر
+   بيتحفظ لحاله (نداء واحد لكل تعديل)، والقيمة بتفضل متخزنة لو المفتاح اتقفل. */
+var PR={};
+async function loadPrices(){
+  var j;try{j=await api('prices');}catch(e){j=null;}
+  PR=(j&&j.ok&&j.prices)?j.prices:{};
+  paintModelTable();
+}
+async function savePrice(handle,value,show){
+  if(!handle)return;
+  var cur=PR[handle]||{};
+  var body={handle:handle,value:value,show:(show===undefined)?(cur.show!==false):!!show};
+  var j;try{j=await api('prices/save',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});}catch(e){j=null;}
+  if(j&&j.ok){PR=j.prices||PR;toast('السعر اتحفظ');}else{toast('مش عارف أحفظ السعر');}
+}
+function priceCell(handle){
+  var p=PR[handle]||{};
+  return '<input data-price="'+h(handle)+'" maxlength="60" value="'+h(p.v||'')+'" placeholder="—" style="width:90px;padding:5px 8px;font-size:12px">'+
+    '<label style="display:flex;gap:4px;align-items:center;margin-top:4px;font-size:11px" class="muted"><input type="checkbox" data-priceshow="'+h(handle)+'" '+(p.show!==false?'checked':'')+' style="width:auto"> اعرض';
+}
+
 function paintWarranty(){
   var tb=document.getElementById('wtb');if(!tb)return;
   var c=document.getElementById('wcount');if(c)c.textContent=W.items.length+' سجل';
@@ -2436,6 +2470,7 @@ function showArea(id){
   if(id==='numbers')loadNumbers();
   if(id==='banners')loadBanners();
   if(id==='sections')loadSections();
+  if(id==='cars')loadPrices();
   [].forEach.call(document.querySelectorAll('.area'),function(a){a.classList.toggle('on',a.getAttribute('data-area')===id);});
   [].forEach.call(document.querySelectorAll('#anav [data-go]'),function(b){b.classList.toggle('on',b.getAttribute('data-go')===id);});
 }
@@ -2975,7 +3010,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
     <section class="card" data-perm="cars.add,cars.edit,cars.media,cars.pieces">
       <h2>الموديلات على الموقع <span class="badge" id="mtotal"></span></h2>
       <input id="q" placeholder="دوّر باسم الماركة أو الموديل" style="margin-top:6px">
-      <div class="tbox"><table><thead><tr><th>الماركة</th><th>الموديل</th><th>السنين</th><th>رسمة</th></tr></thead><tbody id="mtb"></tbody></table></div>
+      <div class="tbox"><table><thead><tr><th>الماركة</th><th>الموديل</th><th>السنين</th><th>رسمة</th><th>السعر</th></tr></thead><tbody id="mtb"></tbody></table></div>
     </section>
   </div>
   <div class="area" data-area="pieces">

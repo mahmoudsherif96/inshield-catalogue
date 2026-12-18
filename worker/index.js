@@ -200,6 +200,8 @@ export const ROUTE_PERMS = {
   'GET warranty/export': ['cars.edit'],
   'GET warranty/cert': ['cars.edit'],
   'GET numbers': ['views.read'],
+  'GET prices': ['cars.edit'],
+  'POST prices/save': ['cars.edit'],
   'GET sections': ['sections.edit'],
   'POST sections/save': ['sections.edit'],
   'POST sections/delete': ['sections.edit'],
@@ -1476,6 +1478,18 @@ function sectionBodyHtml(s, en, wa) {
   return '<article class="guide"><h1>' + e(title) + '</h1>' + paras + imgs + grid + priceLine + cta + '</article>';
 }
 
+/* أسعار الموديلات: {handle: {v, show}}. مفتاح مقفول = السطر مش موجود خالص. */
+async function readPrices(env) {
+  try { const d = await kvJson(env, 'prices:v1'); return d && d.handles ? d : { version: 1, handles: {} }; }
+  catch (e) { return { version: 1, handles: {} }; }
+}
+function priceLine(p, en) {
+  if (!p || p.show === false) return '';
+  const v = String(p.v || '').trim();
+  if (!v) return '';
+  return '<p class="ap-price" style="margin:10px 0 0;font-weight:700;font-size:16px">' + (en ? 'Price: ' : 'السعر: ') + String(v).replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</p>';
+}
+
 async function bumpPublish(env, kind) {
   const at = new Date().toISOString();
   try {
@@ -2063,7 +2077,7 @@ async function api(request, env, url) {
     ((cat && cat.brands) || []).forEach((b) => {
       (b.models || []).forEach((m) => {
         rows.push({
-          brand: b.name, brandAr: b.ar, brandId: b.id, model: m.name, ar: m.ar || '',
+          brand: b.name, brandAr: b.ar, brandId: b.id, model: m.name, ar: m.ar || '', handle: m.handle || m.id || '',
           years: (m.years || []).map((y) => Array.isArray(y) ? y.join('-') : y).join(' , '),
           img: !!(m.handle && m.status === 'has_diagram'),
           admin: !!m.admin
@@ -2501,6 +2515,27 @@ async function api(request, env, url) {
   /* صفحة الأرقام: الزيارات في ٧ و٣٠ يوم، وعدد الموديلات، وعدد سجلات الضمان.
      كل رقم من مصدره: الزيارات من عدّادنا، الموديلات من الكتالوج والمانيفست،
      والضمان من سجله. لو العدّاد مش مربوط بنقول كده، مش صفر. */
+  /* ---------- أسعار الموديلات ----------
+     سعر اختياري لكل موديل، ومفتاح عرض مستقل عنه. السعر بيتخزن في التخزين
+     (مش في الريبو) عشان يتعدل من اللوحة من غير ديبلوي، وبيتقرا في مكانين:
+     صفحة الموديل على السيرفر، والـJSON اللي الأبلكيشن بيقراه. */
+  if (path === 'prices' && method === 'GET') {
+    const doc = await readPrices(env);
+    return jsonResp({ ok: true, prices: doc.handles || {} });
+  }
+  if (path === 'prices/save' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    let body = {};
+    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات غير مقروءة' }, 400); }
+    const handle = String((body && body.handle) || '').trim();
+    if (!handle) return jsonResp({ ok: false, error: 'مفيش موديل' }, 400);
+    const doc = await readPrices(env);
+    const all = doc.handles || {};
+    all[handle] = { v: String((body && body.value) || '').trim().slice(0, 60), show: (body && body.show) !== false };
+    await env.CATALOGUE_KV.put('prices:v1', JSON.stringify({ version: 1, updatedAt: new Date().toISOString(), handles: all }));
+    return jsonResp({ ok: true, prices: all });
+  }
+
   /* ---------- الأقسام ---------- */
   if (path === 'sections' && method === 'GET') {
     const doc = await readSections(env);
@@ -4386,7 +4421,11 @@ async function serveRoute(env, request, url, memo) {
   }
   /* الجسم: نفس الكلام اللي في العنوان، مكتوب في الـHTML. #view-home بيتخفي
      و#view-app بياخد المحتوى، وأبلكيشن المتصفح بيستبدله بالعرض التفاعلي. */
-  const block = buildSsr({ kind, cat, hit, cards: await cardSet(env, request), wa: await waDigits(env, request) });
+  const _pd = await readPrices(env);
+  const _pk = hit && hit.model ? (hit.model.handle || hit.model.id) : '';
+  const _p = _pk ? (_pd.handles || {})[_pk] : null;
+  const _price = (_p && _p.show !== false && String(_p.v || '').trim()) ? ('السعر: ' + String(_p.v).trim()) : '';
+  const block = buildSsr({ kind, cat, hit, cards: await cardSet(env, request), wa: await waDigits(env, request), price: _price });
   if (block) {
     html = html.replace('<section id="view-home">', '<section id="view-home" hidden>');
     /* عنوان h1 واحد في الصفحة: عنوان العربية. عنوان الرئيسية في الهوم شل
@@ -4528,6 +4567,10 @@ async function handleRequest(request, env, ctx) {
     }
     try {
       if (path === '/api/warranty/check') return await warrantyCheckApi(request, env);
+      if (path === '/assets/data/prices.json') {
+        const pd = await readPrices(env);
+        return new Response(JSON.stringify({ handles: pd.handles || {} }), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-cache' } });
+      }
       if (path.startsWith('/api/admin/')) return await api(request, env, url);
       if (path === '/api/view' && request.method === 'POST') return await recordView(request, env, ctx);
       /* نقرة على واتساب. مفيش أي بيانات عن الشخص: ماركة وموديل الصفحة وبس،

@@ -138,7 +138,7 @@ export function piecesPhrase(n) {
   return k + ' قطعة مقصوصة';
 }
 
-function modelBlock(brand, model, cards, wa) {
+function modelBlock(brand, model, cards, wa, price) {
   const yrs = yearsText(model);
   /* المدى «2022-2027» كان بيتكسر بعد الشرطة على 390، فالعنوان كان بيقرا
      «T5 2022-» وسطر تاني «2027». الشرطة غير القابلة للكسر بتخلي المدى وحدة
@@ -239,6 +239,7 @@ function modelBlock(brand, model, cards, wa) {
         (yrs ? '<p class="ap-years">' + esc(yrs) + '</p>' : '') +
         '<p class="ap-line">' + esc(line) + '</p>' +
         pieceList +
+        (price ? '<p class="ap-price" style="margin:10px 0 0;font-weight:700;font-size:16px">' + esc(price) + '</p>' : '') +
         '<div class="ap-acts">' + waButton(wa, waText, 'واتساب') + '</div>' +
         '<p class="ap-back">' + (yearsLinks(model) ? 'موديلات: ' + yearsLinks(model) + ' · ' : '') +
         '<a href="/models" data-i18n="work.allModels">كل الموديلات</a></p>' +
@@ -429,8 +430,9 @@ export function buildSsr(opts) {
   const hit = opts.hit || null;
   const cards = opts.cards || new Set();
   const wa = opts.wa || '';
+  const price = opts.price || '';
   try {
-    if (kind.kind === 'model' && hit && hit.brand && hit.model) return modelBlock(hit.brand, hit.model, cards, wa);
+    if (kind.kind === 'model' && hit && hit.brand && hit.model) return modelBlock(hit.brand, hit.model, cards, wa, price);
     if (kind.kind === 'brand' && hit && hit.brand) return brandBlock(hit.brand, wa);
     if (kind.kind === 'year') return yearBlock(cat, kind.year, wa);
     if (kind.kind === 'section') {
