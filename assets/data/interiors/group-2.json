@@ -1550,19 +1550,6 @@
    "serve_as": "assets/img/interiors/baic-bj40c-2023-2025.jpg?v=2"
   },
   {
-   "model": "im-ls6-2026-2027",
-   "file": "assets/img/interiors/im-ls6-2026-2027.jpg",
-   "title": "",
-   "artist": "Autohome (汽车之家)",
-   "license": "© Autohome (汽车之家); editorial gallery image, no redistribution licence; used at the client's direction",
-   "license_class": "editorial",
-   "source_page": "https://www.autohome.com.cn/cars/imgs-7305-78966-10-x/0.html",
-   "source_url": "https://car2.autoimg.cn/cardfs/product/g34/M08/FA/32/1400x0_1_q95_autohomecar__ChxpWGqfsnmAJ0OIACduEGbzra0630.jpg",
-   "evidence": "editorial; IM badge on the wheel, LS6 cabin with the full-width screen, LHD; centred full-dash view, white leather; plain bright glass",
-   "years_hit": [],
-   "serve_as": "assets/img/interiors/im-ls6-2026-2027.jpg?v=2"
-  },
-  {
    "model": "lynk-co-07-2024",
    "file": "assets/img/interiors/lynk-co-07-2024.jpg",
    "title": "",
