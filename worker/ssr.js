@@ -387,7 +387,7 @@ function creditsBlock() {
     '<div class="m-head"><h1 data-i18n="cred.h1">حقوق الصور</h1></div>' +
     '<p class="cred-intro" data-i18n="cred.intro">الصور اللي على الموقع جاية من مصادر مختلفة، وده بيان بها.</p>' +
     body +
-    '<p class="ap-back"><a href="/">الرئيسية</a> · <a href="/models">كل الموديلات</a></p>'
+    '<p class="ap-back"><a href="/" data-i18n="crumb.home">الرئيسية</a> · <a href="/models" data-i18n="ev.modelAll">كل الموديلات</a></p>'
   );
 }
 
