@@ -924,6 +924,16 @@ async function readPublished(env) {
 /* بصمة قيمة أساس: بنخزّن البصمة مش القيمة، عشان نعرف بعد كده هل الريبو اتغيّر
    تحت التعديل ولا لأ. مقارنة البصمة أرخص وأدق من مقارنة كائنات كبيرة. */
 function canonJson(v) { try { return JSON.stringify(v === undefined ? null : v); } catch (e) { return 'null'; } }
+/* الشرائح والسابقة والتقييمات بتتحفظ مع طابع وقت بيتغيّر مع كل نشر، فمقارنة
+   المستند كامل بتقول «مش متسجل» حتى لما المحتوى هو هو. المقارنة هنا على المحتوى
+   بس: أسماء الطوابع بتتشال قبل المقارنة. */
+const DOC_STAMPS = ['updated', 'updatedAt', 'publishedAt', 'readAt'];
+function docContent(v) {
+  if (v === undefined || v === null || typeof v !== 'object') return v === undefined ? null : v;
+  const clone = JSON.parse(JSON.stringify(v));
+  for (const k of DOC_STAMPS) delete clone[k];
+  return clone;
+}
 async function baseHash(v) {
   const buf = await crypto.subtle.digest('SHA-256', enc.encode(canonJson(v)));
   return Array.from(new Uint8Array(buf)).map(function (x) { return x.toString(16).padStart(2, '0'); }).join('');
@@ -966,7 +976,7 @@ async function overridesReport(env, request) {
   for (const docKey of ['slides', 'gallery', 'reviews']) {
     if (pub[docKey] === undefined) continue;
     const shipped = await assetJson(env, request, '/assets/data/' + docKey + '.json');
-    await check(docKey, docKey, pub[docKey], shipped);
+    await check(docKey, docKey, docContent(pub[docKey]), docContent(shipped));
   }
   return out;
 }
@@ -983,7 +993,7 @@ async function conflictSet(env, data, request) {
   for (const docKey of ['slides', 'gallery', 'reviews']) {
     if (pub[docKey] === undefined) continue;
     const shipped = request ? await assetJson(env, request, '/assets/data/' + docKey + '.json') : null;
-    await test(docKey, shipped);
+    await test(docKey, docContent(shipped));
   }
   return bad;
 }
@@ -1873,7 +1883,7 @@ async function api(request, env, url) {
     if (nextHtml === null) return jsonResp({ ok: false, error: 'مش لاقي قسم السلايدر في الصفحة' }, 500);
     /* الصور والكلام بيتنشروا في التخزين الأول: الصفحة بتتولد منهم وقت الطلب،
        فالتغيير بيبان على الموقع في نفس اللحظة. الكوميت مرآة للديبلوي. */
-    await writePublished(env, { slides: slides }, { slides: await baseHash(await assetJson(env, request, '/assets/data/slides.json')) });
+    await writePublished(env, { slides: slides }, { slides: await baseHash(docContent(await assetJson(env, request, '/assets/data/slides.json'))) });
     /* النسخة اللي اترسمت بنجاح هي اللي الموقع بيخدمها لو حصلت مشكلة بعد كده. */
     try { await env.CATALOGUE_KV.put(HOME_LASTGOOD, nextHtml); } catch (e) {}
     const doc = {
@@ -1994,7 +2004,7 @@ async function api(request, env, url) {
     /* النشر في التخزين الأول: الموقع بيقرا gallery.json من العامل، فالتغيير
        بيبان من غير كوميت. الكوميت بقى مرآة بتتحاول بعده. */
     if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
-    await writePublished(env, { gallery: doc }, { gallery: await baseHash(shippedDoc) });
+    await writePublished(env, { gallery: doc }, { gallery: await baseHash(docContent(shippedDoc)) });
     let commit = null, commitError = null;
     try { commit = await commitFiles(env, 'InShield admin: سابقة الأعمال من اللوحة', files); }
     catch (e) { commitError = String((e && e.message) || e); }
@@ -2158,6 +2168,7 @@ async function api(request, env, url) {
     for (const it of items) {
       const hit = findModel(cat, String(it.id || ''));
       if (!hit) return jsonResp({ ok: false, error: 'عربية مش موجودة: ' + it.id }, 400);
+      if (it.revert) { done.push({ id: hit.model.id, ar: hit.model.ar, revert: true }); continue; }
       if (it.clear) {
         const cur = String(hit.model.interior || '').split('?')[0];
         if (cur) {
@@ -2187,6 +2198,10 @@ async function api(request, env, url) {
        والسطر في group-admin.json والكوميت مرآة للديبلوي اللي بعد كده. */
     const cur = await readPublished(env);
     const mergedPhotos = Object.assign({}, (cur && cur.photos) || {}, photos);
+    /* «رجّع نسخة الريبو»: بنشيل التعديل من التخزين خالص، فالكتالوج اللي في الريبو
+       هو اللي يظهر. ده غير «شيل» اللي معناه العربية من غير صورة. */
+    const reverts = items.filter(function (it) { return it && it.revert; }).map(function (it) { return String(it.id || ''); });
+    for (const rid of reverts) delete mergedPhotos[rid];
     const photoBase = {};
     for (const id of Object.keys(photos)) {
       const hit = cat ? findModel(cat, id) : null;
@@ -2199,6 +2214,7 @@ async function api(request, env, url) {
       try { ledgerRaw = await readRepoFile(env, PHOTO_LEDGER); } catch (e) { ledgerRaw = null; }
       const ledger = readLedger(ledgerRaw);
       for (const it of items) {
+        if (it.revert) continue;   /* الرجوع للريبو مش تغيير في الليدجر */
         if (it.clear) removeFromLedger(ledger, String(it.id || ''));
         else upsertLedger(ledger, photoEntry(String(it.id || ''), String(it.file || '').trim(), when));
       }
@@ -2344,7 +2360,7 @@ async function api(request, env, url) {
       { path: 'assets/data/google-reviews.json', content: JSON.stringify(built.googleJson, null, 2) + '\n' }
     ];
     if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
-    await writePublished(env, { reviews: built.reviewsJson }, { reviews: await baseHash(await assetJson(env, request, '/assets/data/reviews.json')) });
+    await writePublished(env, { reviews: built.reviewsJson }, { reviews: await baseHash(docContent(await assetJson(env, request, '/assets/data/reviews.json'))) });
     let commit = null, commitError = null;
     try { commit = await commitFiles(env, 'InShield admin: التقييمات من اللوحة', files); }
     catch (e) { commitError = String((e && e.message) || e); }

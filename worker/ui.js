@@ -975,6 +975,17 @@ document.getElementById('phclear').addEventListener('click',function(){
   paintPhoto({interior:'',draft:null});
 });
 document.getElementById('phback').addEventListener('click',function(){PH.file='';PH.clear=false;if(PH.sel)pickForPhoto(PH.sel);});
+/* تعديل اللوحة لو بقى مكرر مع الريبو، ده بيمسحه: الصورة اللي في الريبو هي اللي تظهر. */
+document.getElementById('phrevert').addEventListener('click',async function(){
+  if(!PH.sel)return;
+  var out=document.getElementById('phpubout'),b=this;
+  if(!confirm('تمسح تعديل اللوحة على صورة '+PH.sel.name+' وترجّع اللي في الريبو؟'))return;
+  b.disabled=true;
+  var j=await api('cars/photo/publish',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:[{id:PH.sel.id,revert:true}]})});
+  b.disabled=false;
+  out.className='pub on';
+  out.innerHTML=(j&&j.ok)?'<p class="ok">اتمسح تعديل اللوحة، والصورة اللي في الريبو هي اللي بتظهر دلوقتي.</p>'+pubOk(j,'',''):'<p class="err">'+h((j&&j.error)||'مش عارف')+'</p>';
+});
 document.getElementById('phsave').addEventListener('click',async function(){
   if(!PH.sel)return;
   var b=this;b.disabled=true;
@@ -1707,6 +1718,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
         <button id="phpublish" data-need-perm="cars.publish" type="button">انشر على الموقع</button>
         <p class="muted" style="margin:8px 0 0">الصورة بتظهر على الموقع خلال دقيقة على الأكثر. استنى شوية واعمل ريفريش للصفحة، مش تدوس «انشر» تاني.</p>
         <button class="ghost" id="phclear" type="button">شيل الصورة</button>
+        <button class="ghost" id="phrevert" type="button" title="يمسح تعديل اللوحة ويرجّع الصورة اللي في الريبو">رجّع نسخة الريبو</button>
         <button class="ghost" id="phback" type="button">إلغاء</button>
       </div>
       <div class="pub" id="phpubout"></div>

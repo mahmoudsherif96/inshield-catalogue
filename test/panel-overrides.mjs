@@ -113,6 +113,17 @@ ok('the conflict is surfaced to the panel', st.json && st.json.overrides.conflic
   ok('a slider edit is counted', st2.json && st2.json.overrides.total === 3, st2.json && st2.json.overrides);
   ok('the slider edit reads as unpushed', st2.json && st2.json.overrides.unpushed === 1, st2.json && st2.json.overrides);
   ok('no conflict while the base matches', st2.json && st2.json.overrides.conflicts.length === 0, st2.json && st2.json.overrides);
+  /* a stamp that moved is not a difference: same content, new updatedAt */
+  const kv3 = makeKV();
+  const env3 = envFor(kv3, JSON.stringify(CAT));
+  const same = { slides: [{ arH: 'original', enH: 'original' }] };
+  await kv3.put('published:v1', JSON.stringify({
+    version: 1, updatedAt: '2026-12-18T00:00:00.000Z',
+    slides: Object.assign({}, same, { updatedAt: '2026-12-18T01:00:00.000Z' }),
+    base: { slides: await sha(docs.slides) }
+  }));
+  const st3 = await call(env3, 'state', 'GET');
+  ok('an identical doc with a new stamp reads as pushed', st3.json && st3.json.overrides.unpushed === 0, st3.json && st3.json.overrides);
 }
 
 /* 5. removing the override restores the base value */
