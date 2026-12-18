@@ -19,40 +19,6 @@ PLATE = 1116
 BAND = int(round(CH * PLATE / CW))  # ٧٤٠ بكسل: ارتفاع الشريط على مقاس البلاطة
 
 
-# ---------- العلامة ----------
-# كل بطاقة بتطلع من الموقع لازم يكون عليها علامة إن شيلد. القاعدة هنا مش
-# مكتوبة في دليل، هي في الكود اللي بيكتب البطاقة: مفيش مسار تاني بيكتب بطاقة،
-# وبعد الكتابة بنفتح الملف ونتأكد إن العلامة موجودة، ولو مش موجودة الملف بيتشال.
-MARK = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets/img/logo-lock.png")
-MARK_W = 104          # عرض العلامة على البطاقة
-MARK_PAD = 10
-MARK_BOX = (MARK_PAD, CH - MARK_PAD - 26, MARK_PAD + MARK_W, CH - MARK_PAD)
-
-
-def mark(card):
-    if not os.path.exists(MARK):
-        raise SystemExit("العلامة مش موجودة: " + MARK)
-    logo = Image.open(MARK).convert("RGBA")
-    w = MARK_W
-    h = max(1, round(logo.height * w / logo.width))
-    logo = logo.resize((w, h), Image.LANCZOS)
-    # خلفية فاتحة تحت العلامة عشان تبان على الأرضية الرمادية الغامقة
-    plate = Image.new("RGBA", (w + 12, h + 8), (255, 255, 255, 235))
-    plate.alpha_composite(logo, (6, 4))
-    box = (MARK_PAD, CH - MARK_PAD - plate.height, MARK_PAD + plate.width, CH - MARK_PAD)
-    out = card.convert("RGBA")
-    out.alpha_composite(plate, (box[0], box[1]))
-    return out.convert("RGB")
-
-
-def has_mark(card, base):
-    """العلامة موجودة لو المنطقة اللي اتحطت فيها اتغيرت عن الأصل بشكل واضح."""
-    a = np.asarray(card.crop(MARK_BOX)).astype(np.int16)
-    b = np.asarray(base.crop(MARK_BOX)).astype(np.int16)
-    diff = np.abs(a - b).mean()
-    return diff > 8
-
-
 def find_legend_top(mask):
     """أول صف من الليجند (الكلام اللي تحت). بنمشي من تحت لفوق: بنتخطى الهامش
     الفاضي، وأول بلوك متصل فيه حبر هو الليجند."""
@@ -136,14 +102,10 @@ def card(plate_path, outdir):
         top -= 6
         guard += 1
     base = im.crop((0, top, PLATE, top + BAND)).resize((CW, CH), Image.LANCZOS)
-    card = mark(base)
+    # مفيش علامة بتتحط على البطاقة: صاحب الموقع رفضها لأنها بتبوّظ الرسمة.
+    # اللوجو اللي بيظهر هو اللي مطبوع في هيدر البلاطة نفسه، وده كفاية.
     out_path = os.path.join(outdir, handle + ".webp")
-    card.save(out_path, "WEBP", quality=80, method=6)
-    # بوابة: البطاقة اللي اتكتبت لازم تكون مختلفة عن اللي من غير علامة، في نفس
-    # المكان اللي العلامة اتحطت فيه بالظبط. مش بنقيس لون ولا شكل - بنقيس الفرق.
-    if not has_mark(Image.open(out_path).convert("RGB"), base):
-        os.remove(out_path)
-        return handle, round(float(band_ink), 1), "العلامة مش على البطاقة — البطاقة اتشالت"
+    base.save(out_path, "WEBP", quality=80, method=6)
     return handle, round(float(band_ink), 1), None
 
 
