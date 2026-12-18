@@ -565,7 +565,12 @@ async function loadQuota(){
   };
   var vitalsBlock = function(a){
     var v = a && a.vitals;
-    var ms = function(x){ return (x==null) ? '—' : (Math.round(x)+' ms'); };
+    /* كلاودفلير بترجع الميلي ثانية ميكرو (768000 = 768ms)، و-1 معناها مفيش قياس. */
+    var ms = function(x){
+      if(x==null || x<0) return '—';
+      var v = x>5000 ? x/1000 : x;
+      return (Math.round(v)+' ms');
+    };
     var tr = function(label,val){ return '<tr><td>'+h(label)+'</td><td dir="ltr" style="text-align:left">'+h(String(val))+'</td></tr>'; };
     var head = '<h3 style="margin:16px 0 0;font-size:15px">السرعة والـWeb Vitals</h3>';
     if(!v || !(v.samples>0)){
