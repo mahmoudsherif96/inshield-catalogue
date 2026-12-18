@@ -1140,8 +1140,19 @@ function stripSupplier(cat) {
    قبل كده في نفس الدالة. المفتاح اللي مش موجود في الكتالوج بيتشال، عشان
    إشارة لعربية اتشالت ما تفضلش معلقة. */
 async function applyPublished(env, data, request, memo) {
-  const pub = await readPublished(env, memo);
+  let pub = await readPublished(env, memo);
   if (!pub || (!pub.pieces && !pub.featured && !pub.brands)) return data;
+  /* لو التخزين مش شايل ماركات (مساحة KV جديدة، أو أول نشر لسه ما حصلش)،
+     بنرجع لملف الأسماء اللي النشر بيكوميته. الاسم اللي اتنشر من اللوحة
+     ما يضيعش عشان مساحة تخزين اتمسحت. */
+  if (!pub.brands) {
+    try {
+      const namesDoc = await assetJson(env, request, '/assets/data/brand-names.json');
+      if (namesDoc && Array.isArray(namesDoc.order) && namesDoc.order.length) {
+        pub = Object.assign({}, pub, { brands: { names: namesDoc.names || {}, order: namesDoc.order } });
+      }
+    } catch (e) {}
+  }
   const byId = {};
   for (const b of data.brands || []) for (const m of b.models || []) byId[m.id] = m;
   /* الريبو لو اتغيّر تحت تعديل من اللوحة، التعديل ما بيتطبقش: التغيير الجديد
@@ -2662,13 +2673,34 @@ async function api(request, env, url) {
     }
     await writePublished(env, { brands: { names: v.names, order: v.order }, brandMarks: marks });
     await env.CATALOGUE_KV.delete('brands:draft');
-    /* النشر بيكتب الـoverlay بس، ومش بيكوميت الكتالوج خالص.
+    /* النشر بيكتب الـoverlay، وبيكوميت ملف الأسماء بس — ومش بيلمس الكتالوج خالص.
        قبل كده كان بياخد نسخة الموقع من mergedCatalogue — يعني بعد stripSupplier —
        ويكتبها فوق assets/data/catalogue.json في الريبو. كل نشرة كانت بتمسح:
        sheet من 630 موديل، وsheet من صفوف الكيت، وsource.generated_from
        وsource.join_key (provenance الملف كله). اللي في جيت هو اللي حد كتبه
-       بإيده، والنشر ما بيلمسوش. */
-    const commit = null, commitError = null;
+       بإيده، والنشر ما بيلمسوش.
+       الملف اللي بيتكتب هنا بيحمل الأسماء والترتيب وبس، فمستحيل يضيّع حقل
+       لأنه أصلاً مش شايل حقل. وهو كمان النسخة اللي الموقع بيرجع لها لو
+       التخزين اتمسح: applyPublished بتقراه لو الـoverlay مفيهوش ماركات. */
+    let commit = null, commitError = null;
+    if (env.GITHUB_TOKEN) {
+      try {
+        const namesDoc = {
+          version: 1,
+          updated: new Date().toISOString(),
+          note: 'أسماء الماركات وترتيبها من اللوحة. أسماء وترتيب وبس — الكتالوج نفسه ما بيتكتبش من هنا.',
+          names: v.names,
+          order: v.order
+        };
+        commit = await commitFiles(env, 'InShield admin: أسماء الماركات وترتيبها من اللوحة', [
+          { path: 'assets/data/brand-names.json', content: JSON.stringify(namesDoc, null, 2) + '\n' }
+        ]);
+      } catch (e) {
+        commitError = String((e && e.message) || e);
+      }
+    } else {
+      commitError = 'توكن GitHub مش متظبط، فالنسخة في الريبو ما اتكتبتش';
+    }
     const pubNow = await readPublished(env);
     return jsonResp({
       ok: true,
