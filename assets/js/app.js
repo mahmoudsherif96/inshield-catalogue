@@ -4556,7 +4556,7 @@
      حقيقي في المتصفح، مش pushState. */
   function isServerPath(p0) {
     var p = String(p0 || '/').split('?')[0].split('#')[0].replace(/\/+$/, '') || '/';
-    return p === '/credits' || p === '/about' || p === '/privacy' || p === '/terms' || p.indexOf('/guides/') === 0;
+    return p === '/credits' || p === '/about' || p === '/privacy' || p === '/terms' || p === '/admin' || p.indexOf('/admin/') === 0 || p.indexOf('/guides/') === 0;
   }
 
   function hashForPath(path, search) {
