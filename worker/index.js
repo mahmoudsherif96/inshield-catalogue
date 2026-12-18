@@ -7,7 +7,7 @@
    Secrets used: ADMIN_USER, ADMIN_PASS_HASH, SESSION_SECRET.
    Storage: KV namespace bound as CATALOGUE_KV (keys: live:v1, draft:v1, img:<file>).
 */
-import { loginPage, panelPage, adminSetupPage, LOGIN_JS, PANEL_JS } from './ui.js';
+import { loginPage, panelPage, LOGIN_JS, PANEL_JS } from './ui.js';
 import { piecesPhrase, homeBlocks, fillHome } from './ssr.js';
 import { validateSlides, replaceSlider, KINDS as SLIDE_KINDS, MAX_SLIDES } from './slides.js';
 import { validateFaq, replaceFaq, MAX_FAQ } from './faq.js';
@@ -1216,17 +1216,6 @@ async function applyPublished(env, data, request, memo) {
    عليه «نشر» - يعني رقم بيعدّ نوع واحد من النشر ويسيب الباقي بره. العدّاد ده
    بيزوّد مع كل عملية نشر مهما كان نوعها، وبيحتفظ بآخر واحدة عشان اللوحة تقول
    اتنشر إيه وآخر مرة إمتى. */
-/* التوكن بيتخزن هاشه بس، وصلاحيته ٢٤ ساعة، وبيتستهلك مرة واحدة. */
-async function setupTokenValid(env, token) {
-  if (!env.CATALOGUE_KV || !token) return false;
-  const doc = await kvJson(env, 'admin:setup');
-  if (!doc || !doc.hash || !doc.exp) return false;
-  if (Date.now() > Number(doc.exp)) return false;
-  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token));
-  const got = Array.from(new Uint8Array(d)).map(function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
-  return got === doc.hash;
-}
-
 async function bumpPublish(env, kind) {
   const at = new Date().toISOString();
   try {
@@ -1633,49 +1622,6 @@ function slug(s) {
 async function api(request, env, url) {
   const path = url.pathname.slice('/api/admin/'.length).replace(/\/+$/, '');
   const method = request.method.toUpperCase();
-
-  /* ---------- إعداد كلمة المرور: لينك مرة واحدة ----------
-     المشكلة: اللوحة فيها مستخدم واحد، وكلمة مروره مش معاه، ومفيش جوه اللوحة
-     طريق يغيّرها من غير دخول. الحل: توكن عشوائي طويل بيتخزن هاشه بس، وبيتعرض
-     في لينك. من غير التوكن المسار مش موجود أصلاً (404)، والتوكن بيتمسح أول ما
-     كلمة المرور تتحفظ.
-
-     مين يقدر يطلب التوكن؟ الطلب لازم يجيبه هيدر x-deploy-token مساوي لتوكن
-     جيتهاب اللي الوركر شايله، فمحدش غير اللي عنده التوكن ده يقدر يولّد لينك. */
-  if (path === '_setup-mint' && method === 'POST') {
-    const given = String(request.headers.get('x-deploy-token') || '');
-    const real = String(env.GITHUB_TOKEN || '');
-    if (!real || given.length !== real.length || !eqBytes(new TextEncoder().encode(given), new TextEncoder().encode(real))) {
-      return new Response('not found', { status: 404 });
-    }
-    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
-    const bytes = crypto.getRandomValues(new Uint8Array(32));
-    const token = Array.from(bytes).map(function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
-    const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token));
-    const hash = Array.from(new Uint8Array(d)).map(function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
-    const exp = Date.now() + 24 * 3600 * 1000;
-    await env.CATALOGUE_KV.put('admin:setup', JSON.stringify({ hash: hash, exp: exp, used: false }));
-    return jsonResp({ ok: true, token: token, url: url.origin + '/admin/setup?t=' + token, expiresAt: new Date(exp).toISOString() });
-  }
-  if (path === 'setup' && method === 'GET') {
-    const ok = await setupTokenValid(env, String(url.searchParams.get('t') || ''));
-    if (!ok) return new Response('not found', { status: 404, headers: { 'cache-control': 'no-store' } });
-    return jsonResp({ ok: true, valid: true });
-  }
-  if (path === 'setup' && method === 'POST') {
-    let body = {};
-    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات غير مقروءة' }, 400); }
-    const ok = await setupTokenValid(env, String((body && body.t) || ''));
-    if (!ok) return new Response('not found', { status: 404, headers: { 'cache-control': 'no-store' } });
-    const u = String((body && body.u) || '').trim();
-    const p = String((body && body.p) || '');
-    if (u.length < 3) return jsonResp({ ok: false, error: 'اسم المستخدم لازم ٣ حروف على الأقل' }, 400);
-    if (p.length < 8) return jsonResp({ ok: false, error: 'كلمة المرور لازم ٨ حروف على الأقل' }, 400);
-    const hash = await hashPassword(p);
-    await writeUsersDoc(env, [{ user: u, hash: hash, owner: true, created: new Date().toISOString(), mustChange: false }]);
-    await env.CATALOGUE_KV.delete('admin:setup');
-    return jsonResp({ ok: true, user: u });
-  }
 
   if (path === 'login' && method === 'POST') {
     const ip = clientIp(request);
@@ -4172,12 +4118,6 @@ async function handleRequest(request, env, ctx) {
             'x-robots-tag': 'noindex, nofollow'
           }
         });
-      }
-      if (path === '/admin/setup') {
-        const t = String(url.searchParams.get('t') || '');
-        const good = await setupTokenValid(env, t);
-        if (!good) return new Response(plainPage('مش موجود', 'الصفحة مش موجودة', ''), { status: 404, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow' } });
-        return new Response(adminSetupPage(t), { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow' } });
       }
       if (path === '/admin' || path === '/admin/' || path === '/admin/index.html') {
         /* الباب اللي بيوصل للنشر. محاولات الدخول القديمة (Basic) بتتحسب فشل
