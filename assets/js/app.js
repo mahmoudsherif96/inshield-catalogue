@@ -3895,6 +3895,7 @@
       '<a class="ki-act" id="kiTel" data-tel href="#" aria-label="' + esc(t('cta.call')) + '">' + ICON.call + '</a>' +
       '<a class="ki-act" id="kiFb" data-fb href="#" rel="noopener" target="_blank" aria-label="' + esc(t('cta.facebook')) + '">' + ICON.fb + '</a>' +
       '</div>' +
+      kitEnBlock(b, m, pieceTotal(m.pieces), yearsLabel(m)) +
       '</div></div></div>';
 
     /* ---- عدد القطع المختارة + رسالة واتساب من الاختيار لحظة الضغط ---- */
