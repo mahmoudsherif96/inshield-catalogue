@@ -96,6 +96,8 @@ async function load(){
   if(!s||!s.ok){return null;}
   S.state=s;
   document.getElementById('s1').textContent=(s.staticCount+s.liveCount);
+  var s1b=document.getElementById('s1b');
+  if(s1b){s1b.textContent=(typeof s.platedCount==='number'?'منهم '+s.platedCount+' عليهم رسمة':'');}
   document.getElementById('s2').textContent=s.liveCount;
   document.getElementById('s3').textContent=s.publishedAt?new Date(s.publishedAt).toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'}):'—';
   var sel=document.getElementById('brand');
@@ -2072,7 +2074,8 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 @media(max-width:640px){.stats{grid-template-columns:1fr}}
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
 .stat b{display:block;font-size:22px;color:#fff}
-.stat span{font-size:12px;color:var(--muted)}
+.stat span{font-size:12px;color:var(--muted);display:block;line-height:1.6;overflow-wrap:anywhere}
+.stat span em{display:block;font-style:normal;font-size:11px;color:var(--muted);opacity:.8;margin-top:2px}
 section{margin:18px 0}
 .drop{border:1px dashed var(--line2);border-radius:14px;padding:16px;text-align:center;color:var(--muted);cursor:pointer;background:#07160e}
 .drop.has{border-style:solid;border-color:var(--green);color:var(--txt)}
@@ -2195,9 +2198,9 @@ border-radius:12px;padding:10px;background:var(--panel)}
     <p class="muted" style="margin:12px 0 0">لو محتاج قسم تاني، كلّم صاحب الحساب.</p>
   </div>
   <div class="stats">
-    <div class="stat"><b id="s1">—</b><span>موديل على الموقع</span></div>
-    <div class="stat"><b id="s2">—</b><span>مضاف من اللوحة (لايف)</span></div>
-    <div class="stat"><b id="s3">—</b><span>آخر نشر</span></div>
+    <div class="stat"><b id="s1">—</b><span>موديل في الكتالوج<em id="s1b"></em></span></div>
+    <div class="stat"><b id="s2">—</b><span>ضفتها من اللوحة<em id="s2b">الرقم ده يزيد أول ما تضيف موديل</em></span></div>
+    <div class="stat"><b id="s3">—</b><span>آخر نشر من اللوحة</span></div>
   </div>
   <nav class="anav" id="anav" hidden></nav>
   <div class="area" data-area="cars">

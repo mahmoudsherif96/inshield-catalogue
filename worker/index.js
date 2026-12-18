@@ -1690,6 +1690,12 @@ async function api(request, env, url) {
     });
     const seen = new Set(brands.map((b) => b.id));
     const repoRows = await readRepoModels(env, request);
+    /* عدد الموديلات اللي عليها رسمة فعلًا، من المانيفست المخدوم نفسه. رقم
+       الكتالوج أكبر منه، والاتنين صح: اللي مش عليه رسمة مكتوب في الكتالوج
+       نفسه status:"no_diagram". الداشبورد بيوري الاتنين مع بعض عشان محدش
+       يقارن رقم برقم تاني ويحسب إن فيه عربيات ضايعة. */
+    const manDoc = await assetJson(env, request, '/assets/data/pages-manifest.json').catch(function () { return null; });
+    const platedCount = manDoc && manDoc.pages ? manDoc.pages.length : null;
     /* صف موجود في الكتالوج وفي اللوحة في نفس الوقت بيتحسب مرة واحدة. من غير ده
        الرقم على الداشبورد بيكبر لوحده لما نفس العربية تتحط من الاتنين. */
     const catHandles = new Set();
@@ -1711,6 +1717,7 @@ async function api(request, env, url) {
       draftCount: draft.models.length,
       publishedAt: live.publishedAt || null,
       staticCount,
+      platedCount,
       brands,
       draft: draft.models.map((r) => ({ id: r.id, brandName: r.brandName, name: r.name, ar: r.ar, years: yearsOf(r), file: r.file || null, url: r.file ? '/assets/img/pages/' + r.file : null })),
       live: allRows.map((r) => ({ id: r.id, handle: r.handle, brandId: r.brandId, name: r.name, ar: r.ar, url: r.file ? '/assets/img/pages/' + r.file : null })),
