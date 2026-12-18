@@ -1276,6 +1276,18 @@ async function mergedPages(env, request, memo) {
   } catch (e) {
     /* same guard as the catalogue */
   }
+  /* رسمة بإيده بتغلب الرسمة المولّدة: المانيفست بيفضل فيه الرسمة الأصلية
+     (عشان نقدر نرجّعها)، والصف بيتعلّم handArt والموقع بياخد اللي رفعها. */
+  try {
+    const pub = await readPublished(env, memo);
+    const hand = (pub && pub.hand) || {};
+    for (const p of (data.pages || [])) {
+      const h = hand[p.handle];
+      if (!h) continue;
+      if (h.art) { p.png = '/assets/img/pages/' + h.art; p.handArt = true; }
+      if (h.photo) { p.photo = h.photo; p.handPhoto = true; }
+    }
+  } catch (e) { /* لو التعارض ده وقع، المانيفست بيتخدم زي ما هو */ }
   return jsonResp(data);
 }
 
@@ -3859,7 +3871,9 @@ async function handleRequest(request, env, ctx) {
       if (path === '/assets/data/year-spans-held.json' || path === '/assets/data/plate-rerender-queue.json') {
         return new Response('Not found', { status: 404, headers: { 'cache-control': 'no-store' } });
       }
-      if (path.startsWith('/assets/img/pages/admin-')) return await serveKit(env, request, path);
+      /* رسمة رفعها صاحب الموقع بإيده: نفس مسار التخزين بتاع اللوحة، وبادئة
+         مختلفة عشان تتقرا وتتشال لوحدها. */
+      if (path.startsWith('/assets/img/pages/admin-') || path.startsWith('/assets/img/pages/hand-')) return await serveKit(env, request, path);
       /* صور الصالون اللي بترفع من اللوحة بتتحفظ في التخزين، فبتتخدم من هناك
          لحد ما الديبلوي يشيلها. لو مش موجودة في التخزين بنروح للملف. */
       if (path.startsWith('/assets/img/interiors/admin-')) return await serveKit(env, request, path);
