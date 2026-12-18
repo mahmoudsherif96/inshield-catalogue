@@ -3925,6 +3925,23 @@
     var yearAr = yearsText ? yearsText.ar : '\u0627\u0644\u0633\u0646\u0629: \u0645\u0634 \u0645\u0648\u062b\u0642\u0629';
     var yearEn = yearsText ? yearsText.en : 'Year: not documented';
 
+    /* الليجند المطبوع على البلاطة بيكرر الاسم لما القطعة تيجي على مجموعتين
+       أرقام (التابلوه 3 و8-10). العميل ما يشوفش نفس الكلمة مرتين: سطر واحد
+       بياخد المجموعتين، ومفيش قطعة بتتشال ومفيش اسم بيتغيّر. */
+    function mergeSameName(items) {
+      var out = [], by = {};
+      items.forEach(function (it) {
+        var nums = ((it.nums && it.nums.length) ? it.nums.join('') : '').replace(/(\d)\s*,\s*(\d)/g, '$1-$2');
+        var key = String((it.ar || '') + '|' + (it.en || '')).replace(/\s+/g, ' ').trim().toLowerCase();
+        var hit = by[key];
+        if (hit) { hit.nums = hit.nums ? hit.nums + (LANG === 'en' ? ' & ' : ' و') + nums : nums; return; }
+        var row = { nums: nums, ar: it.ar, en: it.en };
+        by[key] = row;
+        out.push(row);
+      });
+      return out;
+    }
+
     function slotName(id, lang) {
       for (var i = 0; i < all.length; i++) if (all[i].id === id) return all[i][lang] || all[i].ar;
       return '';
@@ -3947,10 +3964,8 @@
     /* ليجند البلاطة مطبوع جوه الصورة: على 350 بكسل بيطلع 6 بكسل ومش بيتقري.
        الرسم نفسه مش بتاعنا نعيد رسمه، فبنحط نفس الليجند كنص مقروء تحت الرسمة
        على الموبايل بس - نفس الأرقام ونفس الأسماء اللي على البلاطة. */
-    var legendHTML = (page && page.png && recItems) ? recItems.map(function (it) {
-      /* الأرقام زي ما هي على البلاطة، والمدى بشرطة زي اللي المكمّب بيكتبه */
-      var nums = ((it.nums && it.nums.length) ? it.nums.join('') : '').replace(/(\d)\s*,\s*(\d)/g, '$1-$2');
-      return '<li><span class="kml-n" dir="ltr">' + esc(nums) + '</span>' +
+    var legendHTML = (page && page.png && recItems) ? mergeSameName(recItems).map(function (it) {
+      return '<li><span class="kml-n" dir="ltr">' + esc(it.nums) + '</span>' +
         '<span class="kml-t">' + esc(LANG === 'en' ? (it.en || it.ar || '') : (it.ar || it.en || '')) + '</span></li>';
     }).join('') : '';
     var rows = slots.map(function (id) {
