@@ -3401,7 +3401,10 @@
 
   /* نص الواتساب: اسم الكيت زي ما هو في الشيت، من غير أي زيادة */
   function kitWaText(b, m) {
-    var yrs = yearsLabel(m);
+    /* علامات الاتجاه الخفية (U+2066..U+2069) بتتحط في العرض على الصفحة، ومكانها
+       مش في نص رسالة واتساب: الزائر بيشوفها مربع فاضي أو حرف غريب، ومش عارف
+       يمسحها. الرسالة بتاخد السنة بأرقامها وبس. */
+    var yrs = yearsLabel(m).replace(/[\u2066-\u2069]/g, '');
     if (LANG === 'en') return 'Hello, I would like the interior protection kit\n' + b.name + ' ' + m.name + (yrs ? ' \u00b7 ' + yrs : '');
     return '\u0627\u0644\u0633\u0644\u0627\u0645 \u0639\u0644\u064a\u0643\u0645\u060c \u0639\u0627\u064a\u0632 \u0643\u064a\u062a \u062d\u0645\u0627\u064a\u0629 \u062f\u0627\u062e\u0644\u064a\u0629\n' +
       (b.ar + ' ' + (m.nameAr || m.name)).replace(/\s+/g, ' ').trim() + (yrs ? ' \u00b7 ' + yrs : '');
