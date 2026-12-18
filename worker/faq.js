@@ -14,8 +14,11 @@ function esc(s) {
 }
 
 export function renderFaq(items) {
+  /* المفتاح الإنجليزي هو نص السؤال العربي نفسه: قاموس الترجمة في app.js
+     بيتفتش بالمفتاح ده، فالسؤال المعروف بيتترجم زي ما هو، والسؤال اللي هو
+     كتبه أو غيّره بيفضل عربي لحد ما حد يترجمه — أحسن من ترجمة قديمة غلط. */
   const rows = items.map((x) =>
-    '        <details class="faq"><summary>' + esc(x.q) + '</summary><p>' + esc(x.a) + '</p></details>'
+    '        <details class="faq"><summary data-i18n="' + esc(x.q) + '">' + esc(x.q) + '</summary><p data-i18n="' + esc(x.a) + '">' + esc(x.a) + '</p></details>'
   ).join('\n');
   return '      <div class="faq-list">\n' + rows + '\n      </div>';
 }

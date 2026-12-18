@@ -2110,7 +2110,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
   <div class="area" data-area="faq">
   <section class="card" data-perm="faq.edit,faq.publish">
     <h2>الأسئلة الشائعة</h2>
-    <p class="muted" style="margin:0 0 12px">الأسئلة اللي في آخر الصفحة الرئيسية، بالترتيب اللي تحت. السؤال بس هو اللي ظاهر على الموقع؛ الجواب بيتفتح لما حد يدوس عليه. التعديل بيتحفظ في مسودة الأول — الموقع ما بيتغيرش غير لما تدوس «انشر على الموقع».</p>
+    <p class="muted" style="margin:0 0 12px">التعديل بيتحفظ في مسودة لحد ما تدوس «انشر على الموقع».</p>
     <div id="fqlist"></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
       <button class="ghost" id="fqadd" type="button">ضيف سؤال</button>

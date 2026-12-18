@@ -68,6 +68,23 @@ const shipped = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/data/faq.json
   ok('question-only rows: no open attribute is rendered', html.indexOf('<details class="faq" open') === -1);
 }
 
+/* 1b. الإنجليزي لسه شغّال على الأسئلة اللي عنده، بالمفتاح العربي */
+{
+  const app = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
+  let missing = [];
+  for (const it of shipped) {
+    for (const text of [it.q, it.a]) {
+      const lit = "'" + text.replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'";
+      if (app.indexOf(lit + ': [') === -1) missing.push(text);
+    }
+  }
+  ok('every question and answer he already has still has its English', missing.length === 0, missing);
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  ok('the rows carry the Arabic text as the translation key', html.indexOf('data-i18n="' + shipped[0].q + '"') > -1);
+  const mod = faqMod.renderFaq([{ id: 'faq-x', q: 'سؤال جديد من عنده', a: 'جواب جديد' }]);
+  ok('a question with no translation is keyed by its own Arabic, so it shows Arabic rather than a stale English', mod.indexOf('data-i18n="سؤال جديد من عنده"') > -1);
+}
+
 /* 2. المسودة ما بتغيّرش الموقع */
 {
   const edited = shipped.map((x) => Object.assign({}, x));
