@@ -1742,7 +1742,7 @@ function pubOk(j,repoText,liveText){
   toast('نزل على الموقع، مش محفوظ');
   return '<p class="ok">التغيير نزل على الموقع وشغّال دلوقتي.</p>'+
     '<p class="err" style="margin:6px 0 0">بس مش محفوظ. الديبلوي بيعيد بناء الموقع من الريبو، فأول ديبلوي جديد هيرجّع الصفحة زي ما كانت والتغيير ده هيضيع.</p>'+
-    '<p class="muted" style="margin:6px 0 0">'+h(commitReason(j.commitError))+'</p>'+'
+    '<p class="muted" style="margin:6px 0 0">'+h(commitReason(j.commitError))+'</p>'+
     '<p class="muted" style="margin:6px 0 0">سطر «تعديلات مش متسجلة» فوق في اللوحة بيوريك كام تعديل في نفس الحالة.</p>';
 }
 var FT={featured:[],electric:[],title:{ar:'',en:''}};
