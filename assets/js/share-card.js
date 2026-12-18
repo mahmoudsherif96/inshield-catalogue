@@ -136,14 +136,6 @@
     /* العلامة على الصورة نفسها: اللي ياخد الرسمة ويحطها في أي حتة لازم يشوف
        إن شيلد. بتتحط في الركن الشمال تحت جوه مساحة الرسمة، على خلفية فاتحة
        عشان تبان على الأرضية الغامقة، وما بتغطيش قطعة ولا رقم. */
-    if (logo) {
-      var lw = 232, lh = Math.round(logo.height * lw / logo.width);
-      var lx = 36, ly = PLATE_BOX - lh - 36;
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(lx - 12, ly - 10, lw + 24, lh + 20);
-      ctx.imageSmoothingQuality = 'high';
-      ctx.drawImage(logo, lx, ly, lw, lh);
-    }
 
     ctx.fillStyle = ACCENT;
     ctx.fillRect(0, PLATE_BOX, OUT_W, 6);
@@ -167,6 +159,17 @@
         ctx.font = '600 ' + enSize + 'px InshieldLa, sans-serif';
         ctx.fillText(titles.en, OUT_W - pad, PLATE_BOX + 152);
       }
+    }
+
+    /* العلامة في الشريط الغامق تحت الرسمة، فوق رقم التليفون: ما بتغطيش قطعة
+       ولا بادج ولا سطر من الليجند، وبتفضل مقروءة مع الرقم. */
+    if (logo) {
+      var lw = 176, lh = Math.round(logo.height * lw / logo.width);
+      var lx = pad, ly = PLATE_BOX + 24;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(lx - 10, ly - 8, lw + 20, lh + 16);
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(logo, lx, ly, lw, lh);
     }
 
     ctx.direction = 'ltr';
