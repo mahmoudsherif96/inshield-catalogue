@@ -4679,6 +4679,7 @@ async function handleRequest(request, env, ctx) {
         html = html.replace(/<h1(\s[^>]*data-i18n-html="hero\.h1"[^>]*)>([\s\S]*?)<\/h1>/, '<div$1>$2</div>');
         if (html === before) return new Response('warranty shell mismatch', { status: 500, headers: { 'cache-control': 'no-store' } });
         html = html.replace('<html', '<html data-static-page="1"');
+        html = html.replace('</body>', '<script src="/warranty-check.js" defer></script></body>');
         return new Response(injectHead(html, {
           title: 'فحص الضمان | InShield',
           desc: 'اكتب رقم لوحتك أو تليفونك وشوف سجل ضمان كيت الحماية الداخلي بتاعك.',
