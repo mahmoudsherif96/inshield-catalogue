@@ -4469,7 +4469,7 @@
       var b = brandById[decodeURIComponent(parts[1])];
       var m = b && (b.models || []).filter(function (x) { return x.id === decodeURIComponent(parts[2]); })[0];
       if (b && m) {
-        var nm = EN ? (b.name + ' ' + m.name) : ((b.ar || b.name) + ' ' + m.name);
+        var nm = EN ? (b.name + ' ' + m.name) : ((b.ar || b.name) + ' ' + (m.nameAr || m.name));
         var yrs = windowLabel(m) || yearsLabel(m) || '';
         var n = pieceTotal(m.pieces);
         var some = (m.pieces || []).slice(0, 3).map(function (pc) { return pieceName(pc); }).filter(Boolean).join(EN ? ', ' : '، ');
