@@ -2662,22 +2662,13 @@ async function api(request, env, url) {
     }
     await writePublished(env, { brands: { names: v.names, order: v.order }, brandMarks: marks });
     await env.CATALOGUE_KV.delete('brands:draft');
-    let commit = null, commitError = null;
-    if (env.GITHUB_TOKEN) {
-      try {
-        const repoDoc = await mergedCatalogue(env, request);
-        const repoCat = await repoDoc.json();
-        delete repoCat.adminOverlay;
-        delete repoCat.supplier;
-        commit = await commitFiles(env, 'InShield admin: أسماء الماركات وترتيبها من اللوحة', [
-          { path: 'assets/data/catalogue.json', content: JSON.stringify(repoCat, null, 1) + '\n' }
-        ]);
-      } catch (e) {
-        commitError = String((e && e.message) || e);
-      }
-    } else {
-      commitError = 'توكن GitHub مش متظبط، فالنسخة في الريبو ما اتكتبتش';
-    }
+    /* النشر بيكتب الـoverlay بس، ومش بيكوميت الكتالوج خالص.
+       قبل كده كان بياخد نسخة الموقع من mergedCatalogue — يعني بعد stripSupplier —
+       ويكتبها فوق assets/data/catalogue.json في الريبو. كل نشرة كانت بتمسح:
+       sheet من 630 موديل، وsheet من صفوف الكيت، وsource.generated_from
+       وsource.join_key (provenance الملف كله). اللي في جيت هو اللي حد كتبه
+       بإيده، والنشر ما بيلمسوش. */
+    const commit = null, commitError = null;
     const pubNow = await readPublished(env);
     return jsonResp({
       ok: true,
