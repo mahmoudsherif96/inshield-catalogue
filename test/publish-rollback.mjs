@@ -1,9 +1,10 @@
-/* Publish rollback guard.
-   A panel publish writes KV first (so the site changes instantly) and then commits the
-   same change to the repo. If the commit fails - a dead GitHub token returns 401 - the
-   change used to stay in KV, so the site looked right, the repo was behind, and the next
-   deploy silently reverted it while the panel said "live". The guard snapshots every KV
-   key a request writes and puts it back when the commit fails.
+/* A publish survives a failed commit.
+   A panel publish writes its change into KV (published:v1 and the per-area keys) and
+   then tries to commit the same change to the repo. The commit is a bonus: with a dead
+   token the publish still succeeds and the change still stays live, because the deploy
+   never touches those keys and the site merges the override over the repo catalogue.
+   These checks pin that: a failed commit keeps the change, reports the error, and a
+   working commit keeps it too.
 
    Run: node test/publish-rollback.mjs      (no dist, no network, no credentials) */
 import worker from '../worker/index.js';
@@ -71,7 +72,7 @@ const liveGH = async (url) => {
 };
 const snap = (kv) => JSON.stringify([...kv.map.entries()].map(([k, v]) => [k, new TextDecoder().decode(v)]).sort());
 
-/* a dead token: the publish must fail and every KV key must come back unchanged */
+/* a dead token: the publish must still land, and the failure must be reported */
 /* slides is left out on purpose: its draft reset reads the published slider first,
    and a bare test env has none. gallery is the one that deletes its draft after the
    commit attempt, which is the case that exposed the rollback hole. */
@@ -83,7 +84,7 @@ for (const stage of ['theme', 'gallery']) {
   const before = snap(kv);
   const r = await call(env, stage + '/publish');
   ok(stage + ': failed commit is reported', !!(r.json && r.json.commitError), r.json);
-  ok(stage + ': KV is back to its previous state', snap(kv) === before, { before: before.slice(0, 120), after: snap(kv).slice(0, 120) });
+  ok(stage + ': the change is kept anyway', snap(kv) !== before, { before: before.slice(0, 80) });
 }
 
 /* a working token: the publish must stick */

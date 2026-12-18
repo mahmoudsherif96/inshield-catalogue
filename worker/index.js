@@ -921,12 +921,57 @@ async function readPublished(env) {
   } catch (e) { return {}; }
 }
 
-async function writePublished(env, patch) {
+/* بصمة قيمة أساس: بنخزّن البصمة مش القيمة، عشان نعرف بعد كده هل الريبو اتغيّر
+   تحت التعديل ولا لأ. مقارنة البصمة أرخص وأدق من مقارنة كائنات كبيرة. */
+function canonJson(v) { try { return JSON.stringify(v === undefined ? null : v); } catch (e) { return 'null'; } }
+async function baseHash(v) {
+  const buf = await crypto.subtle.digest('SHA-256', enc.encode(canonJson(v)));
+  return Array.from(new Uint8Array(buf)).map(function (x) { return x.toString(16).padStart(2, '0'); }).join('');
+}
+
+async function writePublished(env, patch, baseMap) {
   if (!env.CATALOGUE_KV) throw new Error('no kv');
   const cur = await readPublished(env);
   const next = Object.assign({}, cur, patch, { version: 1, updatedAt: new Date().toISOString() });
+  if (baseMap) next.base = Object.assign({}, cur.base || {}, baseMap);
   await env.CATALOGUE_KV.put(PUBLISHED_KEY, JSON.stringify(next));
   return next;
+}
+
+/* تقرير التعديلات: كام تعديل شغّال على الموقع، وكام واحد منهم لسه مش متسجل في
+   الريبو، وكام واحد الريبو اتغيّر تحته (تعارض). التعديل المتعارض ما بيتطبقش:
+   تغيير الريبو بيكسب، واللوحة بتقوله إن فيه تعارض بدل ما تسيبه يختفي في صمت. */
+async function overridesReport(env, request) {
+  const pub = await readPublished(env);
+  const data = (await assetJson(env, request, '/assets/data/catalogue.json')) || {};
+  const byId = {};
+  for (const b of data.brands || []) for (const m of b.models || []) byId[m.id] = m;
+  const out = { total: 0, unpushed: 0, conflicts: [] };
+  const check = async (key, id, want, cur) => {
+    out.total++;
+    if (canonJson(want) !== canonJson(cur)) out.unpushed++;
+    const base = pub.base && pub.base[key];
+    if (base) {
+      const now = await baseHash(cur);
+      if (now !== base) out.conflicts.push({ id: id, field: key.split(':')[0], base: base.slice(0, 8), now: now.slice(0, 8) });
+    }
+  };
+  for (const id of Object.keys(pub.pieces || {})) await check('pieces:' + id, id, pub.pieces[id], byId[id] && byId[id].pieces);
+  for (const id of Object.keys(pub.photos || {})) await check('photos:' + id, id, pub.photos[id], byId[id] && byId[id].interior);
+  if (pub.featured && Array.isArray(pub.featured.keys)) await check('featured', 'featured', pub.featured, { keys: data.featured, electric: (data.electric || {}).models, title: data.featuredTitle });
+  return out;
+}
+async function conflictSet(env, data) {
+  const pub = await readPublished(env);
+  if (!pub.base) return null;
+  const byId = {};
+  for (const b of data.brands || []) for (const m of b.models || []) byId[m.id] = m;
+  const bad = {};
+  const test = async (key, cur) => { const base = pub.base[key]; if (!base) return; if ((await baseHash(cur)) !== base) bad[key] = 1; };
+  for (const id of Object.keys(pub.pieces || {})) await test('pieces:' + id, byId[id] && byId[id].pieces);
+  for (const id of Object.keys(pub.photos || {})) await test('photos:' + id, byId[id] && byId[id].interior);
+  if (pub.featured && Array.isArray(pub.featured.keys)) await test('featured', { keys: data.featured, electric: (data.electric || {}).models, title: data.featuredTitle });
+  return bad;
 }
 async function readDraft(env) {
   if (!env.CATALOGUE_KV) return { models: [], updatedAt: null };
@@ -963,10 +1008,13 @@ async function applyPublished(env, data) {
   if (!pub || (!pub.pieces && !pub.featured)) return data;
   const byId = {};
   for (const b of data.brands || []) for (const m of b.models || []) byId[m.id] = m;
+  /* الريبو لو اتغيّر تحت تعديل من اللوحة، التعديل ما بيتطبقش: التغيير الجديد
+     بيكسب، واللوحة بتعرض التعارض. من غير ده كان تعديل قديم بيمسح شغل جديد. */
+  const bad = (await conflictSet(env, data)) || {};
   if (pub.pieces) {
     for (const id of Object.keys(pub.pieces)) {
       const m = byId[id];
-      if (!m || !Array.isArray(pub.pieces[id])) continue;
+      if (!m || !Array.isArray(pub.pieces[id]) || bad['pieces:' + id]) continue;
       m.pieces = pub.pieces[id].map(function (p) { return Object.assign({}, p); });
       if (pub.piecesWhen && pub.piecesWhen[id]) m.piecesEditedAt = pub.piecesWhen[id];
     }
@@ -976,12 +1024,12 @@ async function applyPublished(env, data) {
        للموقع من غير ما نستنى ديبلوي. القيمة null معناها إن الصورة اتشالت. */
     for (const id of Object.keys(pub.photos)) {
       const m = byId[id];
-      if (!m) continue;
+      if (!m || bad['photos:' + id]) continue;
       const file = pub.photos[id];
       if (file) m.interior = String(file); else delete m.interior;
     }
   }
-  if (pub.featured && Array.isArray(pub.featured.keys)) {
+  if (pub.featured && Array.isArray(pub.featured.keys) && !bad['featured']) {
     const known = function (k) { const parts = String(k).split('/'); const m = byId[parts[1]]; return !!m; };
     data.featured = pub.featured.keys.filter(known);
     if (pub.featured.title && pub.featured.title.ar) data.featuredTitle = { ar: pub.featured.title.ar, en: pub.featured.title.en || pub.featured.title.ar };
@@ -1418,6 +1466,7 @@ async function api(request, env, url) {
 
   if (path === 'state' && method === 'GET') {
     const [live, draft, cat] = await Promise.all([readLive(env), readDraft(env), assetJson(env, request, '/assets/data/catalogue.json')]);
+    const overrides = await overridesReport(env, request).catch(function () { return { total: 0, unpushed: 0, conflicts: [] }; });
     let staticCount = 0;
     const brands = [];
     (cat && cat.brands ? cat.brands : []).forEach((b) => {
@@ -1449,7 +1498,8 @@ async function api(request, env, url) {
       staticCount,
       brands,
       draft: draft.models.map((r) => ({ id: r.id, brandName: r.brandName, name: r.name, ar: r.ar, years: yearsOf(r), file: r.file || null, url: r.file ? '/assets/img/pages/' + r.file : null })),
-      live: allRows.map((r) => ({ id: r.id, handle: r.handle, brandId: r.brandId, name: r.name, ar: r.ar, url: r.file ? '/assets/img/pages/' + r.file : null }))
+      live: allRows.map((r) => ({ id: r.id, handle: r.handle, brandId: r.brandId, name: r.name, ar: r.ar, url: r.file ? '/assets/img/pages/' + r.file : null })),
+      overrides
     });
   }
 
@@ -1559,7 +1609,7 @@ async function api(request, env, url) {
       const files = [{ path: 'assets/data/admin-models.json', content: JSON.stringify({ version: 1, updated: new Date().toISOString(), models: kept }, null, 2) + '\n' }];
       if (gone && gone.file && !kept.some((r) => r.file === gone.file)) files.push({ path: 'assets/img/pages/' + gone.file, content: null });
       try { commit = await commitFiles(env, 'InShield admin: remove ' + (gone && gone.name ? gone.name : handle) + ' from the catalogue', files); }
-      catch (e) { commitError = String((e && e.message) || e); await env.__kvRestore(); }
+      catch (e) { commitError = String((e && e.message) || e); }
     }
     if (inPending) {
       live.models = live.models.filter((r) => r.handle !== handle);
@@ -1603,7 +1653,7 @@ async function api(request, env, url) {
     await writePublished(env, { models: pubModels });
     let commit = null, commitError = null;
     try { commit = await commitFiles(env, 'InShield admin: add ' + names + ' (panel)', files); }
-    catch (e) { commitError = String((e && e.message) || e); await env.__kvRestore(); }
+    catch (e) { commitError = String((e && e.message) || e); }
     /* live:v1 بيفضل بيتكتب كنسخة سريعة، والديبلوي بيمسحه زي ما كان */
     const live = await readLive(env);
     for (const r of draft.models) if (!live.models.some((x) => x.handle === r.handle)) live.models.push(r);
@@ -1706,10 +1756,10 @@ async function api(request, env, url) {
           { path: 'assets/data/theme.json', content: JSON.stringify(doc, null, 2) + '\n' }
         ]);
       } catch (e) {
-        commitError = String((e && e.message) || e); await env.__kvRestore();
+        commitError = String((e && e.message) || e);
       }
     } else {
-      commitError = 'توكن GitHub مش متظبط، فالنسخة في الريبو ما اتكتبتش'; await env.__kvRestore();
+      commitError = 'توكن GitHub مش متظبط، فالنسخة في الريبو ما اتكتبتش';
     }
     return jsonResp({ ok: true, commit, commitError, tokens, publishedAt: doc.updated });
   }
@@ -1840,7 +1890,7 @@ async function api(request, env, url) {
     catch (e) {
       /* الشرائح اتنشرت في التخزين خلاص، فالكوميت هنا مرآة: فشله ما بيوقفش النشر. */
       console.error('slides publish commit failed: ' + String((e && e.message) || e));
-      commitError = String((e && e.message) || e); await env.__kvRestore();
+      commitError = String((e && e.message) || e);
     }
     /* المسودة بتتمسح بس لما الكوميت ينجح: لو النشر رجع، المسودة لازم ترجع معاه. */
     if (!commitError && env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('slides:draft');
@@ -1933,7 +1983,7 @@ async function api(request, env, url) {
     await writePublished(env, { gallery: doc });
     let commit = null, commitError = null;
     try { commit = await commitFiles(env, 'InShield admin: سابقة الأعمال من اللوحة', files); }
-    catch (e) { commitError = String((e && e.message) || e); await env.__kvRestore(); }
+    catch (e) { commitError = String((e && e.message) || e); }
     /* المسودة بتتمسح بس لما الكوميت ينجح: لو النشر رجع، المسودة لازم ترجع معاه. */
     if (!commitError && env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('gallery:draft');
     return jsonResp({ ok: true, commit: commit, commitError: commitError, items: items, publishedAt: doc.updated });
@@ -2014,10 +2064,17 @@ async function api(request, env, url) {
     }
     /* القطع بتتنشر في التخزين الأول، والموقع بيدمجها وقت الطلب. الكوميت مرآة. */
     const prevPub = await readPublished(env);
+    /* بصمة قيمة الريبو لكل صف بنعدّله، عشان نعرف بعدين هل حد غيّر الصف ده في
+       الريبو. من غيرها التعديل بيكسب في صمت ويغطي على شغل جديد. */
+    const baseMap = {};
+    for (const it of items) {
+      const hit = cat ? findModel(cat, String(it.id || '')) : null;
+      if (hit) baseMap['pieces:' + hit.model.id] = await baseHash(hit.model.pieces);
+    }
     await writePublished(env, {
       pieces: Object.assign({}, prevPub.pieces || {}, map),
       piecesWhen: Object.assign({}, prevPub.piecesWhen || {}, whenMap)
-    });
+    }, baseMap);
     let commit = null, commitError = null;
     try {
       const raw = await readRepoFile(env, 'assets/data/catalogue.json');
@@ -2030,7 +2087,7 @@ async function api(request, env, url) {
       commit = await commitFiles(env, 'InShield admin: قطع الكيت من اللوحة (' + done.length + ')', [
         { path: 'assets/data/catalogue.json', content: JSON.stringify(repoCat, null, 1) + '\n' }
       ]);
-    } catch (e) { commitError = String((e && e.message) || e); await env.__kvRestore(); }
+    } catch (e) { commitError = String((e && e.message) || e); }
     /* المسودة بتتمسح بس لما الكوميت ينجح: لو النشر رجع، المسودة لازم ترجع معاه. */
     if (!commitError && env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('pieces:draft');
     return jsonResp({ ok: true, commit: commit, commitError: commitError, rows: done, publishedAt: when });
@@ -2116,7 +2173,12 @@ async function api(request, env, url) {
        والسطر في group-admin.json والكوميت مرآة للديبلوي اللي بعد كده. */
     const cur = await readPublished(env);
     const mergedPhotos = Object.assign({}, (cur && cur.photos) || {}, photos);
-    await writePublished(env, { photos: mergedPhotos });
+    const photoBase = {};
+    for (const id of Object.keys(photos)) {
+      const hit = cat ? findModel(cat, id) : null;
+      photoBase['photos:' + id] = await baseHash(hit ? hit.model.interior : null);
+    }
+    await writePublished(env, { photos: mergedPhotos }, photoBase);
     let commit = null, commitError = null;
     try {
       let ledgerRaw = null;
@@ -2128,7 +2190,7 @@ async function api(request, env, url) {
       }
       files.push({ path: PHOTO_LEDGER, content: JSON.stringify(ledger, null, 2) + '\n' });
       commit = await commitFiles(env, 'InShield admin: صور صالون من اللوحة (' + done.length + ')', files);
-    } catch (e) { commitError = String((e && e.message) || e); await env.__kvRestore(); }
+    } catch (e) { commitError = String((e && e.message) || e); }
     /* المسودة بتتمسح بس لما الكوميت ينجح: لو النشر رجع، المسودة لازم ترجع معاه. */
     if (!commitError && env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('photo:draft');
     return jsonResp({ ok: true, commit: commit, commitError: commitError, rows: done, publishedAt: when });
@@ -2186,7 +2248,7 @@ async function api(request, env, url) {
       commit = await commitFiles(env, 'InShield admin: أقسام الرئيسية من اللوحة', [
         { path: 'assets/data/home.json', content: JSON.stringify(doc, null, 2) + '\n' }
       ]);
-    } catch (e) { commitError = String((e && e.message) || e); await env.__kvRestore(); }
+    } catch (e) { commitError = String((e && e.message) || e); }
     return jsonResp({ ok: true, commit: commit, commitError: commitError, sections: Object.keys(sections), publishedAt: doc.updatedAt });
   }
 
@@ -2271,7 +2333,7 @@ async function api(request, env, url) {
     await writePublished(env, { reviews: built.reviewsJson });
     let commit = null, commitError = null;
     try { commit = await commitFiles(env, 'InShield admin: التقييمات من اللوحة', files); }
-    catch (e) { commitError = String((e && e.message) || e); await env.__kvRestore(); }
+    catch (e) { commitError = String((e && e.message) || e); }
     /* المسودة بتتمسح بس لما الكوميت ينجح: لو النشر رجع، المسودة لازم ترجع معاه. */
     if (!commitError && env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('reviews:draft');
     return jsonResp({ ok: true, commit: commit, commitError: commitError, aggregate: aggregate, cards: cards.length, publishedAt: new Date().toISOString() });
@@ -2370,7 +2432,8 @@ async function api(request, env, url) {
     }
     const when = new Date().toISOString();
     /* المفاتيح بتتنشر في التخزين الأول: الموقع بيدمجها وقت الطلب، والكوميت مرآة. */
-    await writePublished(env, { featured: { keys: payload.featured.slice(), electric: payload.electric.slice(), title: { ar: payload.title.ar, en: payload.title.en || payload.title.ar } } });
+    await writePublished(env, { featured: { keys: payload.featured.slice(), electric: payload.electric.slice(), title: { ar: payload.title.ar, en: payload.title.en || payload.title.ar } } },
+      { featured: await baseHash({ keys: cat ? cat.featured : undefined, electric: cat && cat.electric ? cat.electric.models : undefined, title: cat ? cat.featuredTitle : undefined }) });
     let commit = null, commitError = null;
     try {
       const raw = await readRepoFile(env, 'assets/data/catalogue.json');
@@ -2382,7 +2445,7 @@ async function api(request, env, url) {
       commit = await commitFiles(env, 'InShield admin: الأكثر مبيعاً وقسم الكهربا من اللوحة', [
         { path: 'assets/data/catalogue.json', content: JSON.stringify(repoCat, null, 1) + '\n' }
       ]);
-    } catch (e) { commitError = String((e && e.message) || e); await env.__kvRestore(); }
+    } catch (e) { commitError = String((e && e.message) || e); }
     /* المسودة بتتمسح بس لما الكوميت ينجح: لو النشر رجع، المسودة لازم ترجع معاه. */
     if (!commitError && env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('featured:draft');
     return jsonResp({ ok: true, commit: commit, commitError: commitError, publishedAt: when, featured: payload.featured.length, electric: payload.electric.length });
@@ -2968,59 +3031,8 @@ async function handleRequest(request, env, ctx) {
     }
 }
 
-/* ================= حارس النشر: كوميت فاشل = نشر فاشل =================
-   اللوحة بتنشر في التخزين (KV) الأول عشان التغيير يبان فورًا، وبعدين بتعمل
-   كوميت في الريبو عشان الديبلوي الجاي ما يرجّعهوش. لما الكوميت يفشل (توكن
-   بايظ 401 مثلًا) كان التغيير بيفضل في التخزين: الموقع صح، والريبو مش متزامن،
-   وأول ديبلوي بيرجّع كل حاجة من غير ما حد ياخد باله، واللوحة بتقول «تم».
-
-   الحارس ده بياخد نسخة من كل قيمة في التخزين قبل ما الطلب يكتبها، ولو الكوميت
-   فشل بيرجّعها زي ما كانت. يعني توكن بايظ بيبان كـ«النشر فشل»، مش كـ«اتحفظ».
-   القراءة والكتابة في الطلب الواحد بس؛ مفيش حالة مشتركة بين الطلبات. */
-function kvJournal(env) {
-  const orig = env && env.CATALOGUE_KV;
-  if (!orig) return { env, restore: async () => false };
-  const saved = new Map();
-  const note = async (k) => {
-    if (saved.has(k)) return;
-    try { saved.set(k, await orig.get(k)); } catch (e) { saved.set(k, null); }
-  };
-  const wrapped = {
-    get: (k, ...a) => orig.get(k, ...a),
-    getWithMetadata: (k, ...a) => orig.getWithMetadata(k, ...a),
-    list: (o) => orig.list(o),
-    put: async (k, v, ...a) => { await note(k); return orig.put(k, v, ...a); },
-    delete: async (k, ...a) => { await note(k); return orig.delete(k, ...a); }
-  };
-  const restore = async () => {
-    let n = 0;
-    for (const [k, v] of saved) {
-      try {
-        if (v === null || v === undefined) await orig.delete(k);
-        else await orig.put(k, v);
-        n++;
-      } catch (e) {}
-    }
-    saved.clear();
-    return n > 0;
-  };
-  /* الحارس نفسه بيتقرا من env، لأن مسارات اللوحة في دالة تانية مش شايفة المتغير
-     المحلي في fetch. */
-  const proxied = new Proxy(env, {
-    get(t, k) {
-      if (k === 'CATALOGUE_KV') return wrapped;
-      if (k === '__kvRestore') return restore;
-      return t[k];
-    }
-  });
-  return { env: proxied, restore };
-}
-
 export default {
   async fetch(request, env, ctx) {
-    /* كل كتابة تخزين في الطلب ده محفوظة، ولو الكوميت فشل بترجع زي ما كانت. */
-    const __j = kvJournal(env);
-    env = __j.env;
     return withSecurityHeaders(await handleRequest(request, env, ctx));
   }
 };

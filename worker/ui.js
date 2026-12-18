@@ -101,6 +101,23 @@ async function load(){
     return '<option value="'+h(b.id)+'" data-n="'+h(b.name)+'" data-a="'+h(b.ar||b.name)+'">'+h(b.name)+(b.ar&&b.ar!==b.name?' · '+h(b.ar):'')+'</option>';}).join('')
     +'<option value="__new">＋ ماركة جديدة</option>';
   var cu=document.getElementById('cuser'); if(cu) cu.textContent=s.user||'—';
+  /* التعديلات اللي على الموقع ومش في الريبو لازم تبان له، مش تفضل مستورة:
+     توكن جيتهاب بايظ يعني مفيش كوميت، والتعديل بيفضل شغّال في التخزين. */
+  var ov=document.getElementById('ovline');
+  if(ov){
+    var o=s.overrides||{total:0,unpushed:0,conflicts:[]};
+    if(!o.total){ov.textContent='مفيش تعديلات من اللوحة على الموقع دلوقتي.';ov.className='muted';}
+    else if(o.conflicts&&o.conflicts.length){
+      ov.className='err';
+      ov.textContent='فيه '+o.conflicts.length+' تعديل الريبو اتغيّر تحته، فمش بيتطبق: '+o.conflicts.map(function(c){return c.id;}).slice(0,4).join('، ')+'. شوفه وعدّله تاني من اللوحة.';
+    } else if(o.unpushed){
+      ov.className='muted';
+      ov.textContent=o.unpushed+' تعديل لسه مش متسجل في الريبو، وشغّال على الموقع.';
+    } else {
+      ov.className='muted';
+      ov.textContent='كل تعديلات اللوحة اتسجلت في الريبو.';
+    }
+  }
   renderDraft(s.draft);
   renderLive(s.live);
   var pb=document.getElementById('pub');
@@ -1072,17 +1089,19 @@ document.getElementById('rvpublish').addEventListener('click',async function(){
 });
 
 /* ---- الأكثر مبيعاً وقسم الكهربا ---- */
-/* النشر بيتم في التخزين، والكوميت في الريبو مرآة. المرآة لو فشلت، السيرفر بيرجّع
-   التخزين زي ما كان (kvJournal في worker/index.js)، فالتغيير مش بيفضل على الموقع
-   ومش بيضيع في الديبلوي الجاي. الشاشة بتقول إن النشر فشل بالرسالة الحقيقية. */
+/* النشر بيتم في التخزين (published:v1)، والديبلوي ما بيمسحهوش، فالموقع بيدمج
+   التعديل فوق كتالوج الريبو وقت الطلب. الكوميت بقى بونس: لو التوكن شغّال بيتسجل
+   في الريبو، ولو مش شغّال النشر بينجح برضه وبيفضل على الموقع. الشاشة بتقول
+   الحقيقة: نزل على الموقع، وما اتسجلش في الريبو. */
 function pubOk(j,repoText,liveText){
   var failed=!!(j&&j.commitError);
   if(!failed){
     return '<p class="ok">'+repoText+'</p>'+
       (j&&j.commit&&j.commit.url?'<p style="margin:6px 0 0"><a href="'+h(j.commit.url)+'" target="_blank" rel="noopener">شوف الكوميت في جيتهاب ←</a></p>':'');
   }
-  return '<p class="err">النشر ما تمش، ورجّعنا الموقع زي ما كان قبل ما تدوس.</p>'+
-    '<p class="muted" style="margin:6px 0 0">الكوميت في الريبو فشل، فالتغيير ده مش على الموقع ومش في الريبو. جرّب تاني بعد شوية؛ لو فضل يفشل يبقى التوكن محتاج يتظبط.</p>'+
+  return '<p class="ok">التغيير نزل على الموقع وشغّال.</p>'+
+    '<p class="err" style="margin:6px 0 0">بس ما اتسجلش في الريبو، فالديبلوي الجاي مش هيشيله بس الريبو مش متزامن معاه.</p>'+
+    '<p class="muted" style="margin:6px 0 0">التغيير محفوظ في التخزين اللي الديبلوي ما بيمسحهوش، فبيفضل على الموقع. فوق في اللوحة فيه سطر بيقولك كام تعديل لسه مش متسجل.</p>'+
     '<p class="muted" style="margin:6px 0 0">سبب فشل الكوميت: '+h(String(j.commitError))+'</p>';
 }
 var FT={featured:[],electric:[],title:{ar:'',en:''}};
@@ -1913,6 +1932,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
     <section class="card" id="credcard">
       <h2>بيانات الدخول</h2>
       <p class="muted" style="margin:0 0 10px">اسم المستخدم الحالي: <b id="cuser" dir="ltr" style="color:#fff">—</b></p>
+      <p id="ovline" class="muted" style="margin:0 0 10px">—</p>
       <div data-need-perm="team.manage">
       <form id="unf" class="row" style="margin-bottom:18px">
         <div><label for="un">اسم المستخدم الجديد</label><input id="un" dir="ltr" autocapitalize="none" spellcheck="false" placeholder="admin"></div>
