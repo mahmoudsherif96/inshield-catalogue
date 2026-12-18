@@ -2604,8 +2604,39 @@ async function api(request, env, url) {
   /* تشغيل النسخة الاحتياطية بالإيد. نفس اللي الكرون بيعمله، والزرار ده موجود
      عشان تتأكد إنها شغالة من غير ما تستنى ٦ ساعات. */
   if (path === 'backup/run' && method === 'POST') {
+    let body = {};
+    try { body = await request.json(); } catch (e) {}
     const st = await runKvBackup(env);
-    return jsonResp({ ok: !!st.ok, status: st });
+    /* اختبار الرجوع: بناخد الملف اللي اتنسخ من جيت، بنقارنه باللي في التخزين،
+       بنكتبه على مفتاح مؤقت، بنقراه، بنقارن، وبنمسحه. النسخة اللي ما اتجربتش
+       ما هيش نسخة. */
+    let restore = null;
+    if (body && body.restore) {
+      const key = String(body.restore);
+      const repo = env.GITHUB_REPO || 'mahmoudsherif96/inshield-catalogue';
+      const safe = key.replace(/[/:]/g, '_');
+      try {
+        const raw = await fetch('https://raw.githubusercontent.com/' + repo + '/refs/heads/' + BACKUP_BRANCH + '/backups/' + safe + '.json', { headers: { 'cache-control': 'no-cache' } });
+        if (!raw.ok) throw new Error('github raw ' + raw.status);
+        const fromBackup = await raw.text();
+        const live = await env.CATALOGUE_KV.get(key);
+        const scratch = 'restoretest:' + safe;
+        await env.CATALOGUE_KV.put(scratch, fromBackup);
+        const back = await env.CATALOGUE_KV.get(scratch);
+        await env.CATALOGUE_KV.delete(scratch);
+        restore = {
+          key: key,
+          backupBytes: fromBackup.length,
+          liveBytes: live ? live.length : 0,
+          matchLive: live === fromBackup,
+          matchRestored: back === fromBackup,
+          scratchRemoved: (await env.CATALOGUE_KV.get(scratch)) === null
+        };
+      } catch (e) {
+        restore = { key: key, error: String((e && e.message) || e) };
+      }
+    }
+    return jsonResp({ ok: !!st.ok, status: st, restore: restore });
   }
 
   if (path === 'brands/draft' && method === 'POST') {
