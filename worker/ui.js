@@ -64,8 +64,6 @@ f.addEventListener('submit',async function(ev){
 });`;
 
 export const PANEL_JS = String.raw`var S={state:null,models:[],file:null};
-/* سكربت الشهادة PDF: بيتحمّل مع اللوحة، عشان زرار الـPDF يبقى جاهز وقت الضغط. */
-(function(){var sc=document.createElement('script');sc.src='/cert-pdf.js';sc.async=true;document.head.appendChild(sc);})();
 function h(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 
 /* صناديق الصور فيها input[type=file] جواها. أي كتابة textContent على الصندوق
@@ -1877,9 +1875,11 @@ function paintWarranty(){
   [].forEach.call(tb.querySelectorAll('[data-wpdf]'),function(b){b.addEventListener('click',function(){
     var x=W.items[+b.getAttribute('data-wpdf')];if(!x)return;
     if(!x.pdf){toast('بيانات الشهادة مش جاهزة');return;}
-    if(!window.inShieldCertPDFSync){toast('سكربت الملف لسه بيحمّل، جرّب تاني بعد لحظة');return;}
     var bytes;
-    try{bytes=window.inShieldCertPDFSync(x.pdf);}catch(e){toast('مش عارف أجهّز الملف: '+((e&&e.message)||e));return;}
+    try{
+      if(!window.inShieldCertPDFSync){return whenCertReady(function(){b.click();});}
+      bytes=window.inShieldCertPDFSync(x.pdf);
+    }catch(e){toast('مش عارف أجهّز الملف: '+((e&&e.message)||e));return;}
     try{
       var blob=new Blob([bytes],{type:'application/pdf'});
       var url=URL.createObjectURL(blob);
@@ -2371,6 +2371,22 @@ document.getElementById('balloff').addEventListener('click',async function(){
 
 /* ---------- الأقسام ---------- */
 var SE={items:[],edit:null,imgs:[]};
+/* سكربت الشهادة بيتحمّل مع صفحة اللوحة نفسها. لو لسه ما وصلش وقت الضغط،
+   بنستنى تحميله ونكمّل - زرار بيقول «استنى» زرار مش شغّال. */
+function whenCertReady(cb){
+  if(window.inShieldCertPDFSync){cb();return;}
+  var tag=document.querySelector('script[src="/cert-pdf.js"]');
+  if(tag){
+    tag.addEventListener('load',function(){cb();},{once:true});
+    tag.addEventListener('error',function(){toast('سكربت الملف مش بيحمّل - حدّث الصفحة');},{once:true});
+    return;
+  }
+  var sc=document.createElement('script');
+  sc.src='/cert-pdf.js';
+  sc.onload=cb;
+  sc.onerror=function(){toast('سكربت الملف مش بيحمّل - حدّث الصفحة');};
+  document.head.appendChild(sc);
+}
 /* الكتالوج: كل موديل في شاشة واحدة، بحث محلي فوري، سعر وحالة على الصف. */
 var CX={rows:[],cap:200};
 async function loadCatalogue(){
@@ -3781,5 +3797,6 @@ border-radius:12px;padding:10px;background:var(--panel)}
 </div>
 <div class="toast" id="toast"></div>
 
+<script src="/cert-pdf.js"></script>
 <script src="/admin-panel.js" defer></script></body></html>`;
 }
