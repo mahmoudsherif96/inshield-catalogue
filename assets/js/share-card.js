@@ -119,7 +119,7 @@
     return s;
   }
 
-  function draw(plate, titles) {
+  function draw(plate, titles, logo) {
     var c = document.createElement('canvas');
     c.width = OUT_W; c.height = OUT_H;
     var ctx = c.getContext('2d');
@@ -132,6 +132,18 @@
     var x = Math.round((OUT_W - w) / 2), y = Math.round((PLATE_BOX - h) / 2);
     ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(plate, x, y, w, h);
+
+    /* العلامة على الصورة نفسها: اللي ياخد الرسمة ويحطها في أي حتة لازم يشوف
+       إن شيلد. بتتحط في الركن الشمال تحت جوه مساحة الرسمة، على خلفية فاتحة
+       عشان تبان على الأرضية الغامقة، وما بتغطيش قطعة ولا رقم. */
+    if (logo) {
+      var lw = 232, lh = Math.round(logo.height * lw / logo.width);
+      var lx = 36, ly = PLATE_BOX - lh - 36;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(lx - 12, ly - 10, lw + 24, lh + 20);
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(logo, lx, ly, lw, lh);
+    }
 
     ctx.fillStyle = ACCENT;
     ctx.fillRect(0, PLATE_BOX, OUT_W, 6);
@@ -188,9 +200,13 @@
     var titles = pageTitles(img);
     var src = img.currentSrc || img.src;
     return loadFonts().then(function () {
-      return loadImage(src);
-    }).then(function (plate) {
-      var c = draw(plate, titles);
+      return Promise.all([
+        loadImage(src),
+        loadImage('/assets/img/logo-lock.png').catch(function () { return null; })
+      ]);
+    }).then(function (imgs) {
+      var plate = imgs[0], logo = imgs[1];
+      var c = draw(plate, titles, logo);
       return new Promise(function (resolve, reject) {
         c.toBlob(function (blob) {
           if (!blob) { reject(new Error('no blob')); return; }
