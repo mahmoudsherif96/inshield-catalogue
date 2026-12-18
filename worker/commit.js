@@ -23,6 +23,28 @@ function b64(bytes) {
   return btoa(s);
 }
 
+/* حارس الملف اللي بيتاكل: النشر المفروض يلمس صف واحد أو مدخل واحد. كوميت
+   بيشيل معظم ملف كبير مش تعديل، ده تلف - حصل فعلًا في 2026-12-18 (085ba80:
+   catalogue.json نزل من ٦٦٦ سطر لـ١٠). بنقيس قبل ما نكتب أي blob، وبنرفض
+   الكوميت كله، والتخزين بيفضل مكتوب فالتغيير شغّال على الموقع ومش محفوظ، وده
+   اللي اللوحة بتقوله له. الملفات اللي بقت أصغر بكتير بطبيعتها (حذف مقصود)
+   بتعدي بـ force: true. */
+const SHRINK_MIN_LINES = 40;
+const SHRINK_KEEP = 0.7;
+
+async function headText(env, repo, path, ref) {
+  const r = await fetch('https://api.github.com/repos/' + repo + '/contents/' + path + '?ref=' + ref, { headers: ghHeaders(env) });
+  if (!r.ok) return null;
+  const j = await r.json().catch(() => null);
+  if (!j || typeof j.content !== 'string') return null;
+  try {
+    const bin = atob(j.content.replace(/\n/g, ''));
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  } catch (e) { return null; }
+}
+
 async function commitOnce(env, repo, branch, message, files) {
   const get = async (p) => {
     const r = await fetch('https://api.github.com' + p, { headers: ghHeaders(env) });
@@ -38,6 +60,16 @@ async function commitOnce(env, repo, branch, message, files) {
   const ref = await get('/repos/' + repo + '/git/ref/heads/' + branch);
   const headSha = ref.object.sha;
   const head = await get('/repos/' + repo + '/git/commits/' + headSha);
+  for (const f of files) {
+    if (f.content === null || typeof f.content !== 'string' || f.force) continue;
+    const cur = await headText(env, repo, f.path, headSha);
+    if (cur === null) continue;
+    const oldLines = cur.split('\n').length;
+    const newLines = f.content.split('\n').length;
+    if (oldLines >= SHRINK_MIN_LINES && newLines < Math.round(oldLines * SHRINK_KEEP)) {
+      throw new Error('guard-shrink ' + f.path + ' ' + oldLines + '->' + newLines);
+    }
+  }
   const tree = [];
   for (const f of files) {
     if (f.content === null) { tree.push({ path: f.path, mode: '100644', type: 'blob', sha: null }); continue; }

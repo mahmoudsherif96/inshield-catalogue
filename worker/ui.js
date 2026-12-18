@@ -89,6 +89,10 @@ async function api(p,o){o=o||{};o.headers=Object.assign({'x-inshield':'1'},o.hea
   if(r.status===401){location.replace('/admin');throw new Error('401');}
   if(r.status===403&&j.code==='no_perm'){showNoPerm();throw new Error('403');}
   if(r.status===403&&j.code==='must_change'){showForceChange();throw new Error('403');}
+  /* شبكة أمان: أي رد فيه فشل كوميت لازم يبان في وشه، حتى لو الشاشة اللي
+     استدعته ما بترسمش النتيجة بنفسها. */
+  if(j&&j.commitError&&!j.__savewarned){j.__savewarned=1;
+    saveWarn('التغيير نزل على الموقع بس مش محفوظ. أول ديبلوي جديد هيرجّعه زي ما كان — احفظه من هنا تاني أو قول لنا.');}
   return j;}
 
 async function load(){
@@ -1649,20 +1653,42 @@ document.getElementById('rvpublish').addEventListener('click',async function(){
 });
 
 /* ---- الأكثر مبيعاً وقسم الكهربا ---- */
-/* النشر بيتم في التخزين (published:v1)، والديبلوي ما بيمسحهوش، فالموقع بيدمج
-   التعديل فوق كتالوج الريبو وقت الطلب. الكوميت بقى بونس: لو التوكن شغّال بيتسجل
-   في الريبو، ولو مش شغّال النشر بينجح برضه وبيفضل على الموقع. الشاشة بتقول
-   الحقيقة: نزل على الموقع، وما اتسجلش في الريبو. */
+/* النشر بيكتب في التخزين (published:v1) عشان الموقع يتغير فورًا، وبيعمل كوميت في
+   الريبو عشان التغيير يفضل. الاتنين مش زيهم: الديبلوي بيعيد تعبئة التخزين من
+   الريبو وبيمسح live:v1 (شوف .github/workflows/deploy-worker.yml، خطوة
+   «Seed KV from the repo»). يعني التغيير اللي ما اتسجلش في الريبو بيتشال مع أول
+   ديبلوي جديد. الكلام ده لازم يوصله في وشه، مش في باراجراف ملايكد في الآخر. */
+function saveWarn(msg){
+  var el=document.getElementById('savewarn');
+  if(!el){
+    el=document.createElement('div');el.id='savewarn';
+    el.style.cssText='position:fixed;inset-inline:0;top:0;z-index:99999;background:#8a1c1c;color:#fff;padding:14px 16px;font:600 15px/1.6 system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.4);display:flex;gap:12px;align-items:flex-start';
+    document.body.appendChild(el);
+  }
+  el.innerHTML='<span style="flex:1">'+h(msg)+'</span>'+
+    '<button type="button" style="background:#fff;color:#8a1c1c;border:0;border-radius:8px;padding:7px 12px;font:inherit;cursor:pointer">فهمت</button>';
+  el.querySelector('button').onclick=function(){el.remove();};
+}
+function commitReason(err){
+  var m=String(err||'');
+  if(/guard-shrink/.test(m)){
+    var p=m.replace(/^.*guard-shrink\s*/,'').trim();
+    return 'الكوميت اترفض قبل ما يتعمل: التغيير ده كان هيشيل جزء كبير من الملف ('+p+'). ده مش تعديل عادي، فمتحفظش.';
+  }
+  return 'سبب فشل الكوميت: '+m;
+}
 function pubOk(j,repoText,liveText){
   var failed=!!(j&&j.commitError);
   if(!failed){
     return '<p class="ok">'+repoText+'</p>'+
       (j&&j.commit&&j.commit.url?'<p style="margin:6px 0 0"><a href="'+h(j.commit.url)+'" target="_blank" rel="noopener">شوف الكوميت في جيتهاب ←</a></p>':'');
   }
-  return '<p class="ok">التغيير نزل على الموقع وشغّال.</p>'+
-    '<p class="err" style="margin:6px 0 0">بس ما اتسجلش في الريبو، فالديبلوي الجاي مش هيشيله بس الريبو مش متزامن معاه.</p>'+
-    '<p class="muted" style="margin:6px 0 0">التغيير محفوظ في التخزين اللي الديبلوي ما بيمسحهوش، فبيفضل على الموقع. فوق في اللوحة فيه سطر بيقولك كام تعديل لسه مش متسجل.</p>'+
-    '<p class="muted" style="margin:6px 0 0">سبب فشل الكوميت: '+h(String(j.commitError))+'</p>';
+  saveWarn('التغيير نزل على الموقع بس مش محفوظ. أول ديبلوي جديد هيرجّعه زي ما كان — احفظه من هنا تاني أو قول لنا.');
+  toast('نزل على الموقع، مش محفوظ');
+  return '<p class="ok">التغيير نزل على الموقع وشغّال دلوقتي.</p>'+
+    '<p class="err" style="margin:6px 0 0">بس مش محفوظ. الديبلوي بيعيد بناء الموقع من الريبو، فأول ديبلوي جديد هيرجّع الصفحة زي ما كانت والتغيير ده هيضيع.</p>'+
+    '<p class="muted" style="margin:6px 0 0">'+h(commitReason(j.commitError))+'</p>'+'
+    '<p class="muted" style="margin:6px 0 0">سطر «تعديلات مش متسجلة» فوق في اللوحة بيوريك كام تعديل في نفس الحالة.</p>';
 }
 var FT={featured:[],electric:[],title:{ar:'',en:''}};
 function paintKeyList(hostId,arr,attr){
