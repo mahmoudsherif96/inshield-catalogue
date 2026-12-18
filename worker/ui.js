@@ -24,6 +24,8 @@ label{display:block;font-size:13px;color:var(--muted);margin:0 0 6px}
 input,select,button,textarea{font:inherit}
 input,select{width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--line);background:#07160e;color:var(--txt)}
 input:focus,select:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(149,203,115,.14)}
+/* شريط الحجم كان بلون المتصفح الأزرق وسط لوحة خضرا. */
+input[type=range]{accent-color:var(--green)}
 button{cursor:pointer;border-radius:11px;border:1px solid var(--line2);background:#0e2417;color:var(--txt);padding:11px 16px}
 button.primary{background:linear-gradient(160deg,var(--green),var(--green-deep));color:#04120b;border:0;font-weight:700}
 button.ghost{background:transparent}
