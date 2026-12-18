@@ -43,7 +43,9 @@ const noPieces = models.filter((x) => !(x.m.pieces || []).length);
 const pathOf = (x) => '/brands/' + x.b.id + '/' + slug(x.b.id, x.m.id);
 
 check('catalogue has 677 models', models.length === 677, models.length);
-check('some models have pieces and some do not', withPieces.length > 0 && noPieces.length > 0, [withPieces.length, noPieces.length]);
+/* كل صف في الكتالوج بقى معاه قطعه، فالسؤال مش «فيه صفوف من غير قطع؟» —
+   السؤال إن مفيش صف بقطعة فاضية، وإن العدد ما ابتدش يقل. */
+check('every model carries pieces and none is empty', withPieces.length === models.length && noPieces.length === 0, [withPieces.length, noPieces.length]);
 
 /* ---------- موديل بقطع ---------- */
 const one = withPieces.find((x) => x.m.handle) || withPieces[0];
@@ -84,15 +86,20 @@ const firstH1 = (r1.html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || ['', ''])[1].repl
 check('the first h1 in the page is the car, not the home slogan', firstH1.includes(one.m.name) && !firstH1.includes('حماية مش بتبان'), firstH1.slice(0, 80));
 check('breadcrumb json-ld', /application\/ld\+json/.test(r1.html) && /BreadcrumbList/.test(r1.html));
 
-/* ---------- موديل من غير قطع: «اسألنا» بس، من غير اختراع ---------- */
-const two = noPieces[0];
-const p2 = pathOf(two);
-const r2 = await text(p2);
-check('ask-us page 200', r2.status === 200, r2.status);
-check('ask-us page is not noindex', !/noindex/.test(r2.html));
-check('ask-us h1 names the car', r2.html.includes(two.b.ar) && r2.html.includes(two.m.name));
-check('ask-us page has no invented piece list', !/class="kp-row"/.test(r2.html));
-check('ask-us page asks on whatsapp', /wa\.me/.test(r2.html));
+/* ---------- موديل من غير قطع: «اسألنا» بس، من غير اختراع ----------
+   الكتالوج دلوقتي كله بقطع، فالفحص ده بيتشغّل تاني أول ما يرجع صف من غير قطع. */
+if (noPieces.length) {
+  const two = noPieces[0];
+  const p2 = pathOf(two);
+  const r2 = await text(p2);
+  check('ask-us page 200', r2.status === 200, r2.status);
+  check('ask-us page is not noindex', !/noindex/.test(r2.html));
+  check('ask-us h1 names the car', r2.html.includes(two.b.ar) && r2.html.includes(two.m.name));
+  check('ask-us page has no invented piece list', !/class="kp-row"/.test(r2.html));
+  check('ask-us page asks on whatsapp', /wa\.me/.test(r2.html));
+} else {
+  console.log('SKIP ask-us page: no row without pieces in the catalogue today');
+}
 
 /* ---------- ماركة وسنة ---------- */
 const b1 = cat.brands[0];
