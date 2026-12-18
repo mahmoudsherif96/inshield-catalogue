@@ -2037,21 +2037,22 @@ async function api(request, env, url) {
   if (path === 'quota' && method === 'GET') {
     if (!env.VIEWS) return jsonResp({ ok: false, error: 'العدّاد مش مربوط على السيرفر' }, 503);
     const day = utcDay();
-    let opens = 0, last = null, busiestViews = null, days = [], usage = { worker: 0, kv_read: 0, kv_write: 0 }, busiestUsage = null;
+    let opens = 0, last = null, busiestViews = null, days = [], tapsToday = 0, tapsWindow = 0, usage = { worker: 0, kv_read: 0, kv_write: 0 }, busiestUsage = null;
     try {
       const stub = env.VIEWS.get(env.VIEWS.idFromName('v1'));
       /* كل قراية لوحدها: لو واحدة فيهم وقعت، الباقي بيتعرض بدل ما الكارت يفضى. */
       const ask = (u) => stub.fetch(u).then((r) => r.json()).catch(function () { return null; });
       const [d1, d2, d3] = await Promise.all([ask('https://views/day?d=' + day), ask('https://views/days?n=14'), ask('https://views/usage?d=' + day)]);
       if (!d1 && !d2) return jsonResp({ ok: false, error: 'العدّاد مش راضي يرد دلوقتي' }, 502);
-      opens = (d1 && d1.opens) || 0; last = (d1 && d1.last) || null;
+      opens = (d1 && d1.opens) || 0; last = (d1 && d1.last) || null; tapsToday = (d1 && d1.taps) || 0;
+      tapsWindow = (d2 && d2.tapsTotal) || 0;
       days = (d2 && d2.days) || []; busiestViews = (d2 && d2.busiest) || null;
       usage = { worker: (d3 && d3.worker) || 0, kv_read: (d3 && d3.kv_read) || 0, kv_write: (d3 && d3.kv_write) || 0 };
       busiestUsage = (d3 && d3.busiest) || null;
     } catch (e) {
       return jsonResp({ ok: false, error: 'العدّاد مش راضي يرد دلوقتي' }, 502);
     }
-    return jsonResp({ ok: true, day: day, opens: opens, last: last, days: days, busiestViews: busiestViews,
+    return jsonResp({ ok: true, day: day, opens: opens, taps: tapsToday, tapsWindow: tapsWindow, last: last, days: days, busiestViews: busiestViews,
       usage: usage, busiestUsage: busiestUsage, limits: LIMITS, perView: PER_VIEW });
   }
 
@@ -3586,6 +3587,21 @@ async function handleRequest(request, env, ctx) {
     try {
       if (path.startsWith('/api/admin/')) return await api(request, env, url);
       if (path === '/api/view' && request.method === 'POST') return await recordView(request, env, ctx);
+      /* نقرة على واتساب. مفيش أي بيانات عن الشخص: ماركة وموديل الصفحة وبس،
+         زي عدّاد الفتح بالظبط. وأي فشل هنا بيترجع 204 برضه — النقرة بتكمل. */
+      if (path === '/api/tap' && request.method === 'POST') {
+        try {
+          const body = (await request.text() || '').slice(0, 200);
+          const q = new URLSearchParams(body);
+          if (env.VIEWS) {
+            const d = utcDay();
+            const u2 = 'https://views/tap?d=' + d + '&b=' + encodeURIComponent((q.get('b') || '').slice(0, 60)) + '&m=' + encodeURIComponent((q.get('m') || '').slice(0, 80));
+            const pr = env.VIEWS.get(env.VIEWS.idFromName('v1')).fetch(u2, { method: 'POST' }).catch(function () {});
+            if (ctx && ctx.waitUntil) ctx.waitUntil(pr);
+          }
+        } catch (e) { /* never break anything */ }
+        return new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
+      }
       /* ملف تأكيد ملكية الموقع في Search Console. جوجل طالب المسار ده بالحرف
          في جذر الموقع، والملف نفسه في assets/ عشان الوركفلو بينسخ assets كلها
          لـdist - مفيش ملف جديد في الجذر محتاج خطوة نسخ زيادة. */

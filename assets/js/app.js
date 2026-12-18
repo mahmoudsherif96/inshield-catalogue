@@ -5266,4 +5266,18 @@ document.addEventListener('click', function (e) {
     tries++;
     if (lift() || tries > 20) clearInterval(iv);
   }, 500);
+
+  /* نقرة واتساب: بنعدّها عندنا. مفيش أي حاجة عن الشخص — ماركة الصفحة وموديلها
+     وبس، زي عدّاد الفتح. وأي فشل هنا بيتبلع: النقرة لازم تكمل. */
+  document.addEventListener('click', function (ev) {
+    try {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a[href^="https://wa.me/"]') : null;
+      if (!a) return;
+      var b = '', m = '';
+      try { var p = (location.hash || '').split('?')[0].split('/'); if (p[1] === 'kit') { b = p[2] || ''; m = p[3] || ''; } } catch (e2) {}
+      var body = 'b=' + encodeURIComponent(b) + '&m=' + encodeURIComponent(m);
+      if (navigator.sendBeacon) { navigator.sendBeacon('/api/tap', body); }
+      else { fetch('/api/tap', { method: 'POST', body: body, keepalive: true }).catch(function () {}); }
+    } catch (e) { /* ignore */ }
+  }, true);
 })();

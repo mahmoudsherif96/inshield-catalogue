@@ -499,6 +499,17 @@ async function loadQuota(){
   };
   var sentence='لو الزيارات فضلت بمعدل النهاردة، الموقع يقدر يستحمل نفس اليوم ده حوالي '
     +(repeats===null?'—':fmt(repeats))+' مرة قبل ما يوصل للحد. ولو وصل، الموقع بيقف لحد ١٢ بالليل بتوقيت UTC وبيرجع لوحده — مفيش حاجة بتضيع، والكتالوج والصور مكانهم.';
+  var tapsToday=j.taps||0, tapsWindow=j.tapsWindow||0;
+  var rate=viewsToday>0? (tapsToday/viewsToday*100) : 0;
+  var funnel=
+     '<h3 style="margin:16px 0 0;font-size:15px">الرحلة النهاردة</h3>'
+    +'<p style="margin:6px 0 0">وصلوا لصفحة عربية: <b>'+fmt(viewsToday)+'</b>'
+    +' &nbsp;→&nbsp; دوسوا واتساب: <b>'+fmt(tapsToday)+'</b>'
+    +(viewsToday>0? ' <span class="muted">('+rate.toFixed(1)+'% من اللي فتحوا)</span>':'')+'</p>'
+    +'<p class="muted" style="margin:6px 0 0">مفيش خطوة «فتح الكيت» لوحدها: صفحة العربية هي صفحة الكيت، فالرقمين مش رقمين. '
+    +'وفي آخر أسبوع: '+fmt(j.days&&j.days.length?j.days.reduce(function(a,d){return a+(d.opens||0);},0):0)+' فتحة، و'+fmt(tapsWindow)+' نقرة واتساب.</p>'
+    +'<p class="muted" style="margin:6px 0 0">النقرة بتتحسب لما حد يدوس زرار واتساب، ومفيش أي حاجة عن الشخص بتتخزن — لا اسم ولا رقم ولا محتوى رسالة. '
+    +'والطلب نفسه بيتم على واتساب عندك، فده أقرب حاجة للطلب اللي الموقع يقدر يشوفها؛ الموقع مش بيعرف حصل طلب ولا لأ.</p>';
   box.innerHTML=
      '<p style="margin:0 0 4px;font-size:15px">الزيارات النهاردة: <b>'+fmt(viewsToday)+'</b> فتحة صفحة عربية</p>'
     +'<p class="muted" style="margin:0 0 10px">دي فتحات صفحات مش زوار: لو نفس الشخص فتح الصفحة خمس مرات بتتحسب خمسة. إحنا مش بنعدّ زوار ولا بنخزّن عنهم أي حاجة.</p>'
@@ -510,6 +521,7 @@ async function loadQuota(){
     +bar(kvwPct,'كتابات قاعدة البيانات (KV)',u.kv_write||0,lim.kv_writes.day)
     +bar(doPct,'طلبات العدّاد (Durable Object)',viewsToday,lim.do_requests.day)
     +busiest
+    +funnel
     +'<p style="margin:14px 0 0">'+h(sentence)+'</p>'
     +'<p class="muted" style="margin:10px 0 0">الرقم ده قياس بتاعنا إحنا مش فاتورة كلاودفلير: إحنا بنعدّ اللي الكود بيطلبه، وكلاودفلير بتحسب اللي بتتنفذه. ممكن رقمنا يطلع أعلى من الحقيقة، ومستحيل أقل — فخُده كحد أقصى واتجاه، مش كفاتورة.</p>';
 }

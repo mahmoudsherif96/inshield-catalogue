@@ -10,6 +10,7 @@ export class ViewCounter {
     this.sql = state.storage.sql;
     this.sql.exec('CREATE TABLE IF NOT EXISTS views (day TEXT NOT NULL, brand TEXT NOT NULL, model TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, last TEXT, PRIMARY KEY (day, brand, model))');
     this.sql.exec('CREATE TABLE IF NOT EXISTS days (day TEXT PRIMARY KEY, keys INTEGER NOT NULL DEFAULT 0)');
+    this.sql.exec('CREATE TABLE IF NOT EXISTS taps (day TEXT NOT NULL, brand TEXT NOT NULL, model TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, last TEXT, PRIMARY KEY (day, brand, model))');
     this.sql.exec('CREATE TABLE IF NOT EXISTS usage (day TEXT PRIMARY KEY, worker INTEGER NOT NULL DEFAULT 0, kv_read INTEGER NOT NULL DEFAULT 0, kv_write INTEGER NOT NULL DEFAULT 0)');
   }
 
@@ -32,12 +33,20 @@ export class ViewCounter {
       this.sql.exec('INSERT INTO views (day, brand, model, n, last) VALUES (?, ?, ?, 1, ?) ON CONFLICT(day, brand, model) DO UPDATE SET n = n + 1, last = excluded.last', d, b, m, now);
       return new Response(null, { status: 204 });
     }
+    /* نقرة واتساب: رقم واحد بيتزوّد، مفيش أي حاجة عن الشخص. */
+    if (u.pathname === '/tap' && request.method === 'POST') {
+      const d = u.searchParams.get('d'), b = (u.searchParams.get('b') || '').slice(0, 60), m = (u.searchParams.get('m') || '').slice(0, 80);
+      if (!d) return new Response('bad', { status: 400 });
+      this.sql.exec('INSERT INTO taps (day, brand, model, n, last) VALUES (?, ?, ?, 1, ?) ON CONFLICT(day, brand, model) DO UPDATE SET n = n + 1, last = excluded.last', d, b, m, new Date().toISOString());
+      return new Response(null, { status: 204 });
+    }
     /* قراءة يوم واحد: كام صفحة عربية اتفتحت النهاردة. */
     if (u.pathname === '/day') {
       const d = u.searchParams.get('d');
       if (!d) return new Response('bad', { status: 400 });
       const r = [...this.sql.exec('SELECT COALESCE(SUM(n),0) AS n, MAX(last) AS last FROM views WHERE day = ?', d)][0];
-      return Response.json({ day: d, opens: r ? r.n : 0, last: r ? r.last : null });
+      const t = [...this.sql.exec('SELECT COALESCE(SUM(n),0) AS n FROM taps WHERE day = ?', d)][0];
+      return Response.json({ day: d, opens: r ? r.n : 0, last: r ? r.last : null, taps: t ? t.n : 0 });
     }
     /* أيام الفترة: عشان «أكتر يوم» يبقى رقم مقروء مش تخمين. */
     if (u.pathname === '/days') {
@@ -45,7 +54,11 @@ export class ViewCounter {
       const rows = [...this.sql.exec('SELECT day, SUM(n) AS n FROM views GROUP BY day ORDER BY day DESC LIMIT ?', n)]
         .map((r) => ({ day: r.day, opens: r.n }));
       const best = [...this.sql.exec('SELECT day, SUM(n) AS n FROM views GROUP BY day ORDER BY n DESC, day ASC LIMIT 1')][0] || null;
-      return Response.json({ days: rows.reverse(), busiest: best ? { day: best.day, opens: best.n } : null });
+      const tr = [...this.sql.exec('SELECT day, SUM(n) AS n FROM taps GROUP BY day')];
+      const taps = {}; tr.forEach((x) => { taps[x.day] = x.n; });
+      return Response.json({ days: rows.reverse().map((r) => ({ day: r.day, opens: r.opens, taps: taps[r.day] || 0 })),
+        busiest: best ? { day: best.day, opens: best.n } : null,
+        tapsTotal: tr.reduce((a, x) => a + x.n, 0) });
     }
     /* عدّاد استهلاكنا إحنا: بيزوّد أرقام اليوم، مش بيستبدلها. */
     if (u.pathname === '/meter' && request.method === 'POST') {
