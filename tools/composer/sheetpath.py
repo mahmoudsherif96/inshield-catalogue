@@ -34,6 +34,24 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import recolour as R
 
+def _prov():
+    """A stamp of the code that produced a plate: the hash of this module and of
+    recolour, plus whether the build was hermetic. A plate from a stale run used to
+    be indistinguishable from a fresh one - on 2026-12-18 a batch started in the
+    same second a patch was written and I read its output as the new code's. This
+    makes that impossible to repeat: every line carries the hash it ran under."""
+    import hashlib
+    h = hashlib.sha1()
+    for _p in (__file__, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'recolour.py')):
+        try:
+            h.update(open(_p, 'rb').read())
+        except Exception:
+            h.update(b'?')
+    return '%s/%s' % (h.hexdigest()[:8], 'hermetic')
+
+PROV = _prov()
+
+
 GROUND = (83, 83, 85)
 WHITE  = (255, 255, 255)
 DISC   = (227, 227, 229)    # light disc, sampled from the live cadillac-xt6 plate
@@ -1658,12 +1676,12 @@ def build(sheet, outdir, cat, fonts, logo, detail=False, keep_his=False):
     ok = (not miss and not extra) or keep_his
     wmpx, wmdev = residual(img)
     line = ('%s | dims %dx%d | badges %d %s min_numeral_px %d fails %d | legend %s '
-            'read[%s] expect[%s]%s%s | watermark_px %d | ink_delta %s | logo %s | title_cap %d/%d | cat %s | %s%s') % (
+            'read[%s] expect[%s]%s%s | watermark_px %d | ink_delta %s | prov %s | logo %s | title_cap %d/%d | cat %s | %s%s') % (
         os.path.basename(dst), S, S, len(rows), HIS_CONST, min_npx, len(fails),
         ('HIS-KEPT' if keep_his else ('OK' if ok else 'FAIL')), ' '.join(got), ' '.join(exp),
         (' missing:' + ','.join(miss)) if miss else '',
         (' extra:' + ','.join(extra)) if extra else '',
-        wmpx, ('n/a' if _inkd != _inkd else '%+.2f%%' % _inkd), ('skipped' if logo_info is None else '%dx%d' % (logo_info['w'], logo_info['h'])),
+        wmpx, ('n/a' if _inkd != _inkd else '%+.2f%%' % _inkd), PROV, ('skipped' if logo_info is None else '%dx%d' % (logo_info['w'], logo_info['h'])),
         title_info[0], TITLE_CAP, CAT_META['sha256'],
         'PASS' if (ok and not fails and not STRAY[0] and not LEGBAD[0]) else 'FAIL', short) + ' recen %d/%d' % (ART_SHIFT[0], LEG_SHIFT[0])
     det = []
@@ -2084,14 +2102,27 @@ def build_or_scale(path, outdir, cat, fonts, logo, detail):
     if 'HIS-KEPT' not in res[1][0] or os.environ.get('NO_SCALE'):
         return res
     h = handle_of(path)
-    d = '/tmp/b/SCALED'
-    os.makedirs(d, exist_ok=True)
-    for k in SCALE_STEPS:
-        tmp = _scaled_sheet(path, os.path.join(d, h + '.png'), k)
-        r2 = build(tmp, outdir, cat, fonts, logo, detail)
-        if r2 and isinstance(r2[1], (tuple, list)) and len(r2[1]) == 2:
-            if 'HIS-KEPT' not in r2[1][0]:
-                return r2[0], (r2[1][0] + ' | scale %.2f' % k, r2[1][1])
+    # HERMETIC: every plate gets its own working directory, and everything the
+    # scale path writes - the scaled sheet, its masks, its shapes - lives and dies
+    # inside it. It used to be one shared /tmp/b/SCALED, and a masks file left
+    # there by an earlier run was silently reused by a later build of the same
+    # handle: the same sheet then produced different bytes depending on what had
+    # run before it (arcfox-kaola, aito-m9, bestune-t99 in the 618-plate pass).
+    # Nothing may be read from a path another plate wrote.
+    import tempfile, shutil
+    os.environ['_HERMETIC'] = '1'
+    d = tempfile.mkdtemp(prefix='plate-')
+    try:
+        for k in SCALE_STEPS:
+            tmp = _scaled_sheet(path, os.path.join(d, h + '.png'), k)
+            r2 = build(tmp, outdir, cat, fonts, logo, detail)
+            if os.environ.get('SPDEBUG') and r2 and isinstance(r2[1], (tuple, list)):
+                print('SPDEBUG k=%.2f %s' % (k, r2[1][0][:110]), flush=True)
+            if r2 and isinstance(r2[1], (tuple, list)) and len(r2[1]) == 2:
+                if 'HIS-KEPT' not in r2[1][0]:
+                    return r2[0], (r2[1][0] + ' | scale %.2f' % k, r2[1][1])
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
     # Every scaled attempt wrote its plate over the output file before we knew
     # whether it beat his legend, so falling through here used to leave the LAST
     # scaled attempt on disk while reporting the unscaled result: a plate at 0.54

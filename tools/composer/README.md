@@ -1,5 +1,13 @@
 # Plate composer (InShield catalogue)
 
+TWO RULES BEFORE YOU START:
+1. No plate is ever built in a shared directory. Every build gets its own working
+   directory, written inside it, deleted after. A cache shared between plates made the
+   same sheet produce different plates depending on what ran before it (2026-12-18).
+2. No build is trusted without its provenance stamp. Every result line carries
+   `prov <hash>/<hermetic>`: the hash of sheetpath.py + recolour.py that produced it.
+   A plate from a stale run used to be indistinguishable from a fresh one.
+
 ## What this is
 sheetpath.py builds a catalogue plate from one supplier reference sheet:
 his drawing, his badges, our colours, our legend from the live catalogue.
@@ -41,3 +49,26 @@ his drawing, his badges, our colours, our legend from the live catalogue.
 - every plate passes the band check; the legend gate runs per row
 - a build that is not byte-reproducible is not verifiable: per-plate state is
   cleared at the start of every build (_reset_state) for exactly this reason
+
+## Hermetic build - do not undo this
+Every plate builds in its own temporary working directory (build_or_scale creates one
+with tempfile.mkdtemp and deletes it in a finally block). The scale-down path writes a
+scaled sheet, a masks .npz and a shapes .json next to it; when those lived in one shared
+directory, a later build of the same handle read them back instead of computing its own,
+and the same sheet produced different plates depending on what had run before it. On
+2026-12-18 that made arcfox-kaola build with our legend from a stale cache and keep his
+legend from a clean start - the composer could not actually produce the plate it shipped.
+
+The rule, which outlives this bug: nothing a build needs may be read from a path another
+build wrote. If a future feature needs a cache, key it inside the per-plate directory.
+
+## Files needed to run
+sheetpath.py, recolour.py (imported as R), STAMP-MASK.npy, fonts/ (the ten plex-ar/plex-la
+weights; --fonts defaults to /tmp/fonts, so pass --fonts ./fonts), and the catalogue JSON.
+Verified 2026-12-18 by running a clean copy of exactly these files and reproducing
+arcfox-kaola byte-identical to the shipped plate (md5 9ab994b1...).
+
+## The 400px cards are NOT the served artifact
+The site serves cards at 558x370 made by tools/make-plate-cards.py, cropped on each plate's
+own ink. The <handle>-plate-400.png this composer writes is for local checking only; nothing
+serves it. Do not fork the crop rule.
