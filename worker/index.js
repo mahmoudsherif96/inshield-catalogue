@@ -1368,7 +1368,10 @@ async function homePage(env, request, path, memo) {
   const base = await assetRes.text();
   /* بنقرا النص الخام مش kvJson: لازم نفرّق بين «مفيش قايمة» و«قايمة مش مقروءة»،
      الأولى معناها الموقع زي ما هو، والتانية معناها الفالباك. */
-  const raw = env.CATALOGUE_KV ? await env.CATALOGUE_KV.get(HOME_KEY, { cacheTtl: KV_TTL }) : null;
+  /* قراءة التخزين هنا مش جوّه try عن قصد قبل كده: لو حد القراءات اليومي خلص،
+     القراءة بترمي، والصفحة كانت بترجع «Server error». دلوقتي بتقع على الملف. */
+  let raw = null;
+  try { raw = env.CATALOGUE_KV ? await env.CATALOGUE_KV.get(HOME_KEY, { cacheTtl: KV_TTL }) : null; } catch (e) { raw = null; }
   let html = null, reason = null;
   try {
     if (raw) {
@@ -1412,7 +1415,8 @@ async function homePage(env, request, path, memo) {
   if (html) {
     return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': cacheControlFor(path, '') } });
   }
-  const last = await (env.CATALOGUE_KV ? env.CATALOGUE_KV.get(HOME_LASTGOOD) : null);
+  let last = null;
+  try { last = env.CATALOGUE_KV ? await env.CATALOGUE_KV.get(HOME_LASTGOOD) : null; } catch (e) { last = null; }
   const served = last ? 'last-good' : 'file';
   await logHomeFallback(env, reason || 'render failed', served, path);
   return new Response(last || base, {
@@ -1423,7 +1427,9 @@ async function homePage(env, request, path, memo) {
 async function serveKit(env, request, path) {
   /* المفتاح في التخزين هو اسم الملف بس، والمسار ممكن يكون صفحات أو صور صالون. */
   const file = decodeURIComponent(String(path).split('/').pop() || '');
-  const hit = env.CATALOGUE_KV ? await env.CATALOGUE_KV.get('img:' + file, 'arrayBuffer') : null;
+  /* لو التخزين رفض القراءة، الملف اللي في الريبو هو اللي بيتخدم — مش 500. */
+  let hit = null;
+  try { hit = env.CATALOGUE_KV ? await env.CATALOGUE_KV.get('img:' + file, 'arrayBuffer') : null; } catch (e) { hit = null; }
   if (!hit) return env.ASSETS.fetch(request);
   const ext = (file.split('.').pop() || '').toLowerCase();
   const type = ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : ext === 'svg' ? 'image/svg+xml' : ext === 'jpg' || ext === 'jpeg' ? 'image/jpeg' : 'application/octet-stream';
