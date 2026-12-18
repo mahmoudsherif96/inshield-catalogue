@@ -4689,7 +4689,8 @@ const SHELL_EN = [
 
 function shellLang(html, en) {
   if (!en) return html;
-  let out = html.replace('<html lang="ar" dir="rtl"', '<html lang="en" dir="ltr"');
+  /* علامة data-static-page بتتحط قبل الدالة دي، فالاستبدال على السمتين نفسهم */
+  let out = html.replace(/<html([^>]*)\blang="ar"([^>]*)dir="rtl"/, '<html$1lang="en"$2dir="ltr"');
   out = out.replace('placeholder="دور على ماركة أو موديل…"', 'placeholder="Search a make or model…"');
   out = out.replace(/(<button class="lang-btn" id="langToggle"[^>]*>)EN(<\/button>)/, '$1ع$2');
   out = out.replace(/(<button class="lang-btn" id="langToggle2"[^>]*>)EN(<\/button>)/, '$1ع$2');
