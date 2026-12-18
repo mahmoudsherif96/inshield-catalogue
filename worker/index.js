@@ -3368,8 +3368,8 @@ async function api(request, env, url) {
     if (!id) return jsonResp({ ok: false, error: 'مفيش سجل محدد' }, 400);
     const items = (await warrantyList(env)).filter(function (x) { return x.id !== id; });
     await env.CATALOGUE_KV.put(WARRANTY_KEY, JSON.stringify({ version: 1, updatedAt: new Date().toISOString(), items: items }));
-    const mirror = await warrantyMirror(env, items);
-    return jsonResp({ ok: true, count: items.length, mirror: mirror });
+    const mirror = await warrantyMirror(env, items).catch(function () { return { ok: false }; });
+    return jsonResp({ ok: true, count: items.length, mirror: mirror.ok ? mirror : null });
   }
   if (path === 'warranty/export' && method === 'GET') {
     const items = await warrantyList(env);
