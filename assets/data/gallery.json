@@ -1,53 +1,49 @@
 {
+  "version": 1,
+  "note": "سابقة الأعمال. الملف ده هو المصدر الوحيد: اللوحة (/admin) بتكتبه، والموقع بيرسم الشبكة منه. الشيت اتشال، مفيش كاتب تاني.",
+  "updated": "2026-12-18T17:11:22.098Z",
   "items": [
     {
       "type": "video",
       "src": "assets/video/work-1.mp4",
       "poster": "assets/video/work-1.jpg",
       "capAr": "",
-      "capEn": "",
-      "model": ""
+      "capEn": ""
     },
     {
       "type": "video",
       "src": "assets/video/work-2.mp4",
       "poster": "assets/video/work-2.jpg",
       "capAr": "",
-      "capEn": "",
-      "model": ""
+      "capEn": ""
     },
     {
       "type": "video",
       "src": "assets/video/work-3.mp4",
       "poster": "assets/video/work-3.jpg",
       "capAr": "",
-      "capEn": "",
-      "model": ""
+      "capEn": ""
     },
     {
       "type": "video",
       "src": "assets/video/work-5.mp4",
       "poster": "assets/video/work-5.jpg",
       "capAr": "",
-      "capEn": "",
-      "model": ""
+      "capEn": ""
     },
     {
       "type": "video",
       "src": "assets/media/inshield-film.mp4",
       "poster": "assets/media/inshield-film-poster.jpg",
       "capAr": "فيلم إن شيلد",
-      "capEn": "The InShield film",
-      "model": ""
+      "capEn": "The InShield film"
     },
     {
       "type": "photo",
       "src": "assets/media/inshield-logo.jpg",
+      "fit": "contain",
       "capAr": "شعار إن شيلد",
-      "capEn": "The InShield logo",
-      "model": "",
-      "fit": "contain"
+      "capEn": "The InShield logo"
     }
-  ],
-  "note": "سابقة الأعمال. كل عنصر: {type: photo|video|fb, src, poster, capAr, capEn, model}. type=fb هو فيديو من صفحة المحل على فيسبوك: بيتعرض بمشغّل فيسبوك نفسه من اللينك، من غير تحميل ولا رفع، والسكربت بيتحمّل بس لما القسم يقرب من الشاشة. إضافة فيديو جديد = سطر واحد هنا بلينك الفيديو نفسه (مش لينك الصفحة). الفيديو المحلي (type=video) لازم يكون معاه poster وإلا الصف بيتشال."
+  ]
 }
