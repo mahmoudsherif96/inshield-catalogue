@@ -124,6 +124,16 @@ ok('the conflict is surfaced to the panel', st.json && st.json.overrides.conflic
   }));
   const st3 = await call(env3, 'state', 'GET');
   ok('an identical doc with a new stamp reads as pushed', st3.json && st3.json.overrides.unpushed === 0, st3.json && st3.json.overrides);
+  /* and a stamp nested inside a slide is not a difference either */
+  const kv4 = makeKV();
+  const env4 = envFor(kv4, JSON.stringify(CAT));
+  await kv4.put('published:v1', JSON.stringify({
+    version: 1,
+    slides: { slides: [{ arH: 'original', enH: 'original', updatedAt: '2026-12-18T02:00:00.000Z' }] },
+    base: { slides: await sha(docs.slides) }
+  }));
+  const st4 = await call(env4, 'state', 'GET');
+  ok('a nested stamp does not make a doc unpushed', st4.json && st4.json.overrides.unpushed === 0, st4.json && st4.json.overrides);
 }
 
 /* 5. removing the override restores the base value */

@@ -929,10 +929,19 @@ function canonJson(v) { try { return JSON.stringify(v === undefined ? null : v);
    بس: أسماء الطوابع بتتشال قبل المقارنة. */
 const DOC_STAMPS = ['updated', 'updatedAt', 'publishedAt', 'readAt'];
 function docContent(v) {
-  if (v === undefined || v === null || typeof v !== 'object') return v === undefined ? null : v;
-  const clone = JSON.parse(JSON.stringify(v));
-  for (const k of DOC_STAMPS) delete clone[k];
-  return clone;
+  /* الطوابع بتتشال من أي عمق، مش من الجذر بس: شريحة جوه السلايدر ليها
+     updatedAt بتاعها، وبيفضل يخلي المستند يبان مختلف وهو هو. */
+  const walk = (x) => {
+    if (Array.isArray(x)) return x.map(walk);
+    if (!x || typeof x !== 'object') return x;
+    const out = {};
+    for (const k of Object.keys(x)) {
+      if (DOC_STAMPS.indexOf(k) !== -1) continue;
+      out[k] = walk(x[k]);
+    }
+    return out;
+  };
+  return walk(v === undefined ? null : v);
 }
 async function baseHash(v) {
   const buf = await crypto.subtle.digest('SHA-256', enc.encode(canonJson(v)));
