@@ -3,10 +3,30 @@
   "main": "worker/index.js",
   "compatibility_date": "2026-12-16",
   "preview_urls": false,
+  // الوركر بيشتغل الأول على المسارات اللي فيها كود أو دمج من التخزين بس.
+  // الباقي - صور وCSS وJS وخطوط - بيتخدم كأصل ثابت من غير ما يلمس الوركر.
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "run_worker_first": true
+    "run_worker_first": [
+      "/",
+      "/index.html",
+      "/credits",
+      "/credits.html",
+      "/assets/data/catalogue.json",
+      "/assets/data/gallery.json",
+      "/assets/data/reviews.json",
+      "/assets/data/google-reviews.json",
+      "/assets/data/pages-manifest.json",
+      "/assets/data/year-spans-held.json",
+      "/assets/data/plate-rerender-queue.json",
+      "/assets/css/styles.css",
+      "/assets/img/logo.webp",
+      "/assets/img/pages/admin-*",
+      "/assets/img/interiors/admin-*",
+      "/assets/img/hero/admin-*",
+      "/assets/media/admin-*"
+    ]
   },
   "kv_namespaces": [
     { "binding": "CATALOGUE_KV", "id": "d042972394a3456b89aec26254e12010" }
