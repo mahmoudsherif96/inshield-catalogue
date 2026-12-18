@@ -3445,6 +3445,10 @@ async function handleRequest(request, env, ctx) {
 
 export default {
   async fetch(request, env, ctx) {
-    return withSecurityHeaders(await handleRequest(request, env, ctx));
+    const res = withSecurityHeaders(await handleRequest(request, env, ctx));
+    /* مؤقت: كل رد بيطلع من الوركر بياخد ترويسة، عشان نقيس بعددها كام طلب في
+       فتحة الصفحة الواحدة فعلاً بيوصل للوركر. بتتشال في الكوميت اللي بعدها. */
+    res.headers.set('x-wr-invoked', '1');
+    return res;
   }
 };
