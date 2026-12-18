@@ -2463,7 +2463,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
   <div class="stats">
     <div class="stat"><b id="s1">—</b><span>موديل في الكتالوج<em id="s1b"></em></span></div>
     <div class="stat"><b id="s2">—</b><span>ضفتها من اللوحة<em id="s2b">الرقم ده يزيد أول ما تضيف موديل</em></span></div>
-    <div class="stat"><b id="s3">—</b><span>آخر نشر من اللوحة</span></div>
+    <div class="stat"><b id="s3">—</b><span>آخر نشر للموديلات من اللوحة<em>ده بيعد نشر الكتالوج، مش نشر صور سابقة الأعمال ولا الصور</em></span></div>
   </div>
   <nav class="anav" id="anav" hidden></nav>
   <div class="area" data-area="cars">
