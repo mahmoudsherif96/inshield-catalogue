@@ -946,10 +946,12 @@ async function overridesReport(env, request) {
   const data = (await assetJson(env, request, '/assets/data/catalogue.json')) || {};
   const byId = {};
   for (const b of data.brands || []) for (const m of b.models || []) byId[m.id] = m;
-  const out = { total: 0, unpushed: 0, conflicts: [] };
+  const out = { total: 0, unpushed: 0, conflicts: [], entries: [] };
   const check = async (key, id, want, cur) => {
     out.total++;
-    if (canonJson(want) !== canonJson(cur)) out.unpushed++;
+    const differs = canonJson(want) !== canonJson(cur);
+    if (differs) out.unpushed++;
+    out.entries.push({ id: id, field: key.split(':')[0], unpushed: differs });
     const base = pub.base && pub.base[key];
     if (base) {
       const now = await baseHash(cur);
@@ -959,9 +961,16 @@ async function overridesReport(env, request) {
   for (const id of Object.keys(pub.pieces || {})) await check('pieces:' + id, id, pub.pieces[id], byId[id] && byId[id].pieces);
   for (const id of Object.keys(pub.photos || {})) await check('photos:' + id, id, pub.photos[id], byId[id] && byId[id].interior);
   if (pub.featured && Array.isArray(pub.featured.keys)) await check('featured', 'featured', pub.featured, { keys: data.featured, electric: (data.electric || {}).models, title: data.featuredTitle });
+  /* الشرائح والسابقة والتقييمات كمان: تعديل السلايدر بيفضل شغّال على الموقع من
+     غير ما يتحسب في السطر، وده بيخلي السطر يقول صفر وفيه تعديل لايف. */
+  for (const docKey of ['slides', 'gallery', 'reviews']) {
+    if (pub[docKey] === undefined) continue;
+    const shipped = await assetJson(env, request, '/assets/data/' + docKey + '.json');
+    await check(docKey, docKey, pub[docKey], shipped);
+  }
   return out;
 }
-async function conflictSet(env, data) {
+async function conflictSet(env, data, request) {
   const pub = await readPublished(env);
   if (!pub.base) return null;
   const byId = {};
@@ -971,6 +980,11 @@ async function conflictSet(env, data) {
   for (const id of Object.keys(pub.pieces || {})) await test('pieces:' + id, byId[id] && byId[id].pieces);
   for (const id of Object.keys(pub.photos || {})) await test('photos:' + id, byId[id] && byId[id].interior);
   if (pub.featured && Array.isArray(pub.featured.keys)) await test('featured', { keys: data.featured, electric: (data.electric || {}).models, title: data.featuredTitle });
+  for (const docKey of ['slides', 'gallery', 'reviews']) {
+    if (pub[docKey] === undefined) continue;
+    const shipped = request ? await assetJson(env, request, '/assets/data/' + docKey + '.json') : null;
+    await test(docKey, shipped);
+  }
   return bad;
 }
 async function readDraft(env) {
@@ -1003,14 +1017,14 @@ function stripSupplier(cat) {
 /* دمج فروق اللوحة فوق الكتالوج: قوايم القطع والمفاتيح. الصفوف بتتدمج فوق
    قبل كده في نفس الدالة. المفتاح اللي مش موجود في الكتالوج بيتشال، عشان
    إشارة لعربية اتشالت ما تفضلش معلقة. */
-async function applyPublished(env, data) {
+async function applyPublished(env, data, request) {
   const pub = await readPublished(env);
   if (!pub || (!pub.pieces && !pub.featured)) return data;
   const byId = {};
   for (const b of data.brands || []) for (const m of b.models || []) byId[m.id] = m;
   /* الريبو لو اتغيّر تحت تعديل من اللوحة، التعديل ما بيتطبقش: التغيير الجديد
      بيكسب، واللوحة بتعرض التعارض. من غير ده كان تعديل قديم بيمسح شغل جديد. */
-  const bad = (await conflictSet(env, data)) || {};
+  const bad = (await conflictSet(env, data, request)) || {};
   if (pub.pieces) {
     for (const id of Object.keys(pub.pieces)) {
       const m = byId[id];
@@ -1054,7 +1068,7 @@ async function mergedCatalogue(env, request) {
   } catch (e) { rows = []; }
   if (!rows.length) {
     data.adminOverlay = { count: 0, publishedAt: null };
-    await applyPublished(env, data);
+    await applyPublished(env, data, request);
     return jsonResp(data);
   }
   try {
@@ -1083,7 +1097,7 @@ async function mergedCatalogue(env, request) {
   } catch (e) {
     /* never let the overlay break the catalogue: fall back to the static file */
   }
-  await applyPublished(env, data);
+  await applyPublished(env, data, request);
   return jsonResp(data);
 }
 
@@ -1092,7 +1106,7 @@ async function mergedCatalogue(env, request) {
    الدمج هنا من التخزين بس: مفيش أي نداء لجيتهاب، عشان اللوحة تفضل سريعة ومستقلة عن التوكن. */
 async function publishedCatalogueDoc(env, request) {
   const data = (await assetJson(env, request, '/assets/data/catalogue.json')) || {};
-  try { await applyPublished(env, data); } catch (e) {}
+  try { await applyPublished(env, data, request); } catch (e) {}
   return data;
 }
 
@@ -1859,7 +1873,7 @@ async function api(request, env, url) {
     if (nextHtml === null) return jsonResp({ ok: false, error: 'مش لاقي قسم السلايدر في الصفحة' }, 500);
     /* الصور والكلام بيتنشروا في التخزين الأول: الصفحة بتتولد منهم وقت الطلب،
        فالتغيير بيبان على الموقع في نفس اللحظة. الكوميت مرآة للديبلوي. */
-    await writePublished(env, { slides: slides });
+    await writePublished(env, { slides: slides }, { slides: await baseHash(await assetJson(env, request, '/assets/data/slides.json')) });
     /* النسخة اللي اترسمت بنجاح هي اللي الموقع بيخدمها لو حصلت مشكلة بعد كده. */
     try { await env.CATALOGUE_KV.put(HOME_LASTGOOD, nextHtml); } catch (e) {}
     const doc = {
@@ -1980,7 +1994,7 @@ async function api(request, env, url) {
     /* النشر في التخزين الأول: الموقع بيقرا gallery.json من العامل، فالتغيير
        بيبان من غير كوميت. الكوميت بقى مرآة بتتحاول بعده. */
     if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
-    await writePublished(env, { gallery: doc });
+    await writePublished(env, { gallery: doc }, { gallery: await baseHash(shippedDoc) });
     let commit = null, commitError = null;
     try { commit = await commitFiles(env, 'InShield admin: سابقة الأعمال من اللوحة', files); }
     catch (e) { commitError = String((e && e.message) || e); }
@@ -2330,7 +2344,7 @@ async function api(request, env, url) {
       { path: 'assets/data/google-reviews.json', content: JSON.stringify(built.googleJson, null, 2) + '\n' }
     ];
     if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
-    await writePublished(env, { reviews: built.reviewsJson });
+    await writePublished(env, { reviews: built.reviewsJson }, { reviews: await baseHash(await assetJson(env, request, '/assets/data/reviews.json')) });
     let commit = null, commitError = null;
     try { commit = await commitFiles(env, 'InShield admin: التقييمات من اللوحة', files); }
     catch (e) { commitError = String((e && e.message) || e); }

@@ -43,6 +43,8 @@ function envFor(kv, catText) {
     ASSETS: { fetch: async (req) => {
       const u = new URL(typeof req === 'string' ? req : req.url);
       if (u.pathname.endsWith('/catalogue.json')) return new Response(catText, { headers: { 'content-type': 'application/json' } });
+      const docs = { 'slides.json': { slides: [{ arH: 'original', enH: 'original' }] }, 'gallery.json': { items: [] }, 'reviews.json': { rating: 4.9, count: 27 } };
+      for (const k of Object.keys(docs)) if (u.pathname.endsWith('/' + k)) return new Response(JSON.stringify(docs[k]), { headers: { 'content-type': 'application/json' } });
       return new Response('{}', { headers: { 'content-type': 'application/json' } });
     } }
   };
@@ -64,7 +66,6 @@ const served = async (env) => {
 const kv = makeKV();
 const env = envFor(kv, JSON.stringify(CAT));
 const pub = await call(env, 'cars/pieces/publish', 'POST', { items: [{ id: 'acme-one-2024', pieces: [{ n: '1', en: 'Screen', ar: 'شاشة' }, { n: '2', en: 'Console', ar: 'كونسول' }] }] });
-console.log('DEBUG publish ->', JSON.stringify(pub.json).slice(0,300));
 ok('publish answers', pub.status === 200 && pub.json && pub.json.ok === true, pub.json);
 ok('the commit failed, as expected with a dead token', !!(pub.json && pub.json.commitError), pub.json && pub.json.commitError);
 let cat = await served(env);
@@ -90,6 +91,29 @@ row = cat.brands[0].models[0];
 ok('a changed base wins over the stale override', row.pieces.length === 3, row.pieces);
 st = await call(conflictEnv, 'state', 'GET');
 ok('the conflict is surfaced to the panel', st.json && st.json.overrides.conflicts.length === 1, st.json && st.json.overrides);
+
+/* 4b. slider, gallery and reviews overrides are counted too, not just the catalogue ones */
+{
+  const kv2 = makeKV();
+  const env2 = envFor(kv2, JSON.stringify(CAT));
+  const canon = (v) => JSON.stringify(v === undefined ? null : v);
+  const sha = async (v) => {
+    const b = await crypto.subtle.digest('SHA-256', enc.encode(canon(v)));
+    return Array.from(new Uint8Array(b)).map((x) => x.toString(16).padStart(2, '0')).join('');
+  };
+  const docs = { slides: { slides: [{ arH: 'original', enH: 'original' }] }, gallery: { items: [] }, reviews: { rating: 4.9, count: 27 } };
+  await kv2.put('published:v1', JSON.stringify({
+    version: 1, updatedAt: new Date().toISOString(),
+    slides: { slides: [{ arH: 'edited', enH: 'edited' }] },
+    gallery: { items: [] },
+    reviews: { rating: 4.9, count: 27 },
+    base: { slides: await sha(docs.slides), gallery: await sha(docs.gallery), reviews: await sha(docs.reviews) }
+  }));
+  let st2 = await call(env2, 'state', 'GET');
+  ok('a slider edit is counted', st2.json && st2.json.overrides.total === 3, st2.json && st2.json.overrides);
+  ok('the slider edit reads as unpushed', st2.json && st2.json.overrides.unpushed === 1, st2.json && st2.json.overrides);
+  ok('no conflict while the base matches', st2.json && st2.json.overrides.conflicts.length === 0, st2.json && st2.json.overrides);
+}
 
 /* 5. removing the override restores the base value */
 await kv.put('published:v1', JSON.stringify({ version: 1, updatedAt: new Date().toISOString() }));
