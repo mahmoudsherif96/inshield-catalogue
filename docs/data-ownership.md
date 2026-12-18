@@ -99,6 +99,13 @@ was wired in the repo, and the served row still had no photo.
 
 ## A panel publish is KV-only while its GitHub credential is dead
 
+**Resolved 2026-12-18, 19:50.** The 401 below is stale: the panel's commit path
+worked twice today (085ba80 at 17:44 and 9a021d6 at 19:11, both authored
+`mahmoudsherif96` with the panel's «InShield admin: …» message), and every
+document the panel owns was checked served-against-repo with no content drift.
+The mirror is live. Keep the rule below only for the day the credential dies
+again, and read the drift check, not the commit log, before believing it.
+
 The panel is built to do two things on «انشر على الموقع»: write the KV document
 the site renders from, and commit the same change to the repo so the next deploy
 keeps it. On 2026-12-17 the commit half failed and the publish half succeeded.
@@ -111,7 +118,7 @@ says the change is live, and it is live, because KV was written. What is missing
 is the repo. So after that publish the site is correct, `git log` is empty of the
 change, and the next deploy from any lane silently reverts it.
 
-Rule until the worker's GitHub token is replaced: **every panel publish is
+Rule if the credential dies again (not now): **every panel publish is
 mirrored into the repo by hand in the same session.** For the slider that means
 `enH`/`arH` in `assets/data/slides.json` and the matching `data-ar`/`data-en`
 attributes in `index.html` (they must agree; `tools/check-slides.mjs` fails the
