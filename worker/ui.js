@@ -103,7 +103,17 @@ async function load(){
   var s1b=document.getElementById('s1b');
   if(s1b){s1b.textContent=(typeof s.platedCount==='number'?'منهم '+s.platedCount+' عليهم رسمة':'');}
   document.getElementById('s2').textContent=s.liveCount;
-  document.getElementById('s3').textContent=s.publishedAt?new Date(s.publishedAt).toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'}):'—';
+  /* الرقم ده كان بيعد نشر الكتالوج بس ومكتوب عليه «نشر». بقى بيعد كل نشر:
+     موديلات، صور، سابقة أعمال، شرائح، ألوان، خطوط. وتحته آخر نشر اتنشر إيه. */
+  var KIND_AR={catalogue:'الموديلات',theme:'الألوان',fonts:'الخطوط',gallery:'سابقة الأعمال',slides:'الشرائح'};
+  document.getElementById('s3').textContent=(typeof s.publishCount==='number'?s.publishCount:'—');
+  var s3b=document.getElementById('s3b');
+  if(s3b){
+    var pl=s.publishLast;
+    s3b.textContent=pl&&pl.at
+      ?('آخر نشر: '+(KIND_AR[pl.kind]||pl.kind)+' · '+new Date(pl.at).toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'}))
+      :'لسه مفيش نشر من اللوحة';
+  }
   var sel=document.getElementById('brand');
   sel.innerHTML='<option value="">— اختار ماركة —</option>'+s.brands.map(function(b){
     return '<option value="'+h(b.id)+'" data-n="'+h(b.name)+'" data-a="'+h(b.ar||b.name)+'">'+h(b.name)+(b.ar&&b.ar!==b.name?' · '+h(b.ar):'')+'</option>';}).join('')
@@ -2463,7 +2473,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
   <div class="stats">
     <div class="stat"><b id="s1">—</b><span>موديل في الكتالوج<em id="s1b"></em></span></div>
     <div class="stat"><b id="s2">—</b><span>ضفتها من اللوحة<em id="s2b">الرقم ده يزيد أول ما تضيف موديل</em></span></div>
-    <div class="stat"><b id="s3">—</b><span>آخر نشر للموديلات من اللوحة<em>ده بيعد نشر الكتالوج، مش نشر صور سابقة الأعمال ولا الصور</em></span></div>
+    <div class="stat"><b id="s3">—</b><span>مرة نشر من اللوحة<em id="s3b">بيعد كل أنواع النشر: الموديلات، الصور، سابقة الأعمال، الشرائح، الألوان، الخطوط</em></span></div>
   </div>
   <nav class="anav" id="anav" hidden></nav>
   <div class="area" data-area="cars">

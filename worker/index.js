@@ -1209,6 +1209,21 @@ async function applyPublished(env, data, request, memo) {
   return data;
 }
 
+/* عدّاد النشر: كان الداشبورد بيوري عدد الصفوف اللي اللوحة نشرتها، ومكتوب
+   عليه «نشر» - يعني رقم بيعدّ نوع واحد من النشر ويسيب الباقي بره. العدّاد ده
+   بيزوّد مع كل عملية نشر مهما كان نوعها، وبيحتفظ بآخر واحدة عشان اللوحة تقول
+   اتنشر إيه وآخر مرة إمتى. */
+async function bumpPublish(env, kind) {
+  const at = new Date().toISOString();
+  try {
+    const cur = Number(await env.CATALOGUE_KV.get('admin:publish:count')) || 0;
+    const next = cur + 1;
+    await env.CATALOGUE_KV.put('admin:publish:count', String(next));
+    await env.CATALOGUE_KV.put('admin:publish:last', JSON.stringify({ kind: kind, at: at }));
+    return next;
+  } catch (e) { return null; }
+}
+
 async function mergedBrandLogos(env, request, memo) {
   const doc = await assetJson(env, request, '/assets/data/brand-logos.json');
   if (!doc) return env.ASSETS.fetch(request);
@@ -1766,6 +1781,8 @@ async function api(request, env, url) {
       liveCount: allRows.length,
       draftCount: draft.models.length,
       publishedAt: live.publishedAt || null,
+      publishCount: Number(await env.CATALOGUE_KV.get('admin:publish:count')) || 0,
+      publishLast: await kvJson(env, 'admin:publish:last').catch(function () { return null; }),
       staticCount,
       platedCount,
       brands,
@@ -1937,6 +1954,7 @@ async function api(request, env, url) {
     await env.CATALOGUE_KV.put('draft:v1', JSON.stringify({ models: [], updatedAt: publishedAt }));
     return jsonResp({
       ok: true,
+      publishCount: await bumpPublish(env, 'catalogue'),
       commit,
       commitError,
       publishedAt: publishedAt,
@@ -1988,7 +2006,7 @@ async function api(request, env, url) {
     await env.CATALOGUE_KV.put('theme:draft', JSON.stringify(doc));
     const defaults = await readShippedTheme(env, request);
     const differs = defaults ? THEME_TOKENS.some((t) => tokens[t] !== defaults[t]) : true;
-    return jsonResp({ ok: true, tokens, updatedAt: doc.updatedAt, differs });
+    return jsonResp({ ok: true, publishCount: await bumpPublish(env, 'theme'), tokens, updatedAt: doc.updatedAt, differs });
   }
 
   /* رجّع المسودة لألوان الموقع الأصلية. */
@@ -2087,7 +2105,7 @@ async function api(request, env, url) {
     await env.CATALOGUE_KV.put('fonts:draft', JSON.stringify(doc));
     const shipped = await readShippedFonts(env, request);
     const differs = ['family', 'scale', 'headWeight', 'lineHeight'].some((k) => fonts[k] !== shipped[k]);
-    return jsonResp({ ok: true, fonts: fonts, updatedAt: doc.updatedAt, differs: differs });
+    return jsonResp({ ok: true, publishCount: await bumpPublish(env, 'fonts'), fonts: fonts, updatedAt: doc.updatedAt, differs: differs });
   }
 
   /* رجّع المسودة لخطوط الموقع الأصلية. */
@@ -2442,7 +2460,7 @@ async function api(request, env, url) {
     }
     /* المسودة بتتمسح بس لما الكوميت ينجح: لو النشر رجع، المسودة لازم ترجع معاه. */
     if (!commitError && env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('slides:draft');
-    return jsonResp({ ok: true, commit: commit, commitError: commitError, slides: slides, publishedAt: doc.updated });
+    return jsonResp({ ok: true, publishCount: await bumpPublish(env, 'slides'), commit: commit, commitError: commitError, slides: slides, publishedAt: doc.updated });
   }
 
   /* ---- الأسئلة الشائعة ----
@@ -2555,7 +2573,7 @@ async function api(request, env, url) {
     } else {
       commitError = 'توكن GitHub مش متظبط، فالنسخة في الريبو ما اتكتبتش';
     }
-    return jsonResp({ ok: true, commit: commit, commitError: commitError, items: items, publishedAt: doc.updated });
+    return jsonResp({ ok: true, publishCount: await bumpPublish(env, 'gallery'), commit: commit, commitError: commitError, items: items, publishedAt: doc.updated });
   }
 
   /* ---- الماركات ----
