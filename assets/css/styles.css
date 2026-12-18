@@ -2079,6 +2079,14 @@ small, .copy, .foot-credits p { font-size: var(--t12); }
    بيزق كروت الفيديو جوه الشبكة والشريط بره أعمدة الـ grid (كارت x=-20 عند 390). */
 .work-tile { position: relative; display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; padding: 0; margin: 0; align-self: start; border: 1px solid var(--hair);
   border-radius: var(--r-card); overflow: hidden; background: var(--sf-dark-20, #0B0F0C); cursor: pointer; }
+/* قص شرائح الرئيسية: الضبط على <img> والتبديل عند 760px - نفس نقطة تحول
+   الـ<source> اللي بتغير صورة الديسكتوب، وإلا الصورة الكبيرة تاخد ضبط الموبايل. */
+.hs-img.crop-slide { object-position: var(--cxd, 50%) var(--cyd, 50%);
+  transform: scale(var(--czd, 1)); transform-origin: var(--cxd, 50%) var(--cyd, 50%); }
+@media (max-width: 759px) {
+  .hs-img.crop-slide { object-position: var(--cxm, 50%) var(--cym, 50%);
+    transform: scale(var(--czm, 1)); transform-origin: var(--cxm, 50%) var(--cym, 50%); }
+}
 /* قص صورة الصالون: نفس متغيرات قص الجاليري، بتتطبق على صور الموديل. */
 .crop-img { object-position: var(--cxd, 50%) var(--cyd, 50%);
   transform: scale(var(--czd, 1)); transform-origin: var(--cxd, 50%) var(--cyd, 50%); }

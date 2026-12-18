@@ -24,6 +24,20 @@ const KIND_CLASS = {
 const IMG_RE = /^assets\/img\/hero\/[A-Za-z0-9._-]+\.(?:jpg|jpeg|png|webp|avif)$/;
 const HREF_RE = /^(?:#\/[A-Za-z0-9?=&/_.-]*|\/[A-Za-z0-9?=&/_.-]*)$/;
 
+/* قص الشريحة لكل مقاس: نفس قواعد الجاليري - نسبة 0-100 وزوم 1-2.5.
+   الضبط الافتراضي بيتشال عشان ملف الشرائح ما يتلخبطش. */
+function normCrop(c) {
+  if (!c || typeof c !== 'object') return null;
+  const n = (v, d, lo, hi) => { const q = Number(v); return isFinite(q) ? Math.max(lo, Math.min(hi, q)) : d; };
+  const one = (o) => {
+    if (!o || typeof o !== 'object') return { x: 50, y: 50, z: 1 };
+    return { x: Math.round(n(o.x, 50, 0, 100)), y: Math.round(n(o.y, 50, 0, 100)), z: Math.round(n(o.z, 1, 1, 2.5) * 100) / 100 };
+  };
+  const m = one(c.m), d = one(c.d);
+  if (m.x === 50 && m.y === 50 && m.z === 1 && d.x === 50 && d.y === 50 && d.z === 1) return null;
+  return { m: m, d: d };
+}
+
 /* الصفحة بقت بتتخدم على مسارات عميقة (/brands/bmw/x3-2026-2027)، فأي
    مسار نسبي جوه الـshell بيروح تحت المسار ده. كل مسار أصل بيتكتب من الجذر. */
 function rootPath(u) { return /^assets\//.test(String(u)) ? '/' + u : u; }
@@ -68,8 +82,10 @@ export function validateSlides(list) {
     if (arH.length > 120) return { ok: false, error: 'شريحة ' + n + ': العنوان طويل' };
     if (!arCta) return { ok: false, error: 'شريحة ' + n + ': نص الزرار العربي مطلوب' };
     if (arCta.length > 60) return { ok: false, error: 'شريحة ' + n + ': نص الزرار طويل' };
+    const crop = normCrop(raw.crop);
     out.push({
       id: id, kind: kind, img: img, imgD: imgD,
+      crop: crop || undefined,
       alt: String(raw.alt || '').trim().slice(0, 160),
       w: w, h: h, href: href, clearDelivery: !!raw.clearDelivery,
       arH: arH, enH: enH || arH, arCta: arCta, enCta: enCta || arCta
@@ -92,13 +108,20 @@ function slideHtml(s, i, total) {
     ' data-slide-cta data-ar="' + esc(s.arCta) + '" data-en="' + esc(s.enCta) + '">' + esc(s.arCta) + '</a>\n' +
     '          </div>\n';
   let media;
+  /* الضبط بيتحط على <img> نفسه في الحالتين: في is-two الـ<source> بيغير
+     الصورة عند 760px، والعنصر اللي بيتعرض هو هو، فالتبديل بين ضبط الموبايل
+     والديسكتوب بـCSS عند نفس النقطة (760px). */
+  const cropAttr = s.crop
+    ? ' class="hs-img crop-slide" style="--cxm:' + s.crop.m.x + '%;--cym:' + s.crop.m.y + '%;--czm:' + s.crop.m.z +
+      ';--cxd:' + s.crop.d.x + '%;--cyd:' + s.crop.d.y + '%;--czd:' + s.crop.d.z + '"'
+    : ' class="hs-img"';
   if (s.kind === 'plain') {
     media = '          <div class="hs-fill" aria-hidden="true" style="background-image:url(\'' + esc(rootPath(s.img)) + '\')"></div>\n' +
-      '          <img class="hs-img" src="' + esc(rootPath(s.img)) + '" alt="' + esc(s.alt) + '" width="' + s.w + '" height="' + s.h + '"' + load + '>\n';
+      '          <img' + cropAttr + ' src="' + esc(rootPath(s.img)) + '" alt="' + esc(s.alt) + '" width="' + s.w + '" height="' + s.h + '"' + load + '>\n';
   } else {
     media = '          <picture class="hs-photo">\n' +
       '            <source media="(min-width:760px)" srcset="' + esc(rootPath(s.imgD)) + '">\n' +
-      '            <img class="hs-img" src="' + esc(rootPath(s.img)) + '" alt="' + esc(s.alt) + '" width="' + s.w + '" height="' + s.h + '"' + load + '>\n' +
+      '            <img' + cropAttr + ' src="' + esc(rootPath(s.img)) + '" alt="' + esc(s.alt) + '" width="' + s.w + '" height="' + s.h + '"' + load + '>\n' +
       '          </picture>\n';
   }
   return '        <article class="' + cls.join(' ') + '"' + aria + '>\n' + media + body + '        </article>\n';

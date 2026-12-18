@@ -633,7 +633,7 @@ document.getElementById('out').addEventListener('click',async function(){
   location.replace('/admin');
 });
 /* ---- السلايدر ---- */
-var SL={list:[],shipped:[],kinds:[],max:8,edit:null,imgM:'',imgD:'',wM:0,hM:0,wD:0,hD:0};
+var SL={list:[],shipped:[],kinds:[],max:8,edit:null,imgM:'',imgD:'',wM:0,hM:0,wD:0,hD:0,crop:null};
 async function loadSlides(){
   var j=await api('slides');
   if(!j||!j.ok)return;
@@ -680,7 +680,7 @@ function paintSlides(j){
   if(note)note.textContent=(j&&j.draftUpdatedAt)?('آخر حفظ للمسودة: '+new Date(j.draftUpdatedAt).toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'})):'مفيش مسودة محفوظة.';
 }
 function sFormReset(){
-  SL.edit=null;SL.imgM='';SL.imgD='';SL.wM=0;SL.hM=0;SL.wD=0;SL.hD=0;
+  SL.edit=null;SL.imgM='';SL.imgD='';SL.wM=0;SL.hM=0;SL.wD=0;SL.hD=0;SL.crop=sCropDefault();
   document.getElementById('sform').reset();
   document.getElementById('sformtitle').textContent='شريحة جديدة';
   document.getElementById('saddbtn').textContent='أضف الشريحة';
@@ -693,6 +693,7 @@ function sFormReset(){
 function startEdit(i){
   var x=SL.list[i];if(!x)return;
   SL.edit=i;SL.imgM=x.img;SL.imgD=x.imgD||'';SL.wM=x.w;SL.hM=x.h;SL.wD=x.w;SL.hD=x.h;
+  SL.crop=x.crop?JSON.parse(JSON.stringify(x.crop)):sCropDefault();
   document.getElementById('skind').value=x.kind;
   document.getElementById('shref').value=x.href;
   document.getElementById('sarh').value=x.arH;
@@ -742,6 +743,50 @@ document.getElementById('scancel').addEventListener('click',function(){sFormRese
 /* الشريحة اللي في الفورم دلوقتي. دالة واحدة بيستخدمها «احفظ التعديل» و
    «انشر على الموقع»، عشان النشر ما ينشرش قايمة قديمة وتسيب شغله في الفورم.
    بترجّع {slide} أو {error} باللي ناقص. */
+/* قص الشريحة: نفس محرر الجاليري على صورتين - موبايل وديسكتوب. */
+function sCropDefault(){return {m:{x:50,y:50,z:1},d:{x:50,y:50,z:1}};}
+function sCropShot(bp){
+  if(bp==='d')return SL.imgD||SL.imgM||'';
+  return SL.imgM||'';
+}
+function sCropPaint(){
+  var c=SL.crop||sCropDefault();
+  ['m','d'].forEach(function(bp){
+    var fr=document.getElementById(bp==='m'?'scropM':'scropD');if(!fr)return;
+    var v=c[bp]||{x:50,y:50,z:1};
+    var img=fr.querySelector('img'),dot=fr.querySelector('.cropdot'),shot=sCropShot(bp);
+    if(shot&&img.getAttribute('src')!==shot)img.src=shot;
+    img.style.objectPosition=v.x+'% '+v.y+'%';
+    img.style.transform='scale('+v.z+')';
+    img.style.transformOrigin=v.x+'% '+v.y+'%';
+    dot.style.left=v.x+'%';dot.style.top=v.y+'%';
+    var sl=document.getElementById(bp==='m'?'szoomM':'szoomD');if(sl)sl.value=v.z;
+  });
+}
+function sCropBind(){
+  ['scropM','scropD'].forEach(function(id){
+    var fr=document.getElementById(id);if(!fr||fr.dataset.bound==='1')return;
+    fr.dataset.bound='1';
+    var bp=fr.getAttribute('data-bp');
+    var set=function(ev){
+      var r=fr.getBoundingClientRect();if(!r.width||!r.height)return;
+      SL.crop=SL.crop||sCropDefault();
+      SL.crop[bp].x=Math.round(Math.max(0,Math.min(100,((ev.clientX-r.left)/r.width)*100)));
+      SL.crop[bp].y=Math.round(Math.max(0,Math.min(100,((ev.clientY-r.top)/r.height)*100)));
+      sCropPaint();
+    };
+    fr.addEventListener('pointerdown',function(ev){ev.preventDefault();try{fr.setPointerCapture(ev.pointerId);}catch(e){}set(ev);});
+    fr.addEventListener('pointermove',function(ev){if(fr.hasPointerCapture&&fr.hasPointerCapture(ev.pointerId))set(ev);});
+  });
+  ['szoomM','szoomD'].forEach(function(id){
+    var sl=document.getElementById(id);if(!sl||sl.dataset.bound==='1')return;
+    sl.dataset.bound='1';
+    var bp=id==='szoomM'?'m':'d';
+    sl.addEventListener('input',function(){SL.crop=SL.crop||sCropDefault();SL.crop[bp].z=+sl.value;sCropPaint();});
+  });
+  var rb=document.getElementById('scropReset');
+  if(rb&&rb.dataset.bound!=='1'){rb.dataset.bound='1';rb.addEventListener('click',function(){SL.crop=sCropDefault();sCropPaint();});}
+}
 function slideFromForm(){
   var kind=document.getElementById('skind').value||'photo';
   /* الشريحة اللي بتتعدّل بتبدأ من نفسها: الفورم بيملك العنوان واللينك والصور،
@@ -762,6 +807,9 @@ function slideFromForm(){
     enCta:document.getElementById('sencta').value.trim()
   });
   if(prev&&typeof prev.clearDelivery==='boolean')x.clearDelivery=prev.clearDelivery;
+  var sc=SL.crop||{m:{x:50,y:50,z:1},d:{x:50,y:50,z:1}};
+  if(sc.m.x===50&&sc.m.y===50&&sc.m.z===1&&sc.d.x===50&&sc.d.y===50&&sc.d.z===1)delete x.crop;
+  else x.crop={m:sc.m,d:sc.d};
   if(!x.img)return {error:'لازم صورة الموبايل'};
   if(kind!=='plain'&&!x.imgD)return {error:'النوع ده محتاج صورة ديسكتوب كمان'};
   if(!x.arH)return {error:'العنوان العربي مطلوب'};
@@ -2682,6 +2730,23 @@ border-radius:12px;padding:10px;background:var(--panel)}
       <div class="row g2">
         <div><label>صورة الموبايل</label><div class="drop2" id="sdropM">دوس واختار صورة<input id="sfileM" type="file" accept="image/*" hidden></div></div>
         <div><label>صورة الديسكتوب</label><div class="drop2" id="sdropD">دوس واختار صورة<input id="sfileD" type="file" accept="image/*" hidden></div></div>
+      </div>
+      <div id="scropBlock">
+        <label>شكل الصورة على الموبايل وعلى الديسكتوب</label>
+        <p class="muted" style="margin:0 0 8px">اسحب النقطة تحدد الجزء اللي يفضل ظاهر، والشريط يكبّر ويصغّر. التبديل بين الاتنين على الموقع عند ٧٦٠ بكسل.</p>
+        <div class="row g2">
+          <div>
+            <div class="cropframe" id="scropM" data-bp="m"><img alt=""><span class="cropdot"></span></div>
+            <label for="szoomM">تكبير الموبايل</label>
+            <input id="szoomM" type="range" min="1" max="2.5" step="0.05" value="1">
+          </div>
+          <div>
+            <div class="cropframe is-d" id="scropD" data-bp="d"><img alt=""><span class="cropdot"></span></div>
+            <label for="szoomD">تكبير الديسكتوب</label>
+            <input id="szoomD" type="range" min="1" max="2.5" step="0.05" value="1">
+          </div>
+        </div>
+        <button class="ghost" id="scropReset" type="button">رجّع الصورة زي ما هي</button>
       </div>
       <p class="err" id="serr"></p>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
