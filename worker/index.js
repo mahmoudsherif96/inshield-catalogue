@@ -188,6 +188,7 @@ export const ROUTE_PERMS = {
   'POST brands/reset': ['brands.edit'],
   'POST brands/discard': ['brands.edit'],
   'POST brands/publish': ['brands.publish'],
+  'POST backup/run': ['brands.publish'],
   'GET gallery': ['gallery.edit', 'gallery.publish'],
   'POST gallery/draft': ['gallery.edit'],
   'POST gallery/reset': ['gallery.edit'],
@@ -2600,6 +2601,13 @@ async function api(request, env, url) {
     });
   }
 
+  /* تشغيل النسخة الاحتياطية بالإيد. نفس اللي الكرون بيعمله، والزرار ده موجود
+     عشان تتأكد إنها شغالة من غير ما تستنى ٦ ساعات. */
+  if (path === 'backup/run' && method === 'POST') {
+    const st = await runKvBackup(env);
+    return jsonResp({ ok: !!st.ok, status: st });
+  }
+
   if (path === 'brands/draft' && method === 'POST') {
     let body = {};
     try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات مش مقروءة' }, 400); }
@@ -4008,7 +4016,74 @@ async function handleRequest(request, env, ctx) {
     }
 }
 
+
+/* ---- نسخة احتياطية من حالة البانل، على فرع `backup` في جيت ----
+   ليه هنا: توكن جيت موجود في الوركر أصلاً (اللوحة بتستخدمه)، وتوكن كلاودفلير
+   مينفعش يتنقل لريبو تاني من غير ما حد يلزقه بإيده. النسخة على GitHub وKV على
+   Cloudflare، فنظامين مختلفين.
+   ليه فرع لوحده: أي push على main بيشغّل ديبلوي كامل، والنسخة كل ٦ ساعات.
+   اللي بيتنسخ: المفاتيح اللي في القايمة دي وبس — مستحيل تدخل بيانات حساب أو
+   كلمة مرور، لأنها مش في القايمة. القايمة نسخة من tools/backup/allowlist.json. */
+const BACKUP_KEYS = ['published:v1', 'home:v1', 'home:lastgood', 'theme:live', 'fonts:live'];
+const BACKUP_BRANCH = 'backup';
+
+async function ensureBranch(env, repo, branch) {
+  const r = await fetch('https://api.github.com/repos/' + repo + '/git/ref/heads/' + branch, { headers: ghHeaders(env) });
+  if (r.ok) return;
+  if (r.status !== 404) throw new Error('github ref ' + r.status);
+  const mainRef = await fetch('https://api.github.com/repos/' + repo + '/git/ref/heads/main', { headers: ghHeaders(env) });
+  if (!mainRef.ok) throw new Error('github main ref ' + mainRef.status);
+  const main = await mainRef.json();
+  const made = await fetch('https://api.github.com/repos/' + repo + '/git/refs', {
+    method: 'POST', headers: ghHeaders(env),
+    body: JSON.stringify({ ref: 'refs/heads/' + branch, sha: main.object.sha })
+  });
+  if (!made.ok) throw new Error('github create branch ' + made.status + ' ' + (await made.text()).slice(0, 120));
+}
+
+async function runKvBackup(env) {
+  const repo = env.GITHUB_REPO || 'mahmoudsherif96/inshield-catalogue';
+  const status = { at: new Date().toISOString(), keys: {}, images: 0, ok: false, error: null };
+  const files = [];
+  try {
+    for (const k of BACKUP_KEYS) {
+      const v = await env.CATALOGUE_KV.get(k);
+      if (v === null) { status.keys[k] = 'absent'; continue; }
+      files.push({ path: 'backups/' + k.replace(/[/:]/g, '_') + '.json', content: v });
+      status.keys[k] = v.length;
+    }
+    let cursor = null;
+    do {
+      const page = await env.CATALOGUE_KV.list({ prefix: 'img:', limit: 1000, cursor: cursor || undefined });
+      for (const key of page.keys) {
+        const buf = await env.CATALOGUE_KV.get(key.name, 'arrayBuffer');
+        if (!buf) continue;
+        files.push({ path: 'backups/img/' + key.name.slice(4), content: new Uint8Array(buf) });
+        status.images++;
+      }
+      cursor = page.list_complete ? null : page.cursor;
+    } while (cursor);
+    status.ok = true;
+    files.push({ path: 'backups/_status.json', content: JSON.stringify(status, null, 2) + '\n' });
+    await ensureBranch(env, repo, BACKUP_BRANCH);
+    const commit = await commitFiles(env, 'backup: ' + status.at, files, { branch: BACKUP_BRANCH });
+    status.commit = commit && commit.sha;
+  } catch (e) {
+    /* فشل النسخة لازم يبان: بنكتب الحالة في التخزين حتى لو الكوميت نفسه فشل.
+       العلامة اللي حد بيشوفها: آخر كوميت على فرع backup — لو وقف، النسخة وقفت. */
+    status.error = String((e && e.message) || e);
+    files.push({ path: 'backups/_status.json', content: JSON.stringify(status, null, 2) + '\n' });
+    try { await commitFiles(env, 'backup FAILED: ' + status.at, files, { branch: BACKUP_BRANCH }); } catch (e2) {}
+  }
+  try { await env.CATALOGUE_KV.put('backup:last', JSON.stringify(status)); } catch (e) {}
+  return status;
+}
+
 export default {
+  /* كرون كلاودفلير: نسخة احتياطية من حالة البانل. مش بتلمس الموقع. */
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(runKvBackup(env));
+  },
   async fetch(request, env, ctx) {
     return withSecurityHeaders(await handleRequest(request, env, ctx));
   }

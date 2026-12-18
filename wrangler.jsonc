@@ -1,6 +1,10 @@
 {
   "name": "inshield-catalogue",
   "main": "worker/index.js",
+  // نسخة احتياطية من حالة البانل كل ٦ ساعات على فرع backup في جيت.
+  "triggers": {
+    "crons": ["15 */6 * * *"]
+  },
   "compatibility_date": "2026-12-16",
   "preview_urls": false,
   // الوركر بيشتغل الأول على المسارات اللي فيها كود أو دمج من التخزين بس.
