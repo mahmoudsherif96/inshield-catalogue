@@ -52373,27 +52373,31 @@ async function bytes(env2, request, name5) {
 }
 function runs(text) {
   const out = [];
-  let cur = "", cls = null;
+  let cur = "", cls = null, pending = "";
   for (const ch of String(text == null ? "" : text)) {
     const c = AR.test(ch) ? "ar" : LAT.test(ch) ? "la" : "nu";
     if (c === "nu") {
-      cur += ch;
+      pending += ch;
       continue;
     }
     if (!cur) {
       cls = c;
-      cur = ch;
+      cur = pending + ch;
+      pending = "";
       continue;
     }
     if (c === cls) {
-      cur += ch;
+      cur += pending + ch;
+      pending = "";
       continue;
     }
     out.push([cur, cls]);
-    cur = ch;
+    cur = pending + ch;
     cls = c;
+    pending = "";
   }
-  if (cur) out.push([cur, cls || "ar"]);
+  if (cur) out.push([cur + pending, cls || "ar"]);
+  else if (pending) out.push([pending, "ar"]);
   return out;
 }
 function makeKit(page, ar, arB, la, laB) {

@@ -34,16 +34,20 @@ async function bytes(env, request, name) {
 /* تقسيم السطر لِقطع عربي/لاتيني. علامات الترقيم والمسافات بتفضل مع القطعة
    اللي قبلها، عشان المسافة تتحسب في مكانها. */
 function runs(text) {
+  /* المسافات وعلامات الترقيم بتلزق في القطعة اللي بعدها، لأن السطر بيتقرا من
+     اليمين: مسافة قبل كلمة عربية لازم تتحسب على يمينها مش على شمال الكلمة اللي
+     قبلها، وإلا الكلمة ورقمها يلزقوا في بعض. */
   const out = [];
-  let cur = '', cls = null;
+  let cur = '', cls = null, pending = '';
   for (const ch of String(text == null ? '' : text)) {
     const c = AR.test(ch) ? 'ar' : (LAT.test(ch) ? 'la' : 'nu');
-    if (c === 'nu') { cur += ch; continue; }
-    if (!cur) { cls = c; cur = ch; continue; }
-    if (c === cls) { cur += ch; continue; }
-    out.push([cur, cls]); cur = ch; cls = c;
+    if (c === 'nu') { pending += ch; continue; }
+    if (!cur) { cls = c; cur = pending + ch; pending = ''; continue; }
+    if (c === cls) { cur += pending + ch; pending = ''; continue; }
+    out.push([cur, cls]); cur = pending + ch; cls = c; pending = '';
   }
-  if (cur) out.push([cur, cls || 'ar']);
+  if (cur) out.push([cur + pending, cls || 'ar']);
+  else if (pending) out.push([pending, 'ar']);
   return out;
 }
 
