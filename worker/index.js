@@ -110,6 +110,8 @@ async function sessionEpoch(env) {
    الصلاحيات بتتقرا من التخزين مع كل طلب، مش من الكوكي: الكوكي بيقول «مين»،
    والتخزين بيقول «ليه إيه». عشان كده سحب صلاحية من حد بيمشي من أول طلب بعده. */
 export const PERMS = [
+  { id: 'banners.edit', ar: 'البانرات', desc: 'يضيف بانر، ويغيّر صورته ولينكه ومكانه ونطاقه، ويشغّله أو يوقفه.' },
+  { id: 'banners.publish', ar: 'تشغيل وإيقاف كل البانرات', desc: 'المفتاح الواحد اللي بيطفي كل البانرات على الموقع مرة واحدة.' },
   { id: 'cars.add', ar: 'إضافة عربية أو ماركة', desc: 'يضيف عربية جديدة أو ماركة جديدة، وتفضل مسودة لحد ما حد ينشرها.' },
   { id: 'cars.edit', ar: 'تعديل بيانات عربية أو ماركة', desc: 'يغيّر اسم عربية موجودة أو ماركة موجودة، وعنوانها وسنينها وفئاتها.' },
   { id: 'cars.remove', ar: 'شيل عربية أو ماركة', desc: 'يشيل عربية أو ماركة من الموقع. الشيل بيفضل في المسودة الأول، والرجوع عنه دوسة واحدة.' },
@@ -197,6 +199,10 @@ export const ROUTE_PERMS = {
   'GET warranty/export': ['cars.edit'],
   'GET warranty/cert': ['cars.edit'],
   'GET numbers': ['views.read'],
+  'GET banners': ['banners.edit', 'banners.publish'],
+  'POST banners/save': ['banners.edit'],
+  'POST banners/delete': ['banners.edit'],
+  'POST banners/off': ['banners.publish'],
   'GET sheet': ['cars.pieces', 'cars.edit'],
   'POST sheet': ['cars.pieces', 'cars.edit'],
   'GET gallery': ['gallery.edit', 'gallery.publish'],
@@ -1217,6 +1223,81 @@ async function applyPublished(env, data, request, memo) {
    عليه «نشر» - يعني رقم بيعدّ نوع واحد من النشر ويسيب الباقي بره. العدّاد ده
    بيزوّد مع كل عملية نشر مهما كان نوعها، وبيحتفظ بآخر واحدة عشان اللوحة تقول
    اتنشر إيه وآخر مرة إمتى. */
+/* ---------- البانرات ----------
+   بانر = صورة + لينك + مكان + نطاق + مفتاح تشغيل. مفيش استهداف ولا جدولة ولا
+   دوران: ده اللي طلبه، وأي زيادة عليه بتخلي الشاشة أصعب من الفايدة.
+
+   المكان لازم يبقى مكان حقيقي في التخطيط: البانر بيتحط في الـHTML على السيرفر،
+   ولو مفيش بانر شغّال للمكان ده الصفحة بتطلع زي ما هي بالحرف - مفيش عنصر فاضي
+   ولا مسافة، فالصفحة ما بتتحركش لما البانر يتشال.
+
+   لو أكتر من بانر شغّال في نفس المكان على نفس الصفحة، اللي بيظهر هو آخر واحد
+   اتشغّل، والقاعدة دي مكتوبة في اللوحة نفسها. */
+const BANNER_POSITIONS = [
+  { id: 'under-hero', ar: 'الرئيسية: تحت الهيرو' },
+  { id: 'above-footer', ar: 'فوق الفوتر — في كل الصفحات' }
+];
+const BANNER_PAGES = [
+  ['/', 'الرئيسية'], ['/brands', 'الماركات'], ['/models', 'كل الموديلات'],
+  ['/electric', 'العربيات الكهربائية'], ['/material', 'الفيلم'], ['/work', 'شغلنا'],
+  ['/about', 'من نحن'], ['/guides/interior-protection', 'دليل: الكيت بيحمي إيه'],
+  ['/guides/which-kit-fits', 'دليل: كيت عربيتك'], ['/privacy', 'سياسة الخصوصية'], ['/terms', 'الشروط والأحكام']
+];
+let BANNER_DOC = null;
+async function readBanners(env) {
+  try { const d = await kvJson(env, 'banners:v1'); return d && Array.isArray(d.items) ? d : { version: 1, allOff: false, items: [] }; }
+  catch (e) { return { version: 1, allOff: false, items: [] }; }
+}
+function bannerApplies(b, path) {
+  if (!b || !b.on) return false;
+  const sc = b.scope || { type: 'all' };
+  if (sc.type === 'all') return true;
+  if (sc.type === 'one') return path === sc.page;
+  if (sc.type === 'some') return (sc.pages || []).indexOf(path) > -1;
+  return false;
+}
+function bannerFor(doc, pos, path) {
+  if (!doc || doc.allOff) return null;
+  const hits = (doc.items || []).filter(function (b) { return b.pos === pos && bannerApplies(b, path); });
+  if (!hits.length) return null;
+  hits.sort(function (a, b) { return String(b.onAt || b.at || '').localeCompare(String(a.onAt || a.at || '')); });
+  return hits[0];
+}
+function bannerHtml(b) {
+  if (!b || !b.file) return '';
+  const e = function (v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+  const x = b.crop && typeof b.crop.x === 'number' ? b.crop.x : 50;
+  const y = b.crop && typeof b.crop.y === 'number' ? b.crop.y : 50;
+  const img = '<img src="/assets/img/banners/' + e(b.file) + '" alt="' + e(b.title || '') + '" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:' + x + '% ' + y + '%;display:block">';
+  const inner = b.link
+    ? '<a href="' + e(b.link) + '" style="display:block;text-decoration:none">' + img + '</a>'
+    : img;
+  return '<div class="inshield-banner" data-pos="' + e(b.pos) + '" style="margin:18px auto;max-width:1100px;padding:0 16px">' +
+    '<div style="border-radius:14px;overflow:hidden;background:#0d1a15">' + inner + '</div></div>';
+}
+/* الحقن: قبل الفوتر، وبعد الهيرو في الرئيسية. مش بنضيف أي عنصر لو مفيش بانر. */
+function injectBanners(html, path) {
+  const doc = BANNER_DOC;
+  if (!doc || doc.allOff) return html;
+  const foot = bannerFor(doc, 'above-footer', path);
+  if (foot) {
+    const tag = bannerHtml(foot);
+    if (tag && html.indexOf('<footer') > -1) html = html.replace('<footer', tag + '<footer');
+  }
+  if (path === '/') {
+    const hero = bannerFor(doc, 'under-hero', path);
+    if (hero) {
+      const tag = bannerHtml(hero);
+      const at = html.indexOf('<section class="hero"');
+      if (tag && at > -1) {
+        const end = html.indexOf('</section>', at);
+        if (end > -1) html = html.slice(0, end + 10) + tag + html.slice(end + 10);
+      }
+    }
+  }
+  return html;
+}
+
 async function bumpPublish(env, kind) {
   const at = new Date().toISOString();
   try {
@@ -1523,6 +1604,7 @@ function withSiteName(html) {
 }
 
 async function homePage(env, request, path, memo) {
+  BANNER_DOC = await readBanners(env);
   const assetRes = await env.ASSETS.fetch(new Request(new URL('/index.html', request.url).toString()));
   const base = await assetRes.text();
   /* بنقرا النص الخام مش kvJson: لازم نفرّق بين «مفيش قايمة» و«قايمة مش مقروءة»،
@@ -1591,13 +1673,13 @@ async function homePage(env, request, path, memo) {
     html = null;
   }
   if (html) {
-    return new Response(withSiteName(html), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': cacheControlFor(path, '') } });
+    return new Response(withSiteName(injectBanners(html, path)), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': cacheControlFor(path, '') } });
   }
   let last = null;
   try { last = env.CATALOGUE_KV ? await env.CATALOGUE_KV.get(HOME_LASTGOOD) : null; } catch (e) { last = null; }
   const served = last ? 'last-good' : 'file';
   await logHomeFallback(env, reason || 'render failed', served, path);
-  return new Response(withSiteName(last || base), {
+  return new Response(withSiteName(injectBanners(last || base, path)), {
     headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-inshield-fallback': served }
   });
 }
@@ -1874,13 +1956,13 @@ async function api(request, env, url) {
     const okSvg = String.fromCharCode(...head.slice(0, 5)).toLowerCase().includes('<svg') || String.fromCharCode(...head.slice(0, 5)).includes('<?xml');
     if (!(okPng || okJpg || okWebp || okSvg)) return jsonResp({ ok: false, error: 'الملف مش صورة صالحة' }, 415);
     const destParam = url.searchParams.get('dest');
-    const dest = destParam === 'hero' ? 'hero' : destParam === 'gallery' ? 'gallery' : destParam === 'interior' ? 'interior' : destParam === 'brand' ? 'brand' : 'pages';
+    const dest = destParam === 'hero' ? 'hero' : destParam === 'gallery' ? 'gallery' : destParam === 'interior' ? 'interior' : destParam === 'brand' ? 'brand' : destParam === 'banner' ? 'banner' : 'pages';
     const file = 'admin-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7) + '.' + ext;
     await env.CATALOGUE_KV.put('img:' + file, buf);
     return jsonResp({
       ok: true, file: file, bytes: buf.byteLength,
-      url: dest === 'hero' ? '/assets/img/hero/' + file : dest === 'gallery' ? '/assets/media/' + file : dest === 'interior' ? '/assets/img/interiors/' + file : dest === 'brand' ? '/assets/img/brands/' + file : '/assets/img/pages/' + file,
-      path: dest === 'hero' ? 'assets/img/hero/' + file : dest === 'gallery' ? 'assets/media/' + file : dest === 'interior' ? 'assets/img/interiors/' + file : dest === 'brand' ? 'assets/img/brands/' + file : 'assets/img/pages/' + file
+      url: dest === 'hero' ? '/assets/img/hero/' + file : dest === 'gallery' ? '/assets/media/' + file : dest === 'interior' ? '/assets/img/interiors/' + file : dest === 'brand' ? '/assets/img/brands/' + file : dest === 'banner' ? '/assets/img/banners/' + file : '/assets/img/pages/' + file,
+      path: dest === 'hero' ? 'assets/img/hero/' + file : dest === 'gallery' ? 'assets/media/' + file : dest === 'interior' ? 'assets/img/interiors/' + file : dest === 'brand' ? 'assets/img/brands/' + file : dest === 'banner' ? 'assets/img/banners/' + file : 'assets/img/pages/' + file
     });
   }
 
@@ -2240,6 +2322,67 @@ async function api(request, env, url) {
   /* صفحة الأرقام: الزيارات في ٧ و٣٠ يوم، وعدد الموديلات، وعدد سجلات الضمان.
      كل رقم من مصدره: الزيارات من عدّادنا، الموديلات من الكتالوج والمانيفست،
      والضمان من سجله. لو العدّاد مش مربوط بنقول كده، مش صفر. */
+  /* ---------- البانرات ---------- */
+  if (path === 'banners' && method === 'GET') {
+    const doc = await readBanners(env);
+    return jsonResp({ ok: true, positions: BANNER_POSITIONS, pages: BANNER_PAGES, allOff: !!doc.allOff, items: doc.items || [] });
+  }
+  if (path === 'banners/save' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    let body = {};
+    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات غير مقروءة' }, 400); }
+    const it = body && body.item ? body.item : {};
+    const doc = await readBanners(env);
+    const items = doc.items || [];
+    const pos = String(it.pos || '');
+    if (!BANNER_POSITIONS.some(function (p) { return p.id === pos; })) return jsonResp({ ok: false, error: 'اختار مكان البانر' }, 400);
+    const file = String(it.file || '');
+    if (!file) return jsonResp({ ok: false, error: 'ارفع صورة البانر الأول' }, 400);
+    const link = String(it.link || '').trim();
+    if (link && !/^https?:\/\//i.test(link) && link.charAt(0) !== '/') return jsonResp({ ok: false, error: 'اللينك لازم يبدأ بـ https:// أو /' }, 400);
+    const sc = it.scope || { type: 'all' };
+    const scope = { type: ['all', 'one', 'some'].indexOf(sc.type) > -1 ? sc.type : 'all' };
+    if (scope.type === 'one') { if (!sc.page) return jsonResp({ ok: false, error: 'اختار الصفحة' }, 400); scope.page = String(sc.page); }
+    if (scope.type === 'some') {
+      const pages = (sc.pages || []).map(String).filter(function (p) { return BANNER_PAGES.some(function (x) { return x[0] === p; }); });
+      if (!pages.length) return jsonResp({ ok: false, error: 'اختار صفحة واحدة على الأقل' }, 400);
+      scope.pages = pages;
+    }
+    const on = !!it.on;
+    const id = String(it.id || ('b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)));
+    const prev = items.filter(function (x) { return x.id === id; })[0];
+    const rec = {
+      id: id, title: String(it.title || '').slice(0, 80), file: file, link: link, pos: pos, scope: scope, on: on,
+      crop: { x: Math.max(0, Math.min(100, Number(it.crop && it.crop.x) || 50)), y: Math.max(0, Math.min(100, Number(it.crop && it.crop.y) || 50)) },
+      at: (prev && prev.at) || new Date().toISOString(),
+      onAt: on ? ((prev && prev.on) ? prev.onAt : new Date().toISOString()) : null
+    };
+    const next = items.filter(function (x) { return x.id !== id; });
+    next.push(rec);
+    doc.version = 1; doc.items = next;
+    await env.CATALOGUE_KV.put('banners:v1', JSON.stringify(doc));
+    return jsonResp({ ok: true, item: rec, items: next, allOff: !!doc.allOff });
+  }
+  if (path === 'banners/delete' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    let body = {};
+    try { body = await request.json(); } catch (e) {}
+    const id = String((body && body.id) || '');
+    const doc = await readBanners(env);
+    doc.items = (doc.items || []).filter(function (x) { return x.id !== id; });
+    await env.CATALOGUE_KV.put('banners:v1', JSON.stringify(doc));
+    return jsonResp({ ok: true, items: doc.items, allOff: !!doc.allOff });
+  }
+  if (path === 'banners/off' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    let body = {};
+    try { body = await request.json(); } catch (e) {}
+    const doc = await readBanners(env);
+    doc.allOff = !!(body && body.allOff);
+    await env.CATALOGUE_KV.put('banners:v1', JSON.stringify(doc));
+    return jsonResp({ ok: true, allOff: doc.allOff });
+  }
+
   if (path === 'numbers' && method === 'GET') {
     const cat = await assetJson(env, request, '/assets/data/catalogue.json').catch(function () { return null; });
     const manDoc = await assetJson(env, request, '/assets/data/pages-manifest.json').catch(function () { return null; });
@@ -3906,6 +4049,8 @@ function headFor(kind, cat, hit, index, en) {
 }
 
 function injectHead(html, head, canonical, noindex) {
+  /* البانرات بتتحقن هنا، في نقطة واحدة، عشان كل صفحة بيبنيها السيرفر تعدي عليها. */
+  try { html = injectBanners(html, new URL(canonical).pathname); } catch (e) {}
   const esc = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   let out = html;
   out = out.replace(/<title>[\s\S]*?<\/title>/, '<title>' + esc(head.title) + '</title>');
@@ -3962,6 +4107,7 @@ async function serveRoute(env, request, url, memo) {
       if (m) { hit = { brand: b, model: m }; break; }
     }
   }
+  BANNER_DOC = await readBanners(env);
   const shell = await env.ASSETS.fetch(new Request(new URL('/index.html', url), { headers: request.headers }));
   let html = await shell.text();
   /* خريطة المسارات: المتصفح بيبني بيها لينكات الكروت والكروت من غير ما يبقى
@@ -4004,6 +4150,7 @@ async function serveRoute(env, request, url, memo) {
 async function guidePage(env, request, url, path) {
   const g = GUIDES[path.replace(/^\//, '')];
   if (!g) return new Response('Not found', { status: 404 });
+  BANNER_DOC = await readBanners(env);
   const assetRes = await env.ASSETS.fetch(new Request(new URL('/index.html', request.url).toString(), { headers: request.headers }));
   let html = await assetRes.text();
   const before = html;
@@ -4206,6 +4353,8 @@ async function handleRequest(request, env, ctx) {
       if (path.startsWith('/assets/img/hero/admin-')) return await serveKit(env, request, path);
       if (path.startsWith('/assets/media/admin-')) return await serveKit(env, request, path);
       if (path.startsWith('/assets/img/brands/admin-')) return await serveKit(env, request, path);
+      /* بانرات رفعها من اللوحة: نفس التخزين، بادئة لوحدها. */
+      if (path.startsWith('/assets/img/banners/admin-')) return await serveKit(env, request, path);
       if (path === '/assets/data/catalogue.json') return await mergedCatalogue(env, request, memo);
       if (path === '/assets/data/brand-logos.json') return await mergedBrandLogos(env, request, memo);
       if (path === '/assets/data/gallery.json') return await mergedPublished(env, request, 'gallery', memo);

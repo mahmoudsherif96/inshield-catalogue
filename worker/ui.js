@@ -2117,7 +2117,7 @@ function permLabel(id){
   for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i].ar;
   return id;
 }
-var AREA_LABEL={cars:'العربيات',pieces:'قطع الكيت',photos:'صور الداخلية',featured:'الأكثر مبيعاً',reviews:'التقييمات',home:'أقسام الرئيسية',theme:'ألوان الموقع',fonts:'الخطوط',faq:'الأسئلة الشائعة',brands:'الماركات',slider:'السلايدر',gallery:'سابقة الأعمال',views:'العدّاد',numbers:'الأرقام',account:'حسابي',team:'الفريق'};
+var AREA_LABEL={cars:'العربيات',pieces:'قطع الكيت',photos:'صور الداخلية',featured:'الأكثر مبيعاً',reviews:'التقييمات',home:'أقسام الرئيسية',theme:'ألوان الموقع',fonts:'الخطوط',faq:'الأسئلة الشائعة',brands:'الماركات',slider:'السلايدر',gallery:'سابقة الأعمال',views:'العدّاد',numbers:'الأرقام',banners:'البانرات',account:'حسابي',team:'الفريق'};
 
 /* صفحة الأرقام: نداء واحد بيجيب كل حاجة، وكل رقم بيتحط في مكانه. */
 var NUMBERS_LOADED=false;
@@ -2147,8 +2147,129 @@ async function loadNumbers(){
   set('nnote','مرات النشر من اللوحة: '+(j.publish&&typeof j.publish.count==='number'?j.publish.count:'—')+' · النهاردة '+j.day);
 }
 
+
+/* ---------- البانرات ---------- */
+var B={items:[],positions:[],pages:[],allOff:false,edit:null,file:null,crop:{x:50,y:50}};
+async function loadBanners(){
+  var j;try{j=await api('banners');}catch(e){j=null;}
+  if(!j||!j.ok){var st=document.getElementById('ballstate');if(st)st.textContent='مش قادر أقرا البانرات دلوقتي';return;}
+  B.items=j.items||[];B.positions=j.positions||[];B.pages=j.pages||[];B.allOff=!!j.allOff;
+  var pos=document.getElementById('bpos');
+  if(pos&&!pos.options.length)pos.innerHTML=B.positions.map(function(p){return '<option value="'+h(p.id)+'">'+h(p.ar)+'</option>';}).join('');
+  var pg=document.getElementById('bpage');
+  if(pg&&!pg.options.length)pg.innerHTML=B.pages.map(function(p){return '<option value="'+h(p[0])+'">'+h(p[1])+'</option>';}).join('');
+  var box=document.getElementById('bpages');
+  if(box)box.innerHTML=B.pages.map(function(p){
+    return '<label style="display:flex;gap:8px;align-items:center;padding:6px 0"><input type="checkbox" data-bpage="'+h(p[0])+'" style="width:auto"> '+h(p[1])+'</label>';
+  }).join('');
+  paintBanners();
+}
+function paintBanners(){
+  var st=document.getElementById('ballstate');
+  if(st)st.textContent=B.allOff?'كل البانرات مقفولة دلوقتي - مفيش حاجة بتظهر على الموقع':'البانرات شغالة حسب كل بانر';
+  var l=document.getElementById('blist');if(!l)return;
+  if(!B.items.length){l.innerHTML='<p class="muted">مفيش بانرات لسه.</p>';return;}
+  var posAr={};(B.positions||[]).forEach(function(p){posAr[p.id]=p.ar;});
+  var pageAr={};(B.pages||[]).forEach(function(p){pageAr[p[0]]=p[1];});
+  l.innerHTML=B.items.map(function(b,i){
+    var sc=b.scope||{type:'all'};
+    var scTxt=sc.type==='all'?'كل الصفحات':sc.type==='one'?('صفحة: '+(pageAr[sc.page]||sc.page)):('صفحات: '+((sc.pages||[]).map(function(x){return pageAr[x]||x;}).join('، ')));
+    return '<div class="srow" style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line2)">'+
+      '<div style="display:flex;gap:10px;align-items:center;min-width:0">'+
+      '<img src="/assets/img/banners/'+h(b.file)+'" alt="" style="width:64px;height:40px;object-fit:cover;border-radius:6px">'+
+      '<div style="min-width:0"><b style="display:block">'+h(b.title||b.file)+'</b>'+
+      '<span class="muted" style="font-size:12px">'+h(posAr[b.pos]||b.pos)+' · '+h(scTxt)+' · '+(b.on?'شغّال':'مقفول')+'</span></div></div>'+
+      '<div style="display:flex;gap:6px;flex-wrap:wrap">'+
+      '<button class="ghost" data-btoggle="'+i+'" type="button">'+(b.on?'اقفله':'شغّله')+'</button>'+
+      '<button class="ghost" data-bedit="'+i+'" type="button">تعديل</button>'+
+      '<button class="ghost" data-bdel="'+i+'" type="button">حذف</button></div></div>';
+  }).join('');
+  [].forEach.call(l.querySelectorAll('[data-btoggle]'),function(b){b.addEventListener('click',async function(){
+    var it=Object.assign({},B.items[+b.getAttribute('data-btoggle')]);it.on=!it.on;
+    await api('banners/save',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({item:it})});
+    loadBanners();
+  });});
+  [].forEach.call(l.querySelectorAll('[data-bedit]'),function(b){b.addEventListener('click',function(){
+    var it=B.items[+b.getAttribute('data-bedit')];if(!it)return;
+    B.edit=it;document.getElementById('bpos').value=it.pos;
+    document.getElementById('blink').value=it.link||'';
+    document.getElementById('btitle').value=it.title||'';
+    var sc=it.scope||{type:'all'};document.getElementById('bscope').value=sc.type;
+    document.getElementById('bonepage').hidden=sc.type!=='one';
+    document.getElementById('bsomepages').hidden=sc.type!=='some';
+    if(sc.type==='one')document.getElementById('bpage').value=sc.page||'';
+    if(sc.type==='some')[].forEach.call(document.querySelectorAll('[data-bpage]'),function(c){c.checked=(sc.pages||[]).indexOf(c.getAttribute('data-bpage'))>-1;});
+    B.file=it.file;B.crop=it.crop||{x:50,y:50};
+    var im=document.getElementById('bcropimg');im.src='/assets/img/banners/'+it.file;
+    document.getElementById('bcrop').hidden=false;
+    document.getElementById('bcropdot').style.left=B.crop.x+'%';
+    document.getElementById('bcropdot').style.top=B.crop.y+'%';
+    document.getElementById('bcancel').hidden=false;
+    document.getElementById('bpos').scrollIntoView({block:'center'});
+  });});
+  [].forEach.call(l.querySelectorAll('[data-bdel]'),function(b){b.addEventListener('click',async function(){
+    if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='متأكد؟';setTimeout(function(){if(b.isConnected){b.dataset.armed='0';b.textContent='حذف';}},4000);return;}
+    await api('banners/delete',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:B.items[+b.getAttribute('data-bdel')].id})});
+    loadBanners();
+  });});
+}
+document.getElementById('bscope').addEventListener('change',function(){
+  document.getElementById('bonepage').hidden=this.value!=='one';
+  document.getElementById('bsomepages').hidden=this.value!=='some';
+});
+document.getElementById('bdrop').addEventListener('click',function(){document.getElementById('bfile').click();});
+document.getElementById('bfile').addEventListener('change',async function(){
+  var f=this.files&&this.files[0];if(!f)return;
+  var busy=document.getElementById('bbusy');busy.textContent='برفع الصورة…';
+  var r,j;
+  try{r=await fetch('/api/admin/upload?dest=banner',{method:'POST',headers:{'x-inshield':'1','content-type':f.type||'image/png'},body:f});j=await r.json();}catch(e){j=null;}
+  busy.textContent='';
+  if(!j||!j.ok){document.getElementById('berr').textContent=(j&&j.error)||'الرفع فشل';return;}
+  B.file=j.file;
+  document.getElementById('bcropimg').src=j.url;
+  document.getElementById('bcrop').hidden=false;
+  document.getElementById('berr').textContent='';
+});
+document.getElementById('bcrop').addEventListener('click',function(ev){
+  var r=this.getBoundingClientRect();
+  var x=Math.max(0,Math.min(100,Math.round((ev.clientX-r.left)/r.width*100)));
+  var y=Math.max(0,Math.min(100,Math.round((ev.clientY-r.top)/r.height*100)));
+  B.crop={x:x,y:y};
+  document.getElementById('bcropdot').style.left=x+'%';
+  document.getElementById('bcropdot').style.top=y+'%';
+});
+document.getElementById('bcancel').addEventListener('click',function(){
+  B.edit=null;B.file=null;B.crop={x:50,y:50};
+  document.getElementById('blink').value='';document.getElementById('btitle').value='';
+  document.getElementById('bcrop').hidden=true;document.getElementById('bfile').value='';
+  this.hidden=true;document.getElementById('berr').textContent='';
+});
+document.getElementById('bsave').addEventListener('click',async function(){
+  var err=document.getElementById('berr'),busy=document.getElementById('bbusy');
+  err.textContent='';
+  if(!B.file){err.textContent='ارفع صورة البانر الأول.';return;}
+  var sc={type:document.getElementById('bscope').value};
+  if(sc.type==='one')sc.page=document.getElementById('bpage').value;
+  if(sc.type==='some')sc.pages=[].slice.call(document.querySelectorAll('[data-bpage]')).filter(function(c){return c.checked;}).map(function(c){return c.getAttribute('data-bpage');});
+  var item={id:B.edit?B.edit.id:undefined,title:document.getElementById('btitle').value.trim(),
+    file:B.file,link:document.getElementById('blink').value.trim(),
+    pos:document.getElementById('bpos').value,scope:sc,on:B.edit?!!B.edit.on:true,crop:B.crop};
+  busy.textContent='بحفظ…';
+  var j;try{j=await api('banners/save',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({item:item})});}catch(e){j=null;}
+  busy.textContent='';
+  if(!j||!j.ok){err.textContent=(j&&j.error)||'الحفظ فشل';return;}
+  toast(B.edit?'البانر اتحدّث':'البانر اتضاف — شغّله من القايمة لو مش شغّال');
+  document.getElementById('bcancel').click();
+  loadBanners();
+});
+document.getElementById('balloff').addEventListener('click',async function(){
+  var j;try{j=await api('banners/off',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({allOff:!B.allOff})});}catch(e){j=null;}
+  if(j&&j.ok)loadBanners();
+});
+
 function showArea(id){
   if(id==='numbers')loadNumbers();
+  if(id==='banners')loadBanners();
   [].forEach.call(document.querySelectorAll('.area'),function(a){a.classList.toggle('on',a.getAttribute('data-area')===id);});
   [].forEach.call(document.querySelectorAll('#anav [data-go]'),function(b){b.classList.toggle('on',b.getAttribute('data-go')===id);});
 }
@@ -2995,6 +3116,43 @@ border-radius:12px;padding:10px;background:var(--panel)}
   </section>
   </div>
 
+  <div class="area" data-area="banners">
+    <section class="card" data-perm="banners.edit,banners.publish">
+      <h2>البانرات</h2>
+      <p class="muted" style="margin:0 0 10px">مساحات إعلانية لبانراتك انت: صورة، ولينك، ومكان بتختاره، ونطاق (كل الصفحات أو صفحة أو أكتر)، ومفتاح تشغيل. مفيش استهداف ولا جدولة. لو أكتر من بانر شغّال في نفس المكان على نفس الصفحة، اللي بيظهر هو آخر واحد اتشغّل.</p>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 14px">
+        <button class="ghost" id="balloff" type="button">اقفل كل البانرات</button>
+        <span class="muted" id="ballstate">—</span>
+      </div>
+      <div class="row g2">
+        <div><label for="bpos">المكان</label><select id="bpos"></select></div>
+        <div><label for="bscope">النطاق</label><select id="bscope">
+          <option value="all">كل الصفحات</option>
+          <option value="one">صفحة واحدة</option>
+          <option value="some">صفحات مختارة</option>
+        </select></div>
+      </div>
+      <div id="bonepage" hidden style="margin-top:8px"><label for="bpage">الصفحة</label><select id="bpage"></select></div>
+      <div id="bsomepages" hidden style="margin-top:8px"><label>الصفحات</label><div class="list" id="bpages"></div></div>
+      <div class="row g2" style="margin-top:8px">
+        <div><label for="blink">اللينك (اختياري)</label><input id="blink" dir="ltr" placeholder="https://… أو /brands"></div>
+        <div><label for="btitle">اسم للبانر (بس عندك)</label><input id="btitle" maxlength="80"></div>
+      </div>
+      <div style="margin-top:8px">
+        <label>الصورة</label>
+        <div class="drop2" id="bdrop">دوس هنا واختار صورة البانر<input id="bfile" type="file" accept="image/*" hidden></div>
+        <div class="cropframe is-d" id="bcrop" hidden style="margin-top:10px"><img id="bcropimg" alt=""><div class="cropdot" id="bcropdot" style="left:50%;top:50%"></div></div>
+        <p class="muted" style="margin:6px 0 0">دوس على الصورة عند النقطة اللي عايزها تفضل في النص لما تتقص على الموبايل.</p>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px">
+        <button class="primary" id="bsave" type="button">احفظ البانر</button>
+        <button class="ghost" id="bcancel" type="button" hidden>إلغاء التعديل</button>
+        <span class="muted" id="bbusy"></span>
+      </div>
+      <p class="err" id="berr"></p>
+      <div class="list" id="blist" style="margin-top:14px"></div>
+    </section>
+  </div>
   <div class="area" data-area="numbers">
     <section class="card" data-perm="views.read">
       <h2>الأرقام</h2>
