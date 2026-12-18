@@ -3,9 +3,11 @@
    بيلفّها في PDF صفحة واحدة A4 وبيخدمها على لينك عادي. الموبايل بينزّل ملف من
    لينك عادي على طول - اللي بيمنعه إن الصفحة تصنع الملف بنفسها. */
 
-export const CERT_IMG_JS = String.raw`(function(){
+/* سكربت الشهادة: ملف خارجي، لأن سياسة المحتوى على الموقع بتمنع أي سكربت
+   جوّه الصفحة. الأول كان inline، فمكانش بيتنفذ أصلاً - وده سبب إن الزرار
+   كان بيقف على «بنجهز الملف» ومبيكملش. */
+export const CERT_BOOT_JS = String.raw`(function(){
   var A4W = 1240, A4H = 1754;
-
   function draw(cv, d, logo){
     var c = cv.getContext('2d');
     var W = A4W, H = A4H, M = 78;
@@ -145,40 +147,36 @@ export const CERT_IMG_JS = String.raw`(function(){
   }
 
 
-  window.inShieldCertJpeg = function(data, logoEl){
-    var cv = document.createElement('canvas');
-    cv.width = A4W; cv.height = A4H;
-    draw(cv, data, logoEl);
-    return { dataUrl: cv.toDataURL('image/jpeg', 0.92), w: A4W, h: A4H };
-  };
+
+  function bytesToB64(u8){var s='';for(var i=0;i<u8.length;i++)s+=String.fromCharCode(u8[i]);return btoa(s);}
+  function fail(n,msg){if(n)n.textContent=msg;}
+
+  function start(){
+    var a=document.getElementById('pdflink'), n=document.getElementById('pdfnote');
+    if(!a) return;
+    var id=a.getAttribute('data-cert-id')||'';
+    if(!id){fail(n,'مفيش سجل');return;}
+    var cv=document.createElement('canvas');
+    cv.width=A4W;cv.height=A4H;
+    fetch('/api/admin/warranty/cert-data?id='+encodeURIComponent(id),{headers:{'x-inshield':'1'}})
+      .then(function(r){return r.json();})
+      .then(function(j){
+        if(!j||!j.ok||!j.data) throw new Error((j&&j.error)||'مفيش بيانات');
+        draw(cv, j.data, document.querySelector('.band img'));
+        var jpeg=cv.toDataURL('image/jpeg',0.92).split(',')[1];
+        return fetch('/api/admin/warranty/cert-image?id='+encodeURIComponent(id),{method:'POST',headers:{'content-type':'application/json','x-inshield':'1'},body:JSON.stringify({jpeg:jpeg})}).then(function(r){return r.json();}).then(function(k){
+          if(!k||!k.ok) throw new Error((k&&k.error)||'التخزين فشل');
+          a.href='/api/cert.pdf?id='+encodeURIComponent(id)+'&t='+encodeURIComponent(j.token);
+          a.setAttribute('download','warranty-'+id+'.pdf');
+          a.hidden=false;
+          fail(n,'ملف PDF جاهز - دوس الزرار الغامق ينزّل على طول، أو اطبع من الزرار الأخضر.');
+        });
+      })
+      .catch(function(e){
+        fail(n,'المتصفح ده مش قادر يجهّز الملف ('+((e&&e.message)||e)+'). استخدم زرار «حفظ الشهادة PDF» الأخضر - بيفتح شاشة الطباعة وتختار حفظ PDF.');
+      });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();`;
 
-/* نفس كاتب الـPDF، بس على السيرفر: صفحة واحدة A4 وصورة JPEG جواها. */
-export function buildPdfFromJpeg(jpeg, w, h) {
-  const out = [];
-  const off = [];
-  let pos = 0;
-  const u8 = (s) => { const a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i) & 255; return a; };
-  const push = (x) => { const b = typeof x === 'string' ? u8(x) : x; out.push(b); pos += b.length; };
-  push('%PDF-1.4\n');
-  off[1] = pos; push('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
-  off[2] = pos; push('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
-  off[3] = pos; push('3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.276 841.890] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n');
-  off[4] = pos;
-  push('4 0 obj\n<< /Type /XObject /Subtype /Image /Width ' + w + ' /Height ' + h + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jpeg.length + ' >>\nstream\n');
-  push(jpeg);
-  push('\nendstream\nendobj\n');
-  const content = 'q\n595.276 0 0 841.890 0 0 cm\n/Im0 Do\nQ\n';
-  off[5] = pos;
-  push('5 0 obj\n<< /Length ' + content.length + ' >>\nstream\n' + content + 'endstream\nendobj\n');
-  const xref = pos;
-  let head = 'xref\n0 6\n0000000000 65535 f \n';
-  for (let i = 1; i <= 5; i++) head += ('0000000000' + off[i]).slice(-10) + ' 00000 n \n';
-  push(head);
-  push('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF\n');
-  const n = out.reduce((s, b) => s + b.length, 0);
-  const all = new Uint8Array(n);
-  let o = 0;
-  for (const b of out) { all.set(b, o); o += b.length; }
-  return all;
-}
+export const CERT_IMG_JS = CERT_BOOT_JS;

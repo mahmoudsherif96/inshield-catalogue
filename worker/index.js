@@ -8,7 +8,7 @@
    Storage: KV namespace bound as CATALOGUE_KV (keys: live:v1, draft:v1, img:<file>).
 */
 import { loginPage, panelPage, LOGIN_JS, PANEL_JS, WARRANTY_JS, GARAGE_JS } from './ui.js';
-import { CERT_IMG_JS, buildPdfFromJpeg } from './certpdf.js';
+import { CERT_BOOT_JS, buildPdfFromJpeg } from './certpdf.js';
 import { piecesPhrase, homeBlocks, fillHome } from './ssr.js';
 import { validateSlides, replaceSlider, KINDS as SLIDE_KINDS, MAX_SLIDES } from './slides.js';
 import { validateFaq, replaceFaq, MAX_FAQ } from './faq.js';
@@ -3262,6 +3262,15 @@ async function api(request, env, url) {
   }
 
   /* الصورة اللي المتصفح رسمها بترجع هنا وتتخزن، واللينك بيخدم الـPDF منها. */
+  if (path === 'cert-data' && method === 'GET') {
+    const id = String(url.searchParams.get('id') || '');
+    const items = await warrantyList(env);
+    const rec = items.filter(function (x) { return String(x.id) === id; })[0];
+    if (!rec) return jsonResp({ ok: false, error: 'السجل مش موجود' }, 404);
+    const num = warrantyNum(rec), left = warrantyLeft(rec);
+    const chips = String(rec.pieces == null ? '' : rec.pieces).split(/[،,\n]/).map(function (x) { return x.trim(); }).filter(Boolean);
+    return jsonResp({ ok: true, token: await certToken(env, id), data: certPdfData(rec, num, '', chips, left) });
+  }
   if (path === 'cert-image' && method === 'POST') {
     const id = String(url.searchParams.get('id') || '');
     const items = await warrantyList(env);
@@ -4748,8 +4757,8 @@ async function handleRequest(request, env, ctx) {
       if (path === '/contact-links.js') {
         return new Response(CONTACT_LINKS_JS, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'public, max-age=600' } });
       }
-      if (path === '/cert-draw.js') {
-        return new Response(CERT_IMG_JS, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
+      if (path === '/cert-draw.js' || path === '/cert-boot.js') {
+        return new Response(CERT_BOOT_JS, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'public, max-age=600' } });
       }
       if (path === '/assets/data/prices.json') {
         const pd = await readPrices(env);
@@ -5075,25 +5084,9 @@ function warrantyCertPage(rec, origin, certTok) {
     '</div><div class="noprint">' +
     '<button id="pdfbtn" type="button" onclick="window.print()" style="font:inherit;padding:12px 22px;border-radius:12px;border:0;background:#1f8b45;color:#fff;font-weight:700;cursor:pointer">حفظ الشهادة PDF</button>' +
     '<p class="muted" style="font-size:12px;color:#4c6a58;margin-top:8px">هتفتح شاشة الطباعة: اختار «حفظ PDF» أو «طبع»، والورقة A4 وبس الشهادة اللي هتطلع.</p>' +
-    '<a id="pdflink" hidden href="#" style="display:inline-block;margin-top:10px;padding:12px 22px;border-radius:12px;background:#12211a;color:#fff;font-weight:700;text-decoration:none">حفظ الشهادة PDF (ملف)</a>' +
-    '<p class="muted" id="pdfnote" style="font-size:12px;color:#4c6a58;margin-top:6px">بنجهز الملف…</p></div>' +
-    '<script src="/cert-draw.js"></script>' +
-    '<script>var CERT=' + JSON.stringify({ id: rec.id, t: certTok, data: certPdfData(rec, num, rows, chips, left) }).replace(/</g, '\\u003c') + ';' +
-    '(function(){' +
-    'var a=document.getElementById("pdflink"),n=document.getElementById("pdfnote");' +
-    'function prep(){' +
-    'try{' +
-    'var r=window.inShieldCertJpeg(CERT.data,document.querySelector(".band img"));' +
-    'fetch("/api/admin/cert-image?id="+encodeURIComponent(CERT.id),{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jpeg:r.dataUrl.split(",")[1]})})' +
-    '.then(function(x){return x.json();})' +
-    '.then(function(j){if(j&&j.ok&&a){a.href="/api/cert.pdf?id="+encodeURIComponent(CERT.id)+"&t="+encodeURIComponent(CERT.t);' +
-    'a.setAttribute("download","warranty-"+CERT.id+".pdf");a.hidden=false;if(n)n.textContent="ملف PDF جاهز - دوس الزرار الغامق ينزّل على طول، أو اطبع من الزرار الأخضر.";}})' +
-    '.catch(function(){if(n)n.textContent="مش عارف أجهّز الملف دلوقتي - استخدم زرار الطباعة.";});' +
-    '}catch(e){if(n)n.textContent="مش عارف أجهّز الملف على المتصفح ده - استخدم زرار الطباعة.";}' +
-    '}' +
-    'var img=document.querySelector(".band img");' +
-    'if(img&&!img.complete){img.addEventListener("load",prep);img.addEventListener("error",prep);}else{prep();}' +
-    '})();</script></body></html>';
+    '<a id="pdflink" data-cert-id="' + e(String(rec.id || '')) + '" hidden href="#" style="display:inline-block;margin-top:10px;padding:12px 22px;border-radius:12px;background:#12211a;color:#fff;font-weight:700;text-decoration:none">حفظ الشهادة PDF (ملف)</a>' +
+    '<p class="muted" id="pdfnote" style="font-size:12px;color:#4c6a58;margin-top:6px">لو الزرار الغامق ما ظهرش في ثانية، استخدم الزرار الأخضر: بيفتح شاشة الطباعة وتختار «حفظ PDF».</p></div>' +
+    '<script src="/cert-boot.js" defer></script></body></html>';
 }
 
 /* رقم الضمان والمتبقي منه: مصدر واحد، الصفحة والقايمة بياخدوا منه. */
