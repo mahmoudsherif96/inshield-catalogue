@@ -1292,6 +1292,13 @@ async function warrantyCheckApi(request, env) {
     const digits = q.replace(/\D/g, '');
     let items = [];
     try { items = await warrantyList(env); } catch (e) { items = []; }
+    /* السجل التجريبي مبيطلعش لعميل: علامة demo على السجل، وكمان اسم الاختبار. */
+    items = items.filter(function (r) {
+      if (!r) return false;
+      if (r.demo === true) return false;
+      if (String(r.name || '').trim() === 'تجربة ديمو') return false;
+      return true;
+    });
     let rec = null;
     for (let i = 0; i < items.length; i++) {
       const r = items[i];
@@ -4738,6 +4745,9 @@ async function handleRequest(request, env, ctx) {
     try {
       if (path === '/api/warranty/check') return await warrantyCheckApi(request, env);
       if (path === '/api/cert.pdf') return await certPdfResponse(env, url);
+      if (path === '/contact-links.js') {
+        return new Response(CONTACT_LINKS_JS, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'public, max-age=600' } });
+      }
       if (path === '/cert-draw.js') {
         return new Response(CERT_IMG_JS, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
       }
@@ -4869,7 +4879,9 @@ async function handleRequest(request, env, ctx) {
         html = html.replace(/<h1(\s[^>]*data-i18n-html="hero\.h1"[^>]*)>([\s\S]*?)<\/h1>/, '<div$1>$2</div>');
         if (html === before) return new Response('garage shell mismatch', { status: 500, headers: { 'cache-control': 'no-store' } });
         html = html.replace('<html', '<html data-static-page="1"');
-        html = html.replace('</body>', '<script src="/garage.js" defer></script></body>');
+        /* index.html بيحمّل garage.js أصلاً، فالسطر ده كان بيحمّله مرتين. */
+        if (html.indexOf('/garage.js') < 0) html = html.replace('</body>', '<script src="/garage.js" defer></script></body>');
+        if (html.indexOf('/contact-links.js') < 0) html = html.replace('</body>', '<script src="/contact-links.js"></script></body>');
         return new Response(injectHead(html, {
           title: 'الجراج | InShield',
           desc: 'العربيات اللي حفظتها في متصفحك، كل واحدة بلينك صفحة الكيت بتاعها.',
@@ -5143,6 +5155,19 @@ async function certTokenOk(env, id, token) {
 /* الشهادة كملف PDF من السيرفر: لينك عادي، الموبايل بينزّله على طول. الصورة
    اللي جواه هي اللي المتصفح رَسمها (هو اللي بيشكّل العربي صح)، والسيرفر بيلفّها
    في صفحة A4. مفيش خط ولا تشكيل هنا، فمفيش حرف بيطلع مربع. */
+/* لينكات التواصل في صفحة الجراج وصفحة الضمان كانت href="#" ومفيش حاجة بتحطها:
+   الصفحتين بيتخدموا من غير app.js اللي بيعمله في باقي الموقع. السكربت ده بيعمل
+   نفس الحاجة من نفس الإعدادات، فمفيش نسخة تانية من الأرقام. */
+const CONTACT_LINKS_JS = "(function(){var c=(window.INSHIELD_CONFIG||{}).contact||{};" +
+  "if(!c.whatsapp&&!c.phoneIntl)return;" +
+  "var m={wa:c.whatsapp?('https://wa.me/'+c.whatsapp):'',tel:c.phoneIntl?('tel:'+c.phoneIntl):'',fb:c.facebook||'',maps:c.mapsUrl||''};" +
+  "[].forEach.call(document.querySelectorAll('[data-wa],[data-tel],[data-fb],[data-maps]'),function(a){" +
+  "var k=a.hasAttribute('data-wa')?'wa':a.hasAttribute('data-tel')?'tel':a.hasAttribute('data-fb')?'fb':'maps';" +
+  "if(!m[k])return;a.setAttribute('href',m[k]);" +
+  "if(k==='wa'||k==='fb'||k==='maps')a.setAttribute('target','_blank');a.setAttribute('rel','noopener');});" +
+  "[].forEach.call(document.querySelectorAll('[data-phone]'),function(e){if(c.phoneDisplay)e.textContent=c.phoneDisplay;});" +
+  "})();";
+
 async function certPdfResponse(env, url) {
   const id = String(url.searchParams.get('id') || '');
   if (!(await certTokenOk(env, id, url.searchParams.get('t')))) return new Response('اللينك مش صالح', { status: 403, headers: { 'content-type': 'text/plain; charset=utf-8' } });

@@ -2842,7 +2842,11 @@ export const GARAGE_JS = String.raw`(function(){
        نص الزر مع اسم العربية (حصل فعلًا). بنقرا العنصر اللي جوه العنوان. */
     var el=document.querySelector('.ap-name .ap-ar')||document.querySelector('.ap-name')||document.querySelector('#view-app h1');
     var t=el?(el.textContent||'').trim():document.title;
-    return {href:location.pathname,title:t.replace(/\s+/g,' '),at:new Date().toISOString()};
+    t=t.replace(/\s+/g,' ')
+       .replace(/([\u0600-\u06FF])([A-Za-z0-9])/g,'$1 $2')
+       .replace(/([A-Za-z0-9])([\u0600-\u06FF])/g,'$1 $2')
+       .replace(/\s+/g,' ').trim();
+    return {href:location.pathname,title:t,at:new Date().toISOString()};
   }
   function addSaveButton(){
     if(!isCarPage()||document.getElementById('garageSave'))return;
