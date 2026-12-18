@@ -1453,6 +1453,22 @@ async function logHomeFallback(env, reason, served, path) {
   } catch (e) { /* السجل ما يصحش يوقف الصفحة */ }
 }
 
+/* اسم الموقع في نتايج جوجل: جوجل بياخده من WebSite schema على الرئيسية،
+   وبدونها بياخد اسم الدومين المشترك (workers.dev -> Cloudflare).
+   إضافة بس: بلوك واحد قبل </head> في الرئيسية، مش بيلمس أي حاجة تانية. */
+const SITE_ORIGIN = 'https://inshield-catalogue.inshield-eg.workers.dev';
+function withSiteName(html) {
+  if (!html || html.indexOf('"@type":"WebSite"') > -1) return html;
+  const block = '<script type="application/ld+json">' + JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'InShield',
+    alternateName: ['إن شيلد', 'انشيلد', 'Inshield protection'],
+    url: SITE_ORIGIN + '/'
+  }).replace(/</g, '\\u003c') + '</script>';
+  return html.replace('</head>', () => block + '\n</head>');
+}
+
 async function homePage(env, request, path, memo) {
   const assetRes = await env.ASSETS.fetch(new Request(new URL('/index.html', request.url).toString()));
   const base = await assetRes.text();
@@ -1522,13 +1538,13 @@ async function homePage(env, request, path, memo) {
     html = null;
   }
   if (html) {
-    return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': cacheControlFor(path, '') } });
+    return new Response(withSiteName(html), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': cacheControlFor(path, '') } });
   }
   let last = null;
   try { last = env.CATALOGUE_KV ? await env.CATALOGUE_KV.get(HOME_LASTGOOD) : null; } catch (e) { last = null; }
   const served = last ? 'last-good' : 'file';
   await logHomeFallback(env, reason || 'render failed', served, path);
-  return new Response(last || base, {
+  return new Response(withSiteName(last || base), {
     headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-inshield-fallback': served }
   });
 }
@@ -3640,20 +3656,7 @@ function injectHead(html, head, canonical, noindex) {
   if (/<link rel="canonical"[^>]*>/.test(out)) out = out.replace(/<link rel="canonical"[^>]*>/, canonicalTag);
   const extra = '<meta property="og:url" content="' + esc(canonical) + '">' +
     (noindex ? '<meta name="robots" content="noindex,follow">' : '');
-  /* اسم الموقع في نتايج جوجل: جوجل بياخده من WebSite schema على الرئيسية،
-     وبدونها بياخد اسم الدومين المشترك (workers.dev -> Cloudflare).
-     إضافة على الرئيسية بس - مش بنلمس أي صفحة تانية. */
-  const siteRoot = canonical.replace(/\/+$/, '');
-  const siteName = canonical === siteRoot + '/'
-    ? '<script type="application/ld+json">' + JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'WebSite',
-        name: 'InShield',
-        alternateName: ['إن شيلد', 'انشيلد', 'Inshield protection'],
-        url: siteRoot + '/'
-      }).replace(/</g, '\\u003c') + '</script>'
-    : '';
-  out = out.replace('</head>', (out.indexOf('rel="canonical"') > -1 ? '' : canonicalTag) + extra + siteName + '\n</head>');
+  out = out.replace('</head>', (out.indexOf('rel="canonical"') > -1 ? '' : canonicalTag) + extra + '\n</head>');
   return out;
 }
 
