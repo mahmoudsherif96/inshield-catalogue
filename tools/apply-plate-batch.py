@@ -28,7 +28,7 @@ from multiprocessing import Pool
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-STAMP = '20261218f'
+STAMP = '20261218g'
 
 
 def md5(path):
