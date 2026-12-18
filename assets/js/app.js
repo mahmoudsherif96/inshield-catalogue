@@ -4576,6 +4576,17 @@
     }
     return '#/models';
   }
+
+  /* مفتاح الصفحة الحالية: ماركة وموديل، بنفس الطريقة اللي عدّاد الفتح بيستخدمها،
+     عشان نقرة واتساب وفتحة الصفحة يتقروا على نفس الصف. المسارات على الموقع
+     بقت /brands/b/m من غير هاش، فالقراءة من الهاش لوحدها كانت بتسيب المفتاح فاضي. */
+  window.INSHIELD_KITKEY = function () {
+    try {
+      var h = ((location.hash && location.hash.indexOf('#/') === 0) ? location.hash : hashForPath(location.pathname, location.search)).split('?')[0];
+      var km = h.match(/^#\/kit\/([A-Za-z0-9-]+)\/([A-Za-z0-9-]+)$/);
+      return km ? { b: km[1], m: km[2] } : null;
+    } catch (e) { return null; }
+  };
   /* كل لينك داخلي بيتكتب على الصفحة بيتحول لمساره الحقيقي بعد الرسم. */
   function rewriteLinks(root) {
     var as = (root || document).querySelectorAll('a[href^="#/"]');
@@ -5274,7 +5285,7 @@ document.addEventListener('click', function (e) {
       var a = ev.target && ev.target.closest ? ev.target.closest('a[href^="https://wa.me/"]') : null;
       if (!a) return;
       var b = '', m = '';
-      try { var p = (location.hash || '').split('?')[0].split('/'); if (p[1] === 'kit') { b = p[2] || ''; m = p[3] || ''; } } catch (e2) {}
+      try { var kk = window.INSHIELD_KITKEY ? window.INSHIELD_KITKEY() : null; if (kk) { b = kk.b; m = kk.m; } } catch (e2) {}
       var body = 'b=' + encodeURIComponent(b) + '&m=' + encodeURIComponent(m);
       if (navigator.sendBeacon) { navigator.sendBeacon('/api/tap', body); }
       else { fetch('/api/tap', { method: 'POST', body: body, keepalive: true }).catch(function () {}); }
