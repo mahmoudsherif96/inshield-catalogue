@@ -5012,7 +5012,8 @@ function warrantyCertPage(rec, origin) {
     '<div class="foot"><b>InShield · إن شيلد</b><span>الضمان بيغطي عيب التركيب أو عيب الخامة. رقم العربية ورقم الضمان هما اللي بيتحققوا بيهم.</span></div>' +
     '</div><div class="noprint"><button id="pdfbtn" type="button">حمّل الشهادة PDF</button>' +
     '<p class="muted" id="pdfnote" style="font-size:12px;color:#4c6a58;margin-top:8px">ملف PDF صفحة واحدة A4، ينفع يتبعت أو يطبع زي ما هو.</p>' +
-    '<button type="button" onclick="window.print()" style="background:none;border:0;color:#4c6a58;font:inherit;font-size:12px;margin-top:6px;cursor:pointer;text-decoration:underline">أو اطبع الصفحة</button></div>' +
+    '<button type="button" onclick="window.print()" style="background:none;border:0;color:#4c6a58;font:inherit;font-size:12px;margin-top:6px;cursor:pointer;text-decoration:underline">أو اطبع الصفحة</button>' +
+    '<div style="margin-top:8px"><a id="pdflink" hidden target="_blank" rel="noopener" style="color:#1f8b45;font-weight:700;font-size:13px">افتح الملف</a></div></div>' +
     '<script src="/cert-pdf.js"></script>' +
     '<script>var CERT_DATA=' + JSON.stringify(certPdfData(rec, num, rows, chips, left)).replace(/</g, '\\u003c') + ';' +
     '(function(){var b=document.getElementById("pdfbtn"),n=document.getElementById("pdfnote");' +
@@ -5023,7 +5024,7 @@ function warrantyCertPage(rec, origin) {
     'try{var blob=new Blob([bytes],{type:"application/pdf"});var url=URL.createObjectURL(blob);' +
     'var a=document.createElement("a");a.href=url;a.download="warranty-"+String(CERT_DATA.num||"")+".pdf";' +
     'document.body.appendChild(a);a.click();setTimeout(function(){a.remove();},4000);' +
-    'if(n)n.innerHTML="الملف نزل ("+Math.round(bytes.length/1024)+" كيلو). لو مش لاقيه، <a href=\\'"+url+"\\' target=\\'_blank\\' rel=\\'noopener\\'>افتحه من هنا</a>.";' +
+    'var lk=document.getElementById("pdflink");if(lk){lk.href=url;lk.hidden=false;}if(n)n.textContent="الملف نزل ("+Math.round(bytes.length/1024)+" كيلو). لو مش لاقيه، اضغط «افتح الملف» تحت.";' +
     '}catch(e2){if(n)n.textContent="المتصفح منع التنزيل. اطبع الصفحة كـPDF.";}' +
     '});' +
     'if(location.search.indexOf("auto=1")>-1)setTimeout(function(){b.click();},300);' +
@@ -5079,7 +5080,8 @@ function certTestPage() {
     'button{font:inherit;padding:12px 18px;border-radius:12px;border:0;background:#1f8b45;color:#fff;font-weight:700;margin-top:10px}' +
     '.out{font-size:14px;line-height:1.8}.err{color:#a11;white-space:pre-wrap;font-size:13px}</style></head><body>' +
     '<div class="box"><h1>اختبار شهادة PDF</h1><p class="out" id="out">بيتجهز…</p>' +
-    '<button id="dl" type="button">نزّل الملف</button></div>' +
+    '<button id="dl" type="button">نزّل الملف</button>' +
+    '<div style="margin-top:8px"><a id="tlink" hidden target="_blank" rel="noopener" style="color:#1f8b45;font-weight:700;font-size:13px">افتح الملف</a></div></div>' +
     '<div class="box"><canvas id="cv"></canvas></div>' +
     '<script src="/cert-pdf.js"></script><script>var D=' + JSON.stringify(demo) + ';' +
     '(function(){var out=document.getElementById("out"),btn=document.getElementById("dl");' +
@@ -5088,7 +5090,7 @@ function certTestPage() {
     'var bytes=run();' +
     'btn.addEventListener("click",function(){var b=bytes||run();if(!b)return;' +
     'var blob=new Blob([b],{type:"application/pdf"});var url=URL.createObjectURL(blob);' +
-    'var a=document.createElement("a");a.href=url;a.download="warranty-test-"+D.num+".pdf";document.body.appendChild(a);a.click();' +
+    'setTimeout(function(){var lk=document.getElementById("tlink");if(lk){lk.href=url;lk.hidden=false;}},900);});' +
     'setTimeout(function(){out.innerHTML=out.textContent+" <a href=\'"+url+"\' target=\'_blank\' rel=\'noopener\'>افتح الملف</a>";},900);});' +
     '})();</script></body></html>';
 }
