@@ -8,6 +8,7 @@
    Storage: KV namespace bound as CATALOGUE_KV (keys: live:v1, draft:v1, img:<file>).
 */
 import { loginPage, panelPage, LOGIN_JS, PANEL_JS, WARRANTY_JS, GARAGE_JS } from './ui.js';
+import { CERT_PDF_JS } from './certpdf.js';
 import { piecesPhrase, homeBlocks, fillHome } from './ssr.js';
 import { validateSlides, replaceSlider, KINDS as SLIDE_KINDS, MAX_SLIDES } from './slides.js';
 import { validateFaq, replaceFaq, MAX_FAQ } from './faq.js';
@@ -4818,6 +4819,9 @@ async function handleRequest(request, env, ctx) {
       if (path === '/garage.js') {
         return new Response(GARAGE_JS, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'no-store' } });
       }
+      if (path === '/cert-pdf.js') {
+        return new Response(CERT_PDF_JS, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
+      }
       if (path === '/warranty-check.js') {
         return new Response(WARRANTY_JS, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'no-store' } });
       }
@@ -5008,7 +5012,31 @@ function warrantyCertPage(rec, origin) {
       '<div style="text-align:start"><div class="lbl">فاضل من الضمان</div><div class="rest">' + left.y + ' سنين و ' + left.m + ' شهر</div></div></div></div>' : '') +
     '</div>' +
     '<div class="foot"><b>InShield · إن شيلد</b><span>الضمان بيغطي عيب التركيب أو عيب الخامة. رقم العربية ورقم الضمان هما اللي بيتحققوا بيهم.</span></div>' +
-    '</div><div class="noprint"><button onclick="window.print()">اطبع أو احفظ PDF</button></div></body></html>';
+    '</div><div class="noprint"><button id="pdfbtn" type="button">حمّل الشهادة PDF</button>' +
+    '<p class="muted" id="pdfnote" style="font-size:12px;color:#4c6a58;margin-top:8px">ملف PDF صفحة واحدة A4، ينفع يتبعت أو يطبع زي ما هو.</p>' +
+    '<button type="button" onclick="window.print()" style="background:none;border:0;color:#4c6a58;font:inherit;font-size:12px;margin-top:6px;cursor:pointer;text-decoration:underline">أو اطبع الصفحة</button></div>' +
+    '<script src="/cert-pdf.js"></script>' +
+    '<script>var CERT_DATA=' + JSON.stringify(certPdfData(rec, num, rows, chips, left)).replace(/</g, '\\u003c') + ';' +
+    '(function(){var b=document.getElementById("pdfbtn"),n=document.getElementById("pdfnote");' +
+    'if(!b||!window.inShieldCertPDF)return;' +
+    'b.addEventListener("click",function(){b.disabled=true;b.textContent="بنجهز الملف…";' +
+    'window.inShieldCertPDF(CERT_DATA).then(function(){b.disabled=false;b.textContent="حمّل الشهادة PDF";if(n)n.textContent="الملف نزل. لو مش لاقيه، شوف التنزيلات في المتصفح.";})' +
+    '.catch(function(){b.disabled=false;b.textContent="حمّل الشهادة PDF";if(n)n.textContent="مش عارف أجهّز الملف على المتصفح ده. اطبع الصفحة كـPDF.";});});' +
+    'if(location.search.indexOf("auto=1")>-1)setTimeout(function(){b.click();},300);' +
+    '})();</script></body></html>';
+}
+
+/* نفس بيانات الشهادة، بس بالشكل اللي الـcanvas بيرسمه: صفوف نصّية وقطع ومتبقي. */
+function certPdfData(rec, num, rowsHtml, chips, left) {
+  const v = function (x) { return String(x == null ? '' : x).trim(); };
+  const at = rec.at ? new Date(rec.at) : null;
+  const fmt = function (d) { return d ? (String(d.getDate()).padStart(2, '0') + ' / ' + String(d.getMonth() + 1).padStart(2, '0') + ' / ' + d.getFullYear()) : ''; };
+  const rows = [];
+  if (v(rec.name)) rows.push(['الاسم', v(rec.name), '']);
+  if (v(rec.model)) rows.push(['العربية', v(rec.model), '']);
+  if (v(rec.plate)) rows.push(['رقم اللوحة', v(rec.plate), 'ltr']);
+  if (at) rows.push(['تاريخ التركيب', fmt(at), 'ltr']);
+  return { num: String(num || ''), rows: rows, chips: chips || [], left: left || null };
 }
 
 async function warrantyList(env) {
