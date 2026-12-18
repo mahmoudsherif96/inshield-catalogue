@@ -2719,7 +2719,7 @@ function headFor(kind, cat, hit, index) {
     material: ['الفيلم — حماية إن شيلد', 'الفيلم اللي بنقصّه على مقاس عربيتك: TPU شفاف بيحمي من الخدوش.'],
     work: ['شغلنا — إن شيلد', 'صور من شغل إن شيلد: كيتات حماية داخلية على عربيات حقيقية.'],
     search: ['بحث قطع الحماية — إن شيلد', 'دوّر على عربيتك أو على قطعة حماية معينة.'],
-    credits: ['حقوق الصور — إن شيلد', 'مصادر الصور المستخدمة على الموقع.']
+    credits: ['حقوق الصور — إن شيلد', 'مصادر صور الكابينة، ورسمات الكيت، وتقييمات العملاء، وأسماء الماركات وشعاراتها.']
   };
   const pair = names[kind.kind === 'section' ? kind.name : 'models'] || names.models;
   return { title: pair[0], desc: pair[1], image: ORIGIN + '/assets/img/og/inshield-share-1200x630.jpg', noindex: kind.kind === 'section' && kind.name === 'search' };

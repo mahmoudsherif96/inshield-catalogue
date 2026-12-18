@@ -42,10 +42,13 @@ function waHref(wa, text) {
 }
 
 function crumb(parts) {
-  /* parts: [[href, ar]...] آخر واحد من غير لينك */
+  /* parts: [[href, ar, i18nKey?]...] آخر واحد من غير لينك.
+     المفتاح اختياري: لو موجود، العنصر بياخد data-i18n فالعميل بيترجمه مع باقي
+     الصفحة. الصفحات اللي العميل بيرسمها بنفسه مش محتاجة المفتاح. */
   return '<nav class="crumb">' + parts.map((p, i) => {
     const sep = i ? '<span>›</span>' : '';
-    return sep + (p[0] ? '<a href="' + esc(p[0]) + '">' + esc(p[1]) + '</a>' : '<span>' + esc(p[1]) + '</span>');
+    const attr = p[2] ? ' data-i18n="' + esc(p[2]) + '"' : '';
+    return sep + (p[0] ? '<a href="' + esc(p[0]) + '"' + attr + '>' + esc(p[1]) + '</a>' : '<span' + attr + '>' + esc(p[1]) + '</span>');
   }).join('') + '</nav>';
 }
 
@@ -339,6 +342,55 @@ function materialBlock(cat) {
   );
 }
 
+/* ---------- حقوق الصور: صفحة مصادر حقيقية، مش سطر فاضي ---------- */
+const CRED_SECTIONS = [
+  ['cred.cabin.h', [
+    'cred.cabin.1',
+    'cred.cabin.2',
+    'cred.cabin.3',
+    'cred.cabin.4'
+  ]],
+  ['cred.draw.h', ['cred.draw.1', 'cred.draw.2']],
+  ['cred.rev.h', ['cred.rev.1']],
+  ['cred.mark.h', ['cred.mark.1', 'cred.mark.2']]
+];
+const CRED_AR = {
+  'cred.cabin.h': 'صور الكابينة',
+  'cred.cabin.1': 'صور رسمية من مكاتب الصحافة بتاعة المصنّعين: BMW PressClub، أودي، ستيلانتس (بيجو وسيتروين وأوبل وجيب)، سكودا، رينو، مرسيدس-بنز، جنرال موتورز وكاديلاك، إم جي، إكسيد، جاك.',
+  'cred.cabin.2': 'ألبومات صور من مواقع سيارات صينية، وأشهرها Autohome (汽车之家)، وكمان صور من زيج ويلز.',
+  /* CC BY-SA بيطلب إن الترخيص نفسه يبقى لينك، والليسنك بيتكتب HTML لأن
+     data-i18n بيستبدل النص كله ويمسح أي لينك جواه. */
+  'cred.cabin.3': 'صور من ويكيميديا كومنز بترخيص <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>، وأصحابها مذكورين في سجل الصور بتاعنا، ومنهم Tokumeigakarinoaoshima و Vauxford.',
+  'cred.cabin.4': 'كل صورة عندنا ليها مصدرها مكتوب جنبها في السجل. لو حابب تعرف مصدر صورة معينة، قولنا اسم العربية وهنقولك.',
+  'cred.draw.h': 'رسمة الكيت',
+  'cred.draw.1': 'الرسمات اللي على صفحات العربيات شغل إن شيلد: بنرسمها على شيتات كيتات المورد Sphinx365 Egypt.',
+  'cred.draw.2': 'القطع والأرقام من شيت المورد زي ما هي، والرسم والتلوين والترتيب والتسميات شغل إن شيلد.',
+  'cred.rev.h': 'تقييمات العملاء',
+  'cred.rev.1': 'الآراء اللي على الموقع آراء عملاء حقيقيين على خرائط Google، منشورة زي ما كتبوها من غير تعديل ولا قص. بنعرض اللي منها فيه كلام مكتوب.',
+  'cred.mark.h': 'أسماء الماركات وشعاراتها',
+  'cred.mark.1': 'أسماء الماركات وشعاراتها ملك أصحابها، ومستعملة هنا للتعريف بالعربية اللي بنجهزلها الكيت بس.',
+  'cred.mark.2': 'مفيش بينا وبين أي ماركة علاقة رعاية أو اعتماد، ومفيش ماركة بتراجع أو بتقر الموقع ده.'
+};
+function creditsBlock() {
+  const HTML_KEYS = { 'cred.cabin.3': 1 };
+  const body = CRED_SECTIONS.map(function (sec) {
+    const h = sec[0];
+    const items = sec[1].map(function (k) {
+      if (HTML_KEYS[k]) return '<li><span data-i18n-html="' + k + '">' + CRED_AR[k] + '</span></li>';
+      return '<li><span data-i18n="' + k + '">' + esc(CRED_AR[k]) + '</span></li>';
+    }).join('');
+    return '<div class="m-head"><h2 data-i18n="' + h + '">' + esc(CRED_AR[h]) + '</h2></div>' +
+      '<ul class="cred-list">' + items + '</ul>';
+  }).join('');
+  return pageOpen(
+    crumb([['/', 'الرئيسية', 'crumb.home'], [null, 'حقوق الصور', 'cred.h1']]) +
+    '<div class="m-head"><h1 data-i18n="cred.h1">حقوق الصور</h1></div>' +
+    '<p class="cred-intro" data-i18n="cred.intro">الصور اللي على الموقع جاية من مصادر مختلفة، وده بيان بها.</p>' +
+    body +
+    '<p class="ap-back"><a href="/">الرئيسية</a> · <a href="/models">كل الموديلات</a></p>'
+  );
+}
+
 function simpleBlock(title, line, crumbName, links) {
   return pageOpen(
     crumb([['/', 'الرئيسية'], [null, crumbName]]) +
@@ -367,8 +419,7 @@ export function buildSsr(opts) {
         '<p class="ap-back"><a href="/models">كل الموديلات</a> · <a href="/brands">كل الماركات</a></p>');
       if (kind.name === 'search') return simpleBlock('بحث قطع الحماية — إن شيلد', 'دوّر على عربيتك أو على قطعة حماية معينة.', 'بحث',
         '<p class="ap-back"><a href="/models">كل الموديلات</a> · <a href="/brands">كل الماركات</a></p>');
-      if (kind.name === 'credits') return simpleBlock('حقوق الصور — إن شيلد', 'مصادر الصور المستخدمة على الموقع.', 'حقوق الصور',
-        '<p class="ap-back"><a href="/">الرئيسية</a></p>');
+      if (kind.name === 'credits') return creditsBlock();
     }
   } catch (e) { return ''; }
   return '';

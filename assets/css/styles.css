@@ -4572,3 +4572,12 @@ body.has-pagebg { background: transparent; }
   #view-home .hslider.is-two .hs-slides { height: clamp(320px, 105vw, 470px) !important; }
   #view-home .hslider.is-two .hs-body { padding-bottom: 18px; }
 }
+
+/* ---------- حقوق الصور ---------- */
+.cred-intro { color: var(--muted); font-size: var(--t3); margin: 0 0 6px; max-width: 68ch; }
+.cred-list { list-style: none; margin: 0 0 22px; padding: 0; max-width: 68ch; }
+.cred-list li { position: relative; padding: 9px 0 9px 0; padding-inline-start: 18px;
+  border-bottom: 1px solid rgba(255,255,255,.07); font-size: var(--t3); line-height: 1.65; color: var(--text); }
+.cred-list li:last-child { border-bottom: 0; }
+.cred-list li::before { content: ""; position: absolute; inset-inline-start: 0; top: 17px;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--green-soft); }
