@@ -4855,25 +4855,6 @@ async function handleRequest(request, env, ctx) {
       if (path === '/garage.js') {
         return new Response(GARAGE_JS, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'no-store' } });
       }
-      /* صفحة اختبار مؤقتة: نفس طريقة صفحة الشهادة بالحرف - الملف بيتجهز وقت
-         التحميل والزرار رابط عادي - عشان تتجرب من غير تسجيل دخول. بتتشال بعد
-         الاختبار. */
-      if (path === '/cert-test') {
-        const demo = {
-          num: '482913',
-          rows: [['الاسم', 'تجربة ديمو'], ['العربية', 'Mercedes-Benz G-Class 2025-2027'], ['رقم اللوحة', 'ABC 123', 'ltr'], ['تاريخ التركيب', '18 / 12 / 2026', 'ltr']],
-          chips: ['الشاشة الرئيسية', 'الكونسول الوسطي', 'التابلوه', 'تريم الطارة', 'إضاءة الصالون', 'المقاعد'],
-          left: { y: 4, m: 6, pct: 90 }
-        };
-        const body = '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>اختبار</title>' +
-          '<style>body{font-family:system-ui,Tahoma;padding:20px}a{display:inline-block;padding:12px 22px;border-radius:12px;background:#1f8b45;color:#fff;text-decoration:none;font-weight:700}</style></head><body>' +
-          '<p id="note">بيتجهز…</p><a id="pdfbtn" href="#">حمّل الشهادة PDF</a>' +
-          '<script src="/cert-pdf.js"></script><script>var D=' + JSON.stringify(demo) + ';' +
-          '(function(){var a=document.getElementById("pdfbtn"),n=document.getElementById("note");' +
-          'try{var r=window.inShieldCertPdfUrl(D);a.href=r.url;a.setAttribute("download","warranty-"+D.num+".pdf");' +
-          'n.textContent="جاهز: "+r.bytes+" بايت";}catch(e){n.textContent="خطأ: "+((e&&e.stack)||e);}})();</script></body></html>';
-        return new Response(body, { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow' } });
-      }
       if (path === '/cert-pdf.js') {
         return new Response(CERT_PDF_JS, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
       }
