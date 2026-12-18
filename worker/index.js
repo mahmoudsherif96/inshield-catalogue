@@ -1464,7 +1464,11 @@ function withSiteName(html) {
     '@type': 'WebSite',
     name: 'InShield',
     alternateName: ['إن شيلد', 'انشيلد', 'Inshield protection'],
-    url: SITE_ORIGIN + '/'
+    url: SITE_ORIGIN + '/',
+    sameAs: [
+      'https://www.facebook.com/p/InShield-61587529083093/',
+      'https://www.instagram.com/inshield_auto/'
+    ]
   }).replace(/</g, '\\u003c') + '</script>';
   return html.replace('</head>', () => block + '\n</head>');
 }
