@@ -3401,7 +3401,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
         <div><label for="wplate">رقم اللوحة <span class="muted">(اختياري)</span></label><input id="wplate" maxlength="20"></div>
         <div><label for="wmodel">العربية</label><input id="wmodel" maxlength="80" list="wmodels"><datalist id="wmodels"></datalist></div>
       </div>
-      <div><label for="wpieces">القطع اللي اتركبت <span class="muted">(اختياري)</span></label><input id="wpieces" maxlength="300" placeholder="الشاشة، الكنسول، التابلوه…"></div>
+      <div><label for="wpieces">القطع اللي اتركبت <span class="muted">(اختياري)</span></label><input id="wpieces" maxlength="300" placeholder="الشاشة، الكنسول، العدادات…"></div>
       <p class="err" id="werr"></p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
         <button class="primary" id="wadd" type="submit">أضف السجل</button>
