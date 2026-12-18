@@ -8,7 +8,6 @@
    Storage: KV namespace bound as CATALOGUE_KV (keys: live:v1, draft:v1, img:<file>).
 */
 import { loginPage, panelPage, LOGIN_JS, PANEL_JS, WARRANTY_JS, GARAGE_JS } from './ui.js';
-import { CERT_PDF_JS } from './certpdf.js';
 import { piecesPhrase, homeBlocks, fillHome } from './ssr.js';
 import { validateSlides, replaceSlider, KINDS as SLIDE_KINDS, MAX_SLIDES } from './slides.js';
 import { validateFaq, replaceFaq, MAX_FAQ } from './faq.js';
@@ -4855,9 +4854,6 @@ async function handleRequest(request, env, ctx) {
       if (path === '/garage.js') {
         return new Response(GARAGE_JS, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'no-store' } });
       }
-      if (path === '/cert-pdf.js') {
-        return new Response(CERT_PDF_JS, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
-      }
       if (path === '/warranty-check.js') {
         return new Response(WARRANTY_JS, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'no-store' } });
       }
@@ -5021,7 +5017,11 @@ function warrantyCertPage(rec, origin) {
     '.foot{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px 16px 18px;font-size:12px;color:#4c6a58;line-height:1.8}' +
     '.foot b{color:#12211a;font-size:13px;white-space:nowrap}' +
     '.noprint{max-width:430px;margin:16px auto 0;text-align:center}.noprint button{font:inherit;padding:12px 22px;border-radius:12px;border:0;background:#1f8b45;color:#fff;font-weight:700;cursor:pointer}' +
-    '@media print{body{background:#fff;padding:0}.card{box-shadow:none;max-width:100%}.noprint{display:none}}' +
+    '@page{size:A4;margin:10mm}' +
+    '@media print{html,body{background:#fff !important;padding:0 !important;margin:0 !important}' +
+    'body>*:not(.card){display:none !important}' +
+    '.card{box-shadow:none !important;max-width:100% !important;border-radius:0 !important;width:100% !important;margin:0 !important}' +
+    '.noprint{display:none !important}}' +
     '</style></head><body>' +
     '<div class="card">' +
     '<div class="band"><span class="pill">ضمان 5 سنين</span><img src="' + e(origin) + '/assets/img/logo-lock.png" alt="InShield"><span style="width:' + '96' + 'px"></span></div>' +
@@ -5034,25 +5034,10 @@ function warrantyCertPage(rec, origin) {
       '<div style="text-align:start"><div class="lbl">فاضل من الضمان</div><div class="rest">' + left.y + ' سنين و ' + left.m + ' شهر</div></div></div></div>' : '') +
     '</div>' +
     '<div class="foot"><b>InShield · إن شيلد</b><span>الضمان بيغطي عيب التركيب أو عيب الخامة. رقم العربية ورقم الضمان هما اللي بيتحققوا بيهم.</span></div>' +
-    '</div><div class="noprint"><a id="pdfbtn" href="#" role="button" style="display:inline-block;padding:12px 22px;border-radius:12px;background:#1f8b45;color:#fff;font-weight:700;text-decoration:none">حمّل الشهادة PDF</a>' +
-    '<p class="muted" id="pdfnote" style="font-size:12px;color:#4c6a58;margin-top:8px">ملف PDF صفحة واحدة A4، ينفع يتبعت أو يطبع زي ما هو.</p>' +
-    '<button type="button" onclick="window.print()" style="background:none;border:0;color:#4c6a58;font:inherit;font-size:12px;margin-top:6px;cursor:pointer;text-decoration:underline">أو اطبع الصفحة</button>' +
-    '<div style="margin-top:8px"><a id="pdflink" hidden target="_blank" rel="noopener" style="color:#1f8b45;font-weight:700;font-size:13px">افتح الملف</a></div></div>' +
-    '<script src="/cert-pdf.js"></script>' +
-    '<script>var CERT_DATA=' + JSON.stringify(certPdfData(rec, num, rows, chips, left)).replace(/</g, '\\u003c') + ';' +
-    '(function(){' +
-    'var a=document.getElementById("pdfbtn"),n=document.getElementById("pdfnote");' +
-    'if(!a)return;' +
-    'function prep(){' +
-    'try{var r=window.inShieldCertPdfUrl(CERT_DATA,document.querySelector(".band img"));' +
-    'a.href=r.url;a.setAttribute("download","warranty-"+String(CERT_DATA.num||"")+".pdf");a.dataset.bytes=r.bytes;' +
-    'if(n)n.textContent="الملف جاهز - "+Math.round(r.bytes/1024)+" كيلو، صفحة A4 واحدة.";' +
-    'if(location.search.indexOf("auto=1")>-1){setTimeout(function(){a.click();},150);}' +
-    '}catch(e){if(n)n.textContent="مش عارف أجهّز الملف على المتصفح ده: "+((e&&e.message)||e);}' +
-    '}' +
-    'var img=document.querySelector(".band img");' +
-    'if(img&&!img.complete){img.addEventListener("load",prep);img.addEventListener("error",prep);}else{prep();}' +
-    '})();</script></body></html>';
+    '</div><div class="noprint">' +
+    '<button id="pdfbtn" type="button" onclick="window.print()" style="font:inherit;padding:12px 22px;border-radius:12px;border:0;background:#1f8b45;color:#fff;font-weight:700;cursor:pointer">حفظ الشهادة PDF</button>' +
+    '<p class="muted" style="font-size:12px;color:#4c6a58;margin-top:8px">هتفتح شاشة الطباعة: اختار «حفظ PDF» أو «طبع»، والورقة A4 وبس الشهادة اللي هتطلع.</p></div>' +
+    '</body></html>';
 }
 
 /* رقم الضمان والمتبقي منه: مصدر واحد، الصفحة والقايمة بياخدوا منه. */

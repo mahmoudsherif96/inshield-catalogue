@@ -1859,7 +1859,7 @@ function paintWarranty(){
   tb.innerHTML=W.items.map(function(x,i){
     var d=x.at?new Date(x.at).toLocaleDateString('ar-EG'):'—';
     return '<tr><td dir="ltr">'+h(d)+'</td><td>'+h(x.name||'')+'</td><td dir="ltr">'+h(x.phone||'')+'</td><td>'+h(x.plate||'')+'</td><td>'+h(x.model||'')+'</td><td class="muted">'+h(x.pieces||'')+'</td>'+
-      '<td style="white-space:nowrap"><a class="ghost" href="/api/admin/warranty/cert?id='+encodeURIComponent(x.id)+'" target="_blank" rel="noopener" style="text-decoration:none;padding:6px 10px;border:1px solid var(--line2);border-radius:8px;font-size:12px">الشهادة</a> <a class="ghost" href="/api/admin/warranty/cert?id='+encodeURIComponent(x.id)+'&auto=1" target="_blank" rel="noopener" style="text-decoration:none;padding:6px 10px;border:1px solid var(--line2);border-radius:8px;font-size:12px">PDF</a> <button class="ghost" data-wedit="'+i+'" type="button">تعديل</button> <button class="ghost" data-wdel="'+i+'" type="button">حذف</button></td></tr>';
+      '<td style="white-space:nowrap"><a class="ghost" href="/api/admin/warranty/cert?id='+encodeURIComponent(x.id)+'" target="_blank" rel="noopener" style="text-decoration:none;padding:6px 10px;border:1px solid var(--line2);border-radius:8px;font-size:12px">الشهادة</a>  <button class="ghost" data-wedit="'+i+'" type="button">تعديل</button> <button class="ghost" data-wdel="'+i+'" type="button">حذف</button></td></tr>';
   }).join('');
   [].forEach.call(tb.querySelectorAll('[data-wedit]'),function(b){b.addEventListener('click',function(){
     var x=W.items[+b.getAttribute('data-wedit')];if(!x)return;
@@ -1871,25 +1871,6 @@ function paintWarranty(){
     document.getElementById('wpieces').value=x.pieces||'';
     document.getElementById('wadd').textContent='احفظ التعديل';
     document.getElementById('wcancel').hidden=false;
-  });});
-  [].forEach.call(tb.querySelectorAll('[data-wpdf]'),function(b){b.addEventListener('click',function(){
-    var x=W.items[+b.getAttribute('data-wpdf')];if(!x)return;
-    if(!x.pdf){toast('بيانات الشهادة مش جاهزة');return;}
-    var bytes;
-    try{
-      if(!window.inShieldCertPDFSync){return whenCertReady(function(){b.click();});}
-      bytes=window.inShieldCertPDFSync(x.pdf);
-    }catch(e){toast('مش عارف أجهّز الملف: '+((e&&e.message)||e));return;}
-    try{
-      var blob=new Blob([bytes],{type:'application/pdf'});
-      var url=URL.createObjectURL(blob);
-      var a=document.createElement('a');a.href=url;a.download='warranty-'+String(x.pdf.num||'')+'.pdf';
-      document.body.appendChild(a);a.click();
-      setTimeout(function(){a.remove();URL.revokeObjectURL(url);},4000);
-      toast('الملف نزل — '+Math.round(bytes.length/1024)+' كيلو');
-    }catch(e2){
-      try{window.open('/api/admin/warranty/cert?id='+encodeURIComponent(x.id),'_blank','noopener');toast('المتصفح منع التنزيل، فتحت الشهادة في تاب');}catch(e3){toast('مش عارف أنزّل الملف على المتصفح ده');}
-    }
   });});
   [].forEach.call(tb.querySelectorAll('[data-wdel]'),function(b){b.addEventListener('click',async function(){
     var x=W.items[+b.getAttribute('data-wdel')];if(!x)return;
@@ -2371,22 +2352,6 @@ document.getElementById('balloff').addEventListener('click',async function(){
 
 /* ---------- الأقسام ---------- */
 var SE={items:[],edit:null,imgs:[]};
-/* سكربت الشهادة بيتحمّل مع صفحة اللوحة نفسها. لو لسه ما وصلش وقت الضغط،
-   بنستنى تحميله ونكمّل - زرار بيقول «استنى» زرار مش شغّال. */
-function whenCertReady(cb){
-  if(window.inShieldCertPDFSync){cb();return;}
-  var tag=document.querySelector('script[src="/cert-pdf.js"]');
-  if(tag){
-    tag.addEventListener('load',function(){cb();},{once:true});
-    tag.addEventListener('error',function(){toast('سكربت الملف مش بيحمّل - حدّث الصفحة');},{once:true});
-    return;
-  }
-  var sc=document.createElement('script');
-  sc.src='/cert-pdf.js';
-  sc.onload=cb;
-  sc.onerror=function(){toast('سكربت الملف مش بيحمّل - حدّث الصفحة');};
-  document.head.appendChild(sc);
-}
 /* الكتالوج: كل موديل في شاشة واحدة، بحث محلي فوري، سعر وحالة على الصف. */
 var CX={rows:[],cap:200};
 async function loadCatalogue(){
@@ -3797,6 +3762,5 @@ border-radius:12px;padding:10px;background:var(--panel)}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="/cert-pdf.js"></script>
 <script src="/admin-panel.js" defer></script></body></html>`;
 }
