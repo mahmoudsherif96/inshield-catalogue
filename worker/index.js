@@ -1559,7 +1559,7 @@ async function api(request, env, url) {
       const files = [{ path: 'assets/data/admin-models.json', content: JSON.stringify({ version: 1, updated: new Date().toISOString(), models: kept }, null, 2) + '\n' }];
       if (gone && gone.file && !kept.some((r) => r.file === gone.file)) files.push({ path: 'assets/img/pages/' + gone.file, content: null });
       try { commit = await commitFiles(env, 'InShield admin: remove ' + (gone && gone.name ? gone.name : handle) + ' from the catalogue', files); }
-      catch (e) { commitError = String((e && e.message) || e); }
+      catch (e) { commitError = String((e && e.message) || e); await env.__kvRestore(); }
     }
     if (inPending) {
       live.models = live.models.filter((r) => r.handle !== handle);
@@ -1603,7 +1603,7 @@ async function api(request, env, url) {
     await writePublished(env, { models: pubModels });
     let commit = null, commitError = null;
     try { commit = await commitFiles(env, 'InShield admin: add ' + names + ' (panel)', files); }
-    catch (e) { commitError = String((e && e.message) || e); }
+    catch (e) { commitError = String((e && e.message) || e); await env.__kvRestore(); }
     /* live:v1 بيفضل بيتكتب كنسخة سريعة، والديبلوي بيمسحه زي ما كان */
     const live = await readLive(env);
     for (const r of draft.models) if (!live.models.some((x) => x.handle === r.handle)) live.models.push(r);
@@ -1706,10 +1706,10 @@ async function api(request, env, url) {
           { path: 'assets/data/theme.json', content: JSON.stringify(doc, null, 2) + '\n' }
         ]);
       } catch (e) {
-        commitError = String((e && e.message) || e);
+        commitError = String((e && e.message) || e); await env.__kvRestore();
       }
     } else {
-      commitError = 'توكن GitHub مش متظبط، فالنسخة في الريبو ما اتكتبتش';
+      commitError = 'توكن GitHub مش متظبط، فالنسخة في الريبو ما اتكتبتش'; await env.__kvRestore();
     }
     return jsonResp({ ok: true, commit, commitError, tokens, publishedAt: doc.updated });
   }
@@ -1840,9 +1840,10 @@ async function api(request, env, url) {
     catch (e) {
       /* الشرائح اتنشرت في التخزين خلاص، فالكوميت هنا مرآة: فشله ما بيوقفش النشر. */
       console.error('slides publish commit failed: ' + String((e && e.message) || e));
-      commitError = String((e && e.message) || e);
+      commitError = String((e && e.message) || e); await env.__kvRestore();
     }
-    if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('slides:draft');
+    /* المسودة بتتمسح بس لما الكوميت ينجح: لو النشر رجع، المسودة لازم ترجع معاه. */
+    if (!commitError && env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('slides:draft');
     return jsonResp({ ok: true, commit: commit, commitError: commitError, slides: slides, publishedAt: doc.updated });
   }
 
@@ -1932,8 +1933,9 @@ async function api(request, env, url) {
     await writePublished(env, { gallery: doc });
     let commit = null, commitError = null;
     try { commit = await commitFiles(env, 'InShield admin: سابقة الأعمال من اللوحة', files); }
-    catch (e) { commitError = String((e && e.message) || e); }
-    if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('gallery:draft');
+    catch (e) { commitError = String((e && e.message) || e); await env.__kvRestore(); }
+    /* المسودة بتتمسح بس لما الكوميت ينجح: لو النشر رجع، المسودة لازم ترجع معاه. */
+    if (!commitError && env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('gallery:draft');
     return jsonResp({ ok: true, commit: commit, commitError: commitError, items: items, publishedAt: doc.updated });
   }
 
@@ -2028,8 +2030,9 @@ async function api(request, env, url) {
       commit = await commitFiles(env, 'InShield admin: قطع الكيت من اللوحة (' + done.length + ')', [
         { path: 'assets/data/catalogue.json', content: JSON.stringify(repoCat, null, 1) + '\n' }
       ]);
-    } catch (e) { commitError = String((e && e.message) || e); }
-    if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('pieces:draft');
+    } catch (e) { commitError = String((e && e.message) || e); await env.__kvRestore(); }
+    /* المسودة بتتمسح بس لما الكوميت ينجح: لو النشر رجع، المسودة لازم ترجع معاه. */
+    if (!commitError && env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('pieces:draft');
     return jsonResp({ ok: true, commit: commit, commitError: commitError, rows: done, publishedAt: when });
   }
 
@@ -2125,8 +2128,9 @@ async function api(request, env, url) {
       }
       files.push({ path: PHOTO_LEDGER, content: JSON.stringify(ledger, null, 2) + '\n' });
       commit = await commitFiles(env, 'InShield admin: صور صالون من اللوحة (' + done.length + ')', files);
-    } catch (e) { commitError = String((e && e.message) || e); }
-    if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('photo:draft');
+    } catch (e) { commitError = String((e && e.message) || e); await env.__kvRestore(); }
+    /* المسودة بتتمسح بس لما الكوميت ينجح: لو النشر رجع، المسودة لازم ترجع معاه. */
+    if (!commitError && env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('photo:draft');
     return jsonResp({ ok: true, commit: commit, commitError: commitError, rows: done, publishedAt: when });
   }
 
@@ -2182,7 +2186,7 @@ async function api(request, env, url) {
       commit = await commitFiles(env, 'InShield admin: أقسام الرئيسية من اللوحة', [
         { path: 'assets/data/home.json', content: JSON.stringify(doc, null, 2) + '\n' }
       ]);
-    } catch (e) { commitError = String((e && e.message) || e); }
+    } catch (e) { commitError = String((e && e.message) || e); await env.__kvRestore(); }
     return jsonResp({ ok: true, commit: commit, commitError: commitError, sections: Object.keys(sections), publishedAt: doc.updatedAt });
   }
 
@@ -2267,8 +2271,9 @@ async function api(request, env, url) {
     await writePublished(env, { reviews: built.reviewsJson });
     let commit = null, commitError = null;
     try { commit = await commitFiles(env, 'InShield admin: التقييمات من اللوحة', files); }
-    catch (e) { commitError = String((e && e.message) || e); }
-    if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('reviews:draft');
+    catch (e) { commitError = String((e && e.message) || e); await env.__kvRestore(); }
+    /* المسودة بتتمسح بس لما الكوميت ينجح: لو النشر رجع، المسودة لازم ترجع معاه. */
+    if (!commitError && env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('reviews:draft');
     return jsonResp({ ok: true, commit: commit, commitError: commitError, aggregate: aggregate, cards: cards.length, publishedAt: new Date().toISOString() });
   }
 
@@ -2377,8 +2382,9 @@ async function api(request, env, url) {
       commit = await commitFiles(env, 'InShield admin: الأكثر مبيعاً وقسم الكهربا من اللوحة', [
         { path: 'assets/data/catalogue.json', content: JSON.stringify(repoCat, null, 1) + '\n' }
       ]);
-    } catch (e) { commitError = String((e && e.message) || e); }
-    if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('featured:draft');
+    } catch (e) { commitError = String((e && e.message) || e); await env.__kvRestore(); }
+    /* المسودة بتتمسح بس لما الكوميت ينجح: لو النشر رجع، المسودة لازم ترجع معاه. */
+    if (!commitError && env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('featured:draft');
     return jsonResp({ ok: true, commit: commit, commitError: commitError, publishedAt: when, featured: payload.featured.length, electric: payload.electric.length });
   }
 
@@ -2962,8 +2968,59 @@ async function handleRequest(request, env, ctx) {
     }
 }
 
+/* ================= حارس النشر: كوميت فاشل = نشر فاشل =================
+   اللوحة بتنشر في التخزين (KV) الأول عشان التغيير يبان فورًا، وبعدين بتعمل
+   كوميت في الريبو عشان الديبلوي الجاي ما يرجّعهوش. لما الكوميت يفشل (توكن
+   بايظ 401 مثلًا) كان التغيير بيفضل في التخزين: الموقع صح، والريبو مش متزامن،
+   وأول ديبلوي بيرجّع كل حاجة من غير ما حد ياخد باله، واللوحة بتقول «تم».
+
+   الحارس ده بياخد نسخة من كل قيمة في التخزين قبل ما الطلب يكتبها، ولو الكوميت
+   فشل بيرجّعها زي ما كانت. يعني توكن بايظ بيبان كـ«النشر فشل»، مش كـ«اتحفظ».
+   القراءة والكتابة في الطلب الواحد بس؛ مفيش حالة مشتركة بين الطلبات. */
+function kvJournal(env) {
+  const orig = env && env.CATALOGUE_KV;
+  if (!orig) return { env, restore: async () => false };
+  const saved = new Map();
+  const note = async (k) => {
+    if (saved.has(k)) return;
+    try { saved.set(k, await orig.get(k)); } catch (e) { saved.set(k, null); }
+  };
+  const wrapped = {
+    get: (k, ...a) => orig.get(k, ...a),
+    getWithMetadata: (k, ...a) => orig.getWithMetadata(k, ...a),
+    list: (o) => orig.list(o),
+    put: async (k, v, ...a) => { await note(k); return orig.put(k, v, ...a); },
+    delete: async (k, ...a) => { await note(k); return orig.delete(k, ...a); }
+  };
+  const restore = async () => {
+    let n = 0;
+    for (const [k, v] of saved) {
+      try {
+        if (v === null || v === undefined) await orig.delete(k);
+        else await orig.put(k, v);
+        n++;
+      } catch (e) {}
+    }
+    saved.clear();
+    return n > 0;
+  };
+  /* الحارس نفسه بيتقرا من env، لأن مسارات اللوحة في دالة تانية مش شايفة المتغير
+     المحلي في fetch. */
+  const proxied = new Proxy(env, {
+    get(t, k) {
+      if (k === 'CATALOGUE_KV') return wrapped;
+      if (k === '__kvRestore') return restore;
+      return t[k];
+    }
+  });
+  return { env: proxied, restore };
+}
+
 export default {
   async fetch(request, env, ctx) {
+    /* كل كتابة تخزين في الطلب ده محفوظة، ولو الكوميت فشل بترجع زي ما كانت. */
+    const __j = kvJournal(env);
+    env = __j.env;
     return withSecurityHeaders(await handleRequest(request, env, ctx));
   }
 };
