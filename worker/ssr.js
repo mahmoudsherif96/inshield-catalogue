@@ -172,7 +172,7 @@ function modelBlock(brand, model, cards, wa) {
     : '';
 
   const handle = model.handle || '';
-  const card = handle && cards && cards.has(handle) ? '/assets/img/cards/' + handle + '.webp?v=3' : '';
+  const card = handle && cards && cards.has(handle) ? '/assets/img/cards/' + handle + '.webp?v=4' : '';
   const photo = model.interior ? '/' + String(model.interior).replace(/^\/+/, '') : '';
   /* عربية من غير صورة صالون: صورتها من برّه هي اللي بتقف في المكان، ومكتوب
      تحتها «العربية» مش «الصالون»، عشان حد ما يقراهاش على إنها الكابينة. */
@@ -456,7 +456,7 @@ export function homeBlocks(opts) {
     const yrs = yearsText(m);
     const ar = esc(nameAr(b, m));
     return '<article class="feat-card is-photo ssr-card">' +
-      '<a class="fc-img" href="' + href + '"><img loading="lazy" decoding="async" src="/assets/img/cards/' + esc(handle) + '.webp?v=3" alt="' + ar + '"></a>' +
+      '<a class="fc-img" href="' + href + '"><img loading="lazy" decoding="async" src="/assets/img/cards/' + esc(handle) + '.webp?v=4" alt="' + ar + '"></a>' +
       '<div class="fc-body"><a class="fc-name" href="' + href + '">' + ar + '</a>' +
       '<span class="fc-ar" dir="ltr">' + esc(nameEn(b, m)) + '</span>' +
       (yrs ? '<span class="fc-years">' + esc(yrs) + '</span>' : '') + '</div></article>';

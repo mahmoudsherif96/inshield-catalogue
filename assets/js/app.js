@@ -3566,7 +3566,7 @@
     var cardH = ent.handle || String(pg.png).replace(/\.webp$/i, '');
     if (!forceFull && ent.card && cardH) {
       return '<img class="km-page is-full' + (extra ? ' ' + extra : '') + '" src="/assets/img/cards/' + esc(cardH) +
-        '.webp?v=3" alt="" loading="lazy" decoding="async" data-pgfail="1">';
+        '.webp?v=4" alt="" loading="lazy" decoding="async" data-pgfail="1">';
     }
     if (ent.cardFail) return '';
     /* الكارت بيوري الرسم بس: حدود الرسم محسوبة لكل صفحة (ab = من فوق،
