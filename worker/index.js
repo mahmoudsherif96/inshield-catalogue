@@ -201,6 +201,7 @@ export const ROUTE_PERMS = {
   'GET warranty/cert': ['cars.edit'],
   'GET numbers': ['views.read'],
   'GET prices': ['cars.edit'],
+  'POST prices/off': ['cars.edit'],
   'POST prices/save': ['cars.edit'],
   'GET sections': ['sections.edit'],
   'POST sections/save': ['sections.edit'],
@@ -1480,9 +1481,12 @@ function sectionBodyHtml(s, en, wa) {
 
 /* أسعار الموديلات: {handle: {v, show}}. مفتاح مقفول = السطر مش موجود خالص. */
 async function readPrices(env) {
-  try { const d = await kvJson(env, 'prices:v1'); return d && d.handles ? d : { version: 1, handles: {} }; }
-  catch (e) { return { version: 1, handles: {} }; }
+  try { const d = await kvJson(env, 'prices:v1'); return d && d.handles ? d : { version: 1, handles: {}, allOff: false }; }
+  catch (e) { return { version: 1, handles: {}, allOff: false }; }
 }
+/* المفتاح الكبير بيقفل كل الأسعار على الموقع مرة واحدة. القيم نفسها ما بتتمسحش:
+   القفل بيخفي، والفتح بيرجّع نفس الأرقام. */
+function pricesHidden(doc) { return !!(doc && doc.allOff); }
 function priceLine(p, en) {
   if (!p || p.show === false) return '';
   const v = String(p.v || '').trim();
@@ -2521,7 +2525,17 @@ async function api(request, env, url) {
      صفحة الموديل على السيرفر، والـJSON اللي الأبلكيشن بيقراه. */
   if (path === 'prices' && method === 'GET') {
     const doc = await readPrices(env);
-    return jsonResp({ ok: true, prices: doc.handles || {} });
+    return jsonResp({ ok: true, prices: doc.handles || {}, allOff: !!doc.allOff });
+  }
+  if (path === 'prices/off' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    let body = {};
+    try { body = await request.json(); } catch (e) {}
+    const doc = await readPrices(env);
+    doc.allOff = !!(body && body.allOff);
+    await env.CATALOGUE_KV.put('prices:v1', JSON.stringify({ version: 1, updatedAt: new Date().toISOString(), handles: doc.handles || {}, allOff: doc.allOff }));
+    const withValue = Object.keys(doc.handles || {}).filter(function (k) { return String((doc.handles[k] || {}).v || '').trim(); }).length;
+    return jsonResp({ ok: true, allOff: doc.allOff, count: withValue });
   }
   if (path === 'prices/save' && method === 'POST') {
     if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
@@ -4424,7 +4438,7 @@ async function serveRoute(env, request, url, memo) {
   const _pd = await readPrices(env);
   const _pk = hit && hit.model ? (hit.model.handle || hit.model.id) : '';
   const _p = _pk ? (_pd.handles || {})[_pk] : null;
-  const _price = (_p && _p.show !== false && String(_p.v || '').trim()) ? ('السعر: ' + String(_p.v).trim()) : '';
+  const _price = (!pricesHidden(_pd) && _p && _p.show !== false && String(_p.v || '').trim()) ? ('السعر: ' + String(_p.v).trim()) : '';
   const block = buildSsr({ kind, cat, hit, cards: await cardSet(env, request), wa: await waDigits(env, request), price: _price });
   if (block) {
     html = html.replace('<section id="view-home">', '<section id="view-home" hidden>');
@@ -4569,7 +4583,7 @@ async function handleRequest(request, env, ctx) {
       if (path === '/api/warranty/check') return await warrantyCheckApi(request, env);
       if (path === '/assets/data/prices.json') {
         const pd = await readPrices(env);
-        return new Response(JSON.stringify({ handles: pd.handles || {} }), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-cache' } });
+        return new Response(JSON.stringify({ handles: pd.handles || {}, allOff: !!pd.allOff }), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-cache' } });
       }
       if (path.startsWith('/api/admin/')) return await api(request, env, url);
       if (path === '/api/view' && request.method === 'POST') return await recordView(request, env, ctx);

@@ -1801,10 +1801,13 @@ async function loadWarranty(){
 
 /* أسعار الموديلات في شاشة العربيات: كل صف فيه خانة سعر ومفتاح عرض. السعر
    بيتحفظ لحاله (نداء واحد لكل تعديل)، والقيمة بتفضل متخزنة لو المفتاح اتقفل. */
-var PR={};
+var PR={};var PRICE_OFF=false;
 async function loadPrices(){
   var j;try{j=await api('prices');}catch(e){j=null;}
   PR=(j&&j.ok&&j.prices)?j.prices:{};
+  PRICE_OFF=!!(j&&j.allOff);
+  var st=document.getElementById('pricesState');if(st)st.textContent=PRICE_OFF?'كل الأسعار مقفولة على الموقع':'الأسعار بتظهر حسب كل صف';
+  var st2=document.getElementById('spricesState');if(st2)st2.textContent=st?st.textContent:'';
   paintModelTable();
 }
 async function savePrice(handle,value,show){
@@ -1814,6 +1817,18 @@ async function savePrice(handle,value,show){
   var j;try{j=await api('prices/save',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});}catch(e){j=null;}
   if(j&&j.ok){PR=j.prices||PR;toast('السعر اتحفظ');}else{toast('مش عارف أحفظ السعر');}
 }
+async function masterPrices(off,btn){
+  var msg=off?'متأكد؟ هتقفل أسعار كل الموديلات':'متأكد؟ هتفتح أسعار كل الموديلات';
+  if(btn&&btn.dataset.armed!=='1'){btn.dataset.armed='1';var t=btn.textContent;btn.textContent=msg;setTimeout(function(){if(btn.isConnected){btn.dataset.armed='0';btn.textContent=t;}},5000);return;}
+  var j;try{j=await api('prices/off',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({allOff:off})});}catch(e){j=null;}
+  if(!j||!j.ok){toast('مش عارف أغيّر الأسعار');return;}
+  toast((off?'اتقفلت':'اتفتحت')+' · '+j.count+' موديل عليه سعر');
+  loadPrices();
+}
+document.getElementById('pricesOff').addEventListener('click',function(){masterPrices(true,this);});
+document.getElementById('pricesOn').addEventListener('click',function(){masterPrices(false,this);});
+document.getElementById('spricesOff').addEventListener('click',function(){masterPrices(true,this);});
+document.getElementById('spricesOn').addEventListener('click',function(){masterPrices(false,this);});
 function priceCell(handle){
   var p=PR[handle]||{};
   return '<input data-price="'+h(handle)+'" maxlength="60" value="'+h(p.v||'')+'" placeholder="—" style="width:90px;padding:5px 8px;font-size:12px">'+
@@ -3010,6 +3025,11 @@ border-radius:12px;padding:10px;background:var(--panel)}
     <section class="card" data-perm="cars.add,cars.edit,cars.media,cars.pieces">
       <h2>الموديلات على الموقع <span class="badge" id="mtotal"></span></h2>
       <input id="q" placeholder="دوّر باسم الماركة أو الموديل" style="margin-top:6px">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center">
+        <button class="ghost" id="pricesOff" type="button">اقفل كل الأسعار</button>
+        <button class="ghost" id="pricesOn" type="button">افتح كل الأسعار</button>
+        <span class="muted" id="pricesState">—</span>
+      </div>
       <div class="tbox"><table><thead><tr><th>الماركة</th><th>الموديل</th><th>السنين</th><th>رسمة</th><th>السعر</th></tr></thead><tbody id="mtb"></tbody></table></div>
     </section>
   </div>
@@ -3409,6 +3429,11 @@ border-radius:12px;padding:10px;background:var(--panel)}
   <div class="area" data-area="sections">
     <section class="card" data-perm="sections.edit">
       <h2>الأقسام</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px;align-items:center">
+        <button class="ghost" id="spricesOff" type="button">اقفل كل الأسعار</button>
+        <button class="ghost" id="spricesOn" type="button">افتح كل الأسعار</button>
+        <span class="muted" id="spricesState">—</span>
+      </div>
       <p class="muted" style="margin:0 0 12px">القسم بيطلع في القائمة اللي فوق وفي منيو الموبايل، وبيفتح على صفحة بالشكل بتاع الموقع. القسم المخفي أو اللي مفيش فيه نص ولا صورة مش بيظهر في القائمة وصفحته بترجع «مش موجود».</p>
       <div class="list" id="selist"></div>
       <h2 style="margin-top:22px" id="setitle">قسم جديد</h2>
