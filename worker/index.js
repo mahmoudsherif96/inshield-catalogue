@@ -189,6 +189,12 @@ export const ROUTE_PERMS = {
   'POST brands/discard': ['brands.edit'],
   'POST brands/publish': ['brands.publish'],
   'POST backup/run': ['brands.publish'],
+  /* سجل الضمان: بيانات عملا - بتتخزن في التخزين بس، ومش بتتكتب في الريبو
+     العام ولا في نسخة الاحتياط اللي على فرع عام. */
+  'GET warranty': ['cars.edit'],
+  'POST warranty/save': ['cars.edit'],
+  'POST warranty/delete': ['cars.edit'],
+  'GET warranty/export': ['cars.edit'],
   'GET gallery': ['gallery.edit', 'gallery.publish'],
   'POST gallery/draft': ['gallery.edit'],
   'POST gallery/reset': ['gallery.edit'],
@@ -2614,8 +2620,64 @@ async function api(request, env, url) {
 
   /* تشغيل النسخة الاحتياطية بالإيد. نفس اللي الكرون بيعمله، والزرار ده موجود
      عشان تتأكد إنها شغالة من غير ما تستنى ٦ ساعات. */
-  if (path === 'backup/run' && method === 'POST') {
+  /* ---- سجل الضمان ---- */
+  /* بيانات عملا: بتتخزن في التخزين بس (warranty:v1). مفيش كوميت في الريبو
+     العام ومفيش نسخة على فرع backup - الاتنين عامّين. النسخة اللي عنده هي
+     الشيت اللي بينزّله من هنا. */
+  if (path === 'warranty' && method === 'GET') {
+    const items = await warrantyList(env);
+    return jsonResp({ ok: true, items: items, count: items.length });
+  }
+  if (path === 'warranty/save' && method === 'POST') {
     let body = {};
+    try { body = await request.json(); } catch (e) {}
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    const clean = warrantyClean(body && body.item);
+    const missing = ['name', 'phone', 'plate', 'model'].filter(function (k) { return !clean[k]; });
+    if (missing.length) return jsonResp({ ok: false, error: 'ناقص: ' + missing.join('، ') }, 400);
+    const items = await warrantyList(env);
+    const id = String((body && body.id) || '').trim();
+    const at = new Date().toISOString();
+    let out = null;
+    if (id) {
+      const i = items.findIndex(function (x) { return x.id === id; });
+      if (i < 0) return jsonResp({ ok: false, error: 'السجل مش موجود' }, 404);
+      items[i] = Object.assign({}, items[i], clean, { updatedAt: at });
+      out = items[i];
+    } else {
+      out = Object.assign({ id: 'w' + Date.now().toString(36), at: at }, clean);
+      items.unshift(out);
+    }
+    await env.CATALOGUE_KV.put(WARRANTY_KEY, JSON.stringify({ version: 1, updatedAt: at, items: items }));
+    return jsonResp({ ok: true, item: out, count: items.length, saved: true });
+  }
+  if (path === 'warranty/delete' && method === 'POST') {
+    let body = {};
+    try { body = await request.json(); } catch (e) {}
+    const id = String((body && body.id) || '').trim();
+    if (!id) return jsonResp({ ok: false, error: 'مفيش سجل محدد' }, 400);
+    const items = (await warrantyList(env)).filter(function (x) { return x.id !== id; });
+    await env.CATALOGUE_KV.put(WARRANTY_KEY, JSON.stringify({ version: 1, updatedAt: new Date().toISOString(), items: items }));
+    return jsonResp({ ok: true, count: items.length });
+  }
+  if (path === 'warranty/export' && method === 'GET') {
+    const items = await warrantyList(env);
+    const esc = function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
+    const head = ['التاريخ', 'الاسم', 'التليفون', 'اللوحة', 'العربية', 'القطع'].map(esc).join(',');
+    const rows = items.map(function (x) {
+      return [x.at, x.name, x.phone, x.plate, x.model, x.pieces].map(esc).join(',');
+    });
+    const csv = '\ufeff' + [head].concat(rows).join('\r\n') + '\r\n';
+    return new Response(csv, {
+      headers: {
+        'content-type': 'text/csv; charset=utf-8',
+        'content-disposition': 'attachment; filename="inshield-warranty-' + new Date().toISOString().slice(0, 10) + '.csv"',
+        'cache-control': 'no-store'
+      }
+    });
+  }
+
+  if (path === 'backup/run' && method === 'POST') {    let body = {};
     try { body = await request.json(); } catch (e) {}
     const st = await runKvBackup(env);
     /* اختبار الرجوع: بناخد الملف اللي اتنسخ من جيت، بنقارنه باللي في التخزين،
@@ -4066,6 +4128,26 @@ async function handleRequest(request, env, ctx) {
    اللي بيتنسخ: المفاتيح اللي في القايمة دي وبس — مستحيل تدخل بيانات حساب أو
    كلمة مرور، لأنها مش في القايمة. القايمة نسخة من tools/backup/allowlist.json. */
 const BACKUP_KEYS = ['published:v1', 'home:v1', 'home:lastgood', 'theme:live', 'fonts:live'];
+/* سجل الضمان بيتخزن في التخزين بس، ومش داخل BACKUP_KEYS بالعمد: النسخة
+   الاحتياطية بتروح على فرع في ريبو عام، واسم عميل وتليفونه مش مكانهم هناك. */
+const WARRANTY_KEY = 'warranty:v1';
+
+async function warrantyList(env) {
+  const d = await kvJson(env, WARRANTY_KEY);
+  return d && Array.isArray(d.items) ? d.items : [];
+}
+
+function warrantyClean(raw) {
+  const s = function (v, n) { return String(v == null ? '' : v).trim().slice(0, n); };
+  const src = raw && typeof raw === 'object' ? raw : {};
+  return {
+    name: s(src.name, 80),
+    phone: s(src.phone, 30),
+    plate: s(src.plate, 20),
+    model: s(src.model, 80),
+    pieces: s(src.pieces, 300)
+  };
+}
 const BACKUP_BRANCH = 'backup';
 
 async function ensureBranch(env, repo, branch) {

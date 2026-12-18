@@ -1713,6 +1713,67 @@ document.getElementById('phpublish').addEventListener('click',async function(){
     '<p class="muted" style="margin-top:8px">الصورة بتظهر بعد ما الديبلوي يخلص (حوالي دقيقة).</p>';
 });
 
+/* ---- سجل الضمان ---- */
+var W={items:[],edit:null};
+async function loadWarranty(){
+  var j=await api('warranty');
+  if(!j||!j.ok)return;
+  W.items=j.items||[];
+  paintWarranty();
+}
+function paintWarranty(){
+  var tb=document.getElementById('wtb');if(!tb)return;
+  var c=document.getElementById('wcount');if(c)c.textContent=W.items.length+' سجل';
+  if(!W.items.length){tb.innerHTML='<tr><td colspan="7" class="muted">مفيش سجلات لسه.</td></tr>';return;}
+  tb.innerHTML=W.items.map(function(x,i){
+    var d=x.at?new Date(x.at).toLocaleDateString('ar-EG'):'—';
+    return '<tr><td dir="ltr">'+h(d)+'</td><td>'+h(x.name||'')+'</td><td dir="ltr">'+h(x.phone||'')+'</td><td>'+h(x.plate||'')+'</td><td>'+h(x.model||'')+'</td><td class="muted">'+h(x.pieces||'')+'</td>'+
+      '<td style="white-space:nowrap"><button class="ghost" data-wedit="'+i+'" type="button">تعديل</button> <button class="ghost" data-wdel="'+i+'" type="button">حذف</button></td></tr>';
+  }).join('');
+  [].forEach.call(tb.querySelectorAll('[data-wedit]'),function(b){b.addEventListener('click',function(){
+    var x=W.items[+b.getAttribute('data-wedit')];if(!x)return;
+    W.edit=x.id;
+    document.getElementById('wname').value=x.name||'';
+    document.getElementById('wphone').value=x.phone||'';
+    document.getElementById('wplate').value=x.plate||'';
+    document.getElementById('wmodel').value=x.model||'';
+    document.getElementById('wpieces').value=x.pieces||'';
+    document.getElementById('wadd').textContent='احفظ التعديل';
+    document.getElementById('wcancel').hidden=false;
+  });});
+  [].forEach.call(tb.querySelectorAll('[data-wdel]'),function(b){b.addEventListener('click',async function(){
+    var x=W.items[+b.getAttribute('data-wdel')];if(!x)return;
+    if(b.getAttribute('data-armed')!=='1'){b.setAttribute('data-armed','1');b.textContent='متأكد؟';setTimeout(function(){b.removeAttribute('data-armed');b.textContent='حذف';},6000);return;}
+    var j=await api('warranty/delete',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:x.id})});
+    if(j&&j.ok){toast('اتحذف');loadWarranty();}else toast((j&&j.error)||'مش عارف أحذف');
+  });});
+}
+document.getElementById('wform').addEventListener('submit',async function(ev){
+  ev.preventDefault();
+  var e=document.getElementById('werr');e.textContent='';
+  var item={
+    name:document.getElementById('wname').value.trim(),
+    phone:document.getElementById('wphone').value.trim(),
+    plate:document.getElementById('wplate').value.trim(),
+    model:document.getElementById('wmodel').value.trim(),
+    pieces:document.getElementById('wpieces').value.trim()
+  };
+  if(!item.name||!item.phone||!item.plate||!item.model){e.textContent='الاسم والتليفون واللوحة والعربية مطلوبين';return;}
+  var b=document.getElementById('wadd');b.disabled=true;
+  var j=await api('warranty/save',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:W.edit||undefined,item:item})});
+  b.disabled=false;
+  if(!j||!j.ok){e.textContent=(j&&j.error)||'مش عارف أحفظ';return;}
+  document.getElementById('wform').reset();
+  W.edit=null;b.textContent='أضف السجل';document.getElementById('wcancel').hidden=true;
+  toast('السجل اتحفظ');
+  loadWarranty();
+});
+document.getElementById('wcancel').addEventListener('click',function(){
+  W.edit=null;document.getElementById('wform').reset();
+  document.getElementById('wadd').textContent='أضف السجل';
+  this.hidden=true;
+});
+
 /* ---- التقييمات ---- */
 var RV={agg:null,cards:[]};
 async function loadReviews(){
@@ -2206,6 +2267,7 @@ document.getElementById('uadd').addEventListener('submit',async function(ev){
   if(has('cars.pieces')||has('cars.edit'))carSearch('','pcres',pickForPieces);
   if(has('cars.media')||has('cars.edit'))carSearch('','phres',pickForPhoto);
   if(has('views.read')){loadViews(7);loadQuota();}
+  if(has('cars.edit'))loadWarranty();
   if(has('team.manage'))loadUsers();
 })();`;
 
@@ -2838,6 +2900,32 @@ border-radius:12px;padding:10px;background:var(--panel)}
       <p class="muted" id="vwnote" style="margin-top:8px"></p>
     </section>
   </div>
+  <div class="area" data-area="warranty">
+  <section class="card" data-perm="cars.edit">
+    <h2>سجل الضمان</h2>
+    <p class="muted" style="margin:0 0 12px">كل كيت بيتفك: اسم العميل، تليفونه، رقم اللوحة، العربية، والقطع اللي اتركبت. السجل محفوظ في التخزين بس ومش بيتكتب في الريبو العام - نزّل الشيت عشان يبقى عندك نسخة.</p>
+    <form id="wform" class="row">
+      <div class="row g2">
+        <div><label for="wname">اسم العميل</label><input id="wname" maxlength="80"></div>
+        <div><label for="wphone">التليفون</label><input id="wphone" dir="ltr" maxlength="30" inputmode="tel"></div>
+      </div>
+      <div class="row g2">
+        <div><label for="wplate">رقم اللوحة</label><input id="wplate" maxlength="20"></div>
+        <div><label for="wmodel">العربية</label><input id="wmodel" maxlength="80" list="wmodels"><datalist id="wmodels"></datalist></div>
+      </div>
+      <div><label for="wpieces">القطع اللي اتركبت</label><input id="wpieces" maxlength="300" placeholder="الشاشة، الكنسول، التابلوه…"></div>
+      <p class="err" id="werr"></p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <button class="primary" id="wadd" type="submit">أضف السجل</button>
+        <button class="ghost" id="wcancel" type="button" hidden>إلغاء التعديل</button>
+        <a class="ghost" id="wexport" href="/api/admin/warranty/export" target="_blank" rel="noopener" style="text-decoration:none;padding:8px 12px;border:1px solid var(--line2);border-radius:10px">نزّل الشيت</a>
+        <span class="muted" id="wcount"></span>
+      </div>
+    </form>
+    <div class="tbox"><table><thead><tr><th>التاريخ</th><th>الاسم</th><th>التليفون</th><th>اللوحة</th><th>العربية</th><th>القطع</th><th></th></tr></thead><tbody id="wtb"></tbody></table></div>
+  </section>
+  </div>
+
   <div class="area" data-area="account">
     <section class="card" id="credcard">
       <h2>بيانات الدخول</h2>
