@@ -1393,10 +1393,15 @@ function gCropShot(){
 }
 function gCropPaint(){
   var c=GA.crop||gCropDefault(),shot=gCropShot();
+  var t=document.getElementById('gtype').value;
+  /* إطار واحد بالمقاس اللي الموقع بيرسمه فعلًا: فيديو 9:16 وصورة 4:3.
+     المقاس مش بيتغير مع عرض الشاشة على /work، فإطارين مش هيفرقوا في حاجة - */
+  var fr=document.getElementById('gcropM');
+  if(fr)fr.style.aspectRatio=(t==='photo')?'4 / 3':'9 / 16';
   ['m','d'].forEach(function(bp){
-    var fr=document.getElementById(bp==='m'?'gcropM':'gcropD');if(!fr)return;
+    var f=document.getElementById(bp==='m'?'gcropM':'gcropD');if(!f)return;
     var v=c[bp]||{x:50,y:50,z:1};
-    var img=fr.querySelector('img'),dot=fr.querySelector('.cropdot');
+    var img=f.querySelector('img'),dot=f.querySelector('.cropdot');
     if(shot){if(img.getAttribute('src')!==shot)img.src=shot;}
     img.style.objectPosition=v.x+'% '+v.y+'%';
     img.style.transform='scale('+v.z+')';
@@ -1415,6 +1420,8 @@ function gCropBind(){
       GA.crop=GA.crop||gCropDefault();
       GA.crop[bp].x=Math.round(Math.max(0,Math.min(100,((ev.clientX-r.left)/r.width)*100)));
       GA.crop[bp].y=Math.round(Math.max(0,Math.min(100,((ev.clientY-r.top)/r.height)*100)));
+      /* الموقع بيرسم المقاسين بنفس الشكل، فالضبط واحد للاتنين. */
+      GA.crop.d=JSON.parse(JSON.stringify(GA.crop.m));
       gCropPaint();
     };
     fr.addEventListener('pointerdown',function(ev){ev.preventDefault();try{fr.setPointerCapture(ev.pointerId);}catch(e){}set(ev);});
@@ -1424,7 +1431,7 @@ function gCropBind(){
     var sl=document.getElementById(id);if(!sl||sl.dataset.bound==='1')return;
     sl.dataset.bound='1';
     var bp=id==='gzoomM'?'m':'d';
-    sl.addEventListener('input',function(){GA.crop=GA.crop||gCropDefault();GA.crop[bp].z=+sl.value;gCropPaint();});
+    sl.addEventListener('input',function(){GA.crop=GA.crop||gCropDefault();GA.crop[bp].z=+sl.value;GA.crop.d=JSON.parse(JSON.stringify(GA.crop.m));gCropPaint();});
   });
   var rb=document.getElementById('gcropReset');
   if(rb&&rb.dataset.bound!=='1'){rb.dataset.bound='1';rb.addEventListener('click',function(){GA.crop=gCropDefault();gCropPaint();});}
@@ -2869,10 +2876,10 @@ border-radius:12px;padding:10px;background:var(--panel)}
         <div class="row g2">
           <div>
             <div class="cropframe" id="gcropM" data-bp="m"><img alt=""><span class="cropdot"></span></div>
-            <label for="gzoomM">تكبير الموبايل</label>
+            <label for="gzoomM">التكبير</label>
             <input id="gzoomM" type="range" min="1" max="2.5" step="0.05" value="1">
           </div>
-          <div>
+          <div id="gcropDWrap" hidden>
             <div class="cropframe is-d" id="gcropD" data-bp="d"><img alt=""><span class="cropdot"></span></div>
             <label for="gzoomD">تكبير الديسكتوب</label>
             <input id="gzoomD" type="range" min="1" max="2.5" step="0.05" value="1">
