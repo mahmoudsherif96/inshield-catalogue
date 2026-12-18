@@ -3029,17 +3029,17 @@ border-radius:12px;padding:10px;background:var(--panel)}
   <div class="area" data-area="warranty">
   <section class="card" data-perm="cars.edit">
     <h2>سجل الضمان</h2>
-    <p class="muted" style="margin:0 0 12px">كل كيت بيتفك: اسم العميل، تليفونه، رقم اللوحة، العربية، والقطع اللي اتركبت. السجل محفوظ في التخزين بس ومش بيتكتب في الريبو العام - نزّل الشيت عشان يبقى عندك نسخة.</p>
+    <p class="muted" style="margin:0 0 12px">كل كيت بيتفك: اسم العميل، تليفونه، العربية - ورقم اللوحة والقطع لو معروفين. السجل محفوظ في التخزين بس ومش بيتكتب في الريبو العام - نزّل الشيت عشان يبقى عندك نسخة.</p>
     <form id="wform" class="row">
       <div class="row g2">
         <div><label for="wname">اسم العميل</label><input id="wname" maxlength="80"></div>
         <div><label for="wphone">التليفون</label><input id="wphone" dir="ltr" maxlength="30" inputmode="tel"></div>
       </div>
       <div class="row g2">
-        <div><label for="wplate">رقم اللوحة</label><input id="wplate" maxlength="20"></div>
+        <div><label for="wplate">رقم اللوحة <span class="muted">(اختياري)</span></label><input id="wplate" maxlength="20"></div>
         <div><label for="wmodel">العربية</label><input id="wmodel" maxlength="80" list="wmodels"><datalist id="wmodels"></datalist></div>
       </div>
-      <div><label for="wpieces">القطع اللي اتركبت</label><input id="wpieces" maxlength="300" placeholder="الشاشة، الكنسول، التابلوه…"></div>
+      <div><label for="wpieces">القطع اللي اتركبت <span class="muted">(اختياري)</span></label><input id="wpieces" maxlength="300" placeholder="الشاشة، الكنسول، التابلوه…"></div>
       <p class="err" id="werr"></p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
         <button class="primary" id="wadd" type="submit">أضف السجل</button>

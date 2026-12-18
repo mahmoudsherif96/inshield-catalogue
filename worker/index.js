@@ -2704,6 +2704,12 @@ async function api(request, env, url) {
     const d = rec.at ? new Date(rec.at) : null;
     const dateAr = d ? d.toLocaleDateString('ar-EG', { day: '2-digit', month: 'long', year: 'numeric' }) : '';
     const e = function (v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+    /* الخانة الفاضية مش بتطلع سطر فاضي ولا عنوان من غير قيمة - السطر بيختفي. */
+    const row = function (label, val, ltr) {
+      const v = String(val == null ? '' : val).trim();
+      if (!v) return '';
+      return '<tr><th>' + e(label) + '</th><td' + (ltr ? ' dir="ltr" style="text-align:end"' : '') + '>' + e(v) + '</td></tr>';
+    };
     const html = '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">' +
       '<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">' +
       '<title>شهادة ضمان — ' + e(rec.name) + '</title><style>' +
@@ -2729,11 +2735,11 @@ async function api(request, env, url) {
       '<div style="font-size:12px;color:#5d7a6b">' + e(dateAr) + '</div></div>' +
       '<h1>شهادة ضمان</h1><p class="sub">ضمان خمس سنين على كيت الحماية الداخلي المركّب.</p>' +
       '<table><tbody>' +
-      '<tr><th>الاسم</th><td>' + e(rec.name) + '</td></tr>' +
-      '<tr><th>التليفون</th><td dir="ltr" style="text-align:end">' + e(rec.phone) + '</td></tr>' +
-      '<tr><th>رقم اللوحة</th><td>' + e(rec.plate) + '</td></tr>' +
-      '<tr><th>العربية</th><td>' + e(rec.model) + '</td></tr>' +
-      '<tr><th>القطع اللي اتركبت</th><td>' + e(rec.pieces) + '</td></tr>' +
+      row('الاسم', rec.name, false) +
+      row('التليفون', rec.phone, true) +
+      row('رقم اللوحة', rec.plate, false) +
+      row('العربية', rec.model, false) +
+      row('القطع اللي اتركبت', rec.pieces, false) +
       '</tbody></table>' +
       '<div class="terms"><b>الضمان:</b> خمس سنين من تاريخ التركيب، وبيغطي عيوب الفيلم نفسه: التقشير، والفقاعات، وتغيّر اللون. مش بيغطي الخدوش اللي بتحصل بعد التركيب، ولا الفك أو إعادة التركيب عند حد تاني.' +
       '<br><b>الصيانة:</b> نضّفه بقماشة ناعمة ومية، ومن غير أي مادة كاوية أو كحول.</div>' +
@@ -2747,7 +2753,10 @@ async function api(request, env, url) {
     try { body = await request.json(); } catch (e) {}
     if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
     const clean = warrantyClean(body && body.item);
-    const missing = ['name', 'phone', 'plate', 'model'].filter(function (k) { return !clean[k]; });
+    /* اللي لازم فعلاً: مين العميل وإيه عربيته. رقم اللوحة والقطع بيتسابوا
+       فاضيين لو مش معروفين - فورم بيرفض سجل عشان خانة مش معروفة بيخلي الناس
+       تكتب أي حاجة فيها. */
+    const missing = ['name', 'phone', 'model'].filter(function (k) { return !clean[k]; });
     if (missing.length) return jsonResp({ ok: false, error: 'ناقص: ' + missing.join('، ') }, 400);
     const items = await warrantyList(env);
     const id = String((body && body.id) || '').trim();
