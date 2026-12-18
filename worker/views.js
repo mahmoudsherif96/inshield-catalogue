@@ -104,6 +104,14 @@ export class ViewCounter {
       const best = [...this.sql.exec('SELECT day, worker FROM usage ORDER BY worker DESC, day ASC LIMIT 1')][0] || null;
       return Response.json({ day: d, worker: row.worker, kv_read: row.kv_read, kv_write: row.kv_write, busiest: best ? { day: best.day, worker: best.worker } : null });
     }
+    /* مسح نقرات يوم: للتنضيف بعد التجربة، بيرجع عدد الصفوف المتمسوحة. */
+    if (u.pathname === '/taps-clear' && request.method === 'POST') {
+      const d = u.searchParams.get('d');
+      if (!d) return new Response('bad', { status: 400 });
+      const before = [...this.sql.exec('SELECT COUNT(*) AS n FROM taps WHERE day = ?', d)][0];
+      this.sql.exec('DELETE FROM taps WHERE day = ?', d);
+      return Response.json({ ok: true, day: d, cleared: before ? before.n : 0 });
+    }
     /* أعلى عربيات بنقرة واتساب: نفس شكل /top بس من جدول النقرات. */
     if (u.pathname === '/top-taps') {
       const days = u.searchParams.get('days') === '30' ? 30 : 7;

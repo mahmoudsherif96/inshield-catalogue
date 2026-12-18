@@ -168,6 +168,7 @@ export const ROUTE_PERMS = {
   'POST fonts/discard': ['fonts.edit'],
   'POST fonts/publish': ['fonts.publish'],
   'GET views': ['views.read'],
+  'POST taps/clear': ['views.read'],
   'GET quota': ['views.read'],
   'GET slides': ['slider.edit', 'slider.publish'],
   'POST slides/draft': ['slider.edit'],
@@ -1821,7 +1822,9 @@ async function api(request, env, url) {
     if (inPub) {
       await writePublished(env, { models: (pub.models || []).filter((r) => r.handle !== handle) });
     }
-    return jsonResp({ ok: true, handle, commit, commitError, removedFromPublished: inPub });
+    return jsonResp({ ok: true, handle, commit, commitError, synced: !commitError,
+      warning: commitError ? 'التغيير اتنشر على الموقع بس الكوميت في الريبو فشل: ' + commitError : undefined,
+      removedFromPublished: inPub });
   }
 
   if (path === 'publish' && method === 'POST') {
@@ -1854,6 +1857,7 @@ async function api(request, env, url) {
     let commit = null, commitError = null;
     try { commit = await commitFiles(env, 'InShield admin: add ' + names + ' (panel)', files); }
     catch (e) { commitError = String((e && e.message) || e); }
+    /* لو الكوميت فشل، الرد مايقولش «تم» من غير ما يقول إن الريبو مش متزامن. */
     /* live:v1 بيفضل بيتكتب كنسخة سريعة، والديبلوي بيمسحه زي ما كان */
     const live = await readLive(env);
     for (const r of draft.models) if (!live.models.some((x) => x.handle === r.handle)) live.models.push(r);
@@ -2070,6 +2074,7 @@ async function api(request, env, url) {
     let sources = { facebook: 0, google: 0, ads: 0, whatsapp: 0, hosts: [] };
     let yesterday = { opens: 0, taps: 0 }, week = { days: 0, opens: 0, taps: 0 }, allTime = { opens: 0, taps: 0, firstDay: null };
     let topOpens = [], topTaps = [];
+    let todayKnown = false;
     try {
       const stub = env.VIEWS.get(env.VIEWS.idFromName('v1'));
       /* كل قراية لوحدها: لو واحدة فيهم وقعت، الباقي بيتعرض بدل ما الكارت يفضى. */
@@ -2078,6 +2083,8 @@ async function api(request, env, url) {
         ask('https://views/day?d=' + day), ask('https://views/days?n=14'), ask('https://views/usage?d=' + day),
         ask('https://views/top?days=7'), ask('https://views/top-taps?days=7'), ask('https://views/total')]);
       if (!d1 && !d2) return jsonResp({ ok: false, error: 'العدّاد مش راضي يرد دلوقتي' }, 502);
+      /* لو قراية النهاردة لوحدها وقعت، الكارت بيقول مش عارف — مش صفر. */
+      todayKnown = !!d1;
       opens = (d1 && d1.opens) || 0; last = (d1 && d1.last) || null; tapsToday = (d1 && d1.taps) || 0;
       sources = (d1 && d1.sources) || sources;
       /* النهاردة/امبارح/الأسبوع/من الأول: التواريخ بتتحسب هنا بـ UTC، مش في المتصفح. */
@@ -2117,11 +2124,23 @@ async function api(request, env, url) {
       return jsonResp({ ok: false, error: 'العدّاد مش راضي يرد دلوقتي' }, 502);
     }
     return jsonResp({ ok: true, day: day, opens: opens, taps: tapsToday, tapsWindow: tapsWindow, last: last, days: days, busiestViews: busiestViews, sources: sources,
-      yesterday: yesterday, week: week, allTime: allTime, topOpens: topOpens, topTaps: topTaps,
+      yesterday: yesterday, week: week, allTime: allTime, topOpens: topOpens, topTaps: topTaps, todayKnown: todayKnown,
       usage: usage, busiestUsage: busiestUsage, limits: LIMITS, perView: PER_VIEW });
   }
 
-  /* قراءة العدّاد. بتتنادي من اللوحة بس، ورا الجلسة. */
+  /* مسح نقرات يوم واحد. للتنضيف بس: الصفوف اللي كتبناها إحنا وقت التجربة.
+     مش بيلمس الفتحات، وبيتحادد باليوم، ومحتاج نفس صلاحية قراية العدّاد. */
+  if (path === 'taps/clear' && method === 'POST') {
+    if (!env.VIEWS) return jsonResp({ ok: false, error: 'العدّاد مش مربوط على السيرفر' }, 503);
+    const d = /^\d{4}-\d{2}-\d{2}$/.test(String(url.searchParams.get('d') || '')) ? String(url.searchParams.get('d')) : utcDay();
+    try {
+      const r = await env.VIEWS.get(env.VIEWS.idFromName('v1')).fetch('https://views/taps-clear?d=' + d, { method: 'POST' });
+      const j = await r.json();
+      return jsonResp({ ok: true, day: d, cleared: j && j.cleared });
+    } catch (e) { return jsonResp({ ok: false, error: 'العدّاد مش راضي يرد دلوقتي' }, 502); }
+  }
+
+  /* قراءة العدّاد. بتتنادى من اللوحة بس، ورا الجلسة. */
   if (path === 'views' && method === 'GET') {
     if (!env.VIEWS) return jsonResp({ ok: false, error: 'العدّاد مش مربوط على السيرفر' }, 503);
     const days = url.searchParams.get('days') === '30' ? 30 : 7;

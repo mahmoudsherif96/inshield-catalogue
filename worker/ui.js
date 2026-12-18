@@ -479,6 +479,7 @@ async function loadQuota(){
   if(!j||!j.ok){ box.innerHTML='<p class="muted">'+h((j&&j.error)||'مش عارف أقرا الاستهلاك دلوقتي')+'</p>'; return; }
   var lim=j.limits||{}, pv=j.perView||{}, u=j.usage||{};
   var cap=function(k){ return (lim[k]&&lim[k].day)||0; };
+  var todayOk=j.todayKnown!==false;
   var opens=j.opens||0, taps=j.taps||0;
   var y=j.yesterday||{}, w=j.week||{}, a=j.allTime||{};
   var rate=opens>0? (taps/opens*100) : 0;
@@ -524,12 +525,18 @@ async function loadQuota(){
   box.innerHTML=
      '<div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap">'
       +'<div><div class="muted" style="font-size:13px">نقرات واتساب النهاردة</div>'
-      +'<div style="font-size:44px;font-weight:800;line-height:1.05" dir="ltr">'+fmt(taps)+'</div></div>'
-      +'<div class="muted">'+(opens>0? 'من '+fmt(opens)+' فتحة صفحة عربية — '+rate.toFixed(1)+'%':'مفيش فتحات لسه النهاردة')+'</div>'
+      +(todayOk
+        ? '<div style="font-size:44px;font-weight:800;line-height:1.05" dir="ltr">'+fmt(taps)+'</div>'
+        : '<div style="font-size:20px;font-weight:700;color:#e0a53d">مش عارف أقرا أرقام النهاردة</div>')
+      +'</div>'
+      +(todayOk? '<div class="muted">'+(opens>0? 'من '+fmt(opens)+' فتحة صفحة عربية — '+rate.toFixed(1)+'%':'مفيش فتحات لسه النهاردة')+'</div>' : '')
      +'</div>'
      +'<p class="muted" style="margin:4px 0 0">النقرة أقرب حاجة للطلب اللي الموقع يقدر يشوفها: الطلب نفسه بيتم على واتساب عندك، والموقع مش بيعرف حصل طلب ولا لأ.</p>'
      +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">'
-      +stat('فتحات النهاردة',opens)+stat('امبارح',y.opens||0)+stat('آخر '+fmt(w.days||7)+' يوم',w.opens||0)+stat('من أول ما العدّاد اشتغل',a.opens||0)
+      +'<div style="flex:1 1 40%;min-width:120px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:8px 10px">'
+        +'<div class="muted" style="font-size:12px">فتحات النهاردة</div>'
+        +'<div style="font-size:18px;font-weight:700" dir="ltr">'+(todayOk?fmt(opens):'—')+'</div></div>'
+      +stat('امبارح',y.opens||0)+stat('آخر '+fmt(w.days||7)+' يوم',w.opens||0)+stat('من أول ما العدّاد اشتغل',a.opens||0)
      +'</div>'
      +'<p class="muted" style="margin:6px 0 0">دي فتحات صفحات مش زوار: نفس الشخص لو فتح الصفحة خمس مرات بتتحسب خمسة. مفيش كوكيز ولا IP ولا أي حاجة عن الشخص بتتخزن.</p>'
      +'<h3 style="margin:18px 0 0;font-size:15px">جه منين النهاردة</h3>'
