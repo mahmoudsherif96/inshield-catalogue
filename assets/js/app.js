@@ -5000,10 +5000,18 @@
         return;
       }
       else if (parts[0] === 'kit' && parts[1] && parts[2]) {
+        /* الهاش ممكن يوصل بالslug (زي /brands/bmw/x3-2026-2027) أو بالـid القديم.
+           الاتنين بيتحوّلوا لـid واحد من خريطة المسارات، وrenderModel بيشتغل بالـid.
+           من غير التحويل ده كان بيرجع /models على أي لينك بالslug. */
+        var kBrand = decodeURIComponent(parts[1]).toLowerCase();
+        var kTok = decodeURIComponent(parts[2]);
+        var kId = BY_PATH['/brands/' + kBrand + '/' + kTok] || '';
+        if (!kId && (ROUTE_MAP.models || {})[kTok]) kId = kTok;
+        if (kId) kTok = kId;
         /* صفحة اتشالت: بيتحوّل على اللي ورثتها، بنفس شكل لينك الـmodel القديم فوق. */
-        var aliasTo = kitRedirect(decodeURIComponent(parts[2]));
-        if (aliasTo) { goHash('#/kit/' + parts[1] + '/' + aliasTo + (h.indexOf('?') > -1 ? h.slice(h.indexOf('?')) : ''), true); return; }
-        renderModel(decodeURIComponent(parts[1]), decodeURIComponent(parts[2]));
+        var aliasTo = kitRedirect(kTok);
+        if (aliasTo) { goHash('#/kit/' + kBrand + '/' + aliasTo + (h.indexOf('?') > -1 ? h.slice(h.indexOf('?')) : ''), true); return; }
+        renderModel(kBrand, kTok);
       }
       else if (!parts.length) { showHome(); }
       /* عنوان مش معروف (موديل اتشال، أو لينك قديم مكتوب بالإيد): العميل

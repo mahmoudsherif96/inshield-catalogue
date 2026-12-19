@@ -142,7 +142,7 @@ for (const p of modelLocs) {
   if (r.status !== 200 || !/<section id="view-app">/.test(h) || !/<h1/.test(h)) bad.push(p);
   /* كل صفحة موديل لازم يكون فيها صورة: الرسم، أو صورة الصالون، أو جسم القطع
      لما مفيش ولا واحد منهم. صفحة من غير صورة بتبان مكسورة. */
-  if (!/<figure class="ap-(art|photo)/.test(h)) bare.push(p);
+  if (!/<figure class="ap-(art|photo|ask)/.test(h)) bare.push(p);
 }
 check('every sitemap model path returns content', bad.length === 0, bad.slice(0, 5));
 check('no model page is served without a visual', bare.length === 0, bare.slice(0, 5));

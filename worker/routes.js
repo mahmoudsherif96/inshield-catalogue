@@ -58,6 +58,13 @@ export function buildIndex(cat) {
       if (!map[s]) map[s] = m.id;
       const raw = String(m.id).indexOf(b.id + '-') === 0 ? String(m.id).slice(b.id.length + 1) : String(m.id);
       if (!map[raw]) map[raw] = m.id;
+      /* الأشكال القديمة: الـid كامل، والموديل مكتوب بالماركة قبله (bmw-x3-2026-2027).
+         كلهم بيتحوّلوا 301 على الصيغة الصح بدل 404. */
+      if (!map[String(m.id).toLowerCase()]) map[String(m.id).toLowerCase()] = m.id;
+      const pref = (b.id + '-' + s).toLowerCase();
+      if (!map[pref]) map[pref] = m.id;
+      /* الـhandle الكامل (بزيادة interior-protection-kit وأخواتها) كان بيدي 404. */
+      if (m.handle && !map[String(m.handle).toLowerCase()]) map[String(m.handle).toLowerCase()] = m.id;
     }
     brands[b.id] = map;
     order.push(b.id);

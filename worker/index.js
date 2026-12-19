@@ -1964,14 +1964,16 @@ async function homePage(env, request, path, memo) {
     reason = String((e && e.message) || e);
     html = null;
   }
+  const rmap = await routeMapTagFor(env, request, memo);
+  const withMap = (doc) => (rmap && doc.indexOf('id="route-map"') < 0) ? doc.replace('</body>', rmap + '\n</body>') : doc;
   if (html) {
-    return new Response(withSiteName(injectBanners(injectSectionNav(html, SECTION_DOC, wantsEn(request)), path)), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': cacheControlFor(path, '') } });
+    return new Response(withMap(withSiteName(injectBanners(injectSectionNav(html, SECTION_DOC, wantsEn(request)), path))), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': cacheControlFor(path, '') } });
   }
   let last = null;
   try { last = env.CATALOGUE_KV ? await env.CATALOGUE_KV.get(HOME_LASTGOOD) : null; } catch (e) { last = null; }
   const served = last ? 'last-good' : 'file';
   await logHomeFallback(env, reason || 'render failed', served, path);
-  return new Response(withSiteName(injectBanners(injectSectionNav(last || base, SECTION_DOC, wantsEn(request)), path)), {
+  return new Response(withMap(withSiteName(injectBanners(injectSectionNav(last || base, SECTION_DOC, wantsEn(request)), path))), {
     headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-inshield-fallback': served }
   });
 }
@@ -4373,7 +4375,13 @@ function plainPage(title, heading, line, extra) {
 
 /* صفحة 404: صفحة كاملة مستقلة، مش قالب الموقع، عشان ما تتكسرش لو القالب اتغير.
    كل مسار مش معروف بيرجّعها بستاتس 404 بدل شاشة بيضا فاضية. */
-function notFoundPage() {
+function notFoundPage(suggest) {
+  const sug = Array.isArray(suggest) ? suggest : [];
+  const sugHTML = sug.length
+    ? '<div style="margin:6px 0 18px"><div style="color:#93a89b;font-size:13px;margin-bottom:8px">يمكن تقصد واحدة من دول:</div>' +
+      sug.map((x) => '<a class="btn" href="' + String(x.href).replace(/"/g, '&quot;') + '">' + String(x.label).replace(/[<>&]/g, '') + '</a>').join('') +
+      '</div>'
+    : '';
   return `<!doctype html><html lang="ar" dir="rtl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>الصفحة مش موجودة — إن شيلد InShield</title>
@@ -4397,6 +4405,7 @@ a.primary{background:linear-gradient(160deg,var(--green),#2fb45a);color:#04120b;
   <div class="code">404</div>
   <h1>الصفحة اللي بتدور عليها مش موجودة</h1>
   <p>يمكن اللينك اتغيّر أو فيه غلطة في الكتابة. اتفضل ارجع من هنا:</p>
+  ${sugHTML}
   <a class="btn primary" href="/">الرئيسية</a>
   <a class="btn" href="/brands">الماركات</a>
   <a class="btn" href="/models">الموديلات</a>
@@ -4759,6 +4768,17 @@ function injectHead(html, head, canonical, noindex) {
 }
 
 /* id الموديل -> مساره. دي الحقيقة اللي المتصفح بيقراها عشان يبني اللينكات. */
+/* خريطة المسارات للصفحات اللي مش بتعدي على serveRoute: الرئيسية والأدلة
+   والصفحات التعريفية. من غيرها الأبلكيشن مالوش id لكل slug، فـ#/kit/<brand>/<slug>
+   كان بيروح /models بدل صفحة الكيت. */
+async function routeMapTagFor(env, request, memo) {
+  try {
+    const cat = await routeCatalogue(env, request, memo || {});
+    if (!cat || !cat.brands) return '';
+    return routeMapTag(cat);
+  } catch (e) { return ''; }
+}
+
 function routeMapTag(cat) {
   const map = {};
   for (const b of (cat && cat.brands) || []) {
@@ -4785,7 +4805,36 @@ async function serveRoute(env, request, url, memo) {
      بدل تلات قراءات ودمج في كل طلب. */
   const cat = await routeCatalogue(env, request, memo);
   const index = buildIndex(cat);
+  /* شكل واحد لكل لينك: /brands/<brand>/<slug>. أي شكل قريب بيتحوّل بـ301
+     خطوة واحدة، مش سلسلة. الأشكال: بالـid بدل الـslug، من غير /brands،
+     حروف كبيرة (اتعمل فوق)، شرطة في الآخر (اتعمل فوق). */
+  const segs = path.split('/').filter(Boolean);
+  if (segs.length === 2) {
+    const bId = decodeURIComponent(segs[0]).toLowerCase();
+    const map = index.brands[bId];
+    if (map) {
+      const token = decodeURIComponent(segs[1]).toLowerCase();
+      const mId = map[token] || map[token.replace(/-+$/, '')];
+      if (mId) {
+        return new Response(null, {
+          status: 301,
+          headers: { location: pathFor(bId, mId) + url.search, 'cache-control': 'public, max-age=3600' }
+        });
+      }
+    }
+  }
   const kind = resolvePath(index, path);
+  /* الموديل اللي اتحلّ: لو المسار مش هو الصيغة الصح (مكتوب بالإيد مثلاً)
+     بنحوّله على الصيغة الصح بـ301 بدل ما نخدمه على عنوانين. */
+  if (kind && kind.kind === 'model') {
+    const canon = pathFor(kind.brandId, kind.modelId);
+    if (canon !== path) {
+      return new Response(null, {
+        status: 301,
+        headers: { location: canon + url.search, 'cache-control': 'public, max-age=3600' }
+      });
+    }
+  }
   let hit = null;
   if (kind && (kind.kind === 'model' || kind.kind === 'brand')) {
     for (const b of cat.brands || []) {
@@ -4807,7 +4856,26 @@ async function serveRoute(env, request, url, memo) {
   const head = headFor(kind || { kind: 'models' }, cat, hit, index, wantsEn(request));
   head.jsonld = jsonLdFor(kind, cat, hit, url);
   if (notFound) {
-    return new Response(notFoundPage(), { status: 404, headers: NOT_FOUND_HEADERS });
+    /* مسار قريب من موديل: بنقترح أقرب الموديلات بدل صفحة 404 جافة. */
+    let suggest = [];
+    try {
+      const bId = segs.length >= 2 && segs[0] === 'brands' ? decodeURIComponent(segs[1]).toLowerCase() : (segs.length ? decodeURIComponent(segs[0]).toLowerCase() : '');
+      const token = (segs.length >= 3 && segs[0] === 'brands') ? decodeURIComponent(segs.slice(2).join('-')).toLowerCase() : (segs.length >= 2 ? decodeURIComponent(segs[1]).toLowerCase() : '');
+      const b = (cat.brands || []).filter((x) => x.id === bId)[0];
+      if (b && token) {
+        const words = token.split('-').filter((w) => w && !/^\d{4}$/.test(w));
+        const scored = (b.models || []).map((m) => {
+          const sl = slug(b.id, m.id);
+          let sc = 0;
+          words.forEach((w) => { if (sl.indexOf(w) > -1) sc += 1; });
+          return { m, sl, sc };
+        }).filter((x) => x.sc > 0).sort((a, c) => c.sc - a.sc).slice(0, 6);
+        suggest = scored.map((x) => ({ href: pathFor(b.id, x.m.id), label: x.m.nameAr || x.m.name || x.sl }));
+      } else if (b) {
+        suggest = (b.models || []).slice(0, 6).map((m) => ({ href: pathFor(b.id, m.id), label: m.nameAr || m.name || slug(b.id, m.id) }));
+      }
+    } catch (e) { suggest = []; }
+    return new Response(notFoundPage(suggest), { status: 404, headers: NOT_FOUND_HEADERS });
   }
   /* الجسم: نفس الكلام اللي في العنوان، مكتوب في الـHTML. #view-home بيتخفي
      و#view-app بياخد المحتوى، وأبلكيشن المتصفح بيستبدله بالعرض التفاعلي. */
@@ -4923,6 +4991,8 @@ async function guidePage(env, request, url, path) {
     return new Response('guide shell mismatch', { status: 500, headers: { 'cache-control': 'no-store' } });
   }
   const en = wantsEn(request);
+  const rmap = await routeMapTagFor(env, request, {});
+  if (rmap && html.indexOf('id="route-map"') < 0) html = html.replace('</body>', rmap + '\n</body>');
   const head = {
     title: (en && g.titleEn) || g.title,
     desc: (en && g.descEn) || g.desc,
@@ -4949,10 +5019,15 @@ async function guidePage(env, request, url, path) {
 }
 
 function isRoutePath(path) {
-  const head = path.split('/')[1] || '';
+  const parts = path.split('/').filter(Boolean);
+  const head = parts[0] || '';
   if (!head) return false;
   const h = head.toLowerCase();
-  return SECTIONS.indexOf(h) > -1 || h === 'years' || h === 'brands';
+  if (SECTIONS.indexOf(h) > -1 || h === 'years' || h === 'brands') return true;
+  /* /<brand>/<model>: الشكل القديم اللي كان بيرجع 404. بيدخل serveRoute اللي
+     بيحوّله 301 على /brands/<brand>/<slug>. أي مسار تاني من جزئين بيرجع
+     صفحة 404 بتصميمنا بدل ملف مش موجود. */
+  return parts.length === 2 && /^[a-z0-9-]+$/.test(h);
 }
 
 /* ---------------- عدّاد استهلاكنا ----------------
