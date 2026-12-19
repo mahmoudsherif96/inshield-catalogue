@@ -4844,7 +4844,7 @@
      حقيقي في المتصفح، مش pushState. */
   function isServerPath(p0) {
     var p = String(p0 || '/').split('?')[0].split('#')[0].replace(/\/+$/, '') || '/';
-    return p === '/credits' || p === '/about' || p === '/privacy' || p === '/terms' || p === '/admin' || p.indexOf('/admin/') === 0 || p.indexOf('/guides/') === 0;
+    return p === '/credits' || p === '/about' || p === '/privacy' || p === '/terms' || p === '/warranty' || p === '/garage' || p === '/admin' || p.indexOf('/admin/') === 0 || p.indexOf('/guides/') === 0;
   }
 
   function hashForPath(path, search) {
@@ -5106,6 +5106,58 @@
     if (want && want !== LANG) setLang(want);
   }
 
+  /* ---- زرار القائمة: مكوّن واحد في الهيدر، وبيتظبط على كل الصفحات ----
+     كان جوه init()، وinit مش بيشتغل على الصفحات اللي بيبنيها السيرفر
+     (الضمان والجراج)، فزرار القائمة كان بيبقى ميت هناك. */
+  var closeMenu = function () {};
+  var menuBound = false;
+  function bindMenu() {
+    if (menuBound) return;
+    var menuBtn = document.getElementById('menuBtn');
+    var panel = document.getElementById('navPanel');
+    if (!menuBtn || !panel) return;
+    menuBound = true;
+    /* الدرج بيفتح على قد الشاشة، والهيدر عليه backdrop-filter وده بيعمل حاوية
+       للعناصر الـfixed اللي جواه، فبنطلعه بره الهيدر عشان ياخد الشاشة كلها. */
+    if (panel.parentNode !== document.body) document.body.appendChild(panel);
+    var head = document.createElement('div');
+    head.className = 'nav-head';
+    var navClose = document.createElement('button');
+    navClose.type = 'button';
+    navClose.id = 'navClose';
+    navClose.className = 'menu-btn nav-close';
+    navClose.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>';
+    head.appendChild(navClose);
+    panel.insertBefore(head, panel.firstChild);
+    function setMenu(open) {
+      panel.hidden = !open;
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      navClose.setAttribute('aria-label', LANG === 'en' ? 'Close the menu' : 'إغلاق القائمة');
+      if (open) {
+        document.documentElement.classList.add('nav-open');
+        panel.scrollTop = 0;
+      } else {
+        document.documentElement.classList.remove('nav-open');
+      }
+    }
+    closeMenu = function () { if (!panel.hidden) setMenu(false); };
+    menuBtn.addEventListener('click', function () { setMenu(panel.hidden); });
+    navClose.addEventListener('click', function () { closeMenu(); });
+    panel.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('a')) closeMenu();
+    });
+    document.addEventListener('click', function (e) {
+      if (panel.hidden) return;
+      if (menuBtn.contains(e.target) || panel.contains(e.target)) return;
+      closeMenu();
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+    /* الرجوع من الـbfcache أو تكبير الشاشة فوق 1200: الدرج يتقفل وقفل
+       التمرير يتشال، عشان الصفحة ترد على الدوس زي الأول. */
+    window.addEventListener('pageshow', function () { closeMenu(); });
+    window.addEventListener('resize', function () { if (window.innerWidth >= 1200) closeMenu(); });
+  }
+
   /* ---------------- init ---------------- */
   function init() {
     buildIndex();
@@ -5234,29 +5286,7 @@
     }
 
     /* ---- زرار القائمة + سويتش اللغة: مكوّن واحد في الهيدر، على كل صفحة ---- */
-    var menuBtn = document.getElementById('menuBtn');
-    var panel = document.getElementById('navPanel');
-    function closeMenu() {
-      if (!panel || panel.hidden) return;
-      panel.hidden = true;
-      if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
-    }
-    if (menuBtn && panel) {
-      menuBtn.addEventListener('click', function () {
-        var open = panel.hidden;
-        panel.hidden = !open;
-        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
-      panel.addEventListener('click', function (e) {
-        if (e.target.closest && e.target.closest('a')) closeMenu();
-      });
-      document.addEventListener('click', function (e) {
-        if (panel.hidden) return;
-        if (menuBtn.contains(e.target) || panel.contains(e.target)) return;
-        closeMenu();
-      });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
-    }
+    bindMenu();
     function bindLangBtn(el) {
       if (!el) return;
       el.addEventListener('click', function () {
@@ -5533,6 +5563,7 @@
      كمان يتكتب باللغة الصح. */
   function staticShell() {
     applyLang();
+    bindMenu();
     ['langToggle', 'langToggle2'].forEach(function (id) {
       var el = document.getElementById(id);
       if (!el) return;
