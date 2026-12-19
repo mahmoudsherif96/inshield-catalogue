@@ -3749,6 +3749,9 @@
       var parts = [];
       var ml = modes ? modes.lines() : [];
       if (ml.length) parts.push(ml.join('\n'));
+      /* الفئة المختارة بتتبعت مع الرسالة من أي مكان بتبنيها. */
+      var trm = trimFromUrl();
+      if (trm) parts.push((LANG === 'en' ? 'Trim: ' : 'الفئة: ') + trm);
       if (lines.length) parts.push(lines.join('\n'));
       else {
         var allLines = kitPieceLinesAll(m);
