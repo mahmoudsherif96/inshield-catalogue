@@ -16,7 +16,23 @@ const NOISE = [
   '-pre-cut-film'
 ];
 
+/* تصحيح سنة في الـslug من غير لمس الـid: الـid مفتاح البيانات والصور،
+   والـslug هو العنوان اللي الناس بتشوفه. الجدول ده المصدر الوحيد للتصحيح،
+   وكل شكل قديم بيفضل بيتحل عشان يتحوّل 301 على الصح. */
+export const SLUG_FIX = {
+  'nissan-juke-2021-2026': 'juke-2025-2026',
+  'jac-js6-2020-2026': 'js6-2020-2024',
+  'mitsubishi-outlander-sport-2025-2026': 'outlander-sport-2025-2027',
+  'lexus-ls-2022-2023': 'ls-2022-2024'
+};
+
 export function slug(brandId, modelId) {
+  const fixed = SLUG_FIX[String(modelId || '')];
+  if (fixed) return fixed;
+  return slugBase(brandId, modelId);
+}
+
+export function slugBase(brandId, modelId) {
   let s = String(modelId || '');
   const b = String(brandId || '');
   if (b && s.indexOf(b + '-') === 0) s = s.slice(b.length + 1);
@@ -56,6 +72,9 @@ export function buildIndex(cat) {
       if (!m || !m.id) continue;
       const s = slug(b.id, m.id);
       if (!map[s]) map[s] = m.id;
+      /* الشكل القديم قبل تصحيح السنة: لازم يفضل بيتحل عشان يتحوّل 301. */
+      const legacy = slugBase(b.id, m.id);
+      if (!map[legacy]) map[legacy] = m.id;
       const raw = String(m.id).indexOf(b.id + '-') === 0 ? String(m.id).slice(b.id.length + 1) : String(m.id);
       if (!map[raw]) map[raw] = m.id;
       /* الأشكال القديمة: الـid كامل، والموديل مكتوب بالماركة قبله (bmw-x3-2026-2027).
