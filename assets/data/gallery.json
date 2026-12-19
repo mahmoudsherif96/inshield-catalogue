@@ -1,12 +1,12 @@
 {
   "version": 1,
   "note": "سابقة الأعمال. الملف ده هو المصدر الوحيد: اللوحة (/admin) بتكتبه، والموقع بيرسم الشبكة منه. الشيت اتشال، مفيش كاتب تاني.",
-  "updated": "2026-12-18T17:11:22.098Z",
+  "updated": "2026-12-19T13:30:09.767Z",
   "items": [
     {
       "type": "video",
-      "src": "assets/video/work-1.mp4",
-      "poster": "assets/video/work-1.jpg",
+      "src": "assets/video/work-3.mp4",
+      "poster": "assets/video/work-3.jpg",
       "capAr": "",
       "capEn": ""
     },
@@ -19,8 +19,8 @@
     },
     {
       "type": "video",
-      "src": "assets/video/work-3.mp4",
-      "poster": "assets/video/work-3.jpg",
+      "src": "assets/video/work-1.mp4",
+      "poster": "assets/video/work-1.jpg",
       "capAr": "",
       "capEn": ""
     },
