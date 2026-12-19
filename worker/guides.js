@@ -59,7 +59,7 @@ export const GUIDES = {
 <p data-i18n="guide.fit.p5">الكتالوج فيه 677 موديل لـ84 ماركة، من 2013 لـ2027، ولسه بيكبر. لو عربيتك مش موجودة، فيه حلين: تسألنا ونقولك لو الكيت متاح، أو «تفصيل كيت» لو محتاج مقاس مخصوص.</p>
 <h2 data-i18n="guide.fit.h2send">إيه اللي تبعته على واتساب</h2>
 <p data-i18n="guide.fit.p6">صورة للصالون من قدام، وصورة للشاشة وهي شغالة، واسم الفئة من الرخصة أو من كتالوج العربية. بالصورتين دول بنعرف الكيت من غير ما تتحرك.</p>
-<p class="guide-links"><span data-i18n="see.also">شوف كمان:</span> <a href="/models">كل الموديلات</a> · <a href="/years/2026" data-i18n="guide.link2026">موديلات 2026</a> · <a href="/brands/bmw/x3-2026-2027">BMW X3 2026-2027</a> · <a href="/brands/byd/yuan-up-2024">BYD Yuan Up 2024</a></p>
+<p class="guide-links"><span data-i18n="see.also">شوف كمان:</span> <a href="/models" data-i18n="work.allModels">كل الموديلات</a> · <a href="/years/2026" data-i18n="guide.link2026">موديلات 2026</a> · <a href="/brands/bmw/x3-2026-2027">BMW X3 2026-2027</a> · <a href="/brands/byd/yuan-up-2024">BYD Yuan Up 2024</a></p>
 <h2 class="guide-en-h">In English</h2>
 <p dir="ltr" class="guide-en">Every kit is cut for one model, one year and one trim. Start from the brand page, pick your model and year, and the page shows the exact pieces included. If your trim is not listed, or the screen in your car looks different, send a photo of the interior on WhatsApp and we will confirm the right kit before you order.</p>
 </article>`
@@ -78,7 +78,7 @@ export const GUIDES = {
 <p data-i18n="about.p5">الكيت بيوصلك مقصوص وجاهز يتركب. بنركب قدام بيتك، وبنشحن لكل محافظات مصر.</p>
 <p data-i18n="about.p6">مفيش أسعار على الموقع: اختار الكيت اللي محتاجه وابعتلنا على واتساب، وبنرد عليك بالسعر.</p>
 <p data-i18n="about.p7">تليفون: 01147020100 — وكل لينكات التواصل في آخر الصفحة.</p>
-<p>شوف كمان: <a href="/guides/interior-protection">إيه اللي الكيت بيحميه</a> · <a href="/guides/which-kit-fits">إزاي تعرف كيت عربيتك</a> · <a href="/models">كل الموديلات</a></p>
+<p><span data-i18n="see.also">شوف كمان:</span> <a href="/guides/interior-protection" data-i18n="guide.protection">إيه اللي الكيت بيحميه</a> · <a href="/guides/which-kit-fits" data-i18n="guide.whichKit">إزاي تعرف كيت عربيتك</a> · <a href="/models" data-i18n="work.allModels">كل الموديلات</a></p>
 </article>`
   },
   privacy: {

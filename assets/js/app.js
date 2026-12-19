@@ -4063,7 +4063,7 @@
       : (window.INSHIELD_DIAGRAM || { render: function () { return ''; } })
         .render(m || {}, { lang: 'ar', active: slots, badges: true, big: true, mark: true });
 
-    if (page && page.png) art = pageFullImg(page, '', true);
+    if (page && page.png) art = pageFullImg(page, '', true, kitArtAlt(b, m));
     var stagePins = false;
     /* مفيش بلاطة للعربية دي: صورتها الحقيقية (صالون، أو من برّه لو مفيش صالون)
        هي اللي بتقف في المكان، والمسرح بييجي آخر حاجة. */
