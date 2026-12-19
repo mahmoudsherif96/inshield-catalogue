@@ -4716,14 +4716,24 @@ body:has(#view-app.guide-page){background:var(--bg)}
 .km-legend { display: none; }
 .km-main.is-zoomable { cursor: zoom-in; }
 .km-main.is-zoomable > img { display: block; width: 100%; height: auto; }
+/* علامة التكبير: كانت تحت على اليمين (وتحت على الشمال في العربي) فكانت
+   بتقعد على آخر سطر في الليجند المطبوع. اتنقلت أعلى الشمال — المكان الفاضي
+   في كل البلاطات (العنوان في النص واللوجو على اليمين) — وصغرت شوية. */
 .km-main.is-zoomable::after {
   content: "\1F50D";
-  position: absolute; inset-inline-end: 10px; inset-block-end: 10px;
-  width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
-  background: rgba(13, 21, 18, .72); color: #fff; font-size: 16px; line-height: 1; pointer-events: none;
+  position: absolute; top: 10px; left: 10px; right: auto; bottom: auto;
+  width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(13, 21, 18, .55); color: #fff; font-size: 14px; line-height: 1; pointer-events: none;
 }
 .km-main { position: relative; }
 @media (max-width: 788px) {
+  /* البلاطة الكاملة شايلة شريط الليجند المطبوع جواها. عند ٣٥٠px السطر بيطلع
+     ~٣ بكسل وبيبان مقصوص عند حد الكارت، وفوقه علامة التكبير. بنقصّ الكادر
+     عند آخر الرسم (ab من المانيفست) والليجند المقروء تحت الصورة بيشرح القطع. */
+  .km-main.has-ab { aspect-ratio: 1 / var(--km-ab, 1); }
+  .km-main.has-ab.is-zoomable > img.km-page {
+    width: 100%; height: 100%; object-fit: cover; object-position: 50% 0% !important;
+  }
   .km-legend {
     display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px;
     margin: 10px 0 0; padding: 12px 14px; list-style: none;

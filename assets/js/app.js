@@ -4233,6 +4233,15 @@
       '<p class="kp-count" id="kpCount"></p>' +
       '<p class="kp-warn" id="kpWarn" hidden>' + bi('\u0627\u062e\u062a\u0627\u0631 \u0642\u0637\u0639\u0629 \u0648\u0627\u062d\u062f\u0629 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644.', 'Tick at least one piece.') + '</p>';
 
+    /* البلاطة الكاملة فيها شريط الليجند المطبوع جواها. عند ٣٥٠px السطر بيطلع
+       ~٣ بكسل وبيبان مقصوص عند حد الكارت. ab في المانيفست هو آخر الرسم، فبنقصّ
+       الكادر عنده على الموبايل والليجند المقروء تحت الصورة هو اللي بيشرح القطع. */
+    var kmAb = 0;
+    if (page && page.entry && page.entry.ab && page.entry.ab.length === 2) {
+      var abEnd = page.entry.ab[0] + page.entry.ab[1];
+      if (page.entry.ab[1] > 0.3 && abEnd > 0.4 && abEnd < 0.99) kmAb = abEnd;
+    }
+
     host.innerHTML =
       '<div class="wrap page">' +
       '<nav class="crumb"><a href="#/">' + t('crumb.home') + '</a><span>\u203a</span>' +
@@ -4248,7 +4257,8 @@
       '<div class="kit-layout">' +
 
       '<div class="kit-media">' +
-      '<div class="km-main' + (drawOff ? ' is-nodraw' : '') + '" id="kmMain">' + art + '</div>' +
+      '<div class="km-main' + (drawOff ? ' is-nodraw' : '') + (kmAb ? ' has-ab' : '') + '" id="kmMain"' +
+        (kmAb ? ' style="--km-ab:' + kmAb.toFixed(4) + '"' : '') + '>' + art + '</div>' +
       (legendHTML ? '<ul class="km-legend" aria-label="' + (LANG === 'en' ? 'Pieces on the drawing' : 'القطع على الرسمة') + '">' + legendHTML + '</ul>' : '') +
       /* كارت الصالون تحت الرسمة بنفس العرض ونفس البلاطة، ومش بيظهر لو مفيش صورة */
       (photoIsArt ? '' : cabinCardHTML(b, m)) +
