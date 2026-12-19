@@ -580,8 +580,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .cc-ico svg { width: 21px; height: 21px; fill: currentColor; }
 .cc-wa .cc-ico { background: rgba(var(--sf-rgb-green-02, 37, 211, 102), 0.14); border-color: rgba(var(--sf-rgb-green-02, 37, 211, 102), 0.4); color: var(--sf-dark-30, #0b6b31); }
 .cc-fb .cc-ico { background: rgba(var(--sf-rgb-other-01, 24, 119, 242), 0.14); border-color: rgba(var(--sf-rgb-other-01, 24, 119, 242), 0.4); color: var(--sf-other-08, #1558b0); }
-.cc-ig .cc-ico { background: rgba(var(--sf-rgb-other-02, 193, 53, 132), 0.12); border-color: rgba(var(--sf-rgb-other-02, 193, 53, 132), 0.38); color: var(--sf-other-09, #b0307a); }
-.cc-tt .cc-ico { background: rgba(var(--sf-rgb-light-01, 255, 255, 255), 0.08); border-color: rgba(var(--sf-rgb-light-01, 255, 255, 255), 0.22); color: var(--txt, #e9f3ec); }
+/* الكروت دي على خلفية فاتحة: لون الأيقونة لازم يبان عليها، وإلا التيك توك
+   بقى أبيض على أبيض ومش بيتشاف. */
+.cc-ig .cc-ico { background: rgba(193, 53, 132, 0.14); border-color: rgba(193, 53, 132, 0.45); color: #b0307a; }
+.cc-tt .cc-ico { background: rgba(20, 24, 27, 0.07); border-color: rgba(20, 24, 27, 0.28); color: #14181b; }
 .cc-call .cc-ico { color: var(--silver); }
 .cc-loc .cc-ico { background: rgba(var(--sf-rgb-green-01, 49, 212, 101), 0.1); border-color: rgba(var(--sf-rgb-green-01, 49, 212, 101), 0.3); color: var(--green-soft); }
 .cc-body { min-width: 0; flex: 1 1 auto; display: block; }
