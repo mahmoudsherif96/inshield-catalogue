@@ -1707,7 +1707,7 @@ html[lang="en"] .brand-card { display: flex; flex-direction: column; }
 .sel-row { display: grid; gap: 6px; grid-template-columns: 1fr 1fr; }
 .sel-row #selGo { grid-column: 1 / -1; }
 @media (min-width: 700px) {
-  .sel-row { grid-template-columns: 1fr 1fr 1fr 0.8fr auto; align-items: center; }
+  .sel-row { grid-template-columns: 1fr 1fr 1fr 1fr 0.8fr auto; align-items: center; }
   .sel-row #selGo { grid-column: auto; }
 }
 .sel-row select {

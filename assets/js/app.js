@@ -2293,6 +2293,7 @@
     return '<div class="sel-row">' +
       '<label class="sel-f">' + combo('Brand', bi('الماركة', 'Make')) + '</label>' +
       '<label class="sel-f">' + combo('Model', bi('الموديل', 'Model')) + '</label>' +
+      '<label class="sel-f">' + combo('Trim', bi('الفئة', 'Trim')) + '</label>' +
       '<label class="sel-f">' + combo('Year', bi('السنة', 'Year')) + '</label>' +
       '<button class="btn btn-primary" id="' + p + 'Go" type="button">' + bi('شوف الكيت', 'See the kit') + '</button>' +
       '</div>';
@@ -2338,9 +2339,12 @@
     sel = sel || {};
     var sb = document.getElementById(p + 'Brand');
     var sm = document.getElementById(p + 'Model');
+    var st = document.getElementById(p + 'Trim');
     var sy = document.getElementById(p + 'Year');
     var sg = document.getElementById(p + 'Go');
     if (!sb || !sm || !sy || !sg) return;
+    /* الفئة اختيارية: بتظهر من بيانات الموديل (m.trims)، وبتتبعت مع لينك
+       الكيت ?t= اللي الصفحة بتقراه أصلاً. موديل من غير فئات = الخانة مقفولة. */
     var rows = modelsFlat;
     /* الماركات أبجدي بترتيب عربي: الترتيب الافتراضي بيرتّب بكود الحرف،
        والعربي بيطلع بيه ترتيب يبان عشوائي للقارئ. */
@@ -2377,6 +2381,23 @@
       sm.value = sel.m || '';
       if (sm.value !== (sel.m || '')) sm.value = '';
     }
+    function fillTrims() {
+      if (!st) return;
+      if (!sm.value) {
+        st.innerHTML = '<option value="">' + bi('اختار الموديل الأول', 'Choose the model first') + '</option>';
+        st.disabled = true; st.value = '';
+        return;
+      }
+      var pick = rows.filter(function (r) { return r.m.id === sm.value; })[0];
+      var trims = (pick && pick.m.trims) || [];
+      st.disabled = !trims.length;
+      st.innerHTML = '<option value="">' +
+        (trims.length ? bi('كل الفئات', 'All trims') : bi('مفيش فئات مسجلة', 'No trims recorded')) +
+        '</option>' + trims.map(function (tr) {
+          return '<option value="' + esc(tr) + '">' + esc(tr) + '</option>';
+        }).join('');
+      st.value = (sel.t && trims.indexOf(sel.t) > -1) ? sel.t : '';
+    }
     function fillYears() {
       var yearRows = rowsNow().filter(function (r) { return !sm.value || r.m.id === sm.value; });
       var counts = new Map();
@@ -2394,9 +2415,10 @@
       sy.value = sel.y || '';
       if (sy.value !== (sel.y || '')) sy.value = '';
     }
-    fillModels(); fillYears();
-    sb.addEventListener('change', function () { sel = {}; fillModels(); fillYears(); syncCombos(); });
-    sm.addEventListener('change', function () { sel.y = ''; fillYears(); syncCombos(); });
+    fillModels(); fillTrims(); fillYears();
+    sb.addEventListener('change', function () { sel = {}; fillModels(); fillTrims(); fillYears(); syncCombos(); });
+    sm.addEventListener('change', function () { sel.y = ''; sel.t = ''; fillTrims(); fillYears(); syncCombos(); });
+    if (st) st.addEventListener('change', function () { sel.t = st.value; syncCombos(); });
     sy.addEventListener('change', function () { sel.y = sy.value; });
 
     /* ---------- خانة بتكتب فيها بدل قايمة بتختار منها ---------- */
@@ -2408,7 +2430,7 @@
       return { sel: selEl, inp: inp, list: list,
         pop: document.getElementById(selEl.id + 'Pop') || list, at: -1 };
     }
-    var combos = [comboFor(sb), comboFor(sm), comboFor(sy)].filter(Boolean);
+    var combos = [comboFor(sb), comboFor(sm), comboFor(st), comboFor(sy)].filter(Boolean);
     function labelFor(selEl, v) {
       for (var i = 0; i < selEl.options.length; i++) if (selEl.options[i].value === v) return (searchContext && selEl === sy && !v) ? '' : selEl.options[i].textContent;
       return '';
@@ -2682,6 +2704,7 @@
         var pick = rows.filter(function (r) { return r.m.id === sm.value; })[0];
         if (pick) {
           var qs = [];
+          if (st && st.value) qs.push('t=' + encodeURIComponent(st.value));
           if (sy.value) qs.push('y=' + sy.value);
           goPath(kitPathFor(pick.b.id, pick.m.id) + (qs.length ? '?' + qs.join('&') : ''));
           return;
@@ -3577,7 +3600,7 @@
   }
 
   /* نص الواتساب: اسم الكيت زي ما هو في الشيت، من غير أي زيادة */
-  function kitWaText(b, m, withPieces) {
+  function kitWaText(b, m, withPieces, trim) {
     /* علامات الاتجاه الخفية (U+2066..U+2069) بتتحط في العرض على الصفحة، ومكانها
        مش في نص رسالة واتساب: الزائر بيشوفها مربع فاضي أو حرف غريب، ومش عارف
        يمسحها. الرسالة بتاخد السنة بأرقامها وبس. */
@@ -3585,6 +3608,8 @@
     /* withPieces: الأزرار اللي برّه شبكة القطع (زي زر واتساب اللي جنب الحفظ)
        بتبعت قايمة القطع معاها. شبكة القطع نفسها بتبعت المختار بس. */
     var extra = '';
+    /* الفئة جزء من الكيت: بتتبعت مع الرسالة زي السنة. */
+    if (trim) extra += '\n' + (LANG === 'en' ? 'Trim: ' : 'الفئة: ') + trim;
     if (withPieces) {
       var ls = kitPieceLinesAll(m);
       if (ls.length) extra = '\n' + (LANG === 'en' ? 'Pieces:' : 'القطع:') + '\n' + ls.join('\n');
@@ -3943,7 +3968,8 @@
     var trimUniq = [];
     (m.trims || []).forEach(function (t2) { var v = (t2 || '').trim(); if (v && trimUniq.indexOf(v) === -1) trimUniq.push(v); });
     var trimList = trimUniq.length ? esc(trimUniq.join(' \u00b7 ')) : '';
-    var waText = kitWaText(b, m);
+    var chosenTrim = (urlState.t || '').trim();
+    var waText = kitWaText(b, m, false, chosenTrim);
     var pg = pageFor(b, m, null);
     return '<div class="wrap page kit-empty kit-solo">' +
       '<nav class="crumb"><a href="#/">' + t('crumb.home') + '</a><span>\u203a</span>' +
@@ -3991,6 +4017,11 @@
     if (!b || !m) { goPath('/models', true); return; }
 
     setPageBg(m);
+    /* الفئة المختارة بتظهر في عنوان التاب: الرابط اللي بيتشير في واتساب
+       بيبان فيه الكيت بالسنة والفئة. */
+    if ((urlState.t || '').trim() && document.title.indexOf(urlState.t.trim()) === -1) {
+      document.title = document.title + ' · ' + urlState.t.trim();
+    }
     var kits = orderableKits(m);
     /* مفيش كيت مسجل للفئة دي = مفيش صفحة كيت. الصفحة بترجع لباب «اسألنا». */
     if (!kits.length) { host.innerHTML = askPage(b, m); bindContactLinks(host); return; }
