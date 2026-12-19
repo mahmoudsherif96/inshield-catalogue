@@ -2893,8 +2893,12 @@ export const GARAGE_JS = String.raw`(function(){
     el._t=setTimeout(function(){el.style.opacity='0';setTimeout(function(){el.style.display='none';},220);},3200);
   }
   function artSrc(){
-    var img=document.querySelector('.ap-art img')||document.querySelector('figure.ap-art img');
-    return img?(img.currentSrc||img.src||''):'';
+    var sel=['.km-main img','.ki-stage img','.ap-art img','figure.ap-art img','#view-app .km-main img'];
+    for(var i=0;i<sel.length;i++){
+      var im=document.querySelector(sel[i]);
+      if(im&&(im.currentSrc||im.src))return im.currentSrc||im.src;
+    }
+    return '';
   }
   /* الرسمة بتتفتح فوق الصفحة، ومعاها لينك تحميل. الزرار بيعمل الاتنين:
      يحفظ العربية في الجراج، ويعرض الرسمة. */
@@ -2919,7 +2923,7 @@ export const GARAGE_JS = String.raw`(function(){
     }
     var img=ov.querySelector('#garageArtImg');
     img.src=src;
-    var srcImg=document.querySelector('.ap-art img')||document.querySelector('figure.ap-art img');
+    var srcImg=document.querySelector('.km-main img')||document.querySelector('.ap-art img')||document.querySelector('figure.ap-art img');
     img.alt=srcImg?String(srcImg.alt||''):'';
     var dl=ov.querySelector('#garageArtDl');
     dl.href=src;

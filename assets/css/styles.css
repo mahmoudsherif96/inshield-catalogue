@@ -3429,7 +3429,9 @@ body.no-scrim #view-home .hslider.is-two .hs-slide::before { display: none; }
 .km-page { cursor: zoom-in; }
 .km-zoom { position: fixed; inset: 0; z-index: 9999; background: rgba(var(--sf-rgb-dark-09, 4, 11, 7), .94);
   display: grid; place-items: center; padding: 10px; cursor: zoom-out; }
-.km-zoom > div { width: min(100%, 760px); aspect-ratio: 1 / 1; background-color: var(--panel, #fff); border-radius: 6px; }
+.km-zoom > .km-zoom-bar { width: auto; aspect-ratio: auto; background: transparent; border-radius: 0; }
+/* الشريط واللوحة كانوا بياخدوا قاعدة الصندوق المربع الأبيض، فالشريط كان
+   بيطلع مستطيل أبيض 390 بكسل فوق الرسمة. القاعدة بقت للشريط بس. */
 
 /* صفحة الموديل في كارت: خلية الشبكة بتتمدد على مساحة الكارت */
 .mc-photo.is-pg { display: flex; align-items: center; justify-content: center; background: var(--sf-dark-01, #0b110e); overflow: hidden; }
