@@ -4445,7 +4445,7 @@ function xmlEscape(s) {
 
 /* كل صفحة في الموقع، من الكتالوج المدمج (الريبو + اللوحة). */
 function sitemapRoutes(data, base) {
-  const routes = ['/', '/brands', '/models', '/electric', '/material', '/work', '/search', '/about', '/privacy', '/terms', '/guides/interior-protection', '/guides/which-kit-fits'];
+  const routes = ['/', '/brands', '/models', '/electric', '/material', '/work', '/search', '/about', '/privacy', '/terms', '/credits', '/garage', '/warranty', '/guides/interior-protection', '/guides/which-kit-fits'];
   const years = {};
   for (const b of (data.brands || [])) {
     if (!b || !b.id) continue;
@@ -4467,7 +4467,8 @@ async function sitemapXml(env, request, url, memo) {
     const res = await mergedCatalogue(env, request, memo);
     data = await res.json();
   } catch (e) { data = {}; }
-  const lastmod = (data && data.updated) ? String(data.updated) : new Date().toISOString().slice(0, 10);
+  /* lastmod يوم نشر الموقع: التاريخ القديم (2026-12-17) ما كانش بيتحدّث. */
+  const lastmod = new Date().toISOString().slice(0, 10);
   const urls = sitemapRoutes(data, base);
   const body = '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
@@ -4604,8 +4605,10 @@ function headFor(kind, cat, hit, index, en) {
          الموقع العامة بدل صورة عربية تانية. */
       image: m.status === 'no_diagram' ? ORIGIN + '/assets/img/og/inshield-share-1200x630.jpg' : ORIGIN + '/assets/img/cards/' + (m.handle || m.id) + '.webp?v=6',
       imageType: m.status === 'no_diagram' ? 'image/jpeg' : 'image/webp',
-      imageWidth: m.status === 'no_diagram' ? 1200 : 1116,
-      imageHeight: m.status === 'no_diagram' ? 630 : 1116,
+      /* مقاس الصورة الحقيقي: كارت الرسم 558x370، والصورة العامة 1200x630.
+         كان مكتوب 1116x1116 على 648 صفحة، والكاش في واتساب بيعتمد عليه. */
+      imageWidth: m.status === 'no_diagram' ? 1200 : 558,
+      imageHeight: m.status === 'no_diagram' ? 630 : 370,
       twitterImage: m.status === 'no_diagram' ? ORIGIN + '/assets/img/og/inshield-share-1200x630.jpg' : ORIGIN + '/assets/img/cards/' + (m.handle || m.id) + '.webp?v=6',
       noindex: false
     };

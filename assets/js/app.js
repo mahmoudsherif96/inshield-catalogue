@@ -2896,8 +2896,8 @@
       '</form>' +
       '<div class="chooser chooser-inline ev-filters">' +
         '<div class="sel-row">' +
-          '<label class="sel-f"><span class="sel-lbl">' + bi('الماركة', 'Make') + '</span><select id="evBrand" aria-label="' + esc(bi('الماركة', 'Make')) + '"></select></label>' +
-          '<label class="sel-f"><span class="sel-lbl">' + bi('الموديل', 'Model') + '</span><select id="evModel" aria-label="' + esc(bi('الموديل', 'Model')) + '" disabled></select></label>' +
+          '<label class="sel-f"><span class="sel-lbl">' + bi('الماركة', 'Make') + '</span><select id="evBrand" aria-label="' + esc(plain('الماركة', 'Make')) + '"></select></label>' +
+          '<label class="sel-f"><span class="sel-lbl">' + bi('الموديل', 'Model') + '</span><select id="evModel" aria-label="' + esc(plain('الموديل', 'Model')) + '" disabled></select></label>' +
         '</div>' +
       '</div>' +
       '<div class="sp-bar"><span class="sp-count" id="evCount"></span></div>' +
@@ -3624,7 +3624,7 @@
       '<div class="kp-pick-head">' +
         '<button type="button" class="kp-all" id="kpAll" aria-pressed="false">' + bi('\u0627\u062e\u062a\u0627\u0631 \u0627\u0644\u0643\u0644', 'Select all') + '</button>' +
       '</div>' +
-      '<div class="kp-pick-list" role="group" aria-label="' + esc(bi('\u0642\u0637\u0639 \u0627\u0644\u0643\u064a\u062a', 'Kit pieces')) + '">' +
+      '<div class="kp-pick-list" role="group" aria-label="' + esc(plain('قطع الكيت', 'Kit pieces')) + '">' +
       items.map(function (it) {
         var ar = (it.ar || '').trim(), en = (it.en || '').trim();
         return '<button type="button" class="kp-chip kp-cell" data-piece="' + esc((ar || en).replace(/\s+/g, ' ')) + '" aria-pressed="false">' +
@@ -3843,13 +3843,17 @@
   }
 
   /* موديل من غير رسم صح: كارت «اسألنا» بدل أي بلاطة. نفس اللي السيرفر بيحطه. */
+  /* bi() بيرجّع HTML (سبان للعربي وسبان للإنجليزي)، فاستخدامه جوه esc()
+     كان بيطبع الوسوم نفسها على الشاشة. النص العادي هنا. */
+  function plain(ar, en) { return LANG === 'en' ? en : ar; }
+
   function askArtHTML() {
     var wa = (window.INSHIELD_CONFIG && window.INSHIELD_CONFIG.contact && window.INSHIELD_CONFIG.contact.whatsapp) || '';
     return '<figure class="ap-ask"><div class="ap-ask-in">' +
       '<span class="ap-ask-ico" aria-hidden="true">؟</span>' +
-      '<p class="ap-ask-h">' + esc(bi('الرسم لسه مش منشور للموديل ده', 'The drawing for this model is not published yet')) + '</p>' +
-      '<p class="ap-ask-p">' + esc(bi('الكيت بيتركب على المقاس، والقطع بنأكدها معاك على واتساب قبل الطلب.', 'The kit is cut to fit, and we confirm every piece with you on WhatsApp before the order.')) + '</p>' +
-      (wa ? '<a class="btn btn-wa ap-go" href="https://wa.me/' + esc(wa) + '" rel="noopener" target="_blank"><span>' + esc(bi('اسألنا على واتساب', 'Ask us on WhatsApp')) + '</span></a>' : '') +
+      '<p class="ap-ask-h">' + esc(plain('الرسم لسه مش منشور للموديل ده', 'The drawing for this model is not published yet')) + '</p>' +
+      '<p class="ap-ask-p">' + esc(plain('الكيت بيتركب على المقاس، والقطع بنأكدها معاك على واتساب قبل الطلب.', 'The kit is cut to fit, and we confirm every piece with you on WhatsApp before the order.')) + '</p>' +
+      (wa ? '<a class="btn btn-wa ap-go" href="https://wa.me/' + esc(wa) + '" rel="noopener" target="_blank"><span>' + esc(plain('اسألنا على واتساب', 'Ask us on WhatsApp')) + '</span></a>' : '') +
       '</div></figure>';
   }
 
