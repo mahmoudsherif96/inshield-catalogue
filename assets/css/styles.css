@@ -2982,11 +2982,10 @@ body.is-home .site-head { background: var(--ink); border-bottom: 1px solid rgba(
 .chooser .sel-row > .sel-f:first-child { flex: 2 1 200px; }
 .chooser .sel-row > #selGo, .chooser .sel-row > #rGo { flex: 0 0 auto; }
 @media (max-width: 759px) {
-  /* الماركة والفئة أضيق، والموديل بياخد الباقي: اسم الموديل هو أهم خانة
-     وكان بيتقص على 360/390. */
-  .chooser .sel-row > .sel-f { flex: 1 1 44%; }
-  .chooser .sel-row > .sel-f:first-child { flex: 0 0 34%; }
-  .chooser .sel-row > .sel-f:nth-child(2) { flex: 1 1 auto; }
+  /* الموديل بياخد السطر كامل: اسم الموديل هو أهم خانة، وأطول اسم
+     (GLC-Class Electric (EV / Hyperscreen)) محتاج 281px. */
+  .chooser .sel-row > .sel-f { flex: 1 1 44% !important; }
+  .chooser .sel-row > .sel-f:nth-child(2) { flex: 1 1 100% !important; }
   .chooser .sel-row > #selGo, .chooser .sel-row > #rGo { flex: 1 1 100%; }
   /* أي نص أطول من الخانة بيبان معاه «…» بدل القص الأعمى. */
   .chooser .sel-inp { text-overflow: ellipsis; }
