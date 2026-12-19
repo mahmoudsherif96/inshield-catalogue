@@ -5213,8 +5213,9 @@ async function handleRequest(request, env, ctx) {
         if (html.indexOf('/contact-links.js') < 0) html = html.replace('</body>', '<script src="/contact-links.js"></script></body>');
         html = html.replace('</body>', '<script src="/warranty-check.js" defer></script></body>');
         return new Response(injectHead(html, {
-          title: 'فحص الضمان | InShield',
-          desc: 'اكتب رقم لوحتك أو تليفونك وشوف سجل ضمان كيت الحماية الداخلي بتاعك.',
+          /* عنوان التاب بلغة الصفحة: في وضع EN كان بيفضل عربي. */
+          title: wantsEn(request) ? 'Warranty check | InShield' : 'فحص الضمان | InShield',
+          desc: wantsEn(request) ? 'Type your plate or phone number to see the warranty record of your interior protection kit.' : 'اكتب رقم لوحتك أو تليفونك وشوف سجل ضمان كيت الحماية الداخلي بتاعك.',
           image: url.origin + '/assets/img/og/inshield-share-1200x630.jpg'
         }, url.origin + '/warranty', false), { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=0, must-revalidate' } });
       }
@@ -5232,8 +5233,8 @@ async function handleRequest(request, env, ctx) {
         if (html.indexOf('/garage.js') < 0) html = html.replace('</body>', '<script src="/garage.js" defer></script></body>');
         if (html.indexOf('/contact-links.js') < 0) html = html.replace('</body>', '<script src="/contact-links.js"></script></body>');
         return new Response(injectHead(html, {
-          title: 'الجراج | InShield',
-          desc: 'العربيات اللي حفظتها في متصفحك، كل واحدة بلينك صفحة الكيت بتاعها.',
+          title: wantsEn(request) ? 'Garage | InShield' : 'الجراج | InShield',
+          desc: wantsEn(request) ? 'The cars you saved in this browser, each with a link to its kit page.' : 'العربيات اللي حفظتها في متصفحك، كل واحدة بلينك صفحة الكيت بتاعها.',
           image: url.origin + '/assets/img/og/inshield-share-1200x630.jpg'
         }, url.origin + '/garage', false), { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=0, must-revalidate' } });
       }

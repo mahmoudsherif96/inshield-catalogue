@@ -2320,6 +2320,15 @@
     return '#/search' + (params.length ? '?' + params.join('&') : '');
   }
 
+  /* مدى السنين جوه كل اختيار: «3 Series» كانت بتتكرر 3 مرات بنفس النص
+     و«X3» 4 مرات، فالاختيار كان أعمى. */
+  function yearsLabel(m) {
+    var ys = allYears(m);
+    if (!ys || !ys.length) return '';
+    var lo = Math.min.apply(null, ys), hi = Math.max.apply(null, ys);
+    return lo === hi ? String(lo) : (lo + '\u2013' + hi);
+  }
+
   function initChooser(p, sel, searchContext) {
     sel = sel || {};
     var sb = document.getElementById(p + 'Brand');
@@ -2357,7 +2366,7 @@
          في القايمة، فيبقى اللي فاتح «الموديل» شايف ماركات. */
       var list = rowsNow();
       var html = '<option value=""></option>' + list.map(function (r) {
-        return '<option value="' + r.m.id + '">' + esc(brandName(r.b) + ' \u2014 ' + r.m.name) + '</option>';
+        return '<option value="' + r.m.id + '">' + esc(brandName(r.b) + ' \u2014 ' + r.m.name + ' ' + yearsLabel(r.m)) + '</option>';
       }).join('');
       sm.innerHTML = html;
       sm.value = sel.m || '';
@@ -2405,8 +2414,13 @@
         c.inp.disabled = !!c.sel.disabled;
         /* السنة اختيارية: الخانة فاضية معناها «كل السنين»، والتلميح بيقول كده
            بنفس النص اللي التطبيق مستخدمه أصلاً، مش نص جديد. */
-        c.inp.placeholder = c.sel.disabled ? labelFor(c.sel, '')
-          : (/Year$/.test(c.sel.id) ? t(searchContext ? 'models.allYears' : 'pick.anyYear') : '');
+        /* الخانة الفاضية لازم تبقى placeholder مش قيمة: «اختار الماركة» كانت
+           قيمة حقيقية، فأول حرف بيكتبه العميل كان بيلزق وراها. */
+        var prompt = labelFor(c.sel, '');
+        if (!prompt && /Brand$/.test(c.sel.id)) prompt = bi('اختار الماركة', 'Choose the make');
+        if (!prompt && /Model$/.test(c.sel.id)) prompt = bi('اختار الموديل', 'Choose the model');
+        c.inp.placeholder = c.sel.disabled ? (labelFor(c.sel, '') || prompt)
+          : (/Year$/.test(c.sel.id) ? t(searchContext ? 'models.allYears' : 'pick.anyYear') : prompt);
         closeList(c);
       });
     }
@@ -2662,7 +2676,7 @@
         if (pick) {
           var qs = [];
           if (sy.value) qs.push('y=' + sy.value);
-          goHash('#/kit/' + pick.b.id + '/' + pick.m.id + (qs.length ? '?' + qs.join('&') : ''));
+          goPath(kitPathFor(pick.b.id, pick.m.id) + (qs.length ? '?' + qs.join('&') : ''));
           return;
         }
       }
@@ -4874,6 +4888,19 @@
   function brandPathOf(id) {
     return (ROUTE_MAP.brands || {})[id] || ('/brands/' + id);
   }
+  /* مسار صفحة الكيت من (ماركة، id موديل): خريطة المسارات الأول، ولو مش
+     موجودة (صفحة مفيهاش الخريطة) بنشيل بادئة الماركة والزيادة من الـid.
+     من غير ده كان اللينك بيتكتب بالـid ويرجع 404 على الريفريش. */
+  function kitPathFor(brandId, modelId) {
+    var p = (ROUTE_MAP.models || {})[modelId];
+    if (p) return p;
+    var s = String(modelId || '');
+    var b = String(brandId || '');
+    if (b && s.indexOf(b + '-') === 0) s = s.slice(b.length + 1);
+    s = s.replace(/-interior-protection-kit-pre-cut-film|-interior-protection-kit|-interior-protection-pre-cut-film|-interior-protection|-protection-kit-pre-cut-film|-protection-kit|-pre-cut-film/g, '');
+    s = s.replace(/\b((?:19|20)\d{2})-\1\b/g, '$1');
+    return '/brands/' + b + '/' + s.toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
+  }
   function pathForHash(h) {
     if (!h || h.charAt(0) !== '#') return h || '/';
     var raw = h.slice(1);
@@ -4881,7 +4908,7 @@
     var q = qi > -1 ? raw.slice(qi) : '';
     var parts = (qi > -1 ? raw.slice(0, qi) : raw).replace(/^\//, '').split('/').filter(Boolean);
     var k = parts[0] || '';
-    if (k === 'kit' && parts[1] && parts[2]) return '/brands/' + parts[1] + '/' + ((ROUTE_MAP.models || {})[parts[2]] ? (ROUTE_MAP.models || {})[parts[2]].split('/').pop() : parts[2]) + q;
+    if (k === 'kit' && parts[1] && parts[2]) return kitPathFor(parts[1], parts[2]) + q;
     if (k === 'brand' && parts[1]) return brandPathOf(parts[1]) + q;
     if (k === 'brands') return '/brands' + q;
     if (k === 'models' && parts[1]) return '/years/' + parts[1] + q;
