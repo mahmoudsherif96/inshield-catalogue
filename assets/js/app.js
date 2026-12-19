@@ -4017,11 +4017,6 @@
     if (!b || !m) { goPath('/models', true); return; }
 
     setPageBg(m);
-    /* الفئة المختارة بتظهر في عنوان التاب: الرابط اللي بيتشير في واتساب
-       بيبان فيه الكيت بالسنة والفئة. */
-    if ((urlState.t || '').trim() && document.title.indexOf(urlState.t.trim()) === -1) {
-      document.title = document.title + ' · ' + urlState.t.trim();
-    }
     var kits = orderableKits(m);
     /* مفيش كيت مسجل للفئة دي = مفيش صفحة كيت. الصفحة بترجع لباب «اسألنا». */
     if (!kits.length) { host.innerHTML = askPage(b, m); bindContactLinks(host); return; }
@@ -4952,6 +4947,9 @@
        جوجل ولا في الوصف؛ بتتشال هنا عشان العنوان يطلع نص نضيف. */
     var clean = function (x) { return String(x).replace(/[\u2066-\u2069\u200e\u200f]/g, '').replace(/\s+/g, ' ').trim(); };
     title = clean(title); desc = clean(desc);
+    /* الفئة المختارة جزء من هوية الكيت، فبتظهر في عنوان التاب كمان. */
+    var tr = (urlState.t || '').trim();
+    if (tr && title.indexOf(tr) === -1) title = title + ' \u00b7 ' + tr;
     document.title = title;
     setMetaName('description', desc);
     setMetaProp('og:title', title);
