@@ -3685,16 +3685,17 @@
     }
     var modes = bindModes(host, function () { paint(); });
     function paint() {
-      if (!modes) return;
+      /* من غير اختيار توصيل، الرسالة بتتبني من القطع المختارة برضه: كان
+         فيه return هنا فالنص ما كانش بيتحدّث خالص والرسالة تفضل زي ما هي. */
       var lines = pieceLines();
       var parts = [];
-      var ml = modes.lines();
+      var ml = modes ? modes.lines() : [];
       if (ml.length) parts.push(ml.join('\n'));
       if (lines.length) parts.push(lines.join('\n'));
       parts.push(location.href);
       var msg = baseText + '\n\n' + parts.join('\n\n');
-      modes.paint();
-      var ready = lines.length > 0 && modes.ready();
+      if (modes) modes.paint();
+      var ready = lines.length > 0 && (!modes || modes.ready());
       if (wa) {
         wa.setAttribute('data-wa-text', msg);
         wa.setAttribute('href', ready ? waHref(msg) : '#');
