@@ -114,7 +114,7 @@ async function sessionEpoch(env) {
 export const PERMS = [
   { id: 'sections.edit', ar: 'الأقسام', desc: 'يضيف قسم جديد ويعدّل عنوانه ونصه وصوره وترتيبه، ويخفي قسم أو يظهره. القسم المخفي بيطلع من القائمة وصفحته بترجع 404.' },
   { id: 'banners.edit', ar: 'البانرات', desc: 'يضيف بانر، ويغيّر صورته ولينكه ومكانه ونطاقه، ويشغّله أو يوقفه.' },
-  { id: 'banners.publish', ar: 'تشغيل وإيقاف كل البانرات', desc: 'المفتاح الواحد اللي بيطفي كل البانرات على الموقع مرة واحدة.' },
+  { id: 'banners.publish', ar: 'تشغيل وإيقاف كل البانرات', desc: 'المفتاح الواحد اللي بيطفي كل البانرات على الموقع مرة واحدة.', ownerOnly: true },
   { id: 'cars.add', ar: 'إضافة عربية أو ماركة', desc: 'يضيف عربية جديدة أو ماركة جديدة، وتفضل مسودة لحد ما حد ينشرها.' },
   { id: 'cars.edit', ar: 'تعديل بيانات عربية أو ماركة', desc: 'يغيّر اسم عربية موجودة أو ماركة موجودة، وعنوانها وسنينها وفئاتها.' },
   { id: 'cars.remove', ar: 'شيل عربية أو ماركة', desc: 'يشيل عربية أو ماركة من الموقع. الشيل بيفضل في المسودة الأول، والرجوع عنه دوسة واحدة.' },
@@ -958,6 +958,15 @@ async function effectiveFonts(env, request) {
   const live = fontsFromDoc(await kvJson(env, 'fonts:live', KV_TTL));
   if (live) return { fonts: live, source: 'published' };
   return { fonts: await readShippedFonts(env, request), source: 'repo' };
+}
+
+/* الملف موجود فعلاً على الموقع؟ بيستخدم في النشر: صورة اتنشرت قبل كده
+   بقت جزء من الريبو، فمش لازم تكون لسه في التخزين عشان تنشر تاني. */
+async function assetExists(env, request, path) {
+  try {
+    const res = await env.ASSETS.fetch(new Request(new URL(path, request.url).toString(), { headers: { accept: '*/*' } }));
+    return !!res && res.status === 200;
+  } catch (e) { return false; }
 }
 
 async function fontStyles(env, request) {
@@ -3079,7 +3088,12 @@ async function api(request, env, url) {
         const base = p.split('/').pop();
         if (!/^admin-/.test(base)) continue;
         const buf = await env.CATALOGUE_KV.get('img:' + base, 'arrayBuffer');
-        if (!buf) return jsonResp({ ok: false, error: 'صورة ' + base + ' مش موجودة، ارفعها تاني' }, 400);
+        if (!buf) {
+          /* الصورة ممكن تكون اتنشرت قبل كده وبقت في الريبو: الكوميت مش محتاجها
+             تاني، وما يصحّش إن إعادة النشر تفشل عشان التخزين مابقاش فيه نسخة. */
+          if (await assetExists(env, request, p)) continue;
+          return jsonResp({ ok: false, error: 'صورة ' + base + ' مش موجودة، ارفعها تاني' }, 400);
+        }
         files.push({ path: p, content: new Uint8Array(buf) });
       }
     }
@@ -3886,7 +3900,11 @@ async function api(request, env, url) {
           return jsonResp({ ok: false, error: 'صورة مش مظبوطة: ' + file }, 400);
         }
         const base = file.split('/').pop();
-        const buf = await env.CATALOGUE_KV.get('img:' + base, 'arrayBuffer');        if (!buf) return jsonResp({ ok: false, error: 'صورة ' + base + ' مش موجودة، ارفعها تاني' }, 400);
+        const buf = await env.CATALOGUE_KV.get('img:' + base, 'arrayBuffer');
+        if (!buf) {
+          if (await assetExists(env, request, p)) continue;
+          return jsonResp({ ok: false, error: 'صورة ' + base + ' مش موجودة، ارفعها تاني' }, 400);
+        }
         files.push({ path: file, content: new Uint8Array(buf) });
         photos[hit.model.id] = it.crop ? { file: file, crop: it.crop } : file;
         done.push({ id: hit.model.id, ar: hit.model.ar, file: file });
