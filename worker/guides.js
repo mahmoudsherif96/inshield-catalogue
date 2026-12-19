@@ -28,7 +28,7 @@ export const GUIDES = {
 <h2 data-i18n="guide.protect.h2fit">بيركب إزاي</h2>
 <p data-i18n="guide.protect.p5">بيوصلك مقصوص وجاهز يتركب. بنركب قدام بيتك، وبنشحن لكل محافظات مصر، والضمان 5 سنين.</p>
 <h2 data-i18n="guide.protect.h2next">الخطوة اللي بعدها</h2>
-<p><span data-i18n="guide.protect.p6a">اختار ماركة عربيتك من</span> <a href="/brands">الكتالوج</a> <span data-i18n="guide.protect.p6b">وشوف القطع اللي بتتركب على موديلك بالظبط. ولو موديلك مش موجود، ابعتلنا على واتساب وإحنا نقولك.</span></p>
+<p><span data-i18n="guide.protect.p6a">اختار ماركة عربيتك من</span> <a href="/brands" data-i18n="foot.catalogue">الكتالوج</a> <span data-i18n="guide.protect.p6b">وشوف القطع اللي بتتركب على موديلك بالظبط. ولو موديلك مش موجود، ابعتلنا على واتساب وإحنا نقولك.</span></p>
 <p class="guide-links"><span data-i18n="see.also">شوف كمان:</span> <a href="/brands/bmw/x3-2026-2027">BMW X3 2026-2027</a> · <a href="/brands/byd/yuan-up-2024">BYD Yuan Up 2024</a> · <a href="/electric" data-i18n="guide.linkElectric">العربيات الكهربائية</a> · <a href="/work" data-i18n="guide.linkWork">شغلنا</a></p>
 <h2 class="guide-en-h">In English</h2>
 <p dir="ltr" class="guide-en">Interior protection film is a clear TPU layer cut to fit the surfaces you touch every day: the display, the instrument cluster and the gloss black console and trim. Each kit is pre-cut for a specific model and year, so it arrives ready to install, with a five-year warranty and delivery across Egypt. Pick your car in the catalogue to see the exact pieces for your model, or message us on WhatsApp.</p>
@@ -50,7 +50,7 @@ export const GUIDES = {
 <p data-i18n="guide.fit.p4">الفئة هي نسخة العربية. BMW X3 عندنا فيها 20 - xLine و30 xDrive. الفئات ممكن تختلف في الشاشة أو الكونسول، عشان كده بنكتب الفئات على صفحة الموديل. لو فئتك مش مكتوبة، مش معناها إن مفيش كيت، معناها إننا محتاجين نتأكد منك.</p>
 <h2 data-i18n="guide.fit.h2minute">إزاي تتأكد في دقيقة</h2>
 <ol>
-<li><span data-i18n="guide.fit.li1a">افتح صفحة ماركتك من</span> <a href="/brands">الكتالوج</a>.</li>
+<li><span data-i18n="guide.fit.li1a">افتح صفحة ماركتك من</span> <a href="/brands" data-i18n="foot.catalogue">الكتالوج</a>.</li>
 <li data-i18n="guide.fit.li2">اختار الموديل والسنة.</li>
 <li data-i18n="guide.fit.li3">بص على قطع الكيت اللي ظاهرة، وقارنها باللي في عربيتك.</li>
 <li data-i18n="guide.fit.li4">لو الشاشة أو الكونسول مختلفين، ابعتلنا صورة قبل ما تطلب.</li>

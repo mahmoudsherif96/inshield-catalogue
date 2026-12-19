@@ -53,7 +53,8 @@
     'ev.all': ['كل الماركات', 'All makes'],
     'ev.modelAll': ['كل الموديلات', 'All models'],
     'hero.eyebrow': ['كيتات حماية مقصوصة على مقاس عربيتك', 'Protection kits cut to your car\'s size'],
-    'hero.h1': ['', ''],
+    /* كان فاضي، فالـi18n كان بيمسح نص الـh1 من الصفحة الرئيسية بعد الرسم. */
+    'hero.h1': ['حماية مش بتبان.<br><span class="grad">ولمعان بيفضل.</span>', 'Protection you cannot see.<br><span class="grad">A shine that stays.</span>'],
     'hero.lede': ['فيلم TPU شفاف بيتلزق على الشاشات والعدادات والبيانو بلاك، بيحميها من الخدوش والدوائر اللي بتيجي مع الوقت. مقصوص على مقاس عربيتك بالظبط.', 'A clear TPU film that goes on the screens, the instrument cluster and the piano black, and protects them from scratches and the swirl marks that come with time. Cut to your car\'s exact size.'],
     'hero.lede2': ['بنشتغل على كل ماركة، وكل موديل ليه كيته المتقص.', 'We work on every make, and every model has its own cut kit.'],
     'hero.micro': ['مفيش أسعار على الموقع: اختار الكيت اللي محتاجه، وابعتلنا، ونرد عليك بالسعر على واتساب.', 'No prices on the site: pick the kit you need, send it to us, and we reply with the price on WhatsApp.'],
@@ -852,11 +853,11 @@
       /* على صفحة عربية: الرسالة بتاعة الكيت نفسها — العربية والسنة والقصد في
          سطرين، مش اسم الموديل لوحده. الزائر اللي بيدوس واتساب مش عايز يكتب
          السنة بنفسه، والسنة هي اللي بتحدد الكيت. */
-      if (brand && model) return kitWaText(brand, model);
+      if (brand && model) return kitWaText(brand, model, true);
       if (brand) return 'Hello, I would like to see the ' + brand.name + ' kits';
       return 'Hello, I would like to know more about the protection kits';
     }
-    if (brand && model) return kitWaText(brand, model);
+    if (brand && model) return kitWaText(brand, model, true);
     if (brand) return 'السلام عليكم، عايز أشوف كيتات ' + brand.ar;
     return 'السلام عليكم، عايز أعرف أكتر عن كيتات الحماية';
   }
@@ -3576,14 +3577,21 @@
   }
 
   /* نص الواتساب: اسم الكيت زي ما هو في الشيت، من غير أي زيادة */
-  function kitWaText(b, m) {
+  function kitWaText(b, m, withPieces) {
     /* علامات الاتجاه الخفية (U+2066..U+2069) بتتحط في العرض على الصفحة، ومكانها
        مش في نص رسالة واتساب: الزائر بيشوفها مربع فاضي أو حرف غريب، ومش عارف
        يمسحها. الرسالة بتاخد السنة بأرقامها وبس. */
     var yrs = yearsLabel(m).replace(/[\u2066-\u2069]/g, '');
-    if (LANG === 'en') return 'Hello, I would like the interior protection kit\n' + b.name + ' ' + m.name + (yrs ? ' \u00b7 ' + yrs : '');
+    /* withPieces: الأزرار اللي برّه شبكة القطع (زي زر واتساب اللي جنب الحفظ)
+       بتبعت قايمة القطع معاها. شبكة القطع نفسها بتبعت المختار بس. */
+    var extra = '';
+    if (withPieces) {
+      var ls = kitPieceLinesAll(m);
+      if (ls.length) extra = '\n' + (LANG === 'en' ? 'Pieces:' : 'القطع:') + '\n' + ls.join('\n');
+    }
+    if (LANG === 'en') return 'Hello, I would like the interior protection kit\n' + b.name + ' ' + m.name + (yrs ? ' \u00b7 ' + yrs : '') + extra;
     return '\u0627\u0644\u0633\u0644\u0627\u0645 \u0639\u0644\u064a\u0643\u0645\u060c \u0639\u0627\u064a\u0632 \u0643\u064a\u062a \u062d\u0645\u0627\u064a\u0629 \u062f\u0627\u062e\u0644\u064a\u0629\n' +
-      (b.ar + ' ' + (m.nameAr || m.name)).replace(/\s+/g, ' ').trim() + (yrs ? ' \u00b7 ' + yrs : '');
+      (b.ar + ' ' + (m.nameAr || m.name)).replace(/\s+/g, ' ').trim() + (yrs ? ' \u00b7 ' + yrs : '') + extra;
   }
 
   /* القطع اللي في الكيت ده بالتحديد، من تفصيل الشيت بتاعه.
@@ -4820,6 +4828,27 @@
       'Pre-cut TPU film, clear and self-healing, cut to the exact model and year. Shipped across Egypt and fitted at your door. Ask for your kit on WhatsApp.</p></section>';
   }
 
+  /* بلوكات JSON-LD بتيجي من السيرفر في <head>. الراوتر بيعيد رسم #view-app،
+     وكانت البلوكات بتتمسح فجوجل مش بيشوف أي structured data. بناخد نسخة عند
+     أول تحميل ونرجّعها بعد أي رسم لو اختفت. */
+  var LD_BLOCKS = [];
+  try {
+    [].forEach.call(document.querySelectorAll('script[type="application/ld+json"]'), function (sc) {
+      LD_BLOCKS.push(sc.textContent);
+    });
+  } catch (e) {}
+  function restoreLdJson() {
+    if (!LD_BLOCKS.length) return;
+    var now = document.querySelectorAll('script[type="application/ld+json"]').length;
+    if (now >= LD_BLOCKS.length) return;
+    LD_BLOCKS.forEach(function (txt) {
+      var sc = document.createElement('script');
+      sc.type = 'application/ld+json';
+      sc.textContent = txt;
+      document.head.appendChild(sc);
+    });
+  }
+
   function setPageMeta() {
     var EN = LANG === 'en';
     /* نفس الحقيقة اللي الراوتر بيمشي عليها: الـhash لو اللينك قديم،
@@ -5017,6 +5046,8 @@
   function route() {
     currentWaText = null;
     pendingVariant = null;
+    /* أي رسم بيمسح بلوكات JSON-LD اللي السيرفر بعتها: بنرجّعها بعد الرسم. */
+    setTimeout(restoreLdJson, 0);
     document.body.classList.remove('is-home');
     bindContactLinks(document.querySelector('.mobile-bar'));
     var h = (location.hash && location.hash.indexOf('#/') === 0) ? location.hash
