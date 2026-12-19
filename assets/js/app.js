@@ -4844,6 +4844,9 @@
     var wk = document.getElementById('view-work');
     if (wk) wk.hidden = true;
     homeEl.hidden = false;
+    /* الشريحة بتترسم بعد كده: بنعيد المحاولة بعد الرسم. */
+    setTimeout(function () { setHomeH1(true); }, 60);
+    setTimeout(function () { setHomeH1(true); }, 600);
   }
 
   /* المنيو والهيدر من مصدر واحد: المنيو بياخد نفس لينكات الهيدر بالظبط،
