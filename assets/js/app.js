@@ -4807,25 +4807,32 @@
      الصفحة الظاهر، ولما نرجع للرئيسية بنرجّعه. */
   var HOME_H1_HTML = null;
   function setHomeH1(on) {
-    var el = document.querySelector('#view-home h1, #view-home .hero-h1');
-    if (!el) return;
-    if (!on) {
-      if (el.tagName === 'H1') {
-        HOME_H1_HTML = el.innerHTML;
-        var d = document.createElement('div');
-        d.className = 'hero-h1';
-        d.setAttribute('data-i18n-html', el.getAttribute('data-i18n-html') || '');
-        d.innerHTML = el.innerHTML;
-        el.parentNode.replaceChild(d, el);
+    /* عنوان الهيرو المخفي: بيفضل div دايمًا، عشان مايبقاش h1 مخفي في الصفحة. */
+    var hero = document.querySelector('#view-home .hero h1, #view-home .hero-h1');
+    if (hero && hero.tagName === 'H1') {
+      HOME_H1_HTML = hero.innerHTML;
+      var d = document.createElement('div');
+      d.className = 'hero-h1';
+      d.setAttribute('data-i18n-html', hero.getAttribute('data-i18n-html') || '');
+      d.innerHTML = hero.innerHTML;
+      hero.parentNode.replaceChild(d, hero);
+    }
+    /* عنوان الشريحة الظاهر هو الـh1 الوحيد على الرئيسية. */
+    var titles = [].slice.call(document.querySelectorAll('#view-home .hs-h'));
+    var done = false;
+    titles.forEach(function (t) {
+      var visible = !!(t.offsetWidth || t.offsetHeight);
+      var wantH1 = on && visible && !done;
+      if (wantH1) done = true;
+      var tag = wantH1 ? 'H1' : 'H2';
+      if (t.tagName !== tag) {
+        var el = document.createElement(tag);
+        el.className = t.className;
+        el.innerHTML = t.innerHTML;
+        if (t.getAttribute('data-i18n-html')) el.setAttribute('data-i18n-html', t.getAttribute('data-i18n-html'));
+        t.parentNode.replaceChild(el, t);
       }
-      return;
-    }
-    if (el.tagName !== 'H1') {
-      var h = document.createElement('h1');
-      h.setAttribute('data-i18n-html', el.getAttribute('data-i18n-html') || '');
-      h.innerHTML = el.innerHTML || HOME_H1_HTML || '';
-      el.parentNode.replaceChild(h, el);
-    }
+    });
   }
 
   function showHome() {
