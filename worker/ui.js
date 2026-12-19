@@ -2892,12 +2892,48 @@ export const GARAGE_JS = String.raw`(function(){
     clearTimeout(el._t);
     el._t=setTimeout(function(){el.style.opacity='0';setTimeout(function(){el.style.display='none';},220);},3200);
   }
+  function artSrc(){
+    var img=document.querySelector('.ap-art img')||document.querySelector('figure.ap-art img');
+    return img?(img.currentSrc||img.src||''):'';
+  }
+  /* الرسمة بتتفتح فوق الصفحة، ومعاها لينك تحميل. الزرار بيعمل الاتنين:
+     يحفظ العربية في الجراج، ويعرض الرسمة. */
+  function showArt(){
+    var src=artSrc();
+    if(!src)return false;
+    var ov=document.getElementById('garageArt');
+    if(!ov){
+      ov=document.createElement('div');
+      ov.id='garageArt';
+      ov.style.cssText='position:fixed;inset:0;z-index:10000;background:rgba(8,16,12,.88);display:none;align-items:center;justify-content:center;padding:14px;';
+      var box=document.createElement('div');
+      box.style.cssText='max-width:min(94vw,760px);width:100%;max-height:92vh;overflow:auto;background:#fff;border-radius:16px;padding:12px;position:relative;';
+      box.innerHTML='<button type="button" id="garageArtClose" aria-label="'+L('إغلاق','Close')+'" style="position:absolute;inset-inline-end:8px;top:8px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid #e3ece6;background:#fff;font-size:20px;line-height:1;cursor:pointer">\u00d7</button>'
+        +'<img id="garageArtImg" alt="" style="width:100%;height:auto;border-radius:10px;display:block">'
+        +'<a id="garageArtDl" download style="display:block;margin-top:10px;padding:13px 18px;border-radius:12px;background:#12211a;color:#fff;font-weight:700;text-align:center;text-decoration:none">'+L('حمّل الرسمة','Download the drawing')+'</a>';
+      ov.appendChild(box);
+      document.body.appendChild(ov);
+      ov.addEventListener('click',function(e){
+        if(e.target===ov||(e.target.closest&&e.target.closest('#garageArtClose'))){ov.style.display='none';}
+      });
+    }
+    var img=ov.querySelector('#garageArtImg');
+    img.src=src;
+    var srcImg=document.querySelector('.ap-art img')||document.querySelector('figure.ap-art img');
+    img.alt=srcImg?String(srcImg.alt||''):'';
+    var dl=ov.querySelector('#garageArtDl');
+    dl.href=src;
+    dl.setAttribute('download',src.split('/').pop().split('?')[0]||'inshield-drawing.webp');
+    ov.style.display='flex';
+    return true;
+  }
   function saveCar(btn){
     var car=carFromPage();
     var list=read().filter(function(x){return !same(x,car);});
     list.unshift(car);
     if(!write(list.slice(0,60))){
       toast(L('المتصفح مش سامح بالحفظ هنا. افتح الموقع في نافذة عادية وجرّب.','This browser is not letting the site save. Open the site in a normal window and try again.'),true);
+      showArt();
       return;
     }
     if(btn){
@@ -2905,6 +2941,7 @@ export const GARAGE_JS = String.raw`(function(){
       setTimeout(function(){btn.textContent=L('احفظ العربية في الجراج','Save this car to your garage');},2500);
     }
     toast(L('العربية اتحفظت في الجراج','Saved to your garage'),false);
+    showArt();
   }
   /* الدوس بيتقرا من على المستند كله: الزرار بيتعاد بناؤه لما الصفحة تترسم
      تاني، فمستمع مربوط بالزرار نفسه كان بيضيع مع أول إعادة رسم. */
