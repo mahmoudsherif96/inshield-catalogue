@@ -3967,6 +3967,12 @@
       (m.interiorCaption && (m.interiorCaption.ar || m.interiorCaption.en)
         ? '<span class="km-cabin-cap">' + esc(LANG === 'en' ? (m.interiorCaption.en || m.interiorCaption.ar) : (m.interiorCaption.ar || m.interiorCaption.en)) + '</span>'
         : '') +
+      /* سطر حقوق الصورة مع الصورة نفسها: رخصة CC BY-SA 4.0 بتطلب الإسناد
+         في مكان الصورة، مش في الفوتر. */
+      (m.photoCredit && (m.photoCredit.ar || m.photoCredit.en)
+        ? '<a class="km-cabin-credit" href="' + esc(m.photoCredit.url || '') + '" target="_blank" rel="noopener nofollow">' +
+          esc(LANG === 'en' ? (m.photoCredit.en || m.photoCredit.ar) : (m.photoCredit.ar || m.photoCredit.en)) + '</a>'
+        : '') +
       '</figure>';
   }
 

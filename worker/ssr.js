@@ -205,7 +205,11 @@ function modelBlock(brand, model, cards, wa, price, trim) {
     ? askArt
     : (card
       ? '<figure class="ap-art"><img src="' + esc(card) + '" alt="' + esc(imgAlt) + '" width="1116" height="1116" loading="lazy" decoding="async"></figure>'
-      : (photo ? '<figure class="ap-photo"><img src="' + esc(photo) + '" alt="' + esc(imgAlt) + '" width="1200" height="800" loading="lazy" decoding="async"></figure>'
+      : (photo ? '<figure class="ap-photo"><img src="' + esc(photo) + '" alt="' + esc(imgAlt) + '" width="1200" height="800" loading="lazy" decoding="async">' +
+        (model.photoCredit && (model.photoCredit.ar || model.photoCredit.en)
+          ? '<figcaption class="ap-credit"><a href="' + esc(model.photoCredit.url || '') + '" target="_blank" rel="noopener nofollow">' +
+            esc(model.photoCredit.ar || model.photoCredit.en) + '</a></figcaption>'
+          : '') + '</figure>'
         : (ext ? '<figure class="ap-photo is-ext"><img src="' + esc(ext) + '" alt="' + esc(extAlt) + '" width="' + (model.exteriorSize ? model.exteriorSize[0] : 1200) + '" height="' + (model.exteriorSize ? model.exteriorSize[1] : 800) + '" loading="lazy" decoding="async"><figcaption>العربية</figcaption></figure>'
         : stageArt())));
 
