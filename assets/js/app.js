@@ -3572,14 +3572,32 @@
   }
 
   /* نص الواتساب: اسم الكيت زي ما هو في الشيت، من غير أي زيادة */
+  /* القطع في رسالة واتساب: الاسم ورقمه على الرسم، سطر لكل قطعة. الرسالة
+     بتبقى قايمة يقراها الفريق، مش سطر واحد من غير قطع. */
+  function kitWaPieces(m) {
+    try {
+      var items = kitPieceItems(m) || [];
+      if (!items.length) return '';
+      var lines = [];
+      for (var i = 0; i < items.length && i < 24; i++) {
+        var p2 = items[i];
+        var nm2 = (LANG === 'en' ? (p2.en || p2.ar) : (p2.ar || p2.en)) || '';
+        if (!nm2) continue;
+        lines.push((p2.n ? p2.n + ' — ' : '') + nm2);
+      }
+      if (items.length > lines.length) lines.push(LANG === 'en' ? ('and ' + (items.length - lines.length) + ' more') : ('و' + (items.length - lines.length) + ' كمان'));
+      return lines.length ? ('\n' + (LANG === 'en' ? 'Pieces:' : 'القطع:') + '\n' + lines.join('\n')) : '';
+    } catch (e) { return ''; }
+  }
+
   function kitWaText(b, m) {
     /* علامات الاتجاه الخفية (U+2066..U+2069) بتتحط في العرض على الصفحة، ومكانها
        مش في نص رسالة واتساب: الزائر بيشوفها مربع فاضي أو حرف غريب، ومش عارف
        يمسحها. الرسالة بتاخد السنة بأرقامها وبس. */
     var yrs = yearsLabel(m).replace(/[\u2066-\u2069]/g, '');
-    if (LANG === 'en') return 'Hello, I would like the interior protection kit\n' + b.name + ' ' + m.name + (yrs ? ' \u00b7 ' + yrs : '');
+    if (LANG === 'en') return 'Hello, I would like the interior protection kit\n' + b.name + ' ' + m.name + (yrs ? ' \u00b7 ' + yrs : '') + kitWaPieces(m);
     return '\u0627\u0644\u0633\u0644\u0627\u0645 \u0639\u0644\u064a\u0643\u0645\u060c \u0639\u0627\u064a\u0632 \u0643\u064a\u062a \u062d\u0645\u0627\u064a\u0629 \u062f\u0627\u062e\u0644\u064a\u0629\n' +
-      (b.ar + ' ' + (m.nameAr || m.name)).replace(/\s+/g, ' ').trim() + (yrs ? ' \u00b7 ' + yrs : '');
+      (b.ar + ' ' + (m.nameAr || m.name)).replace(/\s+/g, ' ').trim() + (yrs ? ' \u00b7 ' + yrs : '') + kitWaPieces(m);
   }
 
   /* القطع اللي في الكيت ده بالتحديد، من تفصيل الشيت بتاعه.
@@ -3862,13 +3880,15 @@
   function kitArtAlt(b, m) {
     var nm = ((b && b.ar) || '') + ' ' + ((m && (m.nameAr || m.name)) || '');
     nm = nm.replace(/\s+/g, ' ').trim();
-    var n = (m && m.pieces ? m.pieces.length : 0);
-    /* نص عادي مش HTML: bi() بترجّع span، والـalt لازم يبقى نص صافي. */
-    var pcs = n ? (LANG === 'en' ? n + ' pieces' : n + ' قطعة') : '';
+    /* نفس نص السيرفر بالحرف: السنين + العدد الصح من pieceTotal.
+       قبل كده كان بيستبدل alt الـSSR الصح بعدد قطع ناقص ومن غير سنين. */
+    var n = pieceTotal(m && m.pieces);
+    var yrs = yearsLabel(m);
     var lat = ((b && b.name) || '') + ' ' + ((m && m.name) || '');
     lat = lat.replace(/\s+/g, ' ').trim();
-    return 'رسم كيت حماية إن شيلد لـ ' + nm + (pcs ? ' — ' + pcs : '') +
-      ' / InShield protection kit drawing for ' + lat;
+    if (!n) return 'إن شيلد — ' + nm + ' ' + lat;
+    return 'رسم كيت حماية إن شيلد لـ ' + nm + (yrs ? ' ' + yrs : '') + ' — ' + n + ' قطعة' +
+      ' / InShield protection kit drawing for ' + lat + (yrs ? ' ' + yrs : '') + ', ' + n + ' pieces';
   }
 
   function pageMediaHTML(pg, extra) {

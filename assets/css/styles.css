@@ -1949,6 +1949,11 @@ html[dir="ltr"] .kp-legend .kp-dot { margin: 0 0 0 5px; }
 .foot-brand img { height: 30px; width: auto; }
 .foot-col h3 { font-size: var(--t2); font-weight: 700; margin-bottom: 8px; }
 .foot-col a { display: block; font-size: var(--t2); color: var(--sf-other-05, #55635c); padding: 4px 0; }
+/* مساحة دوس 44px على الموبايل: لينكات الفوتر كانت 16-21px، وصعب تتلمس. */
+@media (max-width: 900px) {
+  .foot-col a, .foot-nav a { display: flex; align-items: center; min-height: 44px; padding: 0; }
+  .foot-col .fr-val { min-height: 44px; display: flex; align-items: center; }
+}
 @media (hover: hover) {
 .foot-col a:hover { color: var(--green-soft); }
 }
