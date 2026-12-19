@@ -1878,7 +1878,8 @@ function withSiteName(html) {
     url: SITE_ORIGIN + '/',
     sameAs: [
       'https://www.facebook.com/p/InShield-61587529083093/',
-      'https://www.instagram.com/inshield_auto/'
+      'https://www.instagram.com/inshield_auto/',
+      'https://www.tiktok.com/@inshield3'
     ]
   }).replace(/</g, '\\u003c') + '</script>';
   return html.replace('</head>', () => block + '\n</head>');
@@ -4352,6 +4353,51 @@ function plainPage(title, heading, line, extra) {
     '<a class="go" href="/" data-i18n="work.crumbHome">الرئيسية</a></div></body></html>';
 }
 
+/* صفحة 404: صفحة كاملة مستقلة، مش قالب الموقع، عشان ما تتكسرش لو القالب اتغير.
+   كل مسار مش معروف بيرجّعها بستاتس 404 بدل شاشة بيضا فاضية. */
+function notFoundPage() {
+  return `<!doctype html><html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الصفحة مش موجودة — إن شيلد InShield</title>
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#050706">
+<style>
+:root{--ink:#050706;--green:#95CB73;--txt:#e9f3ec;--muted:#93a89b}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:radial-gradient(120% 90% at 50% -10%,#0d2417 0%,var(--ink) 60%);color:var(--txt);
+font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;min-height:100vh;display:grid;place-items:center;padding:24px}
+.card{max-width:520px;text-align:center}
+.code{font:800 64px/1 "Segoe UI",Arial,sans-serif;color:var(--green);letter-spacing:2px}
+h1{font-size:22px;margin:14px 0 8px}
+p{color:var(--muted);font-size:15px;line-height:1.7;margin:0 0 20px}
+a.btn{display:inline-block;margin:6px 4px;padding:12px 18px;border-radius:12px;text-decoration:none;
+border:1px solid rgba(149,203,115,.34);color:var(--txt)}
+a.primary{background:linear-gradient(160deg,var(--green),#2fb45a);color:#04120b;border:0;font-weight:700}
+.en{direction:ltr;margin-top:26px;font-size:13px;color:var(--muted)}
+</style></head><body>
+<div class="card">
+  <div class="code">404</div>
+  <h1>الصفحة اللي بتدور عليها مش موجودة</h1>
+  <p>يمكن اللينك اتغيّر أو فيه غلطة في الكتابة. اتفضل ارجع من هنا:</p>
+  <a class="btn primary" href="/">الرئيسية</a>
+  <a class="btn" href="/brands">الماركات</a>
+  <a class="btn" href="/models">الموديلات</a>
+  <a class="btn" href="/search">الكيتات</a>
+  <a class="btn" href="https://wa.me/201147020100">واتساب</a>
+  <a class="btn" href="tel:+201147020100">اتصال</a>
+  <div class="en">
+    <strong>Page not found</strong><br>
+    The page you are looking for does not exist. <a href="/" style="color:#95CB73">Go to the homepage</a>.
+  </div>
+</div></body></html>`;
+}
+
+const NOT_FOUND_HEADERS = {
+  'content-type': 'text/html; charset=utf-8',
+  'cache-control': 'no-store',
+  'x-robots-tag': 'noindex'
+};
+
 /* ---------- robots.txt وsitemap.xml ----------
    الموقع كله على hash routes دلوقتي، وجوجل مش بيفهرس الجزء اللي بعد #،
    فالسايت ماب بيحط اللينك الأساسي لكل صفحة (اللي جوجل بيفهرسه فعلاً)
@@ -4372,7 +4418,7 @@ function xmlEscape(s) {
 
 /* كل صفحة في الموقع، من الكتالوج المدمج (الريبو + اللوحة). */
 function sitemapRoutes(data, base) {
-  const routes = ['/', '/brands', '/models', '/electric', '/material', '/work', '/about', '/privacy', '/terms', '/guides/interior-protection', '/guides/which-kit-fits'];
+  const routes = ['/', '/brands', '/models', '/electric', '/material', '/work', '/search', '/about', '/privacy', '/terms', '/guides/interior-protection', '/guides/which-kit-fits'];
   const years = {};
   for (const b of (data.brands || [])) {
     if (!b || !b.id) continue;
@@ -4527,7 +4573,13 @@ function headFor(kind, cat, hit, index, en) {
     return {
       title: 'فيلم حماية داخلي ' + nm + (yrs ? ' ' + yrs : '') + ' — كيت من ' + piecesPhrase(n),
       desc: 'كيت حماية داخلية لـ ' + nm + (yrs ? ' ' + yrs : '') + ': كيت من ' + piecesPhrase(n) + ' على المقاس' + (some ? ' زي ' + some : '') + '. فيلم TPU شفاف بيحمي من الخدوش.',
-      image: ORIGIN + '/assets/img/cards/' + (m.handle || m.id) + '.webp?v=6',
+      /* موديل من غير رسم صح: كارت الرسم بتاعه مش بتاعه، فبيتشارك بصورة
+         الموقع العامة بدل صورة عربية تانية. */
+      image: m.status === 'no_diagram' ? ORIGIN + '/assets/img/og/inshield-share-1200x630.jpg' : ORIGIN + '/assets/img/cards/' + (m.handle || m.id) + '.webp?v=6',
+      imageType: m.status === 'no_diagram' ? 'image/jpeg' : 'image/webp',
+      imageWidth: m.status === 'no_diagram' ? 1200 : 1116,
+      imageHeight: m.status === 'no_diagram' ? 630 : 1116,
+      twitterImage: m.status === 'no_diagram' ? ORIGIN + '/assets/img/og/inshield-share-1200x630.jpg' : ORIGIN + '/assets/img/cards/' + (m.handle || m.id) + '.webp?v=6',
       noindex: false
     };
   }
@@ -4573,6 +4625,90 @@ function headFor(kind, cat, hit, index, en) {
   return { title: pair[0], desc: pair[1], image: ORIGIN + '/assets/img/og/inshield-share-1200x630.jpg', noindex: kind.kind === 'section' && kind.name === 'search' };
 }
 
+/* ---------- structured data للصفحات اللي السيرفر بيبنيها ----------
+   صفحات الموديلات عندها BreadcrumbList + WebPage من زمان. الباقي (الماركات،
+   السنين، صفحات الأقسام، الدلائل) كان من غير أي schema، فجوجل مش فاهم إنها
+   صفحات قوايم. كل بلوك هنا مبني من نفس البيانات اللي الصفحة بتعرضها. */
+function ldScript(obj) {
+  return '<script type="application/ld+json">' + JSON.stringify(obj).replace(/</g, '\\u003c') + '</script>';
+}
+
+function yearModelRows(cat, year) {
+  const rows = [];
+  for (const b of (cat && cat.brands) || []) {
+    for (const m of (b.models || [])) {
+      if (!m || !m.id) continue;
+      const inYear = (m.years || []).some((r) => year >= r[0] && year <= (r[1] == null ? r[0] : r[1]));
+      if (inYear) rows.push({ b: b, m: m });
+    }
+  }
+  return rows;
+}
+
+function jsonLdFor(kind, cat, hit, url) {
+  const ORIGIN = 'https://inshield-catalogue.inshield-eg.workers.dev';
+  try {
+    if (!kind) return '';
+    if (kind.kind === 'brand' && hit && hit.brand) {
+      const b = hit.brand;
+      const ar = b.ar || b.name || '';
+      const models = (b.models || []).filter((m) => m && m.id);
+      return ldScript({
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: 'كيتات حماية إن شيلد — ' + ar,
+        inLanguage: 'ar',
+        url: ORIGIN + brandPath(b.id),
+        isPartOf: { '@type': 'WebSite', name: 'InShield', url: ORIGIN + '/' },
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: models.length,
+          itemListElement: models.map((m, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name: (ar + ' ' + (m.nameAr || m.name || '')).trim(),
+            url: ORIGIN + pathFor(b.id, m.id)
+          }))
+        }
+      });
+    }
+    if (kind.kind === 'year') {
+      const rows = yearModelRows(cat, kind.year);
+      return ldScript({
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: 'موديلات ' + kind.year + ' — كيتات حماية إن شيلد',
+        inLanguage: 'ar',
+        url: ORIGIN + '/years/' + kind.year,
+        isPartOf: { '@type': 'WebSite', name: 'InShield', url: ORIGIN + '/' },
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: rows.length,
+          itemListElement: rows.map((r, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name: ((r.b.ar || r.b.name || '') + ' ' + (r.m.nameAr || r.m.name || '')).trim(),
+            url: ORIGIN + pathFor(r.b.id, r.m.id)
+          }))
+        }
+      });
+    }
+    if (kind.kind === 'section') {
+      const head = headFor(kind, cat, hit, null, false);
+      return ldScript({
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        name: head.title,
+        description: head.desc,
+        inLanguage: 'ar',
+        url: ORIGIN + (url ? new URL(url).pathname : '/'),
+        isPartOf: { '@type': 'WebSite', name: 'InShield', url: ORIGIN + '/' }
+      });
+    }
+  } catch (e) { /* الschema ما يصحش يوقف الصفحة */ }
+  return '';
+}
+
 function injectHead(html, head, canonical, noindex) {
   /* البانرات بتتحقن هنا، في نقطة واحدة، عشان كل صفحة بيبنيها السيرفر تعدي عليها. */
   try { html = injectBanners(html, new URL(canonical).pathname); } catch (e) {}
@@ -4586,6 +4722,12 @@ function injectHead(html, head, canonical, noindex) {
   out = out.replace(/<meta property="og:image" content="[\s\S]*?">/, '<meta property="og:image" content="' + esc(head.image) + '">');
   out = out.replace(/<meta name="twitter:title" content="[\s\S]*?">/, '<meta name="twitter:title" content="' + esc(head.title) + '">');
   out = out.replace(/<meta name="twitter:description" content="[\s\S]*?">/, '<meta name="twitter:description" content="' + esc(head.desc) + '">');
+  /* صورة المشاركة: النوع والأبعاد ونسخة تويتر لازم يتبعوا نفس الصورة.
+     صفحات الموديلات صورتها كارت webp مربّع، وكانت بتتقدّم كـjpeg 1200×630. */
+  out = out.replace(/<meta property="og:image:type" content="[\s\S]*?">/, '<meta property="og:image:type" content="' + esc(head.imageType || 'image/jpeg') + '">');
+  out = out.replace(/<meta property="og:image:width" content="[\s\S]*?">/, '<meta property="og:image:width" content="' + esc(String(head.imageWidth || 1200)) + '">');
+  out = out.replace(/<meta property="og:image:height" content="[\s\S]*?">/, '<meta property="og:image:height" content="' + esc(String(head.imageHeight || 630)) + '">');
+  out = out.replace(/<meta name="twitter:image" content="[\s\S]*?">/, '<meta name="twitter:image" content="' + esc(head.twitterImage || head.image) + '">');
   /* canonical واحد بس في الصفحة: لو الـshell جابه، بنستبدله، مش بنضيف
      واحد تاني - اتنين canonical معناهم إن جوجل يختار واحد منهم بنفسه. */
   const canonicalTag = '<link rel="canonical" href="' + esc(canonical) + '">';
@@ -4593,6 +4735,8 @@ function injectHead(html, head, canonical, noindex) {
   const extra = '<meta property="og:url" content="' + esc(canonical) + '">' +
     (noindex ? '<meta name="robots" content="noindex,follow">' : '');
   out = out.replace('</head>', (out.indexOf('rel="canonical"') > -1 ? '' : canonicalTag) + extra + '\n</head>');
+  /* structured data للصفحة اللي بيبنيها السيرفر: بلوك واحد قبل </head>. */
+  if (head.jsonld) out = out.replace('</head>', () => head.jsonld + '\n</head>');
   return out;
 }
 
@@ -4643,13 +4787,9 @@ async function serveRoute(env, request, url, memo) {
   html = html.replace('</body>', routeMapTag(cat) + '\n</body>');
   const notFound = !kind || (kind.kind !== 'section' && kind.kind !== 'year' && !hit) || (kind.kind === 'brand' && !hit);
   const head = headFor(kind || { kind: 'models' }, cat, hit, index, wantsEn(request));
+  head.jsonld = jsonLdFor(kind, cat, hit, url);
   if (notFound) {
-    const body = injectHead(html, {
-      title: 'الصفحة مش موجودة — إن شيلد',
-      desc: 'اللينك ده مش على الموقع.',
-      image: 'https://inshield-catalogue.inshield-eg.workers.dev/assets/img/og/inshield-share-1200x630.jpg'
-    }, url.origin + path, true);
-    return new Response(body, { status: 404, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
+    return new Response(notFoundPage(), { status: 404, headers: NOT_FOUND_HEADERS });
   }
   /* الجسم: نفس الكلام اللي في العنوان، مكتوب في الـHTML. #view-home بيتخفي
      و#view-app بياخد المحتوى، وأبلكيشن المتصفح بيستبدله بالعرض التفاعلي. */
@@ -4728,7 +4868,20 @@ async function sectionPage(env, request, url, path, sec) {
   const title = en ? (sec.titleEn || sec.titleAr) : (sec.titleAr || sec.titleEn);
   const raw = en ? (sec.body && (sec.body.textEn || sec.body.textAr)) : (sec.body && (sec.body.textAr || sec.body.textEn));
   const desc = String(raw || '').replace(/\s+/g, ' ').trim().slice(0, 155);
-  return new Response(injectHead(html, { title: title + ' | InShield', desc: desc, image: url.origin + '/assets/img/og/inshield-share-1200x630.jpg' }, url.origin + path, false), {
+  return new Response(injectHead(html, {
+    title: title + ' | InShield',
+    desc: desc,
+    image: url.origin + '/assets/img/og/inshield-share-1200x630.jpg',
+    jsonld: ldScript({
+      '@context': 'https://schema.org',
+      '@type': /^\/(about|credits)/.test(path) ? 'AboutPage' : 'WebPage',
+      name: title,
+      description: desc,
+      inLanguage: en ? 'en' : 'ar',
+      url: url.origin + path,
+      isPartOf: { '@type': 'WebSite', name: 'InShield', url: url.origin + '/' }
+    })
+  }, url.origin + path, false), {
     status: 200,
     headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=0, must-revalidate' }
   });
@@ -4755,7 +4908,21 @@ async function guidePage(env, request, url, path) {
   const head = {
     title: (en && g.titleEn) || g.title,
     desc: (en && g.descEn) || g.desc,
-    image: url.origin + '/assets/img/og/inshield-share-1200x630.jpg'
+    image: url.origin + '/assets/img/og/inshield-share-1200x630.jpg',
+    jsonld: ldScript({
+      '@context': 'https://schema.org',
+      /* الدلائل مقالات؛ الصفحات التعريفية (/about و/privacy و/terms) بتتبني
+         من نفس القالب بس مش مقال: Article عليها بيقول لجوجل حاجة مش صحيحة. */
+      '@type': (/^\/(about|privacy|terms)$/.test(path)) ? (/^\/about$/.test(path) ? 'AboutPage' : 'WebPage') : 'Article',
+      headline: (en && g.titleEn) || g.title,
+      description: (en && g.descEn) || g.desc,
+      inLanguage: 'ar',
+      mainEntityOfPage: url.origin + path,
+      datePublished: '2026-12-15',
+      dateModified: '2026-12-19',
+      author: { '@type': 'Organization', name: 'InShield', url: url.origin + '/' },
+      publisher: { '@type': 'Organization', name: 'InShield', url: url.origin + '/' }
+    })
   };
   return new Response(injectHead(html, head, url.origin + path, false), {
     status: 200,
@@ -5048,16 +5215,12 @@ async function handleRequest(request, env, ctx) {
       const res = await env.ASSETS.fetch(request);
       /* لينك غلط: صفحة الموقع نفسها مش صفحة بيضا. الأصول (صور، css، js)
          بترجع 404 فاضي زي ما هي. */
-      if (res.status === 404 && (request.headers.get('accept') || '').indexOf('text/html') !== -1) {
-        return new Response(plainPage('الصفحة مش موجودة', 'الصفحة مش موجودة',
-          'اللينك ده مش على الموقع. يمكن اتكتب غلط أو الصفحة اتشالت.'), {
-          status: 404,
-          headers: {
-            'content-type': 'text/html; charset=utf-8',
-            'cache-control': 'no-store',
-            'x-robots-tag': 'noindex'
-          }
-        });
+      /* مسار من غير امتداد = طلب صفحة، حتى لو الطالب مش متصفح (سكانر أو curl).
+         الأصول (صور، css، js) بترجع 404 فاضي زي ما هي. */
+      const looksLikePage = /\.(png|jpe?g|webp|gif|svg|ico|css|js|mjs|json|xml|txt|pdf|woff2?|ttf|mp4|webm)$/i.test(path) === false;
+      if (res.status === 404 && looksLikePage &&
+          ((request.headers.get('accept') || '').indexOf('text/html') !== -1 || request.headers.get('accept') === null || (request.headers.get('accept') || '').indexOf('*/*') !== -1)) {
+        return new Response(notFoundPage(), { status: 404, headers: NOT_FOUND_HEADERS });
       }
       const out = new Response(res.body, res);
       out.headers.set('cache-control', cacheControlFor(path, url.search));

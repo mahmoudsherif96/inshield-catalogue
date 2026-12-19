@@ -29,7 +29,7 @@ export const GUIDES = {
 <p data-i18n="guide.protect.p5">بيوصلك مقصوص وجاهز يتركب. بنركب قدام بيتك، وبنشحن لكل محافظات مصر، والضمان 5 سنين.</p>
 <h2 data-i18n="guide.protect.h2next">الخطوة اللي بعدها</h2>
 <p><span data-i18n="guide.protect.p6a">اختار ماركة عربيتك من</span> <a href="/brands">الكتالوج</a> <span data-i18n="guide.protect.p6b">وشوف القطع اللي بتتركب على موديلك بالظبط. ولو موديلك مش موجود، ابعتلنا على واتساب وإحنا نقولك.</span></p>
-<p class="guide-links">شوف كمان: <a href="/brands/bmw/x3-2026-2027">BMW X3 2026-2027</a> · <a href="/brands/byd/yuan-up-2024">BYD Yuan Up 2024</a> · <a href="/electric" data-i18n="guide.linkElectric">العربيات الكهربائية</a> · <a href="/work" data-i18n="guide.linkWork">شغلنا</a></p>
+<p class="guide-links"><span data-i18n="see.also">شوف كمان:</span> <a href="/brands/bmw/x3-2026-2027">BMW X3 2026-2027</a> · <a href="/brands/byd/yuan-up-2024">BYD Yuan Up 2024</a> · <a href="/electric" data-i18n="guide.linkElectric">العربيات الكهربائية</a> · <a href="/work" data-i18n="guide.linkWork">شغلنا</a></p>
 <h2 class="guide-en-h">In English</h2>
 <p dir="ltr" class="guide-en">Interior protection film is a clear TPU layer cut to fit the surfaces you touch every day: the display, the instrument cluster and the gloss black console and trim. Each kit is pre-cut for a specific model and year, so it arrives ready to install, with a five-year warranty and delivery across Egypt. Pick your car in the catalogue to see the exact pieces for your model, or message us on WhatsApp.</p>
 </article>`
@@ -59,7 +59,7 @@ export const GUIDES = {
 <p data-i18n="guide.fit.p5">الكتالوج فيه 677 موديل لـ84 ماركة، من 2013 لـ2027، ولسه بيكبر. لو عربيتك مش موجودة، فيه حلين: تسألنا ونقولك لو الكيت متاح، أو «تفصيل كيت» لو محتاج مقاس مخصوص.</p>
 <h2 data-i18n="guide.fit.h2send">إيه اللي تبعته على واتساب</h2>
 <p data-i18n="guide.fit.p6">صورة للصالون من قدام، وصورة للشاشة وهي شغالة، واسم الفئة من الرخصة أو من كتالوج العربية. بالصورتين دول بنعرف الكيت من غير ما تتحرك.</p>
-<p class="guide-links">شوف كمان: <a href="/models">كل الموديلات</a> · <a href="/years/2026" data-i18n="guide.link2026">موديلات 2026</a> · <a href="/brands/bmw/x3-2026-2027">BMW X3 2026-2027</a> · <a href="/brands/byd/yuan-up-2024">BYD Yuan Up 2024</a></p>
+<p class="guide-links"><span data-i18n="see.also">شوف كمان:</span> <a href="/models">كل الموديلات</a> · <a href="/years/2026" data-i18n="guide.link2026">موديلات 2026</a> · <a href="/brands/bmw/x3-2026-2027">BMW X3 2026-2027</a> · <a href="/brands/byd/yuan-up-2024">BYD Yuan Up 2024</a></p>
 <h2 class="guide-en-h">In English</h2>
 <p dir="ltr" class="guide-en">Every kit is cut for one model, one year and one trim. Start from the brand page, pick your model and year, and the page shows the exact pieces included. If your trim is not listed, or the screen in your car looks different, send a photo of the interior on WhatsApp and we will confirm the right kit before you order.</p>
 </article>`

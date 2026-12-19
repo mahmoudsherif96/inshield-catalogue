@@ -580,6 +580,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .cc-ico svg { width: 21px; height: 21px; fill: currentColor; }
 .cc-wa .cc-ico { background: rgba(var(--sf-rgb-green-02, 37, 211, 102), 0.14); border-color: rgba(var(--sf-rgb-green-02, 37, 211, 102), 0.4); color: var(--sf-dark-30, #0b6b31); }
 .cc-fb .cc-ico { background: rgba(var(--sf-rgb-other-01, 24, 119, 242), 0.14); border-color: rgba(var(--sf-rgb-other-01, 24, 119, 242), 0.4); color: var(--sf-other-08, #1558b0); }
+.cc-ig .cc-ico { background: rgba(var(--sf-rgb-other-02, 193, 53, 132), 0.12); border-color: rgba(var(--sf-rgb-other-02, 193, 53, 132), 0.38); color: var(--sf-other-09, #b0307a); }
+.cc-tt .cc-ico { background: rgba(var(--sf-rgb-light-01, 255, 255, 255), 0.08); border-color: rgba(var(--sf-rgb-light-01, 255, 255, 255), 0.22); color: var(--txt, #e9f3ec); }
 .cc-call .cc-ico { color: var(--silver); }
 .cc-loc .cc-ico { background: rgba(var(--sf-rgb-green-01, 49, 212, 101), 0.1); border-color: rgba(var(--sf-rgb-green-01, 49, 212, 101), 0.3); color: var(--green-soft); }
 .cc-body { min-width: 0; flex: 1 1 auto; display: block; }
@@ -1148,7 +1150,9 @@ svg.dg{max-width:100%;height:auto}
 .hs-cta{align-self:flex-start}
 .hs-dots{display:flex;gap:8px;justify-content:center;align-items:center;padding:12px 0 14px;background:var(--bg)}
 .hs-dot{width:9px;height:9px;padding:0;border:0;border-radius:999px;background:rgba(var(--sf-rgb-dark-01, 13, 21, 18), .26);
-  cursor:pointer;transition:width .25s ease,background .25s ease}
+  cursor:pointer;transition:width .25s ease,background .25s ease;position:relative}
+/* مساحة الدوس 27×27 من غير أي تغيير بصري: النقطة نفسها 9px زي ما هي. */
+.hs-dot::before{content:"";position:absolute;inset:-9px}
 .hs-dot.is-on{width:24px;background:var(--green)}
 .hs-dot:focus-visible{outline:2px solid var(--green-soft);outline-offset:3px}
 @media (min-width:760px){
@@ -3535,6 +3539,16 @@ body.has-host-badge .mobile-bar { bottom: calc(60px + env(safe-area-inset-bottom
     border-top: 1px solid rgba(var(--sf-rgb-light-01, 255, 255, 255), .08);
     padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
 }
+/* صفوف الكتالوج اللي بيبنيها السيرفر: قبل ما catalogue.json (١ ميجا) يوصل
+   كانت بتظهر كنص ملزوق ومتلخبط في الاتجاه («بي إم دبليو43BMW»). كارت مظبوط
+   من الأول، وعزل اتجاه النص اللاتيني عن العربي. مقيّد بـ.ssr-grid عشان
+   كروت سابقة الأعمال اللي بتاخد نفس الكلاس ما تتأثرش. */
+.ssr-grid .ssr-card{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  min-height:56px;padding:12px 14px;border:1px solid rgba(149,203,115,.18);border-radius:14px;
+  background:rgba(13,33,23,.55);overflow:hidden}
+.ssr-grid .ssr-card span{unicode-bidi:isolate}
+.ssr-grid .ssr-card .ssr-n{color:var(--muted);font-size:12px;white-space:nowrap}
+
 /* 320px: صف الهيدر (زر + بحث + لغة + لوجو) كان أوسع من الشاشة، فزر القائمة
    كان بيتزحلق بره الحافة وبيتقص. مسافة أقل وزر أصغر بيثبتوه في مكانه. */
 @media (max-width: 380px) {

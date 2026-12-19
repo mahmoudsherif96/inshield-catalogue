@@ -236,6 +236,13 @@
     'contact.wa.sub': ['\u0648\u0627\u062a\u0633\u0627\u0628', 'WhatsApp'],
     'contact.call.sub': ['\u0627\u062a\u0635\u0627\u0644', 'Call'],
     'contact.fb.sub': ['\u0641\u064a\u0633\u0628\u0648\u0643', 'Facebook'],
+    'contact.ig.sub': ['انستجرام', 'Instagram'],
+    'contact.tt.sub': ['تيك توك', 'TikTok'],
+    'see.also': ['شوف كمان:', 'See also:'],
+    'nav.catalog': ['الكتالوج', 'Catalogue'],
+    'guide.protection': ['إيه اللي الكيت بيحميه', 'What the kit protects'],
+    'guide.whichKit': ['إزاي تعرف كيت عربيتك', "How to find your car's kit"],
+    'garage.save': ['احفظ العربية في الجراج', 'Save this car to the garage'],
     'foot.fbLink': ['افتح صفحتنا', 'Open our page'],
     'contact.addr': ['العنوان', 'Address'],
     'contact.map': ['', ''],
@@ -704,7 +711,15 @@
         if (!sel) return;
         var v = (MODES[k] && MODES[k].gov) || '';
         var lab = sel.querySelector('.kp-gov-val');
-        if (lab) lab.innerHTML = v ? esc(v) : bi('اختار المحافظة', 'Choose a governorate');
+        if (lab) {
+          /* الوضع الإنجليزي بيعرض اسم المحافظة الإنجليزي زي شبكة الشحن نفسها. */
+          var gEn = '';
+          if (v && LANG === 'en') {
+            var gl = (CAT.shipping && CAT.shipping.governorates) || [];
+            for (var gi = 0; gi < gl.length; gi++) { if (gl[gi] && gl[gi].ar === v) { gEn = gl[gi].en || ''; break; } }
+          }
+          lab.innerHTML = v ? esc(gEn || v) : bi('اختار المحافظة', 'Choose a governorate');
+        }
         sel.classList.toggle('has-val', !!v);
         [].forEach.call(sel.querySelectorAll('.kp-gov-opt'), function (li) {
           var isOn = li.getAttribute('data-gov') === v;
@@ -902,6 +917,8 @@
     call: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .6 3.6 1 1 0 0 1-.2 1Z"/></svg>',
     fb: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.7c0-.9.2-1.5 1.6-1.5h1.6V4.3A21 21 0 0 0 14.4 4c-2.3 0-3.9 1.4-3.9 4v2.8H7.8V14h2.7v8Z"/></svg>',
     pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>',
+    ig: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.3-.1 1.7-.1 4.8-.1Zm0 1.8c-3.1 0-3.5 0-4.8.1-1.1.1-1.5.2-1.8.3-.4.2-.7.3-1 .6-.3.3-.5.6-.6 1-.1.3-.3.7-.3 1.8-.1 1.3-.1 1.7-.1 4.8s0 3.5.1 4.8c.1 1.1.2 1.5.3 1.8.2.4.3.7.6 1 .3.3.6.5 1 .6.3.1.7.3 1.8.3 1.3.1 1.7.1 4.8.1s3.5 0 4.8-.1c1.1-.1 1.5-.2 1.8-.3.4-.2.7-.3 1-.6.3-.3.5-.6.6-1 .1-.3.3-.7.3-1.8.1-1.3.1-1.7.1-4.8s0-3.5-.1-4.8c-.1-1.1-.2-1.5-.3-1.8-.2-.4-.3-.7-.6-1-.3-.3-.6-.5-1-.6-.3-.1-.7-.3-1.8-.3-1.3-.1-1.7-.1-4.8-.1Zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8Zm0 8.1a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Zm6.2-8.3a1.15 1.15 0 1 1-2.3 0 1.15 1.15 0 0 1 2.3 0Z"/></svg>',
+    tt: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 2h-2.6v12.4a2.4 2.4 0 1 1-1.8-2.3V9.4a5.1 5.1 0 1 0 4.4 5V8.7a6.6 6.6 0 0 0 3.8 1.2V7.3a4 4 0 0 1-3.8-4V2Z"/></svg>',
     chev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5 12 15l6-5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   };
 
@@ -2059,6 +2076,14 @@
         '<span class="cc-ico">' + ICON.fb + '</span><span class="cc-body">' +
         '<span class="cc-label">' + t('contact.fb.sub') + '</span>' +
         '<span class="cc-value">' + esc(CFG.brand ? CFG.brand.nameAr : 'InShield') + '</span></span></a>' +
+        '<a class="contact-card cc-ig" href="https://www.instagram.com/inshield_auto/" rel="noopener" target="_blank">' +
+        '<span class="cc-ico">' + ICON.ig + '</span><span class="cc-body">' +
+        '<span class="cc-label">' + t('contact.ig.sub') + '</span>' +
+        '<span class="cc-value" dir="ltr">@inshield_auto</span></span></a>' +
+        '<a class="contact-card cc-tt" href="https://www.tiktok.com/@inshield3" rel="noopener" target="_blank">' +
+        '<span class="cc-ico">' + ICON.tt + '</span><span class="cc-body">' +
+        '<span class="cc-label">' + t('contact.tt.sub') + '</span>' +
+        '<span class="cc-value" dir="ltr">@inshield3</span></span></a>' +
         (mapsHref()
           ? '<a class="contact-card wide cc-loc" href="' + esc(mapsHref()) + '" target="_blank" rel="noopener">' +
             '<span class="cc-ico">' + ICON.pin + '</span><span class="cc-body">' +
@@ -3770,15 +3795,16 @@
     if (img && img.getAttribute('src') !== src) img.src = src;
   }
 
-  function pageFullImg(pg, extra, forceFull) {
+  function pageFullImg(pg, extra, forceFull, alt) {
     if (!pg || !pg.png) return '';
+    var altAttr = ' alt="' + esc(alt || '') + '"';
     /* كارت مقصوص وقت البناء: ملف منفصل فيه الرسم بس، من غير شريط الليجند
        المطبوع. الليجند بيتبني من صورة الصفحة الكاملة (ab محسوب لكل صفحة). */
     var ent = pg.entry || pg;
     var cardH = ent.handle || String(pg.png).replace(/\.webp$/i, '');
     if (!forceFull && ent.card && cardH) {
       return '<img class="km-page is-full' + (extra ? ' ' + extra : '') + '" src="/assets/img/cards/' + esc(cardH) +
-        '.webp?v=6" alt="" loading="lazy" decoding="async" data-pgfail="1">';
+        '.webp?v=6"' + altAttr + ' loading="lazy" decoding="async" data-pgfail="1">';
     }
     if (ent.cardFail) return '';
     /* الكارت بيوري الرسم بس: حدود الرسم محسوبة لكل صفحة (ab = من فوق،
@@ -3797,7 +3823,20 @@
       st = ' style="object-position:center ' + posY.toFixed(1) + '%"';
     }
     return '<img class="km-page is-full' + (extra ? ' ' + extra : '') + '" src="' + esc(pg.png) +
-      '" alt="" loading="lazy" decoding="async" data-pgfail="1"' + st + '>';
+      '"' + altAttr + ' loading="lazy" decoding="async" data-pgfail="1"' + st + '>';
+  }
+
+  /* alt الرسمة: اسم العربية وعدد القطع، بالعربي والإنجليزي، بدل alt فاضي.
+     نفس شكل النص اللي السيرفر بيحطه في figure.ap-art. */
+  function kitArtAlt(b, m) {
+    var nm = ((b && b.ar) || '') + ' ' + ((m && (m.nameAr || m.name)) || '');
+    nm = nm.replace(/\s+/g, ' ').trim();
+    var n = (m && m.pieces ? m.pieces.length : 0);
+    var pcs = n ? bi(n + ' قطعة', n + ' pieces') : '';
+    var lat = ((b && b.name) || '') + ' ' + ((m && m.name) || '');
+    lat = lat.replace(/\s+/g, ' ').trim();
+    return 'رسم كيت حماية إن شيلد لـ ' + nm + (pcs ? ' — ' + pcs : '') +
+      ' / InShield protection kit drawing for ' + lat;
   }
 
   function pageMediaHTML(pg, extra) {
@@ -3856,7 +3895,7 @@
       (trimList ? '<p class="ki-meta">' + bi('\u0627\u0644\u0641\u0626\u0627\u062a:\u00a0', 'Trims:\u00a0') +
         '<span dir="ltr">' + trimList + '</span></p>' : '') +
       '</div>' +
-      '<div class="ki-stage">' + (pg ? pageFullImg(pg, '', true) : (modelPhoto(m) ? cabinCardHTML(b, m) : kpStageHTML(m))) + '</div>' +
+      '<div class="ki-stage">' + (pg ? pageFullImg(pg, '', true, kitArtAlt(b, m)) : (modelPhoto(m) ? cabinCardHTML(b, m) : kpStageHTML(m))) + '</div>' +
       kpPickHTML(m) +
       modeBlockHTML() +
       '<div class="ki-contacts">' +

@@ -172,7 +172,9 @@ function modelBlock(brand, model, cards, wa, price) {
     : '';
 
   const handle = model.handle || '';
-  const card = handle && cards && cards.has(handle) ? '/assets/img/cards/' + handle + '.webp?v=6' : '';
+  /* موديل اتعلّم «no_diagram»: الرسم اللي على الـhandle بتاعه مش بتاع سنته،
+     فما بيتعرضش خالص. قاعدة المستخدم: رسمة غلط أسوأ من مفيش رسمة. */
+  const card = model.status !== 'no_diagram' && handle && cards && cards.has(handle) ? '/assets/img/cards/' + handle + '.webp?v=6' : '';
   const photo = model.interior ? '/' + String(model.interior).replace(/^\/+/, '') : '';
   /* عربية من غير صورة صالون: صورتها من برّه هي اللي بتقف في المكان، ومكتوب
      تحتها «العربية» مش «الصالون»، عشان حد ما يقراهاش على إنها الكابينة. */
