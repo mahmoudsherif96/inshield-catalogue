@@ -4264,7 +4264,7 @@
       '<div class="km-main' + (drawOff ? ' is-nodraw' : '') + (kmCard ? ' has-card' : '') + '" id="kmMain">' +
       (kmCard ? '<div class="km-card-head"><span class="km-card-title" dir="ltr">' + esc(kmCardTitle) + '</span>' +
         '<img class="km-card-logo" src="/assets/img/logo.webp" alt="InShield" width="386" height="138" loading="lazy" decoding="async"></div>' : '') +
-      art + '</div>' +
+      (kmCard ? '<span class="km-card-body">' + art + '</span>' : art) + '</div>' +
       (legendHTML ? '<ul class="km-legend" aria-label="' + (LANG === 'en' ? 'Pieces on the drawing' : 'القطع على الرسمة') + '">' + legendHTML + '</ul>' : '') +
       /* كارت الصالون تحت الرسمة بنفس العرض ونفس البلاطة، ومش بيظهر لو مفيش صورة */
       (photoIsArt ? '' : cabinCardHTML(b, m)) +
