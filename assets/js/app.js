@@ -4082,6 +4082,9 @@
        السيرفر بيرسله قبل ما الجافاسكريبت يشتغل، والليجند المقروء تحته. */
     var kmCard = !!(page && page.entry && page.entry.card && page.entry.handle) &&
       !!(window.matchMedia && window.matchMedia('(max-width: 788px)').matches);
+    /* عنوان الكارت ولوحته: نفس سطر البلاطة (الاسم اللاتيني + السنين) واللوجو.
+       الاتنين HTML فوق الصورة، فمش محتاجين نعيد توليد ٦٥٧ كارت. */
+    var kmCardTitle = (latLine(b, m) + ' ' + (yearsLabel(m) || '')).replace(/\s+/g, ' ').trim();
     var all = diagSlots();
     var number = {};
     all.forEach(function (sl, i) { number[sl.id] = i + 1; });
@@ -4147,8 +4150,11 @@
        الرسم نفسه مش بتاعنا نعيد رسمه، فبنحط نفس الليجند كنص مقروء تحت الرسمة
        على الموبايل بس - نفس الأرقام ونفس الأسماء اللي على البلاطة. */
     var legendHTML = (page && page.png && recItems) ? mergeSameName(recItems).map(function (it) {
+      /* عربي وإنجليزي مع بعض زي اللجند المطبوع على البلاطة: اللغة الواحدة كانت
+         بتخلي العربي يختفي على الموبايل لما الصفحة تبقى إنجليزي والعكس. */
       return '<li><span class="kml-n" dir="ltr">' + esc(it.nums) + '</span>' +
-        '<span class="kml-t">' + esc(LANG === 'en' ? (it.en || it.ar || '') : (it.ar || it.en || '')) + '</span></li>';
+        '<span class="kml-t"><span class="kml-ar">' + esc(it.ar || it.en || '') + '</span>' +
+        '<span class="kml-en" dir="ltr">' + esc(it.en || it.ar || '') + '</span></span></li>';
     }).join('') : '';
     var rows = slots.map(function (id) {
       var unc = slotState(m, id) === 'unconfirmed';
@@ -4255,7 +4261,10 @@
       '<div class="kit-layout">' +
 
       '<div class="kit-media">' +
-      '<div class="km-main' + (drawOff ? ' is-nodraw' : '') + (kmCard ? ' has-card' : '') + '" id="kmMain">' + art + '</div>' +
+      '<div class="km-main' + (drawOff ? ' is-nodraw' : '') + (kmCard ? ' has-card' : '') + '" id="kmMain">' +
+      (kmCard ? '<div class="km-card-head"><span class="km-card-title" dir="ltr">' + esc(kmCardTitle) + '</span>' +
+        '<img class="km-card-logo" src="/assets/img/logo.webp" alt="InShield" width="386" height="138" loading="lazy" decoding="async"></div>' : '') +
+      art + '</div>' +
       (legendHTML ? '<ul class="km-legend" aria-label="' + (LANG === 'en' ? 'Pieces on the drawing' : 'القطع على الرسمة') + '">' + legendHTML + '</ul>' : '') +
       /* كارت الصالون تحت الرسمة بنفس العرض ونفس البلاطة، ومش بيظهر لو مفيش صورة */
       (photoIsArt ? '' : cabinCardHTML(b, m)) +

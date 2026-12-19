@@ -4727,17 +4727,27 @@ body:has(#view-app.guide-page){background:var(--bg)}
 }
 .km-main { position: relative; }
 @media (max-width: 788px) {
-  /* كارت الرسم على الموبايل بدل البلاطة الكاملة: الملف 558×370، فالكونتينر
-     بياخد نفس النسبة بدل المربع عشان مايبقاش فيه شرايط فاضية فوق وتحت. */
-  .km-main.has-card { aspect-ratio: 558 / 370; }
+  /* كارت الرسم على الموبايل بدل البلاطة الكاملة: الملف 558×370 (لونه #545356)،
+     وفوقه شريط HTML فيه عنوان العربية واللوجو — قاعدة المستخدم إن اللوجو على
+     كل صورة. الاتنين HTML، فمفيش إعادة توليد لكروت. */
+  .km-main.has-card { display: block; aspect-ratio: auto; background: #545356; overflow: hidden; }
+  .km-main.has-card .km-card-head { position: relative; padding: 9px 10px 7px; background: #545356; }
+  .km-main.has-card .km-card-title { display: block; text-align: center; font-size: 12.5px; font-weight: 700;
+    color: #fff; letter-spacing: .2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-inline: 34px; }
+  .km-main.has-card .km-card-logo { position: absolute; inset-inline-end: 10px; top: 50%; transform: translateY(-50%);
+    height: 19px; width: auto; display: block; }
+  .km-main.has-card > img.km-page { display: block; width: 100%; height: auto; }
+  /* سطر واحد في العمود: كل صف بقى فيه عربي وإنجليزي مع بعض زي اللجند المطبوع */
   .km-legend {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px;
+    display: grid; grid-template-columns: 1fr; gap: 6px 12px;
     margin: 10px 0 0; padding: 12px 14px; list-style: none;
     border: 1px solid var(--line-2); border-radius: 14px; background: var(--panel, #fff);
   }
   .km-legend li { display: flex; align-items: baseline; gap: 7px; font-size: 13px; line-height: 1.45; }
   .km-legend .kml-n { flex: 0 0 auto; min-width: 20px; font-weight: 700; color: var(--green-deep, #0b7a37); }
-  .km-legend .kml-t { color: var(--text, #12211a); }
+  .km-legend .kml-t { color: var(--text, #12211a); display: flex; flex-wrap: wrap; gap: 1px 7px; align-items: baseline; }
+  .km-legend .kml-ar { color: var(--text, #12211a); }
+  .km-legend .kml-en { color: var(--muted, #4c6a58); font-size: 12px; }
 }
 .km-zoom { position: fixed; inset: 0; z-index: 10000; background: rgba(8, 12, 10, .95); display: flex; flex-direction: column; }
 .km-zoom-bar { position: absolute; inset-block-start: 10px; inset-inline-end: 10px; display: flex; gap: 8px; z-index: 2; }
