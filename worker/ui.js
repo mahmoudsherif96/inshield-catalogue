@@ -2969,7 +2969,9 @@ export const GARAGE_JS = String.raw`(function(){
     var b=document.createElement('button');
     b.type='button';b.id='garageSave';b.className='btn btn-ghost btn-sm';
     b.style.marginInlineStart='8px';
-    b.textContent=L('احفظ العربية في الجراج','Save this car to your garage');
+    /* العربية المحفوظة بتفضل باينة «محفوظة» بعد الريفريش، مش بترجع لحالتها الأولى. */
+    var saved=read().some(function(x){return x.href===location.pathname;});
+    b.textContent=saved?L('محفوظة في الجراج ✓','Saved to your garage ✓'):L('احفظ العربية في الجراج','Save this car to your garage');
     host.appendChild(b);
   }
   function paintGarage(){
