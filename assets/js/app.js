@@ -2385,7 +2385,9 @@
          في القايمة، فيبقى اللي فاتح «الموديل» شايف ماركات. */
       var list = rowsNow();
       var html = '<option value=""></option>' + list.map(function (r) {
-        return '<option value="' + r.m.id + '">' + esc(brandName(r.b) + ' \u2014 ' + r.m.name + ' ' + yearsLabel(r.m)) + '</option>';
+        /* اسم الموديل الأول والسنين بعده: تكرار الماركة في كل سطر كان بيقص
+           اسم الموديل على الموبايل (الخانة 117px والنص 171px). */
+        return '<option value="' + r.m.id + '">' + esc(r.m.name + (yearsLabel(r.m) ? ' \u00b7 ' + yearsLabel(r.m) : '')) + '</option>';
       }).join('');
       sm.innerHTML = html;
       sm.value = sel.m || '';
@@ -4800,7 +4802,34 @@
   var homeEl = document.getElementById('view-home');
   var appEl = document.getElementById('view-app');
 
+  /* h1 واحد ظاهر في الصفحة: عنوان الهيرو h1 على الرئيسية، ولما تتعرض صفحة
+     تانية (كيت/ماركة/بحث) بنحوّله لـdiv عشان مايبقاش فيه h1 مخفي مع h1
+     الصفحة الظاهر، ولما نرجع للرئيسية بنرجّعه. */
+  var HOME_H1_HTML = null;
+  function setHomeH1(on) {
+    var el = document.querySelector('#view-home h1, #view-home .hero-h1');
+    if (!el) return;
+    if (!on) {
+      if (el.tagName === 'H1') {
+        HOME_H1_HTML = el.innerHTML;
+        var d = document.createElement('div');
+        d.className = 'hero-h1';
+        d.setAttribute('data-i18n-html', el.getAttribute('data-i18n-html') || '');
+        d.innerHTML = el.innerHTML;
+        el.parentNode.replaceChild(d, el);
+      }
+      return;
+    }
+    if (el.tagName !== 'H1') {
+      var h = document.createElement('h1');
+      h.setAttribute('data-i18n-html', el.getAttribute('data-i18n-html') || '');
+      h.innerHTML = el.innerHTML || HOME_H1_HTML || '';
+      el.parentNode.replaceChild(h, el);
+    }
+  }
+
   function showHome() {
+    setHomeH1(true);
     currentWaText = null;
     document.body.classList.add('is-home');
     bindContactLinks(document.querySelector('.mobile-bar'));
@@ -5112,6 +5141,8 @@
     if (h.indexOf('#/') === 0) {
       var parts = h.split('?')[0].slice(2).split('/').filter(Boolean);
       homeEl.hidden = true;
+      /* صفحة تانية ظاهرة: عنوان الهيرو مايفضلش h1 مخفي. */
+      setHomeH1(false);
       var wk = document.getElementById('view-work');
       if (wk && parts[0] !== 'work') wk.hidden = true;
       appEl.hidden = false;

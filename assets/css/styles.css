@@ -2982,10 +2982,14 @@ body.is-home .site-head { background: var(--ink); border-bottom: 1px solid rgba(
 .chooser .sel-row > .sel-f:first-child { flex: 2 1 200px; }
 .chooser .sel-row > #selGo, .chooser .sel-row > #rGo { flex: 0 0 auto; }
 @media (max-width: 759px) {
-  .chooser .sel-row > .sel-f { flex: 1 1 46%; }
-  .chooser .sel-row > .sel-f:first-child { flex: 1 1 46%; }
-  .chooser .sel-row > .sel-f:nth-child(3) { flex: 1 1 100%; }
+  /* الماركة والفئة أضيق، والموديل بياخد الباقي: اسم الموديل هو أهم خانة
+     وكان بيتقص على 360/390. */
+  .chooser .sel-row > .sel-f { flex: 1 1 44%; }
+  .chooser .sel-row > .sel-f:first-child { flex: 0 0 34%; }
+  .chooser .sel-row > .sel-f:nth-child(2) { flex: 1 1 auto; }
   .chooser .sel-row > #selGo, .chooser .sel-row > #rGo { flex: 1 1 100%; }
+  /* أي نص أطول من الخانة بيبان معاه «…» بدل القص الأعمى. */
+  .chooser .sel-inp { text-overflow: ellipsis; }
 }
 
 /* سلايد «بنركب عند بيتك»: السطر لوحده في نص البلوك، والحجم هو اللي بيحمله */
