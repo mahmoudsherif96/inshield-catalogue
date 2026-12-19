@@ -1,13 +1,13 @@
 {
-  "at": "2026-12-18T18:15:48.097Z",
+  "at": "2026-12-19T00:15:48.211Z",
   "keys": {
     "published:v1": 14568,
     "home:v1": "absent",
     "home:lastgood": 34387,
     "theme:live": 3473,
-    "fonts:live": "absent"
+    "fonts:live": 114
   },
-  "images": 19,
+  "images": 21,
   "ok": true,
   "error": null
 }
