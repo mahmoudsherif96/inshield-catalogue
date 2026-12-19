@@ -3645,6 +3645,21 @@
   /* اختيار القطع: العميل بيدوس على القطعة، والشريط تحت بيقول اختار كام
      وبيبعت الاختيار على واتساب. مفيش أي حفظ: اللي بيعمل ريفريش بيبدأ من
      الأول، والرسالة نفسها هي اللي بتوصل، مش سيرفر. */
+  /* كل قطع الكيت كسطور (الاسم + الرقم) من صفوف الموديل نفسه. بتتستخدم في
+     رسالة واتساب لما مفيش اختيار: الصفحة اللي فيها شبكة قطع بتبعت المختار
+     بس، واللي مفيش فيها شبكة بتبعت الكيت كامل بدل رسالة من غير قطع. */
+  function kitPieceLinesAll(m) {
+    var items = kitPieceItems(m) || [];
+    var out = [];
+    for (var i = 0; i < items.length && i < 24; i++) {
+      var p2 = items[i];
+      var nm = (LANG === 'en' ? (p2.en || p2.ar) : (p2.ar || p2.en)) || '';
+      if (!nm) continue;
+      out.push((p2.n ? p2.n + ' — ' : '') + nm);
+    }
+    return out;
+  }
+
   function bindKitPick(host, b, m, baseText) {
     var box = host.querySelector('#kpPick');
     var wa = host.querySelector('.ki-contacts .ki-act.is-wa');
@@ -3692,6 +3707,10 @@
       var ml = modes ? modes.lines() : [];
       if (ml.length) parts.push(ml.join('\n'));
       if (lines.length) parts.push(lines.join('\n'));
+      else {
+        var allLines = kitPieceLinesAll(m);
+        if (allLines.length) parts.push((LANG === 'en' ? 'Pieces:' : 'القطع:') + '\n' + allLines.join('\n'));
+      }
       parts.push(location.href);
       var msg = baseText + '\n\n' + parts.join('\n\n');
       if (modes) modes.paint();
