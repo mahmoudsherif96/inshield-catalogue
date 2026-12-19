@@ -191,13 +191,23 @@ function modelBlock(brand, model, cards, wa, price) {
      1116 والعمود بيقصّها، فالقطع الجانبية كانت بتختفي من الناحيتين. */
   /* صفحة مفيش لها بلاطة مرسومة: الرسم مش موجود، والزائر مش عارف ليه. سطر
      واحد بنفس نبرة «اسألنا» بيقول السبب، بدل صفحة ساكتة. */
-  const noArt = card ? '' : '<p class="ap-note">' +
+  const noArt = (card || model.status === 'no_diagram') ? '' : '<p class="ap-note">' +
     esc('الرسم لسه مش منشور للموديل ده، اسألنا عليه على واتساب.') + '</p>';
-  const art = card
-    ? '<figure class="ap-art"><img src="' + esc(card) + '" alt="' + esc(imgAlt) + '" width="1116" height="1116" loading="lazy" decoding="async"></figure>'
-    : (photo ? '<figure class="ap-photo"><img src="' + esc(photo) + '" alt="' + esc(imgAlt) + '" width="1200" height="800" loading="lazy" decoding="async"></figure>'
-      : (ext ? '<figure class="ap-photo is-ext"><img src="' + esc(ext) + '" alt="' + esc(extAlt) + '" width="' + (model.exteriorSize ? model.exteriorSize[0] : 1200) + '" height="' + (model.exteriorSize ? model.exteriorSize[1] : 800) + '" loading="lazy" decoding="async"><figcaption>العربية</figcaption></figure>'
-      : stageArt()));
+  /* موديل من غير رسم صح: مفيش بلاطة فاضية ولا صورة عربية تانية. كارت
+     «اسألنا» بنفس ستايل الموقع، وفيه زر واتساب. */
+  const askArt = '<figure class="ap-ask"><div class="ap-ask-in">' +
+    '<span class="ap-ask-ico" aria-hidden="true">؟</span>' +
+    '<p class="ap-ask-h">' + esc('الرسم لسه مش منشور للموديل ده') + '</p>' +
+    '<p class="ap-ask-p">' + esc('الكيت بيتركب على المقاس، والقطع بنأكدها معاك على واتساب قبل الطلب.') + '</p>' +
+    (wa ? waButton(wa, 'السلام عليكم، عايز أسأل على كيت حماية ' + ar + (yrs ? ' ' + yrs : ''), 'اسألنا على واتساب') : '') +
+    '</div></figure>';
+  const art = model.status === 'no_diagram'
+    ? askArt
+    : (card
+      ? '<figure class="ap-art"><img src="' + esc(card) + '" alt="' + esc(imgAlt) + '" width="1116" height="1116" loading="lazy" decoding="async"></figure>'
+      : (photo ? '<figure class="ap-photo"><img src="' + esc(photo) + '" alt="' + esc(imgAlt) + '" width="1200" height="800" loading="lazy" decoding="async"></figure>'
+        : (ext ? '<figure class="ap-photo is-ext"><img src="' + esc(ext) + '" alt="' + esc(extAlt) + '" width="' + (model.exteriorSize ? model.exteriorSize[0] : 1200) + '" height="' + (model.exteriorSize ? model.exteriorSize[1] : 800) + '" loading="lazy" decoding="async"><figcaption>العربية</figcaption></figure>'
+        : stageArt())));
 
   const waText = n
     ? 'السلام عليكم، عايز كيت حماية ' + ar + (yrs ? ' ' + yrs : '') + ' (' + n + ' قطعة)'

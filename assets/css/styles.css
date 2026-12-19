@@ -4725,3 +4725,16 @@ body:has(#view-app.guide-page){background:var(--bg)}
 html.km-zoom-open, html.km-zoom-open body { overflow: hidden; }
 /* سطر «الرسم مش منشور» على صفحة مفيش فيها رسم ولا صورة */
 .ap-note { font-size: var(--t3); color: var(--muted); line-height: 1.6; margin: 12px 0 0; }
+/* موديل من غير رسم: كارت «اسألنا» مكان البلاطة. مفيش مستطيل فاضي ولا صورة
+   عربية تانية — نفس ستايل كروت الموقع، وزر واتساب واحد. */
+.ap-ask { margin: 0; }
+.ap-ask-in { display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 10px; text-align: center; padding: 28px 22px; border-radius: 16px;
+  border: 1px dashed var(--line-2, #dbe4de); background: var(--panel, #f6f8f7); }
+.ap-ask-ico { width: 46px; height: 46px; border-radius: 999px; display: grid; place-items: center;
+  font: 800 22px/1 "Segoe UI", Arial, sans-serif; color: var(--green-soft, #2fb45a);
+  background: rgba(var(--sf-rgb-green-01, 49, 212, 101), .12);
+  border: 1px solid rgba(var(--sf-rgb-green-01, 49, 212, 101), .3); }
+.ap-ask-h { margin: 0; font-weight: 700; font-size: var(--t2, 16px); color: var(--txt, #14201a); }
+.ap-ask-p { margin: 0; font-size: var(--t3, 14px); color: var(--muted); line-height: 1.7; max-width: 34ch; }
+.ap-ask .btn-wa { margin-top: 4px; }

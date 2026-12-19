@@ -3826,6 +3826,17 @@
       '"' + altAttr + ' loading="lazy" decoding="async" data-pgfail="1"' + st + '>';
   }
 
+  /* موديل من غير رسم صح: كارت «اسألنا» بدل أي بلاطة. نفس اللي السيرفر بيحطه. */
+  function askArtHTML() {
+    var wa = (window.INSHIELD_CONFIG && window.INSHIELD_CONFIG.contact && window.INSHIELD_CONFIG.contact.whatsapp) || '';
+    return '<figure class="ap-ask"><div class="ap-ask-in">' +
+      '<span class="ap-ask-ico" aria-hidden="true">؟</span>' +
+      '<p class="ap-ask-h">' + esc(bi('الرسم لسه مش منشور للموديل ده', 'The drawing for this model is not published yet')) + '</p>' +
+      '<p class="ap-ask-p">' + esc(bi('الكيت بيتركب على المقاس، والقطع بنأكدها معاك على واتساب قبل الطلب.', 'The kit is cut to fit, and we confirm every piece with you on WhatsApp before the order.')) + '</p>' +
+      (wa ? '<a class="btn btn-wa ap-go" href="https://wa.me/' + esc(wa) + '" rel="noopener" target="_blank"><span>' + esc(bi('اسألنا على واتساب', 'Ask us on WhatsApp')) + '</span></a>' : '') +
+      '</div></figure>';
+  }
+
   /* alt الرسمة: اسم العربية وعدد القطع، بالعربي والإنجليزي، بدل alt فاضي.
      نفس شكل النص اللي السيرفر بيحطه في figure.ap-art. */
   function kitArtAlt(b, m) {
@@ -3896,7 +3907,7 @@
       (trimList ? '<p class="ki-meta">' + bi('\u0627\u0644\u0641\u0626\u0627\u062a:\u00a0', 'Trims:\u00a0') +
         '<span dir="ltr">' + trimList + '</span></p>' : '') +
       '</div>' +
-      '<div class="ki-stage">' + (pg ? pageFullImg(pg, '', true, kitArtAlt(b, m)) : (modelPhoto(m) ? cabinCardHTML(b, m) : kpStageHTML(m))) + '</div>' +
+      '<div class="ki-stage">' + (m && m.status === 'no_diagram' ? askArtHTML() : (pg ? pageFullImg(pg, '', true, kitArtAlt(b, m)) : (modelPhoto(m) ? cabinCardHTML(b, m) : kpStageHTML(m)))) + '</div>' +
       kpPickHTML(m) +
       modeBlockHTML() +
       '<div class="ki-contacts">' +
@@ -4069,7 +4080,11 @@
     /* مفيش بلاطة للعربية دي: صورتها الحقيقية (صالون، أو من برّه لو مفيش صالون)
        هي اللي بتقف في المكان، والمسرح بييجي آخر حاجة. */
     var photoIsArt = false;
-    if (!(page && page.png) && modelPhoto(m)) {
+    /* موديل اتعلّم «no_diagram»: مفيش بلاطة خالص. كارت اسألنا، عشان ما تطلعش
+       مساحة فاضية ولا صورة عربية تانية. */
+    if (m && m.status === 'no_diagram') {
+      art = askArtHTML();
+    } else if (!(page && page.png) && modelPhoto(m)) {
       var pcrop = photoCropOf(m);
       art = '<img class="km-page is-full' + (pcrop ? ' crop-img' : '') + '"' + (pcrop || '') + ' src="' + esc(modelPhoto(m)) + '" alt="' +
         esc((b.ar + ' ' + (m.nameAr || m.name)).trim()) + '" width="1200" height="800" loading="lazy" decoding="async">';
