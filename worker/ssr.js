@@ -403,7 +403,7 @@ const CRED_AR = {
   'cred.cabin.2': 'صور من مواقع ومجلات سيارات — ١٢١ صورة: Autohome (٥٢)، كار واو (٥)، كار آند درايفر (٤)، أوتو بيلد (٤)، ZOL (٤)، زيج ويلز (٤)، موتور تريند (٤)، كوليسا (٤)، لارجوس (٣)، ميديا جنرال موتورز (٣)، وغيرها (٣٤).',
   /* CC BY-SA بيطلب إن الترخيص نفسه يبقى لينك، والليسنك بيتكتب HTML لأن
      data-i18n بيستبدل النص كله ويمسح أي لينك جواه. */
-  'cred.cabin.3': 'صور من ويكيميديا كومنز — ١٧٩ صورة، منها <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> (١٣٦)، وCC0 (١٣)، وCC BY 3.0 (١١)، وCC BY 4.0 (٧)، وCC BY 2.0 (٤)، وCC BY-SA 3.0 (٣)، وCC BY-SA 2.0 (٤)، وملكية عامة (١). أصحابها مذكورين في سجل الصور بتاعنا، ومنهم Tokumeigakarinoaoshima و Vauxford و User3204 و Ethan Llamas و Y.Leclercq و Aos.1905 و RL GNZLZ و M 93 و JustAnotherCarDesigner و CarsofGlasgow.',
+  'cred.cabin.3': 'صور من ويكيميديا كومنز — ١٨٢ صورة، منها <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> (١٣٨)، وCC0 (١٣)، وCC BY 3.0 (١١)، وCC BY 4.0 (٨)، وCC BY 2.0 (٤)، وCC BY-SA 3.0 (٣)، وCC BY-SA 2.0 (٤)، وملكية عامة (١). أصحابها مذكورين في سجل الصور بتاعنا، ومنهم Tokumeigakarinoaoshima و Vauxford و User3204 و Ethan Llamas و Y.Leclercq و Aos.1905 و RL GNZLZ و M 93 و JustAnotherCarDesigner و CarsofGlasgow و Zoerides و Danjer.',
   'cred.cabin.4': '١٣٩ صورة مصدرها مش مسجل في السجل عندنا، ومش هنخمّن مصدرها. و٤ صور جاية من العميل نفسه. الباقي كله مصدره مكتوب في السجل — لو حابب تعرف مصدر صورة معينة، قولنا اسم العربية وهنقولك.',
   'cred.draw.h': 'رسمة الكيت',
   'cred.draw.1': 'الرسمات اللي على صفحات العربيات شغل إن شيلد: بنرسمها على شيتات كيتات المورد Sphinx365 Egypt.',

@@ -116,14 +116,23 @@
   {
    "model": "exeed-vx-2024-2027",
    "file": "assets/img/interiors/exeed-vx-2024-2027.jpg",
-   "title": "Exeed Lanyue (VX) front cabin, exeedcars.com model page banner 12",
-   "artist": "Exeed (Chery)",
-   "license": "Manufacturer press asset",
-   "license_class": "official-press",
-   "source_page": "https://www.exeedcars.com/xt/lanyue/",
-   "evidence": "manufacturer-model-page",
+   "title": "Exeed Lanyue facelift 001.jpg",
+   "artist": "Zoerides",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Exeed_Lanyue_facelift_001.jpg",
+   "evidence": "Wikimedia Commons file of the real car; cropped to 3:2 and resized to 1200x800, credit line on the model page",
    "years_hit": [],
-   "note": "manufacturer render, not a photograph"
+   "note": "real exterior photograph of the car from Wikimedia Commons (CC BY-SA 4.0), cropped to 3:2 and resized to 1200x800 for the model page and its card",
+   "provenance_url": "https://commons.wikimedia.org/wiki/File:Exeed_Lanyue_facelift_001.jpg",
+   "kind": "real exterior photograph",
+   "view": "exterior",
+   "pixels": [
+    1200,
+    800
+   ],
+   "md5": "847bc7eb459deb4f6daedc87838fa043",
+   "bytes": 237407
   },
   {
    "model": "fiat-500x-2024-2026",
@@ -657,14 +666,23 @@
   {
    "model": "soueast-s09-2025-2027",
    "file": "assets/img/interiors/soueast-s09-2025-2027.jpg",
-   "title": "SOUEAST S09 cabin (soueast-motor.com, S09 page gg_02_01_03)",
-   "artist": "SOUEAST",
-   "license": "Manufacturer press asset",
-   "license_class": "official-press",
-   "source_page": "https://www.soueast-motor.com/s09/",
-   "evidence": "manufacturer-model-page",
+   "title": "2024 Soueast S09 white front.jpg",
+   "artist": "Danjer",
+   "license": "CC BY 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:2024_Soueast_S09_white_front.jpg",
+   "evidence": "Wikimedia Commons file of the real car; cropped to 3:2 and resized to 1200x800, credit line on the model page",
    "years_hit": [],
-   "note": "manufacturer render, not a photograph"
+   "note": "real exterior photograph of the car from Wikimedia Commons (CC BY 4.0), cropped to 3:2 and resized to 1200x800 for the model page and its card",
+   "provenance_url": "https://commons.wikimedia.org/wiki/File:2024_Soueast_S09_white_front.jpg",
+   "kind": "real exterior photograph",
+   "view": "exterior",
+   "pixels": [
+    1200,
+    800
+   ],
+   "md5": "6c96ff901b35e030e18fec9d8056cc29",
+   "bytes": 150083
   },
   {
    "model": "ssangyong-torres-2023-2025",
@@ -2702,19 +2720,25 @@
   {
    "model": "roewe-d7-2023",
    "file": "assets/img/interiors/roewe-d7-2023.jpg",
-   "md5": "f3e4e6fd1a81170b2acf2943fcd5e53b",
-   "title": "Roewe D7 DMH launch interior asset, October 2023",
-   "artist": "Roewe (official launch asset)",
-   "license": "Manufacturer press image",
-   "license_class": "official-press",
-   "source_page": "https://oss.roewe.com.cn",
-   "evidence": "manufacturer-press-gallery",
+   "md5": "db82c07f479856330af3fec185a2b57d",
+   "title": "Roewe D7 EV 001.jpg",
+   "artist": "Zoerides",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Roewe_D7_EV_001.jpg",
+   "evidence": "Wikimedia Commons file of the real car; cropped to 3:2 and resized to 1200x800, credit line on the model page",
    "years_hit": [],
-   "kind": "manufacturer studio image",
-   "note": "manufacturer studio image, not a photograph. 1920x1080 launch asset cropped x150 y0 to x1770 y1080 giving 1620x1080, card resized to 984x656 at 60.7% on the 1200x800 ground at (108,72). Best available rather than ideal: this is a close three-quarter of the driver's side, not a head-on dash from the front seats. Five sources were worked - Roewe's own launch library for both the D7 EV and the DMH, two autohome galleries at 3840x2880 with 35 images, pcauto, and a search for a Chinese brochure - and none of them carries a head-on dash. Accepted on that basis and recorded here rather than quietly dropped. ROEWE wordmark legible on the hub; the AIRBAG embossing on the horn pad is factory and ships with the car.",
+   "kind": "real exterior photograph",
+   "note": "real exterior photograph of the car from Wikimedia Commons (CC BY-SA 4.0), cropped to 3:2 and resized to 1200x800 for the model page and its card",
    "placed_at": "2026-12-17",
-   "resolution_note": "1920x1080 source, cropped to 1620x1080, card 984x656 at 60.7% on the 1200x800 ground",
-   "serve_as": "assets/img/interiors/roewe-d7-2023.jpg?v=2"
+   "serve_as": "assets/img/interiors/roewe-d7-2023.jpg?v=3",
+   "provenance_url": "https://commons.wikimedia.org/wiki/File:Roewe_D7_EV_001.jpg",
+   "view": "exterior",
+   "pixels": [
+    1200,
+    800
+   ],
+   "bytes": 142560
   },
   {
    "model": "haval-f7x-interior-protection-kit-2022",
