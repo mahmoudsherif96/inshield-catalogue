@@ -1953,6 +1953,8 @@ html[dir="ltr"] .kp-legend .kp-dot { margin: 0 0 0 5px; }
 @media (max-width: 900px) {
   .foot-col a, .foot-nav a { display: flex; align-items: center; min-height: 44px; padding: 0; }
   .foot-col .fr-val { min-height: 44px; display: flex; align-items: center; }
+  /* لينكات الحقوق والإدارة كانت 16px: مساحة دوس 44px من غير تغيير الشكل. */
+  .foot-credits a { display: inline-flex; align-items: center; min-height: 44px; }
 }
 @media (hover: hover) {
 .foot-col a:hover { color: var(--green-soft); }

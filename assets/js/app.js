@@ -434,7 +434,11 @@
   var LANG = (function () {
     var c = cookieLang();
     if (c) return c;
-    return storedLang() === 'en' ? 'en' : 'ar';
+    var l = storedLang() === 'en' ? 'en' : 'ar';
+    /* مصدر واحد للغة: لو الاختيار جاي من التخزين، الكوكي بتتكتب فورًا عشان
+       صفحات السيرفر (about/credits/الضمان/الجراج) تقرا نفس اللغة. */
+    try { document.cookie = 'inshield_lang=' + l + '; path=/; max-age=' + (365 * 24 * 3600) + '; samesite=lax'; } catch (e) {}
+    return l;
   })();
 
   function t(key, vars) {
@@ -3572,32 +3576,14 @@
   }
 
   /* نص الواتساب: اسم الكيت زي ما هو في الشيت، من غير أي زيادة */
-  /* القطع في رسالة واتساب: الاسم ورقمه على الرسم، سطر لكل قطعة. الرسالة
-     بتبقى قايمة يقراها الفريق، مش سطر واحد من غير قطع. */
-  function kitWaPieces(m) {
-    try {
-      var items = kitPieceItems(m) || [];
-      if (!items.length) return '';
-      var lines = [];
-      for (var i = 0; i < items.length && i < 24; i++) {
-        var p2 = items[i];
-        var nm2 = (LANG === 'en' ? (p2.en || p2.ar) : (p2.ar || p2.en)) || '';
-        if (!nm2) continue;
-        lines.push((p2.n ? p2.n + ' — ' : '') + nm2);
-      }
-      if (items.length > lines.length) lines.push(LANG === 'en' ? ('and ' + (items.length - lines.length) + ' more') : ('و' + (items.length - lines.length) + ' كمان'));
-      return lines.length ? ('\n' + (LANG === 'en' ? 'Pieces:' : 'القطع:') + '\n' + lines.join('\n')) : '';
-    } catch (e) { return ''; }
-  }
-
   function kitWaText(b, m) {
     /* علامات الاتجاه الخفية (U+2066..U+2069) بتتحط في العرض على الصفحة، ومكانها
        مش في نص رسالة واتساب: الزائر بيشوفها مربع فاضي أو حرف غريب، ومش عارف
        يمسحها. الرسالة بتاخد السنة بأرقامها وبس. */
     var yrs = yearsLabel(m).replace(/[\u2066-\u2069]/g, '');
-    if (LANG === 'en') return 'Hello, I would like the interior protection kit\n' + b.name + ' ' + m.name + (yrs ? ' \u00b7 ' + yrs : '') + kitWaPieces(m);
+    if (LANG === 'en') return 'Hello, I would like the interior protection kit\n' + b.name + ' ' + m.name + (yrs ? ' \u00b7 ' + yrs : '');
     return '\u0627\u0644\u0633\u0644\u0627\u0645 \u0639\u0644\u064a\u0643\u0645\u060c \u0639\u0627\u064a\u0632 \u0643\u064a\u062a \u062d\u0645\u0627\u064a\u0629 \u062f\u0627\u062e\u0644\u064a\u0629\n' +
-      (b.ar + ' ' + (m.nameAr || m.name)).replace(/\s+/g, ' ').trim() + (yrs ? ' \u00b7 ' + yrs : '') + kitWaPieces(m);
+      (b.ar + ' ' + (m.nameAr || m.name)).replace(/\s+/g, ' ').trim() + (yrs ? ' \u00b7 ' + yrs : '');
   }
 
   /* القطع اللي في الكيت ده بالتحديد، من تفصيل الشيت بتاعه.

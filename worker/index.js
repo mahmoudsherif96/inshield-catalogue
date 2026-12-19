@@ -4799,7 +4799,8 @@ async function serveRoute(env, request, url, memo) {
   const path = url.pathname;
   /* مسار واحد لكل صفحة: شرطة زيادة أو حروف كبيرة بيتحوّلوا بـ301. */
   /* خطوة واحدة لكل تعديل: مسار واحد لكل صفحة، مش سلسلة تحويلات. */
-  const cleanPath = (path.length > 1 ? path.replace(/\/+$/, '') : path);
+  /* الشكل الواحد: شرطة زيادة، حروف كبيرة، وشرطة سفلية بتبقى شرطة عادية. */
+  const cleanPath = (path.length > 1 ? path.replace(/\/+$/, '') : path).replace(/_/g, '-');
   const canonPath = cleanPath.toLowerCase();
   if (canonPath !== path) {
     return new Response(null, { status: 301, headers: { location: canonPath + url.search, 'cache-control': 'public, max-age=3600' } });
@@ -4826,7 +4827,25 @@ async function serveRoute(env, request, url, memo) {
       }
     }
   }
-  const kind = resolvePath(index, path);
+  let kind = resolvePath(index, path);
+  /* /brands/<brand>/<بدون سنين>: موديل واحد بس بيطابق → 301 ليه، أكتر من
+     واحد → صفحة الماركة. قبل كده كان 404. */
+  if (!kind && segs.length === 3 && segs[0] === 'brands') {
+    const bId = decodeURIComponent(segs[1]).toLowerCase();
+    const map = index.brands[bId];
+    if (map) {
+      const token = decodeURIComponent(segs[2]).toLowerCase();
+      const ids = {};
+      Object.keys(map).forEach((k) => { if (k === token || k.indexOf(token + '-') === 0) ids[map[k]] = 1; });
+      const list = Object.keys(ids);
+      if (list.length === 1) {
+        return new Response(null, { status: 301, headers: { location: pathFor(bId, list[0]) + url.search, 'cache-control': 'public, max-age=3600' } });
+      }
+      if (list.length > 1) {
+        return new Response(null, { status: 301, headers: { location: brandPath(bId) + url.search, 'cache-control': 'public, max-age=3600' } });
+      }
+    }
+  }
   /* الموديل اللي اتحلّ: لو المسار مش هو الصيغة الصح (مكتوب بالإيد مثلاً)
      بنحوّله على الصيغة الصح بـ301 بدل ما نخدمه على عنوانين. */
   if (kind && kind.kind === 'model') {
@@ -4993,7 +5012,9 @@ async function guidePage(env, request, url, path) {
   if (html === before) {
     return new Response('guide shell mismatch', { status: 500, headers: { 'cache-control': 'no-store' } });
   }
-  const en = wantsEn(request);
+  /* الصفحات دي جسمها عربي بس: لو مفيش نسخة إنجليزية للجسم، الصفحة كلها
+     عربي (عنوان ولغة واتجاه) بدل عنوان إنجليزي وجسم عربي. */
+  const en = wantsEn(request) && !!g.bodyEn;
   const rmap = await routeMapTagFor(env, request, {});
   if (rmap && html.indexOf('id="route-map"') < 0) html = html.replace('</body>', rmap + '\n</body>');
   const head = {
