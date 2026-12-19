@@ -4076,6 +4076,12 @@
       ? rowPick.draw.filter(function (id) { return eligIds.indexOf(id) !== -1; })
       : variantSlots(m, (kit.id === 'std') ? null : kit);
     var page = pageFor(b, m, rowPick);
+    /* الموبايل: كارت الرسم (ملف فيه الرسم بس، من غير شريط الليجند المطبوع)
+       بدل البلاطة الكاملة. البلاطة عند ٣٥٠px بتخلي سطر الليجند المطبوع ~٣ بكسل
+       وبيبان مقصوص عند حد الكارت، وفوقه علامة التكبير. الكارت هو نفسه اللي
+       السيرفر بيرسله قبل ما الجافاسكريبت يشتغل، والليجند المقروء تحته. */
+    var kmCard = !!(page && page.entry && page.entry.card && page.entry.handle) &&
+      !!(window.matchMedia && window.matchMedia('(max-width: 788px)').matches);
     var all = diagSlots();
     var number = {};
     all.forEach(function (sl, i) { number[sl.id] = i + 1; });
@@ -4176,7 +4182,7 @@
       : (window.INSHIELD_DIAGRAM || { render: function () { return ''; } })
         .render(m || {}, { lang: 'ar', active: slots, badges: true, big: true, mark: true });
 
-    if (page && page.png) art = pageFullImg(page, '', true, kitArtAlt(b, m));
+    if (page && page.png) art = pageFullImg(page, '', !kmCard, kitArtAlt(b, m));
     var stagePins = false;
     /* مفيش بلاطة للعربية دي: صورتها الحقيقية (صالون، أو من برّه لو مفيش صالون)
        هي اللي بتقف في المكان، والمسرح بييجي آخر حاجة. */
@@ -4233,14 +4239,6 @@
       '<p class="kp-count" id="kpCount"></p>' +
       '<p class="kp-warn" id="kpWarn" hidden>' + bi('\u0627\u062e\u062a\u0627\u0631 \u0642\u0637\u0639\u0629 \u0648\u0627\u062d\u062f\u0629 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644.', 'Tick at least one piece.') + '</p>';
 
-    /* البلاطة الكاملة فيها شريط الليجند المطبوع جواها. عند ٣٥٠px السطر بيطلع
-       ~٣ بكسل وبيبان مقصوص عند حد الكارت. ab في المانيفست هو آخر الرسم، فبنقصّ
-       الكادر عنده على الموبايل والليجند المقروء تحت الصورة هو اللي بيشرح القطع. */
-    var kmAb = 0;
-    if (page && page.entry && page.entry.ab && page.entry.ab.length === 2) {
-      var abEnd = page.entry.ab[0] + page.entry.ab[1];
-      if (page.entry.ab[1] > 0.3 && abEnd > 0.4 && abEnd < 0.99) kmAb = abEnd;
-    }
 
     host.innerHTML =
       '<div class="wrap page">' +
@@ -4257,8 +4255,7 @@
       '<div class="kit-layout">' +
 
       '<div class="kit-media">' +
-      '<div class="km-main' + (drawOff ? ' is-nodraw' : '') + (kmAb ? ' has-ab' : '') + '" id="kmMain"' +
-        (kmAb ? ' style="--km-ab:' + kmAb.toFixed(4) + '"' : '') + '>' + art + '</div>' +
+      '<div class="km-main' + (drawOff ? ' is-nodraw' : '') + (kmCard ? ' has-card' : '') + '" id="kmMain">' + art + '</div>' +
       (legendHTML ? '<ul class="km-legend" aria-label="' + (LANG === 'en' ? 'Pieces on the drawing' : 'القطع على الرسمة') + '">' + legendHTML + '</ul>' : '') +
       /* كارت الصالون تحت الرسمة بنفس العرض ونفس البلاطة، ومش بيظهر لو مفيش صورة */
       (photoIsArt ? '' : cabinCardHTML(b, m)) +

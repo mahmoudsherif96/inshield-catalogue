@@ -4727,13 +4727,9 @@ body:has(#view-app.guide-page){background:var(--bg)}
 }
 .km-main { position: relative; }
 @media (max-width: 788px) {
-  /* البلاطة الكاملة شايلة شريط الليجند المطبوع جواها. عند ٣٥٠px السطر بيطلع
-     ~٣ بكسل وبيبان مقصوص عند حد الكارت، وفوقه علامة التكبير. بنقصّ الكادر
-     عند آخر الرسم (ab من المانيفست) والليجند المقروء تحت الصورة بيشرح القطع. */
-  .km-main.has-ab { aspect-ratio: 1 / var(--km-ab, 1); }
-  .km-main.has-ab.is-zoomable > img.km-page {
-    width: 100%; height: 100%; object-fit: cover; object-position: 50% 0% !important;
-  }
+  /* كارت الرسم على الموبايل بدل البلاطة الكاملة: الملف 558×370، فالكونتينر
+     بياخد نفس النسبة بدل المربع عشان مايبقاش فيه شرايط فاضية فوق وتحت. */
+  .km-main.has-card { aspect-ratio: 558 / 370; }
   .km-legend {
     display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px;
     margin: 10px 0 0; padding: 12px 14px; list-style: none;
