@@ -3832,7 +3832,8 @@
     var nm = ((b && b.ar) || '') + ' ' + ((m && (m.nameAr || m.name)) || '');
     nm = nm.replace(/\s+/g, ' ').trim();
     var n = (m && m.pieces ? m.pieces.length : 0);
-    var pcs = n ? bi(n + ' قطعة', n + ' pieces') : '';
+    /* نص عادي مش HTML: bi() بترجّع span، والـalt لازم يبقى نص صافي. */
+    var pcs = n ? (LANG === 'en' ? n + ' pieces' : n + ' قطعة') : '';
     var lat = ((b && b.name) || '') + ' ' + ((m && m.name) || '');
     lat = lat.replace(/\s+/g, ' ').trim();
     return 'رسم كيت حماية إن شيلد لـ ' + nm + (pcs ? ' — ' + pcs : '') +
