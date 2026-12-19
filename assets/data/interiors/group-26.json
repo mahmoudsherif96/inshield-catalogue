@@ -35,12 +35,23 @@
     {
       "model": "haval-jolion-2021-2027",
       "file": "assets/img/interiors/haval-jolion-2021-2027.jpg",
-      "title": "Haval Jolion interior",
-      "artist": "Haval Jolion brochure PDF (dealer-hosted), embedded image object i-006-038",
-      "license": "Haval Jolion brochure PDF (dealer-hosted), embedded image object i-006-038 — Jolion pre-facelift cabin (2021 to the facelift)",
-      "license_class": "manufacturer-studio-render",
-      "source_page": "https://resource.digitaldealer.com.au/pdf/683728040630da95812aa0516342931.pdf",
-      "interior_kind": "studio"
+      "title": "2022 Haval Jolion 1.5T Elite.jpg",
+      "artist": "RL GNZLZ",
+      "license": "CC BY-SA 2.0",
+      "license_class": "licensed",
+      "source_page": "https://commons.wikimedia.org/wiki/File:2022_Haval_Jolion_1.5T_Elite.jpg",
+      "interior_kind": "studio",
+      "provenance_url": "https://commons.wikimedia.org/wiki/File:2022_Haval_Jolion_1.5T_Elite.jpg",
+      "kind": "real exterior photograph",
+      "view": "exterior",
+      "pixels": [
+        1200,
+        800
+      ],
+      "md5": "8c77dfd618bfe643236afa4c045937f5",
+      "bytes": 248474,
+      "evidence": "Wikimedia Commons file of the real car; cropped to 3:2 and resized to 1200x800, credit line on the model page",
+      "note": "real exterior photograph of the car from Wikimedia Commons (CC BY-SA 2.0), cropped to 3:2 and resized to 1200x800 for the model page and its card"
     }
   ]
 }

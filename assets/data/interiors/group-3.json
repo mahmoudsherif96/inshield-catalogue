@@ -175,26 +175,44 @@
   {
    "model": "hongqi-hs3-2024-2027",
    "file": "assets/img/interiors/hongqi-hs3-2024-2027.jpg",
-   "title": "Hongqi HS3 front cabin (hongqi-auto.com, hs3 high_5)",
-   "artist": "Hongqi",
-   "license": "Manufacturer press asset",
-   "license_class": "official-press",
-   "source_page": "https://www.hongqi-auto.com/pages/cartype/cartype_hs3.html",
-   "evidence": "manufacturer-model-page",
+   "title": "2024 Hongqi HS3, front right.jpg",
+   "artist": "Ethan Llamas",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:2024_Hongqi_HS3,_front_right.jpg",
+   "evidence": "Wikimedia Commons file of the real car; cropped to 3:2 and resized to 1200x800, credit line on the model page",
    "years_hit": [],
-   "note": "manufacturer render, not a photograph"
+   "note": "real exterior photograph of the car from Wikimedia Commons (CC BY-SA 4.0), cropped to 3:2 and resized to 1200x800 for the model page and its card",
+   "provenance_url": "https://commons.wikimedia.org/wiki/File:2024_Hongqi_HS3,_front_right.jpg",
+   "kind": "real exterior photograph",
+   "view": "exterior",
+   "pixels": [
+    1200,
+    800
+   ],
+   "md5": "ac5e8e562788c1b235224efc5521b9af",
+   "bytes": 252859
   },
   {
    "model": "hongqi-hs5-2020",
    "file": "assets/img/interiors/hongqi-hs5-2020.jpg",
-   "title": "Hongqi HS5 interior (hongqi-auto.com, HS5 model page img4)",
-   "artist": "FAW Hongqi",
-   "license": "Manufacturer press asset",
-   "license_class": "official-press",
-   "source_page": "https://www.hongqi-auto.com/pages/cartype/cartype_hs5.html",
-   "evidence": "manufacturer-model-page",
+   "title": "2019 FAW Hongqi HS5 40TD (front).jpg",
+   "artist": "User3204",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:2019_FAW_Hongqi_HS5_40TD_(front).jpg",
+   "evidence": "Wikimedia Commons file of the real car; cropped to 3:2 and resized to 1200x800, credit line on the model page",
    "years_hit": [],
-   "note": "manufacturer render, not a photograph"
+   "note": "real exterior photograph of the car from Wikimedia Commons (CC BY-SA 4.0), cropped to 3:2 and resized to 1200x800 for the model page and its card",
+   "provenance_url": "https://commons.wikimedia.org/wiki/File:2019_FAW_Hongqi_HS5_40TD_(front).jpg",
+   "kind": "real exterior photograph",
+   "view": "exterior",
+   "pixels": [
+    1200,
+    800
+   ],
+   "md5": "459a5373cc647688d68221fd659c0e36",
+   "bytes": 187042
   },
   {
    "model": "hyundai-elantra-cn7-2020-2026",
@@ -297,14 +315,23 @@
   {
    "model": "jetour-dashing-2023-2027",
    "file": "assets/img/interiors/jetour-dashing-2023-2027.jpg",
-   "title": "Jetour Dashing cabin (jetourglobal.com, Dashing page p2_2)",
-   "artist": "Jetour",
-   "license": "Manufacturer press asset",
-   "license_class": "official-press",
-   "source_page": "https://www.jetourglobal.com/dashing",
-   "evidence": "manufacturer-model-page",
+   "title": "Jetour Dashing 1.5T Limited 2024 (54587140781).jpg",
+   "artist": "RL GNZLZ",
+   "license": "CC BY-SA 2.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Jetour_Dashing_1.5T_Limited_2024_(54587140781).jpg",
+   "evidence": "Wikimedia Commons file of the real car; cropped to 3:2 and resized to 1200x800, credit line on the model page",
    "years_hit": [],
-   "note": "manufacturer render, not a photograph"
+   "note": "real exterior photograph of the car from Wikimedia Commons (CC BY-SA 2.0), cropped to 3:2 and resized to 1200x800 for the model page and its card",
+   "provenance_url": "https://commons.wikimedia.org/wiki/File:Jetour_Dashing_1.5T_Limited_2024_(54587140781).jpg",
+   "kind": "real exterior photograph",
+   "view": "exterior",
+   "pixels": [
+    1200,
+    800
+   ],
+   "md5": "8f9cd12c1f1423c50e863669baa584e0",
+   "bytes": 309592
   },
   {
    "model": "jetour-t1-2025-2026",
@@ -333,14 +360,23 @@
   {
    "model": "jetour-x70-plus-2022-2027",
    "file": "assets/img/interiors/jetour-x70-plus-2022-2027.jpg",
-   "title": "Jetour X70 Plus interior, red leather cabin, manufacturer render",
-   "artist": "Jetour (manufacturer render)",
-   "license": "Manufacturer website asset, attributed",
-   "license_class": "official-press",
-   "source_page": "https://jetourglobal.com/x70Plus",
-   "evidence": "manufacturer-site",
+   "title": "Jetour X70 Plus Luxury – f 08032025.jpg",
+   "artist": "M 93",
+   "license": "CC BY-SA 3.0 de",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Jetour_X70_Plus_Luxury_–_f_08032025.jpg",
+   "evidence": "Wikimedia Commons file of the real car; cropped to 3:2 and resized to 1200x800, credit line on the model page",
    "years_hit": [],
-   "note": "manufacturer render, not a photograph"
+   "note": "real exterior photograph of the car from Wikimedia Commons (CC BY-SA 3.0 de), cropped to 3:2 and resized to 1200x800 for the model page and its card",
+   "provenance_url": "https://commons.wikimedia.org/wiki/File:Jetour_X70_Plus_Luxury_–_f_08032025.jpg",
+   "kind": "real exterior photograph",
+   "view": "exterior",
+   "pixels": [
+    1200,
+    800
+   ],
+   "md5": "29d9b8f949e1c7402aa230083708656e",
+   "bytes": 170448
   },
   {
    "model": "lexus-es-2025",
@@ -405,14 +441,23 @@
   {
    "model": "lynk-co-03-2023-2027",
    "file": "assets/img/interiors/lynk-co-03-2023-2027.jpg",
-   "title": "Lynk & Co 03 front cabin (lynkco.com/lynkco03, gallery 5-1)",
-   "artist": "Lynk & Co",
-   "license": "Manufacturer press asset",
-   "license_class": "official-press",
-   "source_page": "https://www.lynkco.com/lynkco03",
-   "evidence": "manufacturer-model-page",
+   "title": "2023 Lynk & Co 03 (facelift).jpg",
+   "artist": "User3204",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:2023_Lynk_%26_Co_03_(facelift).jpg",
+   "evidence": "Wikimedia Commons file of the real car; cropped to 3:2 and resized to 1200x800, credit line on the model page",
    "years_hit": [],
-   "note": "manufacturer render, not a photograph"
+   "note": "real exterior photograph of the car from Wikimedia Commons (CC BY-SA 4.0), cropped to 3:2 and resized to 1200x800 for the model page and its card",
+   "provenance_url": "https://commons.wikimedia.org/wiki/File:2023_Lynk_%26_Co_03_(facelift).jpg",
+   "kind": "real exterior photograph",
+   "view": "exterior",
+   "pixels": [
+    1200,
+    800
+   ],
+   "md5": "116c8518da8243648f48c24aaeb36d42",
+   "bytes": 196284
   },
   {
    "model": "lynk-co-06-2024",
@@ -429,14 +474,23 @@
   {
    "model": "lynk-co-08-2024-2027",
    "file": "assets/img/interiors/lynk-co-08-2024-2027.jpg",
-   "title": "Lynk & Co 08 cabin (lynkco.com/lynkco08, highlightslider2)",
-   "artist": "Lynk & Co",
-   "license": "Manufacturer press asset",
-   "license_class": "official-press",
-   "source_page": "https://www.lynkco.com/lynkco08",
-   "evidence": "manufacturer-model-page",
+   "title": "Lynk & Co 08 EM-P Raw Zircon.jpg",
+   "artist": "Ethan Llamas",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Lynk_%26_Co_08_EM-P_Raw_Zircon.jpg",
+   "evidence": "Wikimedia Commons file of the real car; cropped to 3:2 and resized to 1200x800, credit line on the model page",
    "years_hit": [],
-   "note": "manufacturer render, not a photograph"
+   "note": "real exterior photograph of the car from Wikimedia Commons (CC BY-SA 4.0), cropped to 3:2 and resized to 1200x800 for the model page and its card",
+   "provenance_url": "https://commons.wikimedia.org/wiki/File:Lynk_%26_Co_08_EM-P_Raw_Zircon.jpg",
+   "kind": "real exterior photograph",
+   "view": "exterior",
+   "pixels": [
+    1200,
+    800
+   ],
+   "md5": "2d74b02f9d8b2bcbda442347950f0549",
+   "bytes": 223522
   },
   {
    "model": "maserati-ghibli-2020-2024",
@@ -2602,35 +2656,48 @@
   {
    "model": "jaecoo-5-2026-2027",
    "file": "assets/img/interiors/jaecoo-5-2026-2027.jpg",
-   "md5": "2a5e3017075b9592bbd8077c4fee5ebf",
-   "title": "Jaecoo J5 brochure (distributed in France), page 3, object i-009",
-   "artist": "Jaecoo (official brochure)",
-   "license": "Manufacturer brochure image",
-   "license_class": "official-press",
-   "source_page": "https://www.fiches-auto.fr/catalogues-pdf-officiels/791-jaecco-5-DBY26_BROCHURE_J5_A4_WEB_MAX.pdf",
-   "evidence": "manufacturer-brochure",
+   "md5": "131edf989051a3d7a60886a45f0fe17e",
+   "title": "2025 Jaecoo 5 1.6 Luxury (United Kingdom) front view.jpg",
+   "artist": "CarsofGlasgow",
+   "license": "CC BY 3.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:2025_Jaecoo_5_1.6_Luxury_(United_Kingdom)_front_view.jpg",
+   "evidence": "Wikimedia Commons file of the real car; cropped to 3:2 and resized to 1200x800, credit line on the model page",
    "years_hit": [],
-   "kind": "manufacturer studio image",
-   "note": "manufacturer studio image, not a photograph. 2481x1465 source, cropped x310 y225 to x2170 y1465 giving 1860x1240, scaled to 1200x800. The cut lands just under the visor line so the headliner, both visors and the statutory yellow airbag sticker are out of frame; the mirrors survive as small patches at the edges and the rear-view mirror assembly is clipped at the top, which was looked at and accepted.",
+   "kind": "real exterior photograph",
+   "note": "real exterior photograph of the car from Wikimedia Commons (CC BY 3.0), cropped to 3:2 and resized to 1200x800 for the model page and its card",
    "placed_at": "2026-12-17",
-   "serve_as": "assets/img/interiors/jaecoo-5-2026-2027.jpg"
+   "serve_as": "assets/img/interiors/jaecoo-5-2026-2027.jpg",
+   "provenance_url": "https://commons.wikimedia.org/wiki/File:2025_Jaecoo_5_1.6_Luxury_(United_Kingdom)_front_view.jpg",
+   "view": "exterior",
+   "pixels": [
+    1200,
+    800
+   ],
+   "bytes": 234120
   },
   {
    "model": "baojun-xiangjing-2025",
    "file": "assets/img/interiors/baojun-xiangjing-2025.jpg",
-   "md5": "a397678d75a4158fa277ad70db781129",
-   "title": "Baojun Xiangjing interior, official press image carried by IT之家, March 2025",
-   "artist": "Baojun (official interior press image)",
-   "license": "Manufacturer press image",
-   "license_class": "official-press",
-   "source_page": "https://img.ithome.com/newsuploadfiles/2025/3/a4908195-8eb9-461e-a0f1-f8a89d6e22d2.jpg",
-   "evidence": "manufacturer-press-gallery",
+   "md5": "51c4728db6a60761502b3699ea58d230",
+   "title": "Baojun Xiangjing 003.jpg",
+   "artist": "JustAnotherCarDesigner",
+   "license": "CC0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Baojun_Xiangjing_003.jpg",
+   "evidence": "Wikimedia Commons file of the real car; cropped to 3:2 and resized to 1200x800, credit line on the model page",
    "years_hit": [],
-   "kind": "manufacturer studio image",
-   "note": "manufacturer studio image, not a photograph. 1440x735 official interior press image; the page asset is cropped x262 y0 to x1364 y734, giving 1102x734, and the card is that crop resized to 984x656 on the 1200x800 ground at (108,72). The 262px off the left edge is what removes the IT之家 watermark by taking it out of frame rather than painting it out; the cost is the driver's door card, which is trimmed. LHD, Baojun diamond on the hub, floating screen, both seats and both right-hand door cards in frame.",
+   "kind": "real exterior photograph",
+   "note": "real exterior photograph of the car from Wikimedia Commons (CC0), cropped to 3:2 and resized to 1200x800 for the model page and its card",
    "placed_at": "2026-12-17",
-   "resolution_note": "1440x735 source, cropped to 1102x734, card 984x656 on the 1200x800 ground",
-   "serve_as": "assets/img/interiors/baojun-xiangjing-2025.jpg?v=2"
+   "serve_as": "assets/img/interiors/baojun-xiangjing-2025.jpg?v=2",
+   "provenance_url": "https://commons.wikimedia.org/wiki/File:Baojun_Xiangjing_003.jpg",
+   "view": "exterior",
+   "pixels": [
+    1200,
+    800
+   ],
+   "bytes": 241534
   },
   {
    "model": "roewe-d7-2023",
@@ -2668,19 +2735,25 @@
   {
    "model": "jac-j8-2024-interior-protection-kit-pre-cut-film",
    "file": "assets/img/interiors/jac-j8-2024-pre-cut-film.jpg",
-   "md5": "384215cff93612169ea5c249064ce4e9",
-   "title": "JAC JS8 Pro interior, Kasrawy Group 2026 brochure, page 3, image object 10",
-   "artist": "Kasrawy Group (JAC Egypt distributor) brochure",
-   "license": "Manufacturer press image",
-   "license_class": "official-press",
-   "source_page": "https://jac-egypt.com/brochures/JS8PRO-Brochure-2026.pdf",
-   "evidence": "manufacturer-brochure",
+   "md5": "16fd94daf831be1ccb0106dd699305ec",
+   "title": "2022 JAC JS8 1.5 TGDi Luxury.jpg",
+   "artist": "RL GNZLZ",
+   "license": "CC BY-SA 2.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:2022_JAC_JS8_1.5_TGDi_Luxury.jpg",
+   "evidence": "Wikimedia Commons file of the real car; cropped to 3:2 and resized to 1200x800, credit line on the model page",
    "years_hit": [],
-   "kind": "manufacturer studio image, street backdrop",
-   "note": "manufacturer studio image with a street backdrop through the glass, not a photograph. Head-on from between the seats, left-hand drive, JAC badge on the hub, twin 12.3in screens, the console with its rotary selector; no watermark, no people, no legible printed material. 1370x913 crop of image object 10 on page 3, card 984x656 at (108,72) on the 1200x800 ground. The distributor's brochure is titled JS8 PRO while dealer listings call the same seven-seater S8 Pro, so the row's S8 is this car; the naming question is logged for the owner and does not hold the photo.",
+   "kind": "real exterior photograph",
+   "note": "real exterior photograph of the car from Wikimedia Commons (CC BY-SA 2.0), cropped to 3:2 and resized to 1200x800 for the model page and its card",
    "placed_at": "2026-12-17",
-   "resolution_note": "1370x913 crop, card 984x656 on the 1200x800 ground",
-   "serve_as": "assets/img/interiors/jac-j8-2024-pre-cut-film.jpg?v=2"
+   "serve_as": "assets/img/interiors/jac-j8-2024-pre-cut-film.jpg?v=3",
+   "provenance_url": "https://commons.wikimedia.org/wiki/File:2022_JAC_JS8_1.5_TGDi_Luxury.jpg",
+   "view": "exterior",
+   "pixels": [
+    1200,
+    800
+   ],
+   "bytes": 212839
   },
   {
    "model": "chevrolet-tahoe-interior-protection-kit-2014",

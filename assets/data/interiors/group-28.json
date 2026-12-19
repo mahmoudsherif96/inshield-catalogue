@@ -148,29 +148,23 @@
   {
    "model": "lotus-eletre-2023-2027",
    "file": "assets/img/interiors/lotus-eletre-2023-2027.jpg",
-   "title": "Lotus Eletre",
-   "artist": "Lotus Cars official Eletre interior page (lotuscars.com/en/eletre/interior), manufacturer imagery",
-   "license": "manufacturer-imagery-cgi",
-   "license_class": "manufacturer-imagery-cgi",
-   "source_page": "https://www.lotuscars.com/en/eletre/interior",
-   "provenance_url": "https://www.lotuscars.com/en/eletre/interior",
-   "evidence": "MANUFACTURER CGI, not a photograph: Lotus’s own interior visualisation for the Eletre, recorded as manufacturer imagery under the revised bar. Wheel, pedals and driver door at left (LHD). Whole dash, centre screen and console in frame. No watermark or composite.",
-   "covers": "the whole 2023-2027 row (Eletre cabin)",
-   "uncovered": "none known",
+   "title": "Lotus Eletre R (interior) at EV LIFE KOBE 2026.jpg",
+   "artist": "Aos.1905",
+   "license": "CC BY 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Lotus_Eletre_R_(interior)_at_EV_LIFE_KOBE_2026.jpg",
+   "provenance_url": "https://commons.wikimedia.org/wiki/File:Lotus_Eletre_R_(interior)_at_EV_LIFE_KOBE_2026.jpg",
+   "evidence": "Wikimedia Commons file of the real car; cropped to 3:2 and resized to 1200x800, credit line on the model page",
    "pixels": [
-    2000,
-    1092
+    1200,
+    800
    ],
-   "native_pixels": [
-    2000,
-    1092
-   ],
-   "thumb_pixels": [
-    400,
-    218
-   ],
-   "thumb_sha256": "252ab814a7d79bd1e491f40c61db65dd8f612960e43aec7e279b7c7918e2d5a0",
-   "years_hit": []
+   "years_hit": [],
+   "kind": "real interior photograph",
+   "view": "interior",
+   "md5": "92fba36907428cb5a6d06dfe632ed7cd",
+   "bytes": 232901,
+   "note": "real interior photograph of the car from Wikimedia Commons (CC BY 4.0), cropped to 3:2 and resized to 1200x800 for the model page and its card"
   },
   {
    "model": "jac-js4-2020-2025",
