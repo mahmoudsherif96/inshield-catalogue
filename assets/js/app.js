@@ -2410,7 +2410,9 @@
     }
     function syncCombos() {
       combos.forEach(function (c) {
-        if (document.activeElement !== c.inp) c.inp.value = labelFor(c.sel, c.sel.value);
+        /* اختيار فاضي = قيمة فاضية + placeholder. «اختار الماركة» كانت بتتحط
+           كقيمة، فأول حرف بيكتبه العميل كان بيلزق وراها. */
+        if (document.activeElement !== c.inp) c.inp.value = c.sel.value ? labelFor(c.sel, c.sel.value) : '';
         c.inp.disabled = !!c.sel.disabled;
         /* السنة اختيارية: الخانة فاضية معناها «كل السنين»، والتلميح بيقول كده
            بنفس النص اللي التطبيق مستخدمه أصلاً، مش نص جديد. */
@@ -2660,7 +2662,7 @@
       c.inp.addEventListener('blur', function () {
         if (searchContext && cleared) pushSearchHash();
         cleared = false;
-        setTimeout(function () { closeList(c); c.inp.value = labelFor(c.sel, c.sel.value); }, 120);
+        setTimeout(function () { closeList(c); c.inp.value = c.sel.value ? labelFor(c.sel, c.sel.value) : ''; }, 120);
       });
     });
     syncCombos();
