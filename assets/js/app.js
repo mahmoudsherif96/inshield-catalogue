@@ -3622,7 +3622,7 @@
     if (trim) extra += '\n' + (LANG === 'en' ? 'Trim: ' : 'الفئة: ') + trim;
     if (withPieces) {
       var ls = kitPieceLinesAll(m);
-      if (ls.length) extra = '\n' + (LANG === 'en' ? 'Pieces:' : 'القطع:') + '\n' + ls.join('\n');
+      if (ls.length) extra += '\n' + (LANG === 'en' ? 'Pieces:' : 'القطع:') + '\n' + ls.join('\n');
     }
     if (LANG === 'en') return 'Hello, I would like the interior protection kit\n' + b.name + ' ' + m.name + (yrs ? ' \u00b7 ' + yrs : '') + extra;
     return '\u0627\u0644\u0633\u0644\u0627\u0645 \u0639\u0644\u064a\u0643\u0645\u060c \u0639\u0627\u064a\u0632 \u0643\u064a\u062a \u062d\u0645\u0627\u064a\u0629 \u062f\u0627\u062e\u0644\u064a\u0629\n' +
