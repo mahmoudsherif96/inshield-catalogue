@@ -40,6 +40,10 @@ function out(cmd, args) {
 /* 1. the ledger writes the catalogue */
 run('merge staged interiors', 'node', ['tools/merge-interiors.mjs']);
 
+/* 1b. the sitemap's per-page lastmod is derived from git history, so it is regenerated
+   on every deploy: a map left to age would stamp pages with dates that never move. */
+run('lastmod map', 'node', ['tools/lastmod.mjs']);
+
 /* 2. that write has to be committed, or the deploy ships a catalogue we did not see */
 const catStatus = out('git', ['status', '--porcelain', '--', 'assets/data/catalogue.json']);
 if (catStatus.stdout) {

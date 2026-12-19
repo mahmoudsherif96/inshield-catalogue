@@ -4467,12 +4467,29 @@ async function sitemapXml(env, request, url, memo) {
     const res = await mergedCatalogue(env, request, memo);
     data = await res.json();
   } catch (e) { data = {}; }
-  /* lastmod يوم نشر الموقع: التاريخ القديم (2026-12-17) ما كانش بيتحدّث. */
-  const lastmod = new Date().toISOString().slice(0, 10);
+  /* lastmod لكل صفحة على حدة، من ملف مولّد من تاريخ الـgit (tools/lastmod.mjs).
+     تاريخ النهاردة لكل الصفحات كان بيخلّي جوجل يتجاهل الإشارة كلها، لأن
+     lastmod اللي بيتغيّر كل يوم ما بيقولش إن الصفحة اتغيّرت. الفالباك تاريخ
+     آخر نشر من اللوحة، وبعده تاريخ الكتالوج. */
+  let stamps = {};
+  try {
+    const map = await assetJson(env, request, '/assets/data/lastmod.json');
+    if (map && map.routes && typeof map.routes === 'object') stamps = map.routes;
+  } catch (e) { /* من غير الخريطة: الفالباك */ }
+  let published = '';
+  try {
+    const pub = await readPublished(env, memo);
+    published = (pub && pub.updatedAt) ? String(pub.updatedAt).slice(0, 10) : '';
+  } catch (e) { published = ''; }
+  const fallback = published || ((data && data.updated) ? String(data.updated).slice(0, 10) : '2026-12-17');
   const urls = sitemapRoutes(data, base);
   const body = '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    urls.map((u) => '  <url><loc>' + xmlEscape(u) + '</loc><lastmod>' + xmlEscape(lastmod) + '</lastmod></url>\n').join('') +
+    urls.map((u) => {
+      const rel = u.slice(base.length) || '/';
+      const lastmod = stamps[rel] || fallback;
+      return '  <url><loc>' + xmlEscape(u) + '</loc><lastmod>' + xmlEscape(lastmod) + '</lastmod></url>\n';
+    }).join('') +
     '</urlset>\n';
   return new Response(body, {
     headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=3600' }
