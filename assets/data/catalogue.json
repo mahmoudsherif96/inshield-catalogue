@@ -45565,7 +45565,7 @@
      ],
      "interior": "assets/img/interiors/jetour-t1-2025-2026.jpg",
      "photoCredit": {"ar": "صورة: Ethan Llamas / ويكيميديا كومنز / CC BY-SA 4.0", "en": "Photo: Ethan Llamas / Wikimedia Commons / CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Jetour_T1_Lightning_i-DM_interior.jpg"},
-     "interiorKind": "studio",
+     "interiorKind": "",
      "pieces": [
       {
        "n": "1",
@@ -45654,7 +45654,7 @@
      ],
      "interior": "assets/img/interiors/jetour-t2-2023-2027.jpg",
      "photoCredit": {"ar": "صورة: Ethan Llamas / ويكيميديا كومنز / CC BY-SA 4.0", "en": "Photo: Ethan Llamas / Wikimedia Commons / CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Jetour_T2_2.0T_Beyond_XWD_interior.jpg"},
-     "interiorKind": "studio",
+     "interiorKind": "",
      "pieces": [
       {
        "n": "1",
@@ -46397,7 +46397,7 @@
      ],
      "interior": "assets/img/interiors/lynk-co-06-2024.jpg",
      "photoCredit": {"ar": "صورة: User3204 / ويكيميديا كومنز / CC BY-SA 4.0", "en": "Photo: User3204 / Wikimedia Commons / CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:2023_Lynk_%26_Co_06_PHEV_interior.jpg"},
-     "interiorKind": "studio",
+     "interiorKind": "",
      "pieces": [
       {
        "n": "1",
@@ -58382,7 +58382,7 @@
      ],
      "interior": "assets/img/interiors/avatr-11-2023-2025.jpg",
      "photoCredit": {"ar": "صورة: User3204 / ويكيميديا كومنز / CC BY-SA 4.0", "en": "Photo: User3204 / Wikimedia Commons / CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:2022_Avatr_11_interior.jpg"},
-     "interiorKind": "studio",
+     "interiorKind": "",
      "pieces": [
       {
        "n": "1",
