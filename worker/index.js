@@ -4905,7 +4905,7 @@ async function serveRoute(env, request, url, memo) {
   const _pk = hit && hit.model ? (hit.model.handle || hit.model.id) : '';
   const _p = _pk ? (_pd.handles || {})[_pk] : null;
   const _price = (!pricesHidden(_pd) && _p && _p.show !== false && String(_p.v || '').trim()) ? ('السعر: ' + String(_p.v).trim()) : '';
-  const block = buildSsr({ kind, cat, hit, cards: await cardSet(env, request), wa: await waDigits(env, request), price: _price });
+  const block = buildSsr({ kind, cat, hit, cards: await cardSet(env, request), wa: await waDigits(env, request), price: _price, trim: (url.searchParams.get('t') || '').trim() });
   if (block) {
     html = html.replace('<section id="view-home">', '<section id="view-home" hidden>');
     /* عنوان h1 واحد في الصفحة: عنوان العربية. عنوان الرئيسية في الهوم شل

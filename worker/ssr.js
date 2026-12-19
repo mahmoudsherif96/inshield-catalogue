@@ -138,7 +138,7 @@ export function piecesPhrase(n) {
   return k + ' قطعة مقصوصة';
 }
 
-function modelBlock(brand, model, cards, wa, price) {
+function modelBlock(brand, model, cards, wa, price, trim) {
   const yrs = yearsText(model);
   /* المدى «2022-2027» كان بيتكسر بعد الشرطة على 390، فالعنوان كان بيقرا
      «T5 2022-» وسطر تاني «2027». الشرطة غير القابلة للكسر بتخلي المدى وحدة
@@ -209,9 +209,10 @@ function modelBlock(brand, model, cards, wa, price) {
         : (ext ? '<figure class="ap-photo is-ext"><img src="' + esc(ext) + '" alt="' + esc(extAlt) + '" width="' + (model.exteriorSize ? model.exteriorSize[0] : 1200) + '" height="' + (model.exteriorSize ? model.exteriorSize[1] : 800) + '" loading="lazy" decoding="async"><figcaption>العربية</figcaption></figure>'
         : stageArt())));
 
-  const waText = n
+  const waText = (n
     ? 'السلام عليكم، عايز كيت حماية ' + ar + (yrs ? ' ' + yrs : '') + ' (' + n + ' قطعة)'
-    : 'السلام عليكم، عايز أسأل على كيت حماية ' + ar + (yrs ? ' ' + yrs : '');
+    : 'السلام عليكم، عايز أسأل على كيت حماية ' + ar + (yrs ? ' ' + yrs : ''))
+    + (trim ? '\nالفئة: ' + trim : '');
 
   const sibs = siblings(brand, model, 12);
   /* العنوان الإنجليزي موجود في app.js من زمان، بس جوجل مش بيشوفه لأن التبديل
@@ -447,8 +448,9 @@ export function buildSsr(opts) {
   const cards = opts.cards || new Set();
   const wa = opts.wa || '';
   const price = opts.price || '';
+  const trim = String(opts.trim || '').trim();
   try {
-    if (kind.kind === 'model' && hit && hit.brand && hit.model) return modelBlock(hit.brand, hit.model, cards, wa, price);
+    if (kind.kind === 'model' && hit && hit.brand && hit.model) return modelBlock(hit.brand, hit.model, cards, wa, price, trim);
     if (kind.kind === 'brand' && hit && hit.brand) return brandBlock(hit.brand, wa);
     if (kind.kind === 'year') return yearBlock(cat, kind.year, wa);
     if (kind.kind === 'section') {
