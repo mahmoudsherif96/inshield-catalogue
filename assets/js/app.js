@@ -853,11 +853,11 @@
       /* على صفحة عربية: الرسالة بتاعة الكيت نفسها — العربية والسنة والقصد في
          سطرين، مش اسم الموديل لوحده. الزائر اللي بيدوس واتساب مش عايز يكتب
          السنة بنفسه، والسنة هي اللي بتحدد الكيت. */
-      if (brand && model) return kitWaText(brand, model, true);
+      if (brand && model) return kitWaText(brand, model, true, (urlState.t || '').trim());
       if (brand) return 'Hello, I would like to see the ' + brand.name + ' kits';
       return 'Hello, I would like to know more about the protection kits';
     }
-    if (brand && model) return kitWaText(brand, model, true);
+    if (brand && model) return kitWaText(brand, model, true, (urlState.t || '').trim());
     if (brand) return 'السلام عليكم، عايز أشوف كيتات ' + brand.ar;
     return 'السلام عليكم، عايز أعرف أكتر عن كيتات الحماية';
   }
