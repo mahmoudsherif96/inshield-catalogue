@@ -4907,6 +4907,13 @@
     bindContactLinks(document.querySelector('.mobile-bar'));
     var h = (location.hash && location.hash.indexOf('#/') === 0) ? location.hash
       : hashForPath(location.pathname, location.search);
+    /* أنكور عادي في الصفحة الرئيسية (#why، #contact): الـhash ده مش مسار،
+       وكان بيتحسب من المسار فبيرجع '#/'، فالصفحة تفضل واقفة فوق والعنوان
+       يقول إنها نزلت. بناخده زي ما هو، والفرع اللي تحت بينزل على القسم. */
+    if (location.hash && location.hash.length > 1 && location.hash.indexOf('#/') !== 0 &&
+        (location.pathname === '/' || location.pathname === '/index.html')) {
+      h = location.hash;
+    }
     /* مسار السيرفر بيعرضه لوحده (زي /credits): مفيش hash، فنسيب الصفحة
        اللي جاية من السيرفر زي ما هي بدل ما نستبدلها بصفحة تانية. */
     /* صفحة السيرفر: عنوانها ووصفها اتكتبوا في الهيد خلاص. setPageMeta هنا
@@ -4958,11 +4965,22 @@
          الفريم لأنه ممكن يكون اتعاد بناؤه. */
       (function landOnSection() {
         var id = h.slice(1);
+        var tries = 0;
+        function go() {
+          var t = document.getElementById(id);
+          if (!t) return;
+          t.scrollIntoView({ block: 'start' });
+          /* الرسم بيكمل بعد أول قفلة (صور بتوصل وبتطوّل الصفحة)، فبنتأكد
+             إننا لسه عند القسم ونعيد المحاولة لو رجعنا لفوق. */
+          if (tries++ < 2) {
+            setTimeout(function () {
+              var r = document.getElementById(id);
+              if (r && Math.abs(r.getBoundingClientRect().top) > 8) go();
+            }, 350);
+          }
+        }
         requestAnimationFrame(function () {
-          requestAnimationFrame(function () {
-            var t = document.getElementById(id);
-            if (t) t.scrollIntoView({ block: 'start' });
-          });
+          requestAnimationFrame(go);
         });
       })();
     }
