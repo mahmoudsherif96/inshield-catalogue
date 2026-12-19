@@ -4736,8 +4736,11 @@ body:has(#view-app.guide-page){background:var(--bg)}
     color: #fff; letter-spacing: .2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     padding-inline: 74px; }
   /* يمين فعلي مش inline-end: اللوجو على يمين البلاطة في العربي والإنجليزي */
+  /* اللوجو اللي في الموقع شايل سطر «INVISIBLE PROTECTION. LASTING LUXURY.»
+     تحته؛ على ٢٠ بكسل السطر بيبقى نقطة خضرا مش مقروءة. بنقصّه بـclip-path
+     ونكبّر اللوجو شوية عشان الشيلد والاسم يفضلوا بنفس الحجم. */
   .km-main.has-card .km-card-logo { position: absolute; right: 10px; left: auto; top: 50%; transform: translateY(-50%);
-    height: 20px; width: auto; display: block; }
+    height: 26px; width: auto; display: block; clip-path: inset(0 0 32% 0); }
   /* جسم الكارت: اللوجو اللي في البلاطة الأصلية بيتقص في توليد الكارت ويفضل
      منه بقعة خضرا في الركن — بنغطيها بلون خلفية الكارت نفسه (#545356). */
   .km-main.has-card .km-card-body { position: relative; display: block; }
