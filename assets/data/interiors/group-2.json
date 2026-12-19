@@ -2107,20 +2107,26 @@
   {
    "model": "bentley-mulsanne-interior-protection-kit-2020-2022",
    "file": "assets/img/interiors/bentley-mulsanne-interior-protection-kit-2020-2022.jpg",
-   "md5": "0a7069842b51627a65ebe160e7b3b323",
-   "title": "Bentley Mulsanne interior, 2020 Mulsanne Range brochure, page 43 embedded layer",
-   "artist": "Bentley Motors (Bentley Media newsroom)",
-   "license": "Manufacturer press image",
-   "license_class": "official-press",
-   "source_page": "https://www.bentleymedia.com/en/newsitem/1049-bentley-celebrates-iconic-mulsanne-and-legendary-engine-with-unique-final-675-edition",
-   "evidence": "manufacturer-press-gallery",
+   "md5": "34fc5888df924a2d227f127c27426bb6",
+   "title": "2020 Bentley Mulsanne Speed Glacier White front three quarter.jpg",
+   "artist": "Trans-nyan",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:2020_Bentley_Mulsanne_Speed_Glacier_White_front_three_quarter.jpg",
+   "evidence": "Wikimedia Commons file of the real car; cropped to 3:2 and resized to 1200x800, credit line on the model page",
    "years_hit": [],
-   "kind": "manufacturer studio image, render, console view",
-   "note": "manufacturer studio image, full dash straight on: centre screen, both front door trims, steering wheel, cluster, console with shifter, front seats; unoccupied, LHD, plain white studio behind the glass, only the car's own Bentley badges. Replaces the 6.75 Edition console crop that was live. 1464x785 source, card 984x656 at (108,72) on the 44,47,54 ground with the lockup bottom right. The limit, accepted and not to be 'fixed': the frame covers the front of the kit, so the rear screens and rear door trim are behind the camera even though the row claims 21 pieces. A full dash under a 21-piece claim is a fair picture; a console crop was not.",
+   "kind": "real exterior photograph",
+   "note": "real exterior photograph of the car from Wikimedia Commons (CC BY-SA 4.0), cropped to 3:2 and resized to 1200x800 for the model page and its card",
    "placed_at": "2026-12-17",
-   "resolution_note": "1200x800 house card, window x108-1091 y72-727",
-   "serve_as": "assets/img/interiors/bentley-mulsanne-interior-protection-kit-2020-2022.jpg?v=2",
-   "supersedes": true
+   "serve_as": "assets/img/interiors/bentley-mulsanne-interior-protection-kit-2020-2022.jpg?v=3",
+   "supersedes": true,
+   "provenance_url": "https://commons.wikimedia.org/wiki/File:2020_Bentley_Mulsanne_Speed_Glacier_White_front_three_quarter.jpg",
+   "view": "exterior",
+   "pixels": [
+    1200,
+    800
+   ],
+   "bytes": 182703
   }
  ],
  "pulled": [

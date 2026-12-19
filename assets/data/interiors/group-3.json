@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 216,
+ "count": 218,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -2864,6 +2864,46 @@
    "placed_at": "2026-12-17",
    "resolution_note": "house card, photo 984x656 at (108,72)",
    "serve_as": "assets/img/interiors/mercedes-benz-vito-2024-2025.jpg"
+  },
+  {
+   "model": "mini-cooper-works-2021-2024",
+   "file": "assets/img/interiors/mini-cooper-works-2021-2024.jpg",
+   "title": "Mini John Cooper Works (F56, 2. Facelift) – f 30062024.jpg",
+   "artist": "M 93",
+   "license": "CC BY-SA 3.0 de",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Mini_John_Cooper_Works_(F56,_2._Facelift)_–_f_30062024.jpg",
+   "provenance_url": "https://commons.wikimedia.org/wiki/File:Mini_John_Cooper_Works_(F56,_2._Facelift)_–_f_30062024.jpg",
+   "kind": "real exterior photograph",
+   "view": "exterior",
+   "pixels": [
+    1200,
+    800
+   ],
+   "md5": "31324730558fe65044753a018b1f8bd8",
+   "bytes": 190218,
+   "evidence": "Wikimedia Commons file of the real car; cropped to 3:2 and resized to 1200x800, credit line on the model page",
+   "note": "real exterior photograph of the car from Wikimedia Commons (CC BY-SA 3.0 de), cropped to 3:2 and resized to 1200x800 for the model page and its card"
+  },
+  {
+   "model": "haval-cool-dog-2023",
+   "file": "assets/img/interiors/haval-cool-dog-2023.jpg",
+   "title": "Haval Cool Dog 003.jpg",
+   "artist": "JustAnotherCarDesigner",
+   "license": "CC0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Haval_Cool_Dog_003.jpg",
+   "provenance_url": "https://commons.wikimedia.org/wiki/File:Haval_Cool_Dog_003.jpg",
+   "kind": "real exterior photograph",
+   "view": "exterior",
+   "pixels": [
+    1200,
+    800
+   ],
+   "md5": "12ffbf58a630806b1ce16d090be12710",
+   "bytes": 160773,
+   "evidence": "Wikimedia Commons file of the real car; cropped to 3:2 and resized to 1200x800, credit line on the model page",
+   "note": "real exterior photograph of the car from Wikimedia Commons (CC0), cropped to 3:2 and resized to 1200x800 for the model page and its card"
   }
  ],
  "pulled": [

@@ -45,12 +45,23 @@
     {
       "model": "byd-qin-plus-2023-2025",
       "file": "assets/img/interiors/byd-qin-plus-2023-2025.jpg",
-      "title": "byd qin plus 2023 2025 interior",
-      "artist": "manufacturer/importer asset",
-      "license": "BYD manufacturer imagery (CGI); redistribution licence not verified.",
-      "license_class": "manufacturer-cgi",
-      "source_page": "https://www.byd.com/en-qa/car/qin-plus-dmi",
-      "interior_kind": "manufacturer-cgi"
+      "title": "2022 BYD Qin Plus EV (front).jpg",
+      "artist": "User3204",
+      "license": "CC BY-SA 4.0",
+      "license_class": "licensed",
+      "source_page": "https://commons.wikimedia.org/wiki/File:2022_BYD_Qin_Plus_EV_(front).jpg",
+      "interior_kind": "photo",
+      "provenance_url": "https://commons.wikimedia.org/wiki/File:2022_BYD_Qin_Plus_EV_(front).jpg",
+      "kind": "real exterior photograph",
+      "view": "exterior",
+      "pixels": [
+        1200,
+        800
+      ],
+      "md5": "2101d6aec9a84a742b7737835e07976d",
+      "bytes": 187499,
+      "evidence": "Wikimedia Commons file of the real car; cropped to 3:2 and resized to 1200x800, credit line on the model page",
+      "note": "real exterior photograph of the car from Wikimedia Commons (CC BY-SA 4.0), cropped to 3:2 and resized to 1200x800 for the model page and its card"
     },
     {
       "model": "chery-tiggo-3-2020-2023",
