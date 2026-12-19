@@ -2837,25 +2837,28 @@ document.getElementById('uadd').addEventListener('submit',async function(ev){
    ما تحتاج الكتالوج. وعلى صفحة أي عربية فيه زرار بيحفظها هنا. */
 export const GARAGE_JS = String.raw`(function(){
   var KEY='inshield-garage';
-  /* الصفحة نفسها بتتكتب بلغة العميل على السيرفر، والكروت بتتبني هنا، فلازم
-     نفس اللغة تتطبّق عليها كمان. */
   var EN = document.documentElement.lang === 'en';
   function L(ar,en){return EN?en:ar;}
   function h(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-  function read(){try{var v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[];}catch(e){return [];}}
-  function write(a){try{localStorage.setItem(KEY,JSON.stringify(a));}catch(e){}}
+  /* القراية بتحصّن نفسها: مدخل قديم أو تالف أو مش مصفوفة بيتجاهل، والصفوف
+     الناقصة بتتشال بدل ما الصفحة تقع. */
+  function read(){
+    try{
+      var raw=JSON.parse(localStorage.getItem(KEY)||'[]');
+      if(!Array.isArray(raw))return [];
+      return raw.filter(function(x){return x&&typeof x==='object'&&typeof x.href==='string'&&x.href;})
+        .map(function(x){return {href:String(x.href),title:String(x.title||x.href),at:String(x.at||'')};})
+        .slice(0,60);
+    }catch(e){return [];}
+  }
+  function write(a){try{localStorage.setItem(KEY,JSON.stringify(a));return true;}catch(e){return false;}}
   function same(a,b){return a&&b&&a.href===b.href;}
-  function save(car){var a=read().filter(function(x){return !same(x,car);});a.unshift(car);write(a.slice(0,60));}
-  function remove(href){write(read().filter(function(x){return x.href!==href;}));}
   function isCarPage(){return /^\/brands\/[^\/]+\/[^\/]+/.test(location.pathname);}
   function tidy(s){return String(s==null?'':s).replace(/\s+/g,' ')
     .replace(/([\u0600-\u06FF])([A-Za-z0-9])/g,'$1 $2')
     .replace(/([A-Za-z0-9])([\u0600-\u06FF])/g,'$1 $2')
     .replace(/\s+/g,' ').trim();}
   function carFromPage(){
-    /* الاسم من جزئين: العربي واللاتيني. العنوان اللي فيهم الاتنين في عنصر
-       واحد كان بيتحفظ ملزوق «بي إم دبليو X3BMW X3» لأن مفيش مسافة بينهم في
-       الـHTML أصلاً. بنقرا الجزئين لوحدهم ونحط فاصل بينهم. */
     var arEl=document.querySelector('.ki-ar')||document.querySelector('.ap-name .ap-ar');
     var latEl=document.querySelector('.ki-lat')||document.querySelector('.ki-en')||document.querySelector('.ap-name .ap-en');
     var ar=arEl?tidy(arEl.textContent):'';
@@ -2867,11 +2870,55 @@ export const GARAGE_JS = String.raw`(function(){
     }
     return {href:location.pathname,title:t,at:new Date().toISOString()};
   }
+  /* رسالة فوق الشاشة، مش تغيير نص الزرار بس: الزرار ممكن يتعاد بناؤه بعد
+     رسم الصفحة، وكان العميل بيدوس ومش شايف أي حاجة. */
+  function toast(msg,bad){
+    var el=document.getElementById('garageToast');
+    if(!el){
+      el=document.createElement('div');
+      el.id='garageToast';
+      el.setAttribute('role','status');
+      el.setAttribute('aria-live','polite');
+      el.style.cssText='position:fixed;inset-inline:16px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:9999;'
+        +'max-width:420px;margin:0 auto;padding:13px 16px;border-radius:12px;font-weight:700;font-size:15px;'
+        +'box-shadow:0 10px 30px rgba(0,0,0,.18);text-align:center;transition:opacity .2s ease;';
+      document.body.appendChild(el);
+    }
+    el.style.background=bad?'#7a1f1f':'#12211a';
+    el.style.color='#fff';
+    el.textContent=msg;
+    el.style.opacity='1';
+    el.style.display='block';
+    clearTimeout(el._t);
+    el._t=setTimeout(function(){el.style.opacity='0';setTimeout(function(){el.style.display='none';},220);},3200);
+  }
+  function saveCar(btn){
+    var car=carFromPage();
+    var list=read().filter(function(x){return !same(x,car);});
+    list.unshift(car);
+    if(!write(list.slice(0,60))){
+      toast(L('المتصفح مش سامح بالحفظ هنا. افتح الموقع في نافذة عادية وجرّب.','This browser is not letting the site save. Open the site in a normal window and try again.'),true);
+      return;
+    }
+    if(btn){
+      btn.textContent=L('محفوظة في الجراج ✓','Saved to your garage ✓');
+      setTimeout(function(){btn.textContent=L('احفظ العربية في الجراج','Save this car to your garage');},2500);
+    }
+    toast(L('العربية اتحفظت في الجراج','Saved to your garage'),false);
+  }
+  /* الدوس بيتقرا من على المستند كله: الزرار بيتعاد بناؤه لما الصفحة تترسم
+     تاني، فمستمع مربوط بالزرار نفسه كان بيضيع مع أول إعادة رسم. */
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    var b=(t&&t.closest)?t.closest('#garageSave'):null;
+    if(!b)return;
+    e.preventDefault();
+    saveCar(b);
+  },true);
   function addSaveButton(){
     if(!isCarPage()||document.getElementById('garageSave'))return;
     var host=document.querySelector('.ap-acts');
     if(!host){
-      /* مفيش شريط أزرار في الصفحة: بنعمل حاوية تحت العنوان، مش جوه العنوان. */
       var h1=document.querySelector('.ap-name')||document.querySelector('#view-app h1');
       if(!h1||!h1.parentNode)return;
       host=document.createElement('div');
@@ -2882,11 +2929,6 @@ export const GARAGE_JS = String.raw`(function(){
     b.type='button';b.id='garageSave';b.className='btn btn-ghost btn-sm';
     b.style.marginInlineStart='8px';
     b.textContent=L('احفظ العربية في الجراج','Save this car to your garage');
-    b.addEventListener('click',function(){
-      var car=carFromPage();save(car);
-      b.textContent=L('محفوظة في الجراج ✓','Saved to your garage ✓');
-      setTimeout(function(){b.textContent=L('احفظ العربية في الجراج','Save this car to your garage');},2500);
-    });
     host.appendChild(b);
   }
   function paintGarage(){
@@ -2901,11 +2943,19 @@ export const GARAGE_JS = String.raw`(function(){
           '<button class="btn btn-ghost btn-sm" data-gdel="'+h(c.href)+'" type="button">'+L('شيل','Remove')+'</button></div></div>';
       }).join('')+'</div>';
     [].forEach.call(box.querySelectorAll('[data-gdel]'),function(b){b.addEventListener('click',function(){
-      remove(b.getAttribute('data-gdel'));paintGarage();});});
+      var list=read().filter(function(x){return x.href!==b.getAttribute('data-gdel');});
+      write(list);paintGarage();});});
   }
   function start(){addSaveButton();paintGarage();}
+  /* الصفحة بتترسم تاني بعد ما الكتالوج يوصل، فالزرار بيرجع يتضاف كل ما
+     المحتوى يتغير، وبعد ثانية كمان احتياطي. */
+  try{
+    var mo=new MutationObserver(function(){if(isCarPage()&&!document.getElementById('garageSave'))addSaveButton();});
+    mo.observe(document.body,{childList:true,subtree:true});
+  }catch(e){}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
   setTimeout(start,1200);
+  setTimeout(start,3000);
 })();`;
 
 export const WARRANTY_JS = String.raw`(function(){
