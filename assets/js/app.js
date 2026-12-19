@@ -835,6 +835,16 @@
      بكلامه هو مش بكلام محل. صفحة موديل = اسم العربية زي ما عنوان الصفحة
      بيكتبه بالحرف. ماركة = اسم الماركة بس. أي صفحة تانية = سطر عام،
      من غير ما نخترع عربية الزائر مطلبش عنها. مفيش سعر ومفيش وعد. */
+  /* الفئة من العنوان نفسه: waPageLine بتتنادى قبل ما الحالة تتقرا، فـurlState
+     لسه فاضي وقتها. */
+  function trimFromUrl() {
+    try {
+      var src = (location.search || '') + '&' + ((location.hash || '').split('?')[1] || '');
+      var m = src.match(/[?&]t=([^&]*)/);
+      return m ? decodeURIComponent(m[1]) : '';
+    } catch (e) { return ''; }
+  }
+
   function waPageLine() {
     var parts = ((location.hash && location.hash.indexOf('#/') === 0) ? location.hash : hashForPath(location.pathname, location.search)).split('?')[0].replace(/^#\/?/, '').split('/').filter(Boolean);
     var brand = null, model = null;
@@ -853,11 +863,11 @@
       /* على صفحة عربية: الرسالة بتاعة الكيت نفسها — العربية والسنة والقصد في
          سطرين، مش اسم الموديل لوحده. الزائر اللي بيدوس واتساب مش عايز يكتب
          السنة بنفسه، والسنة هي اللي بتحدد الكيت. */
-      if (brand && model) return kitWaText(brand, model, true, (urlState.t || '').trim());
+      if (brand && model) return kitWaText(brand, model, true, trimFromUrl());
       if (brand) return 'Hello, I would like to see the ' + brand.name + ' kits';
       return 'Hello, I would like to know more about the protection kits';
     }
-    if (brand && model) return kitWaText(brand, model, true, (urlState.t || '').trim());
+    if (brand && model) return kitWaText(brand, model, true, trimFromUrl());
     if (brand) return 'السلام عليكم، عايز أشوف كيتات ' + brand.ar;
     return 'السلام عليكم، عايز أعرف أكتر عن كيتات الحماية';
   }
