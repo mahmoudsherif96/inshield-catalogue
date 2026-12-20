@@ -1880,6 +1880,9 @@ function paintWarranty(){
     document.getElementById('wpieces').value=x.pieces||'';
     var setv=function(id,v){var el=document.getElementById(id);if(el)el.value=v||'';};
     setv('wyear',x.year);setv('wvin',x.vin);setv('wkit',x.kit);setv('winstaller',x.installer);
+    /* تاريخ التركيب بيتعرض في التعديل زي ما هو متخزن: لو الخانة فضلت فاضية
+       حد ممكن يفتكر السجل من غير تاريخ، ولو كتب تاريخ تاني لازم يتغير فعلاً. */
+    if(x.at){var dd=new Date(x.at);if(!isNaN(dd.getTime()))setv('wat',dd.toISOString().slice(0,10));}
     var nl=document.getElementById('wnumline');
     if(nl){nl.hidden=false;nl.textContent='رقم الضمان '+String(x.num||'')+' — الرقم ده مبيتغيّرش بعد الطباعة.';}
     document.getElementById('wadd').textContent='احفظ التعديل';

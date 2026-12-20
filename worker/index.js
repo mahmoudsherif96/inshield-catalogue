@@ -3405,10 +3405,11 @@ async function api(request, env, url) {
        اللوحة بتبعت اليوم اللي اتركب فيه، ولو مش موجود بناخد اللحظة دي.
        تاريخ في المستقبل أو مش مقروء بيترفض وبنرجع للنهارده. */
     let at = now.toISOString();
+    let atGiven = '';
     const atRaw = String((body && body.at) || '').trim();
     if (atRaw) {
       const d = new Date(atRaw);
-      if (!isNaN(d.getTime()) && d.getTime() <= now.getTime()) at = d.toISOString();
+      if (!isNaN(d.getTime()) && d.getTime() <= now.getTime()) { at = d.toISOString(); atGiven = at; }
     }
     let out = null;
     if (id) {
@@ -3416,6 +3417,9 @@ async function api(request, env, url) {
       if (i < 0) return jsonResp({ ok: false, error: 'السجل مش موجود' }, 404);
       /* الرقم المحفوظ بيفضل زي ما هو - التعديل مبيغيّرش رقم ضمان اتطبع. */
       items[i] = Object.assign({}, items[i], clean, { updatedAt: at });
+      /* تاريخ التركيب بيتغير بس لما اللوحة تبعته. التعديل اللي مش بيلمسه
+         بيسيب اليوم اللي اتركب فيه زي ما هو - الضمان بيتحسب منه. */
+      if (atGiven) items[i].at = atGiven;
       if (!/^\d{6}$/.test(String(items[i].num || ''))) items[i].num = warrantyNum(items[i]);
       out = items[i];
     } else {

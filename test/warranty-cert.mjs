@@ -112,6 +112,16 @@ r = await call('/api/admin/warranty/save', { method: 'POST', headers: Object.ass
 let ed = await r.json();
 log('edit keeps number', ed.ok + ' before=' + sv.item.num + ' after=' + (ed.item && ed.item.num) + ' plate=' + (ed.item && ed.item.plate));
 
+/* تاريخ التركيب: تعديل مش بيلمس التاريخ بيسيبه، وتعديل بيصححه بيغيّره - والرقم ثابت */
+const at0 = sv.item.at;
+r = await call('/api/admin/warranty/save', { method: 'POST', headers: Object.assign({ cookie }, J), body: JSON.stringify({ id: sv.item.id, item: { name: 'عميل جديد', phone: '01112223344', plate: 'س ع د 9999', model: 'Chery Tiggo 8' } }) });
+let ed2 = await r.json();
+const at2 = ed2.item && ed2.item.at;
+log('edit without a date keeps the fitting date', String(at2 === at0) + ' was=' + at0 + ' now=' + at2 + ' num=' + (ed2.item && ed2.item.num));
+r = await call('/api/admin/warranty/save', { method: 'POST', headers: Object.assign({ cookie }, J), body: JSON.stringify({ id: sv.item.id, at: '2026-01-20', item: { name: 'عميل جديد', phone: '01112223344', plate: 'س ع د 9999', model: 'Chery Tiggo 8' } }) });
+let ed3 = await r.json();
+log('edit with a corrected date moves it', (ed3.item && String(ed3.item.at).slice(0, 10)) + ' num=' + (ed3.item && ed3.item.num) + ' moved=' + ((ed3.item && ed3.item.at) !== at0));
+
 const afterKeys = [...kv.map.keys()].sort();
 log('kv keys added', afterKeys.filter((k) => beforeKeys.indexOf(k) < 0).join(', ') || 'none');
 log('kv keys removed', beforeKeys.filter((k) => afterKeys.indexOf(k) < 0).join(', ') || 'none');
