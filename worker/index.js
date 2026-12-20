@@ -1915,12 +1915,63 @@ async function logHomeFallback(env, reason, served, path) {
   } catch (e) { /* السجل ما يصحش يوقف الصفحة */ }
 }
 
+/* بيانات المحل للبحث: بلوك مخفي في الهيد، بيقول لجوجل إن الموقع ده نشاط
+   حقيقي بعنوان وتليفون ومناطق خدمة، مش مجرد صفحات. كل قيمة هنا من الموقع
+   نفسه: الاسم والتليفون من الفوتر، والمناطق من قايمة الشحن اللي الموقع
+   بيشحن لها فعلاً. مفيش عنوان شوارع - صاحب الموقع بيحط لينك لوكيشن، ومش
+   من حقنا نخترع عنوان.
+   الصفحة ما بتتغيرش في الشكل: البلوك مش بيتعرض، وبيتحط قبل </head> بس. */
+const LOCAL_MAPS = [
+  'https://maps.app.goo.gl/cB9MSa1fbri3VKgs5',
+  'https://maps.app.goo.gl/VArQ5N6K9LjPkQBj7'
+];
+const LOCAL_SOCIAL = [
+  'https://www.facebook.com/p/InShield-61587529083093/',
+  'https://www.instagram.com/inshield_auto/',
+  'https://www.tiktok.com/@inshield3'
+];
+/* نفس shipping.governorates في assets/data/catalogue.json (٢٧ محافظة) */
+const LOCAL_AREAS = ['القاهرة', 'الجيزة', 'القليوبية', 'الإسكندرية', 'البحيرة', 'مطروح',
+  'الغربية', 'المنوفية', 'الدقهلية', 'كفر الشيخ', 'الشرقية', 'دمياط', 'بورسعيد',
+  'الإسماعيلية', 'السويس', 'شمال سيناء', 'جنوب سيناء', 'الفيوم', 'بني سويف', 'المنيا',
+  'أسيوط', 'سوهاج', 'قنا', 'الأقصر', 'أسوان', 'البحر الأحمر', 'الوادي الجديد'];
+function localBusinessTag() {
+  const areas = [{ '@type': 'Country', name: 'مصر' }];
+  LOCAL_AREAS.forEach(function (a) {
+    areas.push({ '@type': a === 'القاهرة' ? 'City' : 'AdministrativeArea', name: a });
+  });
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': ['AutoRepair', 'LocalBusiness'],
+    '@id': SITE_ORIGIN + '/#localbusiness',
+    name: 'إن شيلد InShield',
+    alternateName: ['InShield', 'انشيلد'],
+    url: SITE_ORIGIN + '/',
+    telephone: '+201147020100',
+    logo: SITE_ORIGIN + '/assets/img/logo.webp',
+    image: SITE_ORIGIN + '/assets/img/logo-head.png',
+    description: 'فيلم TPU شفاف مقصوص على مقاس عربيتك بالظبط.',
+    address: { '@type': 'PostalAddress', addressCountry: 'EG', addressLocality: 'القاهرة' },
+    areaServed: areas,
+    hasMap: LOCAL_MAPS[0],
+    sameAs: LOCAL_MAPS.concat(LOCAL_SOCIAL),
+    currenciesAccepted: 'EGP'
+  };
+  return '<script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, '\\u003c') + '</script>';
+}
+function withLocalBusiness(html) {
+  if (!html || html.indexOf('#localbusiness') > -1) return html;
+  return html.replace('</head>', function () { return localBusinessTag() + '\n</head>'; });
+}
+
 /* اسم الموقع في نتايج جوجل: جوجل بياخده من WebSite schema على الرئيسية،
    وبدونها بياخد اسم الدومين المشترك (workers.dev -> Cloudflare).
    إضافة بس: بلوك واحد قبل </head> في الرئيسية، مش بيلمس أي حاجة تانية. */
 const SITE_ORIGIN = 'https://inshield-catalogue.inshield-eg.workers.dev';
 function withSiteName(html) {
-  if (!html || html.indexOf('"@type":"WebSite"') > -1) return html;
+  if (!html) return html;
+  html = withLocalBusiness(html);
+  if (html.indexOf('"@type":"WebSite"') > -1) return html;
   const block = '<script type="application/ld+json">' + JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'WebSite',
@@ -4842,6 +4893,8 @@ function injectHead(html, head, canonical, noindex) {
   out = out.replace('</head>', (out.indexOf('rel="canonical"') > -1 ? '' : canonicalTag) + extra + '\n</head>');
   /* structured data للصفحة اللي بيبنيها السيرفر: بلوك واحد قبل </head>. */
   if (head.jsonld) out = out.replace('</head>', () => head.jsonld + '\n</head>');
+  /* بيانات المحل على كل صفحة بيبنيها السيرفر، مش على الرئيسية بس */
+  out = withLocalBusiness(out);
   return out;
 }
 
