@@ -1852,28 +1852,41 @@ function priceCell(handle){
     '<label style="display:flex;gap:4px;align-items:center;margin-top:4px;font-size:11px" class="muted"><input type="checkbox" data-priceshow="'+h(handle)+'" '+(shown?'checked':'')+' style="width:auto"> اعرض';
 }
 
+function wById(id){for(var i=0;i<W.items.length;i++){if(String(W.items[i].id)===String(id))return W.items[i];}return null;}
 function paintWarranty(){
   var tb=document.getElementById('wtb');if(!tb)return;
   var c=document.getElementById('wcount');if(c)c.textContent=W.items.length+' سجل';
-  if(!W.items.length){tb.innerHTML='<tr><td colspan="7" class="muted">مفيش سجلات لسه.</td></tr>';return;}
-  tb.innerHTML=W.items.map(function(x,i){
+  var qEl=document.getElementById('wsearch');
+  var q=(qEl&&qEl.value?qEl.value:'').trim().toLowerCase();
+  var list=q?W.items.filter(function(x){
+    return [x.num,x.plate,x.phone,x.name].some(function(v){return String(v==null?'':v).toLowerCase().indexOf(q)>-1;});
+  }):W.items;
+  var f=document.getElementById('wfound');
+  if(f)f.textContent=q?(list.length+' من '+W.items.length):'';
+  if(!list.length){tb.innerHTML='<tr><td colspan="8" class="muted">'+(W.items.length?'مفيش سجل بالبحث ده.':'مفيش سجلات لسه.')+'</td></tr>';return;}
+  tb.innerHTML=list.map(function(x){
     var d=x.at?new Date(x.at).toLocaleDateString('ar-EG'):'—';
-    return '<tr><td dir="ltr">'+h(d)+'</td><td>'+h(x.name||'')+'</td><td dir="ltr">'+h(x.phone||'')+'</td><td>'+h(x.plate||'')+'</td><td>'+h(x.model||'')+'</td><td class="muted">'+h(x.pieces||'')+'</td>'+
-      '<td style="white-space:nowrap"><a class="ghost" href="/api/admin/warranty/cert?id='+encodeURIComponent(x.id)+'" target="_blank" rel="noopener" style="text-decoration:none;padding:6px 10px;border:1px solid var(--line2);border-radius:8px;font-size:12px">الشهادة</a>  <button class="ghost" data-wedit="'+i+'" type="button">تعديل</button> <button class="ghost" data-wdel="'+i+'" type="button">حذف</button></td></tr>';
+    var cert=x.cert||('/api/admin/warranty/cert?id='+encodeURIComponent(x.id));
+    return '<tr><td dir="ltr" style="font-weight:700">'+h(x.num||'')+'</td><td dir="ltr">'+h(d)+'</td><td>'+h(x.name||'')+'</td><td dir="ltr">'+h(x.phone||'')+'</td><td>'+h(x.plate||'')+'</td><td>'+h(x.model||'')+'</td><td class="muted">'+h(x.pieces||'')+'</td>'+
+      '<td style="white-space:nowrap"><a class="ghost" href="'+h(cert)+'" target="_blank" rel="noopener" style="text-decoration:none;padding:6px 10px;border:1px solid var(--line2);border-radius:8px;font-size:12px">الشهادة</a>  <button class="ghost" data-wedit="'+h(x.id)+'" type="button">تعديل</button> <button class="ghost" data-wdel="'+h(x.id)+'" type="button">حذف</button></td></tr>';
   }).join('');
   [].forEach.call(tb.querySelectorAll('[data-wedit]'),function(b){b.addEventListener('click',function(){
-    var x=W.items[+b.getAttribute('data-wedit')];if(!x)return;
+    var x=wById(b.getAttribute('data-wedit'));if(!x)return;
     W.edit=x.id;
     document.getElementById('wname').value=x.name||'';
     document.getElementById('wphone').value=x.phone||'';
     document.getElementById('wplate').value=x.plate||'';
     document.getElementById('wmodel').value=x.model||'';
     document.getElementById('wpieces').value=x.pieces||'';
+    var setv=function(id,v){var el=document.getElementById(id);if(el)el.value=v||'';};
+    setv('wyear',x.year);setv('wvin',x.vin);setv('wkit',x.kit);setv('winstaller',x.installer);
+    var nl=document.getElementById('wnumline');
+    if(nl){nl.hidden=false;nl.textContent='رقم الضمان '+String(x.num||'')+' — الرقم ده مبيتغيّرش بعد الطباعة.';}
     document.getElementById('wadd').textContent='احفظ التعديل';
     document.getElementById('wcancel').hidden=false;
   });});
   [].forEach.call(tb.querySelectorAll('[data-wdel]'),function(b){b.addEventListener('click',async function(){
-    var x=W.items[+b.getAttribute('data-wdel')];if(!x)return;
+    var x=wById(b.getAttribute('data-wdel'));if(!x)return;
     if(b.getAttribute('data-armed')!=='1'){b.setAttribute('data-armed','1');b.textContent='متأكد؟';setTimeout(function(){b.removeAttribute('data-armed');b.textContent='حذف';},6000);return;}
     var j=await api('warranty/delete',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:x.id})});
     if(j&&j.ok){toast('اتحذف');loadWarranty();}else toast((j&&j.error)||'مش عارف أحذف');
@@ -1887,7 +1900,11 @@ document.getElementById('wform').addEventListener('submit',async function(ev){
     phone:document.getElementById('wphone').value.trim(),
     plate:document.getElementById('wplate').value.trim(),
     model:document.getElementById('wmodel').value.trim(),
-    pieces:document.getElementById('wpieces').value.trim()
+    pieces:document.getElementById('wpieces').value.trim(),
+    year:((document.getElementById('wyear')||{}).value||'').trim(),
+    vin:((document.getElementById('wvin')||{}).value||'').trim(),
+    kit:((document.getElementById('wkit')||{}).value||'').trim(),
+    installer:((document.getElementById('winstaller')||{}).value||'').trim()
   };
   var atEl=document.getElementById('wat');
   var atVal=atEl?atEl.value.trim():'';
@@ -1909,15 +1926,20 @@ document.getElementById('wform').addEventListener('submit',async function(ev){
       : 'السجل محفوظ هنا. نزّل الشيت عشان يبقى عندك نسخة على جهازك.';
   }
   document.getElementById('wform').reset();
+  document.getElementById('wnumline').hidden=true;
   W.edit=null;b.textContent='أضف السجل';document.getElementById('wcancel').hidden=true;
   toast('السجل اتحفظ');
   loadWarranty();
 });
 document.getElementById('wcancel').addEventListener('click',function(){
   W.edit=null;document.getElementById('wform').reset();
+  document.getElementById('wnumline').hidden=true;
   document.getElementById('wadd').textContent='أضف السجل';
   this.hidden=true;
 });
+/* البحث في السجلات: برقم الضمان أو اللوحة أو التليفون أو الاسم */
+var wsq=document.getElementById('wsearch');
+if(wsq)wsq.addEventListener('input',function(){paintWarranty();});
 
 /* ---- التقييمات ---- */
 var RV={agg:null,cards:[]};
@@ -3819,6 +3841,15 @@ border-radius:12px;padding:10px;background:var(--panel)}
         <div><label for="wpieces">القطع اللي اتركبت <span class="muted">(اختياري)</span></label><input id="wpieces" maxlength="300" placeholder="الشاشة، الكنسول، العدادات…"></div>
         <div><label for="wat">تاريخ التركيب <span class="muted">(افتراضياً النهارده)</span></label><input id="wat" type="date"></div>
       </div>
+      <div class="row g2">
+        <div><label for="wyear">سنة الموديل <span class="muted">(اختياري)</span></label><input id="wyear" dir="ltr" maxlength="4" inputmode="numeric"></div>
+        <div><label for="wvin">الشاسيه (VIN) <span class="muted">(اختياري)</span></label><input id="wvin" dir="ltr" maxlength="40"></div>
+      </div>
+      <div class="row g2">
+        <div><label for="wkit">نوع الكيت <span class="muted">(اختياري)</span></label><input id="wkit" maxlength="120" placeholder="كيت الحماية الداخلية — الطقم الكامل"></div>
+        <div><label for="winstaller">التركيب عند <span class="muted">(اختياري)</span></label><input id="winstaller" maxlength="80"></div>
+      </div>
+      <p class="muted" id="wnumline" hidden style="margin:0 0 4px"></p>
       <p class="err" id="werr"></p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
         <button class="primary" id="wadd" type="submit">أضف السجل</button>
@@ -3828,7 +3859,11 @@ border-radius:12px;padding:10px;background:var(--panel)}
       </div>
       <p class="muted" id="wmirror" style="margin:8px 0 0">السجل محفوظ هنا. نزّل الشيت عشان يبقى عندك نسخة على جهازك.</p>
     </form>
-    <div class="tbox"><table><thead><tr><th>التاريخ</th><th>الاسم</th><th>التليفون</th><th>اللوحة</th><th>العربية</th><th>القطع</th><th></th></tr></thead><tbody id="wtb"></tbody></table></div>
+    <div style="display:flex;gap:8px;align-items:center;margin:16px 0 8px;flex-wrap:wrap">
+      <input id="wsearch" maxlength="60" placeholder="دوّر برقم الضمان أو اللوحة أو التليفون أو الاسم" style="max-width:360px">
+      <span class="muted" id="wfound"></span>
+    </div>
+    <div class="tbox"><table><thead><tr><th>رقم الضمان</th><th>التاريخ</th><th>الاسم</th><th>التليفون</th><th>اللوحة</th><th>العربية</th><th>القطع</th><th></th></tr></thead><tbody id="wtb"></tbody></table></div>
   </section>
   </div>
 
