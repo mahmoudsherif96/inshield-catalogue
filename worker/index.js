@@ -907,12 +907,43 @@ function themeCss(theme) {
    نفس المفتاح ٨ مرات. */
 const KV_TTL = 30;
 
+/* كاش في ذاكرة الـisolate: نفس المفتاح بيتقرا من التخزين مرة كل KV_MEM_TTL،
+   مش مع كل طلب. ليه: كل نداء على KV بيتحسب عملية في الحد اليومي، وكاش
+   كلاودفلير (cacheTtl) بيمنع القراية الباردة بس — النداء نفسه لسه بيحصل
+   وبيتحسب. النداء اللي ما بيحصلش خالص هو اللي عمره ما بيتحسب. الصفحة الواحدة
+   بتعمل ١١ طلب، وكل واحد فيهم كان بيقرا نفس المستندات من الأول.
+   المفتاح المفقود بيتكاش برضه: القراية الفاضية عملية زيهم. */
+const KV_MEM_TTL = 30000;
+const KV_MEM = new Map();
+
+function kvMemGet(key) {
+  const hit = KV_MEM.get(key);
+  if (!hit) return undefined;
+  if (Date.now() - hit.at > KV_MEM_TTL) { KV_MEM.delete(key); return undefined; }
+  return hit;
+}
+function kvMemSet(key, v) { KV_MEM.set(key, { at: Date.now(), v: v }); return v; }
+/* أي كتابة أو مسح بيفضّي المفتاح فوراً. صاحب الموقع بيعدّل في اللوحة، والطلب
+   اللي بعده غالباً بيروح لنفس الـisolate، فلازم يشوف تعديله من غير ما يستنى
+   الكاش. الـisolate التاني بيستنى KV_MEM_TTL كحد أقصى — نفس تأخير cacheTtl
+   اللي الموقع شغّال بيه أصلاً. */
+function kvMemBust(key) {
+  try { if (key === undefined) KV_MEM.clear(); else KV_MEM.delete(String(key)); } catch (e) {}
+}
+
+/* للتستات: مخزن KV الوهمي فيها بيكتب على الماب بتاعه على طول، فمش بيعدّي على
+   الـwrapper اللي بيفضّي الكاش. التست بينده الدالة دي بعد الكتابة المباشرة. */
+export function resetKvMemo() { KV_MEM.clear(); }
+
 async function kvJson(env, key, ttl) {
+  const hit = kvMemGet(key);
+  if (hit) return hit.v;
   try {
     if (!env.CATALOGUE_KV) return null;
-    return await env.CATALOGUE_KV.get(key, ttl ? { type: 'json', cacheTtl: ttl } : 'json');
+    return kvMemSet(key, await env.CATALOGUE_KV.get(key, ttl ? { type: 'json', cacheTtl: ttl } : 'json'));
   } catch (e) { return null; }
 }
+
 
 /* القيم اللي في الريبو. دي الأصل، ولو الملف مش موجود الموقع بيرجع لقيم الـCSS. */
 async function readShippedTheme(env, request) {
@@ -1031,7 +1062,7 @@ async function pendingRows(env, memo) {
 
 async function readLive(env) {
   if (!env.CATALOGUE_KV) return { models: [], publishedAt: null };
-  const live = await env.CATALOGUE_KV.get('live:v1', { type: 'json', cacheTtl: KV_TTL });
+  const live = await kvJson(env, 'live:v1', KV_TTL);
   return live && Array.isArray(live.models) ? live : { models: [], publishedAt: null };
 }
 
@@ -1048,12 +1079,10 @@ const PUBLISHED_KEY = 'published:v1';
 async function readPublished(env, memo) {
   if (!env.CATALOGUE_KV) return {};
   if (memo && memo.pub) return memo.pub;
-  try {
-    const doc = await env.CATALOGUE_KV.get(PUBLISHED_KEY, { type: 'json', cacheTtl: KV_TTL });
-    const out = doc && typeof doc === 'object' ? doc : {};
-    if (memo) memo.pub = out;
-    return out;
-  } catch (e) { return {}; }
+  const doc = await kvJson(env, PUBLISHED_KEY, KV_TTL);
+  const out = doc && typeof doc === 'object' ? doc : {};
+  if (memo) memo.pub = out;
+  return out;
 }
 
 /* المنطقة دي من ناحية اللي الموقع بيخدمه فعلاً: اللي اللوحة نشرته لو موجود،
@@ -4922,7 +4951,7 @@ async function serveRoute(env, request, url, memo) {
   const _pk = hit && hit.model ? (hit.model.handle || hit.model.id) : '';
   const _p = _pk ? (_pd.handles || {})[_pk] : null;
   const _price = (!pricesHidden(_pd) && _p && _p.show !== false && String(_p.v || '').trim()) ? ('السعر: ' + String(_p.v).trim()) : '';
-  const block = buildSsr({ kind, cat, hit, cards: await cardSet(env, request), wa: await waDigits(env, request), price: _price, trim: (url.searchParams.get('t') || '').trim() });
+  const block = buildSsr({ kind, cat, hit, cards: await cardSet(env, request, memo), wa: await waDigits(env, request), price: _price, trim: (url.searchParams.get('t') || '').trim() });
   if (block) {
     html = html.replace('<section id="view-home">', '<section id="view-home" hidden>');
     /* عنوان h1 واحد في الصفحة: عنوان العربية. عنوان الرئيسية في الهوم شل
@@ -5088,7 +5117,18 @@ function wrapKV(binding) {
       const v = target[prop];
       if (typeof v !== 'function') return v;
       if (prop === 'get') return function (...a) { USAGE.kv_read++; return v.apply(target, a); };
-      if (prop === 'put') return function (...a) { USAGE.kv_write++; return v.apply(target, a); };
+      if (prop === 'put') return function (...a) {
+        USAGE.kv_write++;
+        /* القراية بعد الكتابة لازم تشوف الجديد، مش اللي في الكاش. */
+        kvMemBust(a[0]);
+        const p = v.apply(target, a);
+        return (p && typeof p.then === 'function') ? p.then(function (r) { kvMemBust(a[0]); return r; }) : p;
+      };
+      if (prop === 'delete') return function (...a) {
+        kvMemBust(a[0]);
+        const p = v.apply(target, a);
+        return (p && typeof p.then === 'function') ? p.then(function (r) { kvMemBust(a[0]); return r; }) : p;
+      };
       return v.bind(target);
     }
   });
