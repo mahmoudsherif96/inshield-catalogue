@@ -18,10 +18,13 @@ const ASSETS = {
   }
 };
 const store = new Map();
+let bustKV = () => {};
+/* الكتابة المباشرة في المخزن الوهمي مش بتعدي على الـwrapper، فبتفضّي الكاش بإيدها. */
+function putStore(k, v) { store['set'](k, v); bustKV(k); }
 const KV = {
   async get(k, t) { if (t && typeof t === "object") t = t.type; if (!store.has(k)) return null; const v = store.get(k); if (t === 'json') return JSON.parse(new TextDecoder().decode(v)); if (t === 'arrayBuffer') return v.buffer.slice(v.byteOffset, v.byteOffset + v.byteLength); return new TextDecoder().decode(v); },
-  async put(k, v) { store.set(k, typeof v === 'string' ? new TextEncoder().encode(v) : new Uint8Array(v)); },
-  async delete(k) { store.delete(k); }
+  async put(k, v) { putStore(k, typeof v === 'string' ? new TextEncoder().encode(v) : new Uint8Array(v)); bustKV(k); },
+  async delete(k) { store.delete(k); bustKV(k); }
 };
 let lastTree = null;
 const repoFiles = {};
@@ -47,7 +50,9 @@ globalThis.fetch = async (input, init) => {
 };
 
 const env = { ASSETS, CATALOGUE_KV: KV, ADMIN_USER: 'admin', ADMIN_PASS_HASH: process.env.HASH, SESSION_SECRET: process.env.SESS, GITHUB_TOKEN: 'fake', GITHUB_REPO: 'o/r' };
-const worker = (await import(path.join(ROOT, 'worker/index.js'))).default;
+const workerMod = await import(path.join(ROOT, 'worker/index.js'));
+const worker = workerMod.default;
+bustKV = workerMod.resetKvMemo || (() => {});
 const slidesMod = await import(path.join(ROOT, 'worker/slides.js'));
 
 let pass = 0, fail = 0;
@@ -71,7 +76,7 @@ for (const s of shipped) {
     const base = String(p || '').split('/').pop();
     if (!/^admin-/.test(base)) continue;
     const f = path.join(ROOT, String(p));
-    if (fs.existsSync(f)) store.set('img:' + base, new Uint8Array(fs.readFileSync(f)));
+    if (fs.existsSync(f)) putStore('img:' + base, new Uint8Array(fs.readFileSync(f)));
   }
 }
 
@@ -116,26 +121,26 @@ check('a slide with a bad image is refused in words', r.status === 400 && /asset
 check('a refused publish leaves the page as it was', (await home()) === before);
 
 /* ---------- 5. تخزين فيه شرائح بايظة: الفالباك ---------- */
-store.set('published:v1', new TextEncoder().encode(JSON.stringify({ version: 1, slides: [{ id: 'x', kind: 'nope', img: 'assets/img/hero/a.jpg' }] })));
+putStore('published:v1', new TextEncoder().encode(JSON.stringify({ version: 1, slides: [{ id: 'x', kind: 'nope', img: 'assets/img/hero/a.jpg' }] })));
 html = await home();
 check('a broken slide in the store falls back to the last good page', html.indexOf('عنوان جديد من اللوحة') !== -1, html.slice(0, 80));
 const health = await (await owner('/api/admin/home/health')).json();
 check('the fallback is recorded', (health.fallbacks || []).length >= 1 && /شرائح/.test(health.fallbacks[0].reason || ''), health.fallbacks[0]);
 
 /* ---------- 6. الرجوع ---------- */
-store.set('published:v1', new TextEncoder().encode(JSON.stringify({ version: 1, slides: edited })));
+putStore('published:v1', new TextEncoder().encode(JSON.stringify({ version: 1, slides: edited })));
 check('a good store serves the edited slider again', (await home()).indexOf('عنوان جديد من اللوحة') !== -1);
 
 /* ---------- 7. صورة شريحة مرفوعة من اللوحة بتتخدم من التخزين ---------- */
-store.set('img:admin-hero-proof.webp', new TextEncoder().encode('hero-bytes'));
+putStore('img:admin-hero-proof.webp', new TextEncoder().encode('hero-bytes'));
 const heroRes = await call('/assets/img/hero/admin-hero-proof.webp');
 check('an uploaded slide picture is served from the store', heroRes.status === 200 && (await heroRes.text()) === 'hero-bytes', heroRes.status);
-store.set('img:admin-media-proof.webp', new TextEncoder().encode('media-bytes'));
+putStore('img:admin-media-proof.webp', new TextEncoder().encode('media-bytes'));
 const mediaRes = await call('/assets/media/admin-media-proof.webp');
 check('an uploaded gallery picture is served from the store', mediaRes.status === 200 && (await mediaRes.text()) === 'media-bytes', mediaRes.status);
 
 /* ---------- 8. اللوحة بتقرا اللي الموقع بيخدمه، مش ملف الديبلوي ---------- */
-store.set('published:v1', new TextEncoder().encode(JSON.stringify({ version: 1, slides: edited })));
+putStore('published:v1', new TextEncoder().encode(JSON.stringify({ version: 1, slides: edited })));
 const readout = await (await owner('/api/admin/slides')).json();
 check('the panel readout is the published set, not the deploy-time file', readout.slides.length === edited.length && readout.slides[0].arH === 'عنوان جديد من اللوحة', { n: readout.slides.length, arH: readout.slides[0] && readout.slides[0].arH });
 check('the panel counts the published set as shipped', readout.shipped[0].arH === 'عنوان جديد من اللوحة');

@@ -21,6 +21,7 @@ const ASSETS = {
   }
 };
 const store = new Map();
+let bustKV = () => {};
 const KV = {
   async get(k, t) { if (t && typeof t === "object") t = t.type;
     if (!store.has(k)) return null;
@@ -28,8 +29,8 @@ const KV = {
     if (t === 'json') return JSON.parse(new TextDecoder().decode(v));
     return new TextDecoder().decode(v);
   },
-  async put(k, v) { store.set(k, typeof v === 'string' ? new TextEncoder().encode(v) : new Uint8Array(v)); },
-  async delete(k) { store.delete(k); }
+  async put(k, v) { store.set(k, typeof v === 'string' ? new TextEncoder().encode(v) : new Uint8Array(v)); bustKV(k); },
+  async delete(k) { store.delete(k); bustKV(k); }
 };
 let lastTree = null;
 globalThis.fetch = async (input, init) => {
@@ -50,7 +51,9 @@ globalThis.fetch = async (input, init) => {
 };
 
 const env = { ASSETS, CATALOGUE_KV: KV, ADMIN_USER: 'admin', ADMIN_PASS_HASH: process.env.HASH, SESSION_SECRET: process.env.SESS, GITHUB_TOKEN: 'fake', GITHUB_REPO: 'o/r' };
-const worker = (await import(path.join(ROOT, 'worker/index.js'))).default;
+const workerMod = await import(path.join(ROOT, 'worker/index.js'));
+const worker = workerMod.default;
+bustKV = workerMod.resetKvMemo || (() => {});
 
 let pass = 0, fail = 0;
 function check(n, c, x) { if (c) { pass++; console.log('PASS ' + n); } else { fail++; console.log('FAIL ' + n + (x !== undefined ? '  <<< ' + JSON.stringify(x) : '')); } }
