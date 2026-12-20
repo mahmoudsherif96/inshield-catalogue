@@ -9,7 +9,9 @@
 */
 import { loginPage, panelPage, LOGIN_JS, PANEL_JS, WARRANTY_JS, GARAGE_JS } from './ui.js';
 import { buildPdfFromJpeg } from './certpdf.js';
+import { warrantyWindow, cairoToday } from './certdates.js';
 import { buildCertPdf } from './vendor/certpdf-bundle.js';
+import { buildCertOne } from './certone-srv.js';
 import { piecesPhrase, homeBlocks, fillHome } from './ssr.js';
 import { validateSlides, replaceSlider, KINDS as SLIDE_KINDS, MAX_SLIDES } from './slides.js';
 import { validateFaq, replaceFaq, MAX_FAQ } from './faq.js';
@@ -1344,7 +1346,8 @@ async function warrantyCheckApi(request, env) {
       const r = items[i];
       const plate = norm(r.plate), phone = norm(r.phone);
       if (!q) continue;
-      if ((plate && plate === q) || (phone && (phone === q || (digits && phone === digits)))) { rec = r; break; }
+      const num = String(warrantyNum(r));
+      if ((plate && plate === q) || (phone && (phone === q || (digits && phone === digits))) || (digits.length === 6 && digits === num)) { rec = r; break; }
     }
     if (!rec) {
       await noteSharedFail(env, rk);
@@ -1356,15 +1359,25 @@ async function warrantyCheckApi(request, env) {
     /* لينك الشهادة بيتولّد هنا: العميل بيدوس عليه وينزل الملف على طول، من غير
        أي حاجة تتنفّذ في صفحته. التوقيع هو اللي بيمنع حد يخمّن سجل حد تاني. */
     const certUrl = '/api/cert.pdf?id=' + encodeURIComponent(String(rec.id || '')) + '&t=' + (await certToken(env, String(rec.id || '')));
+    /* نفس حساب الشهادة بالحرف: التقويم مش المللي ثانية، والعداد اللي بيتعرض
+       في الاستعلام هو نفسه اللي في الشهادة - رقم واحد في المكانين. */
+    const win = warrantyWindow(rec.at ? String(rec.at).slice(0, 10) : '', cairoToday());
+    const v = function (x) { return String(x == null ? '' : x).trim(); };
     return jsonResp({
       ok: true, found: true,
       cert: certUrl,
       rec: {
-        name: String(rec.name || ''), model: String(rec.model || ''), plate: String(rec.plate || ''),
-        pieces: String(rec.pieces || ''),
+        num: String(warrantyNum(rec) || ''),
+        name: v(rec.name), phone: v(rec.phone), model: v(rec.model), plate: v(rec.plate),
+        year: v(rec.year), vin: v(rec.vin), kit: v(rec.kit),
+        pieces: v(rec.pieces), installer: v(rec.installer),
         at: at ? at.toISOString() : null,
         end: end ? end.toISOString() : null
-      }
+      },
+      left: win ? {
+        label: win.label, endLabel: win.endLabel, startLabel: win.startLabel,
+        pctLeft: win.pctLeft, expired: win.expired, months: win.totalMonths
+      } : null
     });
   }
 
@@ -3323,11 +3336,17 @@ async function api(request, env, url) {
     const items = await warrantyList(env);
     /* نفس بيانات الشهادة بتتحسب هنا مرة واحدة، عشان زرار الـPDF في اللوحة
        يبقى عنده كل حاجة جاهزة وقت الضغط - مفيش انتظار جوه الضغطة. */
-    const withPdf = items.map(function (x) {
-      try { return Object.assign({}, x, { pdf: warrantyPdfData(x) }); }
-      catch (e) { return x; }
-    });
-    return jsonResp({ ok: true, items: withPdf, count: withPdf.length });
+    /* تثبيت أرقام السجلات القديمة مرة واحدة، على أول قراءة من اللوحة. */
+    const numbered = await warrantyNumberOnce(env, items).catch(function () { return null; });
+    const withPdf = await Promise.all(items.map(async function (x) {
+      /* الرقم بيتعرض في اللوحة زي ما هو على الشهادة: المحفوظ لو موجود،
+         وإلا الرقم القديم المحسوب - نفس الرقم اللي اطبع. */
+      const num = warrantyNum(x);
+      const cert = '/api/cert.pdf?id=' + encodeURIComponent(String(x.id || '')) + '&t=' + (await certToken(env, String(x.id || '')));
+      try { return Object.assign({}, x, { num: num, cert: cert, pdf: warrantyPdfData(x) }); }
+      catch (e) { return Object.assign({}, x, { num: num, cert: cert }); }
+    }));
+    return jsonResp({ ok: true, items: withPdf, count: withPdf.length, numbered: numbered });
   }
   /* شهادة ضمان لسجل واحد: صفحة جاهزة للطباعة/الحفظ PDF، فيها بيانات السجل
      ده بس - الاسم والتليفون واللوحة والعربية والقطع - ومفيش أي حاجة تانية:
@@ -3373,6 +3392,7 @@ async function api(request, env, url) {
     try { body = await request.json(); } catch (e) {}
     if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
     const clean = warrantyClean(body && body.item);
+    delete clean.num;
     /* اللي لازم فعلاً: مين العميل وإيه عربيته. رقم اللوحة والقطع بيتسابوا
        فاضيين لو مش معروفين - فورم بيرفض سجل عشان خانة مش معروفة بيخلي الناس
        تكتب أي حاجة فيها. */
@@ -3394,10 +3414,15 @@ async function api(request, env, url) {
     if (id) {
       const i = items.findIndex(function (x) { return x.id === id; });
       if (i < 0) return jsonResp({ ok: false, error: 'السجل مش موجود' }, 404);
+      /* الرقم المحفوظ بيفضل زي ما هو - التعديل مبيغيّرش رقم ضمان اتطبع. */
       items[i] = Object.assign({}, items[i], clean, { updatedAt: at });
+      if (!/^\d{6}$/.test(String(items[i].num || ''))) items[i].num = warrantyNum(items[i]);
       out = items[i];
     } else {
-      out = Object.assign({ id: 'w' + Date.now().toString(36), at: at }, clean);
+      /* سجل جديد: رقم متسلسل من السجل نفسه، مش من إدخال اليد. */
+      const num = await warrantyNextNum(env, items);
+      out = Object.assign({ id: 'w' + Date.now().toString(36), at: at, num: num }, clean);
+      out.num = num;
       items.unshift(out);
     }
     await env.CATALOGUE_KV.put(WARRANTY_KEY, JSON.stringify({ version: 1, updatedAt: at, items: items }));
@@ -3420,9 +3445,9 @@ async function api(request, env, url) {
   if (path === 'warranty/export' && method === 'GET') {
     const items = await warrantyList(env);
     const esc = function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
-    const head = ['التاريخ', 'الاسم', 'التليفون', 'اللوحة', 'العربية', 'القطع'].map(esc).join(',');
+    const head = ['رقم الضمان', 'التاريخ', 'الاسم', 'التليفون', 'اللوحة', 'العربية', 'سنة الموديل', 'الشاسيه', 'الكيت', 'القطع', 'التركيب عند'].map(esc).join(',');
     const rows = items.map(function (x) {
-      return [x.at, x.name, x.phone, x.plate, x.model, x.pieces].map(esc).join(',');
+      return [warrantyNum(x), x.at, x.name, x.phone, x.plate, x.model, x.year, x.vin, x.kit, x.pieces, x.installer].map(esc).join(',');
     });
     const csv = '\ufeff' + [head].concat(rows).join('\r\n') + '\r\n';
     return new Response(csv, {
@@ -5507,11 +5532,65 @@ function warrantyCertPage(rec, origin, certTok) {
 }
 
 /* رقم الضمان والمتبقي منه: مصدر واحد، الصفحة والقايمة بياخدوا منه. */
+/* رقم الضمان: ستة أرقام. السجلات القديمة اتطبع عليها رقم محسوب من الـid
+   (دالة hash)، والرقم ده مينفعش يتغير - الشهادة في إيد العميل. فلو السجل
+   شايل num بنستخدمه زي ما هو، ولو مش شايل (سجل قديم) بنحسب نفس الرقم القديم
+   بالحرف. السجلات الجديدة بتاخد رقم متسلسل من العدّاد، مش من الـhash. */
 function warrantyNum(rec) {
+  const stored = rec && rec.num != null ? String(rec.num).trim() : '';
+  if (/^\d{6}$/.test(stored)) return stored;
   let h = 0;
   const str = String(rec.id || rec.name || '');
   for (let k = 0; k < str.length; k++) h = (h * 31 + str.charCodeAt(k)) % 900000;
   return String(100000 + h);
+}
+/* أول رقم في السلسلة الجديدة: بيكمّل من أكبر رقم موجود في السجل، ومبيقلّش
+   عن ٣٤١٣١٢ اللي اتكتب على الشهادة اللي شافها. الرقم المتسلسل بيتخزن في
+   KV لوحده، فالرقم اللي اتمسح سجله مبيترجعش يتوزع على حد تاني. */
+async function warrantyNextNum(env, items) {
+  let seq = 0;
+  try {
+    const raw = await env.CATALOGUE_KV.get('warranty:seq');
+    const n = parseInt(String(raw || ''), 10);
+    if (isFinite(n) && n > seq) seq = n;
+  } catch (e) {}
+  /* السلسلة الجديدة بتبدأ من ٣٤١٣١٢ اللي اتكتب على الشهادة، مش من أكبر رقم
+     قديم محسوب - الأرقام القديمة محسوبة بالـhash ومش سلسلة. والرقم اللي
+     مستخدم في أي سجل بيتخطّى، فالرقم مبيتوزّعش مرتين. */
+  const used = {};
+  (items || []).forEach(function (x) { used[String(warrantyNum(x))] = 1; });
+  let next = Math.max(seq, 341312) + 1;
+  while (used[String(next)]) next++;
+  try { await env.CATALOGUE_KV.put('warranty:seq', String(next)); } catch (e) {}
+  return String(next);
+}
+
+/* تثبيت أرقام السجلات القديمة: السجل اللي اتطبع له رقم محسوب (من غير num
+   متخزن) بيثبت نفس الرقم اللي اطبع عليه - مبيتغيّرش، لأن الشهادة في إيد
+   العميل. بتحصل مرة واحدة، بعلم في التخزين، ومحسوبة في الذاكرة بعد كده. */
+const WARRANTY_NUM_FLAG = 'warranty:numbered:v1';
+let warrantyNumMem = null;
+async function warrantyNumberOnce(env, items) {
+  if (warrantyNumMem) return warrantyNumMem;
+  const flag = await kvJson(env, WARRANTY_NUM_FLAG);
+  if (flag && flag.done) { warrantyNumMem = flag; return flag; }
+  if (!env.CATALOGUE_KV) return null;
+  let numbered = 0, kept = 0;
+  (items || []).forEach(function (r) {
+    if (!r) return;
+    if (/^\d{6}$/.test(String(r.num || '').trim())) { kept++; return; }
+    r.num = warrantyNum(r);
+    numbered++;
+  });
+  if (numbered) {
+    await env.CATALOGUE_KV.put(WARRANTY_KEY, JSON.stringify({ version: 1, updatedAt: new Date().toISOString(), items: items }));
+    kvMemBust(WARRANTY_KEY);
+  }
+  const report = { done: true, at: new Date().toISOString(), numbered: numbered, kept: kept, total: (items || []).length };
+  await env.CATALOGUE_KV.put(WARRANTY_NUM_FLAG, JSON.stringify(report));
+  kvMemBust(WARRANTY_NUM_FLAG);
+  warrantyNumMem = report;
+  return report;
 }
 function warrantyLeft(rec) {
   if (!rec.at) return null;
@@ -5591,12 +5670,21 @@ async function certPdfResponse(env, url, request) {
     'cache-control': 'private, max-age=60',
     'x-robots-tag': 'noindex, nofollow'
   };
-  /* الملف بيتكتب نص على السيرفر: عربي متشكّل صح، وحجم صغير، وبيتفتح على أي جهاز */
+  /* الملف بيتكتب نص على السيرفر: عربي متشكّل صح، وحجم صغير، وبيتفتح على أي جهاز.
+     الرسم بيتكاش في حافة كلاودفلير (مش في KV)، فالشهادة اللي بتتشاف تاني
+     مبتكلفش أي عملية تخزين. مفتاح الكاش فيه الرقم وتاريخ آخر تعديل. */
   if (rec) {
+    const stamp = [warrantyNum(rec), rec.updatedAt || rec.at || '', cairoToday()].join('|');
+    let cacheKey = null;
+    try { cacheKey = new Request(url.origin + '/api/cert.pdf?id=' + encodeURIComponent(id) + '&v=' + encodeURIComponent(stamp)); } catch (e) {}
+    const edge = (typeof caches !== 'undefined' && caches && caches.default) ? caches.default : null;
+    if (cacheKey && edge) { try { const hit = await edge.match(cacheKey); if (hit) return hit; } catch (e) {} }
     try {
-      const pdf = await buildCertPdf(env, request, warrantyPdfData(rec));
-      return new Response(pdf, { status: 200, headers: headers });
-    } catch (e) { /* لو المكتبة وقعت، الصورة المخزّنة هي الخطة البديلة */ }
+      const pdf = await buildCertOne(env, request, rec, warrantyNum(rec));
+      const res = new Response(pdf, { status: 200, headers: headers });
+      if (cacheKey && edge) { try { await edge.put(cacheKey, res.clone()); } catch (e) {} }
+      return res;
+    } catch (e) { /* لو الرسم وقع، الصورة المخزّنة هي الخطة البديلة */ }
   }
   let img = null;
   try { img = await env.CATALOGUE_KV.get('certimg:v1:' + id, 'arrayBuffer'); } catch (e) {}
@@ -5701,7 +5789,11 @@ function warrantyClean(raw) {
     phone: s(src.phone, 30),
     plate: s(src.plate, 20),
     model: s(src.model, 80),
-    pieces: s(src.pieces, 300)
+    year: s(src.year, 4),
+    vin: s(src.vin, 40),
+    kit: s(src.kit, 120),
+    pieces: s(src.pieces, 300),
+    installer: s(src.installer, 80)
   };
 }
 const BACKUP_BRANCH = 'backup';

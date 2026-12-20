@@ -3029,6 +3029,7 @@ export const WARRANTY_JS = String.raw`(function(){
     var x=j.rec;
     var rows='';
     function row(k,v,ltr){if(!v)return '';return '<div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #e8efe9"><span style="color:#4c6a58;font-size:13.5px">'+h(k)+'</span><b'+(ltr?' dir="ltr"':'')+' style="font-size:15px">'+h(v)+'</b></div>';}
+    rows+=row(L('رقم الضمان','Certificate no.'),x.num,true);
     rows+=row(L('الاسم','Name'),x.name);
     rows+=row(L('العربية','Car'),x.model);
     rows+=row(L('رقم اللوحة','Plate'),x.plate);
