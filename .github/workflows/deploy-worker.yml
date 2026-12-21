@@ -82,6 +82,16 @@ jobs:
           npm i --no-save --no-package-lock sharp >/dev/null 2>&1 || echo "sharp not installed"
           node tools/make-card-thumbs.mjs dist || echo "card thumbs skipped"
           exit 0
+      # عامل الشهادات الأول: الربط في wrangler.jsonc بيشاور عليه، وكلاودفلير
+      # بترفض نشر الموقع لو العامل مش موجود (10143). ولو الخطوة دي فشلت،
+      # نشر الموقع ما بيشتغلش، فالموقع بيفضل على نسخته القديمة الشغالة.
+      - name: Deploy the certificate worker
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: 05c8b21915ac24240b44db40dc84da85
+          wranglerVersion: '4'
+          command: deploy -c wrangler-cert.jsonc
       - name: Deploy to Cloudflare
         uses: cloudflare/wrangler-action@v3
         with:

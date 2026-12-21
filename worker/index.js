@@ -9,9 +9,8 @@
 */
 import { loginPage, panelPage, LOGIN_JS, PANEL_JS, WARRANTY_JS, GARAGE_JS } from './ui.js';
 import { buildPdfFromJpeg } from './certpdf.js';
+import { certPdfData } from './certdata.js';
 import { warrantyWindow, cairoToday } from './certdates.js';
-import { buildCertPdf } from './vendor/certpdf-bundle.js';
-import { buildCertOne } from './certone-srv.js';
 import { piecesPhrase, homeBlocks, fillHome } from './ssr.js';
 import { validateSlides, replaceSlider, KINDS as SLIDE_KINDS, MAX_SLIDES } from './slides.js';
 import { validateFaq, replaceFaq, MAX_FAQ } from './faq.js';
@@ -5663,19 +5662,6 @@ function warrantyPdfData(rec) {
   return certPdfData(rec, warrantyNum(rec), '', chips, warrantyLeft(rec));
 }
 
-/* نفس بيانات الشهادة، بس بالشكل اللي الـcanvas بيرسمه: صفوف نصّية وقطع ومتبقي. */
-function certPdfData(rec, num, rowsHtml, chips, left) {
-  const v = function (x) { return String(x == null ? '' : x).trim(); };
-  const at = rec.at ? new Date(rec.at) : null;
-  const fmt = function (d) { return d ? (String(d.getDate()).padStart(2, '0') + ' / ' + String(d.getMonth() + 1).padStart(2, '0') + ' / ' + d.getFullYear()) : ''; };
-  const rows = [];
-  if (v(rec.name)) rows.push(['الاسم', v(rec.name), '']);
-  if (v(rec.model)) rows.push(['العربية', v(rec.model), '']);
-  if (v(rec.plate)) rows.push(['رقم اللوحة', v(rec.plate), 'ltr']);
-  if (at) rows.push(['تاريخ التركيب', fmt(at), 'ltr']);
-  return { num: String(num || ''), rows: rows, chips: chips || [], left: left || null };
-}
-
 /* لينك الشهادة: توقيع على السجل وصلاحيته أسبوع. اللينك بيتخدم من غير جلسة،
    عشان الموبايل ينزّل الملف على طول - والتوقيع هو اللي بيمنع أي حد يخمّن سجل
    حد تاني. */
@@ -5715,6 +5701,27 @@ const CONTACT_LINKS_JS = "(function(){var c=(window.INSHIELD_CONFIG||{}).contact
   "[].forEach.call(document.querySelectorAll('[data-phone]'),function(e){if(c.phoneDisplay)e.textContent=c.phoneDisplay;});" +
   "})();";
 
+/* الرسم التقيل (مكتبة الـPDF + الخطوط + تشكيل العربي) بقى في عامل تاني
+   (inshield-certs)، عشان كود الموقع ما يتحمّلش ٤٫٥ م.ب مع كل تشغيل. الموقع
+   بيبعت السجل جاهز والعامل بيرجّع الملف؛ نفس الكود ونفس الخطوط، فالملف هو هو.
+   لو العامل مش مربوط أو وقع، بنرمي خطأ عشان الخطة البديلة (صورة الشهادة
+   المخزّنة) تشتغل زي الأول. */
+async function certWorker(env, path, init) {
+  if (!env.CERTS) throw new Error("عامل الشهادات مش مربوط");
+  const r = await env.CERTS.fetch("https://certs" + path, init);
+  if (!r.ok) throw new Error("عامل الشهادات: " + r.status);
+  return r;
+}
+
+async function renderCertViaWorker(env, rec, num) {
+  const r = await certWorker(env, "/render", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ rec: rec, num: num })
+  });
+  return new Uint8Array(await r.arrayBuffer());
+}
+
 async function certPdfResponse(env, url, request) {
   const id = String(url.searchParams.get('id') || '');
   if (!(await certTokenOk(env, id, url.searchParams.get('t')))) return new Response('اللينك مش صالح', { status: 403, headers: { 'content-type': 'text/plain; charset=utf-8' } });
@@ -5737,7 +5744,7 @@ async function certPdfResponse(env, url, request) {
     const edge = (typeof caches !== 'undefined' && caches && caches.default) ? caches.default : null;
     if (cacheKey && edge) { try { const hit = await edge.match(cacheKey); if (hit) return hit; } catch (e) {} }
     try {
-      const pdf = await buildCertOne(env, request, rec, warrantyNum(rec));
+      const pdf = await renderCertViaWorker(env, rec, warrantyNum(rec));
       const res = new Response(pdf, { status: 200, headers: headers });
       if (cacheKey && edge) { try { await edge.put(cacheKey, res.clone()); } catch (e) {} }
       return res;
@@ -5752,9 +5759,10 @@ async function certPdfResponse(env, url, request) {
 /* شهادة نموذجية ببيانات مكتوبة، عشان نتأكد إن السيرفر بيرسم العربي صح
    على الحقيقي. مفيش فيها بيانات عميل ولا سجل حقيقي. */
 async function certSampleResponse(env, request) {
-  const d = certPdfData({ name: 'اسم العميل', model: 'Mercedes-Benz G-Class', plate: 'ط ص ل 4821', at: Date.now() },
-    'INS-2026-0000', '', ['كابوت', 'سقف', 'شنطة', 'أبواب', 'رفارف'], { y: 4, m: 11, pct: 98 });
-  const pdf = await buildCertPdf(env, request, d);
+  /* الشهادة النموذجية بتترسم في عامل الشهادات بنفس الكود القديم بالظبط،
+     عشان مكتبة الـPDF ما ترجعش لكود الموقع. */
+  const sample = await certWorker(env, "/sample", { method: "GET" });
+  const pdf = await sample.arrayBuffer();
   return new Response(pdf, { status: 200, headers: {
     'content-type': 'application/pdf',
     'content-disposition': 'inline; filename="inshield-certificate-sample.pdf"',

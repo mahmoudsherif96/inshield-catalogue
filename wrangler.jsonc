@@ -32,6 +32,10 @@
       "/assets/media/admin-*"
     ]
   },
+  // عامل الشهادات: الرسم التقيل في عامل تاني عشان كود الموقع يفضل خفيف.
+  "services": [
+    { "binding": "CERTS", "service": "inshield-certs" }
+  ],
   "kv_namespaces": [
     { "binding": "CATALOGUE_KV", "id": "d042972394a3456b89aec26254e12010" }
   ],
