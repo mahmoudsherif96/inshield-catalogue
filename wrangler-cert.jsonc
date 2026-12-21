@@ -1,0 +1,9 @@
+{
+  // عامل الشهادات: شايل مكتبات رسم الـPDF بس، ومش بيتنادى غير لما حد يطلب شهادة.
+  // مفيش رابط عام ليه (workers_dev: false) — بيتنادى من الموقع عن طريق service binding.
+  "name": "inshield-certs",
+  "main": "worker/certworker.js",
+  "compatibility_date": "2026-12-16",
+  "preview_urls": false,
+  "workers_dev": false
+}
