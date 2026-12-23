@@ -5730,7 +5730,7 @@ async function certPdfResponse(env, url, request) {
   if (!(await certTokenOk(env, id, url.searchParams.get('t')))) return new Response('اللينك مش صالح', { status: 403, headers: { 'content-type': 'text/plain; charset=utf-8' } });
   const items = await warrantyList(env);
   const rec = items.filter(function (x) { return String(x.id) === id; })[0];
-  const name = 'warranty-' + (rec ? warrantyNum(rec) : id).replace(/[^A-Za-z0-9_-]/g, '') + '.pdf';
+  const name = 'inshield-cert-' + (rec ? warrantyNum(rec) : id).replace(/[^A-Za-z0-9_-]/g, '') + '.pdf';
   const headers = {
     'content-type': 'application/pdf',
     'content-disposition': 'attachment; filename="' + name + '"',
@@ -5776,10 +5776,10 @@ async function certPdfResponse(env, url, request) {
 
 /* بصمة نسخة الشهادة: لو السجل اتعدّل، البصمة بتتغيّر والملف بيترسم من جديد. */
 function certStamp(rec, num) {
-  /* الرقم وتاريخ آخر تعديل بس. تاريخ النهارده مكانش لازم: الملف مكتوب فيه
-     تواريخ التركيب والانتهاء، مش «فاضل كام يوم»، فلو دخل في المفتاح كان
-     الملف بيترسم كل يوم من غير داعي - وده اللي كان بيرجع يفشل. */
-  return [String(num == null ? '' : num), rec.updatedAt || rec.at || ''].join('|');
+  /* الرقم وتاريخ آخر تعديل والشهر. الشهر مش اليوم: الشهادة فيها «فاضل من
+     الضمان كام»، فلازم تتجدد، بس مرة في الشهر كفاية - التجديد اليومي كان
+     بيخلي الملف يترسم كل يوم من غير داعي، والرسم هو اللي كان بيسقط. */
+  return [String(num == null ? '' : num), rec.updatedAt || rec.at || '', cairoToday().slice(0, 7)].join('|');
 }
 function stampHash(str) {
   let h = 0x811c9dc5;
