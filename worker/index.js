@@ -2090,7 +2090,7 @@ function slug(s) {
   return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 }
 
-async function api(request, env, url) {
+async function api(request, env, url, ctx) {
   const path = url.pathname.slice('/api/admin/'.length).replace(/\/+$/, '');
   const method = request.method.toUpperCase();
 
@@ -3396,6 +3396,9 @@ async function api(request, env, url) {
       try { return Object.assign({}, x, { num: num, cert: cert, pdf: warrantyPdfData(x) }); }
       catch (e) { return Object.assign({}, x, { num: num, cert: cert }); }
     }));
+    /* تسخين الملفات في الخلفية: اللي بيفتح اللوحة بيجهّز ملفات الشهادات
+       مرة واحدة، فالتحميل بعد كده ما بيستناش الرسم. */
+    if (ctx && ctx.waitUntil) { try { ctx.waitUntil(warmCerts(env, items)); } catch (e) {} }
     return jsonResp({ ok: true, items: withPdf, count: withPdf.length, numbered: numbered });
   }
   /* شهادة ضمان لسجل واحد: صفحة جاهزة للطباعة/الحفظ PDF، فيها بيانات السجل
@@ -5263,7 +5266,7 @@ async function handleRequest(request, env, ctx) {
         const pd = await readPrices(env);
         return new Response(JSON.stringify({ handles: pd.handles || {}, allOff: !!pd.allOff }), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-cache' } });
       }
-      if (path.startsWith('/api/admin/')) return await api(request, env, url);
+      if (path.startsWith('/api/admin/')) return await api(request, env, url, ctx);
       if (path === '/api/view' && request.method === 'POST') return await recordView(request, env, ctx);
       /* نقرة على واتساب. مفيش أي بيانات عن الشخص: ماركة وموديل الصفحة وبس،
          زي عدّاد الفتح بالظبط. وأي فشل هنا بيترجع 204 برضه — النقرة بتكمل. */
@@ -5738,22 +5741,84 @@ async function certPdfResponse(env, url, request) {
      الرسم بيتكاش في حافة كلاودفلير (مش في KV)، فالشهادة اللي بتتشاف تاني
      مبتكلفش أي عملية تخزين. مفتاح الكاش فيه الرقم وتاريخ آخر تعديل. */
   if (rec) {
-    const stamp = [warrantyNum(rec), rec.updatedAt || rec.at || '', cairoToday()].join('|');
+    const num = warrantyNum(rec);
+    const stamp = certStamp(rec, num);
+    /* الملف بيتحفظ في التخزين أول ما الرسم ينجح مرة واحدة. عامل الشهادات
+       بيسقط في التشغيل البارد لما الـCPU يعدّي الحد (المكتبة ٤٫٥ م.ب
+       بتتحمّل مع أول طلب)، فكان التحميل بيرجع «الملف لسه بيتجهز» لكل
+       الشهادات. بعد الحفظ، التحميل بقى قراية من التخزين - مفيش رسم خالص. */
+    const pdfKey = certPdfKey(id, stamp);
+    if (env.CATALOGUE_KV) {
+      try {
+        const saved = await env.CATALOGUE_KV.get(pdfKey, 'arrayBuffer');
+        if (saved && saved.byteLength > 1000) return new Response(saved, { status: 200, headers: headers });
+      } catch (e) { /* التخزين ما ردّش: نكمّل بالرسم */ }
+    }
     let cacheKey = null;
     try { cacheKey = new Request(url.origin + '/api/cert.pdf?id=' + encodeURIComponent(id) + '&v=' + encodeURIComponent(stamp)); } catch (e) {}
     const edge = (typeof caches !== 'undefined' && caches && caches.default) ? caches.default : null;
     if (cacheKey && edge) { try { const hit = await edge.match(cacheKey); if (hit) return hit; } catch (e) {} }
-    try {
-      const pdf = await renderCertViaWorker(env, rec, warrantyNum(rec));
+    /* تلات محاولات: المحاولة اللي بتقع في تشغيل بارد اللي بعدها بتيجي على
+       نسخة سخنة فبتنجح. */
+    const pdf = await renderCertRetry(env, rec, num, 3);
+    if (pdf) {
       const res = new Response(pdf, { status: 200, headers: headers });
+      if (env.CATALOGUE_KV) { try { await env.CATALOGUE_KV.put(pdfKey, pdf.buffer); } catch (e) {} }
       if (cacheKey && edge) { try { await edge.put(cacheKey, res.clone()); } catch (e) {} }
       return res;
-    } catch (e) { /* لو الرسم وقع، الصورة المخزّنة هي الخطة البديلة */ }
+    }
   }
   let img = null;
   try { img = await env.CATALOGUE_KV.get('certimg:v1:' + id, 'arrayBuffer'); } catch (e) {}
-  if (!img || !img.byteLength) return new Response('الملف لسه بيتجهز', { status: 409, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+  if (!img || !img.byteLength) return new Response('الملف مش جاهز دلوقتي. اضغط تاني بعد لحظة.', { status: 503, headers: { 'content-type': 'text/plain; charset=utf-8', 'retry-after': '2', 'cache-control': 'no-store' } });
   return new Response(buildPdfFromJpeg(new Uint8Array(img), 1240, 1754), { status: 200, headers: headers });
+}
+
+/* بصمة نسخة الشهادة: لو السجل اتعدّل، البصمة بتتغيّر والملف بيترسم من جديد. */
+function certStamp(rec, num) {
+  /* الرقم وتاريخ آخر تعديل بس. تاريخ النهارده مكانش لازم: الملف مكتوب فيه
+     تواريخ التركيب والانتهاء، مش «فاضل كام يوم»، فلو دخل في المفتاح كان
+     الملف بيترسم كل يوم من غير داعي - وده اللي كان بيرجع يفشل. */
+  return [String(num == null ? '' : num), rec.updatedAt || rec.at || ''].join('|');
+}
+function stampHash(str) {
+  let h = 0x811c9dc5;
+  const t = String(str || '');
+  for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = (h * 0x01000193) >>> 0; }
+  return h.toString(36);
+}
+function certPdfKey(id, stamp) {
+  return 'certpdf:v1:' + String(id || '') + ':' + stampHash(stamp);
+}
+async function renderCertRetry(env, rec, num, tries) {
+  const n = tries || 1;
+  for (let attempt = 0; attempt < n; attempt++) {
+    try {
+      const out = await renderCertViaWorker(env, rec, num);
+      if (out && out.byteLength > 1000) return out;
+    } catch (e) { /* المحاولة اللي بعدها */ }
+    if (attempt < n - 1) await new Promise(function (r) { setTimeout(r, 200); });
+  }
+  return null;
+}
+/* تسخين ملفات الشهادات في الخلفية وقت ما اللوحة تفتح سجل الضمان: العميل
+   اللي بينزّل شهادته بعد كده بياخدها من التخزين على طول. */
+async function warmCerts(env, items) {
+  if (!env.CATALOGUE_KV) return;
+  let done = 0;
+  for (const x of (items || [])) {
+    if (done >= 3) break;
+    const id = String((x && x.id) || '');
+    if (!id) continue;
+    const num = warrantyNum(x);
+    const key = certPdfKey(id, certStamp(x, num));
+    let have = null;
+    try { have = await env.CATALOGUE_KV.get(key); } catch (e) { continue; }
+    if (have) continue;
+    done++;
+    const pdf = await renderCertRetry(env, x, num, 2);
+    if (pdf) { try { await env.CATALOGUE_KV.put(key, pdf.buffer); } catch (e) {} }
+  }
 }
 
 /* شهادة نموذجية ببيانات مكتوبة، عشان نتأكد إن السيرفر بيرسم العربي صح
